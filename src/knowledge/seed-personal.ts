@@ -150,6 +150,11 @@ export const PERSONAL_DESIGN_PROFILE: PersonalDesignProfile = {
     ],
     colorSystems: [
       {
+        name: 'Ossama Starter Team Library (Figma)',
+        tokens: { ink: '#0E0E2C', surface: '#FAFAFA', iris: '#5D5FEF', fuchsia: '#EF5DA8', sky: '#56CCF2', blue: '#007BE5' },
+        context: 'Figma Starter Team Library (fileKey g4oG7218x0sE41QHFmqwyx) — precursor to Minimsam/LeadPure/NEXORA palette',
+      },
+      {
         name: 'Minimsam / LeadPure / NEXORA Signature Dark',
         tokens: { bg: '#07080F', surface: '#171A23', accentCyan: '#02FEDC', accentIndigo: '#5A5CFF', accentMagenta: '#F502FD', text: '#F8FAFC' },
         context: 'Personal flagship SaaS, agency, and desktop utility products',
@@ -161,8 +166,8 @@ export const PERSONAL_DESIGN_PROFILE: PersonalDesignProfile = {
       },
     ],
     typography: [
-      { role: 'Display / Headings', families: ['Space Grotesk'], evidence: 'Minimsam layout.tsx & LeadPure-AI index.css (tight tracking -0.02em)' },
-      { role: 'Body / UI', families: ['Plus Jakarta Sans', 'Inter'], evidence: 'LeadPure-AI index.css (Plus Jakarta Sans), Minimsam & NEXORA (Inter)' },
+      { role: 'Display / Headings', families: ['Space Grotesk', 'Work Sans', 'Inter'], evidence: 'Minimsam & LeadPure-AI (Space Grotesk); Figma Starter Library (Inter 72/38px Bold, Work Sans 34px Bold)' },
+      { role: 'Body / UI', families: ['Plus Jakarta Sans', 'Inter'], evidence: 'LeadPure-AI (Plus Jakarta Sans), Minimsam, NEXORA & Figma Starter Library (Inter 14px/12px/11px)' },
       { role: 'Technical / Data', families: ['JetBrains Mono'], evidence: 'LeadPure-AI index.css' },
     ],
     layoutAndComposition: [

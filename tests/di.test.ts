@@ -116,3 +116,111 @@ test('End-to-end DI workflow: seed -> search -> orchestrate -> produce -> evalua
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('Figma ingestion avoids duplicates, preserves validated knowledge on failure, and supports semantic retrieval', async () => {
+  const { tmp, cfg } = createTempConfig();
+  const store = new KnowledgeStore(cfg);
+  const { FigmaConnector } = await import('../src/connectors/figma-connector.js');
+  const originalFetch = globalThis.fetch;
+
+  try {
+    // Mock Figma REST API for deterministic offline testing
+    let callMode: 'ok' | 'fail' = 'ok';
+    globalThis.fetch = (async (url: string | URL) => {
+      const u = String(url);
+      if (callMode === 'fail') {
+        return new Response('Forbidden', { status: 403 });
+      }
+      if (u.endsWith('/me')) {
+        return new Response(JSON.stringify({ id: 'u1', handle: 'Ossama Mehmood' }), { status: 200 });
+      }
+      if (u.includes('/projects/p1/files')) {
+        return new Response(JSON.stringify({ files: [{ key: 'mockKey123', name: 'Design System V2' }] }), { status: 200 });
+      }
+      if (u.endsWith('/projects')) {
+        return new Response(JSON.stringify({ projects: [{ id: 'p1', name: 'Core Systems' }] }), { status: 200 });
+      }
+      if (u.includes('/files/mockKey123/versions')) {
+        return new Response(JSON.stringify({ versions: [{ id: 'v1' }, { id: 'v2' }] }), { status: 200 });
+      }
+      if (u.includes('/files/mockKey123')) {
+        return new Response(
+          JSON.stringify({
+            name: 'Design System V2',
+            lastModified: '2026-10-10T00:00:00Z',
+            document: {
+              id: '0:0',
+              name: 'Doc',
+              type: 'DOCUMENT',
+              children: [
+                {
+                  id: '0:1',
+                  name: 'Tokens & Components',
+                  type: 'CANVAS',
+                  children: [
+                    {
+                      id: '1:1',
+                      name: 'Hero Frame',
+                      type: 'FRAME',
+                      layoutMode: 'VERTICAL',
+                      itemSpacing: 16,
+                      fills: [{ type: 'SOLID', color: { r: 0.35, g: 0.36, b: 1 } }],
+                      children: [
+                        {
+                          id: '1:2',
+                          name: 'Heading',
+                          type: 'TEXT',
+                          style: { fontFamily: 'Space Grotesk', fontSize: 48, fontWeight: 700 },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            components: { c1: { name: 'Button' } },
+            componentSets: { cs1: { name: 'ButtonSet' } },
+            styles: { s1: { name: 'Primary', styleType: 'FILL' } },
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response('{}', { status: 200 });
+    }) as typeof fetch;
+
+    const figmaCfg = { ...cfg, figmaAccessToken: 'mock-token' };
+    const figma = new FigmaConnector(figmaCfg);
+    const tracker = await figma.syncPortfolio();
+    assert.equal(tracker.files.length, 1);
+    assert.equal(tracker.files[0].status, 'pending');
+
+    // Resumable batch ingestion
+    const batch = await figma.ingestPendingBatch(store, 5);
+    assert.equal(batch.length, 1);
+    assert.equal(batch[0].status, 'knowledge_extracted');
+    assert.equal(batch[0].pagesCount, 1);
+
+    // Re-running batch should not duplicate or re-process already extracted files
+    const batch2 = await figma.ingestPendingBatch(store, 5);
+    assert.equal(batch2.length, 0);
+
+    // Transient failure must not overwrite validated knowledge_extracted status
+    callMode = 'fail';
+    const retryRes = await figma.ingestFile('mockKey123', store);
+    assert.equal(retryRes.record.status, 'knowledge_extracted');
+
+    // Semantic search retrieves Figma-derived knowledge
+    const hits = searchKnowledge(store, 'Space Grotesk Hero Frame Design System V2');
+    assert.ok(hits.some((h) => h.entry.id === 'figma-file-mockKey123'));
+
+    // Orchestrator uses retrieved personal/Figma knowledge to produce a design
+    const skills = new SkillDiscoveryEngine(cfg);
+    const orchestrator = new DIOrchestrator(store, skills);
+    const plan = orchestrator.plan({ title: 'Design System V2 Web Portal', description: 'Space Grotesk dark UI' });
+    assert.ok(plan.retrievedKnowledge.some((k) => k.entry.id === 'figma-file-mockKey123'));
+  } finally {
+    globalThis.fetch = originalFetch;
+    store.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

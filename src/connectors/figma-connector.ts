@@ -6,9 +6,6 @@ import type { KnowledgeStore } from '../knowledge/store.js';
 
 const FIGMA_API = 'https://api.figma.com/v1';
 
-/**
- * Verified account metadata from figma_figma:whoami MCP call.
- */
 const VERIFIED_ACCOUNT: FigmaPortfolioTracker['account'] = {
   userId: '705559113801682428',
   handle: 'Ossama Mehmood',
@@ -18,6 +15,36 @@ const VERIFIED_ACCOUNT: FigmaPortfolioTracker['account'] = {
     { id: '1558488704265693851', name: "Ossama's Starter team", role: 'admin', tier: 'starter' },
   ],
 };
+
+interface FigmaNode {
+  id: string;
+  name: string;
+  type: string;
+  children?: FigmaNode[];
+  layoutMode?: string;
+  itemSpacing?: number;
+  paddingLeft?: number;
+  paddingRight?: number;
+  paddingTop?: number;
+  paddingBottom?: number;
+  fills?: Array<{ type?: string; visible?: boolean; color?: { r: number; g: number; b: number; a?: number } }>;
+  style?: {
+    fontFamily?: string;
+    fontSize?: number;
+    fontWeight?: number;
+    letterSpacing?: number;
+    lineHeightPx?: number;
+  };
+  transitionNodeID?: string;
+  transitionDuration?: number;
+  transitionEasing?: string;
+  absoluteBoundingBox?: { width: number; height: number };
+}
+
+function rgbaToHex(c: { r: number; g: number; b: number }): string {
+  const toHex = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0').toUpperCase();
+  return `#${toHex(c.r)}${toHex(c.g)}${toHex(c.b)}`;
+}
 
 function computeCounts(files: FigmaFileRecord[]): Record<FigmaReviewStatus, number> {
   const counts: Record<FigmaReviewStatus, number> = {
@@ -33,6 +60,22 @@ function computeCounts(files: FigmaFileRecord[]): Record<FigmaReviewStatus, numb
     counts[f.status] = (counts[f.status] ?? 0) + 1;
   }
   return counts;
+}
+
+export interface DeepFigmaAnalysis {
+  fileKey: string;
+  name: string;
+  lastModified: string;
+  versionCount: number;
+  pages: Array<{ id: string; name: string; frameCount: number; sampleFrames: string[] }>;
+  colors: string[];
+  typography: Array<{ fontFamily: string; fontSize: number; fontWeight?: number }>;
+  autoLayoutCount: number;
+  spacingValues: number[];
+  componentsCount: number;
+  componentSetsCount: number;
+  prototypeTransitionsCount: number;
+  stylesCount: number;
 }
 
 export class FigmaConnector {
@@ -53,7 +96,7 @@ export class FigmaConnector {
       discoveryMode: this.config.figmaAccessToken ? 'rest_api' : 'mcp_only_blocked',
       blocker: this.config.figmaAccessToken
         ? undefined
-        : 'Account-wide file listing requires FIGMA_ACCESS_TOKEN (Personal Access Token with projects:read and file_content:read). The connected figma_figma MCP server only supports file-scoped tools when a fileKey is already known.',
+        : 'Account-wide file listing requires FIGMA_ACCESS_TOKEN in .env.',
       counts: computeCounts([]),
       files: [],
       lastSyncedAt: new Date().toISOString(),
@@ -68,40 +111,63 @@ export class FigmaConnector {
     fs.writeFileSync(this.trackerPath, JSON.stringify(tracker, null, 2), 'utf8');
   }
 
-  private async figmaFetch<T>(endpoint: string): Promise<T> {
+  private async figmaFetch<T>(endpoint: string, retries = 3): Promise<T> {
     if (!this.config.figmaAccessToken) {
-      throw new Error(
-        'FIGMA_ACCESS_TOKEN is not configured. Set it in .env to enable account-wide Figma REST API discovery.'
-      );
+      throw new Error('FIGMA_ACCESS_TOKEN is not configured.');
     }
-    const res = await fetch(`${FIGMA_API}${endpoint}`, {
-      headers: {
-        'X-Figma-Token': this.config.figmaAccessToken,
-      },
-    });
-    if (!res.ok) {
-      const body = await res.text();
-      throw new Error(`Figma API ${endpoint} failed (${res.status}): ${body}`);
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      const res = await fetch(`${FIGMA_API}${endpoint}`, {
+        headers: { 'X-Figma-Token': this.config.figmaAccessToken },
+      });
+      if (res.status === 429 && attempt < retries) {
+        const retryAfter = Number(res.headers.get('retry-after') || 2);
+        await new Promise((r) => setTimeout(r, Math.min(retryAfter, 10) * 1000));
+        continue;
+      }
+      if (!res.ok) {
+        const body = await res.text();
+        throw new Error(`Figma API ${endpoint} failed (${res.status}): ${body}`);
+      }
+      return (await res.json()) as T;
     }
-    return (await res.json()) as T;
+    throw new Error(`Figma API ${endpoint} exhausted retries.`);
+  }
+
+  private async discoverLibraryFileKeys(teamId: string): Promise<Set<string>> {
+    const keys = new Set<string>();
+    for (const ep of ['components', 'component_sets', 'styles'] as const) {
+      let after = '';
+      while (true) {
+        const query = `?page_size=100${after ? `&after=${encodeURIComponent(after)}` : ''}`;
+        const res = await this.figmaFetch<{ meta?: Record<string, unknown> }>(`/teams/${teamId}/${ep}${query}`);
+        const items = (res.meta?.[ep] as Array<{ file_key?: string }> | undefined) ?? [];
+        for (const item of items) {
+          if (item.file_key) keys.add(item.file_key);
+        }
+        const cursor = res.meta?.cursor as { after?: string } | undefined;
+        if (!cursor?.after || items.length === 0) break;
+        after = cursor.after;
+      }
+    }
+    return keys;
   }
 
   /**
-   * Discovers all projects and files across all known teams using the official Figma REST API.
-   * Preserves existing review statuses for already-known files.
+   * Discovers accessible projects/files across teams.
+   * Uses /teams/:id/projects when projects:read is granted, and falls back to
+   * /teams/:id/{components,component_sets,styles} when projects:read is restricted.
    */
   async syncPortfolio(): Promise<FigmaPortfolioTracker> {
     const tracker = this.loadTracker();
     if (!this.config.figmaAccessToken) {
       tracker.discoveryMode = 'mcp_only_blocked';
-      tracker.blocker =
-        'FIGMA_ACCESS_TOKEN missing. Set FIGMA_ACCESS_TOKEN in .env (with projects:read & file_content:read scopes) and run `di figma sync`.';
+      tracker.blocker = 'FIGMA_ACCESS_TOKEN missing.';
       this.saveTracker(tracker);
       return tracker;
     }
 
     tracker.discoveryMode = 'rest_api';
-    tracker.blocker = undefined;
+    const restrictions: string[] = [];
 
     const me = await this.figmaFetch<{ id: string; handle: string; email?: string }>('/me');
     tracker.account.userId = me.id;
@@ -109,7 +175,14 @@ export class FigmaConnector {
     if (me.email) tracker.account.email = me.email;
 
     const existingByKey = new Map(tracker.files.map((f) => [f.fileKey, f]));
-    const discoveredFiles: FigmaFileRecord[] = [];
+    const nextByKey = new Map<string, FigmaFileRecord>();
+
+    // Preserve any manually ingested real files
+    for (const prev of tracker.files) {
+      if (!prev.fileKey.startsWith('team-error-') && !prev.fileKey.startsWith('project-error-')) {
+        nextByKey.set(prev.fileKey, prev);
+      }
+    }
 
     for (const team of tracker.account.teams) {
       try {
@@ -124,7 +197,7 @@ export class FigmaConnector {
 
             for (const file of filesRes.files) {
               const prev = existingByKey.get(file.key);
-              discoveredFiles.push({
+              nextByKey.set(file.key, {
                 fileKey: file.key,
                 name: file.name,
                 teamId: team.id,
@@ -141,106 +214,221 @@ export class FigmaConnector {
               });
             }
           } catch (err) {
-            discoveredFiles.push({
-              fileKey: `project-error-${project.id}`,
-              name: `Project ${project.name} (Access Restricted)`,
-              teamId: team.id,
-              teamName: team.name,
-              projectId: project.id,
-              projectName: project.name,
-              status: 'access_restricted',
-              notes: err instanceof Error ? err.message : String(err),
-              updatedAt: new Date().toISOString(),
-            });
+            restrictions.push(`Project ${project.name}: ${err instanceof Error ? err.message : String(err)}`);
           }
         }
       } catch (err) {
-        // Record team-level restriction without crashing batch
-        discoveredFiles.push({
-          fileKey: `team-error-${team.id}`,
-          name: `Team ${team.name} (Access Restricted)`,
-          teamId: team.id,
-          teamName: team.name,
-          projectId: 'unknown',
-          projectName: 'unknown',
-          status: 'access_restricted',
-          notes: err instanceof Error ? err.message : String(err),
-          updatedAt: new Date().toISOString(),
-        });
+        const msg = err instanceof Error ? err.message : String(err);
+        restrictions.push(`Team ${team.name} (/projects): ${msg.includes('403') ? '403 Missing projects:read scope' : msg}`);
+
+        // Fallback: discover published library files via team_library_content:read
+        try {
+          const libKeys = await this.discoverLibraryFileKeys(team.id);
+          for (const fk of libKeys) {
+            const prev = existingByKey.get(fk);
+            nextByKey.set(fk, {
+              fileKey: fk,
+              name: prev?.name ?? `Library File (${fk})`,
+              teamId: team.id,
+              teamName: team.name,
+              projectId: prev?.projectId ?? 'team-library',
+              projectName: prev?.projectName ?? 'Published Team Library',
+              lastModified: prev?.lastModified,
+              status: prev?.status ?? 'pending',
+              pagesCount: prev?.pagesCount,
+              extractedTokensCount: prev?.extractedTokensCount,
+              notes: prev?.notes ?? 'Discovered via team_library_content:read fallback',
+              updatedAt: new Date().toISOString(),
+            });
+          }
+        } catch (libErr) {
+          restrictions.push(`Team ${team.name} (library fallback): ${libErr instanceof Error ? libErr.message : String(libErr)}`);
+        }
       }
     }
 
-    tracker.files = discoveredFiles;
+    tracker.blocker = restrictions.length > 0 ? restrictions.join(' | ') : undefined;
+    tracker.files = Array.from(nextByKey.values());
     this.saveTracker(tracker);
     return tracker;
   }
 
-  /**
-   * Ingests a specific Figma file by fileKey, extracts pages, styles, and design tokens,
-   * stores them in the private KnowledgeStore, and updates the tracker.
-   */
-  async ingestFile(fileKey: string, store: KnowledgeStore): Promise<FigmaFileRecord> {
-    const tracker = this.loadTracker();
-    const record = tracker.files.find((f) => f.fileKey === fileKey) ?? {
-      fileKey,
-      name: fileKey,
-      teamId: 'manual',
-      teamName: 'Manual',
-      projectId: 'manual',
-      projectName: 'Manual',
-      status: 'in_progress' as FigmaReviewStatus,
-      updatedAt: new Date().toISOString(),
+  private analyzeDocument(
+    fileKey: string,
+    doc: {
+      name: string;
+      lastModified: string;
+      document: FigmaNode;
+      components?: Record<string, unknown>;
+      componentSets?: Record<string, unknown>;
+      styles?: Record<string, { name: string; styleType: string }>;
+    },
+    versionCount: number
+  ): DeepFigmaAnalysis {
+    const pages = (doc.document.children ?? []).map((page) => {
+      const frames = (page.children ?? []).filter((c) => c.type === 'FRAME' || c.type === 'SECTION' || c.type === 'COMPONENT_SET');
+      return {
+        id: page.id,
+        name: page.name,
+        frameCount: frames.length,
+        sampleFrames: frames.slice(0, 12).map((f) => f.name),
+      };
+    });
+
+    const colorSet = new Set<string>();
+    const typoMap = new Map<string, { fontFamily: string; fontSize: number; fontWeight?: number }>();
+    const spacingSet = new Set<number>();
+    let autoLayoutCount = 0;
+    let prototypeTransitionsCount = 0;
+
+    const walk = (node: FigmaNode) => {
+      if (node.layoutMode && node.layoutMode !== 'NONE') {
+        autoLayoutCount++;
+        if (typeof node.itemSpacing === 'number' && node.itemSpacing > 0) spacingSet.add(Math.round(node.itemSpacing));
+      }
+      if (node.transitionNodeID) prototypeTransitionsCount++;
+      if (Array.isArray(node.fills)) {
+        for (const fill of node.fills) {
+          if (fill.type === 'SOLID' && fill.visible !== false && fill.color) {
+            colorSet.add(rgbaToHex(fill.color));
+          }
+        }
+      }
+      if (node.style?.fontFamily && node.style.fontSize) {
+        const key = `${node.style.fontFamily}:${Math.round(node.style.fontSize)}:${node.style.fontWeight ?? 400}`;
+        if (!typoMap.has(key)) {
+          typoMap.set(key, {
+            fontFamily: node.style.fontFamily,
+            fontSize: Math.round(node.style.fontSize),
+            fontWeight: node.style.fontWeight,
+          });
+        }
+      }
+      if (Array.isArray(node.children)) {
+        for (const child of node.children) walk(child);
+      }
     };
+
+    walk(doc.document);
+
+    return {
+      fileKey,
+      name: doc.name,
+      lastModified: doc.lastModified,
+      versionCount,
+      pages,
+      colors: Array.from(colorSet).slice(0, 30),
+      typography: Array.from(typoMap.values()).slice(0, 20),
+      autoLayoutCount,
+      spacingValues: Array.from(spacingSet).sort((a, b) => a - b).slice(0, 20),
+      componentsCount: Object.keys(doc.components ?? {}).length,
+      componentSetsCount: Object.keys(doc.componentSets ?? {}).length,
+      prototypeTransitionsCount,
+      stylesCount: Object.keys(doc.styles ?? {}).length,
+    };
+  }
+
+  /**
+   * Deeply ingests a Figma file by fileKey, preserving validated knowledge
+   * and avoiding overwriting a `knowledge_extracted` record if a later request fails.
+   */
+  async ingestFile(fileKey: string, store: KnowledgeStore): Promise<{ record: FigmaFileRecord; analysis?: DeepFigmaAnalysis }> {
+    const tracker = this.loadTracker();
+    const existing = tracker.files.find((f) => f.fileKey === fileKey);
+    const wasExtracted = existing?.status === 'knowledge_extracted';
+
+    const record: FigmaFileRecord = existing
+      ? { ...existing }
+      : {
+          fileKey,
+          name: fileKey,
+          teamId: 'manual',
+          teamName: 'Manual',
+          projectId: 'manual',
+          projectName: 'Manual',
+          status: 'in_progress',
+          updatedAt: new Date().toISOString(),
+        };
 
     record.status = 'in_progress';
     try {
       const doc = await this.figmaFetch<{
         name: string;
         lastModified: string;
-        document: { children?: Array<{ id: string; name: string; type: string; children?: unknown[] }> };
-        styles?: Record<string, { name: string; styleType: string; description?: string }>;
-      }>(`/files/${fileKey}?depth=2`);
+        document: FigmaNode;
+        components?: Record<string, unknown>;
+        componentSets?: Record<string, unknown>;
+        styles?: Record<string, { name: string; styleType: string }>;
+      }>(`/files/${fileKey}?depth=4`);
 
-      const pages = doc.document.children ?? [];
-      const styles = Object.values(doc.styles ?? {});
+      let versionCount = 0;
+      try {
+        const ver = await this.figmaFetch<{ versions?: unknown[] }>(`/files/${fileKey}/versions`);
+        versionCount = ver.versions?.length ?? 0;
+      } catch {
+        // Non-fatal if versions endpoint is unavailable
+      }
 
-      record.name = doc.name;
-      record.lastModified = doc.lastModified;
-      record.pagesCount = pages.length;
-      record.extractedTokensCount = styles.length;
+      const analysis = this.analyzeDocument(fileKey, doc, versionCount);
+      record.name = analysis.name;
+      record.lastModified = analysis.lastModified;
+      record.pagesCount = analysis.pages.length;
+      record.extractedTokensCount = analysis.colors.length + analysis.typography.length + analysis.stylesCount;
       record.status = 'knowledge_extracted';
+      record.notes = `Reviewed ${analysis.pages.length} pages, ${analysis.componentsCount} components, ${analysis.colors.length} colors, ${analysis.typography.length} type styles.`;
       record.updatedAt = new Date().toISOString();
 
+      const fontFamilies = Array.from(new Set(analysis.typography.map((t) => t.fontFamily)));
       store.upsert({
         id: `figma-file-${fileKey}`,
         domain: 'personal',
         category: 'figma_portfolio',
-        title: `Figma File: ${doc.name}`,
-        summary: `${pages.length} pages, ${styles.length} styles extracted from ${record.teamName}/${record.projectName}`,
-        content: JSON.stringify(
-          {
-            fileKey,
-            name: doc.name,
-            lastModified: doc.lastModified,
-            pages: pages.map((p) => ({ id: p.id, name: p.name, childCount: p.children?.length ?? 0 })),
-            styles: styles.slice(0, 100),
-          },
-          null,
-          2
-        ),
-        tags: ['figma', 'portfolio', record.teamName.toLowerCase(), ...styles.slice(0, 10).map((s) => s.styleType.toLowerCase())],
+        title: `Figma Portfolio File: ${analysis.name}`,
+        summary: `${analysis.pages.length} pages, ${analysis.componentsCount} components, ${analysis.stylesCount} styles, fonts: ${fontFamilies.join(', ') || 'none'}`,
+        content: JSON.stringify(analysis, null, 2),
+        tags: [
+          'figma',
+          'portfolio',
+          record.teamName.toLowerCase(),
+          ...fontFamilies.map((f) => f.toLowerCase().replace(/\s+/g, '-')),
+        ],
         source: { type: 'figma', ref: `https://www.figma.com/design/${fileKey}`, confidence: 'confirmed' },
       });
-    } catch (err) {
-      record.status = String(err).includes('403') ? 'access_restricted' : 'failed';
-      record.notes = err instanceof Error ? err.message : String(err);
-      record.updatedAt = new Date().toISOString();
-    }
 
-    const idx = tracker.files.findIndex((f) => f.fileKey === fileKey);
-    if (idx >= 0) tracker.files[idx] = record;
-    else tracker.files.push(record);
-    this.saveTracker(tracker);
-    return record;
+      const idx = tracker.files.findIndex((f) => f.fileKey === fileKey);
+      if (idx >= 0) tracker.files[idx] = record;
+      else tracker.files.push(record);
+      this.saveTracker(tracker);
+      return { record, analysis };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      // Do not overwrite previously validated knowledge status if transient failure occurs
+      record.status = wasExtracted ? 'knowledge_extracted' : msg.includes('403') ? 'access_restricted' : 'failed';
+      record.notes = msg;
+      record.updatedAt = new Date().toISOString();
+
+      const idx = tracker.files.findIndex((f) => f.fileKey === fileKey);
+      if (idx >= 0) tracker.files[idx] = record;
+      else tracker.files.push(record);
+      this.saveTracker(tracker);
+      return { record };
+    }
+  }
+
+  /**
+   * Resumable batch processor for pending or failed files.
+   */
+  async ingestPendingBatch(store: KnowledgeStore, batchSize = 5): Promise<FigmaFileRecord[]> {
+    const tracker = this.loadTracker();
+    const queue = tracker.files
+      .filter((f) => f.status === 'pending' || f.status === 'discovered' || f.status === 'failed')
+      .slice(0, batchSize);
+
+    const results: FigmaFileRecord[] = [];
+    for (const item of queue) {
+      const { record } = await this.ingestFile(item.fileKey, store);
+      results.push(record);
+    }
+    return results;
   }
 }

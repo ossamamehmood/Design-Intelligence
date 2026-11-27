@@ -107,9 +107,15 @@ Commands:
         console.log(JSON.stringify(tracker, null, 2));
         return;
       }
+      if (args[0] === 'ingest-all') {
+        const batchSize = Number(args[1] || 10);
+        const results = await figma.ingestPendingBatch(store, batchSize);
+        console.log(JSON.stringify({ processed: results.length, results }, null, 2));
+        return;
+      }
       if (args[0] === 'ingest' && args[1]) {
-        const record = await figma.ingestFile(args[1], store);
-        console.log(JSON.stringify(record, null, 2));
+        const res = await figma.ingestFile(args[1], store);
+        console.log(JSON.stringify(res, null, 2));
         return;
       }
     }
