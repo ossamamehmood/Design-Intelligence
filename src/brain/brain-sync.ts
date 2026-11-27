@@ -7,6 +7,7 @@ import { seedPersonalAndProjectKnowledge } from '../knowledge/seed-personal.js';
 import type { FigmaConnector } from '../connectors/figma-connector.js';
 import type { SkillDiscoveryEngine } from '../ingestion/skill-discovery.js';
 import { importExternalSkills } from '../ingestion/external-skills.js';
+import { importUupmCsvIntelligence } from '../ingestion/uupm-importer.js';
 import type { KnowledgeDomain } from '../types.js';
 
 export interface BrainSyncSummary {
@@ -41,7 +42,7 @@ export async function syncUnifiedBrain(params: {
 }): Promise<BrainSyncSummary> {
   const { config, store, skills, figma, syncFigmaOnline, syncExternalOnline } = params;
 
-  const globalAndTechnicalSeeded = seedGlobalKnowledge(store);
+  const globalAndTechnicalSeeded = seedGlobalKnowledge(store) + importUupmCsvIntelligence(config, store);
   const personalAndProjectSeeded = seedPersonalAndProjectKnowledge(config, store);
   const indexedSkills = skills.syncRegistry(store);
 

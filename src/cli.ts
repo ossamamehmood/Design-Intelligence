@@ -10,6 +10,7 @@ import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.
 import { produceDeliverable } from './production/scaffold-generator.js';
 import { executeWorkflow, type WorkflowKind } from './production/multi-discipline.js';
 import { evaluateDeliverable } from './evaluation/evaluator.js';
+import { renderInHeadlessBrowser } from './evaluation/browser-renderer.js';
 
 function bootstrap() {
   const config = loadConfig();
@@ -176,12 +177,14 @@ Commands:
         css: out.css,
         colorPairs: out.colorPairs,
       });
+      const render = args.includes('--no-render') ? undefined : renderInHeadlessBrowser(out.htmlPath);
       console.log(JSON.stringify({
         taskId: plan.taskId,
         workflow: kind,
         outputDir: out.outputDir,
         files: [out.htmlPath, out.tokensJsonPath, out.tokensCssPath, out.svgPath, ...out.extraFiles],
         evaluation: { passed: evaluation.passed, overallScore: evaluation.overallScore },
+        browserRender: render,
       }, null, 2));
       return;
     }

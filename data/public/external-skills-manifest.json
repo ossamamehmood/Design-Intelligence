@@ -54,5 +54,47 @@
     "license": "MIT",
     "status": "integrated",
     "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\Leonxlnx-taste-skill\\taste-skill\\SKILL.md"
+  },
+  {
+    "id": "gsap-core",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-core/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-core\\SKILL.md"
+  },
+  {
+    "id": "gsap-scrolltrigger",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-scrolltrigger/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-scrolltrigger\\SKILL.md"
+  },
+  {
+    "id": "gsap-timeline",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-timeline/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-timeline\\SKILL.md"
+  },
+  {
+    "id": "gsap-performance",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-performance/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-performance\\SKILL.md"
+  },
+  {
+    "id": "gsap-react",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-react/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-react\\SKILL.md"
+  },
+  {
+    "id": "gsap-plugins",
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-plugins/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-plugins\\SKILL.md"
   }
 ]

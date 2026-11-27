@@ -24,6 +24,12 @@ export const VETTED_EXTERNAL_SKILLS: ExternalSkillSpec[] = [
   { id: 'better-layout', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-layout/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
   { id: 'better-writing', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-writing/SKILL.md', license: 'MIT', category: 'graphic_brand' },
   { id: 'taste-skill', owner: 'Leonxlnx', repo: 'taste-skill', branch: 'main', skillPath: 'skills/taste-skill/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
+  { id: 'gsap-core', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-core/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'gsap-scrolltrigger', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-scrolltrigger/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'gsap-timeline', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-timeline/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'gsap-performance', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-performance/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'gsap-react', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-react/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'gsap-plugins', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-plugins/SKILL.md', license: 'MIT', category: 'motion_3d' },
 ];
 
 export interface ExternalImportRecord {

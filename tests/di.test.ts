@@ -338,6 +338,17 @@ test('Anti-AI-Slop detector and all 10 multi-discipline workflows pass evaluatio
       assert.equal(report.passed, true, `${wf} failed evaluation`);
       assert.ok(report.overallScore >= 90, `${wf} score ${report.overallScore} < 90`);
     }
+
+    // Real headless browser render & screenshot verification
+    const { renderInHeadlessBrowser } = await import('../src/evaluation/browser-renderer.js');
+    const samplePlan = orchestrator.plan({ title: 'Browser QA Test', description: 'Verify live Edge/Chrome DOM & screenshot' });
+    const sampleOut = executeWorkflow(cfg, samplePlan, 'motion-interactive');
+    const renderRes = renderInHeadlessBrowser(sampleOut.htmlPath);
+    if (renderRes.browserUsed) {
+      assert.equal(renderRes.rendered, true);
+      assert.equal(renderRes.domVerified, true);
+      assert.ok(renderRes.screenshotPath && fs.existsSync(renderRes.screenshotPath));
+    }
   } finally {
     store.close();
     fs.rmSync(tmp, { recursive: true, force: true });
