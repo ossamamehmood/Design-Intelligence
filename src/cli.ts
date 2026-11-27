@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+import { loadConfig } from './config.js';
+import { KnowledgeStore } from './knowledge/store.js';
+import { seedGlobalKnowledge } from './knowledge/seed-global.js';
+import { seedPersonalAndProjectKnowledge } from './knowledge/seed-personal.js';
+import { searchKnowledge } from './knowledge/search.js';
+import { recordValidatedLearning } from './knowledge/learning-loop.js';
+import { FigmaConnector } from './connectors/figma-connector.js';
+import { SkillDiscoveryEngine } from './ingestion/skill-discovery.js';
+import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.js';
+import { produceDeliverable } from './production/scaffold-generator.js';
+import { evaluateDeliverable } from './evaluation/evaluator.js';
+
+function bootstrap() {
+  const config = loadConfig();
+  const store = new KnowledgeStore(config);
+  const figma = new FigmaConnector(config);
+  const skills = new SkillDiscoveryEngine(config);
+  const orchestrator = new DIOrchestrator(store, skills);
+  return { config, store, figma, skills, orchestrator };
+}
+
+async function main() {
+  const [, , cmd, ...args] = process.argv;
+  const { config, store, figma, skills, orchestrator } = bootstrap();
+
+  try {
+    if (!cmd || cmd === 'help' || cmd === '--help') {
+      console.log(`DESIGN INTELLIGENCE (DI) CLI
+
+Commands:
+  init                    Seed global + personal/project knowledge, sync skills, init Figma tracker
+  status                  Show knowledge base stats, Figma tracker status, specialists, and skills count
+  search <query>          Semantic search across knowledge base
+  skills sync             Scan and index Antigravity skills from DI_SKILLS_DIR
+  figma sync              Discover Figma portfolio via REST API (requires FIGMA_ACCESS_TOKEN)
+  figma ingest <fileKey>  Ingest a specific Figma file by key
+  plan "<title>" "<desc>" Run multi-agent orchestration plan for a design brief
+  produce "<title>" "<desc>" Produce deliverable, evaluate WCAG/UX/technical quality, and record learning
+  evaluate <htmlPath>     Run quality & accessibility evaluation on an HTML file
+`);
+      return;
+    }
+
+    if (cmd === 'init') {
+      const globalCount = seedGlobalKnowledge(store);
+      const personalCount = seedPersonalAndProjectKnowledge(config, store);
+      const indexedSkills = skills.syncRegistry();
+      const tracker = figma.loadTracker();
+      console.log(JSON.stringify({
+        initialized: true,
+        globalEntriesSeeded: globalCount,
+        personalAndProjectEntriesSeeded: personalCount,
+        skillsIndexed: indexedSkills.length,
+        activeDesignSkills: indexedSkills.filter((s) => s.integrationStatus === 'active').length,
+        figmaDiscoveryMode: tracker.discoveryMode,
+        figmaBlocker: tracker.blocker ?? null,
+      }, null, 2));
+      return;
+    }
+
+    if (cmd === 'status') {
+      const tracker = figma.loadTracker();
+      const reg = skills.loadRegistry();
+      console.log(JSON.stringify({
+        knowledgeStats: store.stats(),
+        specialistsCount: listAllSpecialists().length,
+        skillsIndexed: reg.length,
+        activeDesignSkills: reg.filter((s) => s.integrationStatus === 'active').length,
+        figma: {
+          account: tracker.account.handle,
+          teams: tracker.account.teams.map((t) => t.name),
+          discoveryMode: tracker.discoveryMode,
+          counts: tracker.counts,
+          blocker: tracker.blocker ?? null,
+        },
+      }, null, 2));
+      return;
+    }
+
+    if (cmd === 'search') {
+      const query = args.join(' ');
+      const results = searchKnowledge(store, query, { limit: 6 });
+      console.log(JSON.stringify(results.map((r) => ({
+        id: r.entry.id,
+        domain: r.entry.domain,
+        title: r.entry.title,
+        score: r.score,
+        matchedTerms: r.matchedTerms,
+        summary: r.entry.summary,
+      })), null, 2));
+      return;
+    }
+
+    if (cmd === 'skills' && args[0] === 'sync') {
+      const reg = skills.syncRegistry();
+      console.log(JSON.stringify({
+        total: reg.length,
+        activeDesignSkills: reg.filter((s) => s.integrationStatus === 'active').length,
+      }, null, 2));
+      return;
+    }
+
+    if (cmd === 'figma') {
+      if (args[0] === 'sync') {
+        const tracker = await figma.syncPortfolio();
+        console.log(JSON.stringify(tracker, null, 2));
+        return;
+      }
+      if (args[0] === 'ingest' && args[1]) {
+        const record = await figma.ingestFile(args[1], store);
+        console.log(JSON.stringify(record, null, 2));
+        return;
+      }
+    }
+
+    if (cmd === 'plan' || cmd === 'produce') {
+      const title = args[0] || 'Design Intelligence Task';
+      const description = args[1] || title;
+      const plan = orchestrator.plan({ title, description });
+      if (cmd === 'plan') {
+        console.log(JSON.stringify({
+          taskId: plan.taskId,
+          creativeDirection: plan.creativeDirection,
+          selectedSpecialists: plan.selectedSpecialists.map((s) => s.name),
+          matchedSkills: plan.matchedSkills.map((s) => s.name),
+          retrievedKnowledge: plan.retrievedKnowledge.map((k) => ({ title: k.entry.title, score: k.score })),
+          steps: plan.steps,
+        }, null, 2));
+        return;
+      }
+
+      const produced = produceDeliverable(config, plan);
+      const evaluation = evaluateDeliverable({
+        target: produced.htmlPath,
+        html: produced.html,
+        css: produced.css,
+        colorPairs: produced.colorPairs,
+      });
+      const learning = recordValidatedLearning(store, {
+        taskId: plan.taskId,
+        title: plan.brief.title,
+        outcome: evaluation.passed ? 'success' : 'needs_improvement',
+        evaluation,
+        decisions: [
+          {
+            decision: `Style: ${plan.creativeDirection.recommendedStyle}`,
+            worked: evaluation.passed,
+            notes: `Overall score ${evaluation.overallScore}/100`,
+          },
+        ],
+      });
+
+      console.log(JSON.stringify({
+        taskId: plan.taskId,
+        outputDir: produced.outputDir,
+        files: [produced.htmlPath, produced.tokensJsonPath, produced.tokensCssPath, produced.svgPath],
+        evaluation: {
+          passed: evaluation.passed,
+          overallScore: evaluation.overallScore,
+          contrastChecks: evaluation.categories.accessibility.contrastChecks,
+        },
+        learningRecorded: learning.id,
+      }, null, 2));
+      return;
+    }
+
+    if (cmd === 'evaluate' && args[0]) {
+      const report = evaluateDeliverable({ target: args[0] });
+      console.log(JSON.stringify(report, null, 2));
+      return;
+    }
+
+    console.error(`Unknown command: ${cmd}`);
+    process.exitCode = 1;
+  } finally {
+    store.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

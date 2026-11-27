@@ -1,0 +1,24 @@
+# Dependencies & build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Private personal/client knowledge & databases (never commit to public repo)
+data/private/
+data/clients/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Logs & temporary artifacts
+logs/
+tmp/
+.cache/
+output/
+screenshots/
