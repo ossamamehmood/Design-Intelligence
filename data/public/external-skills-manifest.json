@@ -1,0 +1,58 @@
+[
+  {
+    "id": "better-ui",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-ui/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-ui\\SKILL.md"
+  },
+  {
+    "id": "better-typography",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-typography/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-typography\\SKILL.md"
+  },
+  {
+    "id": "better-colors",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-colors/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-colors\\SKILL.md"
+  },
+  {
+    "id": "better-motion",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-motion/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-motion\\SKILL.md"
+  },
+  {
+    "id": "better-accessibility",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-accessibility/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-accessibility\\SKILL.md"
+  },
+  {
+    "id": "better-layout",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-layout/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-layout\\SKILL.md"
+  },
+  {
+    "id": "better-writing",
+    "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-writing/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-writing\\SKILL.md"
+  },
+  {
+    "id": "taste-skill",
+    "source": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\Leonxlnx-taste-skill\\taste-skill\\SKILL.md"
+  }
+]

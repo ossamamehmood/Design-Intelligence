@@ -32,6 +32,16 @@ function createSchema(db: DatabaseSync): void {
       content TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS knowledge_edges (
+      source_id TEXT NOT NULL,
+      relation TEXT NOT NULL,
+      target_id TEXT NOT NULL,
+      weight REAL NOT NULL DEFAULT 1.0,
+      PRIMARY KEY (source_id, relation, target_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_edges_source ON knowledge_edges(source_id);
+    CREATE INDEX IF NOT EXISTS idx_edges_target ON knowledge_edges(target_id);
   `);
 }
 
@@ -194,6 +204,23 @@ export class KnowledgeStore {
       counts[entry.domain] = (counts[entry.domain] || 0) + 1;
     }
     return counts;
+  }
+
+  addEdge(sourceId: string, relation: string, targetId: string, weight = 1.0): void {
+    this.publicDb
+      .prepare('INSERT OR REPLACE INTO knowledge_edges (source_id, relation, target_id, weight) VALUES (?, ?, ?, ?)')
+      .run(sourceId, relation, targetId, weight);
+  }
+
+  getNeighbors(nodeId: string): Array<{ sourceId: string; relation: string; targetId: string; weight: number }> {
+    return this.publicDb
+      .prepare('SELECT source_id as sourceId, relation, target_id as targetId, weight FROM knowledge_edges WHERE source_id = ? OR target_id = ?')
+      .all(nodeId, nodeId) as Array<{ sourceId: string; relation: string; targetId: string; weight: number }>;
+  }
+
+  edgeCount(): number {
+    const row = this.publicDb.prepare('SELECT COUNT(*) as cnt FROM knowledge_edges').get() as { cnt: number };
+    return row.cnt;
   }
 
   close(): void {

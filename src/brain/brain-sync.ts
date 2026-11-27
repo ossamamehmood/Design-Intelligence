@@ -6,6 +6,7 @@ import { seedGlobalKnowledge } from '../knowledge/seed-global.js';
 import { seedPersonalAndProjectKnowledge } from '../knowledge/seed-personal.js';
 import type { FigmaConnector } from '../connectors/figma-connector.js';
 import type { SkillDiscoveryEngine } from '../ingestion/skill-discovery.js';
+import { importExternalSkills } from '../ingestion/external-skills.js';
 import type { KnowledgeDomain } from '../types.js';
 
 export interface BrainSyncSummary {
@@ -15,6 +16,8 @@ export interface BrainSyncSummary {
   skillsTotal: number;
   skillsIngestedToBrain: number;
   skillsSecurityReviewNeeded: number;
+  externalSkillsIntegrated: number;
+  graphEdgesCount: number;
   figmaDiscoveryMode: string;
   figmaFilesExtracted: number;
   figmaBlocker: string | null;
@@ -34,12 +37,27 @@ export async function syncUnifiedBrain(params: {
   skills: SkillDiscoveryEngine;
   figma: FigmaConnector;
   syncFigmaOnline?: boolean;
+  syncExternalOnline?: boolean;
 }): Promise<BrainSyncSummary> {
-  const { config, store, skills, figma, syncFigmaOnline } = params;
+  const { config, store, skills, figma, syncFigmaOnline, syncExternalOnline } = params;
 
   const globalAndTechnicalSeeded = seedGlobalKnowledge(store);
   const personalAndProjectSeeded = seedPersonalAndProjectKnowledge(config, store);
   const indexedSkills = skills.syncRegistry(store);
+
+  let externalSkillsIntegrated = 0;
+  if (syncExternalOnline) {
+    const ext = await importExternalSkills(config, store);
+    externalSkillsIntegrated = ext.filter((r) => r.status === 'integrated').length;
+  }
+
+  // Build Knowledge Graph relationships connecting personal, projects, and skills
+  store.addEdge('personal-profile-core', 'derived_from', 'proj-minimsam', 1.0);
+  store.addEdge('personal-profile-core', 'derived_from', 'proj-leadpure', 1.0);
+  store.addEdge('personal-profile-core', 'derived_from', 'proj-nexora', 1.0);
+  if (store.getById('figma-file-g4oG7218x0sE41QHFmqwyx')) {
+    store.addEdge('personal-profile-core', 'derived_from', 'figma-file-g4oG7218x0sE41QHFmqwyx', 1.0);
+  }
 
   if (syncFigmaOnline && config.figmaAccessToken) {
     await figma.syncPortfolio();
@@ -57,6 +75,8 @@ export async function syncUnifiedBrain(params: {
     skillsTotal: indexedSkills.length,
     skillsIngestedToBrain: indexedSkills.filter((s) => s.integrationStatus === 'active').length,
     skillsSecurityReviewNeeded: indexedSkills.filter((s) => s.securityStatus === 'review_needed').length,
+    externalSkillsIntegrated,
+    graphEdgesCount: store.edgeCount(),
     figmaDiscoveryMode: tracker.discoveryMode,
     figmaFilesExtracted: tracker.counts.knowledge_extracted ?? 0,
     figmaBlocker: tracker.blocker ?? null,

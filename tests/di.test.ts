@@ -291,3 +291,55 @@ description: UI helper with suspicious script
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('Anti-AI-Slop detector and all 10 multi-discipline workflows pass evaluation', async () => {
+  const { auditAntiSlop } = await import('../src/evaluation/anti-slop.js');
+  const { executeWorkflow } = await import('../src/production/multi-discipline.js');
+
+  const bad = auditAntiSlop('Let us delve into a seamless experience that will elevate your brand.');
+  assert.equal(bad.clean, false);
+  assert.ok(bad.penaltyPoints >= 20);
+
+  const good = auditAntiSlop('A precision fintech dashboard with 44px touch targets and WCAG AA contrast.');
+  assert.equal(good.clean, true);
+
+  const { tmp, cfg } = createTempConfig();
+  const store = new KnowledgeStore(cfg);
+  try {
+    seedGlobalKnowledge(store);
+    seedPersonalAndProjectKnowledge(cfg, store);
+    const orchestrator = new DIOrchestrator(store, new SkillDiscoveryEngine(cfg));
+
+    const workflows = [
+      'brand-identity',
+      'saas-product',
+      'responsive-web',
+      'design-system',
+      'ux-research',
+      'social-campaign',
+      'motion-interactive',
+      'frontend-components',
+      'accessibility-audit',
+      'client-deliverable',
+    ] as const;
+
+    for (const wf of workflows) {
+      const plan = orchestrator.plan({
+        title: `Test ${wf}`,
+        description: `Precision ${wf} deliverable with high contrast and clear hierarchy`,
+      });
+      const out = executeWorkflow(cfg, plan, wf);
+      const report = evaluateDeliverable({
+        target: out.htmlPath,
+        html: out.html,
+        css: out.css,
+        colorPairs: out.colorPairs,
+      });
+      assert.equal(report.passed, true, `${wf} failed evaluation`);
+      assert.ok(report.overallScore >= 90, `${wf} score ${report.overallScore} < 90`);
+    }
+  } finally {
+    store.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

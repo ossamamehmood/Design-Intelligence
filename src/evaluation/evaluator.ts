@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import type { ContrastCheckResult, EvaluationReport } from '../types.js';
 import { evaluateContrastPair } from './contrast.js';
+import { auditAntiSlop } from './anti-slop.js';
 
 export interface EvaluationInput {
   target: string;
@@ -97,9 +98,19 @@ export function evaluateDeliverable(input: EvaluationInput): EvaluationReport {
     }
   }
 
-  // 4. Visual & UX/HCI
+  // 4. Visual, UX/HCI & Anti-AI-Slop
   let visualScore = 95;
   let uxScore = 95;
+  const slop = auditAntiSlop(html);
+  if (!slop.clean) {
+    uxScore -= slop.penaltyPoints;
+    for (const f of slop.findings) {
+      uxFindings.push(`FAIL Anti-Slop: ${f}`);
+      recommendations.push(`Replace generic AI-slop copy: ${f}`);
+    }
+  } else {
+    uxFindings.push('PASS: Zero AI-slop clichés or placeholder text detected.');
+  }
   if (html && !/clamp\(|@media|grid-template|flex/i.test(combined)) {
     visualScore -= 15;
     visualFindings.push('No responsive grid/flex or fluid typography rules detected.');

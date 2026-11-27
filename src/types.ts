@@ -120,6 +120,25 @@ export interface PersonalDesignProfile {
   evolutionNotes: string[];
 }
 
+export type CapabilityLifecycleStatus =
+  | 'discovered'
+  | 'downloaded'
+  | 'inspected'
+  | 'security_reviewed'
+  | 'parsed'
+  | 'knowledge_extracted'
+  | 'integrated'
+  | 'executable'
+  | 'tested'
+  | 'rejected';
+
+export interface KnowledgeEdge {
+  sourceId: string;
+  relation: 'uses_skill' | 'derived_from' | 'supports_discipline' | 'evaluated_by' | 'related_to';
+  targetId: string;
+  weight: number;
+}
+
 export interface SkillRecord {
   name: string;
   description: string;
@@ -136,6 +155,9 @@ export interface SkillRecord {
   securityFindings?: string[];
   hasScripts?: boolean;
   integrationStatus: 'indexed' | 'active' | 'deprecated';
+  lifecycleStatus?: CapabilityLifecycleStatus;
+  sourceRepo?: string;
+  license?: string;
 }
 
 export interface SpecialistAgent {

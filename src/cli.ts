@@ -8,6 +8,7 @@ import { FigmaConnector } from './connectors/figma-connector.js';
 import { SkillDiscoveryEngine } from './ingestion/skill-discovery.js';
 import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.js';
 import { produceDeliverable } from './production/scaffold-generator.js';
+import { executeWorkflow, type WorkflowKind } from './production/multi-discipline.js';
 import { evaluateDeliverable } from './evaluation/evaluator.js';
 
 function bootstrap() {
@@ -43,7 +44,8 @@ Commands:
 
     if (cmd === 'init' || (cmd === 'brain' && args[0] === 'sync')) {
       const syncFigmaOnline = args.includes('--online');
-      const summary = await syncUnifiedBrain({ config, store, skills, figma, syncFigmaOnline });
+      const syncExternalOnline = args.includes('--external');
+      const summary = await syncUnifiedBrain({ config, store, skills, figma, syncFigmaOnline, syncExternalOnline });
       console.log(JSON.stringify(summary, null, 2));
       return;
     }
@@ -158,6 +160,28 @@ Commands:
           contrastChecks: evaluation.categories.accessibility.contrastChecks,
         },
         learningRecorded: learning.id,
+      }, null, 2));
+      return;
+    }
+
+    if (cmd === 'workflow' && args[0]) {
+      const kind = args[0] as WorkflowKind;
+      const title = args[1] || `DI ${kind}`;
+      const description = args[2] || `Professional ${kind} deliverable`;
+      const plan = orchestrator.plan({ title, description });
+      const out = executeWorkflow(config, plan, kind);
+      const evaluation = evaluateDeliverable({
+        target: out.htmlPath,
+        html: out.html,
+        css: out.css,
+        colorPairs: out.colorPairs,
+      });
+      console.log(JSON.stringify({
+        taskId: plan.taskId,
+        workflow: kind,
+        outputDir: out.outputDir,
+        files: [out.htmlPath, out.tokensJsonPath, out.tokensCssPath, out.svgPath, ...out.extraFiles],
+        evaluation: { passed: evaluation.passed, overallScore: evaluation.overallScore },
       }, null, 2));
       return;
     }
