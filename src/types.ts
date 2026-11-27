@@ -133,6 +133,8 @@ export interface SkillRecord {
     | 'research_strategy'
     | 'other';
   securityStatus: 'clean' | 'review_needed';
+  securityFindings?: string[];
+  hasScripts?: boolean;
   integrationStatus: 'indexed' | 'active' | 'deprecated';
 }
 
@@ -169,6 +171,7 @@ export interface OrchestrationPlan {
   brief: TaskBrief;
   selectedSpecialists: SpecialistAgent[];
   matchedSkills: SkillRecord[];
+  appliedSkillRules: Array<{ skill: string; rules: string[] }>;
   retrievedKnowledge: SearchResult[];
   creativeDirection: {
     recommendedStyle: string;

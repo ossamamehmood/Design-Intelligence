@@ -1,17 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { DIConfig } from '../config.js';
+import type { KnowledgeStore } from '../knowledge/store.js';
 import type { SkillRecord } from '../types.js';
 
-function parseFrontmatter(content: string): { name?: string; description?: string } {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return {};
+function parseFrontmatter(content: string): { name?: string; description?: string; body: string } {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return { body: content };
   const block = match[1];
+  const body = match[2] ?? '';
   const nameMatch = block.match(/^name:\s*(.+)$/m);
   const descMatch = block.match(/^description:\s*(.+)$/m);
   return {
     name: nameMatch?.[1]?.trim().replace(/^['"]|['"]$/g, ''),
     description: descMatch?.[1]?.trim().replace(/^['"]|['"]$/g, ''),
+    body,
   };
 }
 
@@ -38,6 +41,69 @@ function classifySkill(name: string, description: string): SkillRecord['category
   return 'other';
 }
 
+const SUSPICIOUS_PATTERNS: Array<{ label: string; regex: RegExp }> = [
+  { label: 'Remote shell pipe (curl/wget | sh/bash)', regex: /\b(curl|wget)\b[^\n|]*\|\s*(sh|bash|zsh)\b/i },
+  { label: 'PowerShell Invoke-Expression (IEX)', regex: /\b(Invoke-Expression|iex)\b/i },
+  { label: 'Dynamic eval/Function execution', regex: /\b(eval\(|new Function\()/ },
+  { label: 'Base64 decode to shell', regex: /base64\s+(-d|--decode)[^\n]*\|\s*(sh|bash)/i },
+];
+
+export function auditSkillSecurity(skillDir: string, skillMdContent: string): {
+  status: 'clean' | 'review_needed';
+  findings: string[];
+  hasScripts: boolean;
+} {
+  const findings: string[] = [];
+  const scriptsDir = path.join(skillDir, 'scripts');
+  const hasScripts = fs.existsSync(scriptsDir);
+
+  const checkText = (label: string, text: string) => {
+    for (const p of SUSPICIOUS_PATTERNS) {
+      if (p.regex.test(text)) {
+        findings.push(`${label}: ${p.label}`);
+      }
+    }
+  };
+
+  checkText('SKILL.md', skillMdContent);
+
+  if (hasScripts) {
+    try {
+      const files = fs.readdirSync(scriptsDir, { withFileTypes: true });
+      for (const f of files) {
+        if (!f.isFile()) continue;
+        const fp = path.join(scriptsDir, f.name);
+        const content = fs.readFileSync(fp, 'utf8').slice(0, 65536);
+        checkText(`scripts/${f.name}`, content);
+      }
+    } catch {
+      findings.push('scripts/: Unable to read scripts directory');
+    }
+  }
+
+  return {
+    status: findings.length > 0 ? 'review_needed' : 'clean',
+    findings,
+    hasScripts,
+  };
+}
+
+export function extractActionableRules(body: string, maxRules = 8): string[] {
+  const lines = body.split(/\r?\n/);
+  const rules: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+      const clean = trimmed.replace(/^[-*\d.]+\s+/, '').replace(/\*\*/g, '').trim();
+      if (clean.length >= 12 && clean.length <= 220) {
+        rules.push(clean);
+        if (rules.length >= maxRules) break;
+      }
+    }
+  }
+  return rules;
+}
+
 export class SkillDiscoveryEngine {
   private config: DIConfig;
   private registryPath: string;
@@ -48,10 +114,11 @@ export class SkillDiscoveryEngine {
   }
 
   /**
-   * Scans the local Antigravity skills directory, parses SKILL.md metadata,
-   * classifies design/engineering relevance, and persists the registry.
+   * Scans the local Antigravity skills directory, parses full SKILL.md bodies,
+   * runs security audits on SKILL.md + scripts/, classifies skills,
+   * and optionally ingests all active design/engineering skills into KnowledgeStore.
    */
-  syncRegistry(): SkillRecord[] {
+  syncRegistry(store?: KnowledgeStore): SkillRecord[] {
     const records: SkillRecord[] = [];
     if (!fs.existsSync(this.config.skillsDir)) {
       return records;
@@ -60,24 +127,57 @@ export class SkillDiscoveryEngine {
     const dirs = fs.readdirSync(this.config.skillsDir, { withFileTypes: true });
     for (const dir of dirs) {
       if (!dir.isDirectory()) continue;
-      const skillMd = path.join(this.config.skillsDir, dir.name, 'SKILL.md');
+      const skillDir = path.join(this.config.skillsDir, dir.name);
+      const skillMd = path.join(skillDir, 'SKILL.md');
       if (!fs.existsSync(skillMd)) continue;
 
       try {
-        const raw = fs.readFileSync(skillMd, 'utf8').slice(0, 4096);
+        const raw = fs.readFileSync(skillMd, 'utf8');
         const fm = parseFrontmatter(raw);
         const name = fm.name || dir.name;
         const description = fm.description || '';
         const category = classifySkill(name, description);
+        const audit = auditSkillSecurity(skillDir, raw);
+        const integrationStatus: SkillRecord['integrationStatus'] = category === 'other' ? 'indexed' : 'active';
 
-        records.push({
+        const record: SkillRecord = {
           name,
           description,
           path: skillMd,
           category,
-          securityStatus: 'clean',
-          integrationStatus: category === 'other' ? 'indexed' : 'active',
-        });
+          securityStatus: audit.status,
+          securityFindings: audit.findings.length > 0 ? audit.findings : undefined,
+          hasScripts: audit.hasScripts,
+          integrationStatus,
+        };
+        records.push(record);
+
+        if (store && integrationStatus === 'active') {
+          const rules = extractActionableRules(fm.body, 10);
+          const trimmedBody = fm.body.trim().slice(0, 6000);
+          store.upsert({
+            id: `skill-${name}`,
+            domain: 'technical',
+            category: `skill_${category}`,
+            title: `Skill: ${name}`,
+            summary: description || `Active ${category} skill (${audit.status})`,
+            content: [
+              `Skill: ${name}`,
+              `Category: ${category}`,
+              `Security Status: ${audit.status}`,
+              rules.length > 0 ? `\nKey Rules:\n${rules.map((r) => `- ${r}`).join('\n')}` : '',
+              `\nDocumentation:\n${trimmedBody}`,
+            ]
+              .filter(Boolean)
+              .join('\n'),
+            tags: ['skill', category, name.toLowerCase(), audit.status],
+            source: {
+              type: 'skill',
+              ref: skillMd,
+              confidence: audit.status === 'clean' ? 'confirmed' : 'experimental',
+            },
+          });
+        }
       } catch {
         // Skip unreadable skill files
       }

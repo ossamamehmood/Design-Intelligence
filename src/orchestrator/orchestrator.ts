@@ -111,16 +111,31 @@ export class DIOrchestrator {
 
   plan(brief: TaskBrief): OrchestrationPlan {
     const query = `${brief.title} ${brief.description} ${brief.platform ?? ''} ${brief.brandTone ?? ''}`;
-    const retrievedKnowledge = searchKnowledge(this.store, query, { limit: 6, excludeClient: true });
+    const retrievedKnowledge = searchKnowledge(this.store, query, { limit: 8, excludeClient: true });
     const matchedSkills = this.skillEngine.findRelevantSkills(query, 8);
     const selectedSpecialists = selectSpecialistsForBrief(brief);
     const creativeDirection = chooseCreativeDirection(brief);
+
+    const appliedSkillRules: Array<{ skill: string; rules: string[] }> = [];
+    for (const s of matchedSkills.filter((sk) => sk.securityStatus === 'clean').slice(0, 4)) {
+      const entry = this.store.getById(`skill-${s.name}`);
+      if (!entry) continue;
+      const rules = entry.content
+        .split(/\r?\n/)
+        .filter((l) => l.startsWith('- '))
+        .map((l) => l.slice(2).trim())
+        .slice(0, 4);
+      if (rules.length > 0) {
+        appliedSkillRules.push({ skill: s.name, rules });
+      }
+    }
 
     return {
       taskId: `di-${crypto.randomBytes(4).toString('hex')}`,
       brief,
       selectedSpecialists,
       matchedSkills,
+      appliedSkillRules,
       retrievedKnowledge,
       creativeDirection,
       steps: [

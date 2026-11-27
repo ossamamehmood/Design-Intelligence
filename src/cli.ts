@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 import { loadConfig } from './config.js';
 import { KnowledgeStore } from './knowledge/store.js';
-import { seedGlobalKnowledge } from './knowledge/seed-global.js';
-import { seedPersonalAndProjectKnowledge } from './knowledge/seed-personal.js';
 import { searchKnowledge } from './knowledge/search.js';
 import { recordValidatedLearning } from './knowledge/learning-loop.js';
+import { syncUnifiedBrain } from './brain/brain-sync.js';
 import { FigmaConnector } from './connectors/figma-connector.js';
 import { SkillDiscoveryEngine } from './ingestion/skill-discovery.js';
 import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.js';
@@ -42,20 +41,10 @@ Commands:
       return;
     }
 
-    if (cmd === 'init') {
-      const globalCount = seedGlobalKnowledge(store);
-      const personalCount = seedPersonalAndProjectKnowledge(config, store);
-      const indexedSkills = skills.syncRegistry();
-      const tracker = figma.loadTracker();
-      console.log(JSON.stringify({
-        initialized: true,
-        globalEntriesSeeded: globalCount,
-        personalAndProjectEntriesSeeded: personalCount,
-        skillsIndexed: indexedSkills.length,
-        activeDesignSkills: indexedSkills.filter((s) => s.integrationStatus === 'active').length,
-        figmaDiscoveryMode: tracker.discoveryMode,
-        figmaBlocker: tracker.blocker ?? null,
-      }, null, 2));
+    if (cmd === 'init' || (cmd === 'brain' && args[0] === 'sync')) {
+      const syncFigmaOnline = args.includes('--online');
+      const summary = await syncUnifiedBrain({ config, store, skills, figma, syncFigmaOnline });
+      console.log(JSON.stringify(summary, null, 2));
       return;
     }
 
@@ -93,10 +82,11 @@ Commands:
     }
 
     if (cmd === 'skills' && args[0] === 'sync') {
-      const reg = skills.syncRegistry();
+      const reg = skills.syncRegistry(store);
       console.log(JSON.stringify({
         total: reg.length,
         activeDesignSkills: reg.filter((s) => s.integrationStatus === 'active').length,
+        securityReviewNeeded: reg.filter((s) => s.securityStatus === 'review_needed').length,
       }, null, 2));
       return;
     }
@@ -129,8 +119,9 @@ Commands:
           taskId: plan.taskId,
           creativeDirection: plan.creativeDirection,
           selectedSpecialists: plan.selectedSpecialists.map((s) => s.name),
-          matchedSkills: plan.matchedSkills.map((s) => s.name),
-          retrievedKnowledge: plan.retrievedKnowledge.map((k) => ({ title: k.entry.title, score: k.score })),
+          matchedSkills: plan.matchedSkills.map((s) => `${s.name} [${s.securityStatus}]`),
+          appliedSkillRules: plan.appliedSkillRules,
+          retrievedKnowledge: plan.retrievedKnowledge.map((k) => ({ title: k.entry.title, domain: k.entry.domain, score: k.score })),
           steps: plan.steps,
         }, null, 2));
         return;
