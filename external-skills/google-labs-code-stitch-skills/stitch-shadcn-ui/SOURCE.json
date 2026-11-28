@@ -1,0 +1,35 @@
+{
+  "source": "https://github.com/google-labs-code/stitch-skills/tree/c78718b7f0515a201daf495753bc31e096b4c463/plugins/stitch-build/skills/shadcn-ui",
+  "repo": "https://github.com/google-labs-code/stitch-skills",
+  "branch": "main",
+  "commit": "c78718b7f0515a201daf495753bc31e096b4c463",
+  "path": "plugins/stitch-build/skills/shadcn-ui",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-28T14:30:22.788Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.executables-and-other",
+      "files": 4,
+      "kb": 23,
+      "reason": "Executable or non-text file; see upstream."
+    },
+    {
+      "path": "resources/",
+      "files": 4,
+      "kb": 46,
+      "reason": "Template/code resources (not needed for the guidance)."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 5,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents."
+    }
+  ]
+}

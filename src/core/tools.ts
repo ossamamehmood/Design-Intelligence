@@ -5,7 +5,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import type { JsonSchema } from './schema.js';
+import { validateInput, type JsonSchema } from './schema.js';
+import { detectIntent, TOPICS_FOR } from '../skills/intent.js';
 import type { Caller, DIRuntime } from './runtime.js';
 import { analyzeBrief, ALL_DELIVERABLES, type DeliverableKind } from '../design/direction/brief.js';
 import { generateConcepts } from '../design/direction/concepts.js';
@@ -39,7 +40,7 @@ import { browserAvailable } from '../render/browser.js';
 import { providerStatus } from '../ai/providers.js';
 import { exposePrivateToAgents, redactDeep } from '../ai/privacy.js';
 import { loadSkill, readSkillResource, runSkillScript, searchSkills, skillsDoctor } from '../skills/runtime.js';
-import { planSkills, type SkillPlan } from '../skills/router.js';
+import { planSkills, PRECEDENCE, type SkillPlan } from '../skills/router.js';
 import type { AppliedSkill } from '../pipeline/types.js';
 
 function toAppliedPlan(p: SkillPlan): { topics: string[]; guidance: string; skills: AppliedSkill[] } {
@@ -106,6 +107,56 @@ const brandInputs: Record<string, JsonSchema> = {
 };
 
 export const TOOLS: DITool[] = [
+  {
+    name: 'di_do',
+    title: 'Do it — one request, any design job',
+    category: 'project',
+    description:
+      'The front door: pass the user\'s request in their own words and DI does the right thing. It detects the intent — design a project, fix/audit/critique a page, a motion-graphics video, a 3D scene, a palette, typography, tokens, a logo, a spring, a motion system, creative directions or a skill plan — keeps every value the user typed (colours, headlines, file paths, dark/light, motion level, hero visual), picks the best skills, runs the right DI tool and returns the result with the skills applied. If something essential is missing (like which page to fix) it says so instead of guessing. Use dry_run to see the plan first.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        request: { type: 'string', minLength: 2, maxLength: 4000, description: 'The user\'s request, verbatim. E.g. "Design a landing page for Northwind, teal, dark, 3D globe hero, headline \\"Every container, one clear view\\"" or "make my pricing page less generic: site/pricing.html".' },
+        dry_run: { type: 'boolean', default: false, description: 'Only report how DI understood the request and what it would run.' },
+        use_llm: { type: 'boolean', default: true, description: 'Let DI\'s configured LLM (if any) help with strategy and copy for projects.' },
+      },
+      required: ['request'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    handler: async (input, ctx) => {
+      const request = String(input.request);
+      const intent = detectIntent(request);
+      const understood = { intent: intent.kind, tool: intent.tool, confidence: intent.confidence, why: intent.reasons, alternatives: intent.alternatives, keptFromRequest: intent.kept };
+      // Projects plan skills inside di_design_project; everything else gets its plan here.
+      const plan = ['design_project', 'skill_plan', 'capabilities'].includes(intent.kind) ? undefined : planSkills(ctx.rt, { task: request, topics: TOPICS_FOR[intent.kind], scope: 'all', limit: 5 });
+      const skills = plan ? { topics: plan.topics, use: plan.skills.map((s) => ({ name: s.name, trust: s.trust, topics: s.topics, rules: s.rules.slice(0, 3), load: s.load })) } : undefined;
+      const blocking = intent.missing.filter((m) => !/will invent/.test(m));
+      if (blocking.length) {
+        return {
+          summary: `I read this as "${intent.kind}" (${intent.tool}) but need ${blocking.join('; ')}. ${plan?.skills.length ? `Meanwhile, the skills for it: ${plan.skills.map((s) => s.name).join(', ')}.` : ''}`.trim(),
+          data: { understood, missing: blocking, skills, precedence: PRECEDENCE, next: `Send the request again with ${blocking[0]} — or, to design something new instead, describe the product (e.g. "design a pricing page for …").` },
+        };
+      }
+      if (input.dry_run) {
+        return { summary: `Would run ${intent.tool} for "${intent.kind}" (confidence ${intent.confidence}).`, data: { understood, args: intent.args, skills, precedence: PRECEDENCE } };
+      }
+      const tool = TOOLS.find((t) => t.name === intent.tool)!;
+      const args = intent.kind === 'design_project' ? { ...intent.args, use_llm: input.use_llm !== false } : intent.args;
+      const v = validateInput(args, tool.inputSchema);
+      if (!v.ok) return { summary: `Understood "${intent.kind}" but could not build valid input for ${intent.tool}: ${v.errors.join('; ')}`, data: { understood, args, errors: v.errors }, isError: true };
+      ctx.progress?.(`Understood: ${intent.kind} → ${intent.tool}`);
+      const res = await tool.handler(v.value, ctx);
+      const used = skills?.use.map((s) => s.name) ?? ((res.data as { skills?: { applied?: Array<{ name: string }> } } | undefined)?.skills?.applied ?? []).map((s) => s.name);
+      return {
+        summary: `${intent.kind} → ${intent.tool}${used.length ? ` · skills: ${used.slice(0, 4).join(', ')}` : ''}. ${res.summary}`,
+        data: { understood, ran: { tool: intent.tool, args: v.value }, result: res.data, skills, precedence: 'Your request outranks every skill and default.' },
+        images: res.images,
+        files: res.files,
+        isError: res.isError,
+      };
+    },
+  },
   {
     name: 'di_design_project',
     title: 'Run a complete design project',

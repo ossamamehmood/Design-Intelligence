@@ -1,6 +1,6 @@
 # Connect DESIGN INTELLIGENCE to any AI
 
-DI exposes one tool registry (27 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
+DI exposes one tool registry (28 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
 
 > Build once first: `npm install && npm run build` (creates `dist/mcp.js`). Without building, replace `node <repo>/dist/mcp.js` with `npx tsx <repo>/src/mcp.ts`.
 
@@ -87,11 +87,13 @@ The same setting also gives `di project` (and the `di_design_project` tool) an L
 
 ## 4. HTTP workflow tools (OpenAPI)
 
-ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (26 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
+ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (27 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
 
-## 5. Skills, from any client
+## 5. One-line requests and skills, from any client
 
-DI routes every task to the right skills, so the calling AI doesn't need to know the library. All 1,773 indexed skills are reachable everywhere:
+The simplest integration is one tool: pass the user's words verbatim to **`di_do`** (or use the MCP prompt **`design`**). DI detects the job, keeps every value the user typed, picks the skills and runs the right tool. From a shell, run `di "<anything>"`.
+
+DI routes every task to the right skills, so the calling AI doesn't need to know the library. All 1,803 indexed skills are reachable everywhere, and 113 of them ship inside the repo:
 
 | Client | Use skills with |
 |---|---|

@@ -29,6 +29,7 @@ export const SERVER_INFO = { name: 'design-intelligence', title: 'DESIGN INTELLI
 
 export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) is an autonomous design studio. Use it whenever the user wants something designed or a design checked.
 - The user's command is the spec: keep their brand name, colours, fonts, copy, deliverables and constraints intact. Skills and DI defaults improve craft; they never override what the user asked for.
+- Simplest path: pass the user's request verbatim to di_do. It detects the job, keeps every value they typed, picks the best skills, runs the right tool and returns the result (or asks for what is missing, e.g. which page to fix).
 - To produce work: call di_design_project with the user's brief (it returns real files: brand identity, websites with motion/3D, apps, design systems, social, print, deck, email, MP4 motion graphics, art — rendered and audited). It routes the brief to the best skills automatically and returns them. Pass your own copy in "content" if you have written it.
 - For any other design task, start with di_skill_plan(task) to get the right skills and their key rules, load them with di_load_skill (or read di://skills/<name>), then work with the DI tool it names.
 - To explore first: di_analyze_brief → di_creative_directions; for parts: di_color_palette, di_type_system, di_design_tokens, di_logo_concepts, di_motion_system, di_spring_easing, di_3d_scene, di_motion_video.
@@ -254,6 +255,15 @@ export class McpProtocol {
 }
 
 const PROMPTS: Array<{ name: string; title: string; description: string; arguments: Array<{ name: string; description: string; required: boolean }>; render: (a: Record<string, string>) => string }> = [
+  {
+    name: 'design',
+    title: 'Design anything (one line)',
+    description: 'Type what you want in plain words; DI works out the job, keeps your values, picks the best skills and does it.',
+    arguments: [{ name: 'request', description: 'Anything: "landing page for … with a 3D hero", "make page.html less generic", "a 9:16 launch story video", "palette for …"', required: true }],
+    render: (a) => `Call di_do with exactly this request (do not rewrite it): ${JSON.stringify(a.request)}
+
+Then tell me in plain language what DI understood, what it made or changed (with file paths and QA scores), and which skills shaped it. If DI says something is missing, ask me for just that.`,
+  },
   {
     name: 'design_project',
     title: 'Design a complete project',

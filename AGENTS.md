@@ -4,7 +4,7 @@ Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepS
 
 ## Using DI as a tool
 
-DI is an autonomous design studio exposed as 27 tools. Connect it one of three ways:
+DI is an autonomous design studio exposed as 28 tools. Connect it one of three ways:
 
 | You are… | Connect via | Entry point |
 |---|---|---|
@@ -19,6 +19,8 @@ DI is an autonomous design studio exposed as 27 tools. Connect it one of three w
 ### How to work with DI (for the calling model)
 
 0. **Keep the user's command intact.** Their brand name, colours, fonts, copy, deliverables and constraints are the spec. DI defaults and skills only raise craft around them. Every skill plan carries this precedence.
+
+   **Fastest path:** pass the user's request verbatim to `di_do`. It detects the job, keeps their values, picks skills, runs the right tool, and asks for anything missing. Use `dry_run: true` to preview.
 
 1. **Produce real work:** call `di_design_project` with the user's brief. It returns files (brand identity, website, app screens, design system, social set, poster, deck, email, motion, art), QA scores and a preview image. Takes ~15–60 s.
 2. **Write the words yourself when you can.** Pass `content` (`heroHeadline`, `heroSubhead`, `features[{title,body,icon}]`, `stats`, `steps`, `testimonial{quote,role}`, `faq`, `ctaHeading`, `ctaBody`, `records`). DI renders it inside a verified design system and audits it.
@@ -59,7 +61,7 @@ DI is an autonomous design studio exposed as 27 tools. Connect it one of three w
   - `src/ai/` provider registry (35 providers), unified LLM client, creative brain, agent loop, privacy.
   - `src/core/` tool registry (**single source of truth** for every interface), schema validation, runtime/path security.
   - `src/interop/` MCP (dual-era protocol + stdio/HTTP transports), schema exporters, client configs.
-  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts) and the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence).
+  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts), the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence) and the intent engine (`intent.ts`: one request → job, kept values, tool arguments).
   - Legacy v0.1–0.3 modules (`orchestrator/`, `production/`, `evaluation/`, `knowledge/`, `research/`, `connectors/`) remain and are tested.
 - Rules:
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
@@ -68,7 +70,7 @@ DI is an autonomous design studio exposed as 27 tools. Connect it one of three w
     - Only MIT or Apache content, reviewed first.
     - Text only: instructions, references, data and licences. Never executables or large assets.
     - Each skill needs a `SOURCE.json` (repo, commit, licence, `excluded` with reasons, `diEquivalents`).
-    - Register each skill in `VETTED_EXTERNAL_SKILLS`. `tests/skills.test.ts` enforces this.
+    - Add one entry to `external-skills/catalog.json` (the vetted list). `tests/skills.test.ts` checks that the catalog and folders match, plus licences, size and the no-executables rule.
   - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
   - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
   - Motion rules:

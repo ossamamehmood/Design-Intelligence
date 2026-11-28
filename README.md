@@ -12,12 +12,13 @@
   <img alt="version" src="https://img.shields.io/badge/version-0.5.0-5A5CFF?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
-  <img alt="tools" src="https://img.shields.io/badge/tools-27-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-1%2C773-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-41%20passing-0F766E?style=flat-square" />
+  <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-1%2C803%20(113%20bundled)-1F2937?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
+  <a href="#type-one-thing">Type one thing</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#use-it-from-any-ai">Use it from any AI</a> ·
   <a href="#skills-the-intelligence-layer">Skills</a> ·
@@ -33,8 +34,9 @@
 
 - **Finished files, not suggestions.** You get the logo suite, the website, the PDF guidelines, the MP4 and the token package, ready to use.
 - **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
+- **Type one thing.** Say what you want in plain words. DI works out the job, keeps every value you typed, picks the skills and runs the right tool.
 - **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
-- **Smart skills.** A router picks the best of 1,773 indexed skills for each brief. These include DI's own packs and vetted packs from Anthropic, Impeccable, Hallmark, Taste, Uizze, Emil Kowalski and Vercel. Their guidance steers the work, and DI's own checks enforce it.
+- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. That includes 113 bundled in the repo: DI's 4 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
@@ -64,11 +66,40 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 
 </details>
 
+## Type one thing
+
+You don't need to know DI's tools. Say what you want, and DI handles the rest:
+1. Detects the job.
+2. Keeps every value you typed (colours, headlines, files, dark/light, motion level, 3D or shader hero).
+3. Picks the best skills for that job.
+4. Runs the right tool, and asks for anything essential that's missing (like which page to fix) instead of guessing.
+
+```bash
+npx tsx src/cli.ts "landing page for Northwind, a freight platform. teal, dark, 3D globe hero. headline: Every container, one clear view."
+npx tsx src/cli.ts "make site/pricing.html less generic"
+npx tsx src/cli.ts "a 9:16 launch story video, brand color #E11D48"
+npx tsx src/cli.ts "colour palette for a calm wellness app, sage"
+npx tsx src/cli.ts do "font pairing for an editorial food magazine" --dry-run   # show the plan only
+```
+
+| You say… | DI does | With skills such as |
+|---|---|---|
+| "landing page / brand identity / app / deck for …" | `di_design_project`: full project, audited | DI web-3D · Taste · frontend-design · copywriting |
+| "make page.html less generic / fix / polish" | `di_fix_design`: audit, then auto-fix | DI anti-slop · Impeccable · interface-review |
+| "audit / check … for WCAG" | `di_audit_design`: rendered QA | accessibility · web-quality-audit · Vercel guidelines |
+| "a story / reel / logo sting video" | `di_motion_video`: verified MP4 | DI motion · choreograph · better-motion |
+| "a 3D orb / globe scene" | `di_3d_scene`: page, still, MP4 loop | DI web-3D · threejs-shaders · threejs-fundamentals |
+| "palette / font pairing / tokens / logo" | `di_color_palette` · `di_type_system` · `di_design_tokens` · `di_logo_concepts` | better-colors · theme-factory · better-typography |
+| "a bouncy spring / smoother animations" | `di_spring_easing` · `di_motion_system` | DI motion · review-animations · better-motion |
+| "which skills for …" | `di_skill_plan` | the best skills, with key rules |
+
+In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On the first run above, DI kept the headline verbatim, the teal and the 3D globe, scored 99/100 in QA and finished in 18 seconds.
+
 ## How it works
 
 ```mermaid
 flowchart LR
-  A([Your brief]) --> B[Understand<br/>industry · audience · tone · deliverables]
+  A([Your request<br/>one line]) --> B[Understand<br/>job · values you typed · industry · tone]
   B --> C[Skill plan<br/>best skills + precedence]
   C --> D[3 directions<br/>13 archetypes]
   D --> E[Verified system<br/>OKLCH colour · type · motion]
@@ -101,7 +132,7 @@ The deterministic engine sets the quality floor. An optional LLM (any of 35 prov
 |---|---|---|
 | Claude Code / Desktop, Cursor, VS Code Copilot, Windsurf, Codex, Gemini CLI, Cline, Continue, Zed, Goose, LM Studio, OpenCode | MCP over stdio | `di connect <client>` |
 | ChatGPT (developer mode), claude.ai connectors | MCP over Streamable HTTP | `di serve` + an HTTPS tunnel + `DI_API_TOKEN` |
-| Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain | REST + OpenAPI 3.1 (26 operations) | `https://<host>/openapi.json` |
+| Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain | REST + OpenAPI 3.1 (27 operations) | `https://<host>/openapi.json` |
 | Any model with function calling | OpenAI, Anthropic and Gemini tool schemas | `di tools --format openai\|anthropic\|gemini` |
 | DeepSeek, GLM, Qwen, Kimi, Mistral, Llama… driving DI | DI's own agent loop | `di agent "<goal>" --provider deepseek` |
 | Anything with a shell | CLI, JSON out | `di call <tool> @input.json` |
@@ -156,21 +187,42 @@ npx tsx src/cli.ts llm providers   # anthropic, openai, google, deepseek, zai, q
 
 </details>
 
-Inside any AI, ask naturally ("design a landing page for…", "audit this page", "animate our onboarding"). DI's MCP instructions tell the model to keep your request intact and to start with the right skills.
+Inside any AI, ask naturally ("design a landing page for…", "audit this page", "animate our onboarding"), or pass your words to `di_do`. DI's MCP instructions tell the model to keep your request intact and to start with the right skills.
 
 ## Skills: the intelligence layer
 
-DI connects 1,773 skills to its pipeline and makes every one usable from any AI.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. 113 of them ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills)) | `design-intelligence`, `di-motion-design`, `di-web-3d`, `di-anti-slop-design` | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 45 skills) | Anthropic `frontend-design` · Impeccable · Hallmark · Taste Skill · Uizze (`anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui`) · Emil Kowalski's 20 design-engineering and animation skills · Vercel `web-design-guidelines` · jakubkrehel `better-*` · GreenSock GSAP · Google Stitch | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **DI packs** ([`skills/`](skills), 4) | `design-intelligence`, `di-motion-design`, `di-web-3d`, `di-anti-slop-design` | Written for DI; their rules are injected into prompts |
+| **Vetted packs** ([`external-skills/`](external-skills), 109, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
-**How routing works.** For each brief or task, DI:
-1. Finds the topics involved: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.
-2. Ranks skills by relevance × quality × trust, keeping no more than two per pack.
+<details>
+<summary><b>The 109 vetted skills, by source</b></summary>
+
+| Source | Skills | Licence |
+|---|---|---|
+| Anthropic | `frontend-design`, `canvas-design`, `algorithmic-art`, `theme-factory`, `webapp-testing` | Apache-2.0 |
+| Impeccable (Paul Bakaus) | `impeccable` + 50 reference guides | Apache-2.0 |
+| Hallmark · Taste Skill | `hallmark`, `design-taste-frontend` | MIT |
+| UI UX Pro Max | `ui-ux-pro-max` (style/colour/UX data), `design`, `design-system`, `ui-styling`, `brand`, `slides`, `banner-design` | MIT (`ui-styling`: Apache-2.0) |
+| Uizze | `anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui` | MIT / Apache-2.0 |
+| Emil Kowalski | 20 design-engineering and animation skills (`emil-design-eng`, `animate`, `choreograph`, `review-animations`, `gestures`, …) | MIT |
+| three.js (CloudAI-X) | 13: fundamentals, geometry, materials, lighting, textures, shaders, post-processing, animation, interaction, loaders, asset pipeline, performance, React Three Fiber | MIT |
+| Addy Osmani: web quality | `accessibility`, `performance`, `core-web-vitals`, `best-practices`, `seo`, `web-quality-audit` | MIT |
+| Vercel | `web-design-guidelines`, `react-view-transitions`, `composition-patterns`, `react-best-practices`, `react-native-skills`, `writing-guidelines` | MIT |
+| Google Stitch | `design-md`, `taste-design`, `enhance-prompt`, `generate-design`, `code-to-design`, `shadcn-ui`, `react-components`, `react-vite-dashboard`, `extract-design-md`, `manage-design-system` | Apache-2.0 |
+| GreenSock | 8 GSAP skills (core, timeline, ScrollTrigger, plugins, performance, React, frameworks, utils) | MIT |
+| jakubkrehel | 14: `better-ui`, `-typography`, `-colors`, `-motion`, `-accessibility`, `-layout`, `-writing`, `-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine` | MIT |
+| Corey Haines: conversion | `copywriting`, `copy-editing`, `cro`, `onboarding`, `paywalls`, `popups`, `pricing`, `signup`, `marketing-psychology`, `ad-creative`, `site-architecture`, `social` | MIT |
+
+</details>
+
+**How routing works.** For each request, DI:
+1. Pins the topics for the job (a palette job gets colour specialists, a 3D job three.js and shader skills), and adds any topics your words mention: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.
+2. Ranks skills by relevance × quality × trust. Specialists whose names match the topic get a boost, and no more than two come from the same pack.
 3. Extracts each skill's strongest rules.
 4. Names the DI check that enforces each topic. For example, anti-slop maps to the `slop-*` visual lint, and motion to the motion system plus motion audit.
 
@@ -186,9 +238,9 @@ The plan steers the AI brain (art direction, copy, critique). It's recorded in `
 
 | Where | How |
 |---|---|
-| MCP prompts | `design_with_skills` (plan → load → produce), `use_skill` (any skill with its full instructions attached; names autocomplete) |
+| MCP prompts | `design` (one line → `di_do`), `design_with_skills` (plan → load → produce), `use_skill` (any skill with its full instructions attached; names autocomplete) |
 | MCP resources | `di://skills/<name>` for any skill; DI and vetted packs are listed for browsing |
-| Tools (MCP, REST, function calling) | `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
+| Tools (MCP, REST, function calling) | `di_do` (plans skills for every job automatically), `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
 | CLI | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
 | Automatically | `di_design_project` routes every brief (turn off with `use_skills: false`) |
 
@@ -276,10 +328,11 @@ Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, pho
 ## Tools
 
 <details>
-<summary><b>All 27 tools</b> (the same registry feeds MCP, REST, OpenAPI, function calling, the CLI and the agent)</summary>
+<summary><b>All 28 tools</b> (the same registry feeds MCP, REST, OpenAPI, function calling, the CLI and the agent)</summary>
 
 | Group | Tools |
 |---|---|
+| Front door | `di_do`: one request in your own words → the right job, skills and tool |
 | Produce | `di_design_project`, `di_render_export`, `di_list_projects`, `di_read_file` |
 | Direction & parts | `di_analyze_brief`, `di_creative_directions`, `di_color_palette`, `di_type_system`, `di_design_tokens`, `di_logo_concepts` |
 | Motion, 3D & video | `di_motion_system`, `di_spring_easing`, `di_3d_scene`, `di_motion_video` |
@@ -293,6 +346,7 @@ Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, pho
 <summary><b>CLI reference</b></summary>
 
 ```text
+"<anything you want>"  |  do "<request>" [--dry-run]   one line: DI picks the job, skills and tool
 project "<brief>" [--deliverables a,b] [--brand Name] [--concept A|B|C] [--archetype id] [--color #hex]
                   [--mode light|dark] [--motion auto|none|subtle|expressive] [--hero auto|mockup|art|shader|3d]
                   [--motion-templates logo-sting,social-story] [--no-llm] [--critique]
@@ -351,7 +405,7 @@ tests/             node:test suites (browser tests skip without Chromium)
 
 ```bash
 npm run lint        # tsc --noEmit
-npm test            # 41 tests: engines, pipeline, MCP, agent protocols, skills, browser QA, MP4
+npm test            # 47 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
 npm run build       # dist/
 npm run interop     # regenerate integrations/ after changing tools
 ```
@@ -360,18 +414,17 @@ npm run interop     # regenerate integrations/ after changing tools
 - **Add a third-party skill:**
   - MIT or Apache only, reviewed first, text only.
   - Put it in `external-skills/<owner>-<repo>/<id>/` with a `SOURCE.json`.
-  - Register it in `VETTED_EXTERNAL_SKILLS`. `tests/skills.test.ts` enforces this.
+  - Add one entry to `external-skills/catalog.json`. `tests/skills.test.ts` checks that the catalog and folders match, plus licences and the no-executables rule.
 
 See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 
 ## Credits & licences
 
 - **DESIGN INTELLIGENCE:** proprietary (private repository).
-- **Bundled third-party skills:** each keeps its own licence and attribution in its folder.
-  - Anthropic `frontend-design` and Impeccable: Apache-2.0, with NOTICE.
-  - Hallmark, Taste Skill, Emil Kowalski's skills, Vercel `web-design-guidelines`, jakubkrehel `better-*` and GreenSock GSAP: MIT.
+- **Bundled third-party skills:** 109 skills, each keeping its own licence and attribution in its folder.
+  - Apache-2.0: Anthropic's skills, Impeccable (with NOTICE), Google Stitch, and UI UX Pro Max's `ui-styling`.
+  - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
   - Uizze: MIT / Apache-2.0.
-  - Google Stitch: Apache-2.0.
 - **Libraries:** three.js (MIT), esbuild (MIT), `@anthropic-ai/sdk` and `openai` (Apache-2.0).
 - **Fonts:** typefaces are SIL OFL pairings served by Google Fonts.
 

@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ad-creative",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "branch": "main",
+  "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "path": "skills/ad-creative",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:21.806Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "references/awareness-headlines.md",
+    "references/creative-review-page.md",
+    "references/creative-roadmap.md",
+    "references/generative-tools.md",
+    "references/hook-system.md",
+    "references/imessage-video-ads.md",
+    "references/meta-creative-formats.md",
+    "references/motion-video-ads.md",
+    "references/platform-specs.md",
+    "references/short-form-video-specs.md",
+    "references/static-ad-templates.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.executables-and-other",
+      "files": 1,
+      "kb": 26,
+      "reason": "Executable or non-text file; see upstream."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/webapp-testing",
+  "repo": "https://github.com/anthropics/skills",
+  "branch": "main",
+  "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "path": "skills/webapp-testing",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-28T14:30:19.050Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.executables-and-other",
+      "files": 3,
+      "kb": 3,
+      "reason": "Executable or non-text file; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 4,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents. (Playwright helpers)"
+    }
+  ],
+  "diEquivalents": [
+    "di_audit_design (real-browser QA at 390/820/1440 px)",
+    "di_render_export (screenshots)"
+  ]
+}

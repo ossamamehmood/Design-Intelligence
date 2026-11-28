@@ -29,6 +29,10 @@ import { ALL_DELIVERABLES, type DeliverableKind } from './design/direction/brief
 
 const HELP = `DESIGN INTELLIGENCE (DI) ${DI_VERSION}
 
+Type one thing
+  "<anything you want>"   e.g. di "landing page for Northwind, teal, 3D globe hero"
+  do "<request>" [--dry-run]   DI detects the job, keeps your values, picks skills and runs the right tool
+
 Design work
   project "<brief>" [--deliverables a,b] [--brand Name] [--concept A|B|C] [--archetype id]
                     [--color #hex] [--mode light|dark] [--no-llm] [--critique] [--no-render]
@@ -98,7 +102,17 @@ async function main() {
 
   const rt = new DIRuntime();
   const caller = { transport: 'cli' as const, remote: false };
+  // "Type one thing": `di do "<request>"`, or just `di "<request>"` — DI works out the job, skills and tool.
+  const runRequest = async (runtime: DIRuntime, request: string) => {
+    const res = await invokeTool('di_do', { request, dry_run: Boolean(flags['dry-run']), use_llm: !flags['no-llm'] }, { rt: runtime, caller, progress: (m) => process.stderr.write(`… ${m}\n`) });
+    out(res.isError ? res : { summary: res.summary, ...(res.data as object) });
+    if (res.isError) process.exitCode = 1;
+  };
   try {
+    if (cmd === 'do') {
+      if (!pos.length) throw new Error('Usage: di do "<what you want>" [--dry-run] [--no-llm]');
+      return await runRequest(rt, pos.join(' '));
+    }
     if (cmd === 'project') {
       const brief = pos.join(' ');
       if (!brief) throw new Error('Usage: di project "<brief>"');
@@ -299,6 +313,16 @@ async function main() {
       return out({ taskId: result.plan.taskId, workflow: pos[0], outputDir: result.output.outputDir, remediationsApplied: result.remediationsApplied, evaluation: { passed: result.finalEvaluation.passed, overallScore: result.finalEvaluation.overallScore }, browserRender: result.browserRender });
     }
     if (cmd === 'evaluate' && pos[0]) return out(evaluateDeliverable({ target: pos[0] }));
+    // Not a command but a sentence ("di design a landing page for …"): treat it as a request.
+    const sentence = [cmd, ...pos].join(' ');
+    if (/\s/.test(sentence.trim()) && sentence.trim().split(/\s+/).length >= 3) {
+      const rt2 = new DIRuntime();
+      try {
+        return await runRequest(rt2, sentence);
+      } finally {
+        rt2.close();
+      }
+    }
     console.error(`Unknown command: ${cmd}\n\n${HELP}`);
     process.exitCode = 1;
   } finally {

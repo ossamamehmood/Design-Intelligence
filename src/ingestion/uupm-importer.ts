@@ -44,8 +44,9 @@ function parseCsvRows(csvText: string): string[][] {
  * directly into DI Brain's `global` knowledge partition.
  */
 export function importUupmCsvIntelligence(config: DIConfig, store: KnowledgeStore): number {
-  const dataDir = path.join(config.skillsDir, 'ui-ux-pro-max', 'data');
-  if (!fs.existsSync(dataDir)) return 0;
+  // Prefer the vetted, commit-pinned copy vendored in the repo; fall back to a local install of the skill.
+  const dataDir = [path.join(config.rootDir, 'external-skills', 'nextlevelbuilder-ui-ux-pro-max-skill', 'ui-ux-pro-max', 'data'), path.join(config.skillsDir, 'ui-ux-pro-max', 'data')].find((d) => fs.existsSync(d));
+  if (!dataDir) return 0;
 
   const datasets: Array<{ file: string; id: string; title: string; tags: string[] }> = [
     { file: 'styles.csv', id: 'uupm-styles', title: 'UI/UX Pro Max: Visual Styles Matrix', tags: ['uupm', 'styles', 'aesthetics'] },

@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/onboarding",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "branch": "main",
+  "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "path": "skills/onboarding",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:21.073Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "references/activation-models.md",
+    "references/experiments.md",
+    "references/minimum-path-to-value.md"
+  ],
+  "excluded": []
+}

@@ -2,6 +2,41 @@
 
 ## Unreleased
 
+### Type one thing
+- **Intent engine** (`src/skills/intent.ts`): one free-text request becomes the right DI action.
+  - **Jobs:** design a project; fix, audit or critique a page; a motion-graphics video; a 3D scene; a palette, typography, tokens or a logo; a spring or motion system; creative directions; a skill plan.
+  - **Values kept verbatim:** brand colours (hex or words like teal or sage), dark or light, motion level, hero visual (3D/shader/mockup/art), labelled copy (`headline "…"` or `headline: …`), file paths and URLs, the video template, the 3D scene and AAA.
+  - **Context-aware:** "for a wellness app" is context, not a deliverable, and a file path's folder names are never read as intent.
+  - **Honest about gaps:** it reports what's missing (e.g. which page to fix) instead of guessing.
+- **`di_do` tool:** the first tool in the registry (28 tools; 27 REST operations).
+  - Each job type pins its own skill topics, so a palette job gets colour specialists, then `di_do` runs the right tool and returns what it understood, the result and the skills used.
+  - `dry_run` shows the plan without running anything.
+- **Everywhere:**
+  - The CLI accepts `di "<anything>"` and `di do "<request>" [--dry-run]`.
+  - A new MCP prompt, `design`, takes one argument.
+  - The MCP instructions and DI's agent use `di_do` first.
+- **Verified end to end:** one sentence produced a dark landing page with the headline kept verbatim, the teal accent and a 3D globe hero, with QA 99/100 in 18 s. 18 real requests all route correctly.
+
+### More skills: 109 vetted, bundled in the repo
+- **64 new skills**, each reviewed for injection, secret access, network and exec instructions, then vendored text-only and commit-pinned:
+  - three.js (13, CloudAI-X)
+  - Addy Osmani's web-quality skills (6)
+  - UI UX Pro Max (7, including its style/colour/UX data)
+  - Anthropic `canvas-design`, `algorithmic-art`, `theme-factory`, `webapp-testing`
+  - Vercel view transitions, composition patterns, React and React Native best practices, writing guidelines
+  - Google Stitch (8 more)
+  - GreenSock `gsap-frameworks` and `gsap-utils`
+  - jakubkrehel (7 more: `better-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine`)
+  - Corey Haines' conversion and UX-copy skills (12)
+- **Upgraded:** the 7 `better-*` skills and 6 GSAP skills now include their full reference folders.
+- **Excluded:** scripts, fonts, images and data catalogues over 500 KB, each recorded with its reason in `SOURCE.json`. Remotion's skills were not vendored because they have no open licence.
+- **`external-skills/catalog.json`** is the single source of truth for vetted skills. Tests check that the catalog and folders match in both directions.
+- **UI UX Pro Max data:** DI's importer now reads the vetted, vendored copy first, so it works in any clone.
+- **Registry:** 1,803 skills (4 DI, 109 vetted, 1,690 local), with 1,076 fully indexed.
+  - The frontmatter parser now handles plain multi-line YAML descriptions.
+  - The category classifier knows typography, layout, onboarding, pricing, conversion, Core Web Vitals and component states.
+  - The router recognises springs, easing and gestures as motion, and gives specialists a name-match boost.
+
 ### Skill intelligence
 - **Skill router** (`src/skills/router.ts`): turns a brief or task into a skill plan.
   - It works out which topics are involved: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.

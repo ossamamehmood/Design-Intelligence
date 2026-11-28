@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/site-architecture",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "branch": "main",
+  "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "path": "skills/site-architecture",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:21.927Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "references/mermaid-templates.md",
+    "references/navigation-patterns.md",
+    "references/platforms-and-migration.md",
+    "references/site-type-templates.md"
+  ],
+  "excluded": []
+}

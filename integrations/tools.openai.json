@@ -2,6 +2,38 @@
   {
     "type": "function",
     "function": {
+      "name": "di_do",
+      "description": "The front door: pass the user's request in their own words and DI does the right thing. It detects the intent — design a project, fix/audit/critique a page, a motion-graphics video, a 3D scene, a palette, typography, tokens, a logo, a spring, a motion system, creative directions or a skill plan — keeps every value the user typed (colours, headlines, file paths, dark/light, motion level, hero visual), picks the best skills, runs the right DI tool and returns the result with the skills applied. If something essential is missing (like which page to fix) it says so instead of guessing. Use dry_run to see the plan first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 4000,
+            "description": "The user's request, verbatim. E.g. \"Design a landing page for Northwind, teal, dark, 3D globe hero, headline \\\"Every container, one clear view\\\"\" or \"make my pricing page less generic: site/pricing.html\"."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only report how DI understood the request and what it would run."
+          },
+          "use_llm": {
+            "type": "boolean",
+            "default": true,
+            "description": "Let DI's configured LLM (if any) help with strategy and copy for projects."
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
       "name": "di_design_project",
       "description": "DESIGN INTELLIGENCE's autonomous studio pipeline. From a plain-language brief it researches the context, develops three distinct creative directions, picks one, builds a contrast-verified design system (OKLCH color, fluid type, spacing, motion), writes copy, and produces real files: brand identity (logo suite, guidelines PDF, business card PDF, favicons), landing page, portfolio, e-commerce page, dashboard, mobile app screens, design system/style guide, social media set (PNG), poster PDF, pitch deck PDF, HTML email, motion title card (animated PNG + Lottie) and generative art. Every web page is rendered in a real browser at 390/820/1440 px, audited (WCAG contrast on computed colors, target sizes, names, structure, focus, reduced motion, overflow) and auto-fixed. Returns file paths, QA scores and a preview image. Takes ~15–60 s. You (the calling AI) may pass your own copy in `content` — DI renders and verifies it.",
       "parameters": {

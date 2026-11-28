@@ -1,0 +1,39 @@
+{
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3bdd555649f278ee348c32a9302b24dcf1/.claude/skills/brand",
+  "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "branch": "main",
+  "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
+  "path": ".claude/skills/brand",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:26.471Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/approval-checklist.md",
+    "references/asset-organization.md",
+    "references/brand-guideline-template.md",
+    "references/color-palette-management.md",
+    "references/consistency-checklist.md",
+    "references/logo-usage-rules.md",
+    "references/messaging-framework.md",
+    "references/typography-specifications.md",
+    "references/update.md",
+    "references/visual-identity.md",
+    "references/voice-framework.md",
+    "templates/brand-guidelines-starter.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 5,
+      "kb": 59,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents. (Python search/generators)"
+    }
+  ],
+  "diEquivalents": [
+    "di_design_project",
+    "di_color_palette / di_type_system / di_design_tokens",
+    "di_audit_design"
+  ]
+}

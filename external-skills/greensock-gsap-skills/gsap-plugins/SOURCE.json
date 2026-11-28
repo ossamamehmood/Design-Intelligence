@@ -1,5 +1,19 @@
 {
-  "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-plugins/SKILL.md",
+  "source": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins",
+  "repo": "https://github.com/greensock/gsap-skills",
+  "branch": "main",
+  "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+  "path": "skills/gsap-plugins",
   "license": "MIT",
-  "importedAt": "2026-11-27T23:52:26.192Z"
+  "importedAt": "2026-11-28T14:30:23.494Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_motion_system (CSS-native equivalent)",
+    "di_spring_easing"
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/interface-review",
+  "repo": "https://github.com/jakubkrehel/skills",
+  "branch": "main",
+  "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "path": "skills/interface-review",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:25.134Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "removed-signals.md",
+    "scope-resolution.md"
+  ],
+  "excluded": []
+}

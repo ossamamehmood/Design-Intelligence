@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/canvas-design",
+  "repo": "https://github.com/anthropics/skills",
+  "branch": "main",
+  "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "path": "skills/canvas-design",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-28T14:30:18.662Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "canvas-fonts/",
+      "files": 81,
+      "kb": 5404,
+      "reason": "Bundled font binaries (OFL); DI uses its own licensed Google Fonts pairings."
+    }
+  ],
+  "diEquivalents": [
+    "di_design_project (generative-art, design-system)",
+    "di_color_palette / di_type_system"
+  ]
+}

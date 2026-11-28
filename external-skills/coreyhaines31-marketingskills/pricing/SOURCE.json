@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/pricing",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "branch": "main",
+  "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "path": "skills/pricing",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:21.434Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "references/pricing-models.md",
+    "references/pricing-page-teardown.md",
+    "references/research-methods.md",
+    "references/tier-structure.md"
+  ],
+  "excluded": []
+}

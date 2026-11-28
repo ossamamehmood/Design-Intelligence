@@ -11,6 +11,71 @@
     }
   ],
   "paths": {
+    "/api/tools/di_do": {
+      "post": {
+        "operationId": "di_do",
+        "summary": "Do it — one request, any design job",
+        "description": "The front door: pass the user's request in their own words and DI does the right thing. It detects the intent — design a project, fix/audit/critique a page, a motion-graphics video, a 3D scene, a palette, typography, tokens, a logo, a spring, a motion system, creative directions or a skill plan — ke",
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 4000,
+                    "description": "The user's request, verbatim. E.g. \"Design a landing page for Northwind, teal, dark, 3D globe hero, headline \\\"Every container, one clear view\\\"\" or \"make my pricing page less generic: site/pricing.html\"."
+                  },
+                  "dry_run": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Only report how DI understood the request and what it would run."
+                  },
+                  "use_llm": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Let DI's configured LLM (if any) help with strategy and copy for projects."
+                  }
+                },
+                "required": [
+                  "request"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token"
+          }
+        }
+      }
+    },
     "/api/tools/di_design_project": {
       "post": {
         "operationId": "di_design_project",

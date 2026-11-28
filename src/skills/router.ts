@@ -65,7 +65,7 @@ const UI = ['landing-page', 'portfolio', 'ecommerce', 'dashboard', 'mobile-app',
 export const TOPICS: Topic[] = [
   { id: 'ui-craft', label: 'distinctive, intentional UI', query: 'frontend design distinctive intentional ui taste', weight: 1.2, deliverables: UI, triggers: /\b(ui|interface|website|web ?site|landing|page|app|frontend|redesign)\b/i, enforcedBy: 'DI archetype direction + rendered QA (di_audit_design)' },
   { id: 'anti-slop', label: 'avoiding generic AI-looking design', query: 'anti ui slop generic ai looking design', weight: 1.1, deliverables: ['landing-page', 'portfolio', 'ecommerce'], triggers: /\b(slop|generic|template|ai[- ]?looking|premium|modern|distinctive|unique|polish(ed)?|stand out)\b/i, enforcedBy: 'di_audit_design slop-* visual lint + copy anti-slop gate' },
-  { id: 'motion', label: 'purposeful motion and animation', query: 'animation motion choreography springs interaction', weight: 1, deliverables: ['motion'], triggers: /\b(motion|animat\w*|transition|micro-?interaction|scroll|smooth|alive|interactive|hover)\b/i, enforcedBy: 'DI motion system (compositor-only, springs, reduced motion, pause control) + motion audit' },
+  { id: 'motion', label: 'purposeful motion and animation', query: 'animation motion choreography springs interaction', weight: 1, deliverables: ['motion'], triggers: /\b(motion|animat\w*|transitions?|micro-?interactions?|scroll|smooth|alive|interactive|hover|springs?|easing|bouncy?|toggle|gestures?|drag|swipe)\b/i, enforcedBy: 'DI motion system (compositor-only, springs, reduced motion, pause control) + motion audit' },
   { id: '3d', label: 'real-time 3D and shaders', query: 'three.js webgl 3d scene shaders', weight: 1, triggers: /\b(3d|three\.?js|webgl|shaders?|immersive|spatial)\b/i, enforcedBy: 'DI shader/3D runtimes (lazy-loaded, DPR caps, pause control) + contrast scrim proof' },
   { id: 'accessibility', label: 'accessibility and interface guidelines', query: 'web interface guidelines accessibility review', weight: 1, deliverables: UI, triggers: /\b(accessib\w*|wcag|a11y|inclusive|screen ?reader|contrast|keyboard|aaa)\b/i, enforcedBy: 'di_audit_design accessibility (WCAG 2.2, computed contrast, targets, focus) + di_fix_design' },
   { id: 'typography', label: 'typography', query: 'typography type scale font pairing', weight: 0.8, deliverables: ['brand-identity', 'design-system', 'poster', 'presentation'], triggers: /\b(typograph\w*|fonts?|typefaces?|type scale|editorial|serif)\b/i, enforcedBy: 'DI type engine (fluid modular scale, licensed OFL pairings)' },
@@ -77,6 +77,22 @@ export const TOPICS: Topic[] = [
   { id: 'copy', label: 'UX writing', query: 'ux writing microcopy clear copy', weight: 0.7, triggers: /\b(copy|copywriting|microcopy|tone of voice|writing|headline)\b/i, enforcedBy: 'DI copy anti-slop gate (banned clichés, placeholders)' },
   { id: 'image-to-ui', label: 'recreating a reference image', query: 'image to ui recreate screenshot mockup', weight: 1.1, triggers: /\b(screenshot|mock-?up|recreate|replicate|pixel[- ]perfect|from (an |this )?image)\b/i, enforcedBy: 'di_audit_design screenshots at 390/820/1440 px for comparison' },
 ];
+
+const NAME_HINT: Record<string, RegExp> = {
+  'ui-craft': /(frontend|ui|interface|design-?eng|taste|impeccable|hallmark)/i,
+  'anti-slop': /(slop|taste|impeccable|hallmark)/i,
+  motion: /(motion|anim|gsap|choreograph|spring|gesture|transition)/i,
+  '3d': /(three|3d|webgl|shader)/i,
+  accessibility: /(access|a11y|wcag|guidelines|web-quality|vitals)/i,
+  typography: /(typograph|font|type)/i,
+  color: /(colou?r|palette|theme)/i,
+  brand: /(brand|logo|identity|banner)/i,
+  mobile: /(mobile|native|ios|expo|gesture)/i,
+  data: /(dashboard|data|chart|viz)/i,
+  review: /(review|audit|critique|interface-review|break|polish)/i,
+  copy: /(copy|writing|content)/i,
+  'image-to-ui': /(image-to-ui|code-to-design|screenshot)/i,
+};
 
 // Meta skills (routers, skill tooling, how-to-use-DI) describe process, not design — they never go into a plan.
 const META_SKILL = /^(ask-|find-skills|skill-creator|skills?-|using-|writing-skills|design-intelligence$)/i;
@@ -142,6 +158,8 @@ export interface PlanInput {
   task: string;
   deliverables?: string[];
   constraints?: string[];
+  /** Pin the plan to these topic ids (e.g. a palette job → ['color']); text triggers still add specifics. */
+  topics?: string[];
   limit?: number;
   /** 'curated' = DI + vetted packs only (reproducible across machines); 'all' also uses this machine's skills. */
   scope?: 'curated' | 'all';
@@ -152,7 +170,11 @@ export function planSkills(rt: DIRuntime, input: PlanInput): SkillPlan {
   const limit = Math.min(Math.max(input.limit ?? 6, 1), 12);
   const deliverables = new Set(input.deliverables ?? []);
   const haystack = `${task} ${(input.constraints ?? []).join(' ')}`;
-  const topics = TOPICS.filter((t) => t.triggers?.test(haystack) || t.deliverables?.some((d) => deliverables.has(d)));
+  // Pinned topics (from a known job type) replace deliverable-based guesses; the request's own words still add specifics.
+  const pinned = new Set(input.topics ?? []);
+  const topics = pinned.size
+    ? TOPICS.filter((t) => pinned.has(t.id) || (t.id !== 'ui-craft' && t.triggers?.test(haystack)))
+    : TOPICS.filter((t) => t.triggers?.test(haystack) || t.deliverables?.some((d) => deliverables.has(d)));
   if (!topics.length) topics.push(TOPICS[0]);
   if (/\bAAA\b/.test(haystack) && !topics.some((t) => t.id === 'accessibility')) topics.push(TOPICS.find((t) => t.id === 'accessibility')!);
 
@@ -167,7 +189,9 @@ export function planSkills(rt: DIRuntime, input: PlanInput): SkillPlan {
         const rec = byName.get(hit.name.toLowerCase());
         return rec && rec.securityStatus === 'clean' && !META_SKILL.test(rec.name) && !(input.scope === 'curated' && trustOf(rt, rec) === 'local');
       });
-      const weighted = hits.map((hit) => ({ hit, rec: byName.get(hit.name.toLowerCase())! })).map((x) => ({ ...x, s: x.hit.score * w * TRUST_WEIGHT[trustOf(rt, x.rec)] }));
+      // A skill whose name states the topic (better-colors for colour, threejs-* for 3D) is the specialist: ×1.6.
+      const named = NAME_HINT[t.id];
+      const weighted = hits.map((hit) => ({ hit, rec: byName.get(hit.name.toLowerCase())! })).map((x) => ({ ...x, s: x.hit.score * w * TRUST_WEIGHT[trustOf(rt, x.rec)] * (named?.test(x.rec.name) ? 1.6 : 1) }));
       weighted.sort((a, b) => b.s - a.s);
       const top = weighted[0]?.s ?? 0;
       weighted.forEach(({ rec, s }, rank) => {

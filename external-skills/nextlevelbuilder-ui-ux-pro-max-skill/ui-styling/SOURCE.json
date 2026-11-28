@@ -1,0 +1,40 @@
+{
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3bdd555649f278ee348c32a9302b24dcf1/.claude/skills/ui-styling",
+  "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "branch": "main",
+  "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
+  "path": ".claude/skills/ui-styling",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:26.337Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/canvas-design-system.md",
+    "references/shadcn-accessibility.md",
+    "references/shadcn-components.md",
+    "references/shadcn-theming.md",
+    "references/tailwind-customization.md",
+    "references/tailwind-responsive.md",
+    "references/tailwind-utilities.md"
+  ],
+  "excluded": [
+    {
+      "path": "canvas-fonts/",
+      "files": 81,
+      "kb": 5404,
+      "reason": "Bundled font binaries; DI uses its own licensed pairings."
+    },
+    {
+      "path": "scripts/",
+      "files": 8,
+      "kb": 143,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents. (Python search/generators)"
+    }
+  ],
+  "diEquivalents": [
+    "di_design_project",
+    "di_color_palette / di_type_system / di_design_tokens",
+    "di_audit_design"
+  ]
+}

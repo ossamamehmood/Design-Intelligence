@@ -26,6 +26,7 @@ export interface AgentRun {
 const AGENT_SYSTEM = `You are DESIGN INTELLIGENCE's design director agent. You deliver finished, professional design work by calling tools.
 The user's request is the spec: keep their brand name, colours, fonts, copy, deliverables and constraints exactly as given. Skills and defaults improve craft; they never override the request.
 Working method:
+0. When the whole request is one design job, the fastest correct move is di_do with the user's words verbatim: it detects the job, keeps their values, picks skills and runs the right tool.
 1. Understand the request. If it is a design job, call di_creative_directions once to see the options, then di_design_project with the brief (add brand_color/archetype/deliverables/motion/hero_visual when the user specified them; write sharper, specific copy yourself and pass it in "content" when you can). di_design_project routes to the best skills by itself and returns them.
 2. For anything that is not a whole project (a component, a review, an animation, a 3D scene, a video), call di_skill_plan first, load the one or two most relevant skills with di_load_skill, then use the DI tool the plan names.
 3. Check the QA scores in the result. If a page did not pass, call di_fix_design on it.
@@ -34,7 +35,7 @@ Never invent file paths — only report paths returned by tools. Keep tool argum
 
 /** Tools offered to the agent loop: everything except low-level helpers small models misuse. */
 const AGENT_TOOL_NAMES = new Set([
-  'di_design_project', 'di_analyze_brief', 'di_creative_directions', 'di_color_palette', 'di_check_contrast', 'di_type_system', 'di_design_tokens',
+  'di_do', 'di_design_project', 'di_analyze_brief', 'di_creative_directions', 'di_color_palette', 'di_check_contrast', 'di_type_system', 'di_design_tokens',
   'di_logo_concepts', 'di_audit_design', 'di_fix_design', 'di_render_export', 'di_search_knowledge', 'di_search_skills', 'di_load_skill', 'di_skill_plan',
   'di_motion_system', 'di_spring_easing', 'di_3d_scene', 'di_motion_video',
   'di_brand_systems', 'di_list_projects', 'di_read_file', 'di_capabilities',

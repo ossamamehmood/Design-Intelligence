@@ -1,5 +1,18 @@
 {
-  "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-writing/SKILL.md",
+  "source": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/better-writing",
+  "repo": "https://github.com/jakubkrehel/skills",
+  "branch": "main",
+  "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "path": "skills/better-writing",
   "license": "MIT",
-  "importedAt": "2026-11-27T23:44:23.146Z"
+  "importedAt": "2026-11-28T14:30:24.893Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "patterns.md",
+    "reporting.md"
+  ],
+  "excluded": []
 }

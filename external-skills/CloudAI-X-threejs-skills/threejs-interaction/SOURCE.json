@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-interaction",
+  "repo": "https://github.com/CloudAI-X/threejs-skills",
+  "branch": "main",
+  "commit": "0e181866f095b5f06d005133876e926515390d95",
+  "path": "skills/threejs-interaction",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:20.082Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_3d_scene",
+    "di_design_project(hero_visual=3d)"
+  ]
+}

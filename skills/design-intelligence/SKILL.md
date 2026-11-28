@@ -46,6 +46,15 @@ npx tsx src/cli.ts call di_motion_video '{"brief":"Northwind — freight analyti
 
 The audit reports `accessibility`, `responsive`, `visual` (including `slop-*` design tells), `technical`, `motion` (layout-thrashing animation and missing pause controls) and `performance` (LCP, CLS, long tasks, gzip page weight).
 
+## One line is enough
+
+```bash
+npx tsx src/cli.ts "landing page for Northwind, teal, dark, 3D globe hero. headline: Every container, one clear view."
+npx tsx src/cli.ts "make site/pricing.html less generic"
+```
+
+`di "<anything>"` (or the `di_do` tool) detects the job, keeps every value the user typed, picks the skills and runs the right tool. Add `--dry-run` to see the plan first.
+
 ## Skills
 
 For anything other than a whole project, plan first: `npx tsx src/cli.ts skills plan "<task>"`, or the `di_skill_plan` tool. It returns the best skills from DI's library, their key rules, the DI tool that enforces each, and how to load them. `di_design_project` does this automatically and returns the skills it used.

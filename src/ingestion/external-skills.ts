@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from '../knowledge/store.js';
 import type { CapabilityLifecycleStatus } from '../types.js';
@@ -12,66 +13,23 @@ export interface ExternalSkillSpec {
   branch: string;
   skillPath: string;
   license: string;
-  category: 'ui_ux_hci' | 'motion_3d' | 'accessibility_qa' | 'graphic_brand';
+  category: 'ui_ux_hci' | 'motion_3d' | 'accessibility_qa' | 'graphic_brand' | 'frontend_engineering';
 }
 
-export const VETTED_EXTERNAL_SKILLS: ExternalSkillSpec[] = [
-  { id: 'better-ui', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-ui/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
-  { id: 'better-typography', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-typography/SKILL.md', license: 'MIT', category: 'graphic_brand' },
-  { id: 'better-colors', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-colors/SKILL.md', license: 'MIT', category: 'graphic_brand' },
-  { id: 'better-motion', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-motion/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'better-accessibility', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-accessibility/SKILL.md', license: 'MIT', category: 'accessibility_qa' },
-  { id: 'better-layout', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-layout/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
-  { id: 'better-writing', owner: 'jakubkrehel', repo: 'skills', branch: 'main', skillPath: 'skills/better-writing/SKILL.md', license: 'MIT', category: 'graphic_brand' },
-  { id: 'taste-skill', owner: 'Leonxlnx', repo: 'taste-skill', branch: 'main', skillPath: 'skills/taste-skill/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
-  { id: 'gsap-core', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-core/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'gsap-scrolltrigger', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-scrolltrigger/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'gsap-timeline', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-timeline/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'gsap-performance', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-performance/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'gsap-react', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-react/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'gsap-plugins', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-plugins/SKILL.md', license: 'MIT', category: 'motion_3d' },
-  { id: 'stitch-extract-design-md', owner: 'google-labs-code', repo: 'stitch-skills', branch: 'main', skillPath: 'plugins/stitch-design/skills/extract-design-md/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
-  { id: 'stitch-manage-design-system', owner: 'google-labs-code', repo: 'stitch-skills', branch: 'main', skillPath: 'plugins/stitch-design/skills/manage-design-system/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
-  // Design-quality / anti-slop packs. Vendored with their references + licences; executable tooling is excluded
-  // and recorded (with DI-native equivalents) in each skill's SOURCE.json.
-  { id: 'frontend-design', owner: 'anthropics', repo: 'skills', branch: 'main', skillPath: 'skills/frontend-design/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
-  { id: 'hallmark', owner: 'Nutlope', repo: 'hallmark', branch: 'main', skillPath: 'skills/hallmark/SKILL.md', license: 'MIT', category: 'ui_ux_hci' },
-  { id: 'impeccable', owner: 'pbakaus', repo: 'impeccable', branch: 'main', skillPath: '.agents/skills/impeccable/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
-  { id: 'web-design-guidelines', owner: 'vercel-labs', repo: 'agent-skills', branch: 'main', skillPath: 'skills/web-design-guidelines/SKILL.md', license: 'MIT', category: 'accessibility_qa' },
-  ...(
-    [
-      ['anti-ui-slop', 'Apache-2.0'],
-      ['ui-design', 'Apache-2.0'],
-      ['image-to-ui', 'MIT'],
-      ['ui-radar', 'MIT'],
-      ['uizze-ui', 'MIT'],
-    ] as const
-  ).map(([id, license]): ExternalSkillSpec => ({ id, owner: 'uizze', repo: 'uizze', branch: 'main', skillPath: `skills/${id}/SKILL.md`, license, category: 'ui_ux_hci' })),
-  ...(
-    [
-      ['animate', 'motion_3d'],
-      ['animate-expo', 'motion_3d'],
-      ['animation-performance', 'motion_3d'],
-      ['animation-vocabulary', 'motion_3d'],
-      ['apple-design', 'motion_3d'],
-      ['choreograph', 'motion_3d'],
-      ['find-animation-opportunities', 'motion_3d'],
-      ['gestures', 'motion_3d'],
-      ['improve-animations', 'motion_3d'],
-      ['remove-animations', 'motion_3d'],
-      ['review-animations', 'motion_3d'],
-      ['break-ui', 'accessibility_qa'],
-      ['emil-design-eng', 'ui_ux_hci'],
-      ['learn-taste', 'ui_ux_hci'],
-      ['mobile-native', 'ui_ux_hci'],
-      ['pick-ui-library', 'ui_ux_hci'],
-      ['prototype', 'ui_ux_hci'],
-      ['ask-emil', 'ui_ux_hci'],
-      ['ask-sonner', 'ui_ux_hci'],
-      ['write-swift', 'ui_ux_hci'],
-    ] as const
-  ).map(([id, category]): ExternalSkillSpec => ({ id, owner: 'emilkowalski', repo: 'skills', branch: 'main', skillPath: `skills/${id}/SKILL.md`, license: 'MIT', category })),
-];
+/**
+ * The vetted third-party skills vendored in external-skills/ — one data file is the single source of truth, so a new
+ * skill is added by vendoring its folder (with SOURCE.json) and one catalog entry. tests/skills.test.ts checks both
+ * directions (every catalog entry is vendored, every vendored folder is catalogued) plus licences and the
+ * no-executables policy.
+ */
+export const VETTED_EXTERNAL_SKILLS: ExternalSkillSpec[] = (() => {
+  const file = fileURLToPath(new URL('../../external-skills/catalog.json', import.meta.url));
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as ExternalSkillSpec[];
+  } catch {
+    return [];
+  }
+})();
 
 export interface ExternalImportRecord {
   id: string;

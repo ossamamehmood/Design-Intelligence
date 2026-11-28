@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/google-labs-code/stitch-skills/tree/c78718b7f0515a201daf495753bc31e096b4c463/plugins/stitch-design/skills/code-to-design",
+  "repo": "https://github.com/google-labs-code/stitch-skills",
+  "branch": "main",
+  "commit": "c78718b7f0515a201daf495753bc31e096b4c463",
+  "path": "plugins/stitch-design/skills/code-to-design",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-28T14:30:22.657Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": []
+}

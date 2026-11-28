@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-28T06:25:06.045Z",
+  "generatedAt": "2026-11-28T14:31:34.537Z",
   "brain": {
-    "totalEntries": 1161,
+    "totalEntries": 1254,
     "byDomain": {
       "personal": 8,
       "previous_projects": 5,
       "global": 82,
-      "technical": 1053,
+      "technical": 1145,
       "client": 0,
-      "project_specific": 13,
+      "project_specific": 14,
       "experimental": 0
     },
-    "graphEdges": 49
+    "graphEdges": 113
   },
   "research": {
     "sourcesEvaluated": 55,
@@ -19,10 +19,10 @@
     "blockedSources": 1
   },
   "skills": {
-    "totalLocalSkills": 1773,
-    "activeDesignSkills": 1006,
+    "totalLocalSkills": 1803,
+    "activeDesignSkills": 1034,
     "securityFlaggedSkills": 12,
-    "externalVettedSkills": 45
+    "externalVettedSkills": 109
   },
   "capabilities": {
     "countsByState": {

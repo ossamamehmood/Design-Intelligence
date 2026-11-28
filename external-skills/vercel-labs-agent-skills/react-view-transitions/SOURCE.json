@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-view-transitions",
+  "repo": "https://github.com/vercel-labs/agent-skills",
+  "branch": "main",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "path": "skills/react-view-transitions",
+  "license": "MIT (stated in the upstream README; the repository has no LICENSE file)",
+  "importedAt": "2026-11-28T14:30:26.861Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "SKILL.md",
+    "metadata.json",
+    "references/css-recipes.md",
+    "references/implementation.md",
+    "references/nextjs.md",
+    "references/patterns.md",
+    "references/troubleshooting.md"
+  ],
+  "excluded": []
+}

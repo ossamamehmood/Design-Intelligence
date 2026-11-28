@@ -27,6 +27,16 @@ test('frontmatter parser reads plain, quoted and block-scalar (>- and |) values'
   assert.equal(frontmatterValue(block, 'missing'), undefined);
 });
 
+test('catalog and vendored folders match exactly (no uncatalogued or missing skills)', () => {
+  const vendored = walk(EXT)
+    .filter((f) => path.basename(f) === 'SKILL.md')
+    .map((f) => path.relative(EXT, path.dirname(f)).replace(/\\/g, '/'))
+    .sort();
+  const catalogued = VETTED_EXTERNAL_SKILLS.map((s) => `${s.owner}-${s.repo}/${s.id}`).sort();
+  assert.ok(catalogued.length >= 100, `catalog has ${catalogued.length} skills`);
+  assert.deepEqual(vendored, catalogued);
+});
+
 test('every vetted external skill is vendored locally with provenance and its licence', () => {
   for (const spec of VETTED_EXTERNAL_SKILLS) {
     const dir = path.join(EXT, `${spec.owner}-${spec.repo}`, spec.id);

@@ -1,4 +1,4 @@
-# Architecture — DESIGN INTELLIGENCE (DI) 0.4
+# Architecture — DESIGN INTELLIGENCE (DI) 0.5
 
 ```
                 ┌──────────── Interfaces (all generated from src/core/tools.ts) ───────────┐
@@ -94,7 +94,7 @@ With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (an
 
 ## 5. Interop (`src/core/`, `src/interop/`)
 
-- `core/tools.ts` defines 27 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
+- `core/tools.ts` defines 28 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
 - `interop/mcp.ts` is the dual-era MCP core:
   - Modern requests are stateless: `_meta` versioning, `server/discover`, `resultType`, `ttlMs`/`cacheScope`, and errors -32022, -32020 and -32602.
   - Legacy clients get `initialize`, `ping` and plain results.
@@ -107,6 +107,11 @@ With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (an
 
 - `knowledge/` is the dual-partition SQLite brain: public (`global`, `technical`) and private (`personal`, `previous_projects`, `client`, `project_specific`, `experimental`). It uses BM25-style retrieval, versioned entries and graph edges. `preferences.ts` turns ratings into an EMA over archetype, font pairing and hue weights, which steers future concepts.
 - `skills/runtime.ts` provides full-text skill search (BM25 over ingested bodies plus name matching, weighted by a deterministic quality score), progressive loading (with provenance for vendored skills), and resource reads confined to the skill folder. It classifies executability honestly. Scripts run only after local approval, in a temp dir with a stripped environment and a 60 s timeout, and never for remote callers unless explicitly allowed.
+- `skills/intent.ts` turns one free-text request into an action.
+  - It scores the request against weighted rules after removing paths and URLs, and treats a deliverable as context unless the user asks for it.
+  - It extracts values verbatim: colours (hex or named), dark/light, motion level, hero visual, labelled copy, target files, the video template, the 3D scene and AAA.
+  - It builds the target tool's arguments and reports anything missing.
+  - `di_do` validates and runs that tool through the same handler layer, with skill topics pinned per job.
 - `skills/router.ts` turns a task into a skill plan.
   - Topic detection → per-topic search → relevance × quality × trust (DI 1.6, vetted 1.35, local 1.0).
   - Diversity: no more than two skills per pack, and each topic gets its best skill first.

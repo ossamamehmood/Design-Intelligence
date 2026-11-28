@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3bdd555649f278ee348c32a9302b24dcf1/.claude/skills/banner-design",
+  "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "branch": "main",
+  "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
+  "path": ".claude/skills/banner-design",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:26.714Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/banner-sizes-and-styles.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_design_project",
+    "di_color_palette / di_type_system / di_design_tokens",
+    "di_audit_design"
+  ]
+}

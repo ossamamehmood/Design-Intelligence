@@ -15,7 +15,8 @@ export function frontmatterValue(block: string, key: string): string | undefined
   if (i < 0) return undefined;
   const raw = lines[i].slice(key.length + 1).trim();
   const block_ = raw.match(/^([>|])[+-]?\s*$/);
-  if (block_) {
+  // Block scalars (> or |) and plain multi-line scalars (value starts on the next, indented lines).
+  if (block_ || raw === '') {
     const body: string[] = [];
     for (let j = i + 1; j < lines.length; j++) {
       if (lines[j].trim() === '') {
@@ -26,7 +27,8 @@ export function frontmatterValue(block: string, key: string): string | undefined
       body.push(lines[j].trim());
     }
     while (body.length && body[body.length - 1] === '') body.pop();
-    return block_[1] === '|' ? body.join('\n') : body.join(' ').replace(/\s+/g, ' ').trim();
+    if (!body.length) return undefined;
+    return block_?.[1] === '|' ? body.join('\n') : body.join(' ').replace(/\s+/g, ' ').trim();
   }
   if (/^".*"$/.test(raw)) return raw.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, ' ').replace(/\\\\/g, '\\');
   if (/^'.*'$/.test(raw)) return raw.slice(1, -1).replace(/''/g, "'");
@@ -48,19 +50,19 @@ function classifySkill(name: string, description: string): SkillRecord['category
 }
 
 function classifyText(hay: string): SkillRecord['category'] {
-  if (/brand|logo|graphic|editorial|copy|illustration|canvas-design|banner|favicon/.test(hay)) {
+  if (/brand|logo|graphic|editorial|copy|illustration|canvas-design|banner|favicon|typograph|font|colou?r|palette|\btheme/.test(hay)) {
     return 'graphic_brand';
   }
-  if (/motion|anim|gsap|threejs|webgl|shader|remotion|3d|spline|magic-animator|scroll/.test(hay)) {
+  if (/motion|anim|gsap|threejs|webgl|shader|remotion|3d|spline|magic-animator|scroll|gesture|transition/.test(hay)) {
     return 'motion_3d';
   }
-  if (/a11y|wcag|accesslint|audit|eval|playwright|qa|visual-validator|testing/.test(hay)) {
+  if (/a11y|wcag|accesslint|audit|eval|playwright|qa|visual-validator|testing|web vitals|core-web-vitals|lighthouse|^break$|break-ui|state-machine|edge cases/.test(hay)) {
     return 'accessibility_qa';
   }
-  if (/ui|ux|figma|hig|design-system|design-tokens|shadcn|radix|mobile-design|minimalist|brutalist|slop/.test(hay)) {
+  if (/ui|ux|figma|hig|design-system|design-tokens|design-?md|shadcn|radix|mobile-design|minimalist|brutalist|slop|layout|onboarding|signup|paywall|popup|pricing|checkout|conversion|\bcro\b|taste|interface/.test(hay)) {
     return 'ui_ux_hci';
   }
-  if (/react|next|tailwind|frontend|svelte|css|typescript|vite|expo|swiftui/.test(hay)) {
+  if (/react|next|tailwind|frontend|svelte|css|typescript|vite|expo|swiftui|composition/.test(hay)) {
     return 'frontend_engineering';
   }
   if (/research|strategy|product-manager|competitor|ab-test|analytics|seo|cro/.test(hay)) {

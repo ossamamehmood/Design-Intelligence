@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/web-quality-audit",
+  "repo": "https://github.com/addyosmani/web-quality-skills",
+  "branch": "main",
+  "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+  "path": "skills/web-quality-audit",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:18.530Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.executables-and-other",
+      "files": 1,
+      "kb": 4,
+      "reason": "Executable or non-text file; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "di_audit_design (accessibility, performance, technical, motion)",
+    "di_fix_design"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/11ca2b3bdd555649f278ee348c32a9302b24dcf1/.claude/skills/ui-ux-pro-max",
+  "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "branch": "main",
+  "commit": "11ca2b3bdd555649f278ee348c32a9302b24dcf1",
+  "path": ".claude/skills/ui-ux-pro-max",
+  "license": "MIT",
+  "importedAt": "2026-11-28T14:30:25.898Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "data/app-interface.csv",
+    "data/catalog-summary.json",
+    "data/charts.csv",
+    "data/colors.csv",
+    "data/data-provenance.json",
+    "data/google-font-licenses.json",
+    "data/icons.csv",
+    "data/landing.csv",
+    "data/motion.csv",
+    "data/products.csv",
+    "data/react-performance.csv",
+    "data/stacks/angular.csv",
+    "data/stacks/astro.csv",
+    "data/stacks/avalonia.csv",
+    "data/stacks/flutter.csv",
+    "data/stacks/html-tailwind.csv",
+    "data/stacks/javafx.csv",
+    "data/stacks/jetpack-compose.csv",
+    "data/stacks/laravel.csv",
+    "data/stacks/nextjs.csv",
+    "data/stacks/nuxt-ui.csv",
+    "data/stacks/nuxtjs.csv",
+    "data/stacks/pyside6-qss.csv",
+    "data/stacks/react-native.csv",
+    "data/stacks/react.csv",
+    "data/stacks/shadcn.csv",
+    "data/stacks/svelte.csv",
+    "data/stacks/swiftui.csv",
+    "data/stacks/threejs.csv",
+    "data/stacks/uno.csv",
+    "data/stacks/uwp.csv",
+    "data/stacks/vue.csv",
+    "data/stacks/winui.csv",
+    "data/stacks/wpf.csv",
+    "data/styles.csv",
+    "data/typography.csv",
+    "data/ui-reasoning.csv",
+    "data/ux-guidelines.csv",
+    "references/pro-rules.md",
+    "references/quick-reference.md"
+  ],
+  "excluded": [
+    {
+      "path": "data/google-fonts.csv",
+      "files": 1,
+      "kb": 732,
+      "reason": "Large data catalogue (> 500 KB), too big for agents to read usefully; DI ships its own font and icon systems. See upstream."
+    },
+    {
+      "path": "data/phosphor-icons-upstream.json",
+      "files": 1,
+      "kb": 836,
+      "reason": "Large data catalogue (> 500 KB), too big for agents to read usefully; DI ships its own font and icon systems. See upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 40,
+      "kb": 561,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents. (Python search/generators)"
+    }
+  ],
+  "diEquivalents": [
+    "di_design_project",
+    "di_color_palette / di_type_system / di_design_tokens",
+    "di_audit_design"
+  ]
+}

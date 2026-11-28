@@ -61,12 +61,13 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 | Tier | Source | What DI does |
 |---|---|---|
 | DI packs | `skills/` in this repository | Written for DI, reviewed with the code |
-| Vetted packs | `external-skills/` (45 skills) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
+| Vetted packs | `external-skills/` (109 skills, listed in `catalog.json`) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
 | Local library | `~/.agents/skills`, `DI_SKILLS_DIR` | Security-scanned on indexing; never trusted automatically |
 
 ### Vendoring policy (enforced by `tests/skills.test.ts`)
 
-- Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries or large assets.
+- `external-skills/catalog.json` and the vendored folders must match exactly. Nothing uncatalogued ships, and nothing catalogued goes missing.
+- Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries, fonts or images, and no single file over 500 KB.
 - Every vendored skill has a `SOURCE.json` with the repo, commit, licence, every excluded path with the reason, and the DI tool that replaces it. For example, Impeccable's launcher downloads and runs a native binary, so it isn't vendored.
 - Updating a pack means downloading it into a fresh folder, reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
 
@@ -75,6 +76,12 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 - **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell.
 - **Flagged skills:** they can't be loaded through the tool or MCP layer. They're never planned, listed as MCP resources or autocompleted. Search results still show them, marked "review", so you know they exist.
 - **Provenance on load:** loading a vendored skill returns its provenance, so an agent knows what was excluded and what to use instead.
+
+### One-line requests (`di_do`)
+
+- The intent engine is deterministic and offline. It never executes text from the request; it only chooses which DI tool to call and with which validated arguments.
+- File paths and URLs in a request still go through the normal confinement rules: remote callers can reach only the output folder, and remote URLs need `DI_ALLOW_REMOTE_URLS=1`.
+- `di_do` never overwrites your files. Fixes are written to `*.fixed.html`.
 
 ### Skill router and precedence
 

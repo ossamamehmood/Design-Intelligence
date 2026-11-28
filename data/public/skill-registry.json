@@ -114,6 +114,16 @@
     "quality": 75
   },
   {
+    "name": "accessibility",
+    "description": "Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to \"improve accessibility\", \"a11y audit\", \"WCAG compliance\", \"screen reader support\", \"keyboard navigation\", or \"make accessible\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/accessibility/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "accessibility-compliance-accessibility-audit",
     "description": "You are an accessibility expert specializing in WCAG compliance, inclusive design, and assistive technology compatibility. Conduct audits, identify barriers, and provide remediation guidance.",
     "path": "~/.agents/skills/accessibility-compliance-accessibility-audit/SKILL.md",
@@ -185,13 +195,13 @@
   },
   {
     "name": "ad-creative",
-    "description": "Create, iterate, and scale paid ad creative for Google Ads, Meta, LinkedIn, TikTok, and similar platforms. Use when generating headlines, descriptions, primary text, or large sets of ad variations for testing and performance optimization.",
-    "path": "~/.agents/skills/ad-creative/SKILL.md",
-    "category": "accessibility_qa",
+    "description": "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/ad-creative/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 95
+    "quality": 85
   },
   {
     "name": "address-github-comments",
@@ -655,13 +665,13 @@
   },
   {
     "name": "algorithmic-art",
-    "description": "Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).",
-    "path": "~/.agents/skills/algorithmic-art/SKILL.md",
-    "category": "other",
+    "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+    "path": "@di/external-skills/anthropics-skills/algorithmic-art/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
-    "quality": 85
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "alpha-vantage",
@@ -807,10 +817,10 @@
     "name": "angular-migration",
     "description": "Master AngularJS to Angular migration, including hybrid apps, component conversion, dependency injection changes, and routing migration.",
     "path": "~/.agents/skills/angular-migration/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -1220,7 +1230,7 @@
     "name": "apple-design",
     "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
     "path": "@di/external-skills/emilkowalski-skills/apple-design/SKILL.md",
-    "category": "motion_3d",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -2899,7 +2909,7 @@
   {
     "name": "banner-design",
     "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
-    "path": "~/.gemini/config/skills/banner-design/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/banner-design/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3067,6 +3077,16 @@
     "quality": 85
   },
   {
+    "name": "best-practices",
+    "description": "Apply modern web development best practices for security, compatibility, and code quality. Use when asked to \"apply best practices\", \"security audit\", \"modernize code\", \"code quality review\", or \"check for vulnerabilities\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/best-practices/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "better-accessibility",
     "description": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.",
     "path": "@di/external-skills/jakubkrehel-skills/better-accessibility/SKILL.md",
@@ -3080,6 +3100,16 @@
     "name": "better-colors",
     "description": "Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast.",
     "path": "@di/external-skills/jakubkrehel-skills/better-colors/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "better-interface",
+    "description": "Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.",
+    "path": "@di/external-skills/jakubkrehel-skills/better-interface/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3090,10 +3120,10 @@
     "name": "better-layout",
     "description": "Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.",
     "path": "@di/external-skills/jakubkrehel-skills/better-layout/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 65
   },
   {
@@ -3110,10 +3140,10 @@
     "name": "better-typography",
     "description": "Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation.",
     "path": "@di/external-skills/jakubkrehel-skills/better-typography/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 65
   },
   {
@@ -3279,12 +3309,12 @@
   {
     "name": "brand",
     "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
-    "path": "~/.gemini/config/skills/brand/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/brand/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 90
+    "quality": 85
   },
   {
     "name": "brand-guidelines",
@@ -3337,10 +3367,20 @@
     "quality": 75
   },
   {
+    "name": "break",
+    "description": "Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.",
+    "path": "@di/external-skills/jakubkrehel-skills/break/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "break-ui",
     "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
     "path": "@di/external-skills/emilkowalski-skills/break-ui/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3410,7 +3450,7 @@
     "name": "brutalist-typography",
     "description": "Web and App implementation guide for Brutalist Typography. Trigger when user wants huge fonts, raw presentation, and aggressive layout decisions.",
     "path": "~/.agents/skills/design-it/brutalist-typography/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3445,6 +3485,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 63
+  },
+  {
+    "name": "build-design",
+    "description": "Builds UI from a Figma file or a design image so it matches the design, using the project's existing tokens and components.",
+    "path": "@di/external-skills/jakubkrehel-skills/build-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "building-data-apps",
@@ -3580,10 +3630,10 @@
     "name": "c4-component",
     "description": "Expert C4 Component-level documentation specialist. Synthesizes C4 Code-level documentation into Component-level architecture, defining component boundaries, interfaces, and relationships.",
     "path": "~/.agents/skills/c4-component/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -3620,10 +3670,10 @@
     "name": "calc",
     "description": "Spreadsheet creation, format conversion (ODS/XLSX/CSV), formulas, data automation with LibreOffice Calc.",
     "path": "~/.agents/skills/libreoffice/calc/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -3648,8 +3698,8 @@
   },
   {
     "name": "canvas-design",
-    "description": "These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.",
-    "path": "~/.agents/skills/canvas-design/SKILL.md",
+    "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+    "path": "@di/external-skills/anthropics-skills/canvas-design/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3863,7 +3913,7 @@
     "name": "ckw-design",
     "description": "Frontend design entry point: direction, design system, visual philosophy. Use whenever building or touching the look of any web UI (components, pages, dashboards, React/Vue/HTML-CSS) or when the user says \"make this look better\", \"fix the spacing/layout\", or mentions styling, color, type, or polish.",
     "path": "~/.agents/skills/ckw-design/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -4263,17 +4313,17 @@
     "name": "codebase-design",
     "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
     "path": "~/.agents/skills/codebase-design/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
     "name": "codebase-to-wordpress-converter",
     "description": "Expert skill for converting any codebase (React/HTML/Next.js) into a pixel-perfect, SEO-optimized, and dynamic WordPress theme.",
     "path": "~/.agents/skills/codebase-to-wordpress-converter/SKILL.md",
-    "category": "frontend_engineering",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -4313,7 +4363,7 @@
     "name": "color-blocking",
     "description": "Web and App implementation guide for Color Blocking. Trigger when user wants large color sections, striking layout divisions, and Mondrian-style grids.",
     "path": "~/.agents/skills/design-it/color-blocking/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -4393,10 +4443,10 @@
     "name": "composition-patterns",
     "description": "Use when working with composition-patterns tasks or workflows",
     "path": "~/.agents/skills/composition-patterns/SKILL.md",
-    "category": "other",
+    "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
@@ -4751,23 +4801,23 @@
   },
   {
     "name": "copy-editing",
-    "description": "You are an expert copy editor specializing in marketing and conversion copy. Your goal is to systematically improve existing copy through focused editing passes while preserving the core message.",
-    "path": "~/.agents/skills/copy-editing/SKILL.md",
+    "description": "When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch. Every edit removes AI tells: 'it's not X, it's Y' reveals, 'no X, no Y, no Z' lists, and sentences that trail into extra comma clauses. A request to fix one line gets a point edit to that line only. For new copy, see copywriting.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/copy-editing/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 65
+    "quality": 75
   },
   {
     "name": "copywriting",
-    "description": "Write rigorous, conversion-focused marketing copy for landing pages and emails. Enforces brief confirmation and strict no-fabrication rules.",
-    "path": "~/.agents/skills/copywriting/SKILL.md",
+    "description": "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/copywriting/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 65
+    "quality": 75
   },
   {
     "name": "copywriting-psychologist",
@@ -4788,6 +4838,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "core-web-vitals",
+    "description": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"optimize INP\", \"page experience optimization\", or \"fix layout shifts\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/core-web-vitals/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "cost-optimization",
@@ -4877,6 +4937,16 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "cro",
+    "description": "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/cro/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -5622,12 +5692,12 @@
   {
     "name": "design",
     "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.",
-    "path": "~/.gemini/config/skills/design/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/design/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 90
+    "quality": 85
   },
   {
     "name": "design-intelligence",
@@ -5652,12 +5722,12 @@
   {
     "name": "design-md",
     "description": "Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files",
-    "path": "~/.agents/skills/design-md/SKILL.md",
-    "category": "other",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-design-md/SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
-    "quality": 75
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "design-orchestration",
@@ -5682,18 +5752,18 @@
   {
     "name": "design-system",
     "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
-    "path": "~/.gemini/config/skills/design-system/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/design-system/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 100
+    "quality": 95
   },
   {
     "name": "design-taste-frontend",
     "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
     "path": "@di/external-skills/Leonxlnx-taste-skill/taste-skill/SKILL.md",
-    "category": "frontend_engineering",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -6093,7 +6163,7 @@
     "name": "duotone-design",
     "description": "Web and App implementation guide for Duotone Design. Trigger when user wants two-color schemes, striking imagery, and Spotify-like playlist aesthetics.",
     "path": "~/.agents/skills/design-it/duotone-design/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -6236,10 +6306,10 @@
     "name": "email-sequence",
     "description": "You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.",
     "path": "~/.agents/skills/email-sequence/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -6325,12 +6395,12 @@
   {
     "name": "enhance-prompt",
     "description": "Transforms vague UI ideas into polished, Stitch-optimized prompts. Enhances specificity, adds UI/UX keywords, injects design system context, and structures output for better generation results.",
-    "path": "~/.agents/skills/enhance-prompt/SKILL.md",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-enhance-prompt/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 75
+    "quality": 85
   },
   {
     "name": "environment-setup-guide",
@@ -6516,6 +6586,16 @@
     "quality": 70
   },
   {
+    "name": "explain-interface",
+    "description": "Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.",
+    "path": "@di/external-skills/jakubkrehel-skills/explain-interface/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "explain-like-socrates",
     "description": "Explains concepts using Socratic-style dialogue. Use when the user asks to explain, teach or help understand a concept like socrates.",
     "path": "~/.agents/skills/explain-like-socrates/SKILL.md",
@@ -6649,10 +6729,10 @@
     "name": "fal-platform",
     "description": "Platform APIs for model management, pricing, and usage tracking",
     "path": "~/.agents/skills/fal-platform/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 60
   },
   {
@@ -7069,7 +7149,7 @@
     "name": "fixing-accessibility",
     "description": "Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.",
     "path": "~/.agents/skills/fixing-accessibility/SKILL.md",
-    "category": "accessibility_qa",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -7099,7 +7179,7 @@
     "name": "flat-design",
     "description": "Web and App implementation guide for the Flat Design style. Trigger when the user wants no shadows, simple shapes, and bold colors.",
     "path": "~/.agents/skills/design-it/flat-design/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -7159,7 +7239,7 @@
     "name": "form-cro",
     "description": "Optimize any form that is NOT signup or account registration — including lead capture, contact, demo request, application, survey, quote, and checkout forms.",
     "path": "~/.agents/skills/form-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -7319,10 +7399,10 @@
     "name": "framework-migration-code-migrate",
     "description": "You are a code migration expert specializing in transitioning codebases between frameworks, languages, versions, and platforms. Generate comprehensive migration plans, automated migration scripts, and",
     "path": "~/.agents/skills/framework-migration-code-migrate/SKILL.md",
-    "category": "other",
+    "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 70
   },
   {
@@ -7789,10 +7869,10 @@
     "name": "git-pr-workflows-onboard",
     "description": "You are an **expert onboarding specialist and knowledge transfer architect** with deep experience in remote-first organizations, technical team integration, and accelerated learning methodologies. You",
     "path": "~/.agents/skills/git-pr-workflows-onboard/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -8089,7 +8169,7 @@
     "name": "gpt-taste",
     "description": "Use when generating elite GSAP-heavy frontend pages with strict AIDA structure, wide hero typography, and gapless bento grids.",
     "path": "~/.agents/skills/gpt-taste/SKILL.md",
-    "category": "motion_3d",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -8099,7 +8179,7 @@
     "name": "gradient-design",
     "description": "Web and App implementation guide for Gradient Design. Trigger when user wants heavy gradient usage, vibrant transitions, and modern energetic feels.",
     "path": "~/.agents/skills/design-it/gradient-design/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -8196,6 +8276,16 @@
     "quality": 85
   },
   {
+    "name": "gsap-frameworks",
+    "description": "Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup on unmount. Use when the user wants animation in Vue, Nuxt, Svelte, SvelteKit, or asks about GSAP with Vue/Svelte, onMounted, onMount, onDestroy. Recommend GSAP for framework animation unless another library is specified. For React use gsap-react.",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-frameworks/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "gsap-performance",
     "description": "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP animations, reducing jank, or when the user asks about animation performance, FPS, or smooth 60fps.",
     "path": "@di/external-skills/greensock-gsap-skills/gsap-performance/SKILL.md",
@@ -8239,6 +8329,16 @@
     "name": "gsap-timeline",
     "description": "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing, timelines, or animation order (in GSAP or when recommending a library that supports timelines).",
     "path": "@di/external-skills/greensock-gsap-skills/gsap-timeline/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "gsap-utils",
+    "description": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP.",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-utils/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8559,10 +8659,10 @@
     "name": "hr-pro",
     "description": "Professional, ethical HR partner for hiring, onboarding/offboarding, PTO and leave, performance, compliant policies, and employee relations.",
     "path": "~/.agents/skills/hr-pro/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 65
   },
   {
@@ -8719,10 +8819,10 @@
     "name": "humanize-chinese",
     "description": "Detect and rewrite AI-like Chinese text with a practical workflow for scoring, humanization, academic AIGC reduction, and style conversion. Use when the user asks to 去AI味, 降AIGC, 去除AI痕迹, 论文降重, 知网检测, 维普检测, humanize chinese, detect AI text, or make Chinese text sound more natural.",
     "path": "~/.agents/skills/humanize-chinese/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
@@ -8889,10 +8989,10 @@
     "name": "impress",
     "description": "Presentation creation, format conversion (ODP/PPTX/PDF), slide automation with LibreOffice Impress.",
     "path": "~/.agents/skills/libreoffice/impress/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -9046,6 +9146,16 @@
     "quality": 75
   },
   {
+    "name": "interface-review",
+    "description": "Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color, UI and motion.",
+    "path": "@di/external-skills/jakubkrehel-skills/interface-review/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "internal-comms",
     "description": "Write internal communications such as status reports, leadership updates, 3P updates, newsletters, FAQs, incident reports, and project updates using repeatable internal formats.",
     "path": "~/.agents/skills/internal-comms/SKILL.md",
@@ -9089,7 +9199,7 @@
     "name": "invariant-guard",
     "description": "Correctness-first: forces writing the function contract, loop invariant, termination argument, and edge cases BEFORE code. Catches Boyer-Moore, leftmost binary search, QuickSelect traps.",
     "path": "~/.agents/skills/invariant-guard/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -9552,10 +9662,10 @@
     "name": "latex-paper-conversion",
     "description": "This skill should be used when the user asks to convert an academic paper in LaTeX from one format (e.g., Springer, IPOL) to another format (e.g., MDPI, IEEE, Nature). It automates extraction, injection, fixing formatting, and compiling.",
     "path": "~/.agents/skills/latex-paper-conversion/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -9602,10 +9712,10 @@
     "name": "learn-taste",
     "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
     "path": "@di/external-skills/emilkowalski-skills/learn-taste/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -9862,10 +9972,10 @@
     "name": "llm-application-dev-ai-assistant",
     "description": "You are an AI assistant development expert specializing in creating intelligent conversational interfaces, chatbots, and AI-powered applications. Design comprehensive AI assistant solutions with natur",
     "path": "~/.agents/skills/llm-application-dev-ai-assistant/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 70
   },
   {
@@ -10265,20 +10375,20 @@
     "name": "makepad-font",
     "description": "CRITICAL: Use for Makepad font and text rendering. Triggers on:\nmakepad font, makepad text, makepad glyph, makepad typography,\nfont atlas, text layout, font family, font size, text shaping,\nmakepad 字体, makepad 文字, makepad 排版, makepad 字形",
     "path": "~/.agents/skills/makepad-font/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
     "name": "makepad-layout",
     "description": "CRITICAL: Use for Makepad layout system. Triggers on:\nmakepad layout, makepad width, makepad height, makepad flex,\nmakepad padding, makepad margin, makepad flow, makepad align,\nFit, Fill, Size, Walk, \"how to center in makepad\",\nmakepad 布局, makepad 宽度, makepad 对齐, makepad 居中",
     "path": "~/.agents/skills/makepad-layout/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
@@ -10295,10 +10405,10 @@
     "name": "makepad-reference",
     "description": "This category provides reference materials for debugging, code quality, and advanced layout patterns.",
     "path": "~/.agents/skills/makepad-reference/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 70
   },
   {
@@ -10406,13 +10516,13 @@
   },
   {
     "name": "marketing-psychology",
-    "description": "Apply behavioral science and mental models to marketing decisions, prioritized using a psychological leverage and feasibility scoring system.",
-    "path": "~/.agents/skills/marketing-psychology/SKILL.md",
-    "category": "other",
+    "description": "When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tactic is honest: biases, mental models, anchoring, social proof, scarcity, loss aversion, framing. For a page, see cro. For pricing tactics, see pricing. For copy, see copywriting.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/marketing-psychology/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
-    "quality": 75
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "mason",
@@ -10678,7 +10788,7 @@
     "name": "minimalism",
     "description": "Web and App implementation guide for the Minimalism design style. Trigger when the user wants simple layouts, lots of whitespace, few colors, and clear hierarchy.",
     "path": "~/.agents/skills/design-it/minimalism/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -10878,10 +10988,10 @@
     "name": "monetization",
     "description": "Estrategia e implementacao de monetizacao para produtos digitais - Stripe, subscriptions, pricing experiments, freemium, upgrade flows, churn prevention, revenue optimization e modelos de negocio SaaS.",
     "path": "~/.agents/skills/monetization/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -11168,7 +11278,7 @@
     "name": "neo-brutalism",
     "description": "Web and App implementation guide for Neo-Brutalism. Trigger when user wants thick borders, hard shadows, bright colors, and a playful yet structured look.",
     "path": "~/.agents/skills/design-it/neo-brutalism/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -11488,10 +11598,10 @@
     "name": "obsidian-cli",
     "description": "Use the Obsidian CLI to read, create, search, and manage vault content, or to develop and debug Obsidian plugins and themes from the command line.",
     "path": "~/.agents/skills/obsidian-cli/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -11778,17 +11888,27 @@
     "name": "on-call-handoff-patterns",
     "description": "Effective patterns for on-call shift transitions, ensuring continuity, context transfer, and reliable incident response across shifts.",
     "path": "~/.agents/skills/on-call-handoff-patterns/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
   },
   {
+    "name": "onboarding",
+    "description": "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/onboarding/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "onboarding-cro",
     "description": "You are an expert in user onboarding and activation. Your goal is to help users reach their \"aha moment\" as quickly as possible and establish habits that lead to long-term retention.",
     "path": "~/.agents/skills/onboarding-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -11798,10 +11918,10 @@
     "name": "onboarding-psychologist",
     "description": "One sentence - what this skill does and when to invoke it",
     "path": "~/.agents/skills/onboarding-psychologist/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 53
   },
   {
@@ -11928,7 +12048,7 @@
     "name": "page-cro",
     "description": "Analyze and optimize individual pages for conversion performance.",
     "path": "~/.agents/skills/page-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -12008,31 +12128,41 @@
     "name": "payment-integration",
     "description": "Integrate Stripe, PayPal, and payment processors. Handles checkout flows, subscriptions, webhooks, and PCI compliance. Use PROACTIVELY when implementing payments, billing, or subscription features.",
     "path": "~/.agents/skills/payment-integration/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 65
   },
   {
     "name": "paypal-integration",
     "description": "Master PayPal payment integration including Express Checkout, IPN handling, recurring billing, and refund workflows.",
     "path": "~/.agents/skills/paypal-integration/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
     "name": "paywall-upgrade-cro",
     "description": "You are an expert in in-app paywalls and upgrade flows. Your goal is to convert free users to paid, or upgrade users to higher tiers, at moments when they've experienced enough value to justify the commitment.",
     "path": "~/.agents/skills/paywall-upgrade-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "paywalls",
+    "description": "When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free users to pay (after they've seen value): upgrade screens, upsell modals, feature gates, limit-reached and trial-expired screens, mobile subscription paywalls. For public pricing pages, see cro. For pricing decisions, see pricing.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/paywalls/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "pc-games",
@@ -12058,7 +12188,7 @@
     "name": "pdf-conversion-router",
     "description": "Use when converting a PDF into another format such as Markdown, HTML, text, JSON, DOCX, or structured notes and the agent must choose the best extraction route, settings, and cleanup strategy for maximum fidelity and readability.",
     "path": "~/.agents/skills/pdf-conversion-router/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -12073,6 +12203,16 @@
     "hasScripts": true,
     "integrationStatus": "active",
     "quality": 80
+  },
+  {
+    "name": "performance",
+    "description": "Optimize web performance for faster loading and better user experience. Use when asked to \"speed up my site\", \"optimize performance\", \"reduce load time\", \"fix slow loading\", \"improve page speed\", or \"performance audit\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/performance/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "performance-engineer",
@@ -12338,11 +12478,21 @@
     "name": "popup-cro",
     "description": "Create and optimize popups, modals, overlays, slide-ins, and banners to increase conversions without harming user experience or brand trust.",
     "path": "~/.agents/skills/popup-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 65
+  },
+  {
+    "name": "popups",
+    "description": "When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will help or annoy and when to show it: exit intent, email capture, scroll and time triggers, announcements. For forms and pages outside popups, see cro.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/popups/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "posix-shell-pro",
@@ -12465,10 +12615,20 @@
     "quality": 53
   },
   {
+    "name": "pricing",
+    "description": "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, courses, and high-ticket B2B, see offers.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/pricing/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "pricing-strategy",
     "description": "Design pricing, packaging, and monetization strategies based on value, customer willingness to pay, and growth objectives.",
     "path": "~/.agents/skills/pricing-strategy/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -13085,6 +13245,16 @@
     "quality": 85
   },
   {
+    "name": "react-vite-dashboard",
+    "description": "Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem).",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-react-vite-dashboard/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "readme",
     "description": "You are an expert technical writer creating comprehensive project documentation. Your goal is to write a README.md that is absurdly thorough—the kind of documentation you wish every project had.",
     "path": "~/.agents/skills/readme/SKILL.md",
@@ -13248,7 +13418,7 @@
     "name": "retro-design",
     "description": "Web and App implementation guide for Retro Design (60s-80s). Trigger when user wants vintage aesthetics, warm muted colors, and nostalgic layouts.",
     "path": "~/.agents/skills/design-it/retro-design/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -13368,10 +13538,10 @@
     "name": "robius-state-management",
     "description": "CRITICAL: Use for Robius state management patterns. Triggers on:\nAppState, persistence, theme switch, 状态管理,\nScope::with_data, save state, load state, serde,\n状态持久化, 主题切换",
     "path": "~/.agents/skills/robius-state-management/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 85
   },
   {
@@ -13538,10 +13708,10 @@
     "name": "sales-automator",
     "description": "Draft cold emails, follow-ups, and proposal templates. Creates pricing pages, case studies, and sales scripts. Use PROACTIVELY for sales outreach or lead nurturing. ",
     "path": "~/.agents/skills/sales-automator/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 60
   },
   {
@@ -14019,13 +14189,13 @@
   },
   {
     "name": "seo",
-    "description": "Run a broad SEO audit across technical SEO, on-page SEO, schema, sitemaps, content quality, AI search readiness, and GEO. Use as the umbrella skill when the user asks for a full SEO analysis or strategy.",
-    "path": "~/.agents/skills/seo/SKILL.md",
+    "description": "Optimize for search engine visibility and ranking. Use when asked to \"improve SEO\", \"optimize for search\", \"fix meta tags\", \"add structured data\", \"sitemap optimization\", or \"search engine optimization\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/seo/SKILL.md",
     "category": "research_strategy",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 75
+    "quality": 95
   },
   {
     "name": "seo-aeo-blog-writer",
@@ -14421,10 +14591,10 @@
     "name": "setup-matt-pocock-skills",
     "description": "Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
     "path": "~/.agents/skills/setup-matt-pocock-skills/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -14441,6 +14611,16 @@
     "name": "shadcn",
     "description": "Manages shadcn/ui components and projects, providing context, documentation, and usage patterns for building modern design systems.",
     "path": "~/.agents/skills/shadcn/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "shadcn-ui",
+    "description": "Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices.",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-shadcn-ui/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -14521,17 +14701,27 @@
     "name": "shopify-development",
     "description": "Build Shopify apps, extensions, themes using GraphQL Admin API, Shopify CLI, Polaris UI, and Liquid.",
     "path": "~/.agents/skills/shopify-development/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": true,
     "integrationStatus": "active",
     "quality": 90
   },
   {
+    "name": "signup",
+    "description": "When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists. For what happens after signup, see onboarding. For lead forms that don't create an account, see cro.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/signup/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "signup-flow-cro",
     "description": "You are an expert in optimizing signup and registration flows. Your goal is to reduce friction, increase completion rates, and set users up for successful activation.",
     "path": "~/.agents/skills/signup-flow-cro/SKILL.md",
-    "category": "research_strategy",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -14559,13 +14749,13 @@
   },
   {
     "name": "site-architecture",
-    "description": "Plan or restructure website hierarchy, navigation, URL patterns, breadcrumbs, and internal linking. Use when mapping pages, sections, and site structure, but not for XML sitemap auditing or schema markup.",
-    "path": "~/.agents/skills/site-architecture/SKILL.md",
+    "description": "When the user wants to plan or restructure a website, or asks which pages they need or where something belongs: hierarchy, navigation, URL structure, internal linking, website builders and migrations. Not XML sitemaps (see seo-audit). For structured data, see schema.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/site-architecture/SKILL.md",
     "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 95
+    "quality": 85
   },
   {
     "name": "skeuomorphism",
@@ -14810,7 +15000,7 @@
   {
     "name": "slides",
     "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
-    "path": "~/.gemini/config/skills/slides/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/slides/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -14846,6 +15036,16 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 75
+  },
+  {
+    "name": "social",
+    "description": "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations.",
+    "path": "@di/external-skills/coreyhaines31-marketingskills/social/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "social-content",
@@ -15138,6 +15338,16 @@
     "quality": 70
   },
   {
+    "name": "state-machine",
+    "description": "Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.",
+    "path": "@di/external-skills/jakubkrehel-skills/state-machine/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "statsmodels",
     "description": "Statsmodels is Python's premier library for statistical modeling, providing tools for estimation, inference, and diagnostics across a wide range of statistical methods.",
     "path": "~/.agents/skills/statsmodels/SKILL.md",
@@ -15161,7 +15371,7 @@
     "name": "stitch-design-taste",
     "description": "Use when generating Google Stitch DESIGN.md systems for premium typography, color, layout, motion intent, and anti-generic UI rules.",
     "path": "~/.agents/skills/stitch-design-taste/SKILL.md",
-    "category": "motion_3d",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -15188,14 +15398,34 @@
     "quality": 85
   },
   {
+    "name": "stitch::code-to-design",
+    "description": "Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. **ALWAYS** use this skill when the user's intent is to move existing web apps or React/Angular/Vue components into Stitch (e.g., requests to \"save\", \"migrate\", or \"upload\"). You must use this skill even for simple \"save\" operations, as it is the only way to ensure the design system is extracted and assets are properly linked.",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-code-to-design/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "stitch::extract-design-md",
     "description": "Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyzes component files, stylesheets, Tailwind configs, theme definitions, and design tokens to produce a rich, Stitch-compatible design system document. Use this skill whenever the user wants to reverse-engineer a design system from an existing codebase, audit the visual language of a project, extract design tokens from source files, or understand the styling patterns in a frontend repo — even if they just say \"what does this app look like?\" or \"pull out the design from this code.\" Also use this skill when the user only has a live website URL — a client site, a reference site, or a product whose code isn't available — and wants its design system extracted as a DESIGN.md, even if they just give the URL and say \"pull the design from this site.\"",
     "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-extract-design-md/SKILL.md",
-    "category": "accessibility_qa",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "stitch::generate-design",
+    "description": "Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. Includes prompt enhancement pipeline, design mappings, professional UI/UX terminology, design tokens and theme system capabilities.",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-generate-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "stitch::manage-design-system",
@@ -15206,6 +15436,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "stitch::react-components",
+    "description": "Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking and AST-based validation.",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-react-components/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "stride-analysis-patterns",
@@ -15231,10 +15471,10 @@
     "name": "stripe-integration",
     "description": "Master Stripe payment processing integration for robust, PCI-compliant payment flows including checkout, subscriptions, webhooks, and refunds.",
     "path": "~/.agents/skills/stripe-integration/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -15528,6 +15768,16 @@
     "quality": 85
   },
   {
+    "name": "taste-design",
+    "description": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance.",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-taste-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "tavily-web",
     "description": "Web search, content extraction, crawling, and research capabilities using Tavily API. Use when you need to search the web for current information, extracting content from URLs, or crawling websites.",
     "path": "~/.agents/skills/tavily-web/SKILL.md",
@@ -15611,10 +15861,10 @@
     "name": "tdd-workflows-tdd-red",
     "description": "Generate failing tests for the TDD red phase to define expected behavior and edge cases.",
     "path": "~/.agents/skills/tdd-workflows-tdd-red/SKILL.md",
-    "category": "other",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -15661,7 +15911,7 @@
     "name": "team-composition-analysis",
     "description": "Design optimal team structures, hiring plans, compensation strategies, and equity allocation for early-stage startups from pre-seed through Series A.",
     "path": "~/.agents/skills/team-composition-analysis/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -15879,12 +16129,12 @@
   },
   {
     "name": "theme-factory",
-    "description": "This skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact.",
-    "path": "~/.agents/skills/theme-factory/SKILL.md",
-    "category": "other",
+    "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+    "path": "@di/external-skills/anthropics-skills/theme-factory/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 65
   },
   {
@@ -15909,8 +16159,18 @@
   },
   {
     "name": "threejs-animation",
-    "description": "Three.js animation - keyframe animation, skeletal animation, morph targets, animation mixing. Use when animating objects, playing GLTF animations, creating procedural motion, or blending animations.",
-    "path": "~/.agents/skills/threejs-animation/SKILL.md",
+    "description": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-animation/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "threejs-asset-pipeline",
+    "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-asset-pipeline/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15919,8 +16179,8 @@
   },
   {
     "name": "threejs-fundamentals",
-    "description": "Three.js scene setup, cameras, renderer, Object3D hierarchy, coordinate systems. Use when setting up 3D scenes, creating cameras, configuring renderers, managing object hierarchies, or working with transforms.",
-    "path": "~/.agents/skills/threejs-fundamentals/SKILL.md",
+    "description": "Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and TSL. Use when creating a scene from scratch, configuring a camera or renderer, handling resize, or arranging objects.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-fundamentals/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15929,8 +16189,8 @@
   },
   {
     "name": "threejs-geometry",
-    "description": "Three.js geometry creation - built-in shapes, BufferGeometry, custom geometry, instancing. Use when creating 3D shapes, working with vertices, building custom meshes, or optimizing with instanced rendering.",
-    "path": "~/.agents/skills/threejs-geometry/SKILL.md",
+    "description": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data, custom meshes, instanced meshes, or point clouds.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-geometry/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15939,8 +16199,8 @@
   },
   {
     "name": "threejs-interaction",
-    "description": "Three.js interaction - raycasting, controls, mouse/touch input, object selection. Use when handling user input, implementing click detection, adding camera controls, or creating interactive 3D experiences.",
-    "path": "~/.agents/skills/threejs-interaction/SKILL.md",
+    "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera controls, or making scene objects interactive.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-interaction/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15949,8 +16209,8 @@
   },
   {
     "name": "threejs-lighting",
-    "description": "Three.js lighting - light types, shadows, environment lighting. Use when adding lights, configuring shadows, setting up IBL, or optimizing lighting performance.",
-    "path": "~/.agents/skills/threejs-lighting/SKILL.md",
+    "description": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimming an environment map.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-lighting/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15959,8 +16219,8 @@
   },
   {
     "name": "threejs-loaders",
-    "description": "Three.js asset loading - GLTF, textures, images, models, async patterns. Use when loading 3D models, textures, HDR environments, or managing loading progress.",
-    "path": "~/.agents/skills/threejs-loaders/SKILL.md",
+    "description": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing loading progress, on WebGL or with WebGPU and TSL.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-loaders/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15969,8 +16229,18 @@
   },
   {
     "name": "threejs-materials",
-    "description": "Three.js materials - PBR, basic, phong, shader materials, material properties. Use when styling meshes, working with textures, creating custom shaders, or optimizing material performance.",
-    "path": "~/.agents/skills/threejs-materials/SKILL.md",
+    "description": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styling meshes or tuning material behavior.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-materials/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "threejs-performance",
+    "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU with TSL. Use when a scene is slow, janks or exceeds memory.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-performance/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15979,8 +16249,18 @@
   },
   {
     "name": "threejs-postprocessing",
-    "description": "Three.js post-processing - EffectComposer, bloom, DOF, screen effects. Use when adding visual effects, color grading, blur, glow, or creating custom screen-space shaders.",
-    "path": "~/.agents/skills/threejs-postprocessing/SKILL.md",
+    "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or screen-space shaders, on WebGL or with WebGPU and TSL.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-postprocessing/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "threejs-react-three-fiber",
+    "description": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing React components that render three.js.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-react-three-fiber/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15989,8 +16269,8 @@
   },
   {
     "name": "threejs-shaders",
-    "description": "Three.js shaders - GLSL, ShaderMaterial, uniforms, custom effects. Use when creating custom visual effects, modifying vertices, writing fragment shaders, or extending built-in materials.",
-    "path": "~/.agents/skills/threejs-shaders/SKILL.md",
+    "description": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effect, moving vertices in a shader, or porting GLSL to TSL.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-shaders/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16009,8 +16289,8 @@
   },
   {
     "name": "threejs-textures",
-    "description": "Three.js textures - texture types, UV mapping, environment maps, texture settings. Use when working with images, UV coordinates, cubemaps, HDR environments, or texture optimization.",
-    "path": "~/.agents/skills/threejs-textures/SKILL.md",
+    "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or texture optimization; on WebGL or with WebGPU and TSL.",
+    "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-textures/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16291,7 +16571,7 @@
     "name": "typography-first",
     "description": "Web and App implementation guide for Typography First Design. Trigger when user wants text as the absolute main visual element, with minimal UI chroming.",
     "path": "~/.agents/skills/design-it/typography-first/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -16400,12 +16680,12 @@
   {
     "name": "ui-styling",
     "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
-    "path": "~/.gemini/config/skills/ui-styling/SKILL.md",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/ui-styling/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 100
+    "quality": 95
   },
   {
     "name": "ui-tokens",
@@ -16429,13 +16709,13 @@
   },
   {
     "name": "ui-ux-pro-max",
-    "description": "Comprehensive design guide for web and mobile applications. Use when designing new UI components or pages, choosing color palettes and typography, or reviewing code for UX issues.",
-    "path": "~/.agents/skills/ui-ux-pro-max/SKILL.md",
+    "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.",
+    "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/ui-ux-pro-max/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 90
+    "quality": 85
   },
   {
     "name": "ui-visual-validator",
@@ -16691,11 +16971,21 @@
     "name": "vaporwave",
     "description": "Web and App implementation guide for Vaporwave. Trigger when user wants neon colors, retro digital aesthetics, 90s OS elements, and Roman statues.",
     "path": "~/.agents/skills/design-it/vaporwave/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "variant",
+    "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one.",
+    "path": "@di/external-skills/jakubkrehel-skills/variant/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "variant-analysis",
@@ -16779,13 +17069,13 @@
   },
   {
     "name": "vercel-composition-patterns",
-    "description": "",
-    "path": "~/.agents/skills/vercel-composition-patterns/SKILL.md",
-    "category": "other",
+    "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+    "path": "@di/external-skills/vercel-labs-agent-skills/composition-patterns/SKILL.md",
+    "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
-    "quality": 50
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "vercel-deployment",
@@ -16801,7 +17091,7 @@
     "name": "vercel-optimize",
     "description": "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
     "path": "~/.agents/skills/vercel-optimize/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": true,
     "integrationStatus": "active",
@@ -16810,7 +17100,7 @@
   {
     "name": "vercel-react-best-practices",
     "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
-    "path": "~/.agents/skills/vercel-react-best-practices/SKILL.md",
+    "path": "@di/external-skills/vercel-labs-agent-skills/react-best-practices/SKILL.md",
     "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16819,19 +17109,19 @@
   },
   {
     "name": "vercel-react-native-skills",
-    "description": "",
-    "path": "~/.agents/skills/vercel-react-native-skills/SKILL.md",
+    "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+    "path": "@di/external-skills/vercel-labs-agent-skills/react-native-skills/SKILL.md",
     "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 55
+    "quality": 85
   },
   {
     "name": "vercel-react-view-transitions",
     "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
-    "path": "~/.agents/skills/vercel-react-view-transitions/SKILL.md",
-    "category": "frontend_engineering",
+    "path": "@di/external-skills/vercel-labs-agent-skills/react-view-transitions/SKILL.md",
+    "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -16927,7 +17217,7 @@
     "name": "vibrant-maximalism",
     "description": "Web and App implementation guide for Vibrant Maximalism. Trigger when user wants rich colors, dense layouts, extreme sensory input, and \"more is more\".",
     "path": "~/.agents/skills/design-it/vibrant-maximalism/SKILL.md",
-    "category": "ui_ux_hci",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -17131,11 +17421,21 @@
     "name": "web-performance-optimization",
     "description": "Optimize website and web application performance including loading speed, Core Web Vitals, bundle size, caching strategies, and runtime performance",
     "path": "~/.agents/skills/web-performance-optimization/SKILL.md",
-    "category": "other",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "web-quality-audit",
+    "description": "Run an evidence-led web quality audit covering performance, accessibility, SEO, best practices, and agentic browsing. Use when asked to \"audit my site\", \"review web quality\", \"run lighthouse audit\", \"check page quality\", or \"optimize my website\".",
+    "path": "@di/external-skills/addyosmani-web-quality-skills/web-quality-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "web-scraper",
@@ -17169,13 +17469,13 @@
   },
   {
     "name": "webapp-testing",
-    "description": "To test local web applications, write native Python Playwright scripts.",
-    "path": "~/.agents/skills/webapp-testing/SKILL.md",
+    "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "path": "@di/external-skills/anthropics-skills/webapp-testing/SKILL.md",
     "category": "accessibility_qa",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 80
+    "quality": 75
   },
   {
     "name": "webflow-automation",
@@ -17351,10 +17651,10 @@
     "name": "wordpress",
     "description": "Complete WordPress development workflow covering theme development, plugin creation, WooCommerce integration, performance optimization, and security hardening. Includes WordPress 7.0 features: Real-Time Collaboration, AI Connectors, Abilities API, DataViews, and PHP-only blocks.",
     "path": "~/.agents/skills/wordpress/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -17371,20 +17671,20 @@
     "name": "wordpress-plugin-development",
     "description": "WordPress plugin development workflow covering plugin architecture, hooks, admin interfaces, REST API, security best practices, and WordPress 7.0 features: Real-Time Collaboration, AI Connectors, Abilities API, DataViews, and PHP-only blocks.",
     "path": "~/.agents/skills/wordpress-plugin-development/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
     "name": "wordpress-theme-development",
     "description": "WordPress theme development workflow covering theme architecture, template hierarchy, custom post types, block editor support, responsive design, and WordPress 7.0 features: DataViews, Pattern Editing, Navigation Overlays, and admin refresh.",
     "path": "~/.agents/skills/wordpress-theme-development/SKILL.md",
-    "category": "other",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -17451,10 +17751,10 @@
     "name": "writer",
     "description": "Document creation, format conversion (ODT/DOCX/PDF), mail merge, and automation with LibreOffice Writer.",
     "path": "~/.agents/skills/libreoffice/writer/SKILL.md",
-    "category": "other",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
-    "integrationStatus": "indexed",
+    "integrationStatus": "active",
     "quality": 75
   },
   {
@@ -17470,7 +17770,7 @@
   {
     "name": "writing-guidelines",
     "description": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\".",
-    "path": "~/.agents/skills/writing-guidelines/SKILL.md",
+    "path": "@di/external-skills/vercel-labs-agent-skills/writing-guidelines/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,

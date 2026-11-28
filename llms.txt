@@ -3,7 +3,7 @@
 > Autonomous design studio usable by any AI. Brief in; brand identity, websites, apps, design systems, social, print, decks, email, motion and generative art out — rendered in a real browser, accessibility-audited (WCAG on computed colors, targets, focus, motion, overflow) and auto-fixed. Interfaces: MCP (stdio + Streamable HTTP, protocol 2026-07-28 and 2024-11-05…2025-11-25), REST + OpenAPI 3.1, and OpenAI/Anthropic/Gemini function-calling schemas.
 
 ## Start here
-- [AGENTS.md](AGENTS.md): how an AI agent should use DI's 27 tools, and how to work on the codebase
+- [AGENTS.md](AGENTS.md): how an AI agent should use DI's 28 tools, and how to work on the codebase
 - [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): connect Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Ollama and others
 - [skills/design-intelligence/SKILL.md](skills/design-intelligence/SKILL.md): DI packaged as an Agent Skill
 
