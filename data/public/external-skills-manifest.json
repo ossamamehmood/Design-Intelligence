@@ -4,111 +4,111 @@
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-ui/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-ui\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-ui/SKILL.md"
   },
   {
     "id": "better-typography",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-typography/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-typography\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-typography/SKILL.md"
   },
   {
     "id": "better-colors",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-colors/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-colors\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-colors/SKILL.md"
   },
   {
     "id": "better-motion",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-motion/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-motion\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-motion/SKILL.md"
   },
   {
     "id": "better-accessibility",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-accessibility/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-accessibility\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-accessibility/SKILL.md"
   },
   {
     "id": "better-layout",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-layout/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-layout\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-layout/SKILL.md"
   },
   {
     "id": "better-writing",
     "source": "https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-writing/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\jakubkrehel-skills\\better-writing\\SKILL.md"
+    "localPath": "external-skills/jakubkrehel-skills/better-writing/SKILL.md"
   },
   {
     "id": "taste-skill",
     "source": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\Leonxlnx-taste-skill\\taste-skill\\SKILL.md"
+    "localPath": "external-skills/Leonxlnx-taste-skill/taste-skill/SKILL.md"
   },
   {
     "id": "gsap-core",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-core/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-core\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-core/SKILL.md"
   },
   {
     "id": "gsap-scrolltrigger",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-scrolltrigger/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-scrolltrigger\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-scrolltrigger/SKILL.md"
   },
   {
     "id": "gsap-timeline",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-timeline/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-timeline\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-timeline/SKILL.md"
   },
   {
     "id": "gsap-performance",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-performance/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-performance\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-performance/SKILL.md"
   },
   {
     "id": "gsap-react",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-react/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-react\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-react/SKILL.md"
   },
   {
     "id": "gsap-plugins",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/skills/gsap-plugins/SKILL.md",
     "license": "MIT",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-plugins\\SKILL.md"
+    "localPath": "external-skills/greensock-gsap-skills/gsap-plugins/SKILL.md"
   },
   {
     "id": "stitch-extract-design-md",
     "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/main/plugins/stitch-design/skills/extract-design-md/SKILL.md",
     "license": "Apache-2.0",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\google-labs-code-stitch-skills\\stitch-extract-design-md\\SKILL.md"
+    "localPath": "external-skills/google-labs-code-stitch-skills/stitch-extract-design-md/SKILL.md"
   },
   {
     "id": "stitch-manage-design-system",
     "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/main/plugins/stitch-design/skills/manage-design-system/SKILL.md",
     "license": "Apache-2.0",
     "status": "integrated",
-    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\google-labs-code-stitch-skills\\stitch-manage-design-system\\SKILL.md"
+    "localPath": "external-skills/google-labs-code-stitch-skills/stitch-manage-design-system/SKILL.md"
   }
 ]

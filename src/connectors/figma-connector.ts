@@ -6,15 +6,22 @@ import type { KnowledgeStore } from '../knowledge/store.js';
 
 const FIGMA_API = 'https://api.figma.com/v1';
 
-const VERIFIED_ACCOUNT: FigmaPortfolioTracker['account'] = {
-  userId: '705559113801682428',
-  handle: 'Ossama Mehmood',
-  email: 'ossamamehmood110@gmail.com',
-  teams: [
-    { id: '738403886801142605', name: 'Minimsam', role: 'admin', tier: 'starter' },
-    { id: '1558488704265693851', name: "Ossama's Starter team", role: 'admin', tier: 'starter' },
-  ],
-};
+/**
+ * Initial account for a fresh tracker. Personal account data is never hardcoded: the Figma REST API
+ * has no "list my teams" endpoint, so team IDs come from FIGMA_TEAM_IDS ("id:Name,id:Name") and the
+ * handle/user id are filled from /me on the first sync. Existing trackers in data/private are kept.
+ */
+function initialAccount(): FigmaPortfolioTracker['account'] {
+  const teams = (process.env.FIGMA_TEAM_IDS ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      const [id, ...name] = entry.split(':');
+      return { id: id.trim(), name: name.join(':').trim() || id.trim() };
+    });
+  return { userId: '', handle: '', teams };
+}
 
 interface FigmaNode {
   id: string;
@@ -92,7 +99,7 @@ export class FigmaConnector {
       return JSON.parse(fs.readFileSync(this.trackerPath, 'utf8')) as FigmaPortfolioTracker;
     }
     const initial: FigmaPortfolioTracker = {
-      account: VERIFIED_ACCOUNT,
+      account: initialAccount(),
       discoveryMode: this.config.figmaAccessToken ? 'rest_api' : 'mcp_only_blocked',
       blocker: this.config.figmaAccessToken
         ? undefined

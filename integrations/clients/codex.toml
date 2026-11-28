@@ -1,0 +1,3 @@
+[mcp_servers.design-intelligence]
+command = "node"
+args = ["<DI_HOME>/dist/mcp.js"]

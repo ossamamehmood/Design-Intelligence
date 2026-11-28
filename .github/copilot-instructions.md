@@ -1,0 +1,1 @@
+Follow [AGENTS.md](../AGENTS.md) at the repository root — it is the single source of agent guidance for DESIGN INTELLIGENCE (how to use DI's tools and how to work on this codebase). To give Copilot agent mode DI's tools, add `.vscode/mcp.json` (`di connect vscode` prints it).

@@ -1,171 +1,199 @@
+/**
+ * DI Server — one port, every integration:
+ *   GET  /                      DI Studio (web UI)
+ *   POST /mcp                   MCP Streamable HTTP (ChatGPT developer mode, Claude connectors, any remote MCP client)
+ *   GET  /openapi.json          OpenAPI 3.1 (ChatGPT custom GPT Actions, Dify, Coze, n8n, LangChain …)
+ *   GET  /api/tools             tool catalogue;  POST /api/tools/{name}  invoke a tool (REST)
+ *   GET  /files/{taskId}/{path} download deliverables
+ *   GET  /llms.txt, /healthz
+ * Security: binds 127.0.0.1 by default; DI_API_TOKEN (Bearer or /t/{token}/ prefix) is required for any
+ * non-loopback bind; file access is confined to the DI output folder; private knowledge is not exposed.
+ */
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
-import { loadConfig } from './config.js';
-import { KnowledgeStore } from './knowledge/store.js';
+import path from 'node:path';
+import { DIRuntime } from './core/runtime.js';
+import { invokeTool } from './core/invoke.js';
+import { toolsFor } from './core/tools.js';
+import { toOpenAPI, DI_VERSION } from './interop/schemas.js';
+import { McpProtocol } from './interop/mcp.js';
+import { handleMcpHttp } from './interop/mcp-transports.js';
 import { searchKnowledge } from './knowledge/search.js';
 import { FigmaConnector } from './connectors/figma-connector.js';
-import { SkillDiscoveryEngine } from './ingestion/skill-discovery.js';
 import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.js';
 import { executeAutonomousProject } from './orchestrator/autonomous-runner.js';
 import { SourceIntelligenceEngine } from './research/source-registry.js';
 import { GLOBAL_BRAND_SYSTEMS } from './research/brand-systems.js';
 import { buildHonestDashboard } from './capabilities/capability-matrix.js';
+import { STUDIO_HTML } from './studio-ui.js';
 import type { WorkflowKind } from './production/multi-discipline.js';
 
-const config = loadConfig();
-const store = new KnowledgeStore(config);
-const figma = new FigmaConnector(config);
-const skills = new SkillDiscoveryEngine(config);
-const sources = new SourceIntelligenceEngine(config);
-const orchestrator = new DIOrchestrator(store, skills);
+const rt = new DIRuntime();
+const config = rt.config;
+const HOST = process.env.DI_HOST ?? '127.0.0.1';
+const PORT = Number(process.env.DI_PORT ?? config.port);
+const TOKEN = process.env.DI_API_TOKEN ?? '';
+const LOOPBACK = ['127.0.0.1', 'localhost', '::1'].includes(HOST);
+const ALLOWED_ORIGINS = (process.env.DI_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+const MAX_BODY = 2 * 1024 * 1024;
+
+if (!LOOPBACK && !TOKEN) {
+  console.error(`Refusing to listen on ${HOST} without DI_API_TOKEN. Set a long random token, or keep DI_HOST=127.0.0.1 and use a tunnel that adds authentication.`);
+  process.exit(1);
+}
+
+const caller = { transport: 'rest' as const, remote: true };
+const mcp = new McpProtocol(rt, { transport: 'mcp-http', remote: true });
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.apng': 'image/apng', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.pdf': 'application/pdf', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.kt': 'text/plain; charset=utf-8', '.swift': 'text/plain; charset=utf-8', '.scss': 'text/plain; charset=utf-8' };
+
+function safeEqual(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+/** Returns the request path with an optional /t/{token} prefix removed, or null if unauthorized. */
+function authorize(req: http.IncomingMessage, pathname: string): { path: string; prefix: string } | null {
+  if (pathname === '/healthz' || pathname === '/llms.txt') return { path: pathname, prefix: '' };
+  const m = pathname.match(/^\/t\/([^/]+)(\/.*)?$/);
+  if (m) return TOKEN && safeEqual(decodeURIComponent(m[1]), TOKEN) ? { path: m[2] ?? '/', prefix: `/t/${m[1]}` } : null;
+  if (!TOKEN) return { path: pathname, prefix: '' };
+  const auth = String(req.headers.authorization ?? '');
+  return auth.startsWith('Bearer ') && safeEqual(auth.slice(7).trim(), TOKEN) ? { path: pathname, prefix: '' } : null;
+}
 
 function json(res: http.ServerResponse, status: number, data: unknown): void {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(data, null, 2));
 }
 
 function readBody(req: http.IncomingMessage): Promise<string> {
-  return new Promise((resolve) => {
-    let body = '';
-    req.on('data', (chunk) => { body += chunk; });
-    req.on('end', () => resolve(body));
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on('data', (c: Buffer) => {
+      size += c.length;
+      if (size > MAX_BODY) {
+        reject(new Error('Request body too large'));
+        req.destroy();
+      } else chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
   });
 }
 
-const STUDIO_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DESIGN INTELLIGENCE (DI) Studio</title>
-  <style>
-    :root { --bg: #07080F; --surface: #11131A; --elevated: #171A23; --border: rgba(255,255,255,0.1); --text: #F8FAFC; --muted: #9BA3B4; --accent: #5A5CFF; --cyan: #02FEDC; --ok: #10B981; --warn: #F59E0B; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
-    h1 { font-size: 1.85rem; margin: 0; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin: 4px 0 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    input, textarea, select { width: 100%; background: #0B0D14; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 6px 0 12px; font: inherit; }
-    button { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 600; cursor: pointer; min-height: 44px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--elevated); }
-    .badge.ok { color: var(--ok); }
-    .badge.blocked { color: var(--warn); }
-    pre { background: #0B0D14; padding: 14px; border-radius: 10px; overflow: auto; font-size: 0.82rem; border: 1px solid var(--border); max-height: 320px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>DESIGN INTELLIGENCE (DI)</h1>
-        <p class="sub">Unified Intelligence Brain, Honest Capability Matrix &amp; Autonomous Production Studio</p>
-      </div>
-    </header>
-    <main>
-      <div id="stats" class="grid"></div>
-      <div class="panel">
-        <h2>Autonomous Multi-Discipline Producer</h2>
-        <select id="wf">
-          <option value="saas-product">SaaS Product &amp; Interactive Dashboard</option>
-          <option value="brand-identity">Brand Identity &amp; Guidelines</option>
-          <option value="responsive-web">Marketing Website</option>
-          <option value="motion-interactive">Motion &amp; Lottie Experience</option>
-          <option value="social-campaign">Social Media Campaign</option>
-          <option value="ux-improvement">UX Audit &amp; Remediation</option>
-          <option value="advanced-visual">Generative Canvas Visual</option>
-          <option value="reference-design">Reference Brand Architecture</option>
-        </select>
-        <input id="title" placeholder="Project title (e.g. Meridian FinTech Platform)" />
-        <textarea id="desc" rows="2" placeholder="Brief description (audience, goals, platform)..."></textarea>
-        <button onclick="runProduce()">Execute Autonomous Workflow</button>
-        <pre id="out">Ready.</pre>
-      </div>
-      <div class="panel">
-        <h2>Honest Capability Matrix</h2>
-        <table><thead><tr><th>Capability</th><th>Discipline</th><th>Status</th><th>Tested</th><th>Known Limitations</th></tr></thead><tbody id="matrixRows"></tbody></table>
-      </div>
-    </main>
-  </div>
-  <script>
-    async function load() {
-      const res = await fetch('/api/matrix');
-      const d = await res.json();
-      document.getElementById('stats').innerHTML = [
-        ['Brain Entries', d.brain.totalEntries],
-        ['Knowledge Edges', d.brain.graphEdges],
-        ['Research Sources', d.research.sourcesEvaluated],
-        ['Active Skills', d.skills.activeDesignSkills + ' / ' + d.skills.totalLocalSkills],
-        ['External Vetted', d.skills.externalVettedSkills],
-      ].map(([k,v]) => '<div class="card"><div class="label">'+k+'</div><div class="val">'+v+'</div></div>').join('');
-      document.getElementById('matrixRows').innerHTML = d.capabilities.matrix.map(c =>
-        '<tr><td><strong>'+c.name+'</strong></td><td>'+c.discipline+'</td><td><span class="badge '+(c.status==='blocked'?'blocked':'ok')+'">'+c.status+'</span></td><td>'+(c.tested?'Yes':'No')+'</td><td>'+(c.knownLimitations[0]||'None')+'</td></tr>'
-      ).join('');
-    }
-    async function runProduce() {
-      const workflow = document.getElementById('wf').value;
-      const title = document.getElementById('title').value || 'DI Autonomous Deliverable';
-      const description = document.getElementById('desc').value || 'Accessible responsive product experience';
-      document.getElementById('out').textContent = 'Running autonomous production & browser QA...';
-      const res = await fetch('/api/produce', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workflow, title, description }),
-      });
-      document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
-    }
-    load();
-  </script>
-</body>
-</html>`;
+function baseUrl(req: http.IncomingMessage, prefix: string): string {
+  if (process.env.DI_PUBLIC_URL) return process.env.DI_PUBLIC_URL.replace(/\/$/, '');
+  return `http://${req.headers.host ?? `${HOST}:${PORT}`}${prefix}`;
+}
+
+function fileUrl(base: string, abs: string): string | undefined {
+  const rel = path.relative(config.outputDir, abs);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) return undefined;
+  return `${base}/files/${rel.split(path.sep).map(encodeURIComponent).join('/')}`;
+}
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url || '/', `http://localhost:${config.port}`);
+  try {
+    const url = new URL(req.url ?? '/', 'http://local');
+    const auth = authorize(req, url.pathname);
+    if (!auth) {
+      res.writeHead(401, { 'WWW-Authenticate': 'Bearer' });
+      res.end('Unauthorized');
+      return;
+    }
+    const p = auth.path;
+    const base = baseUrl(req, auth.prefix);
 
-  if (req.method === 'GET' && url.pathname === '/') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(STUDIO_HTML);
-    return;
-  }
-  if (req.method === 'GET' && url.pathname === '/api/matrix') {
-    return json(res, 200, buildHonestDashboard({ config, store, skills, sources, figma }));
-  }
-  if (req.method === 'GET' && url.pathname === '/api/sources') {
-    return json(res, 200, sources.loadSources());
-  }
-  if (req.method === 'GET' && url.pathname === '/api/brands') {
-    return json(res, 200, GLOBAL_BRAND_SYSTEMS);
-  }
-  if (req.method === 'GET' && url.pathname === '/api/specialists') {
-    return json(res, 200, listAllSpecialists());
-  }
-  if (req.method === 'GET' && url.pathname === '/api/search') {
-    const q = url.searchParams.get('q') || '';
-    return json(res, 200, searchKnowledge(store, q, { limit: 10 }));
-  }
-  if (req.method === 'POST' && url.pathname === '/api/produce') {
-    const raw = await readBody(req);
-    const body = JSON.parse(raw || '{}') as { workflow?: WorkflowKind; title?: string; description?: string };
-    const resObj = await executeAutonomousProject({
-      config,
-      store,
-      orchestrator,
-      brief: { title: body.title || 'DI Autonomous Deliverable', description: body.description || 'Design deliverable' },
-      workflow: body.workflow || 'saas-product',
-      renderInBrowser: true,
-    });
-    return json(res, 200, resObj);
-  }
+    if (p === '/healthz') return json(res, 200, { ok: true, name: 'design-intelligence', version: DI_VERSION });
+    if (p === '/llms.txt') {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(fs.readFileSync(path.join(config.rootDir, 'llms.txt'), 'utf8'));
+      return;
+    }
+    if (p === '/mcp') {
+      const body = req.method === 'POST' ? await readBody(req) : '';
+      await handleMcpHttp(req, res, body, mcp, {}, ALLOWED_ORIGINS);
+      return;
+    }
+    if (req.method === 'GET' && p === '/openapi.json') return json(res, 200, toOpenAPI(base, { auth: Boolean(TOKEN), caller }));
+    if (req.method === 'GET' && p === '/api/tools') {
+      return json(res, 200, toolsFor(caller).map((t) => ({ name: t.name, title: t.title, category: t.category, description: t.description, inputSchema: t.inputSchema, annotations: t.annotations, endpoint: `${base}/api/tools/${t.name}` })));
+    }
+    const toolMatch = p.match(/^\/api\/tools\/([a-z0-9_]+)$/);
+    if (req.method === 'POST' && toolMatch) {
+      const raw = await readBody(req);
+      let input: unknown = {};
+      try {
+        input = raw ? JSON.parse(raw) : {};
+      } catch {
+        return json(res, 400, { ok: false, summary: 'Body must be JSON.' });
+      }
+      const result = await invokeTool(toolMatch[1], input, { rt, caller });
+      return json(res, result.isError ? 400 : 200, {
+        ok: !result.isError,
+        summary: result.summary,
+        data: result.data,
+        files: (result.files ?? []).map((f) => fileUrl(base, f)).filter(Boolean),
+        images: (result.images ?? []).map((i) => ({ url: fileUrl(base, i.path), caption: i.caption })).filter((i) => i.url),
+      });
+    }
+    if (req.method === 'GET' && p.startsWith('/files/')) {
+      const rel = decodeURIComponent(p.slice('/files/'.length));
+      let file: string;
+      try {
+        file = rt.safePath(path.join(config.outputDir, rel), caller);
+      } catch {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      if (fs.statSync(file).isDirectory()) file = path.join(file, 'review.html');
+      if (!fs.existsSync(file)) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com data:; img-src 'self' data:; script-src 'self' 'unsafe-inline'" });
+      fs.createReadStream(file).pipe(res);
+      return;
+    }
 
-  json(res, 404, { error: 'Not found' });
+    // Legacy studio endpoints (kept for backward compatibility).
+    if (req.method === 'GET' && p === '/api/matrix') {
+      return json(res, 200, buildHonestDashboard({ config, store: rt.store, skills: rt.skills, sources: new SourceIntelligenceEngine(config), figma: new FigmaConnector(config) }));
+    }
+    if (req.method === 'GET' && p === '/api/sources') return json(res, 200, new SourceIntelligenceEngine(config).loadSources());
+    if (req.method === 'GET' && p === '/api/brands') return json(res, 200, GLOBAL_BRAND_SYSTEMS);
+    if (req.method === 'GET' && p === '/api/specialists') return json(res, 200, listAllSpecialists());
+    if (req.method === 'GET' && p === '/api/search') {
+      // Public knowledge only: private profile/project data never leaves through the HTTP API.
+      return json(res, 200, searchKnowledge(rt.store, url.searchParams.get('q') ?? '', { limit: 10, domains: ['global', 'technical'] }));
+    }
+    if (req.method === 'POST' && p === '/api/produce') {
+      const body = JSON.parse((await readBody(req)) || '{}') as { workflow?: WorkflowKind; title?: string; description?: string };
+      const resObj = await executeAutonomousProject({ config, store: rt.store, orchestrator: new DIOrchestrator(rt.store, rt.skills), brief: { title: body.title || 'DI Autonomous Deliverable', description: body.description || 'Design deliverable' }, workflow: body.workflow || 'saas-product', renderInBrowser: true });
+      return json(res, 200, resObj);
+    }
+    if (req.method === 'GET' && (p === '/' || p === '/studio')) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(STUDIO_HTML);
+      return;
+    }
+    json(res, 404, { error: 'Not found' });
+  } catch (err) {
+    json(res, 500, { error: (err as Error).message });
+  }
 });
 
-server.listen(config.port, () => {
-  console.log(`DESIGN INTELLIGENCE Studio running at http://localhost:${config.port}`);
+server.requestTimeout = 10 * 60 * 1000;
+server.listen(PORT, HOST, () => {
+  const where = `http://${HOST === '::1' ? '[::1]' : HOST}:${PORT}`;
+  console.log(`DESIGN INTELLIGENCE ${DI_VERSION} running at ${where}`);
+  console.log(`  Studio  ${where}/`);
+  console.log(`  MCP     ${where}/mcp   (Streamable HTTP)`);
+  console.log(`  OpenAPI ${where}/openapi.json`);
+  if (TOKEN) console.log('  Auth    Bearer token required (or /t/<token>/ path prefix).');
 });

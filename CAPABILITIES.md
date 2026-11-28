@@ -1,17 +1,35 @@
-# Capability Matrix — DESIGN INTELLIGENCE (DI)
+# Capability Matrix — DESIGN INTELLIGENCE 0.4
 
-> This document reflects verified runtime status from `src/capabilities/capability-matrix.ts` and `npm test`. No inflated or fabricated metrics.
+Status reflects what is implemented and covered by `npm test` on this machine (Node 26, Microsoft Edge headless). "Verified" means exercised end to end with rendered output inspected; it does not mean "better than every designer". No inflated metrics.
 
-| Capability | Discipline | Status | Tested | Key Deliverables | Known Limitations |
-| --- | --- | --- | --- | --- | --- |
-| Unified DI Brain & Knowledge Graph | Core Intelligence | `production_ready` | Yes | `knowledge.sqlite`, `brain-manifest.json` | Uses TF-IDF/BM25 lexical + graph scoring rather than external neural embeddings |
-| Permanent Research & Brand Systems DB | Research & Strategy | `production_ready` | Yes | `research-sources.json`, `brand-systems.json` | Live GitHub star refresh requires network access |
-| Multi-Concept Creative Direction | Creative Direction | `production_ready` | Yes | `OrchestrationPlan` | Subjective art-direction nuance benefits from human review |
-| Brand Identity, Logo SVGs & Social Campaigns | Graphic & Brand Design | `production_ready` | Yes | `brand-mark.svg`, `brand-wordmark.svg`, `brand-mono.svg`, `guidelines.html`, `print-spec.json`, `social-*.svg` | CMYK press PDF requires external RIP/print workflow |
-| Multi-View SaaS Workspace & W3C Design System | UI/UX & Product Design | `production_ready` | Yes | `index.html`, `app.js`, `tokens.json`, `tokens.css`, `components.tsx` | TSX components are standalone scaffolds |
-| Motion Choreography & Lottie JSON | Motion & Animation | `production_ready` | Yes | `motion-choreography.css`, `motion-runtime.js`, `lottie-badge.json` | Complex AE Bodymovin rigs require external AE/Lottie editor |
-| Generative 2D Canvas Visuals | Generative & 3D | `production_ready` | Yes | `index.html`, `generative-art.js` | Full Blender 3D scenes require local Blender MCP |
-| UX Heuristic Audit & Self-Healing Remediation | UX Research & HCI | `production_ready` | Yes | `ux-research-audit.json`, `improved.html` | Does not replace human usability sessions |
-| Live Browser Desktop/Mobile & WCAG 2.2 QA | Accessibility & QA | `production_ready` | Yes | `preview-desktop.png`, `preview-mobile.png`, evaluation report | Requires local Edge or Chrome |
-| Figma Portfolio Discovery & Deep Extraction | Design Tools | `blocked` | Yes | `figma-review-tracker.json`, SQLite entries | Library file `g4oG7218x0sE41QHFmqwyx` extracted; team `/projects` listing blocked without `projects:read` token scope |
-| Blender 3D & Remotion MP4 Export | 3D & Video | `blocked` | No | `.blend`, `.mp4` | Blender MCP & Remotion/FFmpeg binaries not installed in environment |
+| Capability | Status | Evidence | Known limits |
+|---|---|---|---|
+| Brief understanding (industry, audience, tone, deliverables, WCAG level, RTL, color/font hints) | Verified | `tests/platform.test.ts` brief cases; LLM refinement optional | Heuristic without an LLM; unusual briefs benefit from `--llm` |
+| Three distinct creative directions (13 archetypes, learned preferences) | Verified | concepts test; review boards | Archetypes are curated, not open-ended art direction |
+| OKLCH color systems, light + dark, contrast-solved, CVD-checked | Verified | 7 seeds × AA/AAA all pass; CVD ΔE ≥ 0.06 | WCAG 2.x ratio only (APCA not used) |
+| Fluid type systems, 24 OFL pairings | Verified | type tests | Fonts load from Google Fonts at view time (offline → system fallbacks) |
+| Design tokens: DTCG 2025.10, CSS, SCSS, Tailwind v4/v3, SwiftUI, Android, Compose | Verified | DTCG shape test; files generated per project | Platform files are starting points, not drop-in theme libraries |
+| Logo system (12 vector marks, suite, lockups) | Verified | logo sheets rendered | Geometric marks only; wordmark text must be outlined before trademark filing; no illustrative/mascot logos |
+| Landing, portfolio, product, dashboard, app screens, style guide | Verified | rendered at 390/820/1440 px; QA 98–100 on test briefs | Static HTML/CSS/JS (no framework app scaffolding); sample copy |
+| Brand guidelines PDF, business card PDF (bleed), A3 poster PDF, 16:9 deck PDF | Verified | PDFs + print-media previews | RGB PDFs; CMYK conversion/proofing at the printer |
+| Social set (7 platform sizes, PNG), HTML email | Verified | PNG exports; email QA 100 | Email tested in Chromium only (not Outlook/Gmail renderers) |
+| Motion title card → animated PNG + Lottie badge | Verified | APNG chunk-structure test | No MP4/WebM without ffmpeg/Remotion; APNG size grows with length |
+| Generative art sets (SVG + PNG) | Verified | rendered sets | Abstract/geometric only; no photography or figurative illustration |
+| Rendered QA: computed contrast, 2.5.8 targets, names, structure, focus, reduced motion, overflow, errors | Verified | defect fixture catches every planted issue | Automated checks don't replace usability testing or screen-reader sessions |
+| Auto-remediation (contrast, targets, grid blowout, overflow, focus, motion, lang/viewport/alt) | Verified | remediation test improves score | Can't invent alt text or fix heading semantics; those are reported for a human |
+| AI vision critique with QA-guarded patches | Implemented | adapter tests with mocks | Needs a vision-capable model and key; not exercised against a live model in CI |
+| LLM creative brain (spec, art direction, copy) | Implemented | protocol tests (OpenAI + Anthropic wire formats) | Not exercised against live providers here (no keys on this machine) — run `di llm test` |
+| Agent loop for any provider (35 built in + custom) | Verified (mocked) | OpenAI- and Anthropic-protocol agent tests incl. reasoning replay | Small local models may need simpler goals |
+| MCP server (stdio + Streamable HTTP; 2026-07-28 + legacy) | Verified | in-process, stdio and HTTP probes; SSE progress | No `subscriptions/listen` (tools are static); no OAuth server (token URL or Bearer) |
+| REST + OpenAPI 3.1 (21 operations) | Verified | HTTP probe | — |
+| Skill runtime (search, load, resources, approval-gated scripts) | Verified | real library: 1,730 skills; 186 native, 1,424 instructional, 90 scripted, 30 external | Python/bash skills need those runtimes installed (Python not installed here) |
+| Feedback learning | Implemented | preference weights + brain entries | Needs real ratings to matter |
+| Figma portfolio ingestion | Partial (from 0.2) | mocked tests | Team listing needs a token with `projects:read` |
+| A2A protocol | Not implemented | — | Spec moved to v1.0; MCP/HTTP cover execution |
+| Raster image generation (photos, illustration) | Not implemented | — | Use an image model and pass the results in; DI ships vector art and UI mockups instead |
+
+## What "replace a designer" honestly means here
+
+For well-specified production work, DI produces complete, consistent, accessible systems and assets in under a minute. That covers identity starters, marketing sites, dashboards, social and print collateral, decks and tokens, verified at a level many hand-built projects skip.
+
+It doesn't replace the parts of design that depend on people: discovery with real users, stakeholder negotiation, original illustration and photography, or taste calls on truly novel brands. Use it as a studio that delivers a strong first round in seconds, and steer it with feedback.

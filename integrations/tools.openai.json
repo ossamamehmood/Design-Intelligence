@@ -1,0 +1,870 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "di_design_project",
+      "description": "DESIGN INTELLIGENCE's autonomous studio pipeline. From a plain-language brief it researches the context, develops three distinct creative directions, picks one, builds a contrast-verified design system (OKLCH color, fluid type, spacing, motion), writes copy, and produces real files: brand identity (logo suite, guidelines PDF, business card PDF, favicons), landing page, portfolio, e-commerce page, dashboard, mobile app screens, design system/style guide, social media set (PNG), poster PDF, pitch deck PDF, HTML email, motion title card (animated PNG + Lottie) and generative art. Every web page is rendered in a real browser at 390/820/1440 px, audited (WCAG contrast on computed colors, target sizes, names, structure, focus, reduced motion, overflow) and auto-fixed. Returns file paths, QA scores and a preview image. Takes ~15–60 s. You (the calling AI) may pass your own copy in `content` — DI renders and verifies it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 4000,
+            "description": "What to design, for whom, tone, constraints. E.g. \"Pulse — an AI bookkeeping assistant for freelancers. Brand identity + landing page. Trustworthy, modern.\""
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "brand-identity",
+                "landing-page",
+                "portfolio",
+                "ecommerce",
+                "dashboard",
+                "mobile-app",
+                "design-system",
+                "social-campaign",
+                "poster",
+                "business-card",
+                "presentation",
+                "email",
+                "motion",
+                "generative-art"
+              ]
+            },
+            "description": "Override auto-detected deliverables."
+          },
+          "brand_name": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "concept": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "Force one of the three generated directions."
+          },
+          "archetype": {
+            "type": "string",
+            "enum": [
+              "swiss-precision",
+              "editorial-warmth",
+              "dark-tech-luxe",
+              "neo-brutalist",
+              "quiet-luxury",
+              "soft-organic",
+              "playful-pop",
+              "nordic-calm",
+              "data-dense-pro",
+              "bold-sport",
+              "civic-accessible",
+              "retro-modern",
+              "gallery-avant"
+            ],
+            "description": "Force a creative direction archetype."
+          },
+          "brand_color": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Primary brand color as hex; the whole system is built around it."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "content": {
+            "type": "object",
+            "description": "Optional copy written by you: any of heroHeadline, heroSubhead, heroEyebrow, primaryCta, secondaryCta, tagline, features[{title,body,icon}], stats[{value,label}], steps[{title,body}], testimonial{quote,role}, faq[{q,a}], ctaHeading, ctaBody, navLinks[], records{label,items[6]}."
+          },
+          "use_llm": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use the LLM configured in DI (DI_LLM_PROVIDER) for strategy/copy, if any."
+          },
+          "critique": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send screenshots to DI's configured vision LLM for an art-direction critique; patches are kept only if QA does not regress."
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_analyze_brief",
+      "description": "Parse a client brief into a structured design spec: brand name, industry, audience, tone, deliverables, platform, color/font hints, light/dark mode, accessibility level, constraints. Deterministic and instant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_creative_directions",
+      "description": "Develop three deliberately distinct creative directions (concepts) for a brief, each with palette, typography, layout signature, imagery and rationale, scored against the brief and learned preferences.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_color_palette",
+      "description": "Generate a perceptual OKLCH color system: 11-step tonal scales (brand, secondary, tinted neutral, success, warning, danger, info), contrast-solved light and dark semantic themes (text, surfaces, borders, accent + on-accent, focus, status), a CVD-checked chart palette, and a full WCAG contrast report.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "seed_color": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Brand color hex. Omit to derive from mood."
+          },
+          "mood": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Words describing the brand, used when no seed color is given."
+          },
+          "harmony": {
+            "type": "string",
+            "enum": [
+              "monochromatic",
+              "analogous",
+              "complementary",
+              "split-complementary",
+              "triadic"
+            ],
+            "default": "analogous"
+          },
+          "neutral": {
+            "type": "string",
+            "enum": [
+              "tinted",
+              "warm",
+              "cool",
+              "pure"
+            ],
+            "default": "tinted"
+          },
+          "contrast_level": {
+            "type": "string",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "default": "AA"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_check_contrast",
+      "description": "WCAG 2.x contrast ratios for foreground/background pairs with AA/AAA verdicts, plus a hue-preserving OKLCH fix that meets the target when a pair fails.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pairs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "foreground": {
+                  "type": "string",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                },
+                "background": {
+                  "type": "string",
+                  "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "foreground",
+                "background"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "default": "AA"
+          },
+          "large_text": {
+            "type": "boolean",
+            "default": false,
+            "description": "≥24px regular or ≥18.66px bold."
+          }
+        },
+        "required": [
+          "pairs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_type_system",
+      "description": "Choose a license-safe (SIL OFL) font pairing for a personality/industry and build a fluid modular type scale (clamp() CSS, line-heights, optical tracking, measure) with the Google Fonts URL.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "personality": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "maxItems": 8,
+            "description": "e.g. [\"editorial\",\"warm\"]"
+          },
+          "industry": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "pairing_id": {
+            "type": "string",
+            "enum": [
+              "swiss-inter",
+              "grotesk-tech",
+              "manrope-modern",
+              "jakarta-product",
+              "fraunces-editorial",
+              "instrument-editorial",
+              "playfair-luxury",
+              "cormorant-couture",
+              "archivo-bold",
+              "bebas-impact",
+              "bricolage-playful",
+              "syne-art",
+              "plex-enterprise",
+              "lora-classic",
+              "outfit-clean",
+              "unbounded-future",
+              "baskerville-trust",
+              "newsreader-news",
+              "nunito-soft",
+              "atkinson-accessible",
+              "dm-serif-modern",
+              "schibsted-news",
+              "hanken-calm",
+              "josefin-retro"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "enum": [
+              "product-ui",
+              "marketing",
+              "editorial",
+              "display",
+              "document"
+            ],
+            "default": "marketing"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_design_tokens",
+      "description": "Build a complete token package from a brief (or brand color + archetype) and write it to disk: W3C DTCG 2025.10 JSON (+ light/dark mode files), CSS variables, SCSS, Tailwind v4 theme + v3 config, SwiftUI, Android XML (light/night) and Jetpack Compose.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "brief": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "brand_color": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          },
+          "archetype": {
+            "type": "string",
+            "enum": [
+              "swiss-precision",
+              "editorial-warmth",
+              "dark-tech-luxe",
+              "neo-brutalist",
+              "quiet-luxury",
+              "soft-organic",
+              "playful-pop",
+              "nordic-calm",
+              "data-dense-pro",
+              "bold-sport",
+              "civic-accessible",
+              "retro-modern",
+              "gallery-avant"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_logo_concepts",
+      "description": "Create production-ready geometric logo marks (pure vector SVG) in the brand palette, each with its concept idea, plus horizontal and stacked wordmark lockups. Writes SVG files and returns their markup.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brand_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "brand_color": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          },
+          "secondary_color": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          },
+          "archetype": {
+            "type": "string",
+            "enum": [
+              "swiss-precision",
+              "editorial-warmth",
+              "dark-tech-luxe",
+              "neo-brutalist",
+              "quiet-luxury",
+              "soft-organic",
+              "playful-pop",
+              "nordic-calm",
+              "data-dense-pro",
+              "bold-sport",
+              "civic-accessible",
+              "retro-modern",
+              "gallery-avant"
+            ]
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "orbit",
+                "stack",
+                "spark",
+                "fold",
+                "petal",
+                "arc",
+                "grid",
+                "wave",
+                "prism",
+                "monogram",
+                "frame",
+                "sun"
+              ]
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "brand_name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_audit_design",
+      "description": "Render an HTML file in a real headless browser at 390, 820 and 1440 px and audit what users actually see: WCAG contrast on computed colors (and composited backgrounds), target sizes (2.5.8), accessible names, images, headings, landmarks, form labels, keyboard focus visibility, reduced motion, horizontal overflow, runtime/network errors and visual consistency. Returns scores, issues with fix hints, and screenshots.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Path to an .html file (inside DI output or allowed folders) or an http://localhost URL."
+          },
+          "contrast_level": {
+            "type": "string",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "default": "AA"
+          },
+          "check_dark_theme": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also audit contrast with [data-theme=\"dark\"]."
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_fix_design",
+      "description": "Audit an HTML page and apply safe automatic remediations (hue-preserving contrast fixes, 44px targets, grid blowout and overflow fixes, focus-visible, reduced-motion, lang/viewport/title, empty alt for decorative images), then re-audit. Writes a fixed copy next to the original by default.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contrast_level": {
+            "type": "string",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "default": "AA"
+          },
+          "in_place": {
+            "type": "boolean",
+            "default": false,
+            "description": "Overwrite the original instead of writing <name>.fixed.html."
+          },
+          "max_iterations": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 2
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_render_export",
+      "description": "Export an HTML or SVG file to PNG (any size/scale, optional transparent background or full page), JPEG, PDF (honours CSS @page size), or animated PNG (captures CSS/Web Animations deterministically).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg",
+              "pdf",
+              "apng"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 4096,
+            "default": 1440
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 4096,
+            "default": 900
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 4,
+            "default": 1
+          },
+          "full_page": {
+            "type": "boolean",
+            "default": false
+          },
+          "transparent": {
+            "type": "boolean",
+            "default": false
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 15000,
+            "default": 3000,
+            "description": "APNG only."
+          }
+        },
+        "required": [
+          "source",
+          "format"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_critique_design",
+      "description": "Art-direction critique of a rendered page by DI's configured vision LLM (scores for hierarchy, typography, color, spacing, alignment, consistency, brand fit, originality, accessibility + concrete issues and safe CSS refinements). Without an LLM, returns the screenshots so you (the calling model) can critique them yourself.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "brief": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_search_knowledge",
+      "description": "Search DI's design knowledge base (HCI, WCAG, typography, color, motion, 16 global design systems, research sources, skill knowledge). Private knowledge (personal profile, past projects) is only included for local callers when the owner enabled DI_EXPOSE_PRIVATE=1.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8
+          },
+          "include_private": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_search_skills",
+      "description": "Full-text search across every indexed agent skill (SKILL.md bodies, not just titles). Each hit reports category, security status and executability: native (DI implements it — the matching DI tool is named), instructional (follow its SKILL.md), scripted (has scripts; needs owner approval to run) or external (needs another app).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 8
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "graphic_brand",
+              "ui_ux_hci",
+              "motion_3d",
+              "frontend_engineering",
+              "accessibility_qa",
+              "research_strategy",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_load_skill",
+      "description": "Load a skill's full SKILL.md instructions plus its resource file list, so you can follow it step by step. Skills flagged by DI's security scan are refused.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 120000,
+            "default": 40000
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_read_skill_resource",
+      "description": "Read a text resource referenced by a skill (references/, templates/, examples/ …). Paths are confined to the skill folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_run_skill_script",
+      "description": "Run a script from a skill's scripts/ folder in a sandboxed child process (temp working dir, no API keys or tokens in its environment, 60 s timeout). Only works for skills the owner approved locally with `di skills approve <name>`.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "script": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "name",
+          "script"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_brand_systems",
+      "description": "Public principles of 16 influential design systems (Apple HIG, Material 3, Fluent 2, Carbon, Polaris, Stripe, Linear, Vercel Geist, Airbnb, Atlassian, Figma, Notion, GOV.UK, Primer, Raycast, Spotify) — philosophy, hierarchy, type, color, spacing, motion, accessibility. Principles only; never copy proprietary assets.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_record_feedback",
+      "description": "Rate a produced project 1–5 with an optional note. DI updates its preference memory (archetype, typeface pairing, hue) so future concepts lean toward what worked and away from what didn't.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{4,60}$"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "task_id",
+          "rating"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_list_projects",
+      "description": "List recent DI projects (newest first) with brand, chosen direction, deliverables and QA.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_read_file",
+      "description": "Read a file from a DI project: text files (HTML, CSS, JSON, SVG, MD) are returned as text; PNG/JPEG previews are returned as images. Use the paths returned by di_design_project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{2,80}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 200000,
+            "default": 60000
+          }
+        },
+        "required": [
+          "task_id",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "di_capabilities",
+      "description": "Honest capability report for this installation: browser rendering availability, configured LLM provider (if any), skill library stats and executability, supported deliverables, archetypes, font pairings and known limits.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  }
+]

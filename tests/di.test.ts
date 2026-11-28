@@ -189,8 +189,11 @@ test('Figma ingestion avoids duplicates, preserves validated knowledge on failur
     }) as typeof fetch;
 
     const figmaCfg = { ...cfg, figmaAccessToken: 'mock-token' };
+    // Team IDs come from configuration (the Figma REST API cannot list a user's teams).
+    process.env.FIGMA_TEAM_IDS = 'team-1:Test Team';
     const figma = new FigmaConnector(figmaCfg);
     const tracker = await figma.syncPortfolio();
+    delete process.env.FIGMA_TEAM_IDS;
     assert.equal(tracker.files.length, 1);
     assert.equal(tracker.files[0].status, 'pending');
 

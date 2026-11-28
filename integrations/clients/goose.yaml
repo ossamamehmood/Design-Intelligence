@@ -1,0 +1,7 @@
+extensions:
+  design-intelligence:
+    type: stdio
+    cmd: node
+    args:
+      - "<DI_HOME>/dist/mcp.js"
+    enabled: true

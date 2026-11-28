@@ -1,6 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * The DI install folder (works from src/ via tsx and from dist/ via node), so MCP clients that
+ * launch DI from any working directory still find its data. DI_HOME overrides it.
+ */
+export function packageRoot(): string {
+  if (process.env.DI_HOME) return path.resolve(process.env.DI_HOME);
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+}
 
 export interface DIConfig {
   rootDir: string;
@@ -30,8 +40,10 @@ function loadDotEnv(envPath: string): Record<string, string> {
   return vars;
 }
 
-export function loadConfig(rootDir = process.cwd()): DIConfig {
+export function loadConfig(rootDir = packageRoot()): DIConfig {
   const envFile = loadDotEnv(path.join(rootDir, '.env'));
+  // Make .env values visible to every module (LLM provider keys, DI_* switches) without overriding real env vars.
+  for (const [k, v] of Object.entries(envFile)) if (process.env[k] === undefined && v !== '') process.env[k] = v;
   const get = (k: string): string | undefined => process.env[k] || envFile[k] || undefined;
 
   const defaultSkillsDir = path.join(os.homedir(), '.agents', 'skills');

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "design-intelligence": {
+      "command": "node",
+      "args": [
+        "<DI_HOME>/dist/mcp.js"
+      ]
+    }
+  }
+}

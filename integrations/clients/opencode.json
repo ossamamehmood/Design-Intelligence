@@ -1,0 +1,12 @@
+{
+  "mcp": {
+    "design-intelligence": {
+      "type": "local",
+      "command": [
+        "node",
+        "<DI_HOME>/dist/mcp.js"
+      ],
+      "enabled": true
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { DIConfig } from '../config.js';
 import type { PersonalDesignProfile, ProjectInventoryItem } from '../types.js';
@@ -44,7 +45,7 @@ export const PREVIOUS_PROJECT_INVENTORY: ProjectInventoryItem[] = [
     id: 'proj-leadpure',
     name: 'LeadPure / LeadPure-AI',
     repoUrl: 'https://github.com/ossamamehmood/LeadPure',
-    localPath: 'C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\LeadPure-AI',
+    localPath: path.join(os.homedir(), '.gemini', 'antigravity', 'scratch', 'LeadPure-AI'),
     techStack: ['React 19.3.1', 'TypeScript 5.9.3', 'Vite 8.1', 'Tailwind CSS v4', 'Express 5', 'Motion 12', 'Three.js', 'react-virtuoso', 'xlsx', 'Web Workers'],
     designSystem: {
       colors: {

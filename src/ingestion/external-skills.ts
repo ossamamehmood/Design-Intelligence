@@ -121,6 +121,8 @@ export async function importExternalSkills(
     }
   }
 
-  fs.writeFileSync(path.join(config.publicDataDir, 'external-skills-manifest.json'), JSON.stringify(results, null, 2), 'utf8');
+  // Repo-relative paths: committed manifests must not embed machine-specific (username) paths.
+  const portable = results.map((r) => (r.localPath ? { ...r, localPath: path.relative(config.rootDir, r.localPath).replace(/\\/g, '/') } : r));
+  fs.writeFileSync(path.join(config.publicDataDir, 'external-skills-manifest.json'), JSON.stringify(portable, null, 2), 'utf8');
   return results;
 }

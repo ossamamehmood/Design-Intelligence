@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from '../knowledge/store.js';
@@ -128,6 +129,15 @@ export function extractActionableRules(body: string, maxRules = 8): string[] {
   return rules;
 }
 
+export function toPortablePath(p: string): string {
+  const home = os.homedir();
+  return p.startsWith(home) ? `~${p.slice(home.length)}`.replace(/\\/g, '/') : p;
+}
+
+export function fromPortablePath(p: string): string {
+  return p.startsWith('~/') || p.startsWith('~\\') ? path.join(os.homedir(), p.slice(2)) : p;
+}
+
 export class SkillDiscoveryEngine {
   private config: DIConfig;
   private registryPath: string;
@@ -245,13 +255,14 @@ export class SkillDiscoveryEngine {
     }
 
     records.sort((a, b) => a.name.localeCompare(b.name));
-    fs.writeFileSync(this.registryPath, JSON.stringify(records, null, 2), 'utf8');
+    // Store home-relative paths ("~/…") so the committed registry never embeds the local username.
+    fs.writeFileSync(this.registryPath, JSON.stringify(records.map((r) => ({ ...r, path: toPortablePath(r.path) })), null, 2), 'utf8');
     return records;
   }
 
   loadRegistry(): SkillRecord[] {
     if (fs.existsSync(this.registryPath)) {
-      return JSON.parse(fs.readFileSync(this.registryPath, 'utf8')) as SkillRecord[];
+      return (JSON.parse(fs.readFileSync(this.registryPath, 'utf8')) as SkillRecord[]).map((r) => ({ ...r, path: fromPortablePath(r.path) }));
     }
     return this.syncRegistry();
   }

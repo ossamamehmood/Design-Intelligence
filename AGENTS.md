@@ -1,0 +1,50 @@
+# AGENTS.md — DESIGN INTELLIGENCE (DI)
+
+Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepSeek, GLM, Qwen, Kimi, local models…) that **uses** DI or **works on** this repository.
+
+## Using DI as a tool
+
+DI is an autonomous design studio exposed as 22 tools. Connect it one of three ways:
+
+| You are… | Connect via | Entry point |
+|---|---|---|
+| An MCP client (Claude Desktop/Code, Cursor, VS Code Copilot, Windsurf, Codex, Gemini CLI, Cline, Continue, Zed, Goose, LM Studio…) | MCP over stdio | `node <repo>/dist/mcp.js` (or `npx tsx <repo>/src/mcp.ts`) |
+| A remote/hosted assistant (ChatGPT developer mode, claude.ai connectors) | MCP over Streamable HTTP | `POST https://<host>/mcp` (run `npm run serve`) |
+| An HTTP-capable agent or workflow tool (custom GPT Actions, Dify, Coze, n8n, LangChain) | REST + OpenAPI 3.1 | `GET /openapi.json`, `POST /api/tools/{name}` |
+| A model API with function calling (any provider) | Exported schemas + `di call` | `di tools --format openai\|anthropic\|gemini` |
+| An agent with a shell | CLI | `di project "<brief>"`, `di call <tool> '<json>'` |
+
+`di connect <client>` prints a ready-to-paste config. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
+### How to work with DI (for the calling model)
+
+1. **Produce real work:** call `di_design_project` with the user's brief. It returns files (brand identity, website, app screens, design system, social set, poster, deck, email, motion, art), QA scores and a preview image. Takes ~15–60 s.
+2. **Write the words yourself when you can.** Pass `content` (`heroHeadline`, `heroSubhead`, `features[{title,body,icon}]`, `stats`, `steps`, `testimonial{quote,role}`, `faq`, `ctaHeading`, `ctaBody`, `records`). DI renders it inside a verified design system and audits it.
+3. **Explore before committing:** `di_analyze_brief` → `di_creative_directions` (three distinct concepts) → `di_design_project` with `concept`, `archetype`, `brand_color` or `mode`.
+4. **Parts, not the whole:** `di_color_palette`, `di_check_contrast`, `di_type_system`, `di_design_tokens`, `di_logo_concepts`.
+5. **Check any page:** `di_audit_design` (real browser, 3 breakpoints), `di_fix_design` (safe auto-fixes, writes `*.fixed.html`), `di_critique_design` (vision review, or screenshots for you to review).
+6. **Skills:** `di_search_skills` → `di_load_skill` → follow the instructions; `di_read_skill_resource` for references. Scripts need the owner's local approval.
+7. **Retrieve files:** `di_read_file` (text, or images as image content). Over HTTP, download from `/files/{taskId}/{path}`.
+8. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, note). DI learns their taste.
+
+**Always tell the user:** copy, metrics, testimonials and partner names DI generates are sample content to replace before publishing.
+
+## Working on this repository
+
+- Stack: TypeScript (ESM, Node ≥ 22.12), zero runtime deps except the official `@anthropic-ai/sdk` and `openai` SDKs (loaded lazily). Headless Chromium/Edge via CDP for rendering — no Puppeteer/Playwright.
+- Commands: `npm run lint` (tsc), `npm test` (node:test; browser tests auto-skip without Chromium), `npm run build`, `npm run mcp`, `npm run serve`, `npm run di -- <command>`.
+- Map:
+  - `src/design/` deterministic design science — `color/` (OKLCH, contrast solving, CVD), `typography/`, `layout/`, `tokens/` (DTCG + platform exporters), `brand/` (logos), `direction/` (brief → spec → archetype concepts), `components/` (base CSS), `compose/` (web, print, social, deck, email, motion, visuals, content).
+  - `src/render/` browser engine (`browser.ts`), rendered QA + remediation (`audit.ts`), exports (`export.ts`: PNG/JPEG/PDF/APNG/ICO).
+  - `src/pipeline/` autonomous project pipeline + review board.
+  - `src/ai/` provider registry (35 providers), unified LLM client, creative brain, agent loop, privacy.
+  - `src/core/` tool registry (**single source of truth** for every interface), schema validation, runtime/path security.
+  - `src/interop/` MCP (dual-era protocol + stdio/HTTP transports), schema exporters, client configs.
+  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts).
+  - Legacy v0.1–0.3 modules (`orchestrator/`, `production/`, `evaluation/`, `knowledge/`, `research/`, `connectors/`) remain and are tested.
+- Rules:
+  - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
+  - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
+  - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
+  - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
+  - stdout is reserved for MCP protocol messages in `src/mcp.ts`; log to stderr.

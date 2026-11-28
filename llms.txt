@@ -1,0 +1,23 @@
+# DESIGN INTELLIGENCE (DI)
+
+> Autonomous design studio usable by any AI. Brief in; brand identity, websites, apps, design systems, social, print, decks, email, motion and generative art out — rendered in a real browser, accessibility-audited (WCAG on computed colors, targets, focus, motion, overflow) and auto-fixed. Interfaces: MCP (stdio + Streamable HTTP, protocol 2026-07-28 and 2024-11-05…2025-11-25), REST + OpenAPI 3.1, and OpenAI/Anthropic/Gemini function-calling schemas.
+
+## Start here
+- [AGENTS.md](AGENTS.md): how an AI agent should use DI's 22 tools, and how to work on the codebase
+- [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): connect Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Ollama and others
+- [skills/design-intelligence/SKILL.md](skills/design-intelligence/SKILL.md): DI packaged as an Agent Skill
+
+## Reference
+- [README.md](README.md): overview and quick start
+- [ARCHITECTURE.md](ARCHITECTURE.md): engines, pipeline, interop layers, security model
+- [CAPABILITIES.md](CAPABILITIES.md): honest capability matrix and limits
+- [SECURITY.md](SECURITY.md): privacy and credential handling
+- [integrations/openapi.json](integrations/openapi.json): OpenAPI 3.1 for the REST API
+- [integrations/tools.openai.json](integrations/tools.openai.json), [integrations/tools.anthropic.json](integrations/tools.anthropic.json), [integrations/tools.gemini.json](integrations/tools.gemini.json): function schemas
+
+## Key tools
+- di_design_project: full pipeline from a brief (accepts agent-written copy in `content`)
+- di_creative_directions, di_color_palette, di_check_contrast, di_type_system, di_design_tokens, di_logo_concepts
+- di_audit_design, di_fix_design, di_critique_design, di_render_export
+- di_search_skills, di_load_skill, di_read_skill_resource, di_search_knowledge, di_brand_systems
+- di_read_file, di_list_projects, di_record_feedback, di_capabilities

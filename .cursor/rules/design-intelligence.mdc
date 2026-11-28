@@ -1,0 +1,6 @@
+---
+description: DESIGN INTELLIGENCE repository and tool usage guidance
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the repository root. For design work, use DI's MCP tools (`di_design_project`, `di_audit_design`, `di_fix_design`, …); `di connect cursor` prints the MCP config.

@@ -1,25 +1,32 @@
 {
   "name": "design-intelligence",
-  "version": "0.1.0",
-  "description": "DESIGN INTELLIGENCE (DI) — Autonomous AI design agent, creative intelligence system, and design engineering platform.",
+  "version": "0.4.0",
+  "description": "DESIGN INTELLIGENCE (DI) — autonomous design studio for any AI: brief in; brand identity, websites, apps, design systems, social, print, motion out — rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
   "type": "module",
   "private": true,
   "bin": {
-    "di": "./dist/cli.js"
+    "di": "./dist/cli.js",
+    "di-mcp": "./dist/mcp.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
+    "di": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
     "serve": "tsx src/server.ts",
     "test": "tsx --test tests/*.test.ts",
     "lint": "tsc --noEmit",
+    "interop": "tsx src/cli.ts interop export",
     "discover:skills": "tsx src/cli.ts skills sync",
     "discover:figma": "tsx src/cli.ts figma sync"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.12.0"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "openai": "7.65.0"
+  },
   "devDependencies": {
     "@types/node": "^22.14.0",
     "tsx": "^4.19.3",
