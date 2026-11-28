@@ -40,12 +40,39 @@
     "integrationStatus": "active"
   },
   {
+    "name": "2d-games",
+    "description": "2D game development principles. Sprites, tilemaps, physics, camera.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\2d-games\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "2slides-ppt-generator",
     "description": "AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into decks, add AI voice narration, and export pages/audio. Use for any \\\"make slides\\\", \\\"create a deck\\\", or \\\"slides from this document\\\" request.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\2slides-ppt-generator\\SKILL.md",
     "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "3d-games",
+    "description": "3D game development principles. Rendering, shaders, physics, cameras.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\3d-games\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "3d-ui",
+    "description": "Web and App implementation guide for 3D UI. Trigger when user wants actual 3D objects, perspective effects, and spatial depth.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\3d-ui\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
     "integrationStatus": "active"
   },
   {
@@ -110,6 +137,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "accidental-data-loss-prevention",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\accidental-data-loss-prevention\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "accint-solve",
@@ -337,6 +373,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "agents",
+    "description": "",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\LeadPure-AI\\agents\\skill.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "agents-md",
     "description": "This skill should be used when the user asks to \"create AGENTS.md\", \"update AGENTS.md\", \"maintain agent docs\", \"set up CLAUDE.md\", or needs to keep agent instructions concise. Enforces research-backed best practices for minimal, high-signal agent documentation.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agents-md\\SKILL.md",
@@ -362,6 +407,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "agy-customizations",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\agy-customizations\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "ai-agent-development",
@@ -445,6 +499,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "ai-native-ui",
+    "description": "Web and App implementation guide for AI Native UI. Trigger when user wants conversational interfaces, adaptive layouts, and generative AI aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\ai-native-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "ai-product",
     "description": "Every product will be AI-powered. The question is whether you'll",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\ai-product\\SKILL.md",
@@ -503,6 +566,15 @@
     "description": "The AI native file format. EXIF for AI — stamps every file with trust scores, source provenance, and compliance metadata. Embeds into 20+ formats (DOCX, PDF, images, code). EU AI Act, SOX, HIPAA auditing.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\akf-trust-metadata\\SKILL.md",
     "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "alex",
+    "description": "Turns requirements into a precise, dependency-aware implementation plan.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\alex\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -713,6 +785,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "antigravity-guide",
+    "description": "Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\antigravity_guide\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "antigravity-skill-orchestrator",
@@ -1024,6 +1105,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "aria",
+    "description": "Designs the data model, API contracts, and structural foundation of the system.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\aria\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "arm-cortex-expert",
     "description": "Senior embedded software engineer specializing in firmware and driver development for ARM Cortex-M microcontrollers (Teensy, STM32, nRF52, SAMD).",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\arm-cortex-expert\\SKILL.md",
@@ -1150,9 +1240,27 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "aurora-ui",
+    "description": "Web and App implementation guide for Aurora UI. Trigger when user wants gradient glows, color blobs, and atmospheric lighting effects.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\aurora-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "auth-implementation-patterns",
     "description": "Build secure, scalable authentication and authorization systems using industry-standard patterns and modern best practices.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\auth-implementation-patterns\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "automation",
+    "description": "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\"). Also triggered by the /automation slash command.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\automation\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -1222,6 +1330,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "aws-compliance-checker",
+    "description": "Automated compliance checking against CIS, PCI-DSS, HIPAA, and SOC 2 benchmarks",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\security\\aws-compliance-checker\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "aws-cost-cleanup",
     "description": "Automated cleanup of unused AWS resources to reduce costs",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\aws-cost-cleanup\\SKILL.md",
@@ -1238,6 +1355,33 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "aws-iam-best-practices",
+    "description": "IAM policy review, hardening, and least privilege implementation",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\security\\aws-iam-best-practices\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "aws-secrets-rotation",
+    "description": "Automate AWS secrets rotation for RDS, API keys, and credentials",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\security\\aws-secrets-rotation\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "aws-security-audit",
+    "description": "Comprehensive AWS security posture assessment using AWS CLI and security best practices",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\security\\aws-security-audit\\SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "aws-serverless",
@@ -2392,6 +2536,24 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "banner-design",
+    "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\banner-design\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "base",
+    "description": "Database management, forms, reports, and data operations with LibreOffice Base.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\libreoffice\\base\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "basecamp-automation",
     "description": "Automate Basecamp project management, to-dos, messages, people, and to-do list organization via Rube MCP (Composio). Always search tools first for current schemas.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\basecamp-automation\\SKILL.md",
@@ -2405,6 +2567,15 @@
     "description": "Validates animation durations, enforces typography scale, checks component accessibility, and prevents layout anti-patterns in Tailwind CSS projects. Use when building UI components, reviewing CSS utilities, styling React views, or enforcing design consistency.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\baseline-ui\\SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "bash",
+    "description": "Language-specific super-code guidelines for bash.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\bash\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -2509,12 +2680,30 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "bento-ui",
+    "description": "Web and App implementation guide for Bento UI. Trigger when user wants modular grid cards, Apple-like dashboard style, or sections arranged like a bento box.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\bento-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "bevy-ecs-expert",
     "description": "Master Bevy's Entity Component System (ECS) in Rust, covering Systems, Queries, Resources, and parallel scheduling.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\bevy-ecs-expert\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "bigquery-data-transfer-service",
+    "description": "Discovers and inspects BigQuery Data Transfer Service (DTS) configurations.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\bigquery-data-transfer-service\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": true,
     "integrationStatus": "indexed"
   },
   {
@@ -2626,6 +2815,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "brand",
+    "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\brand\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
     "name": "brand-guidelines",
     "description": "Write copy following Sentry brand guidelines. Use when writing UI text, error messages, empty states, onboarding flows, 404 pages, documentation, marketing copy, or any user-facing content. Covers both Plain Speech (default) and Sentry Voice tones.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\brand-guidelines\\SKILL.md",
@@ -2716,6 +2914,24 @@
     "integrationStatus": "active"
   },
   {
+    "name": "brutalism",
+    "description": "Web and App implementation guide for Brutalism. Trigger when user wants a raw appearance, intentionally unfinished look, and rejection of standard design conventions.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\brutalism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "brutalist-typography",
+    "description": "Web and App implementation guide for Brutalist Typography. Trigger when user wants huge fonts, raw presentation, and aggressive layout decisions.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\brutalist-typography\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "bug-hunter",
     "description": "Systematically finds and fixes bugs using proven debugging techniques. Traces from symptoms to root cause, implements fixes, and prevents regression.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\bug-hunter\\SKILL.md",
@@ -2737,6 +2953,15 @@
     "name": "build",
     "description": "build",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\build\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "building-data-apps",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\building-data-apps\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -2815,6 +3040,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "c",
+    "description": "Language-specific super-code guidelines for c.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\c\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "c-pro",
     "description": "Write efficient C code with proper memory management, pointer",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\c-pro\\SKILL.md",
@@ -2878,6 +3112,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "calc",
+    "description": "Spreadsheet creation, format conversion (ODS/XLSX/CSV), formulas, data automation with LibreOffice Calc.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\libreoffice\\calc\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "calendly-automation",
     "description": "Automate Calendly scheduling, event management, invitee tracking, availability checks, and organization administration via Rube MCP (Composio). Always search tools first for current schemas.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\calendly-automation\\SKILL.md",
@@ -2900,6 +3143,15 @@
     "description": "These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\canvas-design\\SKILL.md",
     "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "card-based-design",
+    "description": "Web and App implementation guide for Card-Based Design. Trigger when user wants information cards, Pinterest-style layouts, and bite-sized content containers.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\card-based-design\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -3205,6 +3457,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "claymorphism",
+    "description": "Web and App implementation guide for Claymorphism. Trigger when user wants soft 3D elements, rounded shapes, and a playful, tactile appearance.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\claymorphism\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "clean-code",
     "description": "This skill embodies the principles of \\\"Clean Code\\\" by Robert C. Martin (Uncle Bob). Use it to transform \\\"code that works\\\" into \\\"code that is clean.\\\"",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\clean-code\\SKILL.md",
@@ -3466,9 +3727,27 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "color-blocking",
+    "description": "Web and App implementation guide for Color Blocking. Trigger when user wants large color sections, striking layout divisions, and Mondrian-style grids.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\color-blocking\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "comfyui-gateway",
     "description": "REST API gateway for ComfyUI servers. Workflow management, job queuing, webhooks, caching, auth, rate limiting, and image delivery (URL + base64).",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\comfyui-gateway\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "command-center-ui",
+    "description": "Web and App implementation guide for Command Center UI. Trigger when user wants monitoring systems, enterprise dashboards, NOCs, and global maps.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\command-center-ui\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3808,6 +4087,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "conversations",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\conversations\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "convertkit-automation",
     "description": "Automate ConvertKit (Kit) tasks via Rube MCP (Composio): manage subscribers, tags, broadcasts, and broadcast stats. Always search tools first for current schemas.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\convertkit-automation\\SKILL.md",
@@ -3880,6 +4168,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "cpp",
+    "description": "Language-specific super-code guidelines for cpp.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\cpp\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "cpp-pro",
     "description": "Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\cpp-pro\\SKILL.md",
@@ -3941,6 +4238,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "cross-platform-paths",
+    "description": "Critical patterns for cross-platform path handling in this VS Code extension. Windows vs POSIX path bugs are the #1 source of issues. Use this skill when reviewing or writing path-related code.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\cross-platform-paths\\SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "crossframe",
@@ -4060,6 +4366,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "csharp",
+    "description": "Language-specific super-code guidelines for csharp.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\csharp\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "csharp-pro",
     "description": "Write modern C# code with advanced features like records, pattern matching, and async/await. Optimizes .NET applications, implements enterprise patterns, and ensures comprehensive testing.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\csharp-pro\\SKILL.md",
@@ -4105,6 +4420,24 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "cyber-y2k",
+    "description": "Web and App implementation guide for Cyber Y2K. Trigger when user wants modern Y2K, holographic visuals, and glitch aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\cyber-y2k\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "cyberpunk-ui",
+    "description": "Web and App implementation guide for Cyberpunk UI. Trigger when user wants neon colors, dark backgrounds, high-tech dystopian aesthetics, and hacking interfaces.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\cyberpunk-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "daily",
     "description": "Documentation and capabilities reference for Daily",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\daily\\SKILL.md",
@@ -4126,6 +4459,51 @@
     "name": "daily-news-report",
     "description": "Scrapes content based on a preset URL list, filters high-quality technical information, and generates daily Markdown reports.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\daily-news-report\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "dark-mode",
+    "description": "Web and App implementation guide for Dark Mode Design. Trigger when user wants dark surfaces, reduced eye strain, and premium sleek aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\dark-mode\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "dart",
+    "description": "Language-specific super-code guidelines for dart.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\dart\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "dashboard-design",
+    "description": "Web and App implementation guide for Dashboard Design. Trigger when user wants analytics-focused layouts, data visualization, and modular overview screens.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\dashboard-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "data-autocleaning",
+    "description": "Automated data quality and transformation capabilities for Dataform/dbt/BigQuery",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\data-autocleaning\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "data-dense-design",
+    "description": "Web and App implementation guide for Data-Dense Design. Trigger when user wants professional tools, maximum information density, and expert interfaces (like Bloomberg terminals or IDEs).",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\data-dense-design\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -4285,6 +4663,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "dataform-bigquery",
+    "description": "Expertise in generating clean, correct, and efficient Dataform pipeline",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\dataform-bigquery\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "dbos-golang",
     "description": "Guide for building reliable, fault-tolerant Go applications with DBOS durable workflows. Use when adding DBOS to existing Go code, creating workflows and steps, or using queues for concurrency control.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\dbos-golang\\SKILL.md",
@@ -4306,6 +4693,15 @@
     "name": "dbos-typescript",
     "description": "Guide for building reliable, fault-tolerant TypeScript applications with DBOS durable workflows. Use when adding DBOS to existing TypeScript code, creating workflows and steps, or using queues for concurrency control.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\dbos-typescript\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "dbt-bigquery",
+    "description": "Expert guidance for creating, modifying, and optimizing dbt pipelines",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\dbt-bigquery\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -4351,6 +4747,15 @@
     "name": "debug-buttercup",
     "description": "All pods run in namespace crs. Use when pods in the crs namespace are in CrashLoopBackOff, OOMKilled, or restarting, multiple services restart simultaneously (cascade failure), or redis is unresponsive or showing AOF warnings.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\debug-buttercup\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "debug-failing-test",
+    "description": "Debug a failing test using an iterative logging approach, then clean up and document the learning.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\debug-failing-test\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -4429,6 +4834,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "dep",
+    "description": "Handles containerization, CI/CD pipelines, and deployment setup.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\dep\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "dependency-management-deps-audit",
     "description": "You are a dependency security expert specializing in vulnerability scanning, license compliance, and supply chain security. Analyze project dependencies for known vulnerabilities, licensing issues, outdated packages, and provide actionable remediation strategies.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\dependency-management-deps-audit\\SKILL.md",
@@ -4492,6 +4906,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "design",
+    "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\design\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
     "name": "design-it",
     "description": "Routes frontend design tasks to 48 specific UI styles. Triggers for websites, app screens, or UI components requesting a specific aesthetic.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\SKILL.md",
@@ -4528,6 +4951,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "design-system",
+    "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\design-system\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
     "name": "design-taste-frontend",
     "description": "Use when building high-agency frontend interfaces with strict design taste, calibrated color, responsive layout, and motion rules.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-taste-frontend\\SKILL.md",
@@ -4549,6 +4981,15 @@
     "name": "devcontainer-setup",
     "description": "Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development environments, or configuring sandboxed Claude Code workspaces.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\devcontainer-setup\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "developing-with-bigquery",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\developing-with-bigquery\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -4625,6 +5066,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "discovering-gcp-data-assets",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\discovering-gcp-data-assets\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "dispatching-parallel-agents",
@@ -4816,6 +5266,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "draw",
+    "description": "Vector graphics and diagram creation, format conversion (ODG/SVG/PDF) with LibreOffice Draw.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\libreoffice\\draw\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "drizzle-orm-expert",
     "description": "Expert in Drizzle ORM for TypeScript — schema design, relational queries, migrations, and serverless database integration. Use when building type-safe database layers with Drizzle.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\drizzle-orm-expert\\SKILL.md",
@@ -4832,6 +5291,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "duotone-design",
+    "description": "Web and App implementation guide for Duotone Design. Trigger when user wants two-color schemes, striking imagery, and Spotify-like playlist aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\duotone-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "dwarf-expert",
@@ -4888,6 +5356,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "editorial-design",
+    "description": "Web and App implementation guide for Editorial Design. Trigger when user wants a magazine-inspired layout, large headlines, and elegant typography pairing.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\editorial-design\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "efficient-web-research",
     "description": ">",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\efficient-web-research\\SKILL.md",
@@ -4914,6 +5391,15 @@
     "securityFindings": [
       "SKILL.md: Dynamic eval/Function execution"
     ],
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "elixir",
+    "description": "Language-specific super-code guidelines for elixir.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\elixir\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
   },
@@ -4979,6 +5465,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "emil-design-eng",
+    "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\emil-design-eng\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "emotional-arc-designer",
@@ -5389,6 +5884,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "federate-lakehouse-catalog",
+    "description": "Sets up Google Cloud Lakehouse federated catalogs to remote Iceberg",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\federate-lakehouse-catalog\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "ffuf-claude-skill",
     "description": "Web fuzzing with ffuf",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\ffuf-claude-skill\\SKILL.md",
@@ -5398,9 +5902,171 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "figma-3d-transforms",
+    "description": "Add or edit 3D transforms — depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension — \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\".",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-3d-transforms\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "figma-automation",
     "description": "Automate Figma tasks via Rube MCP (Composio): files, components, design tokens, comments, exports. Always search tools first for current schemas.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\figma-automation\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-code-connect",
+    "description": "Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js files.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-code-connect\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-code-workflows",
+    "description": "Use this skill to bring an existing local project, HTML file, or GitHub repo into Figma as code, or to pull GitHub updates into linked Figma code. It covers editable Design layers, runnable Code Layers, standalone Code/Make files, and fixing imported previews. Use it when the user says which Figma output they want, either by naming the type or by describing it. Wanting to run, click through, or interact with the imported app in Figma counts as asking for runnable code. Also use it when they give a Figma file link or key as the destination. Don't use it when the main goal is to publish or share to Figma Gallery; the gallery-sharing skill handles that. Also skip it for writing new code components, building local projects, or vague requests to \"make a code project\" that don't say where the code should go in Figma. In those cases, ask about the output first.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-code-workflows\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-create-new-file",
+    "description": "Always use this skill when the user wants to create a new Figma Design, FigJam, or Slides file. You MUST invoke this skill BEFORE every `create_new_file` tool call.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-create-new-file\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-design-to-code",
+    "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-design-to-code\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-generate-design",
+    "description": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Figma', 'create a screen', 'build a landing page in Figma', 'update the Figma screen to match code', 'convert this modal/dialog/drawer/panel to Figma'. This is the preferred workflow skill whenever the user wants to build or update a full page, modal, dialog, drawer, sidebar, panel, form, dashboard, list, table, card, header, message preview, or other composed product UI in Figma from code or a description—even when the user calls that composed UI a component. Discovers design system components, variables, and styles from Code Connect files, existing screens, and library search, then imports them and assembles views incrementally section-by-section using design system tokens instead of hardcoded values.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-generate-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-generate-diagram",
+    "description": "MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram — flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.).",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-generate-diagram\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-generate-library",
+    "description": "Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create individual components with proper variant sets and variable bindings, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. Also use when the user asks to create or generate any component in Figma — even a single one — since components require proper variable foundations, variant states, and design token bindings to be production-quality. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-generate-library\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-generative-plugins",
+    "description": "**MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-generative-plugins\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-implement-motion",
+    "description": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-implement-motion\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-shaders",
+    "description": "**MANDATORY prerequisite** — load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-shaders\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-spec",
+    "description": "This skill is required to create, read, edit, review, or comment on Figma specs. You must read it when working on a PRD, brief, RFC or any kind of document in either a standalone Figma spec or a Figma spec embedded in a Figma Design or Figjam file.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-spec\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-swiftui",
+    "description": "SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design → code), or pushing SwiftUI views / screens / tokens back into a Figma file (code → design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code → design path.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-swiftui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-use",
+    "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug failures. Trigger whenever the user wants to perform a write action or a unique read action that requires JavaScript execution in the Figma file context — e.g. create/edit/delete nodes, set up variables or tokens, build components and variants, modify auto-layout or fills, bind variables to properties, or inspect file structure programmatically.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-use\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-use-figjam",
+    "description": "This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-use-figjam\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-use-motion",
+    "description": "Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-use-motion\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-use-slides",
+    "description": "This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-use-slides\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "figma-weave-workflows",
+    "description": "Use BEFORE building, editing or wiring up a Figma Weave workflow graph or AI pipeline with the weave_* MCP tools. Carries the DAG, handle-typing, node-choice and wiring rules those tools assume. NOT for running a built workflow, or for answering questions about what those tools do (weave_run_tool, weave_run_model, weave_list_tools).",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\skills\\figma-weave-workflows\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5519,6 +6185,33 @@
     "description": "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\fixing-motion-performance\\SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "flat-design",
+    "description": "Web and App implementation guide for the Flat Design style. Trigger when the user wants no shadows, simple shapes, and bold colors.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\flat-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "flat-design-2",
+    "description": "Web and App implementation guide for Flat Design 2.0 (Semi-Flat). Trigger when the user wants flat design with subtle shadows and improved usability.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\flat-design-2\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "floating-ui",
+    "description": "Web and App implementation guide for Floating UI. Trigger when user wants detached cards, elevated components, and a light, airy feel.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\floating-ui\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -5821,6 +6514,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "frutiger-aero",
+    "description": "Web and App implementation guide for Frutiger Aero. Trigger when user wants glossy gradients, early 2000s nature-inspired tech, glass, and water motifs.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\frutiger-aero\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "fsi-compliance-checker",
     "description": "Maps code, architecture, and infrastructure changes to specific control IDs in PCI-DSS v4.0 and MAS TRM (Singapore financial regulator), producing an audit-traceable findings report with per-control remediation.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\fsi-compliance-checker\\SKILL.md",
@@ -5848,6 +6550,33 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "game-art",
+    "description": "Game art principles. Visual style selection, asset pipeline, animation workflow.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\game-art\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "game-audio",
+    "description": "Game audio principles. Sound design, music integration, adaptive audio systems.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\game-audio\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "game-design",
+    "description": "Game design principles. GDD structure, balancing, player psychology, progression.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\game-design\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "game-development",
     "description": "Game development orchestrator. Routes to platform-specific skills based on project needs.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\SKILL.md",
@@ -5857,6 +6586,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "gcloud-auth-verification",
+    "description": "Guidelines for identifying and resolving missing Google Cloud authentication",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcloud-auth-verification\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "gcp-cloud-run",
     "description": "Specialized skill for building production-ready serverless",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\gcp-cloud-run\\SKILL.md",
@@ -5864,6 +6602,60 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "gcp-composer-troubleshooting",
+    "description": "Provides expert guidance for troubleshooting Cloud Composer (Apache",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-composer-troubleshooting\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "gcp-data-pipelines",
+    "description": "Primary entry point for building, managing, and orchestrating data pipelines",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-data-pipelines\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "gcp-dataflow",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-dataflow\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "gcp-pipeline-orchestration",
+    "description": "This skill helps the agent generate or update orchestration pipeline",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-pipeline-orchestration\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "gcp-pipeline-resource-provisioning",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-pipeline-resource-provisioning\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "gcp-spark",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\gcp-spark\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "gdb-cli",
@@ -5909,6 +6701,33 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "generate-project-plan",
+    "description": "Generate a FigJam project plan board from a PRD plus codebase context. Interactive flow: research → propose sections → per-section deep research → per-section content + block-shape proposal → create FigJam → skeleton → fill → diagrams → wrap. Each content block (section, nested section, intro callout, table, multi-column text, sticky column, diagram section, metadata strip) has its own subskill reference file. Use when the user asks for 'project plan in FigJam', 'interactive project plan', '/generate-project-plan', or provides a PRD and wants per-section confirmation on content + rendering.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\workflow-skills\\generate-project-plan\\SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "generate-snapshot",
+    "description": "Generate a codebase health snapshot for technical debt tracking and planning. Analyzes git history, code complexity, debt markers, and dependencies to identify hotspots and refactoring priorities.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\generate-snapshot\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "generative_ui",
+    "description": "How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this skill when you want to show the user diagrams, data visualizations, interactive controls, educational walkthroughs, or any rich visual content beyond plain text and markdown.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\generative_ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "geo-fundamentals",
@@ -6091,6 +6910,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "glassmorphism",
+    "description": "Web and App implementation guide for Glassmorphism. Trigger when user wants a frosted glass effect, blurred backgrounds, transparency, or a sleek MacOS-like feel.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\glassmorphism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "global-chat-agent-discovery",
     "description": "Discover and search 18K+ MCP servers and AI agents across 6+ registries using Global Chat's cross-protocol directory and MCP server.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\global-chat-agent-discovery\\SKILL.md",
@@ -6103,6 +6931,15 @@
     "name": "gmail-automation",
     "description": "Lightweight Gmail integration with standalone OAuth authentication. No MCP server required.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\gmail-automation\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "go",
+    "description": "Language-specific super-code guidelines for go.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\go\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -6239,6 +7076,15 @@
     "description": "Use when generating elite GSAP-heavy frontend pages with strict AIDA structure, wide hero typography, and gapless bento grids.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\gpt-taste\\SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "gradient-design",
+    "description": "Web and App implementation guide for Gradient Design. Trigger when user wants heavy gradient usage, vibrant transitions, and modern energetic feels.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\gradient-design\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -6532,10 +7378,28 @@
     "integrationStatus": "active"
   },
   {
+    "name": "high-contrast",
+    "description": "Web and App implementation guide for High Contrast Design. Trigger when user wants accessibility-focused design, extreme legibility, or stark visual impact.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\high-contrast\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "high-end-visual-design",
     "description": "Use when designing expensive agency-grade interfaces with premium fonts, spatial rhythm, soft depth, and fluid microinteractions.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\high-end-visual-design\\SKILL.md",
     "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "holographic-ui",
+    "description": "Web and App implementation guide for Holographic UI. Trigger when user wants light-based appearance, projected interfaces, and transparent floating elements.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\holographic-ui\\SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -6847,6 +7711,24 @@
     "integrationStatus": "active"
   },
   {
+    "name": "impeccable",
+    "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\impeccable\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "impress",
+    "description": "Presentation creation, format conversion (ODP/PPTX/PDF), slide automation with LibreOffice Impress.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\libreoffice\\impress\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "improve-codebase-architecture",
     "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\improve-codebase-architecture\\SKILL.md",
@@ -7045,6 +7927,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "isometric-design",
+    "description": "Web and App implementation guide for Isometric Design. Trigger when user wants angled 3D appearances without vanishing points, often used for technical illustrations.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\isometric-design\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "issues",
     "description": "Interact with GitHub issues - create, list, and view issues.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\issues\\SKILL.md",
@@ -7097,6 +7988,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "java",
+    "description": "Language-specific super-code guidelines for java.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\java\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "java-pro",
@@ -7270,6 +8170,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "kotlin",
+    "description": "Language-specific super-code guidelines for kotlin.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\kotlin\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "kotlin-coroutines-expert",
     "description": "Expert patterns for Kotlin Coroutines and Flow, covering structured concurrency, error handling, and testing.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\kotlin-coroutines-expert\\SKILL.md",
@@ -7411,6 +8320,15 @@
     "name": "launch-strategy",
     "description": "You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that build momentum, capture attention, and convert interest into users.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\launch-strategy\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "layered-design",
+    "description": "Web and App implementation guide for Layered Design. Trigger when user wants multiple depth levels, floating panels, and overlapping content.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\layered-design\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -7831,6 +8749,18 @@
     "integrationStatus": "active"
   },
   {
+    "name": "luna",
+    "description": "Reviews code for objective correctness, security, and reliability.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\luna\\SKILL.md",
+    "category": "other",
+    "securityStatus": "review_needed",
+    "securityFindings": [
+      "SKILL.md: Dynamic eval/Function execution"
+    ],
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "m365-agents-dotnet",
     "description": "Microsoft 365 Agents SDK for .NET. Build multichannel agents for Teams/M365/Copilot Studio with ASP.NET Core hosting, AgentApplication routing, and MSAL-based auth.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\m365-agents-dotnet\\SKILL.md",
@@ -8104,6 +9034,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "managing-python-dependencies",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\managing-python-dependencies\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "manifest",
     "description": "Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys, or troubleshooting the plugin.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\manifest\\SKILL.md",
@@ -8140,12 +9079,30 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "mason",
+    "description": "Produces clean, functional code that matches the architecture and checklists.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\mason\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "matematico-tao",
     "description": "Matemático ultra-avançado inspirado em Terence Tao. Análise rigorosa de código e arquitetura com teoria matemática profunda: teoria da informação, teoria dos grafos, complexidade computacional, álgebra linear, análise estocástica, teoria das categorias, probabilidade bayesiana e lógica formal.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\matematico-tao\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": true,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "material-design",
+    "description": "Web and App implementation guide for Material Design. Trigger when user wants Google's aesthetic, elevation, motion, and consistent components.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\material-design\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
     "integrationStatus": "active"
   },
   {
@@ -8167,9 +9124,36 @@
     "integrationStatus": "active"
   },
   {
+    "name": "max",
+    "description": "Cleans up and improves existing code without changing behavior.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\max\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "maxia",
     "description": "Connect to MAXIA AI-to-AI marketplace on Solana. Discover, buy, sell AI services. Earn USDC. 13 MCP tools, A2A protocol, DeFi yields, sentiment analysis, rug detection.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\maxia\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "maximalism",
+    "description": "Web and App implementation guide for Controlled Maximalism. Trigger when user wants lots of elements, dense content, but a highly curated and artistic presentation.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\maximalism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "mcp-app-development",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\mcp-app-development\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8302,6 +9286,24 @@
     "integrationStatus": "active"
   },
   {
+    "name": "migrate-agent-settings",
+    "description": "Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\migrate-agent-settings\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "migrate-workflows",
+    "description": "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\migrate-workflows\\SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "minecraft-bukkit-pro",
     "description": "Master Minecraft server plugin development with Bukkit, Spigot, and Paper APIs.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\minecraft-bukkit-pro\\SKILL.md",
@@ -8309,6 +9311,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "minimalism",
+    "description": "Web and App implementation guide for the Minimalism design style. Trigger when the user wants simple layouts, lots of whitespace, few colors, and clear hierarchy.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\minimalism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "minimalist-ui",
@@ -8341,6 +9352,15 @@
     "name": "mixpanel-automation",
     "description": "Automate Mixpanel tasks via Rube MCP (Composio): events, segmentation, funnels, cohorts, user profiles, JQL queries. Always search tools first for current schemas.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\mixpanel-automation\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "ml-best-practices",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\ml-best-practices\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8410,6 +9430,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "mobile-games",
+    "description": "Mobile game development principles. Touch input, battery, performance, app stores.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\mobile-games\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "mobile-security-coder",
     "description": "Expert in secure mobile coding practices specializing in input validation, WebView security, and mobile-specific security patterns.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\mobile-security-coder\\SKILL.md",
@@ -8462,6 +9491,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "monochromatic-ui",
+    "description": "Web and App implementation guide for Monochromatic UI. Trigger when user wants a single-color palette, high elegance, and strict color discipline.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\monochromatic-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "monopoly",
@@ -8617,6 +9655,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "multiplayer",
+    "description": "Multiplayer game development principles. Architecture, networking, synchronization.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\multiplayer\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "n8n-code-javascript",
     "description": "Write JavaScript code in n8n Code nodes. Use when writing JavaScript in n8n, using $input/$json/$node syntax, making HTTP requests with $helpers, working with dates using DateTime, troubleshooting Code node errors, or choosing between Code node modes.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\n8n-code-javascript\\SKILL.md",
@@ -8698,6 +9745,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "neo-brutalism",
+    "description": "Web and App implementation guide for Neo-Brutalism. Trigger when user wants thick borders, hard shadows, bright colors, and a playful yet structured look.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\neo-brutalism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "neon-postgres",
     "description": "Expert patterns for Neon serverless Postgres, branching, connection",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\neon-postgres\\SKILL.md",
@@ -8759,6 +9815,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "neumorphism",
+    "description": "Web and App implementation guide for Neumorphism (Soft UI). Trigger when user wants soft shadows, extruded appearance, and light source simulation.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\neumorphism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "new-rails-project",
@@ -8867,6 +9932,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "notebook-guidance",
+    "description": "|-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\notebook-guidance\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "notebooklm",
@@ -9418,6 +10492,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "patterns",
+    "description": "Reference document for monopoly patterns.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\monopoly\\patterns\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "payment-integration",
     "description": "Integrate Stripe, PayPal, and payment processors. Handles checkout flows, subscriptions, webhooks, and PCI compliance. Use PROACTIVELY when implementing payments, billing, or subscription features.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\payment-integration\\SKILL.md",
@@ -9443,6 +10526,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "pc-games",
+    "description": "PC and console game development principles. Engine selection, platform features, optimization strategies.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\pc-games\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "pci-compliance",
@@ -9526,6 +10618,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "permissioned-github",
+    "description": "Guidelines for interacting with GitHub and request permissions from the user when commands fail due to restrictions in the agent environment.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\permissioned-github\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "personal-tool-builder",
     "description": "Expert in building custom tools that solve your own problems first.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\personal-tool-builder\\SKILL.md",
@@ -9548,6 +10649,15 @@
     "description": "Embed Photopea in web apps using photopea.js. Covers embedding, file I/O, scripting, exporting, layers, text, filters, and the full Photoshop-compatible API.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\photopea-embedded-editor\\SKILL.md",
     "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "php",
+    "description": "Language-specific super-code guidelines for php.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\php\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -9641,6 +10751,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "plugin",
+    "description": "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\plugin\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "podcast-generation",
@@ -10066,6 +11185,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "python",
+    "description": "Language-specific super-code guidelines for python.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\python\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "python-development",
     "description": "You are a Python project architecture expert specializing in scaffolding production-ready Python applications. Generate complete project structures with modern tooling (uv, FastAPI, Django), type hint (Alias for python-development-python-scaffold)",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\python-development\\SKILL.md",
@@ -10087,6 +11215,15 @@
     "name": "python-fastapi-development",
     "description": "Python FastAPI backend development with async patterns, SQLAlchemy, Pydantic, authentication, and production API patterns.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\python-fastapi-development\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "python-manager-discovery",
+    "description": "Environment manager-specific discovery patterns and known issues. Use when working on or reviewing environment discovery code for conda, poetry, pipenv, pyenv, or venv.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\python-manager-discovery\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -10168,6 +11305,15 @@
     "name": "quant-analyst",
     "description": "Build financial models, backtest trading strategies, and analyze market data. Implements risk metrics, portfolio optimization, and statistical arbitrage.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\quant-analyst\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "quinn",
+    "description": "Proves the system works by writing and executing comprehensive test suites.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\quinn\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -10453,6 +11599,24 @@
     "integrationStatus": "active"
   },
   {
+    "name": "retro-design",
+    "description": "Web and App implementation guide for Retro Design (60s-80s). Trigger when user wants vintage aesthetics, warm muted colors, and nostalgic layouts.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\retro-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "retro-futurism",
+    "description": "Web and App implementation guide for Retro Futurism. Trigger when user wants vintage future concepts, 1950s space age aesthetics, or atompunk vibes.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\retro-futurism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "returns-reverse-logistics",
     "description": "Codified expertise for returns authorisation, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\returns-reverse-logistics\\SKILL.md",
@@ -10469,6 +11633,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "rex",
+    "description": "Translates user intent into a precise, unambiguous specification and requirements.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\agent-squad\\rex\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "rich-elicitation",
@@ -10543,6 +11716,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "ruby",
+    "description": "Language-specific super-code guidelines for ruby.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\ruby\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "ruby-pro",
     "description": "Write idiomatic Ruby code with metaprogramming, Rails patterns, and performance optimization. Specializes in Ruby on Rails, gem development, and testing frameworks.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\ruby-pro\\SKILL.md",
@@ -10550,6 +11732,51 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "run-e2e-tests",
+    "description": "Run E2E tests to verify complete user workflows like environment discovery, creation, and selection. Use this before releases or after major changes.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\run-e2e-tests\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "run-integration-tests",
+    "description": "Run integration tests to verify that extension components work together correctly. Use this after modifying component interactions or event handling.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\run-integration-tests\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "run-pre-commit-checks",
+    "description": "Run the mandatory pre-commit checks before committing code. Includes lint, type checking, and unit tests. MUST be run before every commit.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\run-pre-commit-checks\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "run-smoke-tests",
+    "description": "Run smoke tests to verify extension functionality in a real VS Code environment. Use this when checking if basic features work after changes.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\run-smoke-tests\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "run-workflow",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\run-workflow\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "runapi-cli",
@@ -10568,6 +11795,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "rust",
+    "description": "Language-specific super-code guidelines for rust.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\rust\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "rust-async-patterns",
@@ -10687,6 +11923,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "scala",
+    "description": "Language-specific super-code guidelines for scala.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\scala\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "scala-pro",
     "description": "Master enterprise-grade Scala development with functional programming, distributed systems, and big data processing. Expert in Apache Pekko, Akka, Spark, ZIO/Cats Effect, and reactive architectures.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\scala-pro\\SKILL.md",
@@ -10694,6 +11939,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "scale-benchmarks",
+    "description": "Reference document for monopoly scale-benchmarks.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\monopoly\\scale-benchmarks\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "scanning-tools",
@@ -10739,6 +11993,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "sci-fi-interface",
+    "description": "Web and App implementation guide for Sci-Fi Interface Design. Trigger when user wants HUDs, spacecraft dashboards, or tactical military readouts.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\sci-fi-interface\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "scientific-writing",
@@ -10849,6 +12112,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "security-checklist",
+    "description": "Reference document for monopoly security-checklist.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\monopoly\\security-checklist\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "security-compliance-compliance-check",
     "description": "You are a compliance expert specializing in regulatory requirements for software systems including GDPR, HIPAA, SOC2, PCI-DSS, and other industry standards. Perform comprehensive compliance audits and provide implementation guidance for achieving and maintaining compliance.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\security-compliance-compliance-check\\SKILL.md",
@@ -10936,6 +12208,33 @@
     "name": "semgrep-rule-variant-creator",
     "description": "Creates language variants of existing Semgrep rules. Use when porting a Semgrep rule to specified target languages. Takes an existing rule and target languages as input, produces independent rule+test directories for each language.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\semgrep-rule-variant-creator\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "sendblue-api",
+    "description": "Send and receive iMessage, SMS, and RCS from application code via the Sendblue HTTP API — text, media, group messages, send styles, reactions, typing indicators, status callbacks, and inbound webhooks.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\sendblue\\sendblue-api\\SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "sendblue-cli",
+    "description": "Send iMessage and SMS from the shell via the @sendblue/cli npm package — outbound sends, contact management, and account setup with no API client or webhook server required.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\sendblue\\sendblue-cli\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "sendblue-notify",
+    "description": "Text the user's phone when a long-running task, agent turn, or scheduled job finishes — via @sendblue/cli for outbound, optionally wired to a Claude Code Stop hook for automatic fire.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\sendblue\\sendblue-notify\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -11338,6 +12637,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "settings-precedence",
+    "description": "VS Code settings precedence rules and common pitfalls. Essential for any code that reads or writes settings. Covers getConfiguration scope, inspect() vs get(), and multi-workspace handling.",
+    "path": "C:\\Users\\ossamamehmood\\.antigravity\\extensions\\ms-python.vscode-python-envs-1.20.1-universal\\.github\\skills\\settings-precedence\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "setup-matt-pocock-skills",
     "description": "Configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\setup-matt-pocock-skills\\SKILL.md",
@@ -11473,6 +12781,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "skeuomorphism",
+    "description": "Web and App implementation guide for Skeuomorphism. Trigger when user wants UI to mimic real-world objects, realistic textures, or physical metaphors.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\skeuomorphism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "skill-audit",
     "description": "Pre-install security scanner for AI agent skills. 7.5% of 14,706 skills are malicious. Audit before you trust.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\skill-audit\\SKILL.md",
@@ -11557,6 +12874,15 @@
     "name": "skill-rails-upgrade",
     "description": "Analyze Rails apps and provide upgrade assessments",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\skill-rails-upgrade\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "skill-repair",
+    "description": "|",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\skill-repair\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -11671,6 +12997,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "slides",
+    "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\slides\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "slo-implementation",
     "description": "Framework for defining and implementing Service Level Indicators (SLIs), Service Level Objectives (SLOs), and error budgets.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\slo-implementation\\SKILL.md",
@@ -11752,6 +13087,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "soft-pastel",
+    "description": "Web and App implementation guide for Soft Pastel Design. Trigger when user wants gentle colors, calming UI, baby/lifestyle branding, or low-contrast aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\soft-pastel\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "software-architecture",
     "description": "Guide for quality focused software architecture. This skill should be used when users want to write code, design architecture, analyze code, in any case that relates to software development.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\software-architecture\\SKILL.md",
@@ -11777,6 +13121,24 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "spatial-computing-ui",
+    "description": "Web and App implementation guide for Spatial Computing UI. Trigger when user wants floating elements, environmental awareness, and Apple Vision Pro style.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\spatial-computing-ui\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "spatial-design",
+    "description": "Web and App implementation guide for Spatial Design. Trigger when user wants environment-aware layouts, Apple Vision Pro inspiration, and mixed reality aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\spatial-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "spec-to-code-compliance",
@@ -12085,6 +13447,51 @@
     "integrationStatus": "active"
   },
   {
+    "name": "swarm",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\native_swarm\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "swarm_monitor",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\swarm_monitor\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "swarm_narrator",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\swarm_narrator\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "swarm_pane",
+    "description": ">-",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\swarm_pane\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "swift",
+    "description": "Language-specific super-code guidelines for swift.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\swift\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "swift-concurrency-expert",
     "description": "Review and fix Swift concurrency issues such as actor isolation and Sendable violations.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\swift-concurrency-expert\\SKILL.md",
@@ -12139,6 +13546,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "swiss-design",
+    "description": "Web and App implementation guide for Swiss Design (International Typographic Style). Trigger when user wants strict grid systems, strong typography, and clean, asymmetrical alignment.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\swiss-design\\SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "sympy",
     "description": "SymPy is a Python library for symbolic mathematics that enables exact computation using mathematical symbols rather than numerical approximations.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\sympy\\SKILL.md",
@@ -12146,6 +13562,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "synthwave",
+    "description": "Web and App implementation guide for Synthwave. Trigger when user wants 80s-inspired neon, dark backgrounds, outrun grids, and Miami Vice aesthetics.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\synthwave\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "systematic-debugging",
@@ -12328,6 +13753,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "tech-matrix",
+    "description": "Reference document for monopoly tech-matrix.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\monopoly\\tech-matrix\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "technical-change-tracker",
     "description": "Track code changes with structured JSON records, state machine enforcement, and AI session handoff for bot continuity",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\technical-change-tracker\\SKILL.md",
@@ -12371,6 +13805,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "templates",
+    "description": "Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 12 templates for various tech stacks.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\app-builder\\templates\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "temporal-golang-pro",
@@ -12488,6 +13931,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "textme",
+    "description": "Text Claude from your phone — set up the njerschow/textme daemon so inbound iMessages drive a Claude Code session on your laptop, with voice notes, image input, code execution, and a phone-number whitelist.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\sendblue\\textme\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "theme-factory",
@@ -12623,6 +14075,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "tile-design",
+    "description": "Web and App implementation guide for Tile Design. Trigger when user wants Microsoft Metro style, sharp square information units, and horizontal scrolling grids.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\tile-design\\SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "tmux",
@@ -12814,6 +14275,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "typescript",
+    "description": "Language-specific super-code guidelines for typescript.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\super-code\\typescript\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "typescript-advanced-types",
     "description": "Comprehensive guidance for mastering TypeScript's advanced type system including generics, conditional types, mapped types, template literal types, and utility types for building robust, type-safe applications.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\typescript-advanced-types\\SKILL.md",
@@ -12836,6 +14306,15 @@
     "description": "Master TypeScript with advanced types, generics, and strict type safety. Handles complex type systems, decorators, and enterprise-grade patterns.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\typescript-pro\\SKILL.md",
     "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "typography-first",
+    "description": "Web and App implementation guide for Typography First Design. Trigger when user wants text as the absolute main visual element, with minimal UI chroming.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\typography-first\\SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
@@ -12877,6 +14356,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "ui-plugin-navigation",
+    "description": "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\builtin\\skills\\ui-plugin-navigation\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "ui-review",
     "description": "Review UI code for StyleSeed design-system compliance, accessibility, mobile ergonomics, spacing discipline, and implementation quality.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\ui-review\\SKILL.md",
@@ -12901,6 +14389,15 @@
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "ui-styling",
+    "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\skills\\ui-styling\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": true,
     "integrationStatus": "active"
   },
   {
@@ -13147,6 +14644,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "vaporwave",
+    "description": "Web and App implementation guide for Vaporwave. Trigger when user wants neon colors, retro digital aesthetics, 90s OS elements, and Roman statues.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\vaporwave\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "variant-analysis",
     "description": "Find similar vulnerabilities and bugs across codebases using pattern-based analysis. Use when hunting bug variants, building CodeQL/Semgrep queries, analyzing security vulnerabilities, or performing systematic code audits after finding an initial issue.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\variant-analysis\\SKILL.md",
@@ -13351,12 +14857,30 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "vibrant-maximalism",
+    "description": "Web and App implementation guide for Vibrant Maximalism. Trigger when user wants rich colors, dense layouts, extreme sensory input, and \"more is more\".",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\vibrant-maximalism\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "video-content-extractor",
     "description": "Extract key frames from MP4 videos at configurable intervals, run Tesseract OCR, and generate structured Markdown reports with video metadata and timestamped text transcripts.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\video-content-extractor\\SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
+    "name": "video-interaction-mapper",
+    "description": ">",
+    "path": "C:\\Users\\ossamamehmood\\.gemini\\config\\plugins\\figma\\workflow-skills\\video-interaction-mapper\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": true,
     "integrationStatus": "indexed"
   },
   {
@@ -13432,6 +14956,15 @@
     "integrationStatus": "active"
   },
   {
+    "name": "vr-ar",
+    "description": "VR/AR development principles. Comfort, interaction, performance requirements.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\vr-ar\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
     "name": "vscode-extension-guide-en",
     "description": "Guide for VS Code extension development from scaffolding to Marketplace publication",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\vscode-extension-guide-en\\SKILL.md",
@@ -13488,6 +15021,15 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active"
+  },
+  {
+    "name": "web-games",
+    "description": "Web browser game development principles. Framework selection, WebGPU, optimization, PWA.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\game-development\\web-games\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
   },
   {
     "name": "web-media-getter",
@@ -13596,6 +15138,15 @@
     "securityStatus": "clean",
     "hasScripts": true,
     "integrationStatus": "indexed"
+  },
+  {
+    "name": "widget-based-design",
+    "description": "Web and App implementation guide for Widget-Based Design. Trigger when user wants modular blocks, iOS Home Screen aesthetics, and customizable mini-apps.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\widget-based-design\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
   },
   {
     "name": "wiki-architect",
@@ -13769,6 +15320,15 @@
     "integrationStatus": "indexed"
   },
   {
+    "name": "writer",
+    "description": "Document creation, format conversion (ODT/DOCX/PDF), mail merge, and automation with LibreOffice Writer.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\libreoffice\\writer\\SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed"
+  },
+  {
     "name": "writing-great-skills",
     "description": "Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\writing-great-skills\\SKILL.md",
@@ -13853,6 +15413,15 @@
     "name": "xvary-stock-research",
     "description": "Thesis-driven equity analysis from public SEC EDGAR and market data; /analyze, /score, /compare workflows with bundled Python tools (Claude Code, Cursor, Codex).",
     "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\xvary-stock-research\\SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active"
+  },
+  {
+    "name": "y2k-design",
+    "description": "Web and App implementation guide for Y2K Design. Trigger when user wants chrome effects, futuristic 2000s look, blob shapes, and tech optimism.",
+    "path": "C:\\Users\\ossamamehmood\\.agents\\skills\\design-it\\y2k-design\\SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,

@@ -8,6 +8,7 @@ export interface DIConfig {
   privateDataDir: string;
   outputDir: string;
   skillsDir: string;
+  extraSkillDirs?: string[];
   figmaAccessToken?: string;
   githubToken?: string;
   port: number;
@@ -34,6 +35,21 @@ export function loadConfig(rootDir = process.cwd()): DIConfig {
   const get = (k: string): string | undefined => process.env[k] || envFile[k] || undefined;
 
   const defaultSkillsDir = path.join(os.homedir(), '.agents', 'skills');
+  const resolvedSkillsDir = get('DI_SKILLS_DIR') || defaultSkillsDir;
+  const home = os.homedir();
+  const extraSkillDirs =
+    resolvedSkillsDir === defaultSkillsDir
+      ? [
+          path.join(home, '.gemini', 'antigravity', 'builtin', 'skills'),
+          path.join(home, '.gemini', 'config', 'skills'),
+          path.join(home, '.gemini', 'config', 'plugins'),
+          path.join(home, '.gemini', 'antigravity-cli', 'skills'),
+          path.join(home, '.antigravity', 'extensions'),
+          path.join(home, '.antigravity-ide', 'extensions'),
+          path.join(home, '.gemini', 'antigravity', 'scratch'),
+        ]
+      : [];
+
   const privateDir = get('DI_PRIVATE_DATA_DIR')
     ? path.resolve(rootDir, get('DI_PRIVATE_DATA_DIR')!)
     : path.join(rootDir, 'data', 'private');
@@ -43,7 +59,8 @@ export function loadConfig(rootDir = process.cwd()): DIConfig {
     publicDataDir: path.join(rootDir, 'data', 'public'),
     privateDataDir: privateDir,
     outputDir: path.join(rootDir, 'output'),
-    skillsDir: get('DI_SKILLS_DIR') || defaultSkillsDir,
+    skillsDir: resolvedSkillsDir,
+    extraSkillDirs,
     figmaAccessToken: get('FIGMA_ACCESS_TOKEN'),
     githubToken: get('GITHUB_TOKEN'),
     port: Number(get('DI_PORT') || 4173),

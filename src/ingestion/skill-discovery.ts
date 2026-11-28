@@ -137,28 +137,62 @@ export class SkillDiscoveryEngine {
     this.registryPath = path.join(config.publicDataDir, 'skill-registry.json');
   }
 
+  private findSkillFilesRecursive(rootDir: string, maxDepth = 6): string[] {
+    const found: string[] = [];
+    if (!fs.existsSync(rootDir)) return found;
+    const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'output', 'design-intelligence', 'external-skills', '__pycache__']);
+
+    const walk = (dir: string, depth: number) => {
+      if (depth > maxDepth) return;
+      let entries: fs.Dirent[];
+      try {
+        entries = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const entry of entries) {
+        if (entry.isDirectory()) {
+          if (SKIP_DIRS.has(entry.name)) continue;
+          walk(path.join(dir, entry.name), depth + 1);
+        } else if (entry.isFile() && entry.name.toUpperCase() === 'SKILL.MD') {
+          found.push(path.join(dir, entry.name));
+        }
+      }
+    };
+
+    walk(rootDir, 0);
+    return found;
+  }
+
   /**
-   * Scans the local Antigravity skills directory, parses full SKILL.md bodies,
+   * Recursively scans all configured system & workspace skill directories,
+   * deduplicates overlapping copies, parses full SKILL.md bodies + supporting resources,
    * runs security audits on SKILL.md + scripts/, classifies skills,
-   * and optionally ingests all active design/engineering skills into KnowledgeStore.
+   * and ingests all active design/engineering skills into KnowledgeStore.
    */
   syncRegistry(store?: KnowledgeStore): SkillRecord[] {
     const records: SkillRecord[] = [];
-    if (!fs.existsSync(this.config.skillsDir)) {
-      return records;
-    }
+    const seenNames = new Set<string>();
+    const defaultRoot = path.join(process.env.USERPROFILE || process.env.HOME || '', '.agents', 'skills');
+    const roots =
+      path.resolve(this.config.skillsDir) === path.resolve(defaultRoot)
+        ? [this.config.skillsDir, ...(this.config.extraSkillDirs ?? [])]
+        : [this.config.skillsDir];
 
-    const dirs = fs.readdirSync(this.config.skillsDir, { withFileTypes: true });
-    for (const dir of dirs) {
-      if (!dir.isDirectory()) continue;
-      const skillDir = path.join(this.config.skillsDir, dir.name);
-      const skillMd = path.join(skillDir, 'SKILL.md');
-      if (!fs.existsSync(skillMd)) continue;
+    const skillFiles = roots.flatMap((r) => this.findSkillFilesRecursive(r));
+
+    for (const skillMd of skillFiles) {
+      const skillDir = path.dirname(skillMd);
+      const dirName = path.basename(skillDir);
 
       try {
         const raw = fs.readFileSync(skillMd, 'utf8');
         const fm = parseFrontmatter(raw);
-        const name = fm.name || dir.name;
+        const name = fm.name || dirName;
+        const normalizedKey = name.toLowerCase();
+        if (seenNames.has(normalizedKey)) continue;
+        seenNames.add(normalizedKey);
+
         const description = fm.description || '';
         const category = classifySkill(name, description);
         const audit = auditSkillSecurity(skillDir, raw);
