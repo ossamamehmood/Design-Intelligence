@@ -1,6 +1,6 @@
 # Connect DESIGN INTELLIGENCE to any AI
 
-DI exposes one tool registry (22 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
+DI exposes one tool registry (26 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
 
 > Build once first: `npm install && npm run build` (creates `dist/mcp.js`). Without building, replace `node <repo>/dist/mcp.js` with `npx tsx <repo>/src/mcp.ts`.
 
@@ -87,7 +87,7 @@ The same setting also gives `di project` (and the `di_design_project` tool) an L
 
 ## 4. HTTP workflow tools (OpenAPI)
 
-ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (21 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
+ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (25 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
 
 ## 5. Agent instruction files
 

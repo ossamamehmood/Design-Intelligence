@@ -18,14 +18,18 @@ import { searchKnowledge } from '../knowledge/search.js';
 export type Executability = 'native' | 'scripted' | 'instructional' | 'external';
 
 const NATIVE_MAP: Array<{ re: RegExp; tool: string }> = [
+  { re: /\b(three\.?js|threejs|webgl|3d|r3f|react-three-fiber|shaders?|glsl)\b/i, tool: 'di_3d_scene / di_design_project(hero_visual=3d|shader)' },
+  { re: /\b(spring|easing|cubic-bezier|linear\(\))\b/i, tool: 'di_spring_easing' },
+  { re: /\b(video|mp4|motion graphics?|kinetic typography|logo (sting|reveal|animation)|reels?|stories)\b/i, tool: 'di_motion_video / di_design_project(motion)' },
+  { re: /\b(motion|animation|animate|gsap|scroll[- ]?(trigger|driven)|micro-?interactions?|view transitions?|parallax|lottie)\b/i, tool: 'di_motion_system / di_design_project(motion)' },
   { re: /\b(color|colour|palette|oklch|contrast|wcag)\b/i, tool: 'di_color_palette / di_check_contrast' },
   { re: /\b(typograph\w*|font|type scale)\b/i, tool: 'di_type_system' },
   { re: /\b(design[- ]tokens?|tokens|design[- ]system|style ?guide)\b/i, tool: 'di_design_tokens / di_design_project(design-system)' },
   { re: /\b(logo|brand(ing)?|identity|favicon)\b/i, tool: 'di_logo_concepts / di_design_project(brand-identity)' },
   { re: /\b(landing|website|web ?page|portfolio|e-?commerce|dashboard|ui design|frontend design)\b/i, tool: 'di_design_project' },
   { re: /\b(social|poster|presentation|deck|slides|email|newsletter)\b/i, tool: 'di_design_project' },
-  { re: /\b(motion|animation|lottie|generative|canvas)\b/i, tool: 'di_design_project(motion | generative-art)' },
-  { re: /\b(a11y|accessib\w*|audit|visual qa|usability)\b/i, tool: 'di_audit_design / di_fix_design' },
+  { re: /\b(generative|canvas)\b/i, tool: 'di_design_project(generative-art)' },
+  { re: /\b(a11y|accessib\w*|audit|visual qa|usability|slop|generic design)\b/i, tool: 'di_audit_design / di_fix_design' },
 ];
 
 const EXTERNAL = /\b(blender|figma|after effects|photoshop|illustrator|premiere|davinci|ffmpeg|remotion|unity|unreal|spline|sketch app|cinema ?4d|houdini|canva)\b/i;
@@ -48,6 +52,7 @@ export interface SkillHit {
   executability: Executability;
   nativeTool?: string;
   dependency?: string;
+  quality?: number;
   score: number;
 }
 
@@ -74,11 +79,13 @@ export function searchSkills(rt: DIRuntime, query: string, limit = 8, category?:
   return [...scores.entries()]
     .map(([name, score]) => ({ rec: byName.get(name), score }))
     .filter((x): x is { rec: SkillRecord; score: number } => Boolean(x.rec) && (!category || x.rec!.category === category))
+    // Relevance first, quality as a multiplier (a well-specified, clean skill outranks a stub with the same keywords).
+    .map((x) => ({ ...x, score: x.score * (0.7 + 0.3 * ((x.rec.quality ?? 50) / 100)) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(({ rec, score }) => {
       const c = classifySkill(rec);
-      return { name: rec.name, description: rec.description.slice(0, 300), category: rec.category, security: rec.securityStatus, executability: c.executability, nativeTool: c.nativeTool, dependency: c.dependency, score: Number(score.toFixed(2)) };
+      return { name: rec.name, description: rec.description.slice(0, 300), category: rec.category, security: rec.securityStatus, executability: c.executability, nativeTool: c.nativeTool, dependency: c.dependency, quality: rec.quality, score: Number(score.toFixed(2)) };
     });
 }
 

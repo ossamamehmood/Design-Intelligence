@@ -1,7 +1,7 @@
 {
   "name": "design-intelligence",
-  "version": "0.4.0",
-  "description": "DESIGN INTELLIGENCE (DI) — autonomous design studio for any AI: brief in; brand identity, websites, apps, design systems, social, print, motion out — rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
+  "version": "0.5.0",
+  "description": "DESIGN INTELLIGENCE (DI) â€” autonomous design studio for any AI: brief in; brand identity, websites, apps, design systems, social, print, motion out â€” rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
   "type": "module",
   "private": true,
   "bin": {
@@ -25,7 +25,9 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
-    "openai": "7.65.0"
+    "esbuild": "0.28.2",
+    "openai": "7.65.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

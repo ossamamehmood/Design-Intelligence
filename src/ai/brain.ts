@@ -25,6 +25,14 @@ You write with precision: concrete nouns, real benefits, plain language, no hype
 You never use these clichés: ${BANNED_AI_PHRASES.join('; ')}.
 You answer in strict JSON when asked.`;
 
+/**
+ * The same standards DI's rendered audit enforces (skills/di-anti-slop-design, skills/di-motion-design), given to the
+ * vision critic so an LLM reviewer and the deterministic QA pull in the same direction.
+ */
+const DESIGN_DIRECTOR_RULES = `Penalise template/AI tells and say which you see: gradients or glass on many surfaces instead of one focal moment; centred long copy; emoji used as icons; a timid type scale (h1 under ~2.5x body); every section using the same layout; mixed icon styles; generic stock-like decoration; copy a competitor could use unchanged.
+Reward authored decisions: one clear first read per screen, a dominant alignment axis broken once on purpose, varied section rhythm, brand-true visuals.
+Motion and live visuals are judged by purpose (explain change, direct attention, give feedback), not quantity; text over animated backgrounds is already contrast-guaranteed by a computed scrim, so do not propose lowering it.`;
+
 export class LLMCreativeBrain implements CreativeBrain {
   constructor(private llm: LLMClient) {}
 
@@ -169,7 +177,7 @@ Return JSON with exactly these keys and the same structure as this draft (rewrit
     if (images.length === 0) return undefined;
     const allowedProps = ['font-size', 'line-height', 'letter-spacing', 'font-weight', 'margin', 'margin-top', 'margin-bottom', 'padding', 'padding-top', 'padding-bottom', 'gap', 'row-gap', 'max-width', 'text-align', 'border-radius', 'grid-template-columns', 'color', 'background', 'background-color'];
     return this.llm.completeJson({
-      system: `${STUDIO_SYSTEM}\nYou are now reviewing rendered work as a demanding design director. Judge only what you can see.`,
+      system: `${STUDIO_SYSTEM}\nYou are now reviewing rendered work as a demanding design director. Judge only what you can see.\n${DESIGN_DIRECTOR_RULES}`,
       prompt: `Review this rendered design (direction: ${input.conceptTitle}) against the brief: """${input.brief}""".
 Score 1-10: hierarchy, typography, color, spacing, alignment, consistency, brandFit, originality, accessibility.
 Then propose at most 6 CSS refinements that would clearly improve it. Each patch must target class selectors from this list only: ${JSON.stringify(input.classNames.slice(0, 120))}, and may only set these properties: ${allowedProps.join(', ')}. Colors must use existing variables like var(--color-accent). No !important.

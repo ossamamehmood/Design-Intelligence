@@ -78,6 +78,43 @@
             "dark"
           ]
         },
+        "motion": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none",
+            "subtle",
+            "expressive"
+          ],
+          "default": "auto",
+          "description": "Motion intensity for web pages. auto = per-archetype choreography (springs, scroll reveals, split-text, count-ups, chart draw-on, magnetic CTAs, marquee); none = static."
+        },
+        "hero_visual": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "mockup",
+            "art",
+            "shader",
+            "3d"
+          ],
+          "default": "auto",
+          "description": "Hero visual: product UI mockup, generative art, live WebGL shader, or real-time Three.js 3D scene (orb, glass knot, particles, globe, device, shapes). auto also honours \"3D/WebGL/shader\" in the brief."
+        },
+        "motion_templates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "logo-sting",
+              "kinetic-type",
+              "product-reel",
+              "stat-counter",
+              "social-story"
+            ]
+          },
+          "description": "Which motion-graphics videos (verified H.264 MP4) to export when the motion deliverable is included. Default: all five."
+        },
         "content": {
           "type": "object",
           "description": "Optional copy written by you: any of heroHeadline, heroSubhead, heroEyebrow, primaryCta, secondaryCta, tagline, features[{title,body,icon}], stats[{value,label}], steps[{title,body}], testimonial{quote,role}, faq[{q,a}], ctaHeading, ctaBody, navLinks[], records{label,items[6]}."
@@ -413,6 +450,258 @@
       "required": [
         "brand_name"
       ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "di_motion_system",
+    "description": "Get a brand's complete web motion language: per-archetype choreography (reveal style, stagger, split-text headlines, hover physics, magnetic CTAs, parallax, count-ups, chart draw-on, marquee, View Transitions) with physically based springs compiled to CSS linear(). Returns the profile, ready-to-use CSS, the ~6 KB dependency-free runtime and the markup hooks. Compositor-only, reduced-motion safe, with WCAG 2.2.2 pause controls.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "swiss-precision",
+            "editorial-warmth",
+            "dark-tech-luxe",
+            "neo-brutalist",
+            "quiet-luxury",
+            "soft-organic",
+            "playful-pop",
+            "nordic-calm",
+            "data-dense-pro",
+            "bold-sport",
+            "civic-accessible",
+            "retro-modern",
+            "gallery-avant"
+          ],
+          "description": "Creative direction; derived from the brief when omitted."
+        },
+        "brief": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none",
+            "subtle",
+            "expressive"
+          ],
+          "default": "auto"
+        },
+        "include_runtime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the runtime JavaScript in the response."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "di_spring_easing",
+    "description": "Solve a damped spring analytically and compile it to a CSS linear() easing with its true settling duration, overshoot and a cubic-bezier fallback. Use a preset (gentle, smooth, snappy, bouncy, wobbly, heavy) or stiffness/damping/mass/velocity.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "gentle",
+            "smooth",
+            "snappy",
+            "bouncy",
+            "wobbly",
+            "heavy"
+          ]
+        },
+        "stiffness": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "damping": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 300
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50,
+          "default": 1
+        },
+        "velocity": {
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50,
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "di_3d_scene",
+    "description": "Build an art-directed Three.js scene in the brand palette — orb (iridescent), knot (glass), particles, globe (network arcs), device (phone with live brand UI) or shapes — as a standalone, offline-ready web page with the tree-shaken three.js bundle, lazy loading, DPR caps, off-screen pausing, a WCAG 2.2.2 pause control and a reduced-motion still frame. Renders a PNG still and, optionally, a verified MP4 loop. Returns an embed snippet for any site.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "scene": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "orb",
+            "knot",
+            "particles",
+            "globe",
+            "device",
+            "shapes"
+          ],
+          "default": "auto",
+          "description": "auto picks the scene from the brand direction and industry."
+        },
+        "brief": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Optional brief; drives brand name, industry, palette and direction."
+        },
+        "brand_name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "brand_color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Primary brand color; the palette is built around it."
+        },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "swiss-precision",
+            "editorial-warmth",
+            "dark-tech-luxe",
+            "neo-brutalist",
+            "quiet-luxury",
+            "soft-organic",
+            "playful-pop",
+            "nordic-calm",
+            "data-dense-pro",
+            "bold-sport",
+            "civic-accessible",
+            "retro-modern",
+            "gallery-avant"
+          ],
+          "description": "Force a creative direction archetype."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "video": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also export a looping H.264 MP4 (1280×720)."
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 20000,
+          "default": 6000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "di_motion_video",
+    "description": "Produce an on-brand motion-graphics video as a verified H.264 MP4 plus poster frame and editable HTML timeline — logo-sting (1920×1080), kinetic-type (1080×1350), product-reel (1920×1080), stat-counter (1080×1080) or social-story (1080×1920). Frames are captured deterministically (no drops) and encoded in the browser with WebCodecs; no ffmpeg or After Effects needed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string",
+          "enum": [
+            "logo-sting",
+            "kinetic-type",
+            "product-reel",
+            "stat-counter",
+            "social-story"
+          ],
+          "default": "logo-sting"
+        },
+        "brief": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Optional brief; drives brand name, industry, palette and direction."
+        },
+        "brand_name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "brand_color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Primary brand color; the palette is built around it."
+        },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "swiss-precision",
+            "editorial-warmth",
+            "dark-tech-luxe",
+            "neo-brutalist",
+            "quiet-luxury",
+            "soft-organic",
+            "playful-pop",
+            "nordic-calm",
+            "data-dense-pro",
+            "bold-sport",
+            "civic-accessible",
+            "retro-modern",
+            "gallery-avant"
+          ],
+          "description": "Force a creative direction archetype."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "description": "Optional copy: heroHeadline, tagline, ctaHeading, primaryCta, stats[{value,label}], features[{title,body,icon}]."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840,
+          "description": "Override the template size (with height)."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840
+        },
+        "fps": {
+          "type": "integer",
+          "enum": [
+            24,
+            25,
+            30,
+            60
+          ],
+          "default": 30
+        }
+      },
       "additionalProperties": false
     }
   },

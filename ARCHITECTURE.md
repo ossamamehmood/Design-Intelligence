@@ -46,6 +46,11 @@
   - It also checks target size, accessible names, images, headings, landmarks, labels and duplicate IDs.
   - Overflow is probed at 390, 820 and 1440 px, including grid-blowout detection.
   - It tests Tab focus visibility, reduced motion (`getAnimations`), runtime and network errors, and type, color and spacing consistency.
+  - **Motion hygiene:** it flags layout-property keyframes and transitions, `transition: all`, and endless motion or live WebGL without a pause control (WCAG 2.2.2).
+  - **Performance:** LCP, CLS and long tasks come from observers injected before page scripts and are read at first paint. Gzip weight is measured from what the DOM references.
+  - **Anti-slop:** gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon weights and placeholder copy.
+  - **Scrim proof:** the contrast bound over animated backgrounds is re-derived from the live palette, grain and scrim opacity.
+  - Captures call `settle()`, which waits for WebGL first frames, count-ups and finite animations, so screenshots show the final design.
 - Issues carry fix hints, and `buildRemediation` converts them into an idempotent `<style id="di-qa-fixes">` patch plus HTML edits.
 - `export.ts` produces:
   - PNG/JPEG at any size, scale or transparency, with print-media previews.
@@ -53,10 +58,27 @@
   - APNG motion, captured by deterministic Web Animations seeking and assembled chunk by chunk with no pixel decoding.
   - ICO (PNG-in-ICO).
   - Review captures for vision models.
+- `video.ts` exports frame-exact MP4.
+  1. Each frame seeks every Web Animation and calls `window.__diRenderAt(t)` for WebGL/3D.
+  2. The frame is captured as JPEG and encoded in the same tab with WebCodecs (H.264/AVCC; back-pressure on `dequeue`).
+  3. An in-house faststart muxer writes the file: ftyp, moov, then mdat.
+  4. A `<video>` element plays it back to verify duration and size.
+
+## 2b. Motion & 3D (`src/design/motion/`, `src/design/three/`)
+
+- `springs.ts`: analytic damped springs → CSS `linear()` (RDP-simplified), with settling time, overshoot and a bezier fallback.
+- `motion-system.ts`: 13 archetype motion profiles × 4 intensities → CSS plus a ~6 KB runtime. It covers reveals, split text, count-up, chart draw, pointer physics, marquee, theme View Transitions and the site-wide pause control.
+- `shaders.ts`: 7 GLSL ES 1.00 shaders over a shared prelude, and a classic-script runtime (WebGL2→1, caps, throttling, off-screen pausing, `__diPending` first-frame readiness, `__diRenderAt`). It also holds `scrimAlphaFor` and `worstContrastOverScrim`, which bound contrast per channel in encoded sRGB.
+- `scenes.ts`: 6 Three.js presets and `ensureThreeBundle`, which runs an esbuild tree-shake into a cached IIFE (`window.DI3`) resolved from DI's own install. Its runtime lazy-loads near the viewport and handles DPR caps, pausing and failure fallbacks.
 
 ## 3. Pipeline (`src/pipeline/`)
 
-`runDesignProject` orchestrates everything. It renders and audits each page in a loop (audit → remediate → re-audit, at most 2 iterations), exports PDFs, PNGs, icons and APNG, and writes `manifest.json`, `README.md`, `review.html` and `review.png`. It then records a `project_specific` learning entry.
+`runDesignProject` orchestrates everything:
+- **Hero plan:** `planHeroVisual` chooses the hero from the archetype, industry, brief keywords and overrides. If three.js can't be bundled, it falls back to a shader.
+- **Assets:** it ships only the runtimes a page uses (`app.js`, `shader-bg.js`, `scene3d.js` + vendor bundle).
+- **QA loop:** each page is rendered and audited in a loop (audit → remediate → re-audit, at most 2 iterations).
+- **Exports:** PDFs, PNGs, icons, and MP4 motion graphics with posters.
+- **Outputs:** `manifest.json`, `README.md`, `review.html` (videos with controls, never autoplay) and `review.png`, then a `project_specific` learning entry.
 
 With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (anti-slop gate plus one rewrite), and `critique`. Critique patches are restricted to known classes and safe properties, and are reverted if QA regresses.
 
@@ -72,7 +94,7 @@ With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (an
 
 ## 5. Interop (`src/core/`, `src/interop/`)
 
-- `core/tools.ts` defines 22 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
+- `core/tools.ts` defines 26 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
 - `interop/mcp.ts` is the dual-era MCP core:
   - Modern requests are stateless: `_meta` versioning, `server/discover`, `resultType`, `ttlMs`/`cacheScope`, and errors -32022, -32020 and -32602.
   - Legacy clients get `initialize`, `ping` and plain results.

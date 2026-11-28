@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.5.0 — 2026-11-28 — "Motion, 3D and taste"
+
+### Motion for the web
+- **Spring physics.** Analytic under-, critically- and over-damped solutions compiled to CSS `linear()`, with true settling time, overshoot and a cubic-bezier fallback. Six presets.
+- **Per-archetype motion language** across 13 archetypes and 4 intensities:
+  - reveal styles (fade-up, blur-up, scale-in, clip-up, mask-wipe);
+  - split-text headlines (words or lines) that keep one screen-reader copy;
+  - count-ups that keep the final value in the DOM;
+  - chart draw-ons, magnetic CTAs, and lift/tilt/spotlight card physics;
+  - scroll-driven parallax and a progress bar in pure CSS;
+  - a pausable logo marquee and View Transitions.
+- **Runtime.** It is dependency-free (~6 KB) and compositor-only. Content stays visible without JS, and `prefers-reduced-motion` gets still states.
+- **Site-wide pause control (WCAG 2.2.2).** It is remembered across pages, and the shader, 3D and marquee runtimes all honour it.
+
+### Live shaders and real-time 3D
+- **Seven WebGL shader backgrounds:** mesh, aurora, flow, halftone, topographic, grain and waves.
+  - WebGL2 with WebGL1 fallback, DPR and resolution caps, and an fps throttle.
+  - They pause off-screen and in background tabs, and render one still frame under reduced motion.
+- **Contrast is guaranteed over animated backgrounds.**
+  - Each shader output is a convex mix of the palette in linear light plus bounded grain.
+  - The scrim opacity is solved per channel in encoded sRGB, which is how browsers composite, and covers the canvas fade-in.
+  - QA re-derives the bound from the live page and fails any text that misses it.
+- **Six art-directed Three.js scenes:** orb, glass knot, particles, globe, device (phone with live brand UI) and clay shapes.
+  - three.js 0.187 is tree-shaken by esbuild into one cached classic script (~140 KB gzip) and lazy-loaded near the viewport.
+  - Scenes work offline and from `file://`.
+- **Hero planning by archetype and industry:** mockup, art, shader or 3D. Briefs that say "3D/WebGL/immersive" or "shader/gradient mesh" opt in, and `hero_visual` overrides.
+
+### Motion graphics → MP4
+- **Five templates:** logo sting, kinetic type, product reel, stat counter and 9:16 story. Each exports as a verified H.264 MP4 with a settled poster frame, next to its editable HTML timeline, brand loaders and a Lottie badge. Story end cards carry the brand mark.
+- **Frame-exact export without ffmpeg.**
+  - Web Animations and WebGL frames are seeked deterministically, then encoded in the capture page with WebCodecs, using back-pressure on `dequeue` events.
+  - An in-house faststart MP4 muxer packages the result, and DI plays the file back in a browser to verify it.
+- **Fixed:** encoding in a second tab stalled because Chromium throttles rendering in background tabs, and the capture timed out.
+
+### Quality
+- **New audit categories.**
+  - `performance`: LCP, CLS and long tasks are captured from first paint. Gzip page weight is measured from what the DOM references, against JS and page budgets. Timings from a software GPU are reported, never failed.
+  - `motion` hygiene: layout-thrashing keyframes and transitions, `transition: all`, and endless motion without a pause control.
+- **Visual anti-slop lint:** gradient and glass overuse, centred-everything layouts, emoji icons, weak hierarchy, monotonous section rhythm, mixed icon styles and placeholder copy.
+- **Settled captures.** QA screenshots and previews now wait for entrance animations, count-ups and WebGL first frames.
+- **Design-director rules in the vision critic.** The AI critic reviews against the same anti-slop and motion rules the deterministic audit enforces.
+- **Fixed: clip-path reveals never fired.** Chromium measures intersection through an element's own `clip-path`, so `clip-up`/`mask-wipe` reveals stayed hidden for good. These elements are now observed through their unclipped parent, and a regression test covers all six reveal styles.
+- **Fixed: wrong industry for publications.** A brief for "a magazine about food" was classified as a restaurant. What a business *is* now beats what it is *about*, and a new publishing content bank adds editorial copy, membership tiers and a "Story" record type.
+- **Globe art direction.** Flat brand colours skip tone mapping, the body uses a brand tone, and a Fresnel halo composites correctly on light and dark pages.
+
+### Tools, skills, interop
+- **Four new tools** (26 in total, 25 over REST/OpenAPI): `di_motion_system`, `di_spring_easing`, `di_3d_scene` and `di_motion_video`.
+- **`di_design_project` gains** `motion`, `hero_visual` and `motion_templates`. The CLI gains `--motion`, `--hero` and `--motion-templates`.
+- **DI's own skill packs ship with the repo** and are indexed first: `di-motion-design`, `di-web-3d` and `di-anti-slop-design`. Also fixed: discovery skipped `skills/design-intelligence` because the folder shares the repo's name.
+- **Tests:** 35 in total, 12 of them new for motion, 3D, video, the scrim proof and reveals.
+- **Skill search ranks by relevance × a deterministic quality score**, and classification now checks the skill name first.
+- **Expanded native mapping** for 3D/WebGL, springs, video and motion skills.
+- **Dependencies:** `three` 0.187.0 and `esbuild` 0.28.2, both pinned.
+
 ## 0.4.0 — 2026-11-28 — "Any AI, real deliverables"
 
 ### Design engines

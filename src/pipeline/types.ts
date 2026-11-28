@@ -36,6 +36,12 @@ export interface ProjectRequest {
   includePrivateContext?: boolean;
   /** Copy written by the calling agent (any LLM): merged over DI's draft, then rendered and QA'd. */
   content?: Partial<import('../design/compose/content.js').PageContent>;
+  /** Motion intensity for web deliverables ('auto' picks per archetype; 'none' ships static pages). */
+  motion?: 'auto' | 'none' | 'subtle' | 'expressive';
+  /** Hero visual strategy: crisp UI mockup, generative art, live WebGL shader, or a real-time 3D scene. */
+  heroVisual?: 'auto' | 'mockup' | 'art' | 'shader' | '3d';
+  /** Motion-graphics videos to export as MP4 when the 'motion' deliverable is requested (default: all five). */
+  motionTemplates?: Array<import('../design/compose/motion-graphics.js').MotionTemplate>;
   onProgress?: (message: string) => void;
 }
 

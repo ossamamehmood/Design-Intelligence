@@ -8,6 +8,19 @@ import { buildFoundations, cubic, type Foundations } from './layout/foundations.
 import { buildTypeSystem, getFontPairing, FONT_PAIRINGS, type TypeSystem } from './typography/type-system.js';
 import type { CreativeConcept } from './direction/concepts.js';
 import type { Archetype } from './direction/archetypes.js';
+import { motionProfileFor, type MotionIntensity, type MotionProfile } from './motion/motion-system.js';
+import type { ShaderId } from './three/shaders.js';
+import type { SceneId } from './three/scenes.js';
+
+export type HeroVisualKind = 'mockup' | 'art' | 'shader' | 'scene';
+
+export interface HeroVisualPlan {
+  kind: HeroVisualKind;
+  shader?: ShaderId;
+  scene?: SceneId;
+  /** Full-bleed animated background behind the hero copy (dark themes), protected by a computed scrim. */
+  background?: ShaderId;
+}
 
 export interface DesignSystemBundle {
   name: string;
@@ -18,9 +31,11 @@ export interface DesignSystemBundle {
   theme: SemanticTheme; // active (default-mode) theme
   type: TypeSystem;
   foundations: Foundations;
+  motion: MotionProfile;
+  visual?: HeroVisualPlan;
 }
 
-export function buildDesignSystem(name: string, concept: CreativeConcept): DesignSystemBundle {
+export function buildDesignSystem(name: string, concept: CreativeConcept, opts: { motion?: MotionIntensity | 'auto' } = {}): DesignSystemBundle {
   const a = concept.archetype;
   const colors = buildColorSystem(concept.colorInput);
   const pairing = getFontPairing(concept.fontPairingId) ?? FONT_PAIRINGS[0];
@@ -44,6 +59,7 @@ export function buildDesignSystem(name: string, concept: CreativeConcept): Desig
     theme: colors.themes[concept.mode],
     type,
     foundations,
+    motion: motionProfileFor(a.id, opts.motion ?? 'auto'),
   };
 }
 

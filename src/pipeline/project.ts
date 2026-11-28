@@ -17,15 +17,20 @@ import { analyzeBrief, type DeliverableKind } from '../design/direction/brief.js
 import { generateConcepts, type CreativeConcept } from '../design/direction/concepts.js';
 import { getArchetype } from '../design/direction/archetypes.js';
 import { buildDesignSystem, systemVariablesCss, type DesignSystemBundle } from '../design/system.js';
-import { baseCss, BASE_RUNTIME_JS } from '../design/components/base-css.js';
+import { baseCss } from '../design/components/base-css.js';
 import { generateContent, mergeContent, type PageContent } from '../design/compose/content.js';
-import { renderLanding, renderPortfolio, renderProductPage, renderDashboard, renderAppScreens, renderStyleguide, esc } from '../design/compose/web.js';
-import { buildBrandAssets, renderBrandGuidelines, renderBusinessCard, renderPoster, renderSocialSet, renderDeck, renderEmail, renderMotionPiece, renderArtSet, type BrandAssets } from '../design/compose/print.js';
+import { renderLanding, renderPortfolio, renderProductPage, renderDashboard, renderAppScreens, renderStyleguide, esc, planHeroVisual, scenePalette } from '../design/compose/web.js';
+import { buildBrandAssets, renderBrandGuidelines, renderBusinessCard, renderPoster, renderSocialSet, renderDeck, renderEmail, renderArtSet, type BrandAssets } from '../design/compose/print.js';
+import { MOTION_TEMPLATES, renderLoaders, renderMotionTemplate, type MotionTemplate } from '../design/compose/motion-graphics.js';
+import { motionCss, MOTION_RUNTIME_JS } from '../design/motion/motion-system.js';
+import { SHADER_CSS, shaderRuntimeJs } from '../design/three/shaders.js';
+import { SCENE_CSS, ensureThreeBundle, sceneScriptJs } from '../design/three/scenes.js';
+import { exportMp4 } from '../render/video.js';
 import { MARKS, initialsOf, marksForArchetype } from '../design/brand/logo.js';
 import { writeTokenPackage } from '../design/tokens/exporters.js';
 import { hexToOklch } from '../design/color/oklch.js';
 import { auditDesign, buildRemediation, applyRemediationToHtml, scoreIssues, type DesignAuditReport } from '../render/audit.js';
-import { captureForReview, exportApng, exportFaviconSet, exportPdf, exportPngs } from '../render/export.js';
+import { captureForReview, exportFaviconSet, exportPdf, exportPngs } from '../render/export.js';
 import { browserAvailable, withBrowser } from '../render/browser.js';
 import { auditAntiSlop } from '../evaluation/anti-slop.js';
 import { generateMotionArtifacts } from '../production/motion-engine.js';
@@ -168,7 +173,21 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
 
   // 3. System
   progress('Building the design system');
-  const bundle: DesignSystemBundle = buildDesignSystem(spec.brandName, chosen);
+  const bundle: DesignSystemBundle = buildDesignSystem(spec.brandName, chosen, { motion: req.motion ?? 'auto' });
+  // Hero visual: explicit request > brief keywords (3D/WebGL/shader) > archetype + industry plan.
+  const briefVisual = /\b(3d|3-d|three\.?js|webgl|immersive|spatial)\b/i.test(spec.raw) ? '3d' : /\b(shaders?|gradient mesh|animated (background|gradient)|generative background)\b/i.test(spec.raw) ? 'shader' : 'auto';
+  bundle.visual = planHeroVisual(bundle, spec.industry, req.heroVisual ?? briefVisual);
+  let threeVendor: string | undefined;
+  if (bundle.visual.kind === 'scene') {
+    try {
+      threeVendor = await ensureThreeBundle(config.rootDir);
+    } catch (err) {
+      // Never ship an empty hero: fall back to a live shader (or the static plan) when three.js can't be bundled.
+      warnings.push(`3D scene unavailable (${(err as Error).message}); using a shader hero instead.`);
+      bundle.visual = planHeroVisual(bundle, spec.industry, req.heroVisual === '3d' || briefVisual === '3d' ? 'shader' : 'auto');
+      if (bundle.visual.kind === 'scene') bundle.visual = { kind: 'art' };
+    }
+  }
   const conceptSystems = concepts.map((c, i) => (i === chosenIndex ? bundle : buildDesignSystem(spec.brandName, c)));
   if (!bundle.colors.allContrastPass) warnings.push('Some color pairs could not reach the contrast target; see tokens.');
   const cvdWarnings = bundle.colors.cvd.filter((c) => !c.distinguishable).map((c) => `${c.labels.join('/')} close under ${c.worstType} (ΔE ${c.worstDeltaE}) — pair color with icons/labels`);
@@ -201,8 +220,8 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
   const initials = initialsOf(spec.brandName);
   const assets: BrandAssets = buildBrandAssets(bundle, spec.brandName, markOptions[0].kind, initials);
   write(path.join(root, 'assets', 'tokens.css'), systemVariablesCss(bundle));
-  write(path.join(root, 'assets', 'styles.css'), baseCss(bundle));
-  write(path.join(root, 'assets', 'app.js'), BASE_RUNTIME_JS);
+  write(path.join(root, 'assets', 'styles.css'), [baseCss(bundle), motionCss(bundle.motion), SHADER_CSS, SCENE_CSS].join('\n'));
+  write(path.join(root, 'assets', 'app.js'), MOTION_RUNTIME_JS);
   write(path.join(root, 'assets', 'logo-mark.svg'), assets.markSvg);
   const tokenPkg = writeTokenPackage(bundle, root);
 
@@ -247,6 +266,16 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
   if (kinds.has('business-card')) pdfJobs.push({ kind: 'business-card', title: 'Business card (85×55 mm + 3 mm bleed)', html: write(path.join(root, 'brand', 'business-card.html'), relocate(renderBusinessCard(bundle, content, assets))), pdf: path.join(root, 'brand', 'business-card.pdf'), preview: { w: 344, h: 231 } });
   if (kinds.has('poster')) pdfJobs.push({ kind: 'poster', title: 'Poster (A3)', html: write(path.join(root, 'print', 'poster.html'), relocate(renderPoster(bundle, content, assets))), pdf: path.join(root, 'print', 'poster.pdf'), preview: { w: 1123, h: 1587 } });
   if (kinds.has('presentation')) pdfJobs.push({ kind: 'presentation', title: 'Presentation deck (16:9)', html: write(path.join(root, 'deck', 'deck.html'), relocate(renderDeck(bundle, content, assets))), pdf: path.join(root, 'deck', 'deck.pdf'), preview: { w: 1920, h: 1080 } });
+
+  // Live visuals: ship only the runtimes the composed pages actually use.
+  const pageHtml = pages.map((p) => fs.readFileSync(p.file, 'utf8')).join('\n');
+  if (pageHtml.includes('data-shader=')) write(path.join(root, 'assets', 'shader-bg.js'), shaderRuntimeJs());
+  if (pageHtml.includes('data-scene3d') && bundle.visual?.scene && threeVendor) {
+    fs.mkdirSync(path.join(root, 'assets', 'vendor'), { recursive: true });
+    fs.copyFileSync(threeVendor, path.join(root, 'assets', 'vendor', 'three-di.min.js'));
+    const s0 = content.stats[0];
+    write(path.join(root, 'assets', 'scene3d.js'), sceneScriptJs(bundle.visual.scene, scenePalette(bundle), { brand: content.brand, kpiLabel: s0?.label ?? 'This month', kpiValue: s0?.value ?? '', rows: content.features.slice(0, 3).map((f) => f.title) }));
+  }
 
   // 6. Render, audit, remediate, export
   const qaReports: Array<{ page: (typeof pages)[number]; report?: DesignAuditReport; qa?: QaSummary }> = pages.map((p) => ({ page: p }));
@@ -358,16 +387,32 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
       }
 
       if (kinds.has('motion')) {
-        progress('Capturing motion');
-        const motion = renderMotionPiece(bundle, content, assets);
-        const html = write(path.join(root, 'motion', 'title-card.html'), relocate(motion.html));
-        const lottie = write(path.join(root, 'motion', 'badge.lottie.json'), JSON.stringify(generateMotionArtifacts(bundle.theme.accent).lottieJson, null, 2));
-        try {
-          const apng = await exportApng(html, path.join(root, 'motion', 'title-card.apng'), { width: 1280, height: 720, durationMs: motion.durationMs, fps: 12 });
-          deliverables.push({ kind: 'motion', title: 'Motion title card', files: [rel(root, html), rel(root, apng.path), rel(root, lottie)], previews: [rel(root, apng.path)], notes: [`Animated PNG: ${apng.frames} frames, ${(apng.bytes / 1024 / 1024).toFixed(1)} MB. Respects prefers-reduced-motion in HTML. Lottie badge included.`] });
-        } catch (err) {
-          warnings.push(`Motion capture failed: ${(err as Error).message}`);
+        // Motion graphics: deterministic CSS timelines rendered frame-by-frame to verified H.264 MP4.
+        const dir = path.join(root, 'motion');
+        const wanted: MotionTemplate[] = req.motionTemplates?.length ? req.motionTemplates : MOTION_TEMPLATES.map((m) => m.id);
+        for (const id of wanted) {
+          const def = MOTION_TEMPLATES.find((m) => m.id === id);
+          if (!def) continue;
+          progress(`Rendering motion: ${def.name}`);
+          const piece = renderMotionTemplate(id, bundle, content, assets);
+          const html = write(path.join(dir, `${id}.html`), piece.html);
+          try {
+            const video = await exportMp4(html, path.join(dir, `${id}.mp4`), { width: piece.width, height: piece.height, durationMs: piece.durationMs, posterPath: path.join(dir, `${id}-poster.jpg`) });
+            deliverables.push({
+              kind: 'motion',
+              title: `Motion: ${def.name}`,
+              files: [rel(root, video.path), rel(root, html)],
+              previews: video.poster ? [rel(root, video.poster)] : [],
+              notes: [`${video.width}×${video.height} H.264 MP4 (${video.codec}), ${video.fps} fps, ${(video.frames / video.fps).toFixed(1)} s, ${(video.bytes / 1024 / 1024).toFixed(1)} MB — ${video.verified.playable ? 'playback verified in the browser' : 'playback NOT verified'}.`, def.description],
+            });
+          } catch (err) {
+            warnings.push(`MP4 export failed for ${def.name}: ${(err as Error).message}`);
+            deliverables.push({ kind: 'motion', title: `Motion: ${def.name}`, files: [rel(root, html)], previews: [], notes: ['Live HTML timeline only (this browser could not encode MP4).'] });
+          }
         }
+        const loaders = write(path.join(dir, 'loaders.html'), renderLoaders(bundle, content));
+        const lottie = write(path.join(dir, 'badge.lottie.json'), JSON.stringify(generateMotionArtifacts(bundle.theme.accent).lottieJson, null, 2));
+        deliverables.push({ kind: 'motion', title: 'Loading states & Lottie badge', files: [rel(root, loaders), rel(root, lottie)], previews: [], notes: ['Five brand loaders with copy-paste CSS, plus a Lottie badge animation.'] });
       }
 
       if (kinds.has('generative-art')) {

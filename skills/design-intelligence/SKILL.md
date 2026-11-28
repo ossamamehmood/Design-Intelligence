@@ -1,6 +1,6 @@
 ---
 name: design-intelligence
-description: Produce professional, verified design work with DESIGN INTELLIGENCE (DI) — brand identities, logos, websites/landing pages, dashboards, mobile app screens, design systems and tokens, social media sets, posters, pitch decks, HTML emails, motion title cards and generative art — and audit/fix any web page for accessibility and visual quality in a real browser. Use when the user asks to design, brand, style, mock up, make a deck/poster/social post, build a design system, choose colors or fonts, or check a page's accessibility/contrast.
+description: Produce professional, verified design work with DESIGN INTELLIGENCE (DI) — brand identities, logos, websites/landing pages with motion, live WebGL shaders and real-time Three.js 3D heroes, dashboards, mobile app screens, design systems and tokens, social media sets, posters, pitch decks, HTML emails, MP4 motion graphics (logo stings, kinetic type, product reels, stories) and generative art — and audit/fix any web page for accessibility, motion, performance and visual quality in a real browser. Use when the user asks to design, brand, style, animate, mock up, make a deck/poster/social post/video, add 3D, build a design system, choose colors or fonts, or check a page's accessibility/contrast.
 license: Proprietary (owner's private repository)
 compatibility: Requires Node.js 22.12+ and a Chromium-based browser (Chrome, Edge or Chromium) for rendering. Works offline; an LLM provider is optional.
 ---
@@ -12,10 +12,13 @@ DI is an autonomous design studio. Prefer its MCP tools when they are connected 
 ## Produce work
 
 ```bash
-cd "$DI_HOME" && npx tsx src/cli.ts project "<brief>" [--deliverables brand-identity,landing-page] [--color #0F766E] [--mode dark]
+cd "$DI_HOME" && npx tsx src/cli.ts project "<brief>" [--deliverables brand-identity,landing-page] [--color #0F766E] [--mode dark] \
+  [--motion auto|none|subtle|expressive] [--hero auto|mockup|art|shader|3d] [--motion-templates logo-sting,social-story]
 ```
 
 Deliverables: `brand-identity`, `landing-page`, `portfolio`, `ecommerce`, `dashboard`, `mobile-app`, `design-system`, `social-campaign`, `poster`, `business-card`, `presentation`, `email`, `motion`, `generative-art`. They are auto-detected from the brief when omitted.
+
+Web pages ship with a per-brand motion language. That covers springs, scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic buttons, a pausable logo marquee and View Transitions. Heroes can be a live shader or a Three.js 3D scene, with a pause control and contrast guaranteed over animated backgrounds. `motion` exports verified H.264 MP4s with poster frames. For depth, load the packs `di-motion-design`, `di-web-3d` and `di-anti-slop-design`.
 
 The command prints JSON: `outputDir` (under `$DI_HOME/output/`), the three concepts and the chosen one, every file, and QA scores. Open `review.html` in the output folder for the presentation board.
 
@@ -35,7 +38,13 @@ npx tsx src/cli.ts call di_color_palette '{"seed_color":"#5A5CFF","contrast_leve
 npx tsx src/cli.ts call di_check_contrast '{"pairs":[{"foreground":"#777777","background":"#FFFFFF"}]}'
 npx tsx src/cli.ts call di_audit_design '{"target":"path/to/page.html"}'
 npx tsx src/cli.ts call di_fix_design '{"target":"path/to/page.html"}'
+npx tsx src/cli.ts call di_motion_system '{"archetype":"editorial-warmth"}'
+npx tsx src/cli.ts call di_spring_easing '{"preset":"bouncy"}'
+npx tsx src/cli.ts call di_3d_scene '{"scene":"orb","brand_color":"#7C3AED","mode":"dark"}'
+npx tsx src/cli.ts call di_motion_video '{"brief":"Northwind — freight analytics","template":"logo-sting"}'
 ```
+
+The audit reports `accessibility`, `responsive`, `visual` (including `slop-*` design tells), `technical`, `motion` (layout-thrashing animation and missing pause controls) and `performance` (LCP, CLS, long tasks, gzip page weight).
 
 ## Rules
 

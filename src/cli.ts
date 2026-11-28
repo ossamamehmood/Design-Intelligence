@@ -32,6 +32,8 @@ const HELP = `DESIGN INTELLIGENCE (DI) ${DI_VERSION}
 Design work
   project "<brief>" [--deliverables a,b] [--brand Name] [--concept A|B|C] [--archetype id]
                     [--color #hex] [--mode light|dark] [--no-llm] [--critique] [--no-render]
+                    [--motion auto|none|subtle|expressive] [--hero auto|mockup|art|shader|3d]
+                    [--motion-templates logo-sting,kinetic-type,product-reel,stat-counter,social-story]
                           Run the full autonomous studio pipeline (renders, audits, fixes, exports)
   agent "<goal>" [--provider id] [--model m] [--max-turns n]
                           Let any LLM drive DI's tools autonomously
@@ -107,6 +109,9 @@ async function main() {
       if (typeof flags.archetype === 'string') input.archetype = flags.archetype;
       if (typeof flags.color === 'string') input.brand_color = flags.color;
       if (typeof flags.mode === 'string') input.mode = flags.mode;
+      if (typeof flags.motion === 'string') input.motion = flags.motion;
+      if (typeof flags.hero === 'string') input.hero_visual = flags.hero;
+      if (typeof flags['motion-templates'] === 'string') input.motion_templates = flags['motion-templates'].split(',').map((s) => s.trim()).filter(Boolean);
       const started = Date.now();
       const res = await invokeTool('di_design_project', input, { rt, caller, progress: (m) => process.stderr.write(`[${((Date.now() - started) / 1000).toFixed(1)}s] ${m}\n`) });
       out(res.isError ? res : { summary: res.summary, ...(res.data as object) });

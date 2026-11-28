@@ -9,11 +9,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureContrast } from '../design/color/oklch.js';
 import { withBrowser, type BrowserPage, type Viewport } from './browser.js';
 
 export type Severity = 'critical' | 'serious' | 'moderate' | 'minor' | 'info';
-export type AuditCategory = 'accessibility' | 'responsive' | 'visual' | 'technical' | 'motion';
+export type AuditCategory = 'accessibility' | 'responsive' | 'visual' | 'technical' | 'motion' | 'performance';
 
 export interface AuditIssue {
   id: string;
@@ -171,17 +173,201 @@ const MOTION_PROBE = String.raw`(() => { if (!document.getAnimations) return { r
   const running = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : {}; const d = typeof t.duration === 'number' ? t.duration : 0; return a.playState === 'running' && (d > 50 || t.iterations === Infinity); });
   return { running: running.length }; })()`;
 
+/** Registered before any page script runs: Core Web Vitals-style observers (LCP, CLS, long tasks). */
+const PERF_INIT = `(function(){try{var P=window.__diPerf={lcp:0,cls:0,lt:0,tbt:0};
+new PerformanceObserver(function(l){l.getEntries().forEach(function(e){P.lcp=Math.max(P.lcp,e.startTime)})}).observe({type:'largest-contentful-paint',buffered:true});
+new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)P.cls+=e.value})}).observe({type:'layout-shift',buffered:true});
+new PerformanceObserver(function(l){l.getEntries().forEach(function(e){P.lt++;P.tbt+=Math.max(0,e.duration-50)})}).observe({type:'longtask',buffered:true});
+}catch(e){}})();`;
+
+const PERF_READ = String.raw`(() => { const P = window.__diPerf || {}; let renderer = '';
+  try { const c = document.createElement('canvas'); const gl = c.getContext('webgl'); const ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); renderer = gl ? String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) : 'none'; const lose = gl && gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) {}
+  const nav = performance.getEntriesByType('navigation')[0];
+  return { lcp: Math.round(P.lcp || 0), cls: Math.round((P.cls || 0) * 1000) / 1000, longTasks: P.lt || 0, tbt: Math.round(P.tbt || 0), renderer,
+    domContentLoaded: nav ? Math.round(nav.domContentLoadedEventEnd) : null, load: nav ? Math.round(nav.loadEventEnd) : null,
+    resources: performance.getEntriesByType('resource').map((e) => ({ name: e.name, type: e.initiatorType, transfer: e.transferSize || 0, encoded: e.encodedBodySize || 0 })),
+    // file:// loads are absent from Resource Timing, so also list what the DOM references (incl. lazily injected scripts).
+    referenced: Array.from(document.querySelectorAll('script[src], link[rel~="stylesheet"][href], link[rel~="icon"][href], img[src], video[src], video[poster]')).map((e) => e.src || e.href || e.poster).filter(Boolean) }; })()`;
+
+/** Motion hygiene: layout-thrashing animations, transition:all, and endless motion without a pause control (WCAG 2.2.2). */
+const MOTION_LINT = String.raw`(() => {
+  const LAYOUT = /^(width|height|min-width|max-width|min-height|max-height|top|left|right|bottom|inset(-block|-inline)?(-start|-end)?|margin(-top|-right|-bottom|-left|-block|-inline)?(-start|-end)?|padding(-top|-right|-bottom|-left|-block|-inline)?(-start|-end)?|border(-top|-right|-bottom|-left)?-width|font-size|line-height|letter-spacing|word-spacing|gap|row-gap|column-gap|grid-template-columns|grid-template-rows|flex-basis|flex-grow|flex-shrink)$/;
+  const res = { layoutKeyframes: [], transitionAll: [], layoutTransitions: [], unpausable: [], liveVisuals: 0, hasMotionToggle: !!document.querySelector('[data-motion-toggle]') };
+  function sel(el) { const p = []; let n = el; while (n && n.nodeType === 1 && p.length < 5) { let s = n.nodeName.toLowerCase(); if (n.classList && n.classList[0]) s += '.' + n.classList[0]; p.unshift(s); n = n.parentElement; } return p.join(' > '); }
+  function walk(rules, cb) { for (const r of Array.from(rules || [])) { cb(r); if (r.cssRules) walk(r.cssRules, cb); } }
+  const keyframes = new Map(); const referenced = new Set();
+  for (const sh of Array.from(document.styleSheets)) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+    walk(rules, (r) => {
+      if (r.type === 7) { const props = new Set(); for (const k of Array.from(r.cssRules)) for (let i = 0; i < k.style.length; i++) props.add(k.style[i]); keyframes.set(r.name, Array.from(props).filter((p) => LAYOUT.test(p))); }
+      else if (r.type === 1 && r.style) {
+        if (r.style.animationName) r.style.animationName.split(',').forEach((n) => referenced.add(n.trim()));
+        const tp = r.style.transitionProperty; if (!tp || !/[1-9]/.test(r.style.transitionDuration || '')) return;
+        const props = tp.split(',').map((s) => s.trim());
+        if (props.includes('all') && res.transitionAll.length < 6) res.transitionAll.push(r.selectorText);
+        const bad = props.filter((p) => LAYOUT.test(p)); if (bad.length && res.layoutTransitions.length < 6) res.layoutTransitions.push({ selector: r.selectorText, props: bad });
+      } });
+  }
+  keyframes.forEach((bad, name) => { if (bad.length && referenced.has(name) && res.layoutKeyframes.length < 6) res.layoutKeyframes.push({ name, props: bad }); });
+  for (const a of (document.getAnimations ? document.getAnimations() : [])) { const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : {};
+    if (a.playState !== 'running' || t.iterations !== Infinity) continue; const el = a.effect && a.effect.target; if (!el || !el.isConnected) continue;
+    const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue; const mq = el.closest('.marquee'); if (mq && mq.querySelector('[data-marquee-toggle]')) continue;
+    if (res.unpausable.length < 5) res.unpausable.push(sel(el)); }
+  res.liveVisuals = document.querySelectorAll('canvas[data-shader]:not(.shader-failed), [data-scene3d]:not(.scene-failed)').length;
+  return res; })()`;
+
+/**
+ * Verifies DI's "palette-bound" claim for text over animated backgrounds: recomputes the worst-case contrast of every
+ * text element that sits directly on the scrim, from the canvas palette, grain amplitude and the scrim's real opacity.
+ */
+const SCRIM_PROBE = String.raw`(() => {
+  const AAA = window.__DI_CONTRAST_LEVEL === 'AAA'; const out = { verified: 0, failures: [] };
+  const hex = (h) => { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255]; };
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  const rgbOf = (css) => { const m = String(css).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; };
+  function sel(el) { const p = []; let n = el; while (n && n.nodeType === 1 && p.length < 5) { let s = n.nodeName.toLowerCase(); if (n.classList && n.classList[0]) s += '.' + n.classList[0]; p.unshift(s); n = n.parentElement; } return p.join(' > '); }
+  document.querySelectorAll('.hero-scrim[data-contrast-verified]').forEach((scrim) => {
+    const host = scrim.parentElement; const cv = host && host.querySelector('canvas[data-shader]'); if (!cv) return;
+    let pal; try { pal = JSON.parse(cv.getAttribute('data-colors') || '[]').map(hex); } catch (e) { return; } if (!pal.length) return;
+    const g = parseFloat(cv.getAttribute('data-grain') || '0') * (cv.getAttribute('data-shader') === 'grain' ? 1 : 0.5);
+    const cs = getComputedStyle(scrim); const a = parseFloat(cs.opacity); const s = rgbOf(cs.backgroundColor); if (!s) return;
+    const lo = [0, 1, 2].map((i) => Math.max(0, Math.min(...pal.map((c) => c[i])) - g)); const hi = [0, 1, 2].map((i) => Math.min(1, Math.max(...pal.map((c) => c[i])) + g));
+    const lMin = lum([0, 1, 2].map((i) => Math.min(s[i], a * s[i] + (1 - a) * lo[i]))); const lMax = lum([0, 1, 2].map((i) => Math.max(s[i], a * s[i] + (1 - a) * hi[i])));
+    const section = host.closest('section') || host.parentElement; const tw = document.createTreeWalker(section, NodeFilter.SHOW_TEXT); const seen = new Set();
+    while (tw.nextNode()) { const el = tw.currentNode.parentElement; if (!el || seen.has(el) || !tw.currentNode.nodeValue.trim()) continue; seen.add(el);
+      if (el.closest('.sr-only') || el.closest('[data-scene3d]') || !el.getClientRects().length) continue;
+      // Only text that sits directly on the scrim: any opaque surface in between (buttons, cards, mockups) is covered by the normal contrast audit.
+      let onSurface = false; for (let n = el; n && n !== section; n = n.parentElement) { const bg = rgbOf(getComputedStyle(n).backgroundColor); if (bg && bg[3] >= 0.9) { onSurface = true; break; } } if (onSurface) continue;
+      const st = getComputedStyle(el); const fg = rgbOf(st.color); if (!fg) continue; const lt = lum(fg);
+      const size = parseFloat(st.fontSize), w = parseInt(st.fontWeight, 10) || 400; const large = size >= 24 || (size >= 18.66 && w >= 700); const target = AAA ? (large ? 4.5 : 7) : (large ? 3 : 4.5);
+      const worst = lt >= lMax ? (lt + 0.05) / (lMax + 0.05) : lt <= lMin ? (lMin + 0.05) / (lt + 0.05) : 1;
+      if (worst + 0.005 < target) { if (out.failures.length < 6) out.failures.push({ selector: sel(el), worst: Math.round(worst * 100) / 100, target }); } else out.verified++; }
+  });
+  return out; })()`;
+
+/** Deterministic visual anti-slop lint: the tells of template/AI-generated layouts, measured on the rendered page. */
+const SLOP_PROBE = String.raw`(() => {
+  const main = document.querySelector('main') || document.body; const all = Array.from(main.querySelectorAll('*')).slice(0, 3000);
+  const vis = (el) => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none'; };
+  let gradients = 0, glass = 0; for (const el of all) { const s = getComputedStyle(el); if (/gradient\(/.test(s.backgroundImage) && el.getBoundingClientRect().width > 40) gradients++; if (s.backdropFilter && s.backdropFilter !== 'none') glass++; }
+  const blocks = Array.from(main.querySelectorAll('p, h1, h2, h3, li, blockquote')).filter((el) => vis(el) && (el.textContent || '').trim().length > 2 && !el.closest('nav, .logos, .marquee, .mockup'));
+  const centered = blocks.filter((el) => getComputedStyle(el).textAlign === 'center').length;
+  const EMOJI = /\p{Extended_Pictographic}/u; const emoji = Array.from(main.querySelectorAll('h1,h2,h3,h4,button,a,li,span,p,div,dt,dd')).filter((el) => el.children.length === 0 && EMOJI.test(el.textContent || '') && vis(el)).length;
+  const body = parseFloat(getComputedStyle(document.body).fontSize) || 16; const h1 = main.querySelector('h1'); const h1Size = h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0;
+  const h2s = Array.from(main.querySelectorAll('h2')).filter(vis).map((h) => parseFloat(getComputedStyle(h).fontSize)); const h2Avg = h2s.length ? h2s.reduce((a, b) => a + b, 0) / h2s.length : 0;
+  const sections = Array.from(main.children).filter((el) => el.getBoundingClientRect().height > 120);
+  const sigs = sections.map((s) => { const cs = getComputedStyle(s); const inner = s.querySelector('.grid, .bento, .split, .stats-grid, .steps, .pricing, .faq, .alt-rows, .feature-list, .works, .services, .quote, .marquee, .logo-row, .cta-inner'); return [cs.backgroundColor, inner ? inner.classList[0] : 'flow'].join('|'); });
+  const text = (main.innerText || '').slice(0, 60000); const lorem = /lorem ipsum|dolor sit amet|\[(your|company|brand) name\]|placeholder text|insert (text|copy) here/i.test(text);
+  const strokes = new Set(); main.querySelectorAll('svg').forEach((svg) => { const r = svg.getBoundingClientRect(); if (r.width === 0 || r.width > 40 || r.height > 40) return; const sw = svg.getAttribute('stroke-width') || (svg.querySelector('[stroke-width]') || {}).getAttribute && svg.querySelector('[stroke-width]').getAttribute('stroke-width'); if (sw) strokes.add(String(sw)); });
+  return { gradients, glass, blocks: blocks.length, centered, emoji, body, h1Size, h2Avg: Math.round(h2Avg * 10) / 10, sections: sections.length, distinctSections: new Set(sigs).size, lorem, iconStrokes: Array.from(strokes) }; })()`;
+
 const WEIGHTS: Record<Severity, number> = { critical: 15, serious: 8, moderate: 3, minor: 1, info: 0 };
 
 export function scoreIssues(issues: AuditIssue[]): { score: number; scores: Record<AuditCategory, number> } {
-  const cats: AuditCategory[] = ['accessibility', 'responsive', 'visual', 'technical', 'motion'];
+  const cats: AuditCategory[] = ['accessibility', 'responsive', 'visual', 'technical', 'motion', 'performance'];
   const scores = {} as Record<AuditCategory, number>;
   for (const c of cats) {
     const penalty = issues.filter((i) => i.category === c).reduce((acc, i) => acc + WEIGHTS[i.severity], 0);
     scores[c] = Math.max(0, 100 - penalty);
   }
-  const score = Math.round(scores.accessibility * 0.35 + scores.responsive * 0.2 + scores.visual * 0.15 + scores.technical * 0.15 + scores.motion * 0.15);
+  const score = Math.round(scores.accessibility * 0.32 + scores.responsive * 0.18 + scores.visual * 0.14 + scores.technical * 0.12 + scores.motion * 0.12 + scores.performance * 0.12);
   return { score, scores };
+}
+
+const weighCache = new Map<string, { raw: number; gz: number }>();
+/** Raw and gzip size of a local file (cached by size+mtime) — what a static host would actually transfer. */
+function weighLocal(file: string): { raw: number; gz: number } | undefined {
+  try {
+    const st = fs.statSync(file);
+    const key = `${file}:${st.size}:${st.mtimeMs}`;
+    const hit = weighCache.get(key);
+    if (hit) return hit;
+    const buf = fs.readFileSync(file);
+    const v = { raw: buf.length, gz: zlib.gzipSync(buf, { level: 6 }).length };
+    weighCache.set(key, v);
+    return v;
+  } catch {
+    return undefined;
+  }
+}
+
+interface PerfRead {
+  lcp: number;
+  cls: number;
+  longTasks: number;
+  tbt: number;
+  renderer: string;
+  domContentLoaded: number | null;
+  load: number | null;
+  resources: Array<{ name: string; type: string; transfer: number; encoded: number }>;
+  referenced?: string[];
+}
+
+/** Turns raw performance readings into metrics + budget issues. Software-rendered GPU timings are reported, never failed. */
+function performanceIssues(target: string, perf: PerfRead): { issues: AuditIssue[]; metrics: Record<string, unknown> } {
+  const issues: AuditIssue[] = [];
+  const software = /swiftshader|basic render|llvmpipe|softpipe|warp/i.test(perf.renderer);
+  const weights = { js: { raw: 0, gz: 0 }, css: { raw: 0, gz: 0 }, html: { raw: 0, gz: 0 }, other: { raw: 0, gz: 0 } };
+  const kindOf = (u: string) => (/\.m?js(\?|$)/i.test(u) ? 'js' : /\.css(\?|$)/i.test(u) ? 'css' : /\.html?(\?|$)/i.test(u) ? 'html' : 'other') as keyof typeof weights;
+  const docUrl = /^(file|https?):/i.test(target) ? target : pathToFileURL(path.resolve(target)).href;
+  const urls = new Set<string>([docUrl, ...perf.resources.map((r) => r.name), ...(perf.referenced ?? [])].map((u) => u.split('#')[0]));
+  let remote = 0;
+  for (const u of urls) {
+    const k = kindOf(u);
+    if (/^file:/i.test(u)) {
+      const w = weighLocal(fileURLToPath(u));
+      if (w) {
+        weights[k].raw += w.raw;
+        weights[k].gz += w.gz;
+      }
+    } else {
+      const r = perf.resources.find((x) => x.name === u);
+      const bytes = r ? r.transfer || r.encoded : 0;
+      remote += bytes;
+      weights[k].raw += bytes;
+      weights[k].gz += bytes;
+    }
+  }
+  const totalGz = weights.js.gz + weights.css.gz + weights.html.gz + weights.other.gz;
+  const kb = (n: number) => Math.round(n / 1024);
+  const metrics = {
+    lcpMs: perf.lcp,
+    cls: perf.cls,
+    longTasks: perf.longTasks,
+    totalBlockingTimeMs: perf.tbt,
+    renderer: perf.renderer,
+    softwareRendering: software,
+    weightKB: { jsRaw: kb(weights.js.raw), jsGzip: kb(weights.js.gz), cssGzip: kb(weights.css.gz), htmlGzip: kb(weights.html.gz), otherGzip: kb(weights.other.gz), totalGzip: kb(totalGz), remoteMeasured: kb(remote) },
+  };
+  if (perf.cls > 0.25) issues.push({ id: '', category: 'performance', severity: 'serious', rule: 'cls', message: `Cumulative Layout Shift ${perf.cls} (> 0.25 is poor). Reserve space for media and avoid inserting content above existing content.` });
+  else if (perf.cls > 0.1) issues.push({ id: '', category: 'performance', severity: 'moderate', rule: 'cls', message: `Cumulative Layout Shift ${perf.cls} (good is ≤ 0.1).` });
+  if (perf.lcp > 4000) issues.push({ id: '', category: 'performance', severity: 'serious', rule: 'lcp', message: `Largest Contentful Paint ${perf.lcp} ms locally (> 4 s is poor).` });
+  else if (perf.lcp > 2500) issues.push({ id: '', category: 'performance', severity: 'moderate', rule: 'lcp', message: `Largest Contentful Paint ${perf.lcp} ms locally (good is ≤ 2.5 s).` });
+  if (perf.tbt > 300) {
+    issues.push({ id: '', category: 'performance', severity: software ? 'info' : perf.tbt > 600 ? 'serious' : 'moderate', rule: 'total-blocking-time', message: `${perf.longTasks} long task(s), ${perf.tbt} ms total blocking time${software ? ` (software GPU "${perf.renderer}" — indicative only; re-check on real hardware)` : ''}.` });
+  }
+  if (weights.js.gz > 300 * 1024) issues.push({ id: '', category: 'performance', severity: weights.js.gz > 450 * 1024 ? 'serious' : 'moderate', rule: 'js-budget', message: `JavaScript is ${kb(weights.js.gz)} KB gzip (${kb(weights.js.raw)} KB raw); budget 300 KB. Lazy-load heavy visuals below the fold.` });
+  if (totalGz > 1536 * 1024) issues.push({ id: '', category: 'performance', severity: 'moderate', rule: 'page-weight', message: `Page weight ${kb(totalGz)} KB gzip (local assets) exceeds the 1.5 MB budget.` });
+  return { issues, metrics };
+}
+
+function motionAndSlopIssues(m: { layoutKeyframes: Array<{ name: string; props: string[] }>; transitionAll: string[]; layoutTransitions: Array<{ selector: string; props: string[] }>; unpausable: string[]; liveVisuals: number; hasMotionToggle: boolean }, s: { gradients: number; glass: number; blocks: number; centered: number; emoji: number; body: number; h1Size: number; h2Avg: number; sections: number; distinctSections: number; lorem: boolean; iconStrokes: string[] }): AuditIssue[] {
+  const issues: AuditIssue[] = [];
+  for (const k of m.layoutKeyframes) issues.push({ id: '', category: 'motion', severity: 'moderate', rule: 'motion-layout-property', message: `@keyframes ${k.name} animates ${k.props.join(', ')} — layout + paint every frame. Animate transform/opacity (or clip-path) instead.` });
+  for (const t of m.layoutTransitions) issues.push({ id: '', category: 'motion', severity: 'minor', rule: 'motion-layout-property', selector: t.selector, message: `Transition on ${t.props.join(', ')} triggers layout on every frame; prefer transform/opacity.` });
+  for (const sel of m.transitionAll) issues.push({ id: '', category: 'motion', severity: 'minor', rule: 'motion-transition-all', selector: sel, message: '`transition: all` animates unintended properties (layout included); list the properties explicitly.' });
+  for (const sel of m.unpausable) issues.push({ id: '', category: 'motion', severity: 'serious', rule: 'pause-control', wcag: '2.2.2', selector: sel, message: 'Endless animation with no pause control (WCAG 2.2.2 Pause, Stop, Hide).' });
+  if (m.liveVisuals > 0 && !m.hasMotionToggle) issues.push({ id: '', category: 'motion', severity: 'serious', rule: 'pause-control', wcag: '2.2.2', message: `${m.liveVisuals} live WebGL/3D visual(s) animate indefinitely with no pause control (WCAG 2.2.2).` });
+
+  if (s.lorem) issues.push({ id: '', category: 'visual', severity: 'serious', rule: 'slop-placeholder-copy', message: 'Placeholder copy (lorem ipsum / "[your name]") is still on the page.' });
+  if (s.emoji > 0) issues.push({ id: '', category: 'visual', severity: 'moderate', rule: 'slop-emoji-icons', message: `${s.emoji} emoji used as UI icons/decoration — use one consistent icon set.` });
+  if (s.gradients > 6) issues.push({ id: '', category: 'visual', severity: 'moderate', rule: 'slop-gradient-overuse', message: `${s.gradients} gradient-filled elements; gradients everywhere read as template-made — keep one focal moment.` });
+  if (s.glass > 3) issues.push({ id: '', category: 'visual', severity: 'moderate', rule: 'slop-glass-overuse', message: `${s.glass} frosted-glass (backdrop-filter) surfaces; reserve glass for one layer that needs separation.` });
+  if (s.blocks >= 12 && s.centered / s.blocks > 0.7) issues.push({ id: '', category: 'visual', severity: 'moderate', rule: 'slop-centered-everything', message: `${Math.round((s.centered / s.blocks) * 100)}% of text blocks are centred — long centred copy is hard to scan; left-align body content.` });
+  if (s.h1Size && s.h1Size / s.body < 2) issues.push({ id: '', category: 'visual', severity: 'moderate', rule: 'slop-weak-hierarchy', message: `The h1 is only ${(s.h1Size / s.body).toFixed(1)}× body size; a confident hierarchy starts around 2.5×.` });
+  else if (s.h2Avg && s.h2Avg / s.body < 1.35) issues.push({ id: '', category: 'visual', severity: 'minor', rule: 'slop-weak-hierarchy', message: `Section headings average ${(s.h2Avg / s.body).toFixed(2)}× body size — too close to body text.` });
+  if (s.sections >= 6 && s.distinctSections <= 2) issues.push({ id: '', category: 'visual', severity: 'minor', rule: 'slop-monotonous-rhythm', message: `${s.sections} sections share ${s.distinctSections} layout/background pattern(s); vary density, alignment or surface to create rhythm.` });
+  if (s.iconStrokes.length > 2) issues.push({ id: '', category: 'visual', severity: 'minor', rule: 'slop-mixed-icon-styles', message: `Icons use ${s.iconStrokes.length} stroke widths (${s.iconStrokes.join(', ')}); keep one icon family and weight.` });
+  return issues;
 }
 
 async function auditOnPage(page: BrowserPage, target: string, opts: { contrastLevel: 'AA' | 'AAA'; screenshotsDir?: string; prefix: string; themes?: Array<'light' | 'dark'> }): Promise<Omit<DesignAuditReport, 'target' | 'auditedAt' | 'browser' | 'passed' | 'score' | 'scores'>> {
@@ -190,16 +376,41 @@ async function auditOnPage(page: BrowserPage, target: string, opts: { contrastLe
   let metrics: Record<string, unknown> = {};
 
   await page.setViewport(BREAKPOINTS[2].viewport);
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: PERF_INIT }).catch(() => undefined);
   await page.goto(target, 300);
   await page.evaluate(`window.__DI_CONTRAST_LEVEL = ${JSON.stringify(opts.contrastLevel)}; true`);
+  // Performance is read at the first viewport, before any resize, so CLS/LCP reflect a real first visit.
+  await page.settle(5000);
+  const perf = await page.evaluate<PerfRead>(PERF_READ).catch(() => undefined);
 
-  // Grow the viewport once so reveal-on-scroll content is painted before auditing colors.
+  // Grow the viewport once so reveal-on-scroll content is painted (and entrances have finished) before auditing colors.
   const fullH = await page.evaluate<number>('document.documentElement.scrollHeight');
   await page.setViewport({ ...BREAKPOINTS[2].viewport, height: Math.min(Math.max(fullH, 900), 12000) });
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((r) => setTimeout(r, 300));
+  await page.settle(6000);
   const desktopAudit = await page.evaluate<{ issues: AuditIssue[]; metrics: Record<string, unknown> }>(IN_PAGE_AUDIT);
   issues.push(...desktopAudit.issues.map((i) => ({ ...i, breakpoint: 'desktop' })));
   metrics = desktopAudit.metrics;
+
+  // Contrast over animated backgrounds: re-derive the worst case from the live palette, grain and scrim opacity.
+  const scrim = await page.evaluate<{ verified: number; failures: Array<{ selector: string; worst: number; target: number }> }>(SCRIM_PROBE).catch(() => ({ verified: 0, failures: [] }));
+  metrics.scrimVerifiedTexts = scrim.verified;
+  for (const f of scrim.failures) {
+    issues.push({ id: '', category: 'accessibility', severity: 'serious', rule: 'color-contrast', wcag: opts.contrastLevel === 'AAA' ? '1.4.6' : '1.4.3', selector: f.selector, breakpoint: 'desktop', message: `Worst-case contrast over the animated background is ${f.worst}:1 (target ${f.target}:1).`, fix: { kind: 'global-css', css: '.hero-scrim{opacity:.94!important}' } });
+  }
+  // Motion hygiene + visual anti-slop lint.
+  const motionLint = await page.evaluate<Parameters<typeof motionAndSlopIssues>[0]>(MOTION_LINT).catch(() => undefined);
+  const slop = await page.evaluate<Parameters<typeof motionAndSlopIssues>[1]>(SLOP_PROBE).catch(() => undefined);
+  if (motionLint && slop) {
+    issues.push(...motionAndSlopIssues(motionLint, slop).map((i) => ({ ...i, breakpoint: i.breakpoint ?? 'desktop' })));
+    metrics.motion = { liveVisuals: motionLint.liveVisuals, pauseControl: motionLint.hasMotionToggle };
+    metrics.composition = slop;
+  }
+  if (perf) {
+    const p = performanceIssues(target, perf);
+    issues.push(...p.issues);
+    metrics.performance = p.metrics;
+  }
 
   for (const theme of opts.themes ?? []) {
     await page.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(theme)}); true`);

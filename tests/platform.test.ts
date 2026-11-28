@@ -302,7 +302,7 @@ test('end-to-end: agent-supplied copy is rendered, audited, exported (requires a
   try {
     const res = await invokeTool(
       'di_design_project',
-      { brief: 'Kite — a kite-surf school in Tarifa. Bold and energetic. Landing page, social campaign and a motion title card.', use_llm: false, content: { heroHeadline: 'Fly the Levante with us.', heroSubhead: 'Small-group kite lessons on Tarifa’s widest beach, with IKO-certified instructors and radio helmets.' } },
+      { brief: 'Kite — a kite-surf school in Tarifa. Bold and energetic. Landing page, social campaign and a motion title card.', use_llm: false, motion_templates: ['logo-sting'], content: { heroHeadline: 'Fly the Levante with us.', heroSubhead: 'Small-group kite lessons on Tarifa’s widest beach, with IKO-certified instructors and radio helmets.' } },
       { rt, caller: { transport: 'cli', remote: false } }
     );
     assert.equal(res.isError, undefined);
@@ -312,12 +312,15 @@ test('end-to-end: agent-supplied copy is rendered, audited, exported (requires a
     assert.ok(html.includes('Fly the Levante with us.'), 'agent copy rendered');
     assert.ok(data.qa.every((q) => q.passed && q.score >= 90), JSON.stringify(data.qa));
     assert.ok(fs.readdirSync(path.join(out, 'social')).filter((f) => f.endsWith('.png')).length >= 7);
-    const apng = fs.readFileSync(path.join(out, 'motion', 'title-card.apng'));
-    const actl = apng.indexOf(Buffer.from('acTL'));
-    const frames = apng.readUInt32BE(actl + 4);
-    let fctl = 0;
-    for (let i = apng.indexOf(Buffer.from('fcTL')); i !== -1; i = apng.indexOf(Buffer.from('fcTL'), i + 4)) fctl++;
-    assert.equal(fctl, frames, 'APNG frame control chunks match acTL frame count');
+    // Motion graphics: a verified H.264 MP4 (faststart) plus its poster frame.
+    const motionNotes = data.deliverables.filter((d) => d.kind === 'motion');
+    assert.ok(motionNotes.some((d) => d.files.some((f) => f.endsWith('logo-sting.mp4'))), JSON.stringify(motionNotes));
+    const mp4 = fs.readFileSync(path.join(out, 'motion', 'logo-sting.mp4'));
+    assert.equal(mp4.toString('ascii', 4, 8), 'ftyp');
+    assert.ok(mp4.indexOf(Buffer.from('moov')) < mp4.indexOf(Buffer.from('mdat')), 'faststart');
+    assert.ok(fs.existsSync(path.join(out, 'motion', 'logo-sting-poster.jpg')));
+    // Motion runtime + pause control ship with the page; the logo marquee is pausable.
+    assert.ok(fs.readFileSync(path.join(out, 'assets', 'app.js'), 'utf8').includes('di-motion-paused'));
     for (const f of ['tokens/tokens.json', 'tokens/tailwind.theme.css', 'tokens/DITokens.swift', 'review.html', 'manifest.json']) assert.ok(fs.existsSync(path.join(out, f)), f);
   } finally {
     rt.close();

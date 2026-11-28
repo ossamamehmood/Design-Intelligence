@@ -20,17 +20,22 @@ function parseFrontmatter(content: string): { name?: string; description?: strin
 }
 
 function classifySkill(name: string, description: string): SkillRecord['category'] {
-  const hay = `${name} ${description}`.toLowerCase();
+  // The name is the cleanest signal (a motion skill may mention "logos" in its description), so try it alone first.
+  const byName = classifyText(name.toLowerCase());
+  return byName !== 'other' ? byName : classifyText(`${name} ${description}`.toLowerCase());
+}
+
+function classifyText(hay: string): SkillRecord['category'] {
   if (/brand|logo|graphic|editorial|copy|illustration|canvas-design|banner|favicon/.test(hay)) {
     return 'graphic_brand';
   }
-  if (/motion|anim|gsap|threejs|remotion|3d|spline|magic-animator|scroll/.test(hay)) {
+  if (/motion|anim|gsap|threejs|webgl|shader|remotion|3d|spline|magic-animator|scroll/.test(hay)) {
     return 'motion_3d';
   }
   if (/a11y|wcag|accesslint|audit|eval|playwright|qa|visual-validator|testing/.test(hay)) {
     return 'accessibility_qa';
   }
-  if (/ui|ux|figma|hig|design-system|design-tokens|shadcn|radix|mobile-design|minimalist|brutalist/.test(hay)) {
+  if (/ui|ux|figma|hig|design-system|design-tokens|shadcn|radix|mobile-design|minimalist|brutalist|slop/.test(hay)) {
     return 'ui_ux_hci';
   }
   if (/react|next|tailwind|frontend|svelte|css|typescript|vite|expo|swiftui/.test(hay)) {
@@ -113,6 +118,27 @@ function inspectSupportingResources(skillDir: string): { refCount: number; refSu
   return { refCount, refSummary };
 }
 
+/**
+ * Deterministic 0–100 quality score for a skill, used to rank search results: clear trigger description, substantive
+ * structured instructions, runnable examples, supporting resources and a clean security audit.
+ */
+export function skillQuality(description: string, body: string, audit: { status: 'clean' | 'review_needed'; hasScripts: boolean }, refCount: number): number {
+  let q = 0;
+  const d = description.trim();
+  if (d.length >= 60 && d.length <= 1024) q += 20;
+  else if (d.length > 0) q += 8;
+  if (/\buse (it )?(when|for|to)\b|\btrigger/i.test(d)) q += 10;
+  const b = body.trim();
+  if (b.length >= 800) q += 15;
+  if (b.length >= 2500) q += 5;
+  if ((b.match(/^#{1,3}\s/gm) ?? []).length >= 3) q += 10;
+  if (/```/.test(b)) q += 10;
+  if (refCount > 0) q += 10;
+  if (audit.status === 'clean') q += 15;
+  if (audit.hasScripts) q += 5;
+  return Math.min(100, q);
+}
+
 export function extractActionableRules(body: string, maxRules = 8): string[] {
   const lines = body.split(/\r?\n/);
   const rules: string[] = [];
@@ -162,8 +188,11 @@ export class SkillDiscoveryEngine {
       }
       for (const entry of entries) {
         if (entry.isDirectory()) {
-          if (SKIP_DIRS.has(entry.name)) continue;
-          walk(path.join(dir, entry.name), depth + 1);
+          const full = path.join(dir, entry.name);
+          // Skip DI's own checkout and build/output folders — but never a folder that is itself a skill
+          // (skills/design-intelligence/SKILL.md shares the repo's name).
+          if (SKIP_DIRS.has(entry.name) && !fs.existsSync(path.join(full, 'SKILL.md'))) continue;
+          walk(full, depth + 1);
         } else if (entry.isFile() && entry.name.toUpperCase() === 'SKILL.MD') {
           found.push(path.join(dir, entry.name));
         }
@@ -184,10 +213,12 @@ export class SkillDiscoveryEngine {
     const records: SkillRecord[] = [];
     const seenNames = new Set<string>();
     const defaultRoot = path.join(process.env.USERPROFILE || process.env.HOME || '', '.agents', 'skills');
-    const roots =
-      path.resolve(this.config.skillsDir) === path.resolve(defaultRoot)
-        ? [this.config.skillsDir, ...(this.config.extraSkillDirs ?? [])]
-        : [this.config.skillsDir];
+    // DI's own skill packs ship with the repo and come first, so they win name collisions with copies elsewhere.
+    const repoSkills = path.join(this.config.rootDir, 'skills');
+    const roots = [
+      ...(fs.existsSync(repoSkills) ? [repoSkills] : []),
+      ...(path.resolve(this.config.skillsDir) === path.resolve(defaultRoot) ? [this.config.skillsDir, ...(this.config.extraSkillDirs ?? [])] : [this.config.skillsDir]),
+    ];
 
     const skillFiles = roots.flatMap((r) => this.findSkillFilesRecursive(r));
 
@@ -217,6 +248,7 @@ export class SkillDiscoveryEngine {
           securityFindings: audit.findings.length > 0 ? audit.findings : undefined,
           hasScripts: audit.hasScripts,
           integrationStatus,
+          quality: skillQuality(description, fm.body, audit, inspectSupportingResources(skillDir).refCount),
         };
         records.push(record);
 

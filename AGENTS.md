@@ -4,7 +4,7 @@ Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepS
 
 ## Using DI as a tool
 
-DI is an autonomous design studio exposed as 22 tools. Connect it one of three ways:
+DI is an autonomous design studio exposed as 26 tools. Connect it one of three ways:
 
 | You are… | Connect via | Entry point |
 |---|---|---|
@@ -22,20 +22,37 @@ DI is an autonomous design studio exposed as 22 tools. Connect it one of three w
 2. **Write the words yourself when you can.** Pass `content` (`heroHeadline`, `heroSubhead`, `features[{title,body,icon}]`, `stats`, `steps`, `testimonial{quote,role}`, `faq`, `ctaHeading`, `ctaBody`, `records`). DI renders it inside a verified design system and audits it.
 3. **Explore before committing:** `di_analyze_brief` → `di_creative_directions` (three distinct concepts) → `di_design_project` with `concept`, `archetype`, `brand_color` or `mode`.
 4. **Parts, not the whole:** `di_color_palette`, `di_check_contrast`, `di_type_system`, `di_design_tokens`, `di_logo_concepts`.
-5. **Check any page:** `di_audit_design` (real browser, 3 breakpoints), `di_fix_design` (safe auto-fixes, writes `*.fixed.html`), `di_critique_design` (vision review, or screenshots for you to review).
-6. **Skills:** `di_search_skills` → `di_load_skill` → follow the instructions; `di_read_skill_resource` for references. Scripts need the owner's local approval.
-7. **Retrieve files:** `di_read_file` (text, or images as image content). Over HTTP, download from `/files/{taskId}/{path}`.
-8. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, note). DI learns their taste.
+5. **Motion and 3D:**
+   - In `di_design_project`, `motion` (auto/none/subtle/expressive) and `hero_visual` (auto/mockup/art/shader/3d) control the website. `motion_templates` picks the MP4s for the `motion` deliverable.
+   - Standalone tools:
+     - `di_motion_system`: CSS, runtime and markup hooks.
+     - `di_spring_easing`: spring → CSS `linear()`.
+     - `di_3d_scene`: a Three.js scene page, still and MP4 loop.
+     - `di_motion_video`: logo sting, kinetic type, product reel, stat counter or story → verified MP4.
+6. **Check any page:** `di_audit_design` (real browser, 3 breakpoints, plus accessibility, motion, performance and `slop-*` design checks), `di_fix_design` (safe auto-fixes, writes `*.fixed.html`), `di_critique_design` (vision review, or screenshots for you to review).
+7. **Skills:** `di_search_skills` → `di_load_skill` → follow the instructions; `di_read_skill_resource` for references. DI's own packs are `di-motion-design`, `di-web-3d` and `di-anti-slop-design`. Scripts need the owner's local approval.
+8. **Retrieve files:** `di_read_file` (text, or images as image content). Over HTTP, download from `/files/{taskId}/{path}`.
+9. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, note). DI learns their taste.
 
 **Always tell the user:** copy, metrics, testimonials and partner names DI generates are sample content to replace before publishing.
 
 ## Working on this repository
 
-- Stack: TypeScript (ESM, Node ≥ 22.12), zero runtime deps except the official `@anthropic-ai/sdk` and `openai` SDKs (loaded lazily). Headless Chromium/Edge via CDP for rendering — no Puppeteer/Playwright.
+- Stack: TypeScript (ESM, Node ≥ 22.12). Runtime deps:
+  - the official `@anthropic-ai/sdk` and `openai` SDKs (loaded lazily);
+  - `three` (MIT), tree-shaken into a cached classic bundle with `esbuild`.
+  - Rendering, PDF and MP4 run through headless Chromium/Edge over CDP plus WebCodecs. There's no Puppeteer, Playwright or ffmpeg.
 - Commands: `npm run lint` (tsc), `npm test` (node:test; browser tests auto-skip without Chromium), `npm run build`, `npm run mcp`, `npm run serve`, `npm run di -- <command>`.
 - Map:
-  - `src/design/` deterministic design science — `color/` (OKLCH, contrast solving, CVD), `typography/`, `layout/`, `tokens/` (DTCG + platform exporters), `brand/` (logos), `direction/` (brief → spec → archetype concepts), `components/` (base CSS), `compose/` (web, print, social, deck, email, motion, visuals, content).
-  - `src/render/` browser engine (`browser.ts`), rendered QA + remediation (`audit.ts`), exports (`export.ts`: PNG/JPEG/PDF/APNG/ICO).
+  - `src/design/` deterministic design science:
+    - `color/` (OKLCH, contrast solving, CVD), `typography/`, `layout/`, `tokens/` (DTCG + platform exporters), `brand/` (logos), `direction/` (brief → spec → archetype concepts), `components/` (base CSS).
+    - `motion/` (springs, per-archetype motion language + runtime).
+    - `three/` (WebGL shaders + contrast-scrim proof, Three.js scenes + bundle).
+    - `compose/` (web, print, social, deck, email, motion graphics, visuals, content).
+  - `src/render/`:
+    - browser engine (`browser.ts`);
+    - rendered QA + remediation (`audit.ts`, covering a11y, responsive, motion, performance and anti-slop);
+    - exports (`export.ts`: PNG/JPEG/PDF/APNG/ICO; `video.ts`: frame-exact MP4 via WebCodecs and an in-house muxer).
   - `src/pipeline/` autonomous project pipeline + review board.
   - `src/ai/` provider registry (35 providers), unified LLM client, creative brain, agent loop, privacy.
   - `src/core/` tool registry (**single source of truth** for every interface), schema validation, runtime/path security.
@@ -47,4 +64,10 @@ DI is an autonomous design studio exposed as 22 tools. Connect it one of three w
   - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
   - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
   - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
+  - Motion rules:
+    - Animate only `transform`, `opacity`, `filter` and `clip-path`.
+    - Content must stay visible without JS.
+    - `prefers-reduced-motion` gets a still state.
+    - Anything that moves for more than 5 s gets a pause control.
+    - Shader palettes stay convex mixes so the contrast scrim proof holds.
   - stdout is reserved for MCP protocol messages in `src/mcp.ts`; log to stderr.

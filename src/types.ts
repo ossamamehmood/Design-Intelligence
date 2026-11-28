@@ -228,6 +228,8 @@ export interface SkillRecord {
   securityStatus: 'clean' | 'review_needed';
   securityFindings?: string[];
   hasScripts?: boolean;
+  /** Deterministic 0–100 quality score (description, structure, examples, resources, security). */
+  quality?: number;
   integrationStatus: 'indexed' | 'active' | 'deprecated';
   lifecycleStatus?: CapabilityLifecycleStatus;
   sourceRepo?: string;

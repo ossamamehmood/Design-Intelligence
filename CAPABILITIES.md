@@ -1,4 +1,4 @@
-# Capability Matrix — DESIGN INTELLIGENCE 0.4
+# Capability Matrix — DESIGN INTELLIGENCE 0.5
 
 Status reflects what is implemented and covered by `npm test` on this machine (Node 26, Microsoft Edge headless). "Verified" means exercised end to end with rendered output inspected; it does not mean "better than every designer". No inflated metrics.
 
@@ -13,16 +13,20 @@ Status reflects what is implemented and covered by `npm test` on this machine (N
 | Landing, portfolio, product, dashboard, app screens, style guide | Verified | rendered at 390/820/1440 px; QA 98–100 on test briefs | Static HTML/CSS/JS (no framework app scaffolding); sample copy |
 | Brand guidelines PDF, business card PDF (bleed), A3 poster PDF, 16:9 deck PDF | Verified | PDFs + print-media previews | RGB PDFs; CMYK conversion/proofing at the printer |
 | Social set (7 platform sizes, PNG), HTML email | Verified | PNG exports; email QA 100 | Email tested in Chromium only (not Outlook/Gmail renderers) |
-| Motion title card → animated PNG + Lottie badge | Verified | APNG chunk-structure test | No MP4/WebM without ffmpeg/Remotion; APNG size grows with length |
+| Web motion language per archetype: springs → CSS `linear()`, scroll reveals, split text, count-ups, chart draw-on, magnetic CTAs, parallax, pausable marquee, View Transitions | Verified | spring physics matches analytic overshoot; compositor-only keyframes for all 13 archetypes × 4 intensities; rendered pages QA 99 | Scroll-driven parallax needs `animation-timeline` support (Chromium today; static elsewhere) |
+| Live WebGL shader backgrounds (7) with a computed contrast scrim | Verified | all 7 compile and draw; scrim bound checked against 16,000 sampled pixels incl. fade-in; QA re-derives it on the live page | Software-GPU machines render them slowly (they pause off-screen and in background tabs) |
+| Real-time Three.js scenes (orb, knot, particles, globe, device, shapes), tree-shaken bundle ~140 KB gzip, lazy-loaded | Verified | stills + MP4 loops rendered and inspected (dark + light) | Scenes are art-directed presets, not arbitrary 3D modelling; no GLTF product models yet |
+| Motion graphics → verified H.264 MP4 + poster (logo sting, kinetic type, product reel, stat counter, 9:16 story), loaders, Lottie badge | Verified | frame-exact export test (30/30 frames, playback verified); 5 templates rendered | Silent (no audio track); needs a Chromium-based browser with WebCodecs H.264 |
 | Generative art sets (SVG + PNG) | Verified | rendered sets | Abstract/geometric only; no photography or figurative illustration |
-| Rendered QA: computed contrast, 2.5.8 targets, names, structure, focus, reduced motion, overflow, errors | Verified | defect fixture catches every planted issue | Automated checks don't replace usability testing or screen-reader sessions |
+| Rendered QA: computed contrast, 2.5.8 targets, names, structure, focus, pause controls (2.2.2), reduced motion, overflow, errors | Verified | defect fixture catches every planted issue; live-shader page without pause control is flagged | Automated checks don't replace usability testing or screen-reader sessions |
+| Motion, performance and visual anti-slop audit (layout-thrashing animation, `transition: all`, LCP, CLS, long tasks, gzip weight vs budget, gradient/glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm) | Verified | probes run on every audited page; DI pages pass | Lab metrics from a local file, not field data; TBT on a software GPU is reported as indicative only |
 | Auto-remediation (contrast, targets, grid blowout, overflow, focus, motion, lang/viewport/alt) | Verified | remediation test improves score | Can't invent alt text or fix heading semantics; those are reported for a human |
 | AI vision critique with QA-guarded patches | Implemented | adapter tests with mocks | Needs a vision-capable model and key; not exercised against a live model in CI |
 | LLM creative brain (spec, art direction, copy) | Implemented | protocol tests (OpenAI + Anthropic wire formats) | Not exercised against live providers here (no keys on this machine) — run `di llm test` |
 | Agent loop for any provider (35 built in + custom) | Verified (mocked) | OpenAI- and Anthropic-protocol agent tests incl. reasoning replay | Small local models may need simpler goals |
 | MCP server (stdio + Streamable HTTP; 2026-07-28 + legacy) | Verified | in-process, stdio and HTTP probes; SSE progress | No `subscriptions/listen` (tools are static); no OAuth server (token URL or Bearer) |
-| REST + OpenAPI 3.1 (21 operations) | Verified | HTTP probe | — |
-| Skill runtime (search, load, resources, approval-gated scripts) | Verified | real library: 1,730 skills; 186 native, 1,424 instructional, 90 scripted, 30 external | Python/bash skills need those runtimes installed (Python not installed here) |
+| REST + OpenAPI 3.1 (25 operations) | Verified | HTTP probe | — |
+| Skill runtime (search, load, resources, approval-gated scripts) + DI's own packs (motion, web 3D, anti-slop) + deterministic quality ranking | Verified | real library: 1,730 skills; 186 native, 1,424 instructional, 90 scripted, 30 external | Python/bash skills need those runtimes installed (Python not installed here) |
 | Feedback learning | Implemented | preference weights + brain entries | Needs real ratings to matter |
 | Figma portfolio ingestion | Partial (from 0.2) | mocked tests | Team listing needs a token with `projects:read` |
 | A2A protocol | Not implemented | — | Spec moved to v1.0; MCP/HTTP cover execution |

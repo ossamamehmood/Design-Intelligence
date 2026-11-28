@@ -53,18 +53,19 @@ const RECORDS: Record<string, { label: string; items: string[] }> = {
   care: { label: 'Appointment', items: ['Initial consultation', 'Follow-up review', 'Care plan update', 'Lab results', 'Therapy session', 'Annual check-in'] },
   learning: { label: 'Course', items: ['Data foundations', 'Visual design basics', 'Writing for the web', 'Intro to statistics', 'Product discovery', 'Public speaking'] },
   retail: { label: 'Order', items: ['#10482 · 3 items', '#10481 · 1 item', '#10480 · 2 items', '#10479 · 5 items', '#10478 · 1 item', '#10477 · 2 items'] },
+  publishing: { label: 'Story', items: ['The bread issue · Feature', 'Winter pantry · Guide', 'Makers of Oaxaca · Essay', 'Sunday letter #212', 'Knife care · How-to', 'Spring print edition'] },
   hospitality: { label: 'Booking', items: ['Table for 4 · 19:30', 'Table for 2 · 20:00', 'Private room · 18:00', 'Table for 6 · 21:00', 'Table for 2 · 19:00', 'Tasting menu · 20:30'] },
   energy: { label: 'Session', items: ['Tempo run · 8 km', 'Strength block A', 'Recovery ride', 'Intervals 6×400 m', 'Mobility flow', 'Long run · 18 km'] },
   general: { label: 'Item', items: ['Q3 planning', 'Customer onboarding', 'Vendor review', 'Support backlog', 'Website refresh', 'Annual report'] },
 };
 
-type Group = 'tech' | 'finance' | 'care' | 'learning' | 'retail' | 'hospitality' | 'spaces' | 'civic' | 'creative' | 'energy' | 'general';
+type Group = 'tech' | 'finance' | 'care' | 'learning' | 'retail' | 'hospitality' | 'spaces' | 'civic' | 'creative' | 'publishing' | 'energy' | 'general';
 
 const GROUP_OF: Record<string, Group> = {
   saas: 'tech', ai: 'tech', devtools: 'tech', web3: 'tech', logistics: 'tech', fintech: 'finance', legal: 'finance', health: 'care', wellness: 'care',
   kids: 'care', education: 'learning', ecommerce: 'retail', fashion: 'retail', beauty: 'retail', food: 'hospitality', hospitality: 'hospitality',
   travel: 'hospitality', 'real-estate': 'spaces', architecture: 'spaces', nonprofit: 'civic', government: 'civic', sustainability: 'civic',
-  agency: 'creative', media: 'creative', music: 'creative', sport: 'energy', gaming: 'energy', events: 'energy', automotive: 'energy',
+  agency: 'creative', media: 'publishing', music: 'creative', sport: 'energy', gaming: 'energy', events: 'energy', automotive: 'energy',
 };
 
 interface Bank {
@@ -366,6 +367,44 @@ const BANKS: Record<Group, Bank> = {
     primaryCta: 'Get involved',
     nav: ['Services', 'Get involved', 'Impact', 'Contact'],
   },
+  publishing: {
+    headlines: {
+      precise: ['Reporting worth your full attention.', 'Fewer stories, told properly.'],
+      warm: ['Stories worth slowing down for.', 'Read slowly. Live well.'],
+      bold: ['Read the issue everyone talks about.', 'Stories with nerve.'],
+      refined: ['Considered stories, beautifully told.', 'An edition worth keeping.'],
+    },
+    value: 'An independent publication with long-form stories, practical guides and photo essays, edited by people who care about the craft.',
+    features: [
+      { title: 'Long-form features', body: 'Reported stories that take the time to get the details right.', icon: 'layers' },
+      { title: 'Practical guides', body: 'Recipes, techniques and how-tos you will actually use, tested before we print them.', icon: 'compass' },
+      { title: 'Photo essays', body: 'Original photography that shows the people and places behind each story.', icon: 'star' },
+      { title: 'Weekly letter', body: 'One thoughtful email every Sunday: the best of the issue and what we are reading.', icon: 'bell' },
+      { title: 'Print edition', body: 'A quarterly print issue on uncoated paper, designed to be kept and shared.', icon: 'grid' },
+      { title: 'Reader community', body: 'Events, swaps and conversations with the writers and makers we feature.', icon: 'users' },
+    ],
+    stats: [{ value: '48', label: 'issues published' }, { value: '120k', label: 'readers each month' }, { value: '4.8/5', label: 'average reader rating' }],
+    steps: [
+      { title: 'Subscribe', body: 'Choose the weekly letter, the print edition or both.' },
+      { title: 'Read', body: 'New features every week, with the full archive open to members.' },
+      { title: 'Join in', body: 'Send recipes and story tips, and meet the writers at reader events.' },
+    ],
+    faq: [
+      { q: 'How often do you publish?', a: 'New stories every week online, a letter every Sunday and a print issue each quarter.' },
+      { q: 'Can I read without subscribing?', a: 'Yes — a selection of stories is free each month; members read everything.' },
+      { q: 'Do you ship the print edition internationally?', a: 'Yes, to most countries, with tracked delivery.' },
+      { q: 'Do you accept contributions?', a: 'We welcome pitches from writers and photographers — see our contributor guide.' },
+    ],
+    quote: { quote: 'The one email I actually wait for each week — and the print issue never leaves my kitchen table.', role: 'Reader since the first issue' },
+    tiers: [
+      { name: 'Letter', price: 'Free', description: 'The Sunday email and selected stories.', features: ['Weekly letter', 'Five free stories a month', 'Reader events'] },
+      { name: 'Member', price: '$6', description: 'Every story, every week.', features: ['Full archive', 'Member-only guides', 'Ad-free reading', 'Early event tickets'] },
+      { name: 'Print + Member', price: '$18', description: 'The quarterly issue, delivered.', features: ['Everything in Member', 'Four print issues a year', 'Free shipping', 'Gift a friend one issue'] },
+    ],
+    cta: ['Get the next issue', 'Join readers who make time for good stories — the Sunday letter is free.'],
+    primaryCta: 'Subscribe',
+    nav: ['Stories', 'Guides', 'Print', 'About'],
+  },
   creative: {
     headlines: {
       precise: ['Strategy, identity and digital — built together.', 'Brands that know what they stand for.'],
@@ -509,7 +548,7 @@ export function generateContent(spec: DesignSpec, archetype: Archetype): PageCon
   const tiers: PricingTier[] = (bank.tiers ?? []).map((t, i) => ({
     ...t,
     period: /^\$\d/.test(t.price) && t.price !== '$0' ? (group === 'care' && i === 0 ? '/ session' : '/ month') : '',
-    cta: t.price === 'Custom' ? 'Talk to sales' : t.price === '$0' ? 'Start free' : 'Choose plan',
+    cta: t.price === 'Custom' ? 'Talk to sales' : t.price === '$0' || /^free$/i.test(t.price) ? (group === 'publishing' ? 'Sign up free' : 'Start free') : group === 'publishing' ? 'Subscribe' : 'Choose plan',
     highlighted: i === 1,
   }));
 
@@ -538,17 +577,17 @@ export function generateContent(spec: DesignSpec, archetype: Archetype): PageCon
     heroHeadline: headline,
     heroSubhead: subhead,
     primaryCta: bank.primaryCta,
-    secondaryCta: group === 'tech' || group === 'finance' ? 'See how it works' : group === 'creative' || group === 'spaces' ? 'View work' : 'Learn more',
-    proofLabel: group === 'retail' || group === 'hospitality' ? 'As featured by' : 'Trusted by teams at',
+    secondaryCta: group === 'tech' || group === 'finance' ? 'See how it works' : group === 'creative' || group === 'spaces' ? 'View work' : group === 'publishing' ? 'Read a free story' : 'Learn more',
+    proofLabel: group === 'retail' || group === 'hospitality' ? 'As featured by' : group === 'publishing' ? 'As recommended by' : 'Trusted by teams at',
     logos: [...LOGO_NAMES].sort(() => rand() - 0.5).slice(0, 6),
-    featuresHeading: group === 'creative' ? 'What we do' : group === 'hospitality' ? 'Why guests come back' : 'Everything you need, nothing you don’t',
+    featuresHeading: group === 'creative' ? 'What we do' : group === 'hospitality' ? 'Why guests come back' : group === 'publishing' ? 'Inside every issue' : 'Everything you need, nothing you don’t',
     featuresIntro: bank.value,
     features: bank.features,
     stats: bank.stats,
     stepsHeading: 'How it works',
     steps: bank.steps,
     testimonial: { quote: bank.quote.quote, name: bank.quote.role.split(',')[0], role: bank.quote.role },
-    pricingHeading: group === 'care' ? 'Simple, transparent pricing' : 'Plans that grow with you',
+    pricingHeading: group === 'care' ? 'Simple, transparent pricing' : group === 'publishing' ? 'Choose how you read' : 'Plans that grow with you',
     pricing: tiers,
     faqHeading: 'Questions, answered',
     faq: bank.faq,

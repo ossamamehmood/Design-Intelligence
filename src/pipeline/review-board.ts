@@ -36,7 +36,12 @@ export function renderReviewBoard(b: DesignSystemBundle, conceptSystems: DesignS
     .map((d) => {
       const img = d.previews.find((p) => /desktop\.png$/.test(p)) ?? d.previews[0];
       const link = d.files.find((f) => /\.(html|pdf)$/.test(f)) ?? d.files[0];
-      return `<figure class="shot"><a href="${esc(link)}"><img src="${esc(img)}" alt="${esc(d.title)} preview" width="1440" height="900" loading="lazy"></a><figcaption><strong>${esc(d.title)}</strong>${d.qa ? ` <span class="badge ${d.qa.passed ? 'badge-success' : 'badge-warning'}">QA ${d.qa.finalScore}</span>` : ''}</figcaption></figure>`;
+      const mp4 = d.files.find((f) => /\.mp4$/.test(f));
+      // Videos never autoplay on the board: poster frame + native controls (user-initiated motion).
+      const media = mp4
+        ? `<video src="${esc(mp4)}" poster="${esc(img)}" controls muted loop playsinline preload="none" aria-label="${esc(d.title)}"></video>`
+        : `<a href="${esc(link)}"><img src="${esc(img)}" alt="${esc(d.title)} preview" width="1440" height="900" loading="lazy"></a>`;
+      return `<figure class="shot">${media}<figcaption><strong>${esc(d.title)}</strong>${d.qa ? ` <span class="badge ${d.qa.passed ? 'badge-success' : 'badge-warning'}">QA ${d.qa.finalScore}</span>` : ''}</figcaption></figure>`;
     })
     .join('\n');
 
@@ -64,6 +69,7 @@ export function renderReviewBoard(b: DesignSystemBundle, conceptSystems: DesignS
 .shot{margin:0;display:grid;gap:var(--space-3)}
 .shot a{display:block;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-border-subtle);aspect-ratio:16/10;background:var(--color-surface-sunken)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot video{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:var(--radius-lg);border:1px solid var(--color-border-subtle);background:var(--color-surface-sunken)}
 .files{columns:2 22rem;column-gap:var(--space-9)}
 .files > li{break-inside:avoid;margin-bottom:var(--space-6)}
 .files ul{margin:var(--space-2) 0;padding-inline-start:1.1rem;font-size:var(--text-sm)}

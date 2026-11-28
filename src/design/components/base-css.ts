@@ -135,24 +135,13 @@ td.num,th.num{text-align:end}
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero > .container{position:relative;z-index:1}
 
-/* Motion */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity var(--duration-slow) var(--ease-enter),transform var(--duration-slow) var(--ease-enter)}
-.reveal.is-visible{opacity:1;transform:none}
-html:not(.js) .reveal{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}.reveal{opacity:1;transform:none}}
+/* Motion: entrance choreography lives in the motion language (motion.css); this is the global safety net. */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
 
 /* Print */
 @media print{.site-header,.skip-link,.nav-actions{display:none}body{background:#fff;color:#000}.section{padding-block:1.5rem;break-inside:avoid}a{color:inherit}}
 `;
 }
 
-/** Progressive-enhancement runtime: reveal-on-scroll + theme toggle. ~1KB, no dependencies. */
-export const BASE_RUNTIME_JS = `(function(){
-  var d=document.documentElement;d.classList.add('js');
-  var els=[].slice.call(document.querySelectorAll('.reveal'));
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-visible')});}
-  else{var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});els.forEach(function(e){io.observe(e)});}
-  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){btn.addEventListener('click',function(){var cur=d.getAttribute('data-theme')||btn.getAttribute('data-default-theme')||'light';var next=cur==='dark'?'light':'dark';d.setAttribute('data-theme',next);btn.setAttribute('aria-pressed',String(next==='dark'));});});
-})();
-`;
+// The page runtime (reveals, split text, count-up, chart draw, pointer physics, marquee, theme toggle)
+// lives in design/motion/motion-system.ts as MOTION_RUNTIME_JS.

@@ -209,6 +209,33 @@ export class BrowserPage {
     await loaded;
     await this.evaluate('document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true', true, 8000).catch(() => undefined);
     await sleep(settleMs);
+    await this.waitForPending();
+  }
+
+  /** Waits until WebGL/3D runtimes have drawn their first frame (window.__diPending drains). */
+  async waitForPending(timeoutMs = 8000): Promise<void> {
+    await this.evaluate(
+      `new Promise(function(res){var t0=performance.now();(function c(){var p=window.__diPending;if(!p||p.size===0||performance.now()-t0>${timeoutMs})return res(true);setTimeout(c,60)})()})`,
+      true,
+      timeoutMs + 2000
+    ).catch(() => undefined);
+  }
+
+  /**
+   * Waits until the page is visually at rest: WebGL first frames drawn (window.__diPending drained) and every
+   * finite CSS/Web Animation finished. Infinite loops (marquees) and scroll/view-timeline animations are ignored.
+   */
+  async settle(timeoutMs = 4000): Promise<void> {
+    await this.evaluate(
+      `new Promise(function(res){var t0=performance.now();(function c(){var p=window.__diPending;var pend=!!(p&&p.size>0);var busy=false;try{busy=document.getAnimations().some(function(a){if(a.playState!=='running')return false;var tl=a.timeline;if(tl&&typeof DocumentTimeline!=='undefined'&&!(tl instanceof DocumentTimeline))return false;var t=a.effect&&a.effect.getTiming?a.effect.getTiming():{};return t.iterations!==Infinity})}catch(e){}if((!pend&&!busy)||performance.now()-t0>${timeoutMs})return res(true);setTimeout(c,80)})()})`,
+      true,
+      timeoutMs + 2000
+    ).catch(() => undefined);
+  }
+
+  /** Raw CDP passthrough for advanced callers (focus emulation, bring-to-front, etc.). */
+  async send<T = unknown>(method: string, params: Record<string, unknown> = {}, timeoutMs?: number): Promise<T> {
+    return this.cdp.send<T>(method, params, timeoutMs);
   }
 
   async evaluate<T = unknown>(expression: string, awaitPromise = false, timeoutMs = 30000): Promise<T> {
@@ -238,7 +265,9 @@ export class BrowserPage {
         const height = Math.min(Math.max(h, original.height), opts.maxHeight ?? 12000);
         if (height !== original.height) {
           await this.setViewport({ ...original, height });
-          await sleep(450);
+          // Growing the viewport fires reveal-on-scroll observers: let entrances finish so captures show the final design.
+          await sleep(300);
+          await this.settle(6000);
         }
       }
       const shot = await this.cdp.send<{ data: string }>(

@@ -20,6 +20,19 @@ import { GLOBAL_BRAND_SYSTEMS } from '../research/brand-systems.js';
 import { searchKnowledge } from '../knowledge/search.js';
 import { recordFeedback } from '../knowledge/preferences.js';
 import { runDesignProject } from '../pipeline/project.js';
+import type { ProjectRequest } from '../pipeline/types.js';
+import { motionCss, motionProfileFor, MOTION_RUNTIME_JS, type MotionIntensity } from '../design/motion/motion-system.js';
+import { springEasing, springPreset, SPRING_PRESETS, type SpringParams } from '../design/motion/springs.js';
+import { SCENE_CSS, SCENE_PRESETS, ensureThreeBundle, sceneMarkup, sceneScriptJs, type SceneId } from '../design/three/scenes.js';
+import { MOTION_TEMPLATES, renderMotionTemplate, type MotionTemplate } from '../design/compose/motion-graphics.js';
+import { generateContent, mergeContent, type PageContent } from '../design/compose/content.js';
+import { buildBrandAssets } from '../design/compose/print.js';
+import { baseCss } from '../design/components/base-css.js';
+import { MOTION_TOGGLE, esc, planHeroVisual, scenePalette } from '../design/compose/web.js';
+import { exportMp4 } from '../render/video.js';
+import type { CreativeConcept } from '../design/direction/concepts.js';
+import type { DesignSpec } from '../design/direction/brief.js';
+import type { DesignSystemBundle } from '../design/system.js';
 import { auditDesign, buildRemediation, applyRemediationToHtml } from '../render/audit.js';
 import { exportApng, exportPdf, exportPngs, captureForReview } from '../render/export.js';
 import { browserAvailable } from '../render/browser.js';
@@ -63,6 +76,28 @@ function relOut(rt: DIRuntime, p: string): string {
 
 const deliverableEnum = ALL_DELIVERABLES as string[];
 const archetypeEnum = ARCHETYPES.map((a) => a.id);
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+
+/** Brief/brand inputs shared by the motion + 3D tools → a full, verified design system. */
+function systemFromInput(input: Record<string, unknown>): { spec: DesignSpec; concept: CreativeConcept; bundle: DesignSystemBundle } {
+  const name = typeof input.brand_name === 'string' && input.brand_name.trim() ? input.brand_name.trim() : undefined;
+  const brief = typeof input.brief === 'string' && input.brief.trim() ? input.brief : `${name ?? 'Studio'} brand`;
+  const spec = analyzeBrief(brief, { ...(name ? { brandName: name } : {}), ...(input.brand_color ? { colorHints: { hexes: [String(input.brand_color)], words: [] } } : {}) });
+  const first = generateConcepts(spec)[0];
+  const arche = input.archetype ? getArchetype(String(input.archetype)) : undefined;
+  const concept: CreativeConcept = arche ? { ...first, archetype: arche, archetypeId: arche.id, title: arche.name, fontPairingId: arche.fontPairings[0] } : first;
+  if (input.mode === 'light' || input.mode === 'dark') concept.mode = input.mode;
+  const bundle = buildDesignSystem(spec.brandName, concept, { motion: (input.intensity as MotionIntensity | 'auto' | undefined) ?? 'auto' });
+  return { spec, concept, bundle };
+}
+
+const brandInputs: Record<string, JsonSchema> = {
+  brief: { type: 'string', maxLength: 4000, description: 'Optional brief; drives brand name, industry, palette and direction.' },
+  brand_name: { type: 'string', maxLength: 60 },
+  brand_color: { type: 'string', pattern: HEX, description: 'Primary brand color; the palette is built around it.' },
+  archetype: { type: 'string', enum: archetypeEnum, description: 'Force a creative direction archetype.' },
+  mode: { type: 'string', enum: ['light', 'dark'] },
+};
 
 export const TOOLS: DITool[] = [
   {
@@ -81,6 +116,9 @@ export const TOOLS: DITool[] = [
         archetype: { type: 'string', enum: archetypeEnum, description: 'Force a creative direction archetype.' },
         brand_color: { type: 'string', pattern: HEX, description: 'Primary brand color as hex; the whole system is built around it.' },
         mode: { type: 'string', enum: ['light', 'dark'] },
+        motion: { type: 'string', enum: ['auto', 'none', 'subtle', 'expressive'], default: 'auto', description: 'Motion intensity for web pages. auto = per-archetype choreography (springs, scroll reveals, split-text, count-ups, chart draw-on, magnetic CTAs, marquee); none = static.' },
+        hero_visual: { type: 'string', enum: ['auto', 'mockup', 'art', 'shader', '3d'], default: 'auto', description: 'Hero visual: product UI mockup, generative art, live WebGL shader, or real-time Three.js 3D scene (orb, glass knot, particles, globe, device, shapes). auto also honours "3D/WebGL/shader" in the brief.' },
+        motion_templates: { type: 'array', items: { type: 'string', enum: ['logo-sting', 'kinetic-type', 'product-reel', 'stat-counter', 'social-story'] }, description: 'Which motion-graphics videos (verified H.264 MP4) to export when the motion deliverable is included. Default: all five.' },
         content: { type: 'object', description: 'Optional copy written by you: any of heroHeadline, heroSubhead, heroEyebrow, primaryCta, secondaryCta, tagline, features[{title,body,icon}], stats[{value,label}], steps[{title,body}], testimonial{quote,role}, faq[{q,a}], ctaHeading, ctaBody, navLinks[], records{label,items[6]}.' },
         use_llm: { type: 'boolean', default: true, description: 'Use the LLM configured in DI (DI_LLM_PROVIDER) for strategy/copy, if any.' },
         critique: { type: 'boolean', default: false, description: 'Send screenshots to DI\'s configured vision LLM for an art-direction critique; patches are kept only if QA does not regress.' },
@@ -102,6 +140,9 @@ export const TOOLS: DITool[] = [
         brain,
         critique: Boolean(input.critique),
         content: input.content as Record<string, unknown> | undefined,
+        motion: input.motion as ProjectRequest['motion'],
+        heroVisual: input.hero_visual as ProjectRequest['heroVisual'],
+        motionTemplates: input.motion_templates as ProjectRequest['motionTemplates'],
         includePrivateContext: !ctx.caller.remote && exposePrivateToAgents(),
         onProgress: ctx.progress,
       });
@@ -310,6 +351,215 @@ export const TOOLS: DITool[] = [
     },
   },
   {
+    name: 'di_motion_system',
+    title: 'Motion language for a brand',
+    category: 'design',
+    description:
+      "Get a brand's complete web motion language: per-archetype choreography (reveal style, stagger, split-text headlines, hover physics, magnetic CTAs, parallax, count-ups, chart draw-on, marquee, View Transitions) with physically based springs compiled to CSS linear(). Returns the profile, ready-to-use CSS, the ~6 KB dependency-free runtime and the markup hooks. Compositor-only, reduced-motion safe, with WCAG 2.2.2 pause controls.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        archetype: { type: 'string', enum: archetypeEnum, description: 'Creative direction; derived from the brief when omitted.' },
+        brief: { type: 'string', maxLength: 4000 },
+        intensity: { type: 'string', enum: ['auto', 'none', 'subtle', 'expressive'], default: 'auto' },
+        include_runtime: { type: 'boolean', default: true, description: 'Include the runtime JavaScript in the response.' },
+      },
+      additionalProperties: false,
+    },
+    annotations: RO,
+    handler: async (input) => {
+      const archetypeId = input.archetype ? String(input.archetype) : input.brief ? generateConcepts(analyzeBrief(String(input.brief)))[0].archetypeId : 'swiss-precision';
+      const arche = getArchetype(archetypeId);
+      const profile = motionProfileFor(archetypeId, (input.intensity as MotionIntensity | 'auto' | undefined) ?? 'auto');
+      const spring = (n: string) => ({ preset: n, ...(({ easing, durationMs, overshootPct, fallback }) => ({ easing, durationMs, overshootPct, fallback }))(springPreset(n)) });
+      return {
+        summary: `${arche?.name ?? archetypeId} motion (${profile.intensity}): ${profile.reveal} reveals, ${profile.mediaReveal} media, ${profile.textReveal} text, ${profile.hover} hover, ${profile.durationMs} ms / ${profile.staggerMs} ms stagger, springs ${profile.pressSpring}/${profile.popSpring}${profile.magnetic ? ', magnetic CTAs' : ''}${profile.parallax ? ', parallax' : ''}${profile.marquee ? ', marquee' : ''}.`,
+        data: {
+          archetype: archetypeId,
+          profile,
+          springs: { press: spring(profile.pressSpring), pop: spring(profile.popSpring) },
+          css: motionCss(profile),
+          runtimeJs: input.include_runtime === false ? undefined : MOTION_RUNTIME_JS,
+          markup: {
+            reveal: '<section class="reveal">…</section> (add data-media on images/figures); siblings stagger automatically',
+            splitText: '<h1 data-split="words|lines">Headline</h1> — one clean screen-reader copy is kept',
+            countUp: '<dd class="count-up" data-count>2,846</dd> — final value stays in the DOM',
+            chartDraw: '<div data-draw><svg>…<path data-draw-path d="…"/></svg></div>',
+            magnetic: '<a class="btn btn-primary" data-magnetic href="#">…</a>',
+            hover: 'data-hover="lift" | data-hover="tilt" | data-spotlight on cards',
+            parallax: '<div data-parallax style="--parallax:24px">…</div> (scroll-driven, CSS only)',
+            marquee: '<div class="marquee"><div class="marquee-mask"><ul class="marquee-track">items + aria-hidden duplicates</ul></div><button class="marquee-toggle" data-marquee-toggle aria-pressed="false" aria-label="Pause scrolling logos">…</button></div>',
+            pauseControl: MOTION_TOGGLE,
+            html: '<html data-motion-reveal="fade-up" data-motion-media="clip-up"> sets the reveal styles; load the runtime with <script src="app.js" defer>',
+          },
+          requires: 'DI token variables (--space-*, --color-*, --duration-fast, --ease-standard, --touch-target, --gutter): use di_design_tokens or define them.',
+        },
+      };
+    },
+  },
+  {
+    name: 'di_spring_easing',
+    title: 'Spring physics → CSS easing',
+    category: 'design',
+    description: 'Solve a damped spring analytically and compile it to a CSS linear() easing with its true settling duration, overshoot and a cubic-bezier fallback. Use a preset (gentle, smooth, snappy, bouncy, wobbly, heavy) or stiffness/damping/mass/velocity.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        preset: { type: 'string', enum: Object.keys(SPRING_PRESETS) },
+        stiffness: { type: 'number', minimum: 1, maximum: 2000 },
+        damping: { type: 'number', minimum: 0.5, maximum: 300 },
+        mass: { type: 'number', minimum: 0.05, maximum: 50, default: 1 },
+        velocity: { type: 'number', minimum: -50, maximum: 50, default: 0 },
+      },
+      additionalProperties: false,
+    },
+    annotations: RO,
+    handler: async (input) => {
+      const preset = input.preset ? SPRING_PRESETS[String(input.preset)] : undefined;
+      if (!preset && (typeof input.stiffness !== 'number' || typeof input.damping !== 'number')) throw new Error('Give a preset, or both stiffness and damping.');
+      const params: SpringParams = preset ? { stiffness: preset.stiffness, damping: preset.damping, mass: preset.mass, velocity: preset.velocity } : { stiffness: Number(input.stiffness), damping: Number(input.damping), mass: Number(input.mass ?? 1), velocity: Number(input.velocity ?? 0) };
+      const e = springEasing(params);
+      const zeta = params.damping / (2 * Math.sqrt(params.stiffness * (params.mass ?? 1)));
+      return {
+        summary: `${input.preset ?? 'Custom'} spring: settles in ${e.durationMs} ms, ${e.overshootPct}% overshoot (damping ratio ${zeta.toFixed(2)}${zeta < 1 ? ', under-damped' : zeta === 1 ? ', critical' : ', over-damped'}).`,
+        data: {
+          params,
+          dampingRatio: Number(zeta.toFixed(3)),
+          easing: e.easing,
+          durationMs: e.durationMs,
+          overshootPct: e.overshootPct,
+          fallback: e.fallback,
+          css: `transition: transform ${e.durationMs}ms ${e.easing};\n@supports not (transition-timing-function: linear(0, 1)) { transition-timing-function: ${e.fallback}; }`,
+          presets: Object.entries(SPRING_PRESETS).map(([name, v]) => ({ name, label: v.label })),
+        },
+      };
+    },
+  },
+  {
+    name: 'di_3d_scene',
+    title: 'Real-time 3D scene for the web',
+    category: 'design',
+    description:
+      'Build an art-directed Three.js scene in the brand palette — orb (iridescent), knot (glass), particles, globe (network arcs), device (phone with live brand UI) or shapes — as a standalone, offline-ready web page with the tree-shaken three.js bundle, lazy loading, DPR caps, off-screen pausing, a WCAG 2.2.2 pause control and a reduced-motion still frame. Renders a PNG still and, optionally, a verified MP4 loop. Returns an embed snippet for any site.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        scene: { type: 'string', enum: ['auto', ...SCENE_PRESETS.map((s) => s.id)], default: 'auto', description: 'auto picks the scene from the brand direction and industry.' },
+        ...brandInputs,
+        video: { type: 'boolean', default: false, description: 'Also export a looping H.264 MP4 (1280×720).' },
+        duration_ms: { type: 'integer', minimum: 1000, maximum: 20000, default: 6000 },
+      },
+      additionalProperties: false,
+    },
+    annotations: WRITES,
+    handler: async (input, ctx) => {
+      const { spec, bundle } = systemFromInput(input);
+      const scene = (input.scene && input.scene !== 'auto' ? String(input.scene) : planHeroVisual(bundle, spec.industry, '3d').scene ?? 'orb') as SceneId;
+      const dir = path.join(ctx.rt.config.outputDir, `scene-${slugify(spec.brandName)}-${scene}-${Date.now().toString(36)}`);
+      const assets = path.join(dir, 'assets');
+      fs.mkdirSync(path.join(assets, 'vendor'), { recursive: true });
+      ctx.progress?.('Bundling three.js');
+      fs.copyFileSync(await ensureThreeBundle(ctx.rt.config.rootDir), path.join(assets, 'vendor', 'three-di.min.js'));
+      const label = `${spec.brandName} — ${SCENE_PRESETS.find((s) => s.id === scene)?.name ?? scene}`;
+      fs.writeFileSync(path.join(assets, 'tokens.css'), systemVariablesCss(bundle));
+      fs.writeFileSync(path.join(assets, 'styles.css'), [baseCss(bundle), motionCss(bundle.motion), SCENE_CSS].join('\n'));
+      fs.writeFileSync(path.join(assets, 'app.js'), MOTION_RUNTIME_JS);
+      const s0 = generateContent(spec, bundle.archetype).stats[0];
+      fs.writeFileSync(path.join(assets, 'scene3d.js'), sceneScriptJs(scene, scenePalette(bundle), { brand: spec.brandName, kpiLabel: s0?.label ?? 'This month', kpiValue: s0?.value ?? '', rows: ['Overview', 'Activity', 'Reports'] }));
+      const html = path.join(dir, 'scene.html');
+      fs.writeFileSync(
+        html,
+        `<!DOCTYPE html>\n<html lang="en" data-motion="${bundle.motion.intensity}">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(label)}</title>\n<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/styles.css">\n<style>html,body{height:100%}body{margin:0;background:var(--color-canvas)}.scene-stage{position:relative;min-height:100vh}.scene-full{position:absolute;inset:0}</style></head>\n<body><main class="scene-stage"><h1 class="sr-only">${esc(label)}</h1>${sceneMarkup({ vendorSrc: 'assets/vendor/three-di.min.js', label, className: 'scene-full' })}${MOTION_TOGGLE}</main>\n<script src="assets/app.js" defer></script><script src="assets/scene3d.js" defer></script></body></html>\n`
+      );
+      const files = [html, path.join(assets, 'scene3d.js'), path.join(assets, 'vendor', 'three-di.min.js')];
+      const images: Array<{ path: string; caption: string }> = [];
+      let video: Awaited<ReturnType<typeof exportMp4>> | undefined;
+      if (browserAvailable()) {
+        ctx.progress?.('Rendering still');
+        const still = path.join(dir, 'scene.png');
+        await exportPngs([{ source: html, out: still, width: 1600, height: 1000 }]);
+        files.push(still);
+        images.push({ path: still, caption: label });
+        if (input.video) {
+          ctx.progress?.('Encoding MP4 loop');
+          let last = 0;
+          video = await exportMp4(html, path.join(dir, 'scene.mp4'), { width: 1280, height: 720, durationMs: Number(input.duration_ms ?? 6000), onProgress: (d, t) => { if (d - last >= 30 || d === t) { last = d; ctx.progress?.(`Frame ${d}/${t}`); } } });
+          files.push(video.path);
+        }
+      }
+      return {
+        summary: `${label} (${bundle.mode}, accent ${bundle.theme.accent}) → ${relOut(ctx.rt, dir)}/scene.html${video ? `, MP4 ${(video.bytes / 1024 / 1024).toFixed(1)} MB${video.verified.playable ? ' (verified)' : ''}` : ''}.`,
+        data: {
+          dir: relOut(ctx.rt, dir),
+          scene,
+          files: files.map((f) => relOut(ctx.rt, f)),
+          video: video ? { file: relOut(ctx.rt, video.path), seconds: video.frames / video.fps, verified: video.verified } : undefined,
+          embed: {
+            html: sceneMarkup({ vendorSrc: 'assets/vendor/three-di.min.js', label, className: 'hero-scene' }),
+            scripts: '<script src="assets/app.js" defer></script><script src="assets/scene3d.js" defer></script>',
+            css: `${SCENE_CSS}\n.hero-scene{aspect-ratio:1/1}`,
+            notes: 'Copy assets/vendor/three-di.min.js, assets/scene3d.js and assets/app.js. Size the host with CSS. Keep a pause control (data-motion-toggle) while the scene is on screen (WCAG 2.2.2). The canvas is decorative (aria-hidden).',
+          },
+        },
+        images,
+        files,
+      };
+    },
+  },
+  {
+    name: 'di_motion_video',
+    title: 'Motion graphics video (MP4)',
+    category: 'design',
+    description:
+      'Produce an on-brand motion-graphics video as a verified H.264 MP4 plus poster frame and editable HTML timeline — logo-sting (1920×1080), kinetic-type (1080×1350), product-reel (1920×1080), stat-counter (1080×1080) or social-story (1080×1920). Frames are captured deterministically (no drops) and encoded in the browser with WebCodecs; no ffmpeg or After Effects needed.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        template: { type: 'string', enum: MOTION_TEMPLATES.map((m) => m.id), default: 'logo-sting' },
+        ...brandInputs,
+        content: { type: 'object', description: 'Optional copy: heroHeadline, tagline, ctaHeading, primaryCta, stats[{value,label}], features[{title,body,icon}].' },
+        width: { type: 'integer', minimum: 320, maximum: 3840, description: 'Override the template size (with height).' },
+        height: { type: 'integer', minimum: 320, maximum: 3840 },
+        fps: { type: 'integer', enum: [24, 25, 30, 60], default: 30 },
+      },
+      additionalProperties: false,
+    },
+    annotations: WRITES,
+    handler: async (input, ctx) => {
+      const { spec, concept, bundle } = systemFromInput(input);
+      let content: PageContent = generateContent(spec, concept.archetype);
+      if (input.content && typeof input.content === 'object') content = mergeContent(content, input.content as Partial<PageContent>);
+      const markKind = marksForArchetype(concept.archetypeId)[0].kind;
+      const assets = buildBrandAssets(bundle, spec.brandName, markKind, initialsOf(spec.brandName));
+      const template = (input.template ?? 'logo-sting') as MotionTemplate;
+      const size = input.width && input.height ? ([Number(input.width), Number(input.height)] as [number, number]) : undefined;
+      const piece = renderMotionTemplate(template, bundle, content, assets, size);
+      const dir = path.join(ctx.rt.config.outputDir, `motion-${slugify(spec.brandName)}-${template}-${Date.now().toString(36)}`);
+      fs.mkdirSync(dir, { recursive: true });
+      const html = path.join(dir, `${template}.html`);
+      fs.writeFileSync(html, piece.html);
+      if (!browserAvailable()) {
+        return { summary: `Wrote the ${template} timeline (${piece.width}×${piece.height}, ${(piece.durationMs / 1000).toFixed(1)} s) to ${relOut(ctx.rt, html)}; no Chromium-based browser found, so no MP4 was encoded.`, data: { html: relOut(ctx.rt, html) }, files: [html] };
+      }
+      let last = 0;
+      const video = await exportMp4(html, path.join(dir, `${template}.mp4`), {
+        width: piece.width,
+        height: piece.height,
+        durationMs: piece.durationMs,
+        fps: Number(input.fps ?? 30),
+        posterPath: path.join(dir, `${template}-poster.jpg`),
+        onProgress: (d, t) => { if (d - last >= 30 || d === t) { last = d; ctx.progress?.(`Frame ${d}/${t}`); } },
+      });
+      const files = [video.path, html, ...(video.poster ? [video.poster] : [])];
+      return {
+        summary: `${spec.brandName} ${template}: ${video.width}×${video.height} H.264 MP4, ${(video.frames / video.fps).toFixed(1)} s @ ${video.fps} fps, ${(video.bytes / 1024 / 1024).toFixed(1)} MB${video.verified.playable ? ', playback verified' : ' — playback NOT verified'} → ${relOut(ctx.rt, video.path)}.`,
+        data: { template, file: relOut(ctx.rt, video.path), poster: video.poster ? relOut(ctx.rt, video.poster) : undefined, html: relOut(ctx.rt, html), codec: video.codec, width: video.width, height: video.height, fps: video.fps, frames: video.frames, bytes: video.bytes, verified: video.verified, palette: { accent: bundle.theme.accent, canvas: bundle.theme.canvas }, fonts: `${bundle.type.pairing.display.family} / ${bundle.type.pairing.body.family}` },
+        images: video.poster ? [{ path: video.poster, caption: `${spec.brandName} ${template} — final frame` }] : [],
+        files,
+      };
+    },
+  },
+  {
     name: 'di_audit_design',
     title: 'Audit a rendered design',
     category: 'qa',
@@ -331,7 +581,7 @@ export const TOOLS: DITool[] = [
       const report = await auditDesign(target, { contrastLevel: input.contrast_level as 'AA' | 'AAA', screenshotsDir: shotsDir, themes: input.check_dark_theme ? ['dark'] : undefined });
       const issues = report.issues.filter((i) => i.severity !== 'info').slice(0, 40).map((i) => ({ severity: i.severity, category: i.category, rule: i.rule, wcag: i.wcag, breakpoint: i.breakpoint, selector: i.selector, message: i.message }));
       return {
-        summary: `Score ${report.score}/100 (${report.passed ? 'pass' : 'needs work'}) — a11y ${report.scores.accessibility}, responsive ${report.scores.responsive}, visual ${report.scores.visual}, technical ${report.scores.technical}, motion ${report.scores.motion}; ${issues.length} issue(s).`,
+        summary: `Score ${report.score}/100 (${report.passed ? 'pass' : 'needs work'}) — a11y ${report.scores.accessibility}, responsive ${report.scores.responsive}, visual ${report.scores.visual}, technical ${report.scores.technical}, motion ${report.scores.motion}, performance ${report.scores.performance}; ${issues.length} issue(s).`,
         data: { score: report.score, passed: report.passed, scores: report.scores, issues, metrics: report.metrics, screenshots: report.breakpoints.map((b) => b.screenshot && relOut(ctx.rt, b.screenshot)) },
         files: report.breakpoints.map((b) => b.screenshot!).filter(Boolean),
       };

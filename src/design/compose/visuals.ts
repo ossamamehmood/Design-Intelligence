@@ -91,7 +91,7 @@ export function seriesFor(seed: number, n = 12, base = 100, trend = 0.06, noise 
   return out;
 }
 
-export function areaChartSvg(opts: { series: number[]; labels: string[]; color: string; grid: string; text: string; title: string; height?: number; width?: number; fill?: boolean }): string {
+export function areaChartSvg(opts: { series: number[]; labels: string[]; color: string; grid: string; text: string; title: string; height?: number; width?: number; fill?: boolean; draw?: boolean }): string {
   const W = opts.width ?? 640;
   const H = opts.height ?? 240;
   const pad = { l: 44, r: 12, t: 12, b: 28 };
@@ -109,7 +109,7 @@ export function areaChartSvg(opts: { series: number[]; labels: string[]; color: 
 <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${opts.color}" stop-opacity="0.28"/><stop offset="1" stop-color="${opts.color}" stop-opacity="0"/></linearGradient></defs>
 ${ticks.map((t) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${opts.grid}" stroke-width="1"/><text x="${pad.l - 8}" y="${y(t).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="${opts.text}">${Math.round(t).toLocaleString('en-US')}</text>`).join('')}
 ${opts.fill === false ? '' : `<path d="${area}" fill="url(#${gid})"/>`}
-<path d="${line}" fill="none" stroke="${opts.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="${line}" fill="none" stroke="${opts.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${opts.draw ? ' data-draw-path' : ''}/>
 <circle cx="${x(opts.series.length - 1).toFixed(1)}" cy="${y(opts.series[opts.series.length - 1]).toFixed(1)}" r="4" fill="${opts.color}"/>
 ${opts.labels.map((l, i) => (i % Math.ceil(opts.labels.length / 6) === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${opts.text}">${esc(l)}</text>` : '')).join('')}
 </svg>`;

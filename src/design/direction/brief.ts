@@ -175,6 +175,10 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
       break;
     }
   }
+  // What the business IS beats what it is ABOUT: "a magazine about food" is media, not a restaurant. Look at the
+  // head of the description ("Fieldnote — a slow-living magazine about…" / "Fieldnote is a quarterly journal…").
+  const head = (lower.match(/(?:—|–|-|:|\bis)\s+(?:an?|the|our)\s+([^.,;]{0,60})/)?.[1] ?? lower.slice(0, 80)).split(/\b(?:about|for|on|covering|that|which|with)\b/)[0];
+  if (/\b(magazine|journal|publication|newsletter|podcast|zine|blog|newspaper|publisher)\b/.test(head)) industry = 'media';
 
   const tone: string[] = [];
   for (const t of TONE_LEXICON) if (t.re.test(lower)) for (const tag of t.tags) if (!tone.includes(tag)) tone.push(tag);
