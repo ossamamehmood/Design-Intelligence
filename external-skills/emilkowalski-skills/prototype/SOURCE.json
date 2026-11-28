@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/prototype",
+  "repo": "https://github.com/emilkowalski/skills",
+  "branch": "main",
+  "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+  "path": "skills/prototype",
+  "license": "MIT",
+  "importedAt": "2026-11-28T06:23:38.628Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "PICKER.md",
+    "SKILL.md"
+  ],
+  "excluded": []
+}

@@ -1,5 +1,57 @@
 {
-  "source": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md",
+  "source": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
+  "repo": "https://github.com/Leonxlnx/taste-skill",
+  "branch": "main",
+  "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+  "path": "skills/taste-skill",
   "license": "MIT",
-  "importedAt": "2026-11-27T23:44:23.497Z"
+  "importedAt": "2026-11-28T06:23:35.524Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "library/palettes.json",
+    "library/type.json",
+    "references/backgrounds.md",
+    "references/cards.md",
+    "references/copy-moves.md",
+    "references/copy-registers.md",
+    "references/copy-tells.md",
+    "references/copy-voice.md",
+    "references/copy.md",
+    "references/diagrams.md",
+    "references/effects-creative.md",
+    "references/effects-objects.md",
+    "references/effects-usage.md",
+    "references/gate.md",
+    "references/icons.md",
+    "references/layout-v4.md",
+    "references/moments.md",
+    "references/motion.md",
+    "references/perf.md",
+    "references/photos.md",
+    "references/scenes.md",
+    "references/sections-library.md",
+    "references/sections.md",
+    "references/system.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 1594,
+      "kb": 33824,
+      "reason": "Demo/source component and background assets (~34 MB); fetch from upstream if a build needs them."
+    },
+    {
+      "path": "scripts/",
+      "files": 12,
+      "kb": 1543,
+      "reason": "Executable tooling. DI never ships or runs third-party executables; use the DI-native equivalents listed in diEquivalents. (Node + Chrome gates, screenshot, photo/icon fetchers; some call external APIs with keys)"
+    }
+  ],
+  "diEquivalents": [
+    "di_audit_design (slop-*, motion, performance, contrast)",
+    "di_render_export (screenshots, PDF, MP4)",
+    "di_design_project"
+  ]
 }

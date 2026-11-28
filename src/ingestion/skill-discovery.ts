@@ -5,18 +5,40 @@ import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from '../knowledge/store.js';
 import type { SkillRecord } from '../types.js';
 
+/**
+ * Reads a top-level scalar from YAML frontmatter: plain, single/double-quoted, and block scalars
+ * (`>`, `>-`, `|`, `|-` — folded or literal), which many published skills use for long descriptions.
+ */
+export function frontmatterValue(block: string, key: string): string | undefined {
+  const lines = block.split(/\r?\n/);
+  const i = lines.findIndex((l) => new RegExp(`^${key}:(\\s|$)`).test(l));
+  if (i < 0) return undefined;
+  const raw = lines[i].slice(key.length + 1).trim();
+  const block_ = raw.match(/^([>|])[+-]?\s*$/);
+  if (block_) {
+    const body: string[] = [];
+    for (let j = i + 1; j < lines.length; j++) {
+      if (lines[j].trim() === '') {
+        body.push('');
+        continue;
+      }
+      if (!/^\s/.test(lines[j])) break;
+      body.push(lines[j].trim());
+    }
+    while (body.length && body[body.length - 1] === '') body.pop();
+    return block_[1] === '|' ? body.join('\n') : body.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  if (/^".*"$/.test(raw)) return raw.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, ' ').replace(/\\\\/g, '\\');
+  if (/^'.*'$/.test(raw)) return raw.slice(1, -1).replace(/''/g, "'");
+  return raw || undefined;
+}
+
 function parseFrontmatter(content: string): { name?: string; description?: string; body: string } {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { body: content };
   const block = match[1];
   const body = match[2] ?? '';
-  const nameMatch = block.match(/^name:\s*(.+)$/m);
-  const descMatch = block.match(/^description:\s*(.+)$/m);
-  return {
-    name: nameMatch?.[1]?.trim().replace(/^['"]|['"]$/g, ''),
-    description: descMatch?.[1]?.trim().replace(/^['"]|['"]$/g, ''),
-    body,
-  };
+  return { name: frontmatterValue(block, 'name'), description: frontmatterValue(block, 'description'), body };
 }
 
 function classifySkill(name: string, description: string): SkillRecord['category'] {
@@ -213,10 +235,13 @@ export class SkillDiscoveryEngine {
     const records: SkillRecord[] = [];
     const seenNames = new Set<string>();
     const defaultRoot = path.join(process.env.USERPROFILE || process.env.HOME || '', '.agents', 'skills');
-    // DI's own skill packs ship with the repo and come first, so they win name collisions with copies elsewhere.
+    // DI's own skill packs ship with the repo and come first, then the vetted third-party skills vendored in
+    // external-skills/ (licences + provenance in each SOURCE.json); both win name collisions with copies elsewhere.
     const repoSkills = path.join(this.config.rootDir, 'skills');
+    const vendored = path.join(this.config.rootDir, 'external-skills');
     const roots = [
       ...(fs.existsSync(repoSkills) ? [repoSkills] : []),
+      ...(fs.existsSync(vendored) ? [vendored] : []),
       ...(path.resolve(this.config.skillsDir) === path.resolve(defaultRoot) ? [this.config.skillsDir, ...(this.config.extraSkillDirs ?? [])] : [this.config.skillsDir]),
     ];
 

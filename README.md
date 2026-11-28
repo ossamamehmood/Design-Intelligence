@@ -84,7 +84,23 @@ di doctor
 
 ## Skills
 
-DI ships its own skill packs in [`skills/`](skills): `design-intelligence`, `di-motion-design`, `di-web-3d` and `di-anti-slop-design`. It also indexes your local agent-skill libraries (1,730 skills on this machine), ranks every skill with a deterministic quality score, and makes each one usable by any agent. Agents can full-text search them (`di_search_skills`), load a skill's complete SKILL.md progressively along with its resources (`di_load_skill`, `di_read_skill_resource`), and see each skill's honest executability:
+DI ships its own skill packs in [`skills/`](skills): `design-intelligence`, `di-motion-design`, `di-web-3d` and `di-anti-slop-design`.
+
+It also bundles 45 vetted third-party design skills in [`external-skills/`](external-skills):
+- Anthropic's `frontend-design`
+- Impeccable
+- Hallmark
+- Taste Skill
+- Uizze's anti-UI-slop pack
+- Emil Kowalski's 20 design-engineering and animation skills
+- Vercel's Web Interface Guidelines
+- jakubkrehel's `better-*` skills
+- GreenSock's GSAP skills
+- Google's Stitch skills
+
+Each is pinned to an upstream commit, ships with its licence, and records in `SOURCE.json` what was left out (executable tooling and demo assets) and which DI tool to use instead.
+
+DI also indexes your local agent-skill libraries (1,773 skills on this machine in total), ranks every skill with a deterministic quality score, and makes each one usable by any agent. Agents can full-text search them (`di_search_skills`), load a skill's complete SKILL.md progressively along with its resources (`di_load_skill`, `di_read_skill_resource`), and see each skill's honest executability:
 
 - **native:** DI implements it directly.
 - **instructional:** the agent follows the SKILL.md.

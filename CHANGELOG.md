@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Skills
+- **Vendored 29 more third-party design skills** into `external-skills/`, each reviewed before inclusion and pinned to an upstream commit:
+  - Anthropic `frontend-design` (Apache-2.0)
+  - Impeccable (Apache-2.0, with NOTICE)
+  - Hallmark (MIT)
+  - Uizze: `anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui` (MIT / Apache-2.0)
+  - Emil Kowalski's 20 design-engineering and animation skills (MIT)
+  - Vercel `web-design-guidelines` (MIT)
+  - Taste Skill, updated to 2.5.1 with its references and library
+- **Text-only vendoring.** Only instructions, references, data and licences are copied in. About 43 MB of executable tooling and demo assets stays out, including Impeccable's launcher, which downloads and runs a native binary. Each `SOURCE.json` lists what was excluded, why, and the DI tool that replaces it.
+- **Vendored skills are first-class.** `external-skills/` is now indexed by `di_search_skills` and `di_load_skill`. Loading a vendored skill returns its provenance: licence, commit, exclusions and DI equivalents.
+- **Fixes:**
+  - The frontmatter parser now reads YAML block scalars (`>-`, `|`) and quoted strings, so long descriptions are no longer indexed as ">-".
+  - Native-tool hints match the skill name first, and review/critique skills map to the audit, fix and critique tools.
+- **Tests:** a new suite (`tests/skills.test.ts`) enforces provenance, licences and the no-executables policy.
+
 ## 0.5.0 — 2026-11-28 — "Motion, 3D and taste"
 
 ### Motion for the web

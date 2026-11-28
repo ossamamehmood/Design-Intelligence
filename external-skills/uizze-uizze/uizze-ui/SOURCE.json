@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/uizze/uizze/tree/fc401e9e654cbafe427b0c98142fc8bccd0c4e7e/skills/uizze-ui",
+  "repo": "https://github.com/uizze/uizze",
+  "branch": "main",
+  "commit": "fc401e9e654cbafe427b0c98142fc8bccd0c4e7e",
+  "path": "skills/uizze-ui",
+  "license": "MIT",
+  "importedAt": "2026-11-28T06:23:36.641Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/workflow.md"
+  ],
+  "excluded": []
+}

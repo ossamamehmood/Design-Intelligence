@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/review-animations",
+  "repo": "https://github.com/emilkowalski/skills",
+  "branch": "main",
+  "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+  "path": "skills/review-animations",
+  "license": "MIT",
+  "importedAt": "2026-11-28T06:23:38.874Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "STANDARDS.md"
+  ],
+  "excluded": []
+}

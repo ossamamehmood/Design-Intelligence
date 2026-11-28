@@ -26,7 +26,8 @@ Status reflects what is implemented and covered by `npm test` on this machine (N
 | Agent loop for any provider (35 built in + custom) | Verified (mocked) | OpenAI- and Anthropic-protocol agent tests incl. reasoning replay | Small local models may need simpler goals |
 | MCP server (stdio + Streamable HTTP; 2026-07-28 + legacy) | Verified | in-process, stdio and HTTP probes; SSE progress | No `subscriptions/listen` (tools are static); no OAuth server (token URL or Bearer) |
 | REST + OpenAPI 3.1 (25 operations) | Verified | HTTP probe | — |
-| Skill runtime (search, load, resources, approval-gated scripts) + DI's own packs (motion, web 3D, anti-slop) + deterministic quality ranking | Verified | real library: 1,730 skills; 186 native, 1,424 instructional, 90 scripted, 30 external | Python/bash skills need those runtimes installed (Python not installed here) |
+| Skill runtime (search, load, resources, approval-gated scripts) + DI's own packs (motion, web 3D, anti-slop) + deterministic quality ranking | Verified | real library: 1,773 skills | Python/bash skills need those runtimes installed (Python not installed here) |
+| 45 vetted third-party design skills: Anthropic frontend-design, Impeccable, Hallmark, Taste, Uizze, Emil Kowalski, Vercel guidelines, better-*, GSAP, Stitch | Verified | commit-pinned; licences shipped; DI security audit passes 45/45; policy test forbids executables | Text-only. Upstream scripts and demo assets (e.g. Hallmark's sloplint, Taste's gates and assets, Impeccable's engine) are not bundled; DI's audit/render tools replace them |
 | Feedback learning | Implemented | preference weights + brain entries | Needs real ratings to matter |
 | Figma portfolio ingestion | Partial (from 0.2) | mocked tests | Team listing needs a token with `projects:read` |
 | A2A protocol | Not implemented | — | Spec moved to v1.0; MCP/HTTP cover execution |

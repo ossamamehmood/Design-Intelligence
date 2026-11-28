@@ -21,22 +21,25 @@ const NATIVE_MAP: Array<{ re: RegExp; tool: string }> = [
   { re: /\b(three\.?js|threejs|webgl|3d|r3f|react-three-fiber|shaders?|glsl)\b/i, tool: 'di_3d_scene / di_design_project(hero_visual=3d|shader)' },
   { re: /\b(spring|easing|cubic-bezier|linear\(\))\b/i, tool: 'di_spring_easing' },
   { re: /\b(video|mp4|motion graphics?|kinetic typography|logo (sting|reveal|animation)|reels?|stories)\b/i, tool: 'di_motion_video / di_design_project(motion)' },
+  // Review/quality skills often also mention animation; the job is the review, so this precedes the motion entry.
+  { re: /\b(a11y|accessib\w*|audit|visual qa|usability|slop|generic design|polish|critique|harden|interface guidelines)\b/i, tool: 'di_audit_design / di_fix_design / di_critique_design' },
   { re: /\b(motion|animation|animate|gsap|scroll[- ]?(trigger|driven)|micro-?interactions?|view transitions?|parallax|lottie)\b/i, tool: 'di_motion_system / di_design_project(motion)' },
   { re: /\b(color|colour|palette|oklch|contrast|wcag)\b/i, tool: 'di_color_palette / di_check_contrast' },
   { re: /\b(typograph\w*|font|type scale)\b/i, tool: 'di_type_system' },
   { re: /\b(design[- ]tokens?|tokens|design[- ]system|style ?guide)\b/i, tool: 'di_design_tokens / di_design_project(design-system)' },
   { re: /\b(logo|brand(ing)?|identity|favicon)\b/i, tool: 'di_logo_concepts / di_design_project(brand-identity)' },
-  { re: /\b(landing|website|web ?page|portfolio|e-?commerce|dashboard|ui design|frontend design)\b/i, tool: 'di_design_project' },
+  { re: /\b(landing|website|web ?page|portfolio|e-?commerce|dashboard|ui design|frontend design|frontend)\b/i, tool: 'di_design_project' },
   { re: /\b(social|poster|presentation|deck|slides|email|newsletter)\b/i, tool: 'di_design_project' },
   { re: /\b(generative|canvas)\b/i, tool: 'di_design_project(generative-art)' },
-  { re: /\b(a11y|accessib\w*|audit|visual qa|usability|slop|generic design)\b/i, tool: 'di_audit_design / di_fix_design' },
 ];
 
 const EXTERNAL = /\b(blender|figma|after effects|photoshop|illustrator|premiere|davinci|ffmpeg|remotion|unity|unreal|spline|sketch app|cinema ?4d|houdini|canva)\b/i;
 
 export function classifySkill(rec: SkillRecord): { executability: Executability; nativeTool?: string; dependency?: string } {
   const hay = `${rec.name} ${rec.description}`;
-  const native = NATIVE_MAP.find((m) => m.re.test(hay));
+  // The name states the skill's job ("anti-ui-slop", "review-animations"); descriptions mention many side topics.
+  const nameHay = rec.name.replace(/[-_]+/g, ' ');
+  const native = NATIVE_MAP.find((m) => m.re.test(nameHay)) ?? NATIVE_MAP.find((m) => m.re.test(hay));
   const ext = hay.match(EXTERNAL)?.[1];
   if (rec.hasScripts) return { executability: 'scripted', nativeTool: native?.tool, dependency: ext };
   if (ext) return { executability: 'external', dependency: ext, nativeTool: native?.tool };
@@ -119,6 +122,21 @@ export function loadSkill(rt: DIRuntime, name: string, opts: { maxChars?: number
   const dir = path.dirname(rec.path);
   const body = fs.readFileSync(rec.path, 'utf8');
   const max = opts.maxChars ?? 40000;
+  // Vendored third-party skills carry provenance: licence, pinned commit, and what was deliberately left out.
+  let provenance: { repo?: string; commit?: string; license?: string; excluded?: Array<{ path: string; reason: string }>; diEquivalents?: string[]; note?: string } | undefined;
+  try {
+    const src = JSON.parse(fs.readFileSync(path.join(dir, 'SOURCE.json'), 'utf8')) as { repo?: string; source?: string; commit?: string; license?: string; excluded?: Array<{ path: string; reason: string }>; diEquivalents?: string[] };
+    provenance = {
+      repo: src.repo ?? src.source,
+      commit: src.commit,
+      license: src.license,
+      excluded: src.excluded?.map((e) => ({ path: e.path, reason: e.reason })),
+      diEquivalents: src.diEquivalents,
+      ...(src.excluded?.length ? { note: `Some upstream files were not vendored (see excluded). Where these instructions call those scripts or assets, use the DI tools in diEquivalents instead${src.repo ? `, or install the full pack from ${src.repo}` : ''}.` } : {}),
+    };
+  } catch {
+    // not a vendored skill
+  }
   return {
     name: rec.name,
     description: rec.description,
@@ -126,8 +144,9 @@ export function loadSkill(rt: DIRuntime, name: string, opts: { maxChars?: number
     security: rec.securityStatus,
     ...classifySkill(rec),
     instructions: body.length > max ? `${body.slice(0, max)}\n\n[truncated — ${body.length - max} more characters; request a larger max_chars]` : body,
-    resources: listFiles(dir).filter((f) => f.path !== 'SKILL.md'),
-    source: rec.sourceRepo ?? 'local',
+    resources: listFiles(dir).filter((f) => f.path !== 'SKILL.md' && f.path !== 'SOURCE.json'),
+    source: rec.sourceRepo ?? provenance?.repo ?? 'local',
+    ...(provenance ? { provenance } : {}),
   };
 }
 

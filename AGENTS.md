@@ -62,6 +62,11 @@ DI is an autonomous design studio exposed as 26 tools. Connect it one of three w
 - Rules:
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
   - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
+  - Third-party skills go in `external-skills/<owner>-<repo>/<id>/`:
+    - Only MIT or Apache content, reviewed first.
+    - Text only: instructions, references, data and licences. Never executables or large assets.
+    - Each skill needs a `SOURCE.json` (repo, commit, licence, `excluded` with reasons, `diEquivalents`).
+    - Register each skill in `VETTED_EXTERNAL_SKILLS`. `tests/skills.test.ts` enforces this.
   - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
   - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
   - Motion rules:

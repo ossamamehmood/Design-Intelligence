@@ -110,5 +110,208 @@
     "license": "Apache-2.0",
     "status": "integrated",
     "localPath": "external-skills/google-labs-code-stitch-skills/stitch-manage-design-system/SKILL.md"
+  },
+  {
+    "id": "frontend-design",
+    "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "external-skills/anthropics-skills/frontend-design/SKILL.md"
+  },
+  {
+    "id": "hallmark",
+    "source": "https://raw.githubusercontent.com/Nutlope/hallmark/main/skills/hallmark/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/Nutlope-hallmark/hallmark/SKILL.md"
+  },
+  {
+    "id": "impeccable",
+    "source": "https://raw.githubusercontent.com/pbakaus/impeccable/main/.agents/skills/impeccable/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "external-skills/pbakaus-impeccable/impeccable/SKILL.md"
+  },
+  {
+    "id": "web-design-guidelines",
+    "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/vercel-labs-agent-skills/web-design-guidelines/SKILL.md"
+  },
+  {
+    "id": "anti-ui-slop",
+    "source": "https://raw.githubusercontent.com/uizze/uizze/main/skills/anti-ui-slop/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "external-skills/uizze-uizze/anti-ui-slop/SKILL.md"
+  },
+  {
+    "id": "ui-design",
+    "source": "https://raw.githubusercontent.com/uizze/uizze/main/skills/ui-design/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "external-skills/uizze-uizze/ui-design/SKILL.md"
+  },
+  {
+    "id": "image-to-ui",
+    "source": "https://raw.githubusercontent.com/uizze/uizze/main/skills/image-to-ui/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/uizze-uizze/image-to-ui/SKILL.md"
+  },
+  {
+    "id": "ui-radar",
+    "source": "https://raw.githubusercontent.com/uizze/uizze/main/skills/ui-radar/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/uizze-uizze/ui-radar/SKILL.md"
+  },
+  {
+    "id": "uizze-ui",
+    "source": "https://raw.githubusercontent.com/uizze/uizze/main/skills/uizze-ui/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/uizze-uizze/uizze-ui/SKILL.md"
+  },
+  {
+    "id": "animate",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/animate/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/animate/SKILL.md"
+  },
+  {
+    "id": "animate-expo",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/animate-expo/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/animate-expo/SKILL.md"
+  },
+  {
+    "id": "animation-performance",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/animation-performance/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/animation-performance/SKILL.md"
+  },
+  {
+    "id": "animation-vocabulary",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/animation-vocabulary/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/animation-vocabulary/SKILL.md"
+  },
+  {
+    "id": "apple-design",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/apple-design/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/apple-design/SKILL.md"
+  },
+  {
+    "id": "choreograph",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/choreograph/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/choreograph/SKILL.md"
+  },
+  {
+    "id": "find-animation-opportunities",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/find-animation-opportunities/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/find-animation-opportunities/SKILL.md"
+  },
+  {
+    "id": "gestures",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/gestures/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/gestures/SKILL.md"
+  },
+  {
+    "id": "improve-animations",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/improve-animations/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/improve-animations/SKILL.md"
+  },
+  {
+    "id": "remove-animations",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/remove-animations/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/remove-animations/SKILL.md"
+  },
+  {
+    "id": "review-animations",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/review-animations/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/review-animations/SKILL.md"
+  },
+  {
+    "id": "break-ui",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/break-ui/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/break-ui/SKILL.md"
+  },
+  {
+    "id": "emil-design-eng",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/emil-design-eng/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/emil-design-eng/SKILL.md"
+  },
+  {
+    "id": "learn-taste",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/learn-taste/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/learn-taste/SKILL.md"
+  },
+  {
+    "id": "mobile-native",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/mobile-native/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/mobile-native/SKILL.md"
+  },
+  {
+    "id": "pick-ui-library",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/pick-ui-library/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/pick-ui-library/SKILL.md"
+  },
+  {
+    "id": "prototype",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/prototype/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/prototype/SKILL.md"
+  },
+  {
+    "id": "ask-emil",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/ask-emil/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/ask-emil/SKILL.md"
+  },
+  {
+    "id": "ask-sonner",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/ask-sonner/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/ask-sonner/SKILL.md"
+  },
+  {
+    "id": "write-swift",
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/write-swift/SKILL.md",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "external-skills/emilkowalski-skills/write-swift/SKILL.md"
   }
 ]

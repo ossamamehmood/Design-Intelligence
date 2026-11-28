@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/uizze/uizze/tree/fc401e9e654cbafe427b0c98142fc8bccd0c4e7e/skills/ui-radar",
+  "repo": "https://github.com/uizze/uizze",
+  "branch": "main",
+  "commit": "fc401e9e654cbafe427b0c98142fc8bccd0c4e7e",
+  "path": "skills/ui-radar",
+  "license": "MIT",
+  "importedAt": "2026-11-28T06:23:36.524Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": []
+}
