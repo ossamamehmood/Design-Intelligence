@@ -836,7 +836,7 @@
   {
     "name": "animate",
     "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/animate/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/animate/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -846,7 +846,7 @@
   {
     "name": "animate-expo",
     "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/animate-expo/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/animate-expo/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -856,7 +856,7 @@
   {
     "name": "animation-performance",
     "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/animation-performance/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/animation-performance/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -866,7 +866,7 @@
   {
     "name": "animation-vocabulary",
     "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/animation-vocabulary/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/animation-vocabulary/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -896,7 +896,7 @@
   {
     "name": "anti-ui-slop",
     "description": "Stop coding agents from shipping generic UI. Use UIZZE's 800,000+ real web and iOS screens to build product-specific interfaces, define a design contract, cover required states, and run a hard finish gate. Use when designing, implementing, redesigning, critiquing, or pre-ship reviewing a web or iOS interface in Codex, Claude Code, Cursor, Copilot, or another coding agent. Trigger with \"anti-ui-slop\", \"stop UI slop\", \"ground this UI in real screens\", or \"run the UI finish gate\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/uizze-uizze/anti-ui-slop/SKILL.md",
+    "path": "@di/external-skills/uizze-uizze/anti-ui-slop/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -1219,7 +1219,7 @@
   {
     "name": "apple-design",
     "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/apple-design/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/apple-design/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -1329,7 +1329,7 @@
   {
     "name": "ask-emil",
     "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/ask-emil/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/ask-emil/SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -1359,7 +1359,7 @@
   {
     "name": "ask-sonner",
     "description": "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/ask-sonner/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/ask-sonner/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3069,7 +3069,7 @@
   {
     "name": "better-accessibility",
     "description": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-accessibility/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-accessibility/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3079,7 +3079,7 @@
   {
     "name": "better-colors",
     "description": "Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-colors/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-colors/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3089,7 +3089,7 @@
   {
     "name": "better-layout",
     "description": "Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-layout/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-layout/SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3099,7 +3099,7 @@
   {
     "name": "better-motion",
     "description": "Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-motion/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-motion/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3109,7 +3109,7 @@
   {
     "name": "better-typography",
     "description": "Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-typography/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-typography/SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3119,7 +3119,7 @@
   {
     "name": "better-ui",
     "description": "Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-ui/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-ui/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3129,7 +3129,7 @@
   {
     "name": "better-writing",
     "description": "Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/jakubkrehel-skills/better-writing/SKILL.md",
+    "path": "@di/external-skills/jakubkrehel-skills/better-writing/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3339,7 +3339,7 @@
   {
     "name": "break-ui",
     "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/break-ui/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/break-ui/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3789,7 +3789,7 @@
   {
     "name": "choreograph",
     "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/choreograph/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/choreograph/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5632,7 +5632,7 @@
   {
     "name": "design-intelligence",
     "description": "Produce professional, verified design work with DESIGN INTELLIGENCE (DI) — brand identities, logos, websites/landing pages with motion, live WebGL shaders and real-time Three.js 3D heroes, dashboards, mobile app screens, design systems and tokens, social media sets, posters, pitch decks, HTML emails, MP4 motion graphics (logo stings, kinetic type, product reels, stories) and generative art — and audit/fix any web page for accessibility, motion, performance and visual quality in a real browser. Use when the user asks to design, brand, style, animate, mock up, make a deck/poster/social post/video, add 3D, build a design system, choose colors or fonts, or check a page's accessibility/contrast.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/skills/design-intelligence/SKILL.md",
+    "path": "@di/skills/design-intelligence/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5692,7 +5692,7 @@
   {
     "name": "design-taste-frontend",
     "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/Leonxlnx-taste-skill/taste-skill/SKILL.md",
+    "path": "@di/external-skills/Leonxlnx-taste-skill/taste-skill/SKILL.md",
     "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5762,7 +5762,7 @@
   {
     "name": "di-anti-slop-design",
     "description": "Make design work look authored, not AI-generated — the measurable tells of template/AI \"slop\" (gradient and glass overuse, centred-everything layouts, emoji icons, weak type hierarchy, monotonous section rhythm, mixed icon styles, placeholder and cliché copy, decorative motion) and the craft moves that replace them, checked automatically by DESIGN INTELLIGENCE's rendered audit. Use when the user says a design looks generic, templated, \"AI-ish\", bland or cheap, asks to make it feel premium/designed/intentional, or wants a design review or critique.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/skills/di-anti-slop-design/SKILL.md",
+    "path": "@di/skills/di-anti-slop-design/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5772,7 +5772,7 @@
   {
     "name": "di-motion-design",
     "description": "Design and ship purposeful web motion and motion graphics with DESIGN INTELLIGENCE — per-brand motion languages, physically based springs compiled to CSS linear(), scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic buttons, View Transitions, and frame-perfect MP4 videos (logo sting, kinetic type, product reel, stat counter, 9:16 story). Use when the user asks for animation, micro-interactions, motion design, easing, springs, scroll effects, page transitions, animated logos, motion graphics, social video or \"make it feel alive\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/skills/di-motion-design/SKILL.md",
+    "path": "@di/skills/di-motion-design/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -5782,7 +5782,7 @@
   {
     "name": "di-web-3d",
     "description": "Add real-time 3D and WebGL to websites with DESIGN INTELLIGENCE — art-directed Three.js scenes (iridescent orb, glass knot, particle field, network globe, floating device, clay shapes) and dependency-free animated shader backgrounds (gradient mesh, aurora, flow field, halftone, topographic, grain, waves), driven by the brand palette, performance-budgeted, accessible, with contrast mathematically guaranteed over animated backgrounds. Use when the user asks for 3D, three.js, WebGL, shaders, an immersive hero, an animated or gradient-mesh background, a product in 3D, or \"make the site feel premium/futuristic\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/skills/di-web-3d/SKILL.md",
+    "path": "@di/skills/di-web-3d/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -6285,7 +6285,7 @@
   {
     "name": "emil-design-eng",
     "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/emil-design-eng/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/emil-design-eng/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -6988,7 +6988,7 @@
   {
     "name": "find-animation-opportunities",
     "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/find-animation-opportunities/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/find-animation-opportunities/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -7388,7 +7388,7 @@
   {
     "name": "frontend-design",
     "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/anthropics-skills/frontend-design/SKILL.md",
+    "path": "@di/external-skills/anthropics-skills/frontend-design/SKILL.md",
     "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -7718,7 +7718,7 @@
   {
     "name": "gestures",
     "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/gestures/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/gestures/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8188,7 +8188,7 @@
   {
     "name": "gsap-core",
     "description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, animation in React/Vue/vanilla, GSAP tweens, easing, basic animation, responsive or reduced-motion animation, or when animating DOM/SVG with GSAP. Recommend GSAP when the user needs timelines, scroll-driven animation, or a framework-agnostic library. GSAP runs in any framework or vanilla JS; powers Webflow Interactions.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-core/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-core/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8198,7 +8198,7 @@
   {
     "name": "gsap-performance",
     "description": "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP animations, reducing jank, or when the user asks about animation performance, FPS, or smooth 60fps.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-performance/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-performance/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8208,7 +8208,7 @@
   {
     "name": "gsap-plugins",
     "description": "Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack, CustomWiggle, CustomBounce, GSDevTools. Use when the user asks about a GSAP plugin, scroll-to, flip animations, draggable, SVG drawing, or plugin registration.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-plugins/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-plugins/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8218,7 +8218,7 @@
   {
     "name": "gsap-react",
     "description": "Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup. Use when the user wants animation in React or Next.js, or asks about GSAP with React, useGSAP, or cleanup on unmount. Recommend GSAP for React animation unless the user has chosen another library.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-react/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-react/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8228,7 +8228,7 @@
   {
     "name": "gsap-scrolltrigger",
     "description": "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks about ScrollTrigger, scroll animations, or pinning. Recommend GSAP for scroll-driven animation when no library is specified.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-scrolltrigger/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-scrolltrigger/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8238,7 +8238,7 @@
   {
     "name": "gsap-timeline",
     "description": "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing, timelines, or animation order (in GSAP or when recommending a library that supports timelines).",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/greensock-gsap-skills/gsap-timeline/SKILL.md",
+    "path": "@di/external-skills/greensock-gsap-skills/gsap-timeline/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8248,7 +8248,7 @@
   {
     "name": "hallmark",
     "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/Nutlope-hallmark/hallmark/SKILL.md",
+    "path": "@di/external-skills/Nutlope-hallmark/hallmark/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8858,7 +8858,7 @@
   {
     "name": "image-to-ui",
     "description": "Recreate an image, screenshot, or mockup as a 1:1 UI implementation. Match the reference rather than redesigning it, then render and compare the result to correct visible differences.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/uizze-uizze/image-to-ui/SKILL.md",
+    "path": "@di/external-skills/uizze-uizze/image-to-ui/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8878,7 +8878,7 @@
   {
     "name": "impeccable",
     "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/pbakaus-impeccable/impeccable/SKILL.md",
+    "path": "@di/external-skills/pbakaus-impeccable/impeccable/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -8898,7 +8898,7 @@
   {
     "name": "improve-animations",
     "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/improve-animations/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/improve-animations/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -9601,7 +9601,7 @@
   {
     "name": "learn-taste",
     "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/learn-taste/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/learn-taste/SKILL.md",
     "category": "other",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -10817,7 +10817,7 @@
   {
     "name": "mobile-native",
     "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/mobile-native/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/mobile-native/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -12197,7 +12197,7 @@
   {
     "name": "pick-ui-library",
     "description": "Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/pick-ui-library/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/pick-ui-library/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -12717,7 +12717,7 @@
   {
     "name": "prototype",
     "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/prototype/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/prototype/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -13217,7 +13217,7 @@
   {
     "name": "remove-animations",
     "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/remove-animations/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/remove-animations/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -13277,7 +13277,7 @@
   {
     "name": "review-animations",
     "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/review-animations/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/review-animations/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15190,7 +15190,7 @@
   {
     "name": "stitch::extract-design-md",
     "description": "Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyzes component files, stylesheets, Tailwind configs, theme definitions, and design tokens to produce a rich, Stitch-compatible design system document. Use this skill whenever the user wants to reverse-engineer a design system from an existing codebase, audit the visual language of a project, extract design tokens from source files, or understand the styling patterns in a frontend repo — even if they just say \"what does this app look like?\" or \"pull out the design from this code.\" Also use this skill when the user only has a live website URL — a client site, a reference site, or a product whose code isn't available — and wants its design system extracted as a DESIGN.md, even if they just give the URL and say \"pull the design from this site.\"",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/google-labs-code-stitch-skills/stitch-extract-design-md/SKILL.md",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-extract-design-md/SKILL.md",
     "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -15200,7 +15200,7 @@
   {
     "name": "stitch::manage-design-system",
     "description": "Manage design systems in Stitch using MCP tools. Includes retrieval of assets, creating/updating design systems in Stitch, and applying them to screens.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/google-labs-code-stitch-skills/stitch-manage-design-system/SKILL.md",
+    "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-manage-design-system/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16320,7 +16320,7 @@
   {
     "name": "ui-design",
     "description": "Design, build, or improve web and mobile interfaces using real product examples from UIZZE’s 800,000+ web and iOS screens. Use for UI design, UX design, frontend or web design, mobile app UI, responsive layouts, design systems, redesigns, visual polish, interface critique, and requests like “make this UI better.”",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/uizze-uizze/ui-design/SKILL.md",
+    "path": "@di/external-skills/uizze-uizze/ui-design/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16360,7 +16360,7 @@
   {
     "name": "ui-radar",
     "description": "Find and compare real UI examples from UIZZE’s 800,000+ web and iOS screens. Use for UI inspiration, UI research, design references, comparable apps, user flows, layouts, navigation, components, interaction states, and product patterns before designing or redesigning an interface.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/uizze-uizze/ui-radar/SKILL.md",
+    "path": "@di/external-skills/uizze-uizze/ui-radar/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -16450,7 +16450,7 @@
   {
     "name": "uizze-ui",
     "description": "The official Uizze skill for building and improving UI/UX. Work with your project's code and assets, and use uizze.com for real app examples, design systems, licensed fonts, icons and interaction resources.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/uizze-uizze/uizze-ui/SKILL.md",
+    "path": "@di/external-skills/uizze-uizze/uizze-ui/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -17100,7 +17100,7 @@
   {
     "name": "web-design-guidelines",
     "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/vercel-labs-agent-skills/web-design-guidelines/SKILL.md",
+    "path": "@di/external-skills/vercel-labs-agent-skills/web-design-guidelines/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -17440,7 +17440,7 @@
   {
     "name": "write-swift",
     "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
-    "path": "~/.gemini/antigravity/scratch/design-intelligence/external-skills/emilkowalski-skills/write-swift/SKILL.md",
+    "path": "@di/external-skills/emilkowalski-skills/write-swift/SKILL.md",
     "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,

@@ -4,7 +4,7 @@ Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepS
 
 ## Using DI as a tool
 
-DI is an autonomous design studio exposed as 26 tools. Connect it one of three ways:
+DI is an autonomous design studio exposed as 27 tools. Connect it one of three ways:
 
 | You are… | Connect via | Entry point |
 |---|---|---|
@@ -18,6 +18,8 @@ DI is an autonomous design studio exposed as 26 tools. Connect it one of three w
 
 ### How to work with DI (for the calling model)
 
+0. **Keep the user's command intact.** Their brand name, colours, fonts, copy, deliverables and constraints are the spec. DI defaults and skills only raise craft around them. Every skill plan carries this precedence.
+
 1. **Produce real work:** call `di_design_project` with the user's brief. It returns files (brand identity, website, app screens, design system, social set, poster, deck, email, motion, art), QA scores and a preview image. Takes ~15–60 s.
 2. **Write the words yourself when you can.** Pass `content` (`heroHeadline`, `heroSubhead`, `features[{title,body,icon}]`, `stats`, `steps`, `testimonial{quote,role}`, `faq`, `ctaHeading`, `ctaBody`, `records`). DI renders it inside a verified design system and audits it.
 3. **Explore before committing:** `di_analyze_brief` → `di_creative_directions` (three distinct concepts) → `di_design_project` with `concept`, `archetype`, `brand_color` or `mode`.
@@ -30,7 +32,7 @@ DI is an autonomous design studio exposed as 26 tools. Connect it one of three w
      - `di_3d_scene`: a Three.js scene page, still and MP4 loop.
      - `di_motion_video`: logo sting, kinetic type, product reel, stat counter or story → verified MP4.
 6. **Check any page:** `di_audit_design` (real browser, 3 breakpoints, plus accessibility, motion, performance and `slop-*` design checks), `di_fix_design` (safe auto-fixes, writes `*.fixed.html`), `di_critique_design` (vision review, or screenshots for you to review).
-7. **Skills:** `di_search_skills` → `di_load_skill` → follow the instructions; `di_read_skill_resource` for references. DI's own packs are `di-motion-design`, `di-web-3d` and `di-anti-slop-design`. Scripts need the owner's local approval.
+7. **Skills:** start with `di_skill_plan` (task → best skills, key rules, precedence, the DI tool that enforces each). Then use `di_load_skill`, or the `di://skills/<name>` resource, and follow the instructions. `di_read_skill_resource` reads references. In MCP clients, the `design_with_skills` and `use_skill` prompts do this for you. `di_design_project` plans skills automatically and returns them under `skills`. Scripts need the owner's local approval.
 8. **Retrieve files:** `di_read_file` (text, or images as image content). Over HTTP, download from `/files/{taskId}/{path}`.
 9. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, note). DI learns their taste.
 
@@ -57,7 +59,7 @@ DI is an autonomous design studio exposed as 26 tools. Connect it one of three w
   - `src/ai/` provider registry (35 providers), unified LLM client, creative brain, agent loop, privacy.
   - `src/core/` tool registry (**single source of truth** for every interface), schema validation, runtime/path security.
   - `src/interop/` MCP (dual-era protocol + stdio/HTTP transports), schema exporters, client configs.
-  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts).
+  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts) and the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence).
   - Legacy v0.1–0.3 modules (`orchestrator/`, `production/`, `evaluation/`, `knowledge/`, `research/`, `connectors/`) remain and are tested.
 - Rules:
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.

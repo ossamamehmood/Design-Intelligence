@@ -116,6 +116,11 @@
           },
           "description": "Which motion-graphics videos (verified H.264 MP4) to export when the motion deliverable is included. Default: all five."
         },
+        "use_skills": {
+          "type": "boolean",
+          "default": true,
+          "description": "Route the brief to the best-matching skills (DI packs, vetted packs, local library); their guidance steers the creative brain and they are returned for you to load. The brief always outranks skills."
+        },
         "content": {
           "type": "object",
           "description": "Optional copy written by you: any of heroHeadline, heroSubhead, heroEyebrow, primaryCta, secondaryCta, tagline, features[{title,body,icon}], stats[{value,label}], steps[{title,body}], testimonial{quote,role}, faq[{q,a}], ctaHeading, ctaBody, navLinks[], records{label,items[6]}."
@@ -1055,6 +1060,71 @@
     },
     "annotations": {
       "title": "Search the skill library",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "di_skill_plan",
+    "title": "Plan which skills to use",
+    "description": "Start here for any design task. Routes the task to the best skills in DI's library (DI packs, vetted third-party packs like Impeccable, Anthropic frontend-design, Hallmark, Taste, Uizze, Emil Kowalski, Vercel guidelines, and this machine's skills), ranked by relevance × quality × trust and kept diverse. Returns each skill's key rules, why it fits, which DI tool enforces it, how to load it, a precedence list (the user's instructions always win), and a ready-to-use guidance block.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 4000,
+          "description": "What the user wants, in their words (brief, page, component, review, animation…)."
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "brand-identity",
+              "landing-page",
+              "portfolio",
+              "ecommerce",
+              "dashboard",
+              "mobile-app",
+              "design-system",
+              "social-campaign",
+              "poster",
+              "business-card",
+              "presentation",
+              "email",
+              "motion",
+              "generative-art"
+            ]
+          },
+          "description": "Optional: what will be produced (improves routing)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 6
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "curated"
+          ],
+          "default": "all",
+          "description": "curated = DI + vetted packs only (reproducible on any machine)."
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Plan which skills to use",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,

@@ -94,7 +94,7 @@ With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (an
 
 ## 5. Interop (`src/core/`, `src/interop/`)
 
-- `core/tools.ts` defines 26 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
+- `core/tools.ts` defines 27 tools: name, title, rich description, JSON Schema, MCP annotations, `localOnly` flag and handler. `core/invoke.ts` validates input, runs the handler, redacts the result and converts it per transport. `core/runtime.ts` provides lazy services and `safePath`, which confines access to the allowed roots and resolves symlinks.
 - `interop/mcp.ts` is the dual-era MCP core:
   - Modern requests are stateless: `_meta` versioning, `server/discover`, `resultType`, `ttlMs`/`cacheScope`, and errors -32022, -32020 and -32602.
   - Legacy clients get `initialize`, `ping` and plain results.
@@ -106,7 +106,14 @@ With an LLM brain it adds four steps: `refineSpec`, `artDirect`, `writeCopy` (an
 ## 6. Knowledge & skills
 
 - `knowledge/` is the dual-partition SQLite brain: public (`global`, `technical`) and private (`personal`, `previous_projects`, `client`, `project_specific`, `experimental`). It uses BM25-style retrieval, versioned entries and graph edges. `preferences.ts` turns ratings into an EMA over archetype, font pairing and hue weights, which steers future concepts.
-- `skills/runtime.ts` provides full-text skill search (BM25 over ingested bodies plus name matching), progressive loading, and resource reads confined to the skill folder. It classifies executability honestly. Scripts run only after local approval, in a temp dir with a stripped environment and a 60 s timeout, and never for remote callers unless explicitly allowed.
+- `skills/runtime.ts` provides full-text skill search (BM25 over ingested bodies plus name matching, weighted by a deterministic quality score), progressive loading (with provenance for vendored skills), and resource reads confined to the skill folder. It classifies executability honestly. Scripts run only after local approval, in a temp dir with a stripped environment and a 60 s timeout, and never for remote callers unless explicitly allowed.
+- `skills/router.ts` turns a task into a skill plan.
+  - Topic detection → per-topic search → relevance × quality × trust (DI 1.6, vetted 1.35, local 1.0).
+  - Diversity: no more than two skills per pack, and each topic gets its best skill first.
+  - Key-rule extraction comes from principle and checklist sections.
+  - The DI check that enforces each topic is named.
+  - The plan carries a fixed precedence (the user's command first) and a guidance block. Rules are injected only from DI and vetted packs.
+  - It feeds `di_design_project` (brain prompts, manifest, review board), `di_skill_plan`, the MCP prompts `design_with_skills` / `use_skill`, skill resources and completions.
 
 ## 7. Legacy (v0.1–0.3)
 

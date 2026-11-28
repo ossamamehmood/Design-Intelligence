@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+### Skill intelligence
+- **Skill router** (`src/skills/router.ts`): turns a brief or task into a skill plan.
+  - It works out which topics are involved: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.
+  - It ranks skills by relevance × quality × trust (DI > vetted > local), keeps no more than two per pack, and drops meta "router" skills.
+  - It extracts each skill's strongest rules from its principle and checklist sections, and names the DI check that enforces each topic.
+- **Fixed precedence in every plan:** the user's explicit instructions, then accessibility and legal requirements, then DI's verified system, then skill guidance. The AI brain's copy and critique prompts and DI's agent loop are told to keep the user's command intact.
+- **Pipeline:** `di_design_project` routes every brief (`use_skills`, default on).
+  - The plan steers art direction, copy and the vision critique.
+  - It's recorded in `manifest.json`, the project README and the review board ("Skills applied"), and returned to the calling AI with load hints.
+- **Everywhere:**
+  - A new `di_skill_plan` tool (27 tools; 26 REST operations).
+  - The CLI gains `di skills plan "<task>"`.
+  - MCP prompts `design_with_skills` and `use_skill` (any skill with its full instructions attached).
+  - DI and vetted packs are listed as `di://skills/<name>` resources.
+  - Skill names autocomplete over MCP `completion/complete`, and the `completions` capability is now declared.
+- **Security:** only rules from DI and vetted packs are injected into model prompts. Local skills are suggested by name ("unreviewed — load and judge"). A test proves a planted local rule never reaches a prompt.
+- **Portable registry:** repo skills are stored as `@di/…`, so the committed registry works in any clone. Older home-relative entries are re-anchored automatically.
+
+### Docs
+- **README redesigned** with a new banner:
+  - a "why DI" section, quick start, how-it-works diagram, and setup for every AI;
+  - a skills section (tiers, routing, precedence, use anywhere) and copy-paste recipes;
+  - quality categories, a tool and CLI reference, configuration, project layout and credits.
+- **SECURITY.md rewritten** with a checklist, skill trust tiers, vendoring policy, router precedence, rendering and supply chain notes, and how to report.
+
 ### Skills
 - **Vendored 29 more third-party design skills** into `external-skills/`, each reviewed before inclusion and pinned to an upstream commit:
   - Anthropic `frontend-design` (Apache-2.0)

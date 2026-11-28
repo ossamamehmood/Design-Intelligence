@@ -91,7 +91,7 @@ Return JSON: {"chosenIndex": number, "rationale": [3 short sentences on fit, dif
     });
   }
 
-  async writeCopy(spec: DesignSpec, concept: CreativeConcept, draft: PageContent): Promise<Partial<PageContent> | undefined> {
+  async writeCopy(spec: DesignSpec, concept: CreativeConcept, draft: PageContent, guidance?: string): Promise<Partial<PageContent> | undefined> {
     const shape = {
       tagline: draft.tagline,
       heroEyebrow: draft.heroEyebrow,
@@ -155,6 +155,7 @@ Brief: """${spec.raw}"""
 Offering: ${spec.offering}. Audience: ${spec.audience}. Industry: ${spec.industry}.
 Creative direction: ${concept.title} — ${concept.archetype.summary} Voice: ${concept.archetype.tags.slice(0, 4).join(', ')}.
 Rules: headline ≤ 9 words and specific to this offering; subhead ≤ 34 words; feature bodies ≤ 24 words; numbers in stats must be plausible for a young product; testimonial attributed by role only (no personal names); records = 6 realistic domain items for an app table (e.g. invoices, shipments, bookings); icons only from ${JSON.stringify(ICON_NAMES)}.
+Keep every name, fact, claim and wording the brief states; never contradict or "improve away" an explicit instruction.${guidance ? `\n\n${guidance}` : ''}
 Return JSON with exactly these keys and the same structure as this draft (rewrite every string): ${JSON.stringify(shape)}`;
     let result = await this.llm.completeJson({ system: STUDIO_SYSTEM, prompt, validate, maxTokens: 6000 });
     if (result) {
@@ -167,7 +168,7 @@ Return JSON with exactly these keys and the same structure as this draft (rewrit
     return result;
   }
 
-  async critique(input: { brief: string; conceptTitle: string; screenshots: Array<{ label: string; path: string }>; classNames: string[] }): Promise<CritiqueResult | undefined> {
+  async critique(input: { brief: string; conceptTitle: string; screenshots: Array<{ label: string; path: string }>; classNames: string[]; guidance?: string }): Promise<CritiqueResult | undefined> {
     const images: LLMPart[] = [];
     for (const s of input.screenshots.slice(0, 3)) {
       if (!fs.existsSync(s.path)) continue;
@@ -177,7 +178,7 @@ Return JSON with exactly these keys and the same structure as this draft (rewrit
     if (images.length === 0) return undefined;
     const allowedProps = ['font-size', 'line-height', 'letter-spacing', 'font-weight', 'margin', 'margin-top', 'margin-bottom', 'padding', 'padding-top', 'padding-bottom', 'gap', 'row-gap', 'max-width', 'text-align', 'border-radius', 'grid-template-columns', 'color', 'background', 'background-color'];
     return this.llm.completeJson({
-      system: `${STUDIO_SYSTEM}\nYou are now reviewing rendered work as a demanding design director. Judge only what you can see.\n${DESIGN_DIRECTOR_RULES}`,
+      system: `${STUDIO_SYSTEM}\nYou are now reviewing rendered work as a demanding design director. Judge only what you can see.\n${DESIGN_DIRECTOR_RULES}${input.guidance ? `\n\n${input.guidance}` : ''}`,
       prompt: `Review this rendered design (direction: ${input.conceptTitle}) against the brief: """${input.brief}""".
 Score 1-10: hierarchy, typography, color, spacing, alignment, consistency, brandFit, originality, accessibility.
 Then propose at most 6 CSS refinements that would clearly improve it. Each patch must target class selectors from this list only: ${JSON.stringify(input.classNames.slice(0, 120))}, and may only set these properties: ${allowedProps.join(', ')}. Colors must use existing variables like var(--color-accent). No !important.

@@ -1,6 +1,6 @@
 # Connect DESIGN INTELLIGENCE to any AI
 
-DI exposes one tool registry (26 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
+DI exposes one tool registry (27 tools) through every interface modern AI systems speak. Pick the row that matches your AI; `di connect <id>` prints the exact config with your local paths.
 
 > Build once first: `npm install && npm run build` (creates `dist/mcp.js`). Without building, replace `node <repo>/dist/mcp.js` with `npx tsx <repo>/src/mcp.ts`.
 
@@ -87,9 +87,22 @@ The same setting also gives `di project` (and the `di_design_project` tool) an L
 
 ## 4. HTTP workflow tools (OpenAPI)
 
-ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (25 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
+ChatGPT custom GPT Actions, Dify, Coze, n8n, Zapier, Make and LangChain OpenAPI toolkits can import `https://<host>/openapi.json` (26 operations, within the 30-action limit for GPTs). Use Bearer auth with `DI_API_TOKEN`. Each operation is `POST /api/tools/<name>` and returns `{ ok, summary, data, files[], images[] }`, with download URLs under `/files/…`.
 
-## 5. Agent instruction files
+## 5. Skills, from any client
+
+DI routes every task to the right skills, so the calling AI doesn't need to know the library. All 1,773 indexed skills are reachable everywhere:
+
+| Client | Use skills with |
+|---|---|
+| Any MCP client | **Prompts:** `design_with_skills` (plan → load → produce), and `use_skill` (any skill with its full `SKILL.md` attached; skill names autocomplete). **Resources:** `di://skills/<name>`, with DI and vetted packs listed. |
+| Function calling, REST, MCP tools | `di_skill_plan` (best skills for a task, with key rules, precedence and the DI tool that enforces each), `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
+| Shell | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
+| Whole projects | `di_design_project` plans skills automatically and returns them under `skills` (set `use_skills: false` to skip) |
+
+**Precedence travels with every plan.** The user's explicit instructions come first, then accessibility and legal requirements, then DI's verified design system, then skill guidance. Only rules from DI and vetted packs are injected into model prompts. Skills from your local library are suggested by name, for the agent to load and judge. See [SECURITY.md](../SECURITY.md#skills).
+
+## 6. Agent instruction files
 
 | File | Read by |
 |---|---|

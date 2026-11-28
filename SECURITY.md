@@ -1,42 +1,104 @@
-# Security & Privacy — DESIGN INTELLIGENCE (DI)
+# Security & Privacy: DESIGN INTELLIGENCE (DI)
+
+DI runs on your machine, renders untrusted-looking content in a real browser, talks to optional AI models, and loads third-party skills. This page covers what protects you in each of those areas and how to use DI safely.
+
+**Contents:**
+- [Quick checklist](#quick-checklist)
+- [Data separation](#data-separation)
+- [Credentials and models](#credentials-and-models)
+- [Network exposure](#network-exposure)
+- [Skills](#skills)
+- [Rendering and media](#rendering-and-media)
+- [AI critique patches](#ai-critique-patches)
+- [Supply chain](#supply-chain)
+- [Reporting](#reporting)
+
+## Quick checklist
+
+| Do | Why |
+|---|---|
+| Keep keys in `.env` (gitignored), never in code or briefs | DI redacts secrets from outbound text, but the safest secret is one that never leaves |
+| Leave `DI_LLM_PROVIDER` empty until you want an AI model | Keys in the environment do nothing until you opt in |
+| Set a 40+ character `DI_API_TOKEN` before any non-localhost bind or tunnel | DI refuses network binds without one |
+| Stop tunnels when you're done | Anyone with the tunnel URL and token can use your DI |
+| Read a third-party skill before `di skills approve` | Approval lets its scripts run (sandboxed) |
+| Replace sample copy, metrics and testimonials before publishing | DI generates them as clearly labelled samples |
 
 ## Data separation
 
-- `data/private/`, `data/clients/`, `.env`, `*.sqlite`, and `output/` are gitignored and must never be committed.
-- Public engineering knowledge (`global`, `technical`) lives in `data/public/`. Your personal profile, previous projects, Figma tracker, feedback, preference weights, skill approvals and the LLM model cache live in `data/private/`.
+- **Never committed:** `data/private/`, `data/clients/`, `.env`, `*.sqlite`, `output/` and `.cache/` are gitignored.
+- **Public knowledge:** global and technical knowledge lives in `data/public/`.
+- **Private data:** your profile, previous projects, Figma tracker, feedback, preference weights, skill approvals and the model cache live in `data/private/`.
+- **Portable paths:** the committed skill registry stores repo skills as `@di/…` and other skills as `~/…`, so it never contains your username or absolute paths.
 
-## Credentials
+## Credentials and models
 
-- Keys and tokens come from `.env` or the environment (see `.env.example`). Never hardcode them.
-- **LLM use is opt-in:** a key in the environment does nothing until `DI_LLM_PROVIDER` is set. `auto` only considers keys that exist solely for inference; `GITHUB_TOKEN` and `HF_TOKEN` are never used.
-- **Outbound redaction:** before any text goes to a model provider, DI removes key/token patterns (Anthropic, OpenAI, GitHub, Figma, AWS, Google, Slack, Hugging Face, private keys, bearer tokens), the values of secret-named environment variables, and your home-directory path.
-- Tool results returned to external agents get the same redaction.
-
-## Private knowledge
-
-- It reaches an LLM only when the provider runs locally, or when you set `DI_LLM_SHARE_PRIVATE=1`.
-- It is returned to agents only for local callers, and only when you set `DI_EXPOSE_PRIVATE=1`.
-- It is never returned over HTTP. `/api/search` and the knowledge tool are limited to public domains for remote callers.
+- **Where keys come from:** `.env` or the environment (see `.env.example`). They are never hard-coded.
+- **LLM use is opt-in.** A key does nothing until `DI_LLM_PROVIDER` is set. `auto` only considers keys that exist solely for inference, so `GITHUB_TOKEN` and `HF_TOKEN` are never used.
+- **Outbound redaction.** Before any text goes to a model provider or back to an external agent, DI removes:
+  - key and token patterns (Anthropic, OpenAI, GitHub, Figma, AWS, Google, Slack, Hugging Face, private keys, bearer tokens);
+  - the values of secret-named environment variables;
+  - your home-directory path.
+- **Private knowledge:**
+  - It reaches a model only when the model runs locally, or when you set `DI_LLM_SHARE_PRIVATE=1`.
+  - It's returned to agents only for local callers with `DI_EXPOSE_PRIVATE=1`.
+  - It's never served over HTTP.
 
 ## Network exposure
 
-- `di serve` binds `127.0.0.1` by default and refuses any other address unless `DI_API_TOKEN` is set. The token is checked in constant time, as `Authorization: Bearer …` or as a `/t/<token>/` path prefix for clients that can't send headers.
-- MCP over HTTP:
-  - Rejects foreign `Origin` headers (403) unless listed in `DI_ALLOWED_ORIGINS`.
-  - Checks that protocol, method and name headers match the body.
-  - Does not mint or trust session IDs.
-- Files:
-  - Remote callers can only reach the DI output folder. Paths are resolved through `realpath`, so symlinks can't escape.
-  - Local callers may also use the DI folder, a working directory inside your home folder, and `DI_ALLOWED_ROOTS`.
-  - Audit URLs are limited to localhost unless `DI_ALLOW_REMOTE_URLS=1`.
-- Request bodies are capped at 2 MB, and served deliverables carry `nosniff` and a restrictive CSP.
+- **Binding.** `di serve` binds `127.0.0.1` by default and refuses any other address unless `DI_API_TOKEN` is set. The token is compared in constant time. Send it as `Authorization: Bearer …`, or as a `/t/<token>/` path prefix for clients that can't send headers.
+- **MCP over HTTP.** It rejects foreign `Origin` headers (403) unless they're listed in `DI_ALLOWED_ORIGINS`, and checks that the protocol, method and name headers match the body. It doesn't mint or trust session IDs.
+- **Files.** Remote callers can reach only DI's output folder, and paths are resolved through `realpath` so symlinks can't escape. Local callers may also use the DI folder, a working directory inside your home folder, and `DI_ALLOWED_ROOTS`.
+- **Remote URLs.** Audits are limited to localhost unless `DI_ALLOW_REMOTE_URLS=1`.
+- **Requests and served files.** Request bodies are capped at 2 MB. Served deliverables carry `nosniff` and a restrictive CSP.
 
-## Skills and scripts
+## Skills
 
-- Every indexed skill is scanned for risky patterns (remote shell pipes, `Invoke-Expression`, dynamic eval, base64-to-shell). Flagged skills can't be loaded through the tool layer.
-- Scripts run only after a person approves the skill locally (`di skills approve <name>`). Agents can't approve themselves.
-- Approval pins the list of scripts; a script added later needs re-approval.
-- Approved scripts run in a fresh temp directory with a minimal environment (no API keys or tokens) and a 60 s timeout, with output capped. Remote callers can't run scripts unless `DI_ALLOW_REMOTE_SKILL_EXEC=1`.
+Skills are instructions that AI agents follow, so DI treats them as untrusted until proven otherwise.
+
+### Trust tiers
+
+| Tier | Source | What DI does |
+|---|---|---|
+| DI packs | `skills/` in this repository | Written for DI, reviewed with the code |
+| Vetted packs | `external-skills/` (45 skills) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
+| Local library | `~/.agents/skills`, `DI_SKILLS_DIR` | Security-scanned on indexing; never trusted automatically |
+
+### Vendoring policy (enforced by `tests/skills.test.ts`)
+
+- Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries or large assets.
+- Every vendored skill has a `SOURCE.json` with the repo, commit, licence, every excluded path with the reason, and the DI tool that replaces it. For example, Impeccable's launcher downloads and runs a native binary, so it isn't vendored.
+- Updating a pack means downloading it into a fresh folder, reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
+
+### Scanning and loading
+
+- **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell.
+- **Flagged skills:** they can't be loaded through the tool or MCP layer. They're never planned, listed as MCP resources or autocompleted. Search results still show them, marked "review", so you know they exist.
+- **Provenance on load:** loading a vendored skill returns its provenance, so an agent knows what was excluded and what to use instead.
+
+### Skill router and precedence
+
+- Every plan carries a fixed precedence: the user's explicit instructions, then accessibility and legal requirements, then DI's verified design system, then skill guidance. Skills can't override what the user asked for.
+- Only rules from DI and vetted packs are injected into model prompts. Local skills are suggested by name ("unreviewed — load and judge"), so text from an unreviewed skill never enters a prompt automatically.
+- Meta skills (routers, skill tooling) are never planned.
+
+### Scripts
+
+- Scripts run only after a person approves the skill locally with `di skills approve <name>`. Agents can't approve themselves.
+- Approval pins the list of scripts, so a script added later needs re-approval.
+- Approved scripts run in a fresh temp directory with a minimal environment (no API keys or tokens), a 60 s timeout and capped output.
+- Remote callers can't run scripts unless `DI_ALLOW_REMOTE_SKILL_EXEC=1`.
+
+### MCP surface
+
+Skill prompts (`use_skill`, `design_with_skills`), resources (`di://skills/<name>`) and completions are read-only. They return instructions; they never execute anything.
+
+## Rendering and media
+
+- **Browser.** Rendering uses your local Chromium-based browser in headless mode with a fresh temporary profile, removed after use, and no extensions.
+- **Runtimes.** Page runtimes (motion, shaders, 3D) are classic scripts written by DI. The three.js bundle is built locally from the pinned npm package; nothing is fetched from a CDN.
+- **MP4 export.** It runs entirely in the browser (WebCodecs) and in DI's own muxer. Files are verified by playback; nothing is uploaded.
+- **Accessibility as a safety property.** Live visuals pause off-screen, in background tabs and on request, and render a still frame under reduced motion.
 
 ## AI critique patches
 
@@ -47,6 +109,12 @@ Vision-model CSS suggestions are kept only when all of these hold:
 - They contain no `url()`, `!important`, braces or markup.
 - Re-auditing doesn't lower the QA score.
 
+## Supply chain
+
+- **Pinned dependencies:** `@anthropic-ai/sdk`, `openai`, `three` and `esbuild` are pinned to exact versions. Model SDKs are loaded lazily, only when you enable a provider.
+- **No ffmpeg, Puppeteer or Playwright.** The browser engine is a small CDP client in this repo.
+- **Vendored third-party skills:** they're pinned to commits and contain no executable code (see [Skills](#skills)).
+
 ## Reporting
 
-This is a private repository. Report issues directly to the owner.
+This is a private repository. Report vulnerabilities directly to the owner, and don't open public issues for security problems. Include steps to reproduce, the affected version (`di doctor` prints it) and whether any credentials may have been exposed. If a key may have leaked, rotate it first.

@@ -51,6 +51,7 @@ Connect any AI
   llm providers|test|models [--provider id] [--model m]   LLM providers A–Z and connectivity
 
 Skills & knowledge
+  skills plan "<task>" [--curated]   Pick the best skills for a task (rules, precedence, how to load)
   skills sync | search <q> | load <name> | doctor | approve <name> [--force] | run <name> <script> [args…]
   search <query>          Search the DI knowledge base
   init | brain sync [--external] [--online]   Rebuild the DI brain
@@ -215,6 +216,12 @@ async function main() {
     if (cmd === 'skills' && pos[0] !== 'sync') {
       const sub = pos[0];
       if (sub === 'search') return out(searchSkills(rt, pos.slice(1).join(' '), Number(flags.limit ?? 10)));
+      if (sub === 'plan') {
+        const task = pos.slice(1).join(' ');
+        if (!task) throw new Error('Usage: di skills plan "<task>" [--limit n] [--curated]');
+        const res = await invokeTool('di_skill_plan', { task, limit: Number(flags.limit ?? 6), scope: flags.curated ? 'curated' : 'all' }, { rt, caller });
+        return out(res.isError ? res : { summary: res.summary, ...(res.data as object) });
+      }
       if (sub === 'load') return out(loadSkill(rt, pos[1], { allowUnreviewed: Boolean(flags.force) }));
       if (sub === 'doctor') return out(skillsDoctor(rt));
       if (sub === 'approve') {
@@ -222,7 +229,7 @@ async function main() {
         return out({ approved: r.name, scripts: r.scripts, securityFindings: r.findings, note: 'Approved scripts can now be run by local agents via di_run_skill_script.' });
       }
       if (sub === 'run') return out(await runSkillScript(rt, caller, pos[1], pos[2], pos.slice(3)));
-      throw new Error('Usage: di skills sync|search|load|doctor|approve|run');
+      throw new Error('Usage: di skills sync|plan|search|load|doctor|approve|run');
     }
 
     if (cmd === 'doctor') {

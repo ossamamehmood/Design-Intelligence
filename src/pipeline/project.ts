@@ -150,6 +150,19 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
     }
   }
 
+  // 1b. Skills: the router picks the skills that fit this brief. They guide the creative brain and are returned to
+  // the calling agent; the user's own instructions always outrank them (see PRECEDENCE in skills/router.ts).
+  let skillPlan: ReturnType<NonNullable<ProjectRequest['planSkills']>> | undefined;
+  if (req.planSkills) {
+    try {
+      progress('Choosing skills');
+      skillPlan = req.planSkills({ task: spec.raw, deliverables: spec.deliverables, constraints: spec.constraints });
+    } catch (err) {
+      warnings.push(`Skill routing skipped: ${(err as Error).message}`);
+    }
+  }
+  const skillGuidance = skillPlan?.guidance ?? '';
+
   // 2. Direction
   progress('Developing creative directions');
   const prefs = loadPreferences(config).weights;
@@ -158,7 +171,7 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
   let directionRationale: string[] = [];
   if (brain && req.conceptIndex === undefined && !req.conceptOverride) {
     try {
-      const art = await brain.artDirect(spec, concepts, context);
+      const art = await brain.artDirect(spec, concepts, [context, skillGuidance].filter(Boolean).join('\n\n'));
       if (art && art.chosenIndex >= 0 && art.chosenIndex < concepts.length) {
         chosenIndex = art.chosenIndex;
         directionRationale = art.rationale;
@@ -197,7 +210,7 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
   let content: PageContent = generateContent(spec, chosen.archetype);
   if (brain) {
     try {
-      const copy = await brain.writeCopy(spec, chosen, content);
+      const copy = await brain.writeCopy(spec, chosen, content, skillGuidance || undefined);
       if (copy) {
         content = mergeContent(content, copy);
         llmSteps.push('Copy written by LLM');
@@ -300,7 +313,7 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
         progress('AI vision critique');
         try {
           const review = await captureForReview(primary.page.file, path.join(root, 'screens'), `${path.basename(primary.page.file, '.html')}-`);
-          const crit = await brain.critique({ brief: spec.raw, conceptTitle: chosen.title, screenshots: review.shots, classNames: review.classNames });
+          const crit = await brain.critique({ brief: spec.raw, conceptTitle: chosen.title, screenshots: review.shots, classNames: review.classNames, guidance: skillGuidance || undefined });
           if (crit) {
             llmSteps.push('Vision critique by LLM');
             const applied: string[] = [];
@@ -468,6 +481,7 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
     manifestPath: path.join(root, 'manifest.json'),
     reviewBoard: path.join(root, 'review.html'),
     preview: previewFile,
+    ...(skillPlan ? { skills: { topics: skillPlan.topics, applied: skillPlan.skills } } : {}),
     durationMs: 0,
   };
 
@@ -532,6 +546,9 @@ function projectReadme(r: ProjectResult): string {
     '## Concepts explored',
     '',
     ...r.concepts.map((c) => `- Concept ${c.id}: **${c.title}** — score ${c.score} — ${c.fonts}, accent ${c.accent}`),
+    ...(r.skills?.applied.length
+      ? ['', '## Skills applied', '', 'Your brief always takes precedence; these skills guided craft where they did not conflict with it.', '', ...r.skills.applied.map((s) => `- **${s.name}** (${s.trust === 'di' ? 'DI pack' : s.trust === 'vetted' ? 'vetted pack' : 'local, unreviewed'}) — ${s.topics.join(', ')}. Enforced by: ${s.enforcedBy}.`)]
+      : []),
     '',
     '## Quality',
     '',

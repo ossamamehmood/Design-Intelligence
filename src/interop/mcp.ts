@@ -16,6 +16,7 @@ import { ARCHETYPES } from '../design/direction/archetypes.js';
 import { FONT_PAIRINGS } from '../design/typography/type-system.js';
 import { GLOBAL_BRAND_SYSTEMS } from '../research/brand-systems.js';
 import { loadSkill } from '../skills/runtime.js';
+import { PRECEDENCE, skillTrust } from '../skills/router.js';
 import { redactDeep } from '../ai/privacy.js';
 
 export const MODERN_VERSIONS = ['2026-07-28'];
@@ -27,14 +28,15 @@ const META_SERVER = 'io.modelcontextprotocol/serverInfo';
 export const SERVER_INFO = { name: 'design-intelligence', title: 'DESIGN INTELLIGENCE (DI)', version: DI_VERSION };
 
 export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) is an autonomous design studio. Use it whenever the user wants something designed or a design checked.
-- To produce work: call di_design_project with the user's brief (it returns real files: brand identity, websites, apps, design systems, social, print, deck, email, motion, art — rendered and accessibility-audited). Pass your own copy in "content" if you have written it.
-- To explore first: di_analyze_brief → di_creative_directions; for parts: di_color_palette, di_type_system, di_design_tokens, di_logo_concepts.
+- The user's command is the spec: keep their brand name, colours, fonts, copy, deliverables and constraints intact. Skills and DI defaults improve craft; they never override what the user asked for.
+- To produce work: call di_design_project with the user's brief (it returns real files: brand identity, websites with motion/3D, apps, design systems, social, print, deck, email, MP4 motion graphics, art — rendered and audited). It routes the brief to the best skills automatically and returns them. Pass your own copy in "content" if you have written it.
+- For any other design task, start with di_skill_plan(task) to get the right skills and their key rules, load them with di_load_skill (or read di://skills/<name>), then work with the DI tool it names.
+- To explore first: di_analyze_brief → di_creative_directions; for parts: di_color_palette, di_type_system, di_design_tokens, di_logo_concepts, di_motion_system, di_spring_easing, di_3d_scene, di_motion_video.
 - To check or fix any page: di_audit_design / di_fix_design / di_critique_design.
-- Skills: di_search_skills → di_load_skill → follow the instructions.
 - Fetch outputs with di_read_file. Ask the user to rate results with di_record_feedback so DI learns their taste.
 Copy, metrics and testimonials DI writes are sample content; tell the user to replace them before publishing.`;
 
-const CAPABILITIES = { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false }, prompts: { listChanged: false } };
+const CAPABILITIES = { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false }, prompts: { listChanged: false }, completions: {} };
 
 export interface JsonRpcMessage {
   jsonrpc?: string;
@@ -161,10 +163,43 @@ export class McpProtocol {
         if (!prompt) throw new McpError(-32602, `Unknown prompt: ${String(p.name)}`);
         const args = (p.arguments ?? {}) as Record<string, string>;
         for (const a of prompt.arguments) if (a.required && !args[a.name]) throw new McpError(-32602, `Missing required argument: ${a.name}`);
+        if (prompt.name === 'use_skill') {
+          // Any skill in the library as a ready prompt: the instruction plus the full SKILL.md as an embedded resource.
+          let s: ReturnType<typeof loadSkill>;
+          try {
+            s = loadSkill(this.rt, args.skill);
+          } catch (err) {
+            throw new McpError(-32602, (err as Error).message);
+          }
+          const uri = `di://skills/${encodeURIComponent(s.name)}`;
+          const notes = (s as { provenance?: { note?: string } }).provenance?.note;
+          return {
+            result: {
+              description: `${s.name}: ${s.description}`.slice(0, 300),
+              messages: [
+                { role: 'user', content: { type: 'text', text: prompt.render(args) + (notes ? `\n\nNote: ${notes}` : '') } },
+                { role: 'user', content: { type: 'resource', resource: { uri, mimeType: 'text/markdown', text: String(redactDeep(s.instructions)) } } },
+              ],
+            },
+          };
+        }
         return { result: { description: prompt.description, messages: [{ role: 'user', content: { type: 'text', text: prompt.render(args) } }] } };
       }
-      case 'completion/complete':
-        return { result: { completion: { values: [], hasMore: false } } };
+      case 'completion/complete': {
+        // Autocomplete skill names for the use_skill prompt and the di://skills/{name} template (DI + vetted first).
+        const ref = (p.ref ?? {}) as { type?: string; name?: string; uri?: string };
+        const arg = (p.argument ?? {}) as { name?: string; value?: string };
+        const wantsSkill = (ref.type === 'ref/prompt' && ref.name === 'use_skill' && arg.name === 'skill') || (ref.type === 'ref/resource' && ref.uri === 'di://skills/{name}' && arg.name === 'name');
+        if (!wantsSkill) return { result: { completion: { values: [], hasMore: false } } };
+        const q = String(arg.value ?? '').toLowerCase();
+        const rank = { di: 0, vetted: 1, local: 2 } as const;
+        const names = this.rt.skills
+          .loadRegistry()
+          .filter((r) => r.securityStatus === 'clean' && r.name.toLowerCase().includes(q))
+          .sort((a, b) => rank[skillTrust(this.rt, a)] - rank[skillTrust(this.rt, b)] || (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name))
+          .map((r) => r.name);
+        return { result: { completion: { values: names.slice(0, 100), total: names.length, hasMore: names.length > 100 } } };
+      }
       default:
         throw new McpError(-32601, `Method not found: ${msg.method}`);
     }
@@ -177,6 +212,12 @@ export class McpProtocol {
       { uri: 'di://font-pairings', name: 'font-pairings', title: 'Font pairings (SIL OFL)', mimeType: 'application/json' },
       { uri: 'di://brand-systems', name: 'brand-systems', title: 'Reference design systems', mimeType: 'application/json' },
       { uri: 'di://projects', name: 'projects', title: 'Recent DI projects', mimeType: 'application/json' },
+      // DI's own and vetted packs are listed for browsing; every other skill is reachable via di://skills/{name}.
+      ...this.rt.skills
+        .loadRegistry()
+        .filter((r) => r.securityStatus === 'clean' && skillTrust(this.rt, r) !== 'local')
+        .sort((a, b) => (skillTrust(this.rt, a) === 'di' ? 0 : 1) - (skillTrust(this.rt, b) === 'di' ? 0 : 1) || a.name.localeCompare(b.name))
+        .map((r) => ({ uri: `di://skills/${encodeURIComponent(r.name)}`, name: `skill:${r.name}`, title: `Skill: ${r.name}${skillTrust(this.rt, r) === 'di' ? ' (DI)' : ''}`, mimeType: 'text/markdown', description: r.description.replace(/\s+/g, ' ').slice(0, 200) })),
     ];
   }
 
@@ -236,5 +277,31 @@ const PROMPTS: Array<{ name: string; title: string; description: string; argumen
       { name: 'description', description: 'What the brand does and how it should feel', required: false },
     ],
     render: (a) => `Create a brand identity for "${a.brand}"${a.description ? ` — ${a.description}` : ''}. Use di_design_project with deliverables ["brand-identity"] and show me the logo concept ideas and the guidelines PDF path.`,
+  },
+  {
+    name: 'design_with_skills',
+    title: 'Design with the best skills',
+    description: 'Plan the right skills for any design task, apply them, and produce or fix the work with DI — keeping the request intact.',
+    arguments: [{ name: 'task', description: 'What you want designed, built, reviewed or animated', required: true }],
+    render: (a) => `Task: ${a.task}
+
+1. Call di_skill_plan with this task. Tell me in one line which skills you will use and why.
+2. Load the top two or three with di_load_skill and follow their guidance.
+3. Do the work with the DI tool the plan names (di_design_project to produce, di_audit_design / di_fix_design to review, di_motion_system or di_3d_scene for motion and 3D).
+4. Report what you produced or changed, with file paths, QA scores and which skill rules shaped the result.
+
+Precedence:\n${PRECEDENCE.join('\n')}`,
+  },
+  {
+    name: 'use_skill',
+    title: 'Use a skill',
+    description: 'Apply any skill from DI\'s library to a task. The skill\'s full instructions are attached.',
+    arguments: [
+      { name: 'skill', description: 'Skill name (e.g. impeccable, anti-ui-slop, frontend-design, emil-design-eng, di-motion-design)', required: true },
+      { name: 'task', description: 'What to do with it', required: true },
+    ],
+    render: (a) => `Use the "${a.skill}" skill (attached below) for this task: ${a.task}
+
+Follow the skill's process. Where it calls for producing, rendering or checking design, use DI's tools (di_design_project, di_audit_design, di_fix_design, di_critique_design, di_motion_system, di_3d_scene). The user's request outranks the skill: keep their names, colours, fonts, copy and constraints intact.`,
   },
 ];

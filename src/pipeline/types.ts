@@ -18,8 +18,20 @@ export interface CreativeBrain {
   readonly label: string; // e.g. "anthropic:claude-opus-5-5"
   refineSpec(spec: DesignSpec, context: string): Promise<Partial<DesignSpec> | undefined>;
   artDirect(spec: DesignSpec, concepts: CreativeConcept[], context: string): Promise<{ chosenIndex: number; rationale: string[] } | undefined>;
-  writeCopy(spec: DesignSpec, concept: CreativeConcept, draft: PageContent): Promise<Partial<PageContent> | undefined>;
-  critique(input: { brief: string; conceptTitle: string; screenshots: Array<{ label: string; path: string }>; classNames: string[] }): Promise<CritiqueResult | undefined>;
+  /** `guidance` = skill guidance from the router (always subordinate to the brief). */
+  writeCopy(spec: DesignSpec, concept: CreativeConcept, draft: PageContent, guidance?: string): Promise<Partial<PageContent> | undefined>;
+  critique(input: { brief: string; conceptTitle: string; screenshots: Array<{ label: string; path: string }>; classNames: string[]; guidance?: string }): Promise<CritiqueResult | undefined>;
+}
+
+/** The skills the router chose for a project, as recorded in the manifest and returned to agents. */
+export interface AppliedSkill {
+  name: string;
+  trust: 'di' | 'vetted' | 'local';
+  topics: string[];
+  why: string;
+  enforcedBy: string;
+  rules: string[];
+  load: { tool: 'di_load_skill'; name: string; uri: string };
 }
 
 export interface ProjectRequest {
@@ -42,6 +54,8 @@ export interface ProjectRequest {
   heroVisual?: 'auto' | 'mockup' | 'art' | 'shader' | '3d';
   /** Motion-graphics videos to export as MP4 when the 'motion' deliverable is requested (default: all five). */
   motionTemplates?: Array<import('../design/compose/motion-graphics.js').MotionTemplate>;
+  /** Skill router (bound to the runtime by the caller). Chooses the skills that guide this project. */
+  planSkills?: (input: { task: string; deliverables: string[]; constraints: string[] }) => { skills: AppliedSkill[]; guidance: string; topics: string[] };
   onProgress?: (message: string) => void;
 }
 
@@ -81,6 +95,8 @@ export interface ProjectResult {
   reviewBoard: string;
   /** Above-the-fold JPEG of the primary deliverable, for agents that can view images. */
   preview?: string;
+  /** Skills that guided this project (precedence: the user's brief always wins). */
+  skills?: { topics: string[]; applied: AppliedSkill[] };
   learningEntryId?: string;
   durationMs: number;
 }

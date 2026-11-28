@@ -177,12 +177,21 @@ export function extractActionableRules(body: string, maxRules = 8): string[] {
   return rules;
 }
 
-export function toPortablePath(p: string): string {
+/**
+ * Registry paths are stored portably: skills inside DI's own checkout as "@di/…" (works wherever the repo is
+ * cloned), other skills home-relative as "~/…" (never embeds the local username).
+ */
+export function toPortablePath(p: string, rootDir?: string): string {
+  if (rootDir) {
+    const rel = path.relative(rootDir, p);
+    if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) return `@di/${rel.replace(/\\/g, '/')}`;
+  }
   const home = os.homedir();
   return p.startsWith(home) ? `~${p.slice(home.length)}`.replace(/\\/g, '/') : p;
 }
 
-export function fromPortablePath(p: string): string {
+export function fromPortablePath(p: string, rootDir?: string): string {
+  if (p.startsWith('@di/') && rootDir) return path.join(rootDir, p.slice(4));
   return p.startsWith('~/') || p.startsWith('~\\') ? path.join(os.homedir(), p.slice(2)) : p;
 }
 
@@ -313,13 +322,22 @@ export class SkillDiscoveryEngine {
 
     records.sort((a, b) => a.name.localeCompare(b.name));
     // Store home-relative paths ("~/…") so the committed registry never embeds the local username.
-    fs.writeFileSync(this.registryPath, JSON.stringify(records.map((r) => ({ ...r, path: toPortablePath(r.path) })), null, 2), 'utf8');
+    fs.writeFileSync(this.registryPath, JSON.stringify(records.map((r) => ({ ...r, path: toPortablePath(r.path, this.config.rootDir) })), null, 2), 'utf8');
     return records;
   }
 
   loadRegistry(): SkillRecord[] {
     if (fs.existsSync(this.registryPath)) {
-      return (JSON.parse(fs.readFileSync(this.registryPath, 'utf8')) as SkillRecord[]).map((r) => ({ ...r, path: fromPortablePath(r.path) }));
+      return (JSON.parse(fs.readFileSync(this.registryPath, 'utf8')) as SkillRecord[]).map((r) => {
+        // Older registries stored repo skills home-relative; re-anchor any path that points into a DI checkout.
+        const legacy = r.path.match(/[/\\](skills|external-skills)[/\\].+$/);
+        const resolved = fromPortablePath(r.path, this.config.rootDir);
+        if (!fs.existsSync(resolved) && legacy && /design-intelligence/i.test(r.path)) {
+          const candidate = path.join(this.config.rootDir, legacy[0].slice(1));
+          if (fs.existsSync(candidate)) return { ...r, path: candidate };
+        }
+        return { ...r, path: resolved };
+      });
     }
     return this.syncRegistry();
   }

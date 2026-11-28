@@ -39,6 +39,12 @@ import { browserAvailable } from '../render/browser.js';
 import { providerStatus } from '../ai/providers.js';
 import { exposePrivateToAgents, redactDeep } from '../ai/privacy.js';
 import { loadSkill, readSkillResource, runSkillScript, searchSkills, skillsDoctor } from '../skills/runtime.js';
+import { planSkills, type SkillPlan } from '../skills/router.js';
+import type { AppliedSkill } from '../pipeline/types.js';
+
+function toAppliedPlan(p: SkillPlan): { topics: string[]; guidance: string; skills: AppliedSkill[] } {
+  return { topics: p.topics, guidance: p.guidance, skills: p.skills.map((s) => ({ name: s.name, trust: s.trust, topics: s.topics, why: s.why, enforcedBy: s.enforcedBy, rules: s.rules, load: s.load })) };
+}
 
 export interface ToolContext {
   rt: DIRuntime;
@@ -119,6 +125,7 @@ export const TOOLS: DITool[] = [
         motion: { type: 'string', enum: ['auto', 'none', 'subtle', 'expressive'], default: 'auto', description: 'Motion intensity for web pages. auto = per-archetype choreography (springs, scroll reveals, split-text, count-ups, chart draw-on, magnetic CTAs, marquee); none = static.' },
         hero_visual: { type: 'string', enum: ['auto', 'mockup', 'art', 'shader', '3d'], default: 'auto', description: 'Hero visual: product UI mockup, generative art, live WebGL shader, or real-time Three.js 3D scene (orb, glass knot, particles, globe, device, shapes). auto also honours "3D/WebGL/shader" in the brief.' },
         motion_templates: { type: 'array', items: { type: 'string', enum: ['logo-sting', 'kinetic-type', 'product-reel', 'stat-counter', 'social-story'] }, description: 'Which motion-graphics videos (verified H.264 MP4) to export when the motion deliverable is included. Default: all five.' },
+        use_skills: { type: 'boolean', default: true, description: 'Route the brief to the best-matching skills (DI packs, vetted packs, local library); their guidance steers the creative brain and they are returned for you to load. The brief always outranks skills.' },
         content: { type: 'object', description: 'Optional copy written by you: any of heroHeadline, heroSubhead, heroEyebrow, primaryCta, secondaryCta, tagline, features[{title,body,icon}], stats[{value,label}], steps[{title,body}], testimonial{quote,role}, faq[{q,a}], ctaHeading, ctaBody, navLinks[], records{label,items[6]}.' },
         use_llm: { type: 'boolean', default: true, description: 'Use the LLM configured in DI (DI_LLM_PROVIDER) for strategy/copy, if any.' },
         critique: { type: 'boolean', default: false, description: 'Send screenshots to DI\'s configured vision LLM for an art-direction critique; patches are kept only if QA does not regress.' },
@@ -143,6 +150,7 @@ export const TOOLS: DITool[] = [
         motion: input.motion as ProjectRequest['motion'],
         heroVisual: input.hero_visual as ProjectRequest['heroVisual'],
         motionTemplates: input.motion_templates as ProjectRequest['motionTemplates'],
+        planSkills: input.use_skills === false ? undefined : (i) => toAppliedPlan(planSkills(ctx.rt, { ...i, scope: 'all', limit: 6 })),
         includePrivateContext: !ctx.caller.remote && exposePrivateToAgents(),
         onProgress: ctx.progress,
       });
@@ -157,12 +165,13 @@ export const TOOLS: DITool[] = [
         system: r.system,
         deliverables: r.deliverables.map((d) => ({ kind: d.kind, title: d.title, files: d.files.map((f) => `${relOut(ctx.rt, r.outputDir)}/${f}`), notes: d.notes })),
         qa,
+        skills: r.skills ? { precedence: 'Your brief always outranks skill guidance.', topics: r.skills.topics, applied: r.skills.applied.map((s) => ({ name: s.name, trust: s.trust, topics: s.topics, enforcedBy: s.enforcedBy, load: s.load })) } : undefined,
         critique: r.critique ? { summary: r.critique.summary, scores: r.critique.scores, applied: r.critique.appliedPatches, reverted: r.critique.rejectedPatches } : undefined,
         llm: r.llm,
         warnings: r.warnings,
         reviewBoard: `${relOut(ctx.rt, r.outputDir)}/review.html`,
         contentNotice: 'Copy/metrics/testimonials are sample content — replace with real, verified material before publishing.',
-        nextSteps: [`Read files with di_read_file (task_id "${r.taskId}")`, `Record taste feedback with di_record_feedback (task_id "${r.taskId}")`],
+        nextSteps: [`Read files with di_read_file (task_id "${r.taskId}")`, ...(r.skills?.applied.length ? [`For deeper guidance, load a skill with di_load_skill (e.g. "${r.skills.applied[0].name}")`] : []), `Record taste feedback with di_record_feedback (task_id "${r.taskId}")`],
       };
       const images = r.preview ? [{ path: r.preview, caption: `${r.spec.brandName} — ${r.chosen.title} (primary page, above the fold)` }] : [];
       return {
@@ -699,6 +708,34 @@ export const TOOLS: DITool[] = [
     handler: async (input, ctx) => {
       const hits = searchSkills(ctx.rt, String(input.query), Number(input.limit ?? 8), input.category as string | undefined);
       return { summary: hits.map((h) => `${h.name} [${h.executability}${h.security !== 'clean' ? ', review' : ''}]`).join(', ') || 'No skills matched.', data: hits };
+    },
+  },
+  {
+    name: 'di_skill_plan',
+    title: 'Plan which skills to use',
+    category: 'skills',
+    description:
+      'Start here for any design task. Routes the task to the best skills in DI\'s library (DI packs, vetted third-party packs like Impeccable, Anthropic frontend-design, Hallmark, Taste, Uizze, Emil Kowalski, Vercel guidelines, and this machine\'s skills), ranked by relevance × quality × trust and kept diverse. Returns each skill\'s key rules, why it fits, which DI tool enforces it, how to load it, a precedence list (the user\'s instructions always win), and a ready-to-use guidance block.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        task: { type: 'string', minLength: 3, maxLength: 4000, description: 'What the user wants, in their words (brief, page, component, review, animation…).' },
+        deliverables: { type: 'array', items: { type: 'string', enum: deliverableEnum }, description: 'Optional: what will be produced (improves routing).' },
+        limit: { type: 'integer', minimum: 1, maximum: 12, default: 6 },
+        scope: { type: 'string', enum: ['all', 'curated'], default: 'all', description: 'curated = DI + vetted packs only (reproducible on any machine).' },
+      },
+      required: ['task'],
+      additionalProperties: false,
+    },
+    annotations: RO,
+    handler: async (input, ctx) => {
+      const spec = analyzeBrief(String(input.task));
+      const deliverables = (input.deliverables as string[] | undefined) ?? (/\b(landing|website|web ?site|page|portfolio|dashboard|app|email|deck|poster|brand|logo)\b/i.test(String(input.task)) ? spec.deliverables : []);
+      const plan = planSkills(ctx.rt, { task: String(input.task), deliverables, constraints: spec.constraints, limit: Number(input.limit ?? 6), scope: (input.scope as 'all' | 'curated' | undefined) ?? 'all' });
+      return {
+        summary: plan.skills.length ? `Topics: ${plan.topics.join(', ')}. Use: ${plan.skills.map((s) => `${s.name} (${s.trust})`).join(', ')}. The user's instructions always outrank skill guidance.` : 'No matching skills; proceed with DI tools directly.',
+        data: { ...plan, next: plan.skills.length ? `Load the top skills with di_load_skill (or read di://skills/<name>), then produce with ${plan.skills[0].nativeTool ?? 'di_design_project'} — keeping the user's command intact.` : undefined },
+      };
     },
   },
   {

@@ -1,122 +1,379 @@
 <p align="center">
-  <img src="./assets/di-banner.svg" alt="DESIGN INTELLIGENCE (DI)" width="100%" />
+  <img src="./assets/di-banner.svg" alt="DESIGN INTELLIGENCE — the autonomous design studio any AI can use" width="100%" />
 </p>
 
-# DESIGN INTELLIGENCE (DI)
+<p align="center">
+  <b>Brief in. Finished, verified design out.</b><br />
+  Brand identities, websites with motion and real-time 3D, apps, design systems, social, print, decks and video:<br />
+  rendered in a real browser, audited, and fixed before you see them. It works with any AI, or none.
+</p>
 
-**An autonomous design studio any AI can use.** Give it a brief; it researches, proposes three directions, builds a verified design system and produces real, finished files. Every page is rendered in a real browser, audited for accessibility and craft, and automatically fixed before you see it.
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-0.5.0-5A5CFF?style=flat-square" />
+  <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
+  <img alt="tools" src="https://img.shields.io/badge/tools-27-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-1%2C773-1F2937?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-41%20passing-0F766E?style=flat-square" />
+</p>
 
-It works with Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Grok, Llama/Ollama and anything else that speaks MCP, HTTP or function calling. It also works with no AI at all: the deterministic engine sets a quality floor, and a model raises the ceiling.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#use-it-from-any-ai">Use it from any AI</a> ·
+  <a href="#skills-the-intelligence-layer">Skills</a> ·
+  <a href="#recipes">Recipes</a> ·
+  <a href="#tools">Tools</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+---
+
+## Why DI
+
+- **Finished files, not suggestions.** You get the logo suite, the website, the PDF guidelines, the MP4 and the token package, ready to use.
+- **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
+- **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
+- **Smart skills.** A router picks the best of 1,773 indexed skills for each brief. These include DI's own packs and vetted packs from Anthropic, Impeccable, Hallmark, Taste, Uizze, Emil Kowalski and Vercel. Their guidance steers the work, and DI's own checks enforce it.
+- **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
+
+## Quick start
+
+**You need:** Node.js ≥ 22.12, plus Chrome, Edge or Chromium for rendering, PDF and MP4. A model API key is optional.
 
 ```bash
-npm install && npm run build
-npx tsx src/cli.ts project "Pulse — an AI bookkeeping assistant for freelancers. Brand identity, landing page, social campaign and pitch deck. Trustworthy, modern."
+git clone https://github.com/ossamamehmood/Design-Intelligence.git && cd Design-Intelligence
+npm install
+npx tsx src/cli.ts doctor        # checks browser, skills and the MCP server
+npx tsx src/cli.ts project "Pulse — an AI bookkeeping assistant for freelancers. Brand identity, landing page and pitch deck. Trustworthy, modern."
 ```
 
-About 25 seconds later, `output/<taskId>/` contains:
+About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-ready board with three directions explored, every deliverable, QA scores, the skills that shaped the work, and next steps.
 
-- **Brand identity:** a logo system (four concept marks, a color/mono/reversed suite, horizontal and stacked lockups), a brand-guidelines PDF, a business-card PDF with bleed, and a favicon/app-icon set (ICO + PNG + manifest).
-- **Website:** the landing page plus a living style guide, each audited at 390, 820 and 1440 px. Pages ship with a per-brand motion language, and the hero can be a live WebGL shader or a real-time Three.js 3D scene.
-- **Design tokens:** W3C DTCG 2025.10 JSON, CSS, SCSS, Tailwind v4 and v3, SwiftUI, Android XML (light and night) and Jetpack Compose.
-- **Campaign assets:** a social set of seven platform-exact PNGs and a 16:9 pitch deck PDF.
-- **`review.html`:** a client-ready board comparing the three directions, with every deliverable, its QA scores and next steps.
+<details>
+<summary><b>What's in the output folder</b></summary>
+
+| Folder | Contents |
+|---|---|
+| `index.html`, `portfolio.html`, `product.html`, `dashboard.html`, `app-*.html` | Responsive pages with the brand's motion language and an optional live-shader or 3D hero, audited at 3 breakpoints |
+| `brand/` | Four logo concepts, a colour/mono/reversed mark suite, lockups, a guidelines PDF, a business card with bleed, and favicons and app icons |
+| `tokens/` | W3C DTCG 2025.10 JSON, CSS, SCSS, Tailwind v4/v3, SwiftUI, Android XML and Jetpack Compose |
+| `social/`, `print/`, `deck/`, `email/` | Seven platform-exact social PNGs, an A3 poster PDF, a 16:9 deck PDF and a responsive HTML email |
+| `motion/` | Verified H.264 MP4s (logo sting, kinetic type, product reel, stat counter, 9:16 story) with posters, brand loaders and a Lottie badge |
+| `screens/`, `review.html`, `manifest.json` | Screenshots, the review board, and a machine-readable record of everything, including QA and applied skills |
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A([Your brief]) --> B[Understand<br/>industry · audience · tone · deliverables]
+  B --> C[Skill plan<br/>best skills + precedence]
+  C --> D[3 directions<br/>13 archetypes]
+  D --> E[Verified system<br/>OKLCH colour · type · motion]
+  E --> F[Compose<br/>web · brand · print · video · 3D]
+  F --> G[Render & audit<br/>390 · 820 · 1440 px]
+  G -- issues --> H[Auto-fix]
+  H --> G
+  G --> I([Exports + review board])
+  I -. your rating .-> J[(Taste model)]
+  J -.-> D
+```
+
+The deterministic engine sets the quality floor. An optional LLM (any of 35 providers) raises the ceiling: it refines the strategy, art-directs and writes copy, and runs a vision critique whose patches are kept only if QA doesn't drop.
 
 ## What it designs
 
 | Discipline | Deliverables |
 |---|---|
-| Brand & identity | Logo concepts, mark suite, lockups, guidelines PDF, business card, favicons/app icons |
-| Web & product | Landing pages, portfolios, e-commerce product pages, dashboards (dark/light), mobile app screens, each with a per-brand motion language |
-| Motion & 3D for the web | Springs compiled to CSS `linear()`, scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic CTAs, parallax, a pausable marquee, View Transitions; 7 live WebGL shader backgrounds; 6 real-time Three.js scenes (orb, glass knot, particles, globe, device, shapes) |
-| Design systems | OKLCH color system (light + dark, contrast-solved, CVD-checked), fluid type scale, spacing/radius/motion tokens, component CSS, living style guide, multi-platform token export |
-| Marketing & print | Social media sets (feed, portrait, story, link preview, banner), A3 poster PDF, 16:9 deck PDF, responsive HTML email |
-| Motion graphics & art | Verified H.264 MP4s with poster frames: logo sting, kinetic type, product reel, stat counter and 9:16 story. Also brand loaders, a Lottie badge, and seeded generative art (SVG + PNG) |
-| Quality | Rendered audit: WCAG (computed contrast, proven contrast over animated backgrounds, 2.5.8, names, structure, focus, pause controls, reduced motion), responsive overflow, motion hygiene, performance (LCP, CLS, long tasks, gzip weight) and visual anti-slop. Includes auto-remediation and an AI vision critique |
-
-Directions come from 13 creative archetypes and 24 license-safe (SIL OFL) font pairings. DI scores them against the brief and against your own feedback (`di feedback <taskId> 5 "loved the type"`).
-
-### Motion and 3D, built to production standards
-
-- **Choreography per archetype.** Editorial brands get line-by-line headline reveals and parallax. Dark tech gets blur-up reveals, spotlight cards and magnetic buttons. Civic and data products stay calm.
-- **Physics, not guesses.** Springs are solved analytically and compiled to CSS `linear()`, with a cubic-bezier fallback.
-- **Fast by construction.**
-  - Animations use only compositor-friendly properties.
-  - three.js is tree-shaken into one ~140 KB-gzip classic script, lazy-loaded near the viewport.
-  - Resolution is capped, and rendering pauses off-screen and in background tabs.
-- **Accessible by construction.**
-  - Everything works without JS.
-  - `prefers-reduced-motion` gets still frames.
-  - Every live visual or marquee has a pause control (WCAG 2.2.2), remembered across pages.
-  - Text over an animated shader is **guaranteed** readable: the scrim opacity is solved from the shader's palette bound, and QA re-verifies it on the live page.
-- **Video without ffmpeg.** Frames are captured deterministically and encoded with WebCodecs into a faststart MP4. DI then plays the file back to verify it.
+| Brand & identity | Logo concepts, mark suite, lockups, a guidelines PDF, a business card, favicons and app icons |
+| Web & product | Landing pages, portfolios, e-commerce product pages, dark/light dashboards and mobile app screens, each with a per-brand motion language |
+| Motion & 3D for the web | Springs compiled to CSS `linear()`, scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic CTAs, parallax, View Transitions; 7 live WebGL shaders; 6 real-time Three.js scenes |
+| Design systems | An OKLCH colour system (light and dark, contrast-solved, CVD-checked), a fluid type scale, spacing, radius and motion tokens, a living style guide, and exports for 7 platforms |
+| Marketing & print | Social sets, an A3 poster PDF, a 16:9 deck PDF and a responsive HTML email |
+| Motion graphics & art | Verified H.264 MP4s with posters, brand loaders, a Lottie badge, and seeded generative art |
+| Quality | Rendered audits (WCAG, responsive, motion, performance, anti-slop) with auto-fix and an AI vision critique |
 
 ## Use it from any AI
 
-| | |
-|---|---|
-| **MCP** (stdio + Streamable HTTP, protocol 2026-07-28 and 2024–2025 versions) | Claude Desktop/Code/claude.ai, ChatGPT developer mode, Codex, Copilot, Cursor, Windsurf, Gemini CLI, Cline, Continue, Zed, Goose, LM Studio… |
-| **REST + OpenAPI 3.1** | Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain |
-| **Function-calling schemas** | OpenAI-compatible (most providers), Anthropic, Gemini — `di tools --format …` |
-| **DI's own agent** | `di agent "<goal>"` driven by any of 35 providers (`DI_LLM_PROVIDER=deepseek`, `zai`, `qwen`, `moonshot`, `anthropic`, `openai`, `google`, `ollama`, `custom`…) |
-| **Agent files** | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Copilot/Cursor rules, `llms.txt`, `skills/design-intelligence/SKILL.md` |
+| Your AI | How it connects | Set up with |
+|---|---|---|
+| Claude Code / Desktop, Cursor, VS Code Copilot, Windsurf, Codex, Gemini CLI, Cline, Continue, Zed, Goose, LM Studio, OpenCode | MCP over stdio | `di connect <client>` |
+| ChatGPT (developer mode), claude.ai connectors | MCP over Streamable HTTP | `di serve` + an HTTPS tunnel + `DI_API_TOKEN` |
+| Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain | REST + OpenAPI 3.1 (26 operations) | `https://<host>/openapi.json` |
+| Any model with function calling | OpenAI, Anthropic and Gemini tool schemas | `di tools --format openai\|anthropic\|gemini` |
+| DeepSeek, GLM, Qwen, Kimi, Mistral, Llama… driving DI | DI's own agent loop | `di agent "<goal>" --provider deepseek` |
+| Anything with a shell | CLI, JSON out | `di call <tool> @input.json` |
 
-`di connect <client>` prints a ready-to-paste config. Full guide: **[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)**.
-
-## Commands
+<details>
+<summary><b>Claude Code</b>: one command, available in every project</summary>
 
 ```bash
-di project "<brief>" [--deliverables a,b] [--color #hex] [--mode dark] [--archetype id] [--critique]
-           [--motion auto|none|subtle|expressive] [--hero auto|mockup|art|shader|3d] [--motion-templates logo-sting,social-story]
-di call di_3d_scene '{"scene":"globe","brand_color":"#0F766E","video":true}'   # standalone 3D scene + still + MP4
-di call di_motion_video '{"brief":"…","template":"kinetic-type"}'              # any motion template → verified MP4
-di agent "<goal>" --provider deepseek          # any LLM drives DI's tools
-di call <tool> '<json>'                        # run any tool directly
-di mcp | di serve                              # MCP stdio | Studio + REST + OpenAPI + MCP over HTTP
-di tools --format openai|anthropic|gemini|mcp|openapi
-di connect claude-desktop|cursor|vscode|codex|gemini-cli|chatgpt|…
-di llm providers | di llm test --provider qwen
-di skills search "<q>" | load <name> | doctor | approve <name>
-di feedback <taskId> <1-5> "<note>"
-di doctor
+claude mcp add design-intelligence --scope user -- npx tsx <repo>/src/mcp.ts
+# or, after `npm run build`:
+claude mcp add design-intelligence --scope user -- node <repo>/dist/mcp.js
 ```
 
-(`di` is `npx tsx src/cli.ts` in a checkout, or `node dist/cli.js` after `npm run build`.)
+</details>
 
-## Skills
+<details>
+<summary><b>Claude Desktop, Cursor, VS Code, Windsurf</b>: JSON config</summary>
 
-DI ships its own skill packs in [`skills/`](skills): `design-intelligence`, `di-motion-design`, `di-web-3d` and `di-anti-slop-design`.
+Run `di connect claude-desktop` (or `cursor`, `vscode`, `windsurf` …) to print the exact block with your paths:
 
-It also bundles 45 vetted third-party design skills in [`external-skills/`](external-skills):
-- Anthropic's `frontend-design`
-- Impeccable
-- Hallmark
-- Taste Skill
-- Uizze's anti-UI-slop pack
-- Emil Kowalski's 20 design-engineering and animation skills
-- Vercel's Web Interface Guidelines
-- jakubkrehel's `better-*` skills
-- GreenSock's GSAP skills
-- Google's Stitch skills
+```json
+{
+  "mcpServers": {
+    "design-intelligence": { "command": "node", "args": ["<repo>/dist/mcp.js"] }
+  }
+}
+```
 
-Each is pinned to an upstream commit, ships with its licence, and records in `SOURCE.json` what was left out (executable tooling and demo assets) and which DI tool to use instead.
+</details>
 
-DI also indexes your local agent-skill libraries (1,773 skills on this machine in total), ranks every skill with a deterministic quality score, and makes each one usable by any agent. Agents can full-text search them (`di_search_skills`), load a skill's complete SKILL.md progressively along with its resources (`di_load_skill`, `di_read_skill_resource`), and see each skill's honest executability:
+<details>
+<summary><b>ChatGPT</b>: remote MCP connector</summary>
 
-- **native:** DI implements it directly.
-- **instructional:** the agent follows the SKILL.md.
-- **scripted:** scripts run only after you approve them locally, in a sandbox with no API keys.
-- **external:** needs another app, such as Figma or Unity.
+1. Set a long random token: `DI_API_TOKEN=<40+ random characters>`.
+2. Start DI with `npm run serve`. It listens on `127.0.0.1:4173`.
+3. Expose it with a tunnel you trust, for example `cloudflared tunnel --url http://127.0.0.1:4173`.
+4. Open ChatGPT → Settings → Apps & Connectors → Advanced → Developer mode → Create connector.
+   - URL: `https://<tunnel-host>/t/<token>/mcp`
+   - Authentication: none (the token is in the URL)
 
-## Quality, privacy and honesty
+Anyone with that URL can use your DI while the tunnel runs. Keep the token secret and stop the tunnel when you're done. Private knowledge is never served over HTTP.
 
-- Nothing ships unrendered. QA measures what users actually see, then fixes it: hue-preserving contrast corrections, 44 px targets, grid blowouts, focus states, reduced motion. Anything it can't fix safely is reported as a human follow-up.
-- Private by default:
-  - The server binds to 127.0.0.1 and refuses to listen on a network address without a token.
-  - Over HTTP, DI never returns private knowledge (your profile, past projects or client data), and file access is confined to the output folder.
-  - Secrets and home-directory paths are redacted from everything sent to a model.
-  - An LLM is used only when you opt in.
-- DI generates copy, metrics and testimonials as sample content and labels them that way.
-- Known limits are in [CAPABILITIES.md](CAPABILITIES.md): photography and raster illustration need an external image model, wordmark text must be outlined before trademark filing, print PDFs are RGB, MP4s are silent and need a Chromium-based browser with WebCodecs, and WebGL timings measured on software GPUs are indicative only.
+</details>
+
+<details>
+<summary><b>Let any LLM drive DI</b>: 35 providers, opt-in</summary>
+
+```bash
+DI_LLM_PROVIDER=deepseek DEEPSEEK_API_KEY=sk-... npx tsx src/cli.ts agent "Design a calm landing page for a sleep clinic"
+npx tsx src/cli.ts llm providers   # anthropic, openai, google, deepseek, zai, qwen, moonshot, mistral, ollama, custom …
+```
+
+</details>
+
+Inside any AI, ask naturally ("design a landing page for…", "audit this page", "animate our onboarding"). DI's MCP instructions tell the model to keep your request intact and to start with the right skills.
+
+## Skills: the intelligence layer
+
+DI connects 1,773 skills to its pipeline and makes every one usable from any AI.
+
+| Tier | What it is | Trust |
+|---|---|---|
+| **DI packs** ([`skills/`](skills)) | `design-intelligence`, `di-motion-design`, `di-web-3d`, `di-anti-slop-design` | Written for DI; their rules are injected into prompts |
+| **Vetted packs** ([`external-skills/`](external-skills), 45 skills) | Anthropic `frontend-design` · Impeccable · Hallmark · Taste Skill · Uizze (`anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui`) · Emil Kowalski's 20 design-engineering and animation skills · Vercel `web-design-guidelines` · jakubkrehel `better-*` · GreenSock GSAP · Google Stitch | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
+
+**How routing works.** For each brief or task, DI:
+1. Finds the topics involved: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.
+2. Ranks skills by relevance × quality × trust, keeping no more than two per pack.
+3. Extracts each skill's strongest rules.
+4. Names the DI check that enforces each topic. For example, anti-slop maps to the `slop-*` visual lint, and motion to the motion system plus motion audit.
+
+The plan steers the AI brain (art direction, copy, critique). It's recorded in `manifest.json`, the project README and the review board, and returned to your AI so it can load the skills.
+
+**Precedence (always):**
+1. Your explicit instructions: brief, brand name, colours, fonts, copy, deliverables, constraints.
+2. Accessibility and legal requirements.
+3. DI's verified design system.
+4. Skill guidance, which raises craft only where it doesn't conflict with 1–3.
+
+**Use skills anywhere:**
+
+| Where | How |
+|---|---|
+| MCP prompts | `design_with_skills` (plan → load → produce), `use_skill` (any skill with its full instructions attached; names autocomplete) |
+| MCP resources | `di://skills/<name>` for any skill; DI and vetted packs are listed for browsing |
+| Tools (MCP, REST, function calling) | `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
+| CLI | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
+| Automatically | `di_design_project` routes every brief (turn off with `use_skills: false`) |
+
+## Recipes
+
+<details open>
+<summary><b>A landing page with a 3D hero, using your own copy</b></summary>
+
+```bash
+npx tsx src/cli.ts call di_design_project @brief.json
+```
+
+```json
+{
+  "brief": "Northwind — freight visibility for global shippers. Landing page. Precise, calm, premium.",
+  "brand_color": "#0F766E",
+  "hero_visual": "3d",
+  "motion": "expressive",
+  "content": { "heroHeadline": "Every container, one clear view.", "primaryCta": "Book a demo" }
+}
+```
+
+Your headline, CTA and colour are used exactly as given. DI builds the system, the globe hero and the motion around them, then audits the result.
+
+</details>
+
+<details>
+<summary><b>A brand identity</b></summary>
+
+```bash
+npx tsx src/cli.ts project "Fieldnote — a slow-living magazine about craft and food. Brand identity and editorial website." --deliverables brand-identity,landing-page
+```
+
+</details>
+
+<details>
+<summary><b>Audit and fix any page</b></summary>
+
+```bash
+npx tsx src/cli.ts call di_audit_design '{"target":"path/to/page.html"}'
+npx tsx src/cli.ts call di_fix_design   '{"target":"path/to/page.html"}'   # writes page.fixed.html
+```
+
+The scores cover accessibility, responsive, visual (including `slop-*` tells), technical, motion and performance.
+
+</details>
+
+<details>
+<summary><b>Motion graphics for social, and a 3D scene for your own site</b></summary>
+
+```bash
+npx tsx src/cli.ts call di_motion_video '{"brief":"Fieldnote — a slow-living magazine","template":"social-story"}'
+npx tsx src/cli.ts call di_3d_scene '{"scene":"globe","brand_color":"#0F766E","mode":"dark","video":true}'
+```
+
+`di_3d_scene` returns an embed snippet and the files to copy: the three.js bundle and the scene script.
+
+</details>
+
+<details>
+<summary><b>Pick and apply the right skills for any task</b></summary>
+
+```bash
+npx tsx src/cli.ts skills plan "Make our pricing page feel premium and less generic, with tasteful hover motion"
+# → di-anti-slop-design, di-motion-design, emil-design-eng, animate, each with key rules and the DI check that enforces it
+```
+
+In an MCP client, run the **design_with_skills** prompt with your task, or **use_skill** with a skill such as `impeccable`.
+
+</details>
+
+## Quality you can check
+
+| Category | What DI measures on the rendered page |
+|---|---|
+| Accessibility | Computed WCAG contrast (including proven contrast over animated backgrounds), 2.5.8 target sizes, names, headings, landmarks, labels, keyboard focus, pause controls (2.2.2), reduced motion |
+| Responsive | Horizontal overflow and grid blowouts at 390, 820 and 1440 px |
+| Visual | Type-scale and spacing consistency, plus anti-slop tells: gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon styles, placeholder copy |
+| Motion | Layout-thrashing animation, `transition: all`, endless motion without a pause control |
+| Performance | LCP, CLS, long tasks and gzip page weight against budgets |
+| Technical | Runtime and network errors, duplicate IDs, image dimensions |
+
+Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, photography needs an external image model, PDFs are RGB, and MP4s are silent.
+
+## Tools
+
+<details>
+<summary><b>All 27 tools</b> (the same registry feeds MCP, REST, OpenAPI, function calling, the CLI and the agent)</summary>
+
+| Group | Tools |
+|---|---|
+| Produce | `di_design_project`, `di_render_export`, `di_list_projects`, `di_read_file` |
+| Direction & parts | `di_analyze_brief`, `di_creative_directions`, `di_color_palette`, `di_type_system`, `di_design_tokens`, `di_logo_concepts` |
+| Motion, 3D & video | `di_motion_system`, `di_spring_easing`, `di_3d_scene`, `di_motion_video` |
+| Quality | `di_audit_design`, `di_fix_design`, `di_critique_design`, `di_check_contrast` |
+| Skills | `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource`, `di_run_skill_script` (local only, approval-gated) |
+| Knowledge & learning | `di_search_knowledge`, `di_brand_systems`, `di_record_feedback`, `di_capabilities` |
+
+</details>
+
+<details>
+<summary><b>CLI reference</b></summary>
+
+```text
+project "<brief>" [--deliverables a,b] [--brand Name] [--concept A|B|C] [--archetype id] [--color #hex]
+                  [--mode light|dark] [--motion auto|none|subtle|expressive] [--hero auto|mockup|art|shader|3d]
+                  [--motion-templates logo-sting,social-story] [--no-llm] [--critique]
+agent "<goal>" [--provider id] [--model m]        any LLM drives DI's tools
+call <tool> ['<json>' | @input.json]              run any tool, JSON out
+skills plan "<task>" | search <q> | load <name> | sync | doctor | approve <name>
+mcp | serve | connect <client> | tools --format … | interop export
+llm providers | llm test --provider id | doctor | feedback <taskId> <1-5> "<note>"
+```
+
+`di` means `npx tsx src/cli.ts` in a checkout, or `node dist/cli.js` after `npm run build`.
+
+</details>
+
+## Configuration
+
+Copy `.env.example` to `.env`. Everything is optional.
+
+| Variable | Purpose |
+|---|---|
+| `DI_LLM_PROVIDER` + that provider's key | Enables the AI brain (opt-in). `di llm providers` lists the 35 providers |
+| `DI_LLM_MODEL`, `DI_LLM_VISION_MODEL`, `DI_LLM_EFFORT` | Model overrides. Claude defaults to `claude-opus-5-5` at effort `high` |
+| `DI_BROWSER_PATH` | Chromium-based browser for rendering (auto-detected) |
+| `DI_SKILLS_DIR` | Your skill library (default `~/.agents/skills`) |
+| `DI_API_TOKEN`, `DI_HOST`, `DI_PORT`, `DI_PUBLIC_URL` | HTTP server. A token is required for any non-localhost bind |
+| `DI_ALLOWED_ORIGINS`, `DI_ALLOWED_ROOTS`, `DI_ALLOW_REMOTE_URLS` | Origins, folders and URLs agents may use |
+| `DI_EXPOSE_PRIVATE`, `DI_LLM_SHARE_PRIVATE` | Private-knowledge sharing (off by default) |
+
+## Security & privacy
+
+- **Local by default.** The server binds to `127.0.0.1` and refuses network binds without a token.
+- **No uninvited models.** LLMs are opt-in, and secrets and home paths are redacted from anything sent to them.
+- **Your data stays home.** Private knowledge never leaves over HTTP, and remote callers can only reach the output folder.
+- **Skills are guidance, not code.** Vetted packs ship text only. Third-party scripts run only after you approve them, in a sandbox without API keys. Rules from unreviewed local skills are never injected into prompts.
+
+Details are in **[SECURITY.md](SECURITY.md)**.
+
+## Project layout
+
+```text
+src/
+  design/      colour · typography · layout · tokens · brand · direction · motion · three · compose
+  render/      CDP browser engine · rendered audit + auto-fix · PNG/PDF/APNG/ICO export · MP4 (WebCodecs)
+  pipeline/    autonomous project pipeline · review board
+  skills/      skill runtime · skill router (plans, precedence)
+  ai/          35 providers · LLM client · creative brain · agent loop · privacy
+  core/        tool registry (single source of truth) · schema validation · runtime security
+  interop/     MCP (dual-era, stdio + HTTP) · schema exporters · client configs
+skills/            DI's own skill packs
+external-skills/   vetted third-party skills (SOURCE.json: commit, licence, exclusions)
+integrations/      generated tool schemas + client configs
+tests/             node:test suites (browser tests skip without Chromium)
+```
+
+## Development
+
+```bash
+npm run lint        # tsc --noEmit
+npm test            # 41 tests: engines, pipeline, MCP, agent protocols, skills, browser QA, MP4
+npm run build       # dist/
+npm run interop     # regenerate integrations/ after changing tools
+```
+
+- **Add a capability:** add it as a tool in `src/core/tools.ts`. MCP, REST, OpenAPI, the CLI and the agent pick it up automatically.
+- **Add a third-party skill:**
+  - MIT or Apache only, reviewed first, text only.
+  - Put it in `external-skills/<owner>-<repo>/<id>/` with a `SOURCE.json`.
+  - Register it in `VETTED_EXTERNAL_SKILLS`. `tests/skills.test.ts` enforces this.
+
+See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
+
+## Credits & licences
+
+- **DESIGN INTELLIGENCE:** proprietary (private repository).
+- **Bundled third-party skills:** each keeps its own licence and attribution in its folder.
+  - Anthropic `frontend-design` and Impeccable: Apache-2.0, with NOTICE.
+  - Hallmark, Taste Skill, Emil Kowalski's skills, Vercel `web-design-guidelines`, jakubkrehel `better-*` and GreenSock GSAP: MIT.
+  - Uizze: MIT / Apache-2.0.
+  - Google Stitch: Apache-2.0.
+- **Libraries:** three.js (MIT), esbuild (MIT), `@anthropic-ai/sdk` and `openai` (Apache-2.0).
+- **Fonts:** typefaces are SIL OFL pairings served by Google Fonts.
 
 ## Documentation
 

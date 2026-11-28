@@ -46,8 +46,13 @@ npx tsx src/cli.ts call di_motion_video '{"brief":"Northwind — freight analyti
 
 The audit reports `accessibility`, `responsive`, `visual` (including `slop-*` design tells), `technical`, `motion` (layout-thrashing animation and missing pause controls) and `performance` (LCP, CLS, long tasks, gzip page weight).
 
+## Skills
+
+For anything other than a whole project, plan first: `npx tsx src/cli.ts skills plan "<task>"`, or the `di_skill_plan` tool. It returns the best skills from DI's library, their key rules, the DI tool that enforces each, and how to load them. `di_design_project` does this automatically and returns the skills it used.
+
 ## Rules
 
+- Keep the user's command intact: their brand name, colours, fonts, copy, deliverables and constraints outrank DI defaults and every skill.
 - Report only file paths that DI returned.
 - Tell the user that copy, metrics and testimonials are sample content to replace before publishing.
 - After delivery, ask for a 1–5 rating and record it: `npx tsx src/cli.ts feedback <taskId> <rating> "<note>"`.
