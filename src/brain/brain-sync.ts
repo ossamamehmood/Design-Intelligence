@@ -8,12 +8,18 @@ import type { FigmaConnector } from '../connectors/figma-connector.js';
 import type { SkillDiscoveryEngine } from '../ingestion/skill-discovery.js';
 import { importExternalSkills } from '../ingestion/external-skills.js';
 import { importUupmCsvIntelligence } from '../ingestion/uupm-importer.js';
+import { SourceIntelligenceEngine } from '../research/source-registry.js';
+import { seedBrandSystemsKnowledge } from '../research/brand-systems.js';
+import { buildHonestDashboard } from '../capabilities/capability-matrix.js';
 import type { KnowledgeDomain } from '../types.js';
 
 export interface BrainSyncSummary {
   syncedAt: string;
   globalAndTechnicalSeeded: number;
   personalAndProjectSeeded: number;
+  researchSourcesTotal: number;
+  researchSourcesUpdated: number;
+  brandSystemsSeeded: number;
   skillsTotal: number;
   skillsIngestedToBrain: number;
   skillsSecurityReviewNeeded: number;
@@ -44,6 +50,9 @@ export async function syncUnifiedBrain(params: {
 
   const globalAndTechnicalSeeded = seedGlobalKnowledge(store) + importUupmCsvIntelligence(config, store);
   const personalAndProjectSeeded = seedPersonalAndProjectKnowledge(config, store);
+  const sourcesEngine = new SourceIntelligenceEngine(config);
+  const sourceSync = sourcesEngine.syncSources(store);
+  const brandSystemsSeeded = seedBrandSystemsKnowledge(config, store);
   const indexedSkills = skills.syncRegistry(store);
 
   let externalSkillsIntegrated = 0;
@@ -73,6 +82,9 @@ export async function syncUnifiedBrain(params: {
     syncedAt: new Date().toISOString(),
     globalAndTechnicalSeeded,
     personalAndProjectSeeded,
+    researchSourcesTotal: sourceSync.total,
+    researchSourcesUpdated: sourceSync.updated,
+    brandSystemsSeeded,
     skillsTotal: indexedSkills.length,
     skillsIngestedToBrain: indexedSkills.filter((s) => s.integrationStatus === 'active').length,
     skillsSecurityReviewNeeded: indexedSkills.filter((s) => s.securityStatus === 'review_needed').length,
@@ -84,6 +96,8 @@ export async function syncUnifiedBrain(params: {
     knowledgeStats: stats,
     totalBrainEntries,
   };
+
+  buildHonestDashboard({ config, store, skills, sources: sourcesEngine, figma });
 
   fs.writeFileSync(
     path.join(config.privateDataDir, 'brain-manifest.json'),

@@ -7,10 +7,12 @@ import { syncUnifiedBrain } from './brain/brain-sync.js';
 import { FigmaConnector } from './connectors/figma-connector.js';
 import { SkillDiscoveryEngine } from './ingestion/skill-discovery.js';
 import { DIOrchestrator, listAllSpecialists } from './orchestrator/orchestrator.js';
+import { executeAutonomousProject } from './orchestrator/autonomous-runner.js';
 import { produceDeliverable } from './production/scaffold-generator.js';
-import { executeWorkflow, type WorkflowKind } from './production/multi-discipline.js';
+import { type WorkflowKind } from './production/multi-discipline.js';
 import { evaluateDeliverable } from './evaluation/evaluator.js';
-import { renderInHeadlessBrowser } from './evaluation/browser-renderer.js';
+import { SourceIntelligenceEngine } from './research/source-registry.js';
+import { buildHonestDashboard } from './capabilities/capability-matrix.js';
 
 function bootstrap() {
   const config = loadConfig();
@@ -165,26 +167,40 @@ Commands:
       return;
     }
 
+    if (cmd === 'matrix') {
+      const sources = new SourceIntelligenceEngine(config);
+      const dashboard = buildHonestDashboard({ config, store, skills, sources, figma });
+      console.log(JSON.stringify(dashboard, null, 2));
+      return;
+    }
+
+    if (cmd === 'research') {
+      const sources = new SourceIntelligenceEngine(config);
+      console.log(JSON.stringify(sources.syncSources(store), null, 2));
+      return;
+    }
+
     if (cmd === 'workflow' && args[0]) {
       const kind = args[0] as WorkflowKind;
       const title = args[1] || `DI ${kind}`;
       const description = args[2] || `Professional ${kind} deliverable`;
-      const plan = orchestrator.plan({ title, description });
-      const out = executeWorkflow(config, plan, kind);
-      const evaluation = evaluateDeliverable({
-        target: out.htmlPath,
-        html: out.html,
-        css: out.css,
-        colorPairs: out.colorPairs,
-      });
-      const render = args.includes('--no-render') ? undefined : renderInHeadlessBrowser(out.htmlPath);
-      console.log(JSON.stringify({
-        taskId: plan.taskId,
+      const result = await executeAutonomousProject({
+        config,
+        store,
+        orchestrator,
+        brief: { title, description },
         workflow: kind,
-        outputDir: out.outputDir,
-        files: [out.htmlPath, out.tokensJsonPath, out.tokensCssPath, out.svgPath, ...out.extraFiles],
-        evaluation: { passed: evaluation.passed, overallScore: evaluation.overallScore },
-        browserRender: render,
+        renderInBrowser: !args.includes('--no-render'),
+      });
+      console.log(JSON.stringify({
+        taskId: result.plan.taskId,
+        workflow: kind,
+        outputDir: result.output.outputDir,
+        files: [result.output.htmlPath, result.output.tokensJsonPath, result.output.tokensCssPath, result.output.svgPath, ...result.output.extraFiles],
+        remediationsApplied: result.remediationsApplied,
+        evaluation: { passed: result.finalEvaluation.passed, overallScore: result.finalEvaluation.overallScore },
+        browserRender: result.browserRender,
+        learningEntryId: result.learningEntryId,
       }, null, 2));
       return;
     }

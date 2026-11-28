@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="DESIGN INTELLIGENCE (DI) Banner">
+  <defs>
+    <linearGradient id="diHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02FEDC" />
+      <stop offset="50%" stop-color="#5A5CFF" />
+      <stop offset="100%" stop-color="#F502FD" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="#07080F" />
+  <rect x="1" y="1" width="1198" height="318" rx="23" fill="none" stroke="rgba(255,255,255,0.1)" />
+  <circle cx="1040" cy="160" r="110" fill="url(#diHeroGrad)" opacity="0.14" />
+  <rect x="72" y="96" width="88" height="88" rx="22" fill="#11131A" stroke="url(#diHeroGrad)" stroke-width="3.5" />
+  <circle cx="116" cy="140" r="22" fill="none" stroke="url(#diHeroGrad)" stroke-width="4" />
+  <circle cx="116" cy="140" r="7" fill="#F8FAFC" />
+  <text x="190" y="138" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.03em">DESIGN INTELLIGENCE</text>
+  <text x="190" y="182" fill="#9BA3B4" font-family="system-ui, -apple-system, sans-serif" font-size="20">Unified Creative Brain, Research Engine, Multi-Discipline Production &amp; Browser QA</text>
+</svg>

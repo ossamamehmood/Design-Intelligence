@@ -88,6 +88,30 @@ export function auditSkillSecurity(skillDir: string, skillMdContent: string): {
   };
 }
 
+function inspectSupportingResources(skillDir: string): { refCount: number; refSummary: string[] } {
+  let refCount = 0;
+  const refSummary: string[] = [];
+  for (const sub of ['references', 'resources', 'examples', 'templates']) {
+    const dir = path.join(skillDir, sub);
+    if (!fs.existsSync(dir)) continue;
+    try {
+      const files = fs.readdirSync(dir, { withFileTypes: true }).filter((f) => f.isFile());
+      refCount += files.length;
+      for (const f of files.slice(0, 3)) {
+        if (/\.(md|txt|json|csv)$/i.test(f.name)) {
+          const snippet = fs.readFileSync(path.join(dir, f.name), 'utf8').slice(0, 600).replace(/\s+/g, ' ').trim();
+          refSummary.push(`${sub}/${f.name}: ${snippet}`);
+        } else {
+          refSummary.push(`${sub}/${f.name}`);
+        }
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+  return { refCount, refSummary };
+}
+
 export function extractActionableRules(body: string, maxRules = 8): string[] {
   const lines = body.split(/\r?\n/);
   const rules: string[] = [];
@@ -155,6 +179,7 @@ export class SkillDiscoveryEngine {
         if (store && integrationStatus === 'active') {
           const rules = extractActionableRules(fm.body, 10);
           const trimmedBody = fm.body.trim().slice(0, 6000);
+          const support = inspectSupportingResources(skillDir);
           store.upsert({
             id: `skill-${name}`,
             domain: 'technical',
@@ -165,7 +190,9 @@ export class SkillDiscoveryEngine {
               `Skill: ${name}`,
               `Category: ${category}`,
               `Security Status: ${audit.status}`,
+              `Supporting Resources Inspected: ${support.refCount}`,
               rules.length > 0 ? `\nKey Rules:\n${rules.map((r) => `- ${r}`).join('\n')}` : '',
+              support.refSummary.length > 0 ? `\nSupporting References:\n${support.refSummary.map((r) => `- ${r}`).join('\n')}` : '',
               `\nDocumentation:\n${trimmedBody}`,
             ]
               .filter(Boolean)

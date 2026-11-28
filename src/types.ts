@@ -120,6 +120,19 @@ export interface PersonalDesignProfile {
   evolutionNotes: string[];
 }
 
+export type CapabilityMatrixState =
+  | 'discovered'
+  | 'researching'
+  | 'knowledge_extracted'
+  | 'evaluated'
+  | 'approved'
+  | 'implemented'
+  | 'integrated'
+  | 'tested'
+  | 'production_ready'
+  | 'blocked'
+  | 'rejected';
+
 export type CapabilityLifecycleStatus =
   | 'discovered'
   | 'downloaded'
@@ -131,6 +144,67 @@ export type CapabilityLifecycleStatus =
   | 'executable'
   | 'tested'
   | 'rejected';
+
+export interface ResearchSourceRecord {
+  id: string;
+  name: string;
+  url: string;
+  author: string;
+  category:
+    | 'ai_design_skills'
+    | 'design_systems'
+    | 'motion_animation'
+    | '3d_webgl_creative'
+    | 'tokens_theming'
+    | 'accessibility_qa'
+    | 'ux_hci_research'
+    | 'vector_illustration'
+    | 'video_multimedia'
+    | 'design_tools_mcp';
+  license: string;
+  maintenanceStatus: 'active' | 'stable' | 'archived';
+  dependencies: string[];
+  compatibilityStatus: 'compatible' | 'partial' | 'external_service_required';
+  securityAssessment: 'clean' | 'review_needed' | 'untrusted_rejected';
+  capabilities: string[];
+  extractedKnowledgeSummary: string;
+  implementedFeatures: string[];
+  testResults: string;
+  integrationStatus: CapabilityMatrixState;
+  knownLimitations: string[];
+  attribution: string;
+  lastReviewedAt: string;
+  contentHash?: string;
+}
+
+export interface BrandSystemProfile {
+  id: string;
+  brand: string;
+  systemName: string;
+  publicUrl: string;
+  philosophy: string;
+  visualHierarchy: string;
+  typography: { families: string[]; principles: string };
+  colorSystem: { mode: string; paletteTraits: string };
+  spacingAndGrid: string;
+  motionLanguage: string;
+  accessibilityApproach: string;
+  bestUseCases: string[];
+}
+
+export interface CapabilityMatrixEntry {
+  id: string;
+  name: string;
+  discipline: string;
+  status: CapabilityMatrixState;
+  whatItDoes: string;
+  howDIInvokesIt: string;
+  dependencies: string[];
+  tested: boolean;
+  deliverables: string[];
+  knownLimitations: string[];
+  evidence: string;
+}
 
 export interface KnowledgeEdge {
   sourceId: string;

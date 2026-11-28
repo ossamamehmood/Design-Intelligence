@@ -292,9 +292,8 @@ description: UI helper with suspicious script
   }
 });
 
-test('Anti-AI-Slop detector and all 10 multi-discipline workflows pass evaluation', async () => {
+test('Anti-AI-Slop detector, Research/Brand DBs, and all 13 autonomous workflows + Desktop/Mobile browser QA pass', async () => {
   const { auditAntiSlop } = await import('../src/evaluation/anti-slop.js');
-  const { executeWorkflow } = await import('../src/production/multi-discipline.js');
 
   const bad = auditAntiSlop('Let us delve into a seamless experience that will elevate your brand.');
   assert.equal(bad.clean, false);
@@ -316,39 +315,70 @@ test('Anti-AI-Slop detector and all 10 multi-discipline workflows pass evaluatio
       'responsive-web',
       'design-system',
       'ux-research',
+      'ux-improvement',
       'social-campaign',
       'motion-interactive',
       'frontend-components',
       'accessibility-audit',
+      'advanced-visual',
+      'reference-design',
       'client-deliverable',
     ] as const;
 
+    const { executeAutonomousProject } = await import('../src/orchestrator/autonomous-runner.js');
+    const { SourceIntelligenceEngine } = await import('../src/research/source-registry.js');
+    const { seedBrandSystemsKnowledge } = await import('../src/research/brand-systems.js');
+    const { buildHonestDashboard } = await import('../src/capabilities/capability-matrix.js');
+    const { FigmaConnector } = await import('../src/connectors/figma-connector.js');
+
+    const sources = new SourceIntelligenceEngine(cfg);
+    const srcSync = sources.syncSources(store);
+    assert.ok(srcSync.total >= 40);
+    const srcSync2 = sources.syncSources(store);
+    assert.equal(srcSync2.updated, 0); // incremental hash cache prevents redundant re-ingest
+
+    const brandCount = seedBrandSystemsKnowledge(cfg, store);
+    assert.ok(brandCount >= 16);
+
     for (const wf of workflows) {
-      const plan = orchestrator.plan({
-        title: `Test ${wf}`,
-        description: `Precision ${wf} deliverable with high contrast and clear hierarchy`,
+      const result = await executeAutonomousProject({
+        config: cfg,
+        store,
+        orchestrator,
+        brief: {
+          title: wf === 'reference-design' ? 'Linear Dark Precision Portal' : `Test ${wf}`,
+          description: `Precision ${wf} deliverable with high contrast and clear hierarchy`,
+        },
+        workflow: wf,
+        renderInBrowser: wf === 'motion-interactive' || wf === 'saas-product',
       });
-      const out = executeWorkflow(cfg, plan, wf);
-      const report = evaluateDeliverable({
-        target: out.htmlPath,
-        html: out.html,
-        css: out.css,
-        colorPairs: out.colorPairs,
-      });
-      assert.equal(report.passed, true, `${wf} failed evaluation`);
-      assert.ok(report.overallScore >= 90, `${wf} score ${report.overallScore} < 90`);
+      assert.equal(result.finalEvaluation.passed, true, `${wf} failed evaluation`);
+      assert.ok(result.finalEvaluation.overallScore >= 90, `${wf} score ${result.finalEvaluation.overallScore} < 90`);
+      if (wf === 'ux-improvement') {
+        assert.ok(
+          Number(result.output.metadata?.afterScore) > Number(result.output.metadata?.beforeScore),
+          'ux-improvement must demonstrably increase evaluation score'
+        );
+      }
+      if (result.browserRender?.browserUsed) {
+        assert.equal(result.browserRender.rendered, true);
+        assert.equal(result.browserRender.domVerified, true);
+        assert.equal(result.browserRender.mobileOverflow, false, `${wf} had horizontal overflow on 390px mobile`);
+        assert.equal(result.browserRender.desktopOverflow, false, `${wf} had horizontal overflow on 1280px desktop`);
+        assert.ok(result.browserRender.screenshotPath && fs.existsSync(result.browserRender.screenshotPath));
+        assert.ok(result.browserRender.mobileScreenshotPath && fs.existsSync(result.browserRender.mobileScreenshotPath));
+      }
     }
 
-    // Real headless browser render & screenshot verification
-    const { renderInHeadlessBrowser } = await import('../src/evaluation/browser-renderer.js');
-    const samplePlan = orchestrator.plan({ title: 'Browser QA Test', description: 'Verify live Edge/Chrome DOM & screenshot' });
-    const sampleOut = executeWorkflow(cfg, samplePlan, 'motion-interactive');
-    const renderRes = renderInHeadlessBrowser(sampleOut.htmlPath);
-    if (renderRes.browserUsed) {
-      assert.equal(renderRes.rendered, true);
-      assert.equal(renderRes.domVerified, true);
-      assert.ok(renderRes.screenshotPath && fs.existsSync(renderRes.screenshotPath));
-    }
+    const dashboard = buildHonestDashboard({
+      config: cfg,
+      store,
+      skills: new SkillDiscoveryEngine(cfg),
+      sources,
+      figma: new FigmaConnector(cfg),
+    });
+    assert.ok(dashboard.research.sourcesEvaluated >= 40);
+    assert.ok(dashboard.capabilities.matrix.length >= 10);
   } finally {
     store.close();
     fs.rmSync(tmp, { recursive: true, force: true });

@@ -1,38 +1,62 @@
+<p align="center">
+  <img src="./assets/di-banner.svg" alt="DESIGN INTELLIGENCE (DI)" width="100%" />
+</p>
+
 # DESIGN INTELLIGENCE (DI)
 
-Autonomous AI Design Agent, Creative Intelligence System, and Design Engineering Platform.
+**An autonomous AI design intelligence, creative research engine, and multi-discipline design engineering platform.**
 
-## Architecture Overview
+DI unifies personal Figma & GitHub project history, 835+ audited local Antigravity skills, vetted MIT/Apache-2.0 external skills (including `jakubkrehel/skills`, `Leonxlnx/taste-skill`, `greensock/gsap-skills`, `google-labs-code/stitch-skills`), UI/UX Pro Max structured CSVs, and 16 global brand design systems into one central **DI Brain** (`node:sqlite` + Knowledge Graph) coupled with real multi-file production and live headless browser QA.
 
-- **Dual-Partition Knowledge Engine (`src/knowledge/`)**: SQLite-backed (`node:sqlite`) persistent store separating `global` and `technical` knowledge (`data/public/knowledge.sqlite`) from `personal`, `previous_projects`, `client`, `project_specific`, and `experimental` knowledge (`data/private/knowledge.sqlite`, gitignored).
-- **TF-IDF Semantic Retrieval & Validated Learning Loop (`src/knowledge/search.ts`, `learning-loop.ts`)**: Selective context retrieval with versioned history and evaluation-gated learning.
-- **25-Specialist Multi-Agent Orchestrator (`src/agents/registry.ts`, `src/orchestrator/orchestrator.ts`)**: Dynamically selects the minimal relevant specialist set, matches installed Antigravity skills, and chooses context-appropriate visual styles.
-- **Connectors & Ingestion (`src/connectors/`, `src/ingestion/`)**:
-  - `FigmaConnector`: Official Figma REST API discovery + persistent `figma-review-tracker.json`.
-  - `GitHubConnector`: GitHub repository and file ingestion.
-  - `SkillDiscoveryEngine`: Indexes local Antigravity skills (`~/.agents/skills`) into `skill-registry.json`.
-- **Design Production & Quality Control (`src/production/`, `src/evaluation/`)**: Generates W3C Design Tokens, CSS variables, SVG brand marks, and responsive accessible HTML scaffolds, then evaluates them with exact WCAG 2.2 contrast math, semantic landmark checks, and `prefers-reduced-motion` verification.
+---
+
+## Core Modules
+
+| Area | Directory / Module | Purpose |
+| --- | --- | --- |
+| **DI Brain & Knowledge Graph** | `src/knowledge/`, `src/brain/` | Dual-partition SQLite store (`public` vs `private`), TF-IDF retrieval, graph edges, and validated learning loop |
+| **Research & Brand Intelligence** | `src/research/` | Permanent source registry (44+ vetted repos/specs) with hash-based change detection + 16 global brand systems |
+| **Skill Engineering & Matrix** | `src/ingestion/`, `src/capabilities/` | Full `SKILL.md` + `references/` inspection, security scanner, external importer, and Honest Capability Matrix |
+| **Orchestrator & Auto-Runner** | `src/orchestrator/` | 25-specialist selector, context-aware Creative Director, and self-healing quality loop (`executeAutonomousProject`) |
+| **Multi-Discipline Production** | `src/production/` | W3C Design Tokens, multi-variant SVGs, brand guidelines, interactive SaaS workspaces, Lottie/CSS motion, Canvas 2D generative art |
+| **Evaluation & Browser QA** | `src/evaluation/` | Exact WCAG 2.2 contrast math, Anti-AI-Slop detector, and live headless Edge/Chrome Desktop (`1280x800`) & Mobile (`390x844`) rendering |
+| **Connectors** | `src/connectors/` | Figma REST API resumable portfolio discovery/ingestion + GitHub connector |
+| **CLI & DI Studio** | `src/cli.ts`, `src/server.ts` | Unified CLI and local web studio (`http://localhost:4173`) |
+
+---
 
 ## Quick Start
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Typecheck & build
 npm run lint
+npm run build
+
+# 3. Run full test suite (including 8 real-world projects + headless Edge browser QA)
 npm test
-npm run dev -- init
-npm run dev -- status
-npm run dev -- produce "AI Analytics SaaS" "High-contrast data-heavy B2B dashboard"
+
+# 4. Sync the unified DI Brain (plus optional --external and --online flags)
+npm run dev -- brain sync --external
+
+# 5. Execute an autonomous design workflow
+npm run dev -- workflow brand-identity "Meridian Studio" "Editorial identity and social campaign"
+npm run dev -- workflow saas-product "Pulse Metrics" "High-contrast B2B analytics workspace"
+npm run dev -- workflow motion-interactive "Kinetic Lab" "Scroll choreography and Lottie motion"
+
+# 6. Inspect the Honest Capability Matrix or launch DI Studio
+npm run dev -- matrix
 npm run serve
 ```
 
-## Implementation Status
+---
 
-| Capability | State | Notes |
-| --- | --- | --- |
-| Dual-Partition SQLite Knowledge Store | Implemented & Tested | `node:sqlite`, versioned history |
-| Global & Technical Knowledge Base | Implemented & Tested | HCI, WCAG 2.2, Graphic/Print, Motion, Styles |
-| Personal Profile & Project Library | Implemented & Tested | Seeded from Minimsam, LeadPure-AI, NEXORA, holoflux, CODSOFT |
-| Antigravity Skill Discovery | Implemented & Tested | Indexes `~/.agents/skills` |
-| 25-Specialist Orchestrator | Implemented & Tested | Dynamic specialist + style selection |
-| Design Production & WCAG Evaluator | Implemented & Tested | Tokens, SVG, HTML/CSS, WCAG 2.2 AA/AAA math |
-| Figma Account-Wide Portfolio Discovery | Blocked by Permissions | Requires `FIGMA_ACCESS_TOKEN` in `.env` (`figma_figma` MCP only supports file-scoped `fileKey` calls) |
+## Documentation
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — System design, dual-partition storage, Knowledge Graph, and execution flow
+- [RESEARCH.md](./RESEARCH.md) — Comparative evaluation of UI/UX Pro Max, Anthropic Skills, Impeccable, GSAP, Motion, and 10+ ecosystems
+- [CAPABILITIES.md](./CAPABILITIES.md) — Honest Capability Matrix with lifecycle states, dependencies, and limitations
+- [SECURITY.md](./SECURITY.md) — Credential isolation, private knowledge protection, and untrusted script auditing
+- [CHANGELOG.md](./CHANGELOG.md) — Version history

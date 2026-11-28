@@ -1,0 +1,429 @@
+[
+  {
+    "id": "brand-apple-hig",
+    "brand": "Apple",
+    "systemName": "Human Interface Guidelines & Liquid Glass",
+    "publicUrl": "https://developer.apple.com/design/human-interface-guidelines/",
+    "philosophy": "Clarity, deference to content, spatial depth, and hardware-native fluidity.",
+    "visualHierarchy": "Content leads; translucent chrome recedes; generous breathing room and large bold display titles.",
+    "typography": {
+      "families": [
+        "SF Pro",
+        "New York"
+      ],
+      "principles": "Optical sizing, tight display tracking, dynamic type semantic roles."
+    },
+    "colorSystem": {
+      "mode": "Adaptive Light/Dark + Vibrancy",
+      "paletteTraits": "Neutral translucent layers with high-chroma functional system accents."
+    },
+    "spacingAndGrid": "Generous 16–24px edge margins, safe-area insets, concentric nested corner radii.",
+    "motionLanguage": "Interruptible spring physics mirroring physical momentum and spatial continuity.",
+    "accessibilityApproach": "Dynamic Type scaling, Reduce Motion, Increase Contrast, VoiceOver semantic labels.",
+    "bestUseCases": [
+      "Consumer productivity",
+      "Media & creative apps",
+      "macOS/iOS/spatial experiences"
+    ]
+  },
+  {
+    "id": "brand-google-material3",
+    "brand": "Google",
+    "systemName": "Material Design 3 (Material You)",
+    "publicUrl": "https://m3.material.io/",
+    "philosophy": "Personal, adaptive, expressive, and cross-platform coherent.",
+    "visualHierarchy": "Tonal surface elevation replaces heavy drop shadows; rounded shapes distinguish interactive controls.",
+    "typography": {
+      "families": [
+        "Roboto",
+        "Google Sans"
+      ],
+      "principles": "5x3 scale (Display, Headline, Title, Body, Label in L/M/S)."
+    },
+    "colorSystem": {
+      "mode": "Dynamic HCT / Tonal Palettes",
+      "paletteTraits": "Primary/Secondary/Tertiary containers with guaranteed on-* contrast pairs."
+    },
+    "spacingAndGrid": "4dp/8dp baseline grid, responsive canonical layouts (list-detail, supporting pane).",
+    "motionLanguage": "Emphasized easing curves and container-transform spatial continuity.",
+    "accessibilityApproach": "HCT perceptual contrast guarantees, 48x48dp touch targets.",
+    "bestUseCases": [
+      "Cross-platform apps",
+      "Android/Web suites",
+      "Consumer utilities"
+    ]
+  },
+  {
+    "id": "brand-microsoft-fluent2",
+    "brand": "Microsoft",
+    "systemName": "Fluent 2 Design System",
+    "publicUrl": "https://fluent2.microsoft.design/",
+    "philosophy": "Inclusive, productive, multi-window clarity from mobile to enterprise desktop.",
+    "visualHierarchy": "Mica/Acrylic layered surfaces establish window hierarchy without visual clutter.",
+    "typography": {
+      "families": [
+        "Segoe UI Variable"
+      ],
+      "principles": "Variable optical axis supporting dense data grids and readable headers."
+    },
+    "colorSystem": {
+      "mode": "Light/Dark/High-Contrast",
+      "paletteTraits": "Calm neutral canvas ramps paired with accessible brand ramps."
+    },
+    "spacingAndGrid": "4px micro-grid supporting compact enterprise density and spacious cards.",
+    "motionLanguage": "Fast, purposeful directional transitions supporting multi-pane focus.",
+    "accessibilityApproach": "Built-in Windows High Contrast / Forced Colors parity and full keyboard navigation.",
+    "bestUseCases": [
+      "Enterprise productivity",
+      "Desktop applications",
+      "Multi-window workflows"
+    ]
+  },
+  {
+    "id": "brand-ibm-carbon",
+    "brand": "IBM",
+    "systemName": "Carbon Design System",
+    "publicUrl": "https://carbondesignsystem.com/",
+    "philosophy": "Open, modular, Swiss-inspired rigor engineered for complex data-heavy enterprise software.",
+    "visualHierarchy": "Strict 16-column grid, razor-sharp borders, zero unnecessary ornamentation.",
+    "typography": {
+      "families": [
+        "IBM Plex Sans",
+        "IBM Plex Serif",
+        "IBM Plex Mono"
+      ],
+      "principles": "Mathematically aligned REM scale across UI and tabular data."
+    },
+    "colorSystem": {
+      "mode": "4-Theme Layered Tokens (White, G10, G90, G100)",
+      "paletteTraits": "Semantic $layer-01..03 and status tokens ensuring multi-theme parity."
+    },
+    "spacingAndGrid": "2x Grid (16 columns) + 4px/8px spacing tokens.",
+    "motionLanguage": "Productive motion (70–150ms fast micro-transitions) vs Expressive motion (hero moments).",
+    "accessibilityApproach": "WCAG 2.1/2.2 AA baseline across every component and data visualization.",
+    "bestUseCases": [
+      "Cloud consoles",
+      "Data platforms",
+      "Enterprise B2B systems"
+    ]
+  },
+  {
+    "id": "brand-shopify-polaris",
+    "brand": "Shopify",
+    "systemName": "Polaris Design System",
+    "publicUrl": "https://polaris.shopify.com/",
+    "philosophy": "Merchant-centric efficiency, calm predictability, and low cognitive friction.",
+    "visualHierarchy": "Soft neutral canvas (#F1F1F1) framing crisp white cards with clear primary action prominence.",
+    "typography": {
+      "families": [
+        "Inter"
+      ],
+      "principles": "Restrained, scannable admin hierarchy with clear form labels and helper text."
+    },
+    "colorSystem": {
+      "mode": "Light-first Admin",
+      "paletteTraits": "High-trust neutrals with explicit critical/warning/success/info semantics."
+    },
+    "spacingAndGrid": "Layout primitives (BlockStack, InlineStack, Page) enforce consistent rhythm.",
+    "motionLanguage": "Subtle, non-distracting micro-transitions focused on task completion.",
+    "accessibilityApproach": "Strict keyboard accessibility, screen-reader announcements, and plain-language microcopy.",
+    "bestUseCases": [
+      "E-commerce admin",
+      "B2B dashboards",
+      "Settings & inventory workflows"
+    ]
+  },
+  {
+    "id": "brand-stripe",
+    "brand": "Stripe",
+    "systemName": "Stripe Brand & Web Architecture",
+    "publicUrl": "https://stripe.com/",
+    "philosophy": "Financial precision fused with editorial craft, isometric geometry, and micro-interactive polish.",
+    "visualHierarchy": "Diagonal/editorial section cadence, ultra-clean white/slate surfaces contrasted with deep navy (#0A2540) and crisp indigo (#635BFF).",
+    "typography": {
+      "families": [
+        "Sohne / Inter",
+        "Source Code Pro"
+      ],
+      "principles": "Tight negative display tracking, 65ch prose bounds, tabular numerals."
+    },
+    "colorSystem": {
+      "mode": "Light Editorial + Dark Developer Code Blocks",
+      "paletteTraits": "Crisp neutrals, deep slate #0A2540, high-contrast #635BFF CTA."
+    },
+    "spacingAndGrid": "Strict 1080px editorial grid with subtle 1px structural guide lines.",
+    "motionLanguage": "Fluid interactive product demos, smooth animated meshes, and zero-jank CSS/WebGL polish.",
+    "accessibilityApproach": "High-contrast financial tables, clear focus outlines, semantic landmarks.",
+    "bestUseCases": [
+      "Fintech",
+      "Developer APIs",
+      "High-trust SaaS marketing & documentation"
+    ]
+  },
+  {
+    "id": "brand-linear",
+    "brand": "Linear",
+    "systemName": "Linear Interface Language",
+    "publicUrl": "https://linear.app/",
+    "philosophy": "High-velocity keyboard-first craftsmanship, calm precision, and low-glare dark surfaces.",
+    "visualHierarchy": "1px hairline translucent borders, subtle radial illumination, compact high-signal rows.",
+    "typography": {
+      "families": [
+        "Inter"
+      ],
+      "principles": "Compact UI sizing, tabular-nums for issue IDs/dates, tight display headlines."
+    },
+    "colorSystem": {
+      "mode": "Dark-First Precision",
+      "paletteTraits": "Deep charcoal/obsidian surfaces (#08090A, #101114) with single functional indigo accent."
+    },
+    "spacingAndGrid": "Tight 4px density in list views; spacious editorial padding on marketing pages.",
+    "motionLanguage": "Sub-200ms snappy state transitions and keyboard command palette feedback.",
+    "accessibilityApproach": "Full keyboard shortcuts, visible focus rings, and clear contrast on muted metadata.",
+    "bestUseCases": [
+      "Developer tools",
+      "Issue trackers",
+      "AI engineering workspaces"
+    ]
+  },
+  {
+    "id": "brand-vercel-geist",
+    "brand": "Vercel",
+    "systemName": "Geist Design System",
+    "publicUrl": "https://vercel.com/geist/introduction",
+    "philosophy": "Developer-first clarity, uncompromising monochrome restraint, and signal-over-noise.",
+    "visualHierarchy": "Stark black/white contrast where color is reserved strictly for status/metrics.",
+    "typography": {
+      "families": [
+        "Geist Sans",
+        "Geist Mono"
+      ],
+      "principles": "Custom geometric sans + precision monospace for logs, metrics, and code."
+    },
+    "colorSystem": {
+      "mode": "10-Step Neutral Scale (High-Contrast Dark & Light)",
+      "paletteTraits": "Pure #000/#FFF extremes with calibrated gray steps (1–10) and semantic blue/red/amber."
+    },
+    "spacingAndGrid": "Strict grid lines, minimal radii, clean 1px borders.",
+    "motionLanguage": "Fast, crisp functional transitions with zero ornamental lag.",
+    "accessibilityApproach": "Keyboard-navigable controls, accessible contrast across 10-step scale.",
+    "bestUseCases": [
+      "Cloud platforms",
+      "DevTools",
+      "Technical documentation & observability"
+    ]
+  },
+  {
+    "id": "brand-airbnb",
+    "brand": "Airbnb",
+    "systemName": "Airbnb Design Language System (DLS)",
+    "publicUrl": "https://airbnb.design/",
+    "philosophy": "Human warmth, photography-forward storytelling, and effortless global usability.",
+    "visualHierarchy": "Generous image cards, crisp typographic price/rating anchors, friendly pill controls.",
+    "typography": {
+      "families": [
+        "Cereal / Plus Jakarta Sans"
+      ],
+      "principles": "Friendly geometric clarity with unmistakable bold headings."
+    },
+    "colorSystem": {
+      "mode": "Clean Light Canvas",
+      "paletteTraits": "Pure white surfaces, warm dark gray (#222222) text, singular signature coral (#FF385C) action."
+    },
+    "spacingAndGrid": "Responsive multi-column photo grids with generous 24px+ gutters.",
+    "motionLanguage": "Smooth shared-element modal expansions and subtle card hover elevation.",
+    "accessibilityApproach": "Clear contrast on photography overlays, descriptive alt text, inclusive icons.",
+    "bestUseCases": [
+      "Marketplaces",
+      "Travel & hospitality",
+      "Consumer discovery platforms"
+    ]
+  },
+  {
+    "id": "brand-atlassian",
+    "brand": "Atlassian",
+    "systemName": "Atlassian Design System",
+    "publicUrl": "https://atlassian.design/",
+    "philosophy": "Collaborative teamwork, approachable geometry, and cross-product consistency.",
+    "visualHierarchy": "Clear toolbar/sidebar/board framing with semantic status lozenges.",
+    "typography": {
+      "families": [
+        "Charlie Sans / Inter"
+      ],
+      "principles": "Clear hierarchy across dense Kanban/wiki/issue layouts."
+    },
+    "colorSystem": {
+      "mode": "Light/Dark Semantic Tokens",
+      "paletteTraits": "Neutral elevation layers with trustworthy blue/teal/purple/amber status tokens."
+    },
+    "spacingAndGrid": "8px spatial grid, predictable density modes.",
+    "motionLanguage": "Functional drag-and-drop and drawer transitions.",
+    "accessibilityApproach": "WCAG AA contrast tokens and keyboard-accessible drag/drop alternatives.",
+    "bestUseCases": [
+      "Collaboration suites",
+      "Project management",
+      "Documentation wikis"
+    ]
+  },
+  {
+    "id": "brand-figma",
+    "brand": "Figma",
+    "systemName": "Figma Brand & Product Canvas",
+    "publicUrl": "https://www.figma.com/",
+    "philosophy": "Playful creativity anchored on a razor-sharp multiplayer canvas.",
+    "visualHierarchy": "Neutral ultra-compact toolbars surround a vibrant, expressive user canvas.",
+    "typography": {
+      "families": [
+        "Inter",
+        "Whyte / Space Grotesk"
+      ],
+      "principles": "Ultra-legible compact 11–12px UI controls paired with bold expressive marketing display."
+    },
+    "colorSystem": {
+      "mode": "Neutral Tool Chrome + Expressive Brand Spectrum",
+      "paletteTraits": "Canvas chrome stays neutral so user artwork owns color."
+    },
+    "spacingAndGrid": "Precision vector coordinates, compact 28–32px property rows.",
+    "motionLanguage": "Instant 60/120fps canvas pan/zoom and multiplayer cursor interpolation.",
+    "accessibilityApproach": "Keyboard shortcuts, zoomable UI, color-blind-safe multiplayer cursors.",
+    "bestUseCases": [
+      "Creative tools",
+      "Infinite canvases",
+      "Multiplayer editors"
+    ]
+  },
+  {
+    "id": "brand-notion",
+    "brand": "Notion",
+    "systemName": "Notion Block & Editorial System",
+    "publicUrl": "https://www.notion.so/",
+    "philosophy": "Calm paper-like blank canvas that progressively reveals power only when invoked.",
+    "visualHierarchy": "Zero chrome clutter; content typography and subtle slash-commands lead.",
+    "typography": {
+      "families": [
+        "Inter",
+        "Lyon / Georgia",
+        "JetBrains Mono"
+      ],
+      "principles": "User-selectable Default, Serif, and Mono reading modes with 65–70ch bounds."
+    },
+    "colorSystem": {
+      "mode": "Warm Paper Light & Charcoal Dark",
+      "paletteTraits": "Subtle warm grays (#FFFFFF, #F7F6F3, #37352F) minimizing eye fatigue."
+    },
+    "spacingAndGrid": "Block-based vertical rhythm with effortless drag handles.",
+    "motionLanguage": "Quiet, instant hover reveals and smooth sidebar drawers.",
+    "accessibilityApproach": "Keyboard-first slash commands, semantic headings, clean contrast.",
+    "bestUseCases": [
+      "Knowledge bases",
+      "Writing tools",
+      "Modular workspaces"
+    ]
+  },
+  {
+    "id": "brand-govuk",
+    "brand": "GOV.UK",
+    "systemName": "GOV.UK Design System",
+    "publicUrl": "https://design-system.service.gov.uk/",
+    "philosophy": "Universal accessibility, radical simplicity, and one-thing-per-page clarity.",
+    "visualHierarchy": "Unmistakable black/white/blue structure where every element serves user comprehension.",
+    "typography": {
+      "families": [
+        "GDS Transport / Inter"
+      ],
+      "principles": "Large readable body copy (19px desktop), unmistakable heading scale."
+    },
+    "colorSystem": {
+      "mode": "WCAG AAA-Oriented High Contrast",
+      "paletteTraits": "High-visibility yellow (#FFDD00) focus states on #0B0C0C ink."
+    },
+    "spacingAndGrid": "Single-column 2/3 reading width preventing scanning errors.",
+    "motionLanguage": "Minimal to zero motion; immediate deterministic feedback.",
+    "accessibilityApproach": "Gold standard for screen readers, cognitive accessibility, and progressive enhancement.",
+    "bestUseCases": [
+      "Public services",
+      "Healthcare/banking forms",
+      "Critical multi-step onboarding"
+    ]
+  },
+  {
+    "id": "brand-github-primer",
+    "brand": "GitHub",
+    "systemName": "Primer Design System",
+    "publicUrl": "https://primer.style/",
+    "philosophy": "Developer-centric clarity, semantic diffing, and multi-theme accessibility.",
+    "visualHierarchy": "Clear repository header/tabs, crisp diff colors, structured markdown typography.",
+    "typography": {
+      "families": [
+        "Mona Sans / Inter",
+        "Monaspace / JetBrains Mono"
+      ],
+      "principles": "Readable code diffs and balanced UI density."
+    },
+    "colorSystem": {
+      "mode": "Multi-Theme (Light, Dark, Dimmed, Colorblind, High Contrast)",
+      "paletteTraits": "Explicit colorblind-safe red/green/blue semantic ramps."
+    },
+    "spacingAndGrid": "8px spacing scale, responsive 1280px container.",
+    "motionLanguage": "Restrained functional transitions.",
+    "accessibilityApproach": "Dedicated colorblind & high-contrast themes, keyboard navigation.",
+    "bestUseCases": [
+      "Code platforms",
+      "Dev workflows",
+      "Diff & review interfaces"
+    ]
+  },
+  {
+    "id": "brand-raycast",
+    "brand": "Raycast",
+    "systemName": "Raycast Command & Brand Language",
+    "publicUrl": "https://www.raycast.com/",
+    "philosophy": "Keyboard speed, dark translucent depth, and high-craft macOS-inspired polish.",
+    "visualHierarchy": "Centered command palette spotlight, crisp keycap signifiers, subtle red/coral energy highlights.",
+    "typography": {
+      "families": [
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "principles": "Crisp UI hierarchy with unmistakable keyboard shortcut badges."
+    },
+    "colorSystem": {
+      "mode": "Rich Dark Obsidian + Coral Glow",
+      "paletteTraits": "Deep #070709 surfaces with translucent panels and #FF6363 accent."
+    },
+    "spacingAndGrid": "Compact 40–48px list rows in app; wide bento grids on marketing pages.",
+    "motionLanguage": "Spring-snappy command opens and subtle gradient sheen.",
+    "accessibilityApproach": "100% keyboard operable.",
+    "bestUseCases": [
+      "Launcher tools",
+      "AI command bars",
+      "Developer productivity apps"
+    ]
+  },
+  {
+    "id": "brand-spotify",
+    "brand": "Spotify",
+    "systemName": "Spotify Encore Design System",
+    "publicUrl": "https://spotify.design/",
+    "philosophy": "Expressive audio energy balanced by a dark neutral listening stage.",
+    "visualHierarchy": "Album artwork drives color; dark stage (#121212) keeps focus on media; bold circular green CTA.",
+    "typography": {
+      "families": [
+        "Spotify Mix / Plus Jakarta Sans"
+      ],
+      "principles": "Bold expressive display headlines and ultra-scannable track rows."
+    },
+    "colorSystem": {
+      "mode": "Dark Media Stage (#121212) + Dynamic Artwork Extraction",
+      "paletteTraits": "Neutral dark background + single iconic green (#1DB954) play trigger."
+    },
+    "spacingAndGrid": "Horizontal carousels, dense track tables, sticky player bar.",
+    "motionLanguage": "Rhythmic scale feedback and dynamic gradient backdrops.",
+    "accessibilityApproach": "High contrast on primary play controls and clear active states.",
+    "bestUseCases": [
+      "Media streaming",
+      "Creator platforms",
+      "Audio/visual portfolios"
+    ]
+  }
+]

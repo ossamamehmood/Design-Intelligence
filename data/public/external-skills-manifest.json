@@ -96,5 +96,19 @@
     "license": "MIT",
     "status": "integrated",
     "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\greensock-gsap-skills\\gsap-plugins\\SKILL.md"
+  },
+  {
+    "id": "stitch-extract-design-md",
+    "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/main/plugins/stitch-design/skills/extract-design-md/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\google-labs-code-stitch-skills\\stitch-extract-design-md\\SKILL.md"
+  },
+  {
+    "id": "stitch-manage-design-system",
+    "source": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/main/plugins/stitch-design/skills/manage-design-system/SKILL.md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "C:\\Users\\ossamamehmood\\.gemini\\antigravity\\scratch\\design-intelligence\\external-skills\\google-labs-code-stitch-skills\\stitch-manage-design-system\\SKILL.md"
   }
 ]

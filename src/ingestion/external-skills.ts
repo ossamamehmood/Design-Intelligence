@@ -30,6 +30,8 @@ export const VETTED_EXTERNAL_SKILLS: ExternalSkillSpec[] = [
   { id: 'gsap-performance', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-performance/SKILL.md', license: 'MIT', category: 'motion_3d' },
   { id: 'gsap-react', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-react/SKILL.md', license: 'MIT', category: 'motion_3d' },
   { id: 'gsap-plugins', owner: 'greensock', repo: 'gsap-skills', branch: 'main', skillPath: 'skills/gsap-plugins/SKILL.md', license: 'MIT', category: 'motion_3d' },
+  { id: 'stitch-extract-design-md', owner: 'google-labs-code', repo: 'stitch-skills', branch: 'main', skillPath: 'plugins/stitch-design/skills/extract-design-md/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
+  { id: 'stitch-manage-design-system', owner: 'google-labs-code', repo: 'stitch-skills', branch: 'main', skillPath: 'plugins/stitch-design/skills/manage-design-system/SKILL.md', license: 'Apache-2.0', category: 'ui_ux_hci' },
 ];
 
 export interface ExternalImportRecord {
