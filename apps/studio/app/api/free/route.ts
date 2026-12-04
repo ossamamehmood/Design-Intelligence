@@ -35,7 +35,7 @@ export async function GET(req: Request) {
       ok: Boolean(html),
       seconds: Math.round((Date.now() - t) / 1000),
       tried: events.filter((x) => x.e === 'model').map((x) => `${x.d.provider}:${x.d.model}`),
-      failures: events.filter((x) => x.e === 'rotate').map((x) => `${x.d.provider}:${x.d.model} ${x.d.kind}`),
+      failures: events.filter((x) => x.e === 'rotate').map((x) => `${x.d.provider}:${x.d.model} ${x.d.kind}: ${String(x.d.message).slice(0, 300)}`),
       delivered: done ? `${done.provider}:${done.model}` : null,
       error: events.find((x) => x.e === 'error')?.d?.message ?? (res.ok ? null : text.slice(0, 200)),
       checks: html ? { chars: html.length, complete: /<\/html>/i.test(html), usesTokens: /var\(--color-/.test(html), lorem: /lorem ipsum/i.test(html), emoji: /[\u{1F300}-\u{1FAFF}]/u.test(html) } : null,
