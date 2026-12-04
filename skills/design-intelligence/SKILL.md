@@ -55,6 +55,34 @@ npx tsx src/cli.ts "make site/pricing.html less generic"
 
 `di "<anything>"` (or the `di_do` tool) detects the job, keeps every value the user typed, picks the skills and runs the right tool. Add `--dry-run` to see the plan first.
 
+## Think like a creative director
+
+For any open-ended or ambitious request, load `di-creative-director` first: it reads the job, commits to a direction, routes to the right packs and gates the result. DI's own packs:
+
+| Pack | Use for |
+|---|---|
+| `di-creative-director` | the thinking layer: direction, routing, delivery gate |
+| `di-brand-identity` | strategy, naming, logo, colour, voice, guidelines |
+| `di-typography` | font choice, pairing, scales, setting, loading |
+| `di-layout-responsive` | grids, spacing, macrostructures, responsive, container queries |
+| `di-ux-principles` | flows, states, forms, dashboards, mobile, heuristics |
+| `di-web-design` | websites and landing pages that convert |
+| `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration |
+| `di-motion-design` | UI motion and motion graphics |
+| `di-web-3d` | WebGL shaders and Three.js |
+| `di-anti-slop-design` | measurable AI/template tells and their fixes |
+| `di-learning` | rating results so DI improves for everyone |
+
+Behind them sit 547 vetted skills (Anthropic, Vercel, Impeccable, Hallmark, Taste, UI UX Pro Max, Emil Kowalski, GreenSock, three.js, Google Stitch, Meng To, LottieFiles, Owl-Listener UX laws, dembrandt HCI, ui-craft, brand and motion-graphics packs and more). The router picks them for you.
+
+## Install in one line
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh | bash
+```
+
+Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`, then `/plugin install design-intelligence`. Skills only: `npx skills add ossamamehmood/Design-Intelligence`.
+
 ## Skills
 
 For anything other than a whole project, plan first: `npx tsx src/cli.ts skills plan "<task>"`, or the `di_skill_plan` tool. It returns the best skills from DI's library, their key rules, the DI tool that enforces each, and how to load them. `di_design_project` does this automatically and returns the skills it used.

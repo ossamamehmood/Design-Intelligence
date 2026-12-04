@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/dickwu/apple-design-skill/tree/f3379aca87f2c25ce934a121aefc7c1d2e8b0cdb/skills/apple-design",
+  "repo": "https://github.com/dickwu/apple-design-skill",
+  "branch": "main",
+  "commit": "f3379aca87f2c25ce934a121aefc7c1d2e8b0cdb",
+  "path": "skills/apple-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.761Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 4,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

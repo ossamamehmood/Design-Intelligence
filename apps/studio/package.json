@@ -1,0 +1,31 @@
+{
+  "name": "di-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DI Studio: describe anything, get a finished, on-brand design. Bring any AI key.",
+  "scripts": {
+    "brain": "node scripts/build-brain.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "postinstall": "node scripts/copy-vendor.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "html-to-image": "1.11.13",
+    "jspdf": "4.2.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "https://github.com/skydashnet/material-design-3-ui-skill/tree/82783f76de4a5b08a60421cae935cf8de7ca1ee8/",
+  "repo": "https://github.com/skydashnet/material-design-3-ui-skill",
+  "branch": "main",
+  "commit": "82783f76de4a5b08a60421cae935cf8de7ca1ee8",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.031Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/ISSUE_TEMPLATE/material_guidance_correction.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/workflows/validate.yml",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/accessibility.md",
+    "references/adaptive-design.md",
+    "references/anti-patterns.md",
+    "references/color-system.md",
+    "references/component-selection.md",
+    "references/feedback-and-overlays.md",
+    "references/forms-and-input.md",
+    "references/m3-expressive.md",
+    "references/motion.md",
+    "references/navigation.md",
+    "references/shape-and-elevation.md",
+    "references/spacing-and-layout.md",
+    "references/typography.md",
+    "skill-files.txt",
+    "tests/README.md",
+    "tests/cases/01-settings-screen.md",
+    "tests/cases/02-dashboard.md",
+    "tests/cases/03-navigation.md",
+    "tests/cases/04-form-validation.md",
+    "tests/cases/05-m3-expressive.md",
+    "tests/cases/06-audit-fake-material.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.ps1",
+      "files": 2,
+      "kb": 11,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.sh",
+      "files": 2,
+      "kb": 10,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "tests/",
+      "files": 1,
+      "kb": 4,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

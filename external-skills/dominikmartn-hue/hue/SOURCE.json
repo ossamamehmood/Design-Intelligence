@@ -1,0 +1,66 @@
+{
+  "source": "https://github.com/dominikmartn/hue/tree/6bdb9379166177db818a78f1e7a9688751600ecc/",
+  "repo": "https://github.com/dominikmartn/hue",
+  "branch": "main",
+  "commit": "6bdb9379166177db818a78f1e7a9688751600ecc",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.774Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "docs/2026-04-17-cross-platform-codex.md",
+    "examples/atlas/design-model.yaml",
+    "examples/auris/design-model.yaml",
+    "examples/drift/design-model.yaml",
+    "examples/fizz/design-model.yaml",
+    "examples/halcyon/design-model.yaml",
+    "examples/kiln/design-model.yaml",
+    "examples/ledger/design-model.yaml",
+    "examples/meadow/design-model.yaml",
+    "examples/orivion/design-model.yaml",
+    "examples/oxide/design-model.yaml",
+    "examples/prism/design-model.yaml",
+    "examples/relay/design-model.yaml",
+    "examples/ridge/design-model.yaml",
+    "examples/solvent/design-model.yaml",
+    "examples/stint/design-model.yaml",
+    "examples/thrive/design-model.yaml",
+    "examples/velvet/design-model.yaml",
+    "references/app-screen-template.md",
+    "references/background-graphics.md",
+    "references/background-shaders.md",
+    "references/component-library-template.md",
+    "references/components-template.md",
+    "references/hero-stage.md",
+    "references/icon-kits.md",
+    "references/landing-page-template.md",
+    "references/platform-mapping-template.md",
+    "references/preview-template.md",
+    "references/skill-template.md",
+    "references/tokens-template.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 21,
+      "kb": 912,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 18,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

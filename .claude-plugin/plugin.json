@@ -1,0 +1,9 @@
+{
+  "name": "design-intelligence",
+  "version": "1.0.0",
+  "description": "Design Intelligence: an autonomous design studio for any AI. 12 DI packs plus 547 vetted design, brand, UI/UX, motion and 3D skills, routed automatically.",
+  "author": { "name": "Ossama Mehmood", "url": "https://ossamamehmood.com" },
+  "homepage": "https://github.com/ossamamehmood/Design-Intelligence",
+  "repository": "https://github.com/ossamamehmood/Design-Intelligence",
+  "keywords": ["design", "ui", "ux", "branding", "motion", "3d", "anti-slop", "skills"]
+}

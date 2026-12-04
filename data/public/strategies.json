@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "strategies": [
+    {
+      "id": "baseline",
+      "origin": "seed",
+      "text": "Follow the direction and the skills exactly; no extra emphasis beyond the brief's own priorities and the clearest possible hierarchy."
+    },
+    {
+      "id": "typographic-hero",
+      "origin": "seed",
+      "text": "Let typography be the hero: one oversized, tightly set headline or number owns the first screen, with imagery secondary and a strict type hierarchy everywhere else."
+    },
+    {
+      "id": "product-proof-first",
+      "origin": "seed",
+      "text": "Lead with the real product or outcome: a detailed, realistic UI or object rendering in the first view, with proof such as numbers, names and quotes placed right beside it."
+    },
+    {
+      "id": "asymmetric-editorial",
+      "origin": "seed",
+      "text": "Compose on an asymmetric editorial grid: off-centre columns, generous margins, pull quotes, numbered sections and one full-bleed band. Avoid symmetric rows of identical cards."
+    },
+    {
+      "id": "signature-motion",
+      "origin": "seed",
+      "text": "Design one signature motion moment, such as a scroll-linked reveal or a kinetic headline, tied to the brand's idea, and keep every other element calm and still."
+    },
+    {
+      "id": "rich-detail",
+      "origin": "seed",
+      "text": "Add craft details people notice on a second look: hairline rules, mono captions, tabular figures, considered hover and empty states, and precise spacing rhythm on one grid."
+    },
+    {
+      "id": "colour-as-structure",
+      "origin": "seed",
+      "text": "Use colour as structure: large blocks of the accent and its deep tone separate sections, with neutral text panels inside, so the layout reads as a confident colour composition."
+    }
+  ]
+}

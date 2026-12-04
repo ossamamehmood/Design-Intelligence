@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/dembrandt/dembrandt-skills/tree/71f0230e80ce78d78f1684b21c6769bfafe213ff/skills/surface-separation",
+  "repo": "https://github.com/dembrandt/dembrandt-skills",
+  "branch": "main",
+  "commit": "71f0230e80ce78d78f1684b21c6769bfafe213ff",
+  "path": "skills/surface-separation",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.504Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

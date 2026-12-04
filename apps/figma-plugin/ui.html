@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<body style="font: 13px/1.5 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: #1b1b1b">
+  <h3 style="margin: 0 0 6px; font-size: 15px">Import from DI Studio</h3>
+  <p style="margin: 0 0 12px; color: #666">Choose the <code>.di-figma.json</code> file you exported, or paste its contents.</p>
+  <input id="file" type="file" accept=".json,application/json" style="margin-bottom: 10px" />
+  <textarea id="paste" rows="6" placeholder="…or paste the JSON here" style="width: 100%; box-sizing: border-box; font: 12px monospace"></textarea>
+  <button id="go" style="margin-top: 10px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #ff5a1f; color: #170700; font-weight: 600; cursor: pointer">Create layers</button>
+  <p id="msg" style="color: #666; min-height: 1.5em"></p>
+  <script>
+    const msg = document.getElementById('msg');
+    const send = (text) => {
+      try {
+        const data = JSON.parse(text);
+        if (data.di !== 'figma-layers') throw new Error('Not a DI Studio export');
+        msg.textContent = 'Building…';
+        parent.postMessage({ pluginMessage: { type: 'import', data } }, '*');
+      } catch (e) { msg.textContent = 'Could not read that file: ' + e.message; }
+    };
+    document.getElementById('file').onchange = async (e) => { const f = e.target.files[0]; if (f) send(await f.text()); };
+    document.getElementById('go').onclick = () => send(document.getElementById('paste').value);
+    onmessage = (e) => { const m = e.data.pluginMessage; if (m) msg.textContent = m.text; };
+  </script>
+</body>
+</html>

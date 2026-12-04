@@ -979,5 +979,3947 @@
     "skillPath": "skills/writing-guidelines/SKILL.md",
     "license": "MIT",
     "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-bold-pop",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-bold-pop/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-flat",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-flat/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-flat-with-black",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-flat-with-black/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-framed-panel",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-framed-panel/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "illustration-grainy-gouache",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-grainy-gouache/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-halftone-line",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-halftone-line/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-ink-sketch",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-ink-sketch/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-isometric-mono",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-isometric-mono/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "illustration-line-interior",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-line-interior/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-one-line",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-one-line/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-outlined-cartoon",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-outlined-cartoon/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-teal-spot",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-teal-spot/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-two-colour-brush",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-two-colour-brush/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "illustration-vintage-emblem",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-vintage-emblem/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "audit-ai-design-slop",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/audit-ai-design-slop/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-first-ui-prompting",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/design-first-ui-prompting/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "moss-glass-controls",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/moss-glass-controls/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "no-ai-design-slop",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "refract-liquid-glass",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/refract-liquid-glass/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "segmented-field-menu",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/segmented-field-menu/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "shade-glass-button-press",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/shade-glass-button-press/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "add-mouse-driven-orbit",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "add-shader-cursor-trail",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/add-shader-cursor-trail/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "agency-grid-layout-minimal",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/agency-grid-layout-minimal/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ambient-section-particles",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/ambient-section-particles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "animate-ink-landscapes",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/animate-ink-landscapes/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "animation-on-scroll",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/animation-on-scroll/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "animation-systems",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/animation-systems/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "atmosphere-background",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/atmosphere-background/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "background-grid-webgl",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/background-grid-webgl/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "beam-glow-states",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/beam-glow-states/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "beautiful-shadows",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/beautiful-shadows/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "blue-cloudy-clean-modern",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/blue-cloudy-clean-modern/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "blue-laser-clean-glass-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/blue-laser-clean-glass-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "book-serif-index",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/book-serif-index/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "bright-green-tech-system-webgl",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/bright-green-tech-system-webgl/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "build-awwwards-quality-sites",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "build-interactive-particle-trail",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/build-interactive-particle-trail/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "build-threejs-scroll-worlds",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "build-wireframe-scan-reveal",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "cinematic-gsap-lenis-motion-system",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/cinematic-gsap-lenis-motion-system/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "cinematic-scroll-storytelling",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "clean-minimal-beige-light-mode",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "cobejs",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/cobejs/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "company-logos",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/company-logos/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "compose-a-woodland-landing-page",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/compose-a-woodland-landing-page/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "container-lines",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/container-lines/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "corner-diagonals",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/corner-diagonals/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "corner-lasers",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/corner-lasers/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "create-photo-grid-ripples",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/create-photo-grid-ripples/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "css-alpha-masking",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/css-alpha-masking/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "css-border-gradient",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/css-border-gradient/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "dark-blue-contrasting-clean",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "dark-glass-clean-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/dark-glass-clean-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-neoclassical-pages",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/design-neoclassical-pages/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "dither-ascii-ink-hover",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/dither-ascii-ink-hover/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "dither-background",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/dither-background/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "dither-laser-dark-mode",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/dither-laser-dark-mode/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "documentary-brutalist-agency",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/documentary-brutalist-agency/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "editorial-portfolio-chapters",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "editorial-service-booking",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/editorial-service-booking/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "editorial-tech",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/editorial-tech/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "falling-leaves",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/falling-leaves/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "fire-paper-loader",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/fire-paper-loader/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "framed-grid-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/framed-grid-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "framed-tech-dark-border-gradient",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/framed-tech-dark-border-gradient/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "funky-purple-container-tech",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/funky-purple-container-tech/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "generate-ledger-logo-register",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/generate-ledger-logo-register/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "glass-dark-mode-clock",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/glass-dark-mode-clock/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "glass-dark-ui",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/glass-dark-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "globe-gl",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/globe-gl/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "globe-particles",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/globe-particles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "gooey-blob-system",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/gooey-blob-system/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "gradient-border-flashlight",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/gradient-border-flashlight/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "gsap",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/gsap/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "gsap-scrolltrigger-storytelling",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "high-contrast-skeuomorphic-clean",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/high-contrast-skeuomorphic-clean/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "horizontal-scroll-scenes",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/horizontal-scroll-scenes/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "html-demo",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/html-demo/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "image-first-grid-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/image-first-grid-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "image-to-code",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/image-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "landing-page",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/landing-page/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "light-mode-paper-technical",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/light-mode-paper-technical/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "light-threejs-backgrounds",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/light-threejs-backgrounds/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "liquid-metal-border",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/liquid-metal-border/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "marquee-loop",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/marquee-loop/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "masked-reveal",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/masked-reveal/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "matterjs",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/matterjs/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "mesh-gradient-dark-blue-clean",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/mesh-gradient-dark-blue-clean/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "neoclassical-ledger-ui",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/neoclassical-ledger-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "nested-container-clean-agency",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/nested-container-clean-agency/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "nested-container-frames",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/nested-container-frames/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "number-details",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/number-details/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "operational-enterprise-ai",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/operational-enterprise-ai/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "orange-clean-paper-saas",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/orange-clean-paper-saas/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "paint-ink-on-scroll",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/paint-ink-on-scroll/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "painted-product-showcase",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/painted-product-showcase/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "paper-cinder-transition",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/paper-cinder-transition/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "pointer-trail-emitter",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/pointer-trail-emitter/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "pollen-pointer-trail",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/pollen-pointer-trail/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "pricing-page",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/pricing-page/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "product-proof-saas",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/product-proof-saas/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "progressive-blur",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/progressive-blur/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "relight-windblown-portraits",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/relight-windblown-portraits/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "reveal-hover-effect",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/reveal-hover-effect/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "reveal-ink-on-hover",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/reveal-ink-on-hover/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-mesh-survey",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-mesh-survey/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-progress-timeline",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-progress-timeline/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-scrubbed-object-handoff",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-scrubbed-object-handoff/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-scrubbed-visual-sequence",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-scrubbed-visual-sequence/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-scrubbed-word-reveal",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "scroll-world-storytelling",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/scroll-world-storytelling/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "shaders-cursor-ripples",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/shaders-cursor-ripples/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "skeuomorphic-ui",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/skeuomorphic-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "solar-duotone-bold",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/solar-duotone-bold/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "split-layout-technical",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/split-layout-technical/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "staggered-word-reveal",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/staggered-word-reveal/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "sylva-field-guide-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/sylva-field-guide-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "tailwindcss",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/tailwindcss/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "tech-green-dark-mode-modern",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/tech-green-dark-mode-modern/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "technical-wireframe-info-layout",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/technical-wireframe-info-layout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "thinking-orbs",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/thinking-orbs/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "threejs",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/threejs/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "threejs-landscape",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/threejs-landscape/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "threejs-towers",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/threejs-towers/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "threejs-weather",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/threejs-weather/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "unicorn-studio",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/unicorn-studio/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "vantajs",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/vantajs/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "webgl-3d-object",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/webgl-3d-object/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "webgl-landing-steering",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/webgl-landing-steering/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "webgl-laser",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/webgl-laser/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "beautiful-article",
+    "owner": "ConardLi",
+    "repo": "garden-skills",
+    "branch": "main",
+    "skillPath": "skills/beautiful-article/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "motion-showreel",
+    "owner": "ConardLi",
+    "repo": "garden-skills",
+    "branch": "main",
+    "skillPath": "skills/motion-showreel/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "web-design-engineer",
+    "owner": "ConardLi",
+    "repo": "garden-skills",
+    "branch": "main",
+    "skillPath": "skills/web-design-engineer/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "web-video-presentation",
+    "owner": "ConardLi",
+    "repo": "garden-skills",
+    "branch": "main",
+    "skillPath": "skills/web-video-presentation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "brand-architecture",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-architecture/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-audit",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-audit/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-context",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-context/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-guidelines",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-guidelines/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-identity",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-identity/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-manifesto",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-manifesto/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-messaging",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-messaging/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-naming",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-naming/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-packaging",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-packaging/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-positioning",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-positioning/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-story",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-story/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-strategy",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-voice",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-voice/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "competitor-branding",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/competitor-branding/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "personal-brand",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/personal-brand/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rebranding",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/rebranding/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "target-audience",
+    "owner": "arnabbagxd",
+    "repo": "Brand-building-skills",
+    "branch": "main",
+    "skillPath": "skills/target-audience/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "animated-chart",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/animated-chart/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "apple-launch-film",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/apple-launch-film/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "brand-intake",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-intake/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "launch-video",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/launch-video/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "loop-cover",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/loop-cover/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "milestone-reveal",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/milestone-reveal/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "motion-brief-writer",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/motion-brief-writer/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "motion-effects",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/motion-effects/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "motion-prompt-writer",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/motion-prompt-writer/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "newsletter-promo",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/newsletter-promo/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "reel-export",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/reel-export/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "reference-to-motion",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/reference-to-motion/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "title-sequence-3d",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/title-sequence-3d/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "vox-explainer",
+    "owner": "charlie947",
+    "repo": "motion-graphics-skills",
+    "branch": "main",
+    "skillPath": "skills/vox-explainer/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "a11y-audit",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/a11y-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "apply-aesthetic",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/apply-aesthetic/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "brandkit",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/brandkit/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/critique/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "data-dashboard",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/data-dashboard/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-code",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-code/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-component",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-component/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-doctrine",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-doctrine/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-qa",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-qa/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-review",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-review/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-screen",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-screen/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-tokens",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/design-tokens/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "figma-integration",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/figma-integration/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "plugin87-image-to-code",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/image-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "migrate-design-system",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/migrate-design-system/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "plugin87-prototype",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/prototype/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "redesign",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/redesign/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "token-build",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/token-build/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-writing",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/ux-writing/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "fatihaydost-brand-identity",
+    "owner": "fatihaydost",
+    "repo": "brand-identity-skill",
+    "branch": "main",
+    "skillPath": "skills/brand-identity/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "oil-motion-effect",
+    "owner": "oil-oil",
+    "repo": "oil-ui",
+    "branch": "main",
+    "skillPath": "skills/oil-motion-effect/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "interface-design",
+    "owner": "Dammyjay93",
+    "repo": "interface-design",
+    "branch": "main",
+    "skillPath": ".claude/skills/interface-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "motion-design",
+    "owner": "LottieFiles",
+    "repo": "motion-design-skill",
+    "branch": "main",
+    "skillPath": "skills/motion-design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "logo-design",
+    "owner": "kaankiziltug",
+    "repo": "logo-design-skill",
+    "branch": "main",
+    "skillPath": "skills/logo-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "material-design-3-ui-skill",
+    "owner": "skydashnet",
+    "repo": "material-design-3-ui-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "refactoring-ui",
+    "owner": "jaywilburn",
+    "repo": "refactoring-ui-skill",
+    "branch": "main",
+    "skillPath": "skills/refactoring-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "extract-design-system",
+    "owner": "arvindrk",
+    "repo": "extract-design-system",
+    "branch": "main",
+    "skillPath": "skills/extract-design-system/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "design-dna",
+    "owner": "zanwei",
+    "repo": "design-dna",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "motion-ref-skill",
+    "owner": "joepUI",
+    "repo": "motion-ref-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "reanimate",
+    "owner": "NiazMorshed2007",
+    "repo": "reanimate",
+    "branch": "main",
+    "skillPath": "skills/reanimate/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "design-critique",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-critique/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-debt-audit",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-debt-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-impact-reporting",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-impact-reporting/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-qa-checklist",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-qa-checklist/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-review-process",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-review-process/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-sprint-plan",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/design-sprint-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "handoff-spec",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/handoff-spec/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "team-workflow",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-ops/skills/team-workflow/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "affinity-diagram",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/affinity-diagram/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "behavioural-analytics",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/behavioural-analytics/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "card-sort-analysis",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/card-sort-analysis/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "diary-study-plan",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/diary-study-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "empathy-map",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/empathy-map/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "interview-script",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/interview-script/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "jobs-to-be-done",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/jobs-to-be-done/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "journey-map",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/journey-map/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "qual-quant-triangulation",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/qual-quant-triangulation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "research-repository",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/research-repository/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "summarize-interview",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/summarize-interview/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "survey-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/survey-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "usability-test-plan",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/usability-test-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "user-persona",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-research/skills/user-persona/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "accessibility-audit",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/accessibility-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "component-spec",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/component-spec/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "design-system-governance",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/design-system-governance/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-token",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/design-token/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "documentation-template",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/documentation-template/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "icon-system",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/icon-system/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "localization-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/localization-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "motion-system",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/motion-system/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "naming-convention",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/naming-convention/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "pattern-library",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/pattern-library/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "theming-system",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-systems/skills/theming-system/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "case-study",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/case-study/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-rationale",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/design-rationale/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-system-adoption",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/design-system-adoption/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "design-token-audit",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/design-token-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "presentation-deck",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/presentation-deck/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "owllistener-ux-writing",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "designer-toolkit/skills/ux-writing/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "animation-principles",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/animation-principles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "conversational-ux",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/conversational-ux/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "doherty-threshold",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/doherty-threshold/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "error-handling-ux",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/error-handling-ux/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "feedback-patterns",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/feedback-patterns/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "fitts-law",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/fitts-law/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "form-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/form-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "gesture-patterns",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/gesture-patterns/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "hicks-law",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/hicks-law/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "interfaces-that-feel",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/interfaces-that-feel/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "jakobs-law",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/jakobs-law/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "loading-states",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/loading-states/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "micro-interaction-spec",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/micro-interaction-spec/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "millers-law",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/millers-law/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "navigation-patterns",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/navigation-patterns/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "onboarding-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/onboarding-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "peak-end-rule",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/peak-end-rule/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "search-ux",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/search-ux/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "serial-position-effect",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/serial-position-effect/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "owllistener-state-machine",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/state-machine/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "teslers-law",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/teslers-law/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "zeigarnik-effect",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "interaction-design/skills/zeigarnik-effect/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "a-b-test-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/a-b-test-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "accessibility-test-plan",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/accessibility-test-plan/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "click-test-plan",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/click-test-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "concept-selection",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/concept-selection/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "heuristic-evaluation",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/heuristic-evaluation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "parallel-concepts",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/parallel-concepts/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "prototype-strategy",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/prototype-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "test-scenario",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/test-scenario/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "user-flow-diagram",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/user-flow-diagram/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "wireframe-spec",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "prototyping-testing/skills/wireframe-spec/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "aesthetic-usability",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/aesthetic-usability/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "color-system",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/color-system/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "dark-mode-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/dark-mode-design/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "data-visualization",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/data-visualization/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "illustration-style",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/illustration-style/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "law-of-closure",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-closure/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "law-of-common-region",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-common-region/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "law-of-continuity",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-continuity/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "law-of-figure-ground",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-figure-ground/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "law-of-proximity",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-proximity/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "law-of-similarity",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/law-of-similarity/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "layout-grid",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/layout-grid/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "platform-conventions",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/platform-conventions/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "readable-measure",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/readable-measure/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "responsive-design",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/responsive-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "spacing-system",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/spacing-system/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "typography-scale",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/typography-scale/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "visual-hierarchy",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/visual-hierarchy/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "von-restorff-effect",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ui-design/skills/von-restorff-effect/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "competitive-analysis",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/competitive-analysis/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "content-strategy",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/content-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "design-brief",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/design-brief/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-principles",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/design-principles/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "experience-map",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/experience-map/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "information-architecture",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/information-architecture/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "metrics-definition",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/metrics-definition/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "north-star-vision",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/north-star-vision/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "opportunity-framework",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/opportunity-framework/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "service-blueprint",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "ux-strategy/skills/service-blueprint/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique-affordance",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-affordance/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique-brand-consistency",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-brand-consistency/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "critique-color",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-color/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "critique-composition",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-composition/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique-information-density",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-information-density/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique-typography",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-typography/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "critique-visual-hierarchy",
+    "owner": "Owl-Listener",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "visual-critique/skills/critique-visual-hierarchy/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "algorithmic-color-palette",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/algorithmic-color-palette/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "app-shell",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/app-shell/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "authentic-product-representation",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/authentic-product-representation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "brand-visual-language",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-visual-language/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "button-states",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/button-states/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "color-mode-and-theme",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/color-mode-and-theme/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "component-family-consistency",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/component-family-consistency/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "coordinated-data-views",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/coordinated-data-views/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "data-display-and-selection",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/data-display-and-selection/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "domain-expert-configuration",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/domain-expert-configuration/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "elevation-and-depth",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/elevation-and-depth/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "extract-design",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/extract-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "dembrandt-form-design",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/form-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "generate-ui-from-brand",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/generate-ui-from-brand/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "gestalt-ui-organisation",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/gestalt-ui-organisation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "global-toolbar-controls",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/global-toolbar-controls/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "dembrandt-information-architecture",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/information-architecture/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "layout-paradigms-and-consistency",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/layout-paradigms-and-consistency/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "loading-states-and-perceived-performance",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/loading-states-and-perceived-performance/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "marketing-vs-product-system",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/marketing-vs-product-system/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "micro-interactions",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/micro-interactions/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "modal-and-overlay-patterns",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/modal-and-overlay-patterns/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "modular-scale-typography",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/modular-scale-typography/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "motion-and-storytelling",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/motion-and-storytelling/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "nielsen-usability-heuristics",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/nielsen-usability-heuristics/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "notifications-and-recovery",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/notifications-and-recovery/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "operational-expert-tool-ui",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/operational-expert-tool-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "performance-and-web-vitals",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/performance-and-web-vitals/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "real-world-metaphors",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/real-world-metaphors/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "repeated-component-alignment",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/repeated-component-alignment/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "responsive-paradigms",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/responsive-paradigms/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "scroll-areas",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/scroll-areas/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "semantic-html-and-seo",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/semantic-html-and-seo/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "sizing-units",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/sizing-units/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "status-colors-and-errors",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/status-colors-and-errors/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "sticky-and-fixed-elements",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/sticky-and-fixed-elements/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "surface-separation",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/surface-separation/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "tab-navigation",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/tab-navigation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-context-and-scope",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/ui-context-and-scope/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-density",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/ui-density/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "user-flows-and-guided-paths",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/user-flows-and-guided-paths/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "visual-emphasis-and-hierarchy",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/visual-emphasis-and-hierarchy/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "wcag-accessibility",
+    "owner": "dembrandt",
+    "repo": "dembrandt-skills",
+    "branch": "main",
+    "skillPath": "skills/wcag-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "adapt",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/adapt/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "educlopez-animate",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/animate/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "audit",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "bolder",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/bolder/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "brief",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/brief/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "clarify",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/clarify/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "colorize",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/colorize/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "craft",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/craft/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "educlopez-critique",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/critique/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "delight",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/delight/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "distill",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/distill/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "extract",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/extract/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "finalize",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/finalize/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "harden",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/harden/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "heuristic",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/heuristic/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "polish",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/polish/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "quieter",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/quieter/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "educlopez-redesign",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/redesign/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "sddesign",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/sddesign/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "shape",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/shape/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "tokens",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/tokens/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "typeset",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/typeset/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "unhappy",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": ".codex/skills/unhappy/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-craft",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": "skills/ui-craft/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-craft-dense-dashboard",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": "skills/ui-craft-dense-dashboard/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-craft-editorial",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": "skills/ui-craft-editorial/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ui-craft-minimal",
+    "owner": "educlopez",
+    "repo": "ui-craft",
+    "branch": "main",
+    "skillPath": "skills/ui-craft-minimal/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "canvas-generative",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/canvas-generative/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "compose-motion",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/compose-motion/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "compose-multiplatform",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/compose-multiplatform/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "css-native",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/css-native/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "design-audit",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/design-audit/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "desktop-principles",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/desktop-principles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "framer-motion",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/framer-motion/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "athevon-gsap",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/gsap/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "mobile-principles",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/mobile-principles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "motion-principles",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/motion-principles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "swiftui-graphics",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/swiftui-graphics/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "swiftui-motion",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/swiftui-motion/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "tells",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/tells/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "threejs-r3f",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/_jutsu/threejs-r3f/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "cast",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/cast/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "paint",
+    "owner": "AThevon",
+    "repo": "genjutsu",
+    "branch": "main",
+    "skillPath": "skills/paint/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "manavarya09-extract-design",
+    "owner": "Manavarya09",
+    "repo": "design-extract",
+    "branch": "main",
+    "skillPath": "skills/extract-design/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "designlang",
+    "owner": "Manavarya09",
+    "repo": "design-extract",
+    "branch": "main",
+    "skillPath": "website/public/gallery/v0-dev/.claude/skills/designlang/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ab-test-design",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/ab-test-design/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "trystansa-accessibility-audit",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/accessibility-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "adoption-plan",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/adoption-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "trystansa-design-system-adoption",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/design-system-adoption/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "design-system-extract",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/design-system-extract/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "experiment-readout",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/experiment-readout/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "feature-brief",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/feature-brief/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "flow-test",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/flow-test/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "happy-path-audit",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/happy-path-audit/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "instrument-feature",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/instrument-feature/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "launch-review",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/launch-review/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "unhappy-paths",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/unhappy-paths/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "trystansa-usability-test-plan",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/usability-test-plan/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "user-interviews",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/user-interviews/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-review",
+    "owner": "Trystan-SA",
+    "repo": "claude-design-system-prompt",
+    "branch": "main",
+    "skillPath": "skills/ux-review/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "julianoczkowski-design-brief",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-brief/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-flow",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-flow/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
+  },
+  {
+    "id": "julianoczkowski-design-review",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-review/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "julianoczkowski-design-tokens",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "design-tokens/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
+  },
+  {
+    "id": "julianoczkowski-frontend-design",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "frontend-design/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "julianoczkowski-information-architecture",
+    "owner": "julianoczkowski",
+    "repo": "designer-skills",
+    "branch": "main",
+    "skillPath": "information-architecture/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "typeui",
+    "owner": "bergside",
+    "repo": "typeui",
+    "branch": "main",
+    "skillPath": "plugins/grok/typeui/skills/typeui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "fundamentals",
+    "owner": "bergside",
+    "repo": "typeui",
+    "branch": "main",
+    "skillPath": "skills/fundamentals/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "ss-learn",
+    "owner": "bitjaru",
+    "repo": "styleseed",
+    "branch": "main",
+    "skillPath": "extensions/learning/skills/ss-learn/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "styleseed",
+    "owner": "bitjaru",
+    "repo": "styleseed",
+    "branch": "main",
+    "skillPath": "skills/styleseed/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "appllama-app-design-skill",
+    "owner": "Appllama",
+    "repo": "appllama-skills",
+    "branch": "main",
+    "skillPath": "skills/appllama-app-design-skill/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "appllama-usage",
+    "owner": "Appllama",
+    "repo": "appllama-skills",
+    "branch": "main",
+    "skillPath": "skills/appllama-usage/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-skill-foundations",
+    "owner": "Laith0003",
+    "repo": "ux-skill",
+    "branch": "main",
+    "skillPath": "figma-skill/ux-skill-foundations/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "frontend-ui-standards",
+    "owner": "MaxHan7",
+    "repo": "frontend-ui-standards-skill",
+    "branch": "main",
+    "skillPath": "frontend-ui-standards/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "variate",
+    "owner": "Nutlope",
+    "repo": "variate",
+    "branch": "master",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "auteur",
+    "owner": "agiwhitelist",
+    "repo": "auteur",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "ui-design-brain",
+    "owner": "carmahhawwari",
+    "repo": "ui-design-brain",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ideagram",
+    "owner": "codeswithroh",
+    "repo": "tastemaker",
+    "branch": "main",
+    "skillPath": "skills/tastemaker/ideagram/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "dickwu-apple-design",
+    "owner": "dickwu",
+    "repo": "apple-design-skill",
+    "branch": "main",
+    "skillPath": "skills/apple-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "hue",
+    "owner": "dominikmartn",
+    "repo": "hue",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "design-motion-principles",
+    "owner": "kylezantos",
+    "repo": "design-motion-principles",
+    "branch": "main",
+    "skillPath": "skills/design-motion-principles/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "animate-text",
+    "owner": "marvkr",
+    "repo": "better-design",
+    "branch": "main",
+    "skillPath": ".agents/skills/animate-text/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "better-design",
+    "owner": "marvkr",
+    "repo": "better-design",
+    "branch": "main",
+    "skillPath": "skills/better-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "structural-grid-skill",
+    "owner": "nabinkhair42",
+    "repo": "structural-grid-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-audit",
+    "owner": "narenkatakam",
+    "repo": "ux-audit",
+    "branch": "main",
+    "skillPath": "skills/ux-audit/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "scroll-craft",
+    "owner": "nateherkai",
+    "repo": "scroll-craft",
+    "branch": "main",
+    "skillPath": "plugins/nateherk-design/skills/scroll-craft/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "logo-designer",
+    "owner": "neonwatty",
+    "repo": "logo-designer-skill",
+    "branch": "main",
+    "skillPath": "skills/logo-designer/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "gridgeist",
+    "owner": "ohmiler",
+    "repo": "gridgeist",
+    "branch": "main",
+    "skillPath": "skills/gridgeist/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "mono-color-skill",
+    "owner": "yanliudesign",
+    "repo": "mono-color-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "swiss-design",
+    "owner": "zeke",
+    "repo": "swiss-design-skill",
+    "branch": "main",
+    "skillPath": "swiss-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "afk",
+    "owner": "jakubkrehel",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/afk/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "upskill",
+    "owner": "jakubkrehel",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/upskill/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
   }
 ]

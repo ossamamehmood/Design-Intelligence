@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/educlopez/ui-craft/tree/70b19c6e3683834084fdbfa712a31638f9f5b7a0/.codex/skills/clarify",
+  "repo": "https://github.com/educlopez/ui-craft",
+  "branch": "main",
+  "commit": "70b19c6e3683834084fdbfa712a31638f9f5b7a0",
+  "path": ".codex/skills/clarify",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.517Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

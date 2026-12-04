@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/arnabbagxd/Brand-building-skills/tree/4a0a8b5b7a0f64bf0fc551978a18a591670a5223/skills/rebranding",
+  "repo": "https://github.com/arnabbagxd/Brand-building-skills",
+  "branch": "main",
+  "commit": "4a0a8b5b7a0f64bf0fc551978a18a591670a5223",
+  "path": "skills/rebranding",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.917Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_analyze_brief",
+    "di_creative_directions",
+    "di_logo_concepts"
+  ]
+}

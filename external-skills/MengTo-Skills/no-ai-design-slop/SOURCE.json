@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/MengTo/Skills/tree/13697709d1990dc8f2fee9d743fb3faf70b2beea/agent-skills/ui/no-ai-design-slop",
+  "repo": "https://github.com/MengTo/Skills",
+  "branch": "main",
+  "commit": "13697709d1990dc8f2fee9d743fb3faf70b2beea",
+  "path": "agent-skills/ui/no-ai-design-slop",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.806Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "ARTICLE.md",
+    "LICENSE",
+    "REFERENCES.md",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_design_project (web, visuals)",
+    "di_audit_design (slop-* checks)"
+  ]
+}

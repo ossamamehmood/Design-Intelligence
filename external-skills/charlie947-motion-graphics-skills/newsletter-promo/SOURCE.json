@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/charlie947/motion-graphics-skills/tree/229022ebca76972e119e36ada23a1648d51665ab/skills/newsletter-promo",
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "branch": "main",
+  "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+  "path": "skills/newsletter-promo",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.927Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_motion_video (frame-exact MP4)",
+    "di_motion_system",
+    "di_spring_easing"
+  ]
+}

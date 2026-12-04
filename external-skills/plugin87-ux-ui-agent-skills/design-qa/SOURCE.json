@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/plugin87/ux-ui-agent-skills/tree/d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6/.claude/skills/design-qa",
+  "repo": "https://github.com/plugin87/ux-ui-agent-skills",
+  "branch": "main",
+  "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+  "path": ".claude/skills/design-qa",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.937Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_design_tokens",
+    "di_audit_design",
+    "di_critique_design"
+  ]
+}

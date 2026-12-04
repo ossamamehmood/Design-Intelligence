@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/MengTo/Skills/tree/13697709d1990dc8f2fee9d743fb3faf70b2beea/agent-skills/web-design/dither-background",
+  "repo": "https://github.com/MengTo/Skills",
+  "branch": "main",
+  "commit": "13697709d1990dc8f2fee9d743fb3faf70b2beea",
+  "path": "agent-skills/web-design/dither-background",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.828Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "demo/PROMPT.md",
+    "demo/source.json"
+  ],
+  "excluded": [
+    {
+      "path": "demo/",
+      "files": 3,
+      "kb": 82,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "di_design_project (web, visuals)",
+    "di_audit_design (slop-* checks)"
+  ]
+}

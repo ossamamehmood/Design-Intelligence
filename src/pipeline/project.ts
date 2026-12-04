@@ -12,7 +12,7 @@ import path from 'node:path';
 import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from '../knowledge/store.js';
 import { searchKnowledge } from '../knowledge/search.js';
-import { loadPreferences } from '../knowledge/preferences.js';
+import { effectivePreferences } from '../knowledge/preferences.js';
 import { analyzeBrief, type DeliverableKind } from '../design/direction/brief.js';
 import { generateConcepts, type CreativeConcept } from '../design/direction/concepts.js';
 import { getArchetype } from '../design/direction/archetypes.js';
@@ -165,7 +165,7 @@ export async function runDesignProject(config: DIConfig, store: KnowledgeStore |
 
   // 2. Direction
   progress('Developing creative directions');
-  const prefs = loadPreferences(config).weights;
+  const prefs = effectivePreferences(config);
   const concepts = generateConcepts(spec, prefs);
   let chosenIndex = Math.min(Math.max(req.conceptIndex ?? 0, 0), concepts.length - 1);
   let directionRationale: string[] = [];

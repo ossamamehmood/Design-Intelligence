@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/carmahhawwari/ui-design-brain/tree/38f04c5a1dee55d99c686a16643cef4e2ce0f7a2/",
+  "repo": "https://github.com/carmahhawwari/ui-design-brain",
+  "branch": "main",
+  "commit": "38f04c5a1dee55d99c686a16643cef4e2ce0f7a2",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.728Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE.txt",
+    "README.md",
+    "SKILL.md",
+    "components.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

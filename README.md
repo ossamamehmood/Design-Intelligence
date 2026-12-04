@@ -9,15 +9,16 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.5.0-5A5CFF?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-5A5CFF?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-1%2C803%20(113%20bundled)-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-559%20bundled-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
+  <a href="#di-studio-the-web-app">DI Studio</a> ·
   <a href="#type-one-thing">Type one thing</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#use-it-from-any-ai">Use it from any AI</a> ·
@@ -40,6 +41,16 @@
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
+
+**One line** (clones DI, installs it, links its skill packs into Claude Code, Codex, Gemini and generic agent folders, and registers the MCP server with Claude Code):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh | bash
+```
+
+Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`, then `/plugin install design-intelligence`. Skills only, for any agent: `npx skills add ossamamehmood/Design-Intelligence`.
+
+**Or by hand:**
 
 **You need:** Node.js ≥ 22.12, plus Chrome, Edge or Chromium for rendering, PDF and MP4. A model API key is optional.
 
@@ -65,6 +76,17 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 | `screens/`, `review.html`, `manifest.json` | Screenshots, the review board, and a machine-readable record of everything, including QA and applied skills |
 
 </details>
+
+## DI Studio: the web app
+
+[`apps/studio`](apps/studio) is a Stitch / Figma AI style studio built on the same brain. Describe a landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story, pitch deck, brand identity, logo set, email, design system or motion piece, and DI Studio:
+
+- decides the direction and solves the tokens with DI's engine, then writes the design with **your best AI model** inside that system, guided by the skills DI's router picked for that format;
+- takes **any key, free or paid** (Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral, Groq, Cerebras, OpenRouter, Together, Fireworks, GitHub Models, Hugging Face, NVIDIA, SambaNova, Perplexity, or any OpenAI-compatible/local endpoint), detects the provider, ranks its models, and **rotates automatically** on rate limits, empty credit or outages;
+- explores **3 directions in parallel**, then refines by chat, quick actions or inline text editing, with a live quality audit and one-click fixes;
+- exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
+
+Keys stay in the user's browser and designs run in a sandbox that can't read them. Run it with `cd apps/studio && npm install && npm run dev`; deploy on Vercel with Root Directory `apps/studio`. See [apps/studio/README.md](apps/studio/README.md).
 
 ## Type one thing
 
@@ -243,6 +265,16 @@ The plan steers the AI brain (art direction, copy, critique). It's recorded in `
 | Tools (MCP, REST, function calling) | `di_do` (plans skills for every job automatically), `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
 | CLI | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
 | Automatically | `di_design_project` routes every brief (turn off with `use_skills: false`) |
+
+## Learns from every user, automatically
+
+DI improves itself continuously, with GitHub as the only backend and no human in the loop:
+
+1. **Observe.** DI Studio records anonymous signals: which of three directions a person picks (and which they pass over), what they export, when they keep refining, their 1-5 ratings with tags, and every AI model's success, failure type and speed. The CLI and MCP send ratings too when `DI_LEARN_ENDPOINT` points at a Studio. No brief text, names, paths or keys, ever.
+2. **Store.** The Studio's `/api/learn` writes batches to the repo's `di-learning` branch (set `DI_LEARN_GITHUB_TOKEN` on Vercel). Issues labelled `di-feedback` are harvested as well.
+3. **Retrain and evolve, every 2 hours.** The **DI evolve** workflow ([`.github/workflows/evolve.yml`](.github/workflows/evolve.yml)) aggregates everything into `learned.json`: Bayesian skill, direction, font and hue weights (bounded 0.75x-1.3x, capped per source), model reliability, lessons from recurring complaints, and a bandit over **prompt strategies**. With `DI_EVOLVE_API_KEY` set as a repo secret, it also *evolves* new strategies from the winners (an LLM proposes, strict guardrails validate, losers retire, seeds are never deleted). This is the evolutionary, archive-of-generations idea from self-improving agent frameworks, applied safely to prompts and weights instead of letting the system rewrite its own code.
+4. **Verify and publish.** It runs the checks and commits straight to `di-learning`. No pull requests, and `main` isn't touched, so Vercel doesn't redeploy on every run.
+5. **Live everywhere.** DI Studio reads the newest model every 10 minutes and Thompson-samples strategies, so traffic shifts to what people keep while new ideas still get tried. CLI, MCP and server installs refresh it in the background every 6 hours. A circuit breaker resets strategy statistics if satisfaction drops sharply. `DI_LEARNING=off` disables all of it.
 
 ## Recipes
 

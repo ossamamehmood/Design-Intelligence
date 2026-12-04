@@ -1,0 +1,120 @@
+/**
+ * POST /api/generate: brief (or current design + instruction) in, a streamed design out.
+ * DI's engine decides the direction and tokens, DI's skills shape the prompt, and the router tries the best
+ * (key, model) first, rotating to the next on rate limits, empty quota, bad keys or outages, all within
+ * one request. Server-sent events: plan, model, delta, rotate, done, error.
+ */
+import { after } from 'next/server';
+import { planDesign, type StudioPlan } from '@/lib/engine/engine.mjs';
+import brain from '@/lib/brain.json';
+import { chooseStrategy, modelBonus, preferenceWeightsFrom, type FeedbackEvent } from '@/lib/engine/learning';
+import { getLearning } from '@/lib/learned';
+import { learningEnabled, storeEvents } from '@/lib/learnStore';
+import { buildCandidates, type KeyConfig } from '@/lib/providers';
+import { ProviderError, streamChat, type ChatMessage } from '@/lib/llm';
+import { buildSystemPrompt, extractHtml, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 300;
+
+interface Body {
+  mode?: 'generate' | 'refine';
+  brief: string;
+  kind?: string;
+  concept?: number; // 0..2
+  brandColor?: string;
+  theme?: 'light' | 'dark' | 'auto';
+  keys: KeyConfig[];
+  cooldown?: Record<string, number>;
+  offset?: number; // spread parallel variants across keys
+  html?: string;
+  instruction?: string;
+  issues?: string[];
+  arm?: string; // strategy used for the design being refined
+}
+
+const MAX_ATTEMPTS = 6;
+
+export async function POST(req: Request) {
+  let body: Body;
+  try {
+    body = (await req.json()) as Body;
+  } catch {
+    return Response.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
+  if (!body.brief || typeof body.brief !== 'string' || body.brief.length > 8000) return Response.json({ error: 'A brief of up to 8000 characters is required.' }, { status: 400 });
+  if (!Array.isArray(body.keys) || !body.keys.some((k) => k.key || k.provider === 'custom')) return Response.json({ error: 'Add at least one AI key in Settings.' }, { status: 400 });
+  if (body.html && body.html.length > 400_000) return Response.json({ error: 'Design too large to refine.' }, { status: 413 });
+
+  const kind = kindById(body.kind ?? 'landing');
+  const { model: learned, strategies } = await getLearning();
+  const strategy = body.mode === 'refine' && body.arm ? strategies.find((s) => s.id === body.arm) ?? null : chooseStrategy(strategies, learned, kind.id);
+  const plan: StudioPlan = planDesign(body.brief, {
+    prefs: preferenceWeightsFrom(learned) as never,
+    mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : undefined,
+    brandColor: body.brandColor,
+  });
+  const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
+  const system = buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text });
+  const messages: ChatMessage[] = [
+    { role: 'user', content: body.mode === 'refine' && body.html ? refinePrompt(body.html, body.instruction ?? '', body.issues) : userPrompt(body.brief, { brandColor: body.brandColor }) },
+  ];
+
+  let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), (p, m) => modelBonus(learned, `${p}:${m}`));
+  const modelEvents: FeedbackEvent[] = [];
+  const today = new Date().toISOString();
+  if (learningEnabled()) after(() => storeEvents(modelEvents).then(() => undefined));
+  if (body.offset && candidates.length > 1) {
+    const n = body.offset % candidates.length;
+    candidates = [...candidates.slice(n), ...candidates.slice(0, n)];
+  }
+
+  const enc = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (event: string, data: unknown) => controller.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+      send('plan', {
+        brandName: plan.brandName, industry: plan.industry, tone: plan.tone, kind: kind.id, width: kind.width, height: kind.height ?? null,
+        concept: { id: concept.id, title: concept.title, archetype: concept.archetype, tagline: concept.tagline, fonts: concept.fonts, palette: concept.palette, mode: concept.mode, archetypeId: concept.archetypeId, fontPairingId: concept.fontPairingId, accentHue: concept.accentHue },
+        concepts: plan.concepts.map((c) => ({ id: c.id, title: c.title, archetype: c.archetype, accent: c.palette.accent, canvas: c.palette.canvas, display: c.fonts.display })),
+        skills: brain.topics[kind.brainTopic].skills.map((s) => s.name),
+        css: concept.css,
+        arm: strategy?.id ?? null,
+      });
+      const tried = new Set<string>();
+      let attempts = 0;
+      for (const c of candidates) {
+        if (attempts >= MAX_ATTEMPTS || req.signal.aborted) break;
+        const sig = `${c.keyId}:${c.model}`;
+        if (tried.has(sig)) continue;
+        tried.add(sig);
+        attempts++;
+        send('model', { keyId: c.keyId, provider: c.provider.id, providerName: c.provider.name, model: c.model, attempt: attempts });
+        let text = '';
+        const started = Date.now();
+        try {
+          for await (const delta of streamChat(c, system, messages, { signal: req.signal, maxTokens: kind.id === 'deck' || kind.id === 'landing' || kind.id === 'brand' ? 20000 : 14000 })) {
+            text += delta;
+            send('delta', { t: delta });
+          }
+          const html = extractHtml(text);
+          if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
+          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - started, job: kind.id });
+          send('done', { html: injectTokens(html, concept), provider: c.provider.id, model: c.model, keyId: c.keyId, chars: html.length });
+          controller.close();
+          return;
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') break;
+          const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
+          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - started, job: kind.id });
+          // A failure after streaming started still rotates: the client resets the preview on "rotate".
+          send('rotate', { keyId: c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : 0, partial: text.length > 0 });
+        }
+      }
+      send('error', { message: tried.size ? `All ${tried.size} model${tried.size > 1 ? 's' : ''} failed. Check your keys, add another provider, or try again in a minute.` : 'No usable key. Add one in Settings.' });
+      controller.close();
+    },
+  });
+  return new Response(stream, { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store, no-transform', 'x-accel-buffering': 'no' } });
+}

@@ -1,0 +1,35 @@
+{
+  "source": "https://github.com/kylezantos/design-motion-principles/tree/4a9ca879f24a361f4dca4174fe2da0f67b5ddee3/skills/design-motion-principles",
+  "repo": "https://github.com/kylezantos/design-motion-principles",
+  "branch": "main",
+  "commit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
+  "path": "skills/design-motion-principles",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.782Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/accessibility.md",
+    "references/anti-checklist.md",
+    "references/audit-checklist.md",
+    "references/creation-gotchas.md",
+    "references/emil-kowalski.md",
+    "references/jakub-krehel.md",
+    "references/jhey-tompkins.md",
+    "references/motion-cookbook.md",
+    "references/output-format.md",
+    "references/performance.md",
+    "workflows/audit.md",
+    "workflows/create.md"
+  ],
+  "excluded": [
+    {
+      "path": "references/",
+      "files": 2,
+      "kb": 76,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

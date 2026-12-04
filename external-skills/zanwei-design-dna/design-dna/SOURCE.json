@@ -1,0 +1,44 @@
+{
+  "source": "https://github.com/zanwei/design-dna/tree/593e39bc9e3652734653bd75544a333d7d43615e/",
+  "repo": "https://github.com/zanwei/design-dna",
+  "branch": "main",
+  "commit": "593e39bc9e3652734653bd75544a333d7d43615e",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.051Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.es.md",
+    "README.ja.md",
+    "README.ko.md",
+    "README.md",
+    "README.zh-CN.md",
+    "README.zh-TW.md",
+    "SKILL.md",
+    "references/generation-guide.md",
+    "references/schema.md",
+    "scripts/package.json"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 2,
+      "kb": 609,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 28,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

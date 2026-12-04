@@ -1,0 +1,127 @@
+/**
+ * Every AI provider DI Studio can drive, free or paid. Three wire protocols cover them all:
+ * OpenAI-compatible chat completions, Anthropic messages, and Gemini generateContent.
+ * Models are discovered live from each key (so new models work the day they ship) and ranked by
+ * a design-quality heuristic; the defaults below are only used when discovery is unavailable.
+ */
+export type Wire = 'openai' | 'anthropic' | 'gemini';
+
+export interface Provider {
+  id: string;
+  name: string;
+  wire: Wire;
+  baseUrl: string;
+  /** Key prefixes that identify this provider unambiguously. */
+  prefixes?: string[];
+  /** Overall quality tier for design generation (higher is better); breaks ties between equal models. */
+  tier: number;
+  free?: string;
+  defaults: string[];
+  keyUrl: string;
+}
+
+export const PROVIDERS: Provider[] = [
+  { id: 'anthropic', name: 'Anthropic Claude', wire: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', prefixes: ['sk-ant-'], tier: 10, defaults: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'], keyUrl: 'https://console.anthropic.com/settings/keys' },
+  { id: 'openai', name: 'OpenAI', wire: 'openai', baseUrl: 'https://api.openai.com/v1', prefixes: ['sk-proj-', 'sk-svcacct-', 'sk-admin-'], tier: 9, defaults: ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1'], keyUrl: 'https://platform.openai.com/api-keys' },
+  { id: 'gemini', name: 'Google Gemini', wire: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', prefixes: ['AIza'], tier: 9, free: 'Free tier with daily limits', defaults: ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash'], keyUrl: 'https://aistudio.google.com/apikey' },
+  { id: 'xai', name: 'xAI Grok', wire: 'openai', baseUrl: 'https://api.x.ai/v1', prefixes: ['xai-'], tier: 8, defaults: ['grok-4', 'grok-3'], keyUrl: 'https://console.x.ai' },
+  { id: 'openrouter', name: 'OpenRouter (300+ models)', wire: 'openai', baseUrl: 'https://openrouter.ai/api/v1', prefixes: ['sk-or-'], tier: 8, free: 'Free models with :free suffix', defaults: ['anthropic/claude-sonnet-4.5', 'openai/gpt-5', 'google/gemini-2.5-pro', 'deepseek/deepseek-chat-v3.1:free'], keyUrl: 'https://openrouter.ai/keys' },
+  { id: 'deepseek', name: 'DeepSeek', wire: 'openai', baseUrl: 'https://api.deepseek.com/v1', tier: 7, defaults: ['deepseek-chat', 'deepseek-reasoner'], keyUrl: 'https://platform.deepseek.com/api_keys' },
+  { id: 'mistral', name: 'Mistral', wire: 'openai', baseUrl: 'https://api.mistral.ai/v1', tier: 6, free: 'Free experiment tier', defaults: ['mistral-large-latest', 'mistral-medium-latest', 'codestral-latest'], keyUrl: 'https://console.mistral.ai/api-keys' },
+  { id: 'groq', name: 'Groq', wire: 'openai', baseUrl: 'https://api.groq.com/openai/v1', prefixes: ['gsk_'], tier: 6, free: 'Generous free tier', defaults: ['moonshotai/kimi-k2-instruct-0905', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'], keyUrl: 'https://console.groq.com/keys' },
+  { id: 'cerebras', name: 'Cerebras', wire: 'openai', baseUrl: 'https://api.cerebras.ai/v1', prefixes: ['csk-'], tier: 6, free: 'Free tier', defaults: ['qwen-3-coder-480b', 'gpt-oss-120b', 'llama-3.3-70b'], keyUrl: 'https://cloud.cerebras.ai' },
+  { id: 'together', name: 'Together AI', wire: 'openai', baseUrl: 'https://api.together.xyz/v1', prefixes: ['tgp_'], tier: 6, defaults: ['Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8', 'moonshotai/Kimi-K2-Instruct-0905', 'deepseek-ai/DeepSeek-V3.1'], keyUrl: 'https://api.together.ai/settings/api-keys' },
+  { id: 'fireworks', name: 'Fireworks', wire: 'openai', baseUrl: 'https://api.fireworks.ai/inference/v1', prefixes: ['fw_'], tier: 6, defaults: ['accounts/fireworks/models/kimi-k2-instruct-0905', 'accounts/fireworks/models/deepseek-v3p1', 'accounts/fireworks/models/qwen3-coder-480b-a35b-instruct'], keyUrl: 'https://fireworks.ai/account/api-keys' },
+  { id: 'moonshot', name: 'Moonshot Kimi', wire: 'openai', baseUrl: 'https://api.moonshot.ai/v1', tier: 7, defaults: ['kimi-k2-0905-preview', 'kimi-k2-turbo-preview'], keyUrl: 'https://platform.moonshot.ai/console/api-keys' },
+  { id: 'zhipu', name: 'Z.ai GLM', wire: 'openai', baseUrl: 'https://api.z.ai/api/paas/v4', tier: 7, defaults: ['glm-4.6', 'glm-4.5'], keyUrl: 'https://z.ai/manage-apikey/apikey-list' },
+  { id: 'qwen', name: 'Alibaba Qwen', wire: 'openai', baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', tier: 7, defaults: ['qwen3-max', 'qwen3-coder-plus', 'qwen-plus'], keyUrl: 'https://modelstudio.console.alibabacloud.com' },
+  { id: 'github', name: 'GitHub Models', wire: 'openai', baseUrl: 'https://models.github.ai/inference', prefixes: ['github_pat_', 'ghp_'], tier: 6, free: 'Free with a GitHub account', defaults: ['openai/gpt-4.1', 'openai/gpt-5', 'deepseek/DeepSeek-V3-0324'], keyUrl: 'https://github.com/settings/personal-access-tokens' },
+  { id: 'huggingface', name: 'Hugging Face', wire: 'openai', baseUrl: 'https://router.huggingface.co/v1', prefixes: ['hf_'], tier: 5, free: 'Monthly free credits', defaults: ['moonshotai/Kimi-K2-Instruct-0905', 'Qwen/Qwen3-Coder-480B-A35B-Instruct', 'deepseek-ai/DeepSeek-V3.1'], keyUrl: 'https://huggingface.co/settings/tokens' },
+  { id: 'nvidia', name: 'NVIDIA NIM', wire: 'openai', baseUrl: 'https://integrate.api.nvidia.com/v1', prefixes: ['nvapi-'], tier: 5, free: 'Free developer credits', defaults: ['moonshotai/kimi-k2-instruct-0905', 'qwen/qwen3-coder-480b-a35b-instruct', 'deepseek-ai/deepseek-v3.1'], keyUrl: 'https://build.nvidia.com' },
+  { id: 'sambanova', name: 'SambaNova', wire: 'openai', baseUrl: 'https://api.sambanova.ai/v1', tier: 5, free: 'Free tier', defaults: ['DeepSeek-V3.1', 'Meta-Llama-3.3-70B-Instruct'], keyUrl: 'https://cloud.sambanova.ai/apis' },
+  { id: 'perplexity', name: 'Perplexity', wire: 'openai', baseUrl: 'https://api.perplexity.ai', prefixes: ['pplx-'], tier: 4, defaults: ['sonar-pro', 'sonar'], keyUrl: 'https://www.perplexity.ai/settings/api' },
+  { id: 'custom', name: 'Custom / local (OpenAI-compatible)', wire: 'openai', baseUrl: '', tier: 5, free: 'Ollama, LM Studio, vLLM, any gateway', defaults: [], keyUrl: '' },
+];
+
+export const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
+
+/** Providers a key could belong to. A unique prefix gives one answer; a bare `sk-…` key needs probing. */
+export function candidatesForKey(key: string): Provider[] {
+  const k = key.trim();
+  const exact = PROVIDERS.filter((p) => p.prefixes?.some((x) => k.startsWith(x)));
+  if (exact.length) return exact;
+  if (/^sk-[A-Za-z0-9]{32,}$/.test(k)) return ['deepseek', 'moonshot', 'qwen', 'openai'].map((id) => providerById(id)!);
+  if (/^sk-/.test(k)) return ['openai', 'deepseek', 'moonshot', 'qwen'].map((id) => providerById(id)!);
+  if (/^[a-f0-9]{32}\.[A-Za-z0-9]{16}$/.test(k)) return [providerById('zhipu')!];
+  if (/^[A-Za-z0-9]{32}$/.test(k)) return ['mistral', 'sambanova'].map((id) => providerById(id)!);
+  if (/^[a-f0-9]{64}$/.test(k)) return ['together', 'sambanova'].map((id) => providerById(id)!);
+  return PROVIDERS.filter((p) => p.id !== 'custom');
+}
+
+const BAD = /(embed|embedding|tts|whisper|transcri|audio|speech|realtime|moderation|image|dall-?e|imagen|veo|sora|vision-only|rerank|guard|search-preview|computer-use|-instruct-v0|davinci|babbage|ada-|lite|nano|tiny|(?<!\d)(1|3|7|8)b\b|small|\bmini\b|-mini|edge|ocr|distill)/i;
+const GOOD: Array<[RegExp, number]> = [
+  [/claude.*opus/i, 40], [/claude.*sonnet/i, 36], [/claude.*haiku/i, 22],
+  [/gpt-5(\.\d)?(?!.*(mini|nano))/i, 37], [/\bo[34](-pro)?\b/i, 26], [/gpt-4\.1(?!-mini|-nano)/i, 26], [/gpt-4o(?!-mini)/i, 22],
+  [/gemini-(3|\d{2,})[\w.-]*pro/i, 38], [/gemini-2\.5-pro/i, 33], [/gemini-[23][\w.-]*flash/i, 24],
+  [/grok-[45]/i, 33], [/grok-3/i, 25],
+  [/kimi-k2/i, 30], [/glm-[45]\.\d/i, 29], [/qwen3[-_ ]?(max|coder)/i, 30], [/qwen3/i, 24], [/deepseek.*(v3|chat|r1|reasoner)/i, 28],
+  [/gpt-oss-120b/i, 24], [/mistral-large|devstral|codestral/i, 24], [/llama-?4.*maverick/i, 22], [/llama-?3\.3-70b/i, 16], [/sonar-pro/i, 14],
+];
+
+/** Design-generation quality score for a model id. Unknown models get a modest base so they can still be tried. */
+export function modelScore(id: string, provider?: Provider): number {
+  if (BAD.test(id) && !/claude|gpt-5|gemini.*pro/i.test(id)) return -1;
+  let s = 10;
+  for (const [re, w] of GOOD) if (re.test(id)) { s = Math.max(s, w); }
+  const version = id.match(/(\d+)(?:[.-](\d+))?/);
+  if (version) s += Math.min(Number(version[1]) / 10, 1.5) + (version[2] ? Math.min(Number(version[2]) / 100, 0.2) : 0);
+  if (/preview|exp|beta/i.test(id)) s -= 0.6;
+  if (/:free$/.test(id)) s -= 2;
+  if (/thinking|reason/i.test(id)) s -= 1; // slower; still great for refine passes
+  return s + (provider ? provider.tier / 10 : 0);
+}
+
+export function rankModels(ids: string[], provider: Provider, limit = 6): string[] {
+  return [...new Set(ids)]
+    .map((id) => ({ id, s: modelScore(id, provider) }))
+    .filter((m) => m.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, limit)
+    .map((m) => m.id);
+}
+
+/** A user's saved key, as the client stores it (in the browser only) and sends it per request. */
+export interface KeyConfig {
+  id: string;
+  key: string;
+  provider: string;
+  baseUrl?: string; // custom / local only
+  models?: string[]; // discovered + ranked
+  pinnedModel?: string;
+  label?: string;
+  disabled?: boolean;
+}
+
+export interface Candidate {
+  keyId: string;
+  provider: Provider;
+  key: string;
+  baseUrl: string;
+  model: string;
+  score: number;
+}
+
+/** Every (key, model) pair worth trying, best first. Keys on cooldown (rate-limited) are moved to the back. */
+/** `bonus` adds what DI learned about each model's real reliability (see learning core: modelBonus). */
+export function buildCandidates(keys: KeyConfig[], cooldown: Record<string, number> = {}, now = Date.now(), bonus: (provider: string, model: string) => number = () => 0): Candidate[] {
+  const out: Candidate[] = [];
+  for (const k of keys) {
+    if (k.disabled || !k.key) continue;
+    const p = providerById(k.provider);
+    if (!p) continue;
+    const models = k.pinnedModel ? [k.pinnedModel] : k.models?.length ? k.models.slice(0, 3) : p.defaults.slice(0, 2);
+    models.forEach((m, i) => out.push({ keyId: k.id, provider: p, key: k.key, baseUrl: (p.id === 'custom' ? k.baseUrl : p.baseUrl) ?? '', model: m, score: (k.pinnedModel ? 100 : modelScore(m, p) + bonus(p.id, m)) - i * 0.01 }));
+  }
+  const cooling = (c: Candidate) => (cooldown[c.keyId] ?? 0) > now;
+  return out.sort((a, b) => Number(cooling(a)) - Number(cooling(b)) || b.score - a.score);
+}

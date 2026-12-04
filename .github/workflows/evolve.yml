@@ -1,0 +1,80 @@
+# DI evolve: fully automatic learning. Every 2 hours, turn every anonymous event (Studio picks, exports, refines,
+# ratings, model outcomes, and di-feedback issues) into a retrained model and evolved prompt strategies, verify it,
+# and publish it straight to the `di-learning` branch. No pull requests. Every DI install and DI Studio read the
+# model from that branch, so improvements go live without a deploy. `main` is never touched, so Vercel doesn't
+# redeploy on every learning run.
+name: DI evolve
+
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: di-evolve
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Check out the learning branch (created on first run)
+        run: |
+          if git ls-remote --exit-code --heads origin di-learning >/dev/null; then
+            git fetch --depth 1 origin di-learning
+            git worktree add learning origin/di-learning
+            git -C learning checkout -B di-learning
+          else
+            git worktree add --detach learning
+            git -C learning checkout --orphan di-learning
+            git -C learning rm -rf --quiet .
+            mkdir -p learning/events
+            printf '# DI learning data\n\nWritten automatically by the DI evolve workflow and DI Studio. Anonymous events live in `events/`; the trained model in `data/public/`.\n' > learning/README.md
+          fi
+
+      - name: Harvest feedback issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/issues?labels=di-feedback&state=all&per_page=100" --paginate --slurp > issues.json
+
+      - name: Retrain and evolve
+        env:
+          DI_EVOLVE_API_KEY: ${{ secrets.DI_EVOLVE_API_KEY }}
+          DI_EVOLVE_BASE_URL: ${{ secrets.DI_EVOLVE_BASE_URL }}
+          DI_EVOLVE_MODEL: ${{ secrets.DI_EVOLVE_MODEL }}
+        run: npx tsx scripts/evolve.ts --events learning/events --issues issues.json --out learning
+
+      - name: Verify DI still passes with the new model
+        run: |
+          cp learning/data/public/learned.json data/public/learned.json
+          npm run lint
+          DI_LEARNING=off npx tsx --test tests/learning.test.ts tests/skills.test.ts
+
+      - name: Publish to di-learning
+        run: |
+          cd learning
+          git config user.name "di-evolve[bot]"
+          git config user.email "di-evolve@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new to learn."; exit 0; fi
+          git commit -q -m "learn: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin di-learning
+
+      - name: Thank and close harvested feedback issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label di-feedback --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Thanks! Your rating is now part of DI's learned model." || true
+          done

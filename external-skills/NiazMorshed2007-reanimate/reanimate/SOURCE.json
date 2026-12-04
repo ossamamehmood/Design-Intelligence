@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/NiazMorshed2007/reanimate/tree/3f7a55a2986a84ca2173e86ee9127eefe31d046d/skills/reanimate",
+  "repo": "https://github.com/NiazMorshed2007/reanimate",
+  "branch": "main",
+  "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+  "path": "skills/reanimate",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.066Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/analysis.md",
+    "references/capture.md",
+    "references/implementation.md",
+    "references/verify.md",
+    "references/webgl.md",
+    "scripts/package.json"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 11,
+      "kb": 168,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

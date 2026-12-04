@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/Trystan-SA/claude-design-system-prompt/tree/5e0534c97f29b82a5e2077000eb1cb8732f03296/skills/instrument-feature",
+  "repo": "https://github.com/Trystan-SA/claude-design-system-prompt",
+  "branch": "main",
+  "commit": "5e0534c97f29b82a5e2077000eb1cb8732f03296",
+  "path": "skills/instrument-feature",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.606Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

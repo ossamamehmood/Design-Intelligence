@@ -1,0 +1,510 @@
+[
+ {
+  "owner": "Owl-Listener",
+  "repo": "designer-skills",
+  "license": "MIT",
+  "include": [
+   "design-ops/skills/design-critique",
+   "design-ops/skills/design-debt-audit",
+   "design-ops/skills/design-impact-reporting",
+   "design-ops/skills/design-qa-checklist",
+   "design-ops/skills/design-review-process",
+   "design-ops/skills/design-sprint-plan",
+   "design-ops/skills/handoff-spec",
+   "design-ops/skills/team-workflow",
+   "design-research/skills/affinity-diagram",
+   "design-research/skills/behavioural-analytics",
+   "design-research/skills/card-sort-analysis",
+   "design-research/skills/diary-study-plan",
+   "design-research/skills/empathy-map",
+   "design-research/skills/interview-script",
+   "design-research/skills/jobs-to-be-done",
+   "design-research/skills/journey-map",
+   "design-research/skills/qual-quant-triangulation",
+   "design-research/skills/research-repository",
+   "design-research/skills/summarize-interview",
+   "design-research/skills/survey-design",
+   "design-research/skills/usability-test-plan",
+   "design-research/skills/user-persona",
+   "design-systems/skills/accessibility-audit",
+   "design-systems/skills/component-spec",
+   "design-systems/skills/design-system-governance",
+   "design-systems/skills/design-token",
+   "design-systems/skills/documentation-template",
+   "design-systems/skills/icon-system",
+   "design-systems/skills/localization-design",
+   "design-systems/skills/motion-system",
+   "design-systems/skills/naming-convention",
+   "design-systems/skills/pattern-library",
+   "design-systems/skills/theming-system",
+   "designer-toolkit/skills/case-study",
+   "designer-toolkit/skills/design-rationale",
+   "designer-toolkit/skills/design-system-adoption",
+   "designer-toolkit/skills/design-token-audit",
+   "designer-toolkit/skills/presentation-deck",
+   "designer-toolkit/skills/ux-writing",
+   "interaction-design/skills/animation-principles",
+   "interaction-design/skills/conversational-ux",
+   "interaction-design/skills/doherty-threshold",
+   "interaction-design/skills/error-handling-ux",
+   "interaction-design/skills/feedback-patterns",
+   "interaction-design/skills/fitts-law",
+   "interaction-design/skills/form-design",
+   "interaction-design/skills/gesture-patterns",
+   "interaction-design/skills/hicks-law",
+   "interaction-design/skills/interfaces-that-feel",
+   "interaction-design/skills/jakobs-law",
+   "interaction-design/skills/loading-states",
+   "interaction-design/skills/micro-interaction-spec",
+   "interaction-design/skills/millers-law",
+   "interaction-design/skills/navigation-patterns",
+   "interaction-design/skills/onboarding-design",
+   "interaction-design/skills/peak-end-rule",
+   "interaction-design/skills/search-ux",
+   "interaction-design/skills/serial-position-effect",
+   "interaction-design/skills/state-machine",
+   "interaction-design/skills/teslers-law",
+   "interaction-design/skills/zeigarnik-effect",
+   "prototyping-testing/skills/a-b-test-design",
+   "prototyping-testing/skills/accessibility-test-plan",
+   "prototyping-testing/skills/click-test-plan",
+   "prototyping-testing/skills/concept-selection",
+   "prototyping-testing/skills/heuristic-evaluation",
+   "prototyping-testing/skills/parallel-concepts",
+   "prototyping-testing/skills/prototype-strategy",
+   "prototyping-testing/skills/test-scenario",
+   "prototyping-testing/skills/user-flow-diagram",
+   "prototyping-testing/skills/wireframe-spec",
+   "ui-design/skills/aesthetic-usability",
+   "ui-design/skills/color-system",
+   "ui-design/skills/dark-mode-design",
+   "ui-design/skills/data-visualization",
+   "ui-design/skills/illustration-style",
+   "ui-design/skills/law-of-closure",
+   "ui-design/skills/law-of-common-region",
+   "ui-design/skills/law-of-continuity",
+   "ui-design/skills/law-of-figure-ground",
+   "ui-design/skills/law-of-proximity",
+   "ui-design/skills/law-of-similarity",
+   "ui-design/skills/layout-grid",
+   "ui-design/skills/platform-conventions",
+   "ui-design/skills/readable-measure",
+   "ui-design/skills/responsive-design",
+   "ui-design/skills/spacing-system",
+   "ui-design/skills/typography-scale",
+   "ui-design/skills/visual-hierarchy",
+   "ui-design/skills/von-restorff-effect",
+   "ux-strategy/skills/competitive-analysis",
+   "ux-strategy/skills/content-strategy",
+   "ux-strategy/skills/design-brief",
+   "ux-strategy/skills/design-principles",
+   "ux-strategy/skills/experience-map",
+   "ux-strategy/skills/information-architecture",
+   "ux-strategy/skills/metrics-definition",
+   "ux-strategy/skills/north-star-vision",
+   "ux-strategy/skills/opportunity-framework",
+   "ux-strategy/skills/service-blueprint",
+   "visual-critique/skills/critique-affordance",
+   "visual-critique/skills/critique-brand-consistency",
+   "visual-critique/skills/critique-color",
+   "visual-critique/skills/critique-composition",
+   "visual-critique/skills/critique-information-density",
+   "visual-critique/skills/critique-typography",
+   "visual-critique/skills/critique-visual-hierarchy"
+  ]
+ },
+ {
+  "owner": "dembrandt",
+  "repo": "dembrandt-skills",
+  "license": "MIT",
+  "include": [
+   "skills/algorithmic-color-palette",
+   "skills/app-shell",
+   "skills/authentic-product-representation",
+   "skills/brand-visual-language",
+   "skills/button-states",
+   "skills/color-mode-and-theme",
+   "skills/component-family-consistency",
+   "skills/coordinated-data-views",
+   "skills/data-display-and-selection",
+   "skills/domain-expert-configuration",
+   "skills/elevation-and-depth",
+   "skills/extract-design",
+   "skills/form-design",
+   "skills/generate-ui-from-brand",
+   "skills/gestalt-ui-organisation",
+   "skills/global-toolbar-controls",
+   "skills/information-architecture",
+   "skills/layout-paradigms-and-consistency",
+   "skills/loading-states-and-perceived-performance",
+   "skills/marketing-vs-product-system",
+   "skills/micro-interactions",
+   "skills/modal-and-overlay-patterns",
+   "skills/modular-scale-typography",
+   "skills/motion-and-storytelling",
+   "skills/nielsen-usability-heuristics",
+   "skills/notifications-and-recovery",
+   "skills/operational-expert-tool-ui",
+   "skills/performance-and-web-vitals",
+   "skills/real-world-metaphors",
+   "skills/repeated-component-alignment",
+   "skills/responsive-paradigms",
+   "skills/scroll-areas",
+   "skills/semantic-html-and-seo",
+   "skills/sizing-units",
+   "skills/status-colors-and-errors",
+   "skills/sticky-and-fixed-elements",
+   "skills/surface-separation",
+   "skills/tab-navigation",
+   "skills/ui-context-and-scope",
+   "skills/ui-density",
+   "skills/user-flows-and-guided-paths",
+   "skills/visual-emphasis-and-hierarchy",
+   "skills/wcag-accessibility"
+  ]
+ },
+ {
+  "owner": "educlopez",
+  "repo": "ui-craft",
+  "license": "MIT",
+  "include": [
+   ".codex/skills/adapt",
+   ".codex/skills/animate",
+   ".codex/skills/audit",
+   ".codex/skills/bolder",
+   ".codex/skills/brief",
+   ".codex/skills/clarify",
+   ".codex/skills/colorize",
+   ".codex/skills/craft",
+   ".codex/skills/critique",
+   ".codex/skills/delight",
+   ".codex/skills/distill",
+   ".codex/skills/extract",
+   ".codex/skills/finalize",
+   ".codex/skills/harden",
+   ".codex/skills/heuristic",
+   ".codex/skills/polish",
+   ".codex/skills/quieter",
+   ".codex/skills/redesign",
+   ".codex/skills/sddesign",
+   ".codex/skills/shape",
+   ".codex/skills/tokens",
+   ".codex/skills/typeset",
+   ".codex/skills/unhappy",
+   ".cursor/skills/friction-log",
+   "skills/ui-craft",
+   "skills/ui-craft-dense-dashboard",
+   "skills/ui-craft-editorial",
+   "skills/ui-craft-minimal"
+  ]
+ },
+ {
+  "owner": "pbakaus",
+  "repo": "impeccable",
+  "license": "Apache-2.0",
+  "include": [
+   ".pi/skills/impeccable"
+  ]
+ },
+ {
+  "owner": "AThevon",
+  "repo": "genjutsu",
+  "license": "MIT",
+  "include": [
+   "skills/_jutsu/canvas-generative",
+   "skills/_jutsu/compose-graphics",
+   "skills/_jutsu/compose-motion",
+   "skills/_jutsu/compose-multiplatform",
+   "skills/_jutsu/css-native",
+   "skills/_jutsu/design-audit",
+   "skills/_jutsu/desktop-principles",
+   "skills/_jutsu/framer-motion",
+   "skills/_jutsu/gsap",
+   "skills/_jutsu/mobile-principles",
+   "skills/_jutsu/motion-principles",
+   "skills/_jutsu/swiftui-graphics",
+   "skills/_jutsu/swiftui-motion",
+   "skills/_jutsu/tells",
+   "skills/_jutsu/threejs-r3f",
+   "skills/cast",
+   "skills/paint"
+  ]
+ },
+ {
+  "owner": "Manavarya09",
+  "repo": "design-extract",
+  "license": "MIT",
+  "include": [
+   "skills/extract-design",
+   "website/public/gallery/v0-dev/.claude/skills/designlang"
+  ]
+ },
+ {
+  "owner": "Trystan-SA",
+  "repo": "claude-design-system-prompt",
+  "license": "MIT",
+  "include": [
+   "skills/ab-test-design",
+   "skills/accessibility-audit",
+   "skills/adoption-plan",
+   "skills/design-system-adoption",
+   "skills/design-system-extract",
+   "skills/experiment-readout",
+   "skills/feature-brief",
+   "skills/flow-test",
+   "skills/happy-path-audit",
+   "skills/instrument-feature",
+   "skills/launch-review",
+   "skills/unhappy-paths",
+   "skills/usability-test-plan",
+   "skills/user-interviews",
+   "skills/ux-review"
+  ]
+ },
+ {
+  "owner": "julianoczkowski",
+  "repo": "designer-skills",
+  "license": "Apache-2.0",
+  "include": [
+   "design-brief",
+   "design-flow",
+   "design-review",
+   "design-tokens",
+   "frontend-design",
+   "information-architecture"
+  ]
+ },
+ {
+  "owner": "bergside",
+  "repo": "typeui",
+  "license": "MIT",
+  "include": [
+   "plugins/grok/typeui/skills/typeui",
+   "skills/fundamentals"
+  ]
+ },
+ {
+  "owner": "bitjaru",
+  "repo": "styleseed",
+  "license": "MIT",
+  "include": [
+   "extensions/learning/skills/ss-learn",
+   "skills/styleseed"
+  ]
+ },
+ {
+  "owner": "Appllama",
+  "repo": "appllama-skills",
+  "license": "MIT",
+  "include": [
+   "skills/appllama-app-design-skill",
+   "skills/appllama-usage"
+  ]
+ },
+ {
+  "owner": "ItsssssJack",
+  "repo": "power-design",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "Laith0003",
+  "repo": "ux-skill",
+  "license": "MIT",
+  "include": [
+   "figma-skill/ux-skill-foundations"
+  ]
+ },
+ {
+  "owner": "MaxHan7",
+  "repo": "frontend-ui-standards-skill",
+  "license": "MIT",
+  "include": [
+   "frontend-ui-standards"
+  ]
+ },
+ {
+  "owner": "Nutlope",
+  "repo": "variate",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "agiwhitelist",
+  "repo": "auteur",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "carmahhawwari",
+  "repo": "ui-design-brain",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "codeswithroh",
+  "repo": "tastemaker",
+  "license": "MIT",
+  "include": [
+   "skills/tastemaker",
+   "skills/tastemaker/ideagram"
+  ]
+ },
+ {
+  "owner": "dickwu",
+  "repo": "apple-design-skill",
+  "license": "MIT",
+  "include": [
+   ".",
+   "skills/apple-design"
+  ]
+ },
+ {
+  "owner": "dominikmartn",
+  "repo": "hue",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "kylezantos",
+  "repo": "design-motion-principles",
+  "license": "MIT",
+  "include": [
+   "skills/design-motion-principles"
+  ]
+ },
+ {
+  "owner": "marvkr",
+  "repo": "better-design",
+  "license": "MIT",
+  "include": [
+   ".agents/skills/animate-text",
+   "skills/better-design"
+  ]
+ },
+ {
+  "owner": "nabinkhair42",
+  "repo": "structural-grid-skill",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "narenkatakam",
+  "repo": "ux-audit",
+  "license": "Apache-2.0",
+  "include": [
+   "skills/ux-audit"
+  ]
+ },
+ {
+  "owner": "nateherkai",
+  "repo": "scroll-craft",
+  "license": "MIT",
+  "include": [
+   "plugins/nateherk-design/skills/scroll-craft"
+  ]
+ },
+ {
+  "owner": "neonwatty",
+  "repo": "logo-designer-skill",
+  "license": "MIT",
+  "include": [
+   "skills/logo-designer"
+  ]
+ },
+ {
+  "owner": "ohmiler",
+  "repo": "gridgeist",
+  "license": "MIT",
+  "include": [
+   "skills/gridgeist"
+  ]
+ },
+ {
+  "owner": "szilu",
+  "repo": "ux-designer-skill",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "yanliudesign",
+  "repo": "mono-color-skill",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "zeke",
+  "repo": "swiss-design-skill",
+  "license": "MIT",
+  "include": [
+   "swiss-design"
+  ]
+ },
+ {
+  "owner": "emilkowalski",
+  "repo": "skills",
+  "license": "MIT",
+  "include": [
+   "skills/animate",
+   "skills/animate-expo",
+   "skills/animation-performance",
+   "skills/animation-vocabulary",
+   "skills/apple-design",
+   "skills/ask-emil",
+   "skills/ask-sonner",
+   "skills/break-ui",
+   "skills/choreograph",
+   "skills/emil-design-eng",
+   "skills/find-animation-opportunities",
+   "skills/fix-layout-shift",
+   "skills/gestures",
+   "skills/improve-animations",
+   "skills/learn-taste",
+   "skills/mobile-native",
+   "skills/pick-ui-library",
+   "skills/prototype",
+   "skills/remove-animations",
+   "skills/review-animations",
+   "skills/write-swift"
+  ]
+ },
+ {
+  "owner": "jakubkrehel",
+  "repo": "skills",
+  "license": "MIT",
+  "include": [
+   "skills/afk",
+   "skills/better-accessibility",
+   "skills/better-colors",
+   "skills/better-interface",
+   "skills/better-layout",
+   "skills/better-motion",
+   "skills/better-typography",
+   "skills/better-ui",
+   "skills/better-writing",
+   "skills/break",
+   "skills/build-design",
+   "skills/explain-interface",
+   "skills/interface-review",
+   "skills/state-machine",
+   "skills/upskill",
+   "skills/variant"
+  ]
+ }
+]

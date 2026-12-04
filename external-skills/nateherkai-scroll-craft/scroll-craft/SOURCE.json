@@ -1,0 +1,47 @@
+{
+  "source": "https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579/plugins/nateherk-design/skills/scroll-craft",
+  "repo": "https://github.com/nateherkai/scroll-craft",
+  "branch": "main",
+  "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+  "path": "plugins/nateherk-design/skills/scroll-craft",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.821Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "SKILL.md",
+    "references/approved-collection.md",
+    "references/assets.md",
+    "references/devices.md",
+    "references/feel.md",
+    "references/hero-depth.md",
+    "references/taste.md",
+    "references/uniqueness.md",
+    "references/verify.md",
+    "references/worldflight.md",
+    "references/worlds.md",
+    "templates/FINGERPRINTS.md"
+  ],
+  "excluded": [
+    {
+      "path": "engine/",
+      "files": 2,
+      "kb": 81,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "references/",
+      "files": 2,
+      "kb": 16,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 7,
+      "kb": 74,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

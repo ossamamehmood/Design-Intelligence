@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/wireframe-spec",
+  "repo": "https://github.com/Owl-Listener/designer-skills",
+  "branch": "main",
+  "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+  "path": "prototyping-testing/skills/wireframe-spec",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.449Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

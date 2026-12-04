@@ -1,0 +1,19 @@
+name: Rate a design
+description: Tell DI how a result turned out. Ratings train DI for everyone (anonymously).
+title: '[feedback] '
+labels: [di-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ratings are aggregated anonymously each week and make DI pick better skills, directions and fonts for everyone. Please don't paste private briefs, client names or keys.
+  - type: textarea
+    id: data
+    attributes:
+      label: Rating data
+      description: Paste the block DI gave you, or fill in the numbers. `rating` is 1-5. Tags (optional) - great-type, great-color, great-layout, great-motion, on-brand, too-generic, weak-type, bad-color, cramped, too-empty, repetitive, too-much-motion, broken-mobile, low-contrast, ignored-brief, bad-copy.
+      render: di-feedback
+      value: |
+        {"rating": 4, "job": "landing-page", "tags": ["great-type"], "note": ""}
+    validations:
+      required: true

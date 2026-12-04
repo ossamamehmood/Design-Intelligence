@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/zeke/swiss-design-skill/tree/285009f3dc4ba311f59bb757973274de2c9446c3/swiss-design",
+  "repo": "https://github.com/zeke/swiss-design-skill",
+  "branch": "main",
+  "commit": "285009f3dc4ba311f59bb757973274de2c9446c3",
+  "path": "swiss-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.861Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/components.md",
+    "references/design-system.md",
+    "references/prompting.md",
+    "references/tailwind-config.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

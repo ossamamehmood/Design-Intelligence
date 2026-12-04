@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/AThevon/genjutsu/tree/a22540b623590505879d6489dd03d7f3072bce05/skills/_jutsu/design-audit",
+  "repo": "https://github.com/AThevon/genjutsu",
+  "branch": "main",
+  "commit": "a22540b623590505879d6489dd03d7f3072bce05",
+  "path": "skills/_jutsu/design-audit",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.569Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 109,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}
