@@ -85,7 +85,6 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     setKeys(k);
     setProjects(loadProjects());
     setShare(loadSettings().shareFeedback);
-    if (!k.length) setKeysOpen(true);
   }, []);
 
   const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
@@ -118,7 +117,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
 
   const run = async () => {
     if (!brief.trim()) return say('Describe what you want to design first.');
-    if (!keys.some((k) => !k.disabled)) return setKeysOpen(true);
+    if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
     abort.current?.abort();
     const ctrl = new AbortController();
     abort.current = ctrl;
@@ -138,7 +137,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree },
           {
             plan: (p) => {
               plans[i] = p;
@@ -199,7 +198,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
 
   const refine = async (text: string, issues: string[] = []) => {
     if (!project || !html) return;
-    if (!keys.some((k) => !k.disabled)) return setKeysOpen(true);
+    if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
     abort.current?.abort();
     const ctrl = new AbortController();
     abort.current = ctrl;
@@ -209,7 +208,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     const proj = project;
     track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
     await generate(
-      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined },
+      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree },
       {
         model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
         delta: (t) => setCode((c) => c + t),
@@ -356,8 +355,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
         <div className="st-actions">
           {modelLine && <span className="model-pill mono" title="Model that wrote the current design">{modelLine}</span>}
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setKeysOpen(true)}>
-            <span className={`led ${activeKeys ? 'ok' : 'warn'}`} aria-hidden="true" />
-            {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''}` : 'Add a key'}
+            <span className="led ok" aria-hidden="true" />
+            {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''} + free` : 'Free models'}
           </button>
           <div className="menu-wrap">
             <button type="button" className="btn btn-sm btn-signal" disabled={!html} onClick={() => setExportOpen((o) => !o)} aria-expanded={exportOpen} aria-haspopup="menu">
@@ -470,7 +469,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                 checked={share}
                 onChange={(e) => {
                   setShare(e.target.checked);
-                  saveSettings({ shareFeedback: e.target.checked });
+                  saveSettings({ ...loadSettings(), shareFeedback: e.target.checked });
                 }}
               />
               Help DI learn (anonymous)
@@ -633,7 +632,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             <div className="empty">
               <Logo size={40} />
               <b>Describe it. DI designs it.</b>
-              <p>Pick a format, write a brief (or try an example) and press Design it. Add a free Gemini, Groq or OpenRouter key to start.</p>
+              <p>Pick a format, write a brief (or try an example) and press Design it. It works free, right now. Add your own AI key any time for priority and premium models.</p>
             </div>
           )}
           {status === 'streaming' && html && <div className="refining mono"><span className="spinner" aria-hidden="true" /> Updating…</div>}
@@ -725,7 +724,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                     checked={share}
                     onChange={(e) => {
                       setShare(e.target.checked);
-                      saveSettings({ shareFeedback: e.target.checked });
+                      saveSettings({ ...loadSettings(), shareFeedback: e.target.checked });
                     }}
                   />
                   <span>

@@ -1025,3 +1025,7 @@ kbd {
 .learn-opt input {
   accent-color: var(--signal);
 }
+
+.free-toggle {
+  margin-top: 18px;
+}

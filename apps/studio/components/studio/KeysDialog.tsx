@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyConfig } from '@/lib/providers';
-import { uid } from '@/lib/client/store';
+import { loadSettings, saveSettings, uid } from '@/lib/client/store';
 
 interface ProviderInfo {
   id: string;
@@ -28,6 +28,8 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
   const [baseUrl, setBaseUrl] = useState('http://localhost:11434/v1');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [useFree, setUseFree] = useState(true);
+  useEffect(() => setUseFree(loadSettings().useFree !== false), [open]);
 
   useEffect(() => {
     const d = ref.current;
@@ -77,12 +79,27 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
       <div className="dlg-head">
         <div>
           <h2 id="keys-title">AI keys</h2>
-          <p>Add one or many. DI ranks every model for design work, uses the best, and rotates to the next when one is rate limited or out of credit.</p>
+          <p>DI works free out of the box with its built-in pool of free models. Add your own keys (one or many) for priority and premium models: DI ranks every model for design work, uses the best, and rotates the moment one is rate limited or out of credit.</p>
         </div>
         <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         </button>
       </div>
+
+      <label className="toggle free-toggle">
+        <input
+          type="checkbox"
+          checked={useFree}
+          onChange={(e) => {
+            setUseFree(e.target.checked);
+            saveSettings({ ...loadSettings(), useFree: e.target.checked });
+          }}
+        />
+        <span>
+          <b>Use DI free models</b>
+          <small>Built in, no key needed. Rotates across free Gemini, Groq, Cerebras, OpenRouter, NVIDIA and more. With your own keys added, they go first and the free pool backs them up.</small>
+        </span>
+      </label>
 
       <form
         className="key-add"
@@ -149,7 +166,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
         </ul>
       ) : (
         <div className="key-empty">
-          <b>No keys yet.</b> Start free with any of these:
+          <b>No keys needed.</b> For higher limits, get a free key from any of these:
           <ul>
             {freebies.map((p) => (
               <li key={p.id}>
