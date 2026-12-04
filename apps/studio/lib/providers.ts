@@ -24,6 +24,8 @@ export interface Provider {
   chatUrl?: string;
   /** Works with no key at all. */
   keyless?: boolean;
+  /** Hard limit on total prompt characters (system + messages), when the provider has one. */
+  maxPrompt?: number;
 }
 
 export const PROVIDERS: Provider[] = [
@@ -47,7 +49,7 @@ export const PROVIDERS: Provider[] = [
   { id: 'sambanova', name: 'SambaNova', wire: 'openai', baseUrl: 'https://api.sambanova.ai/v1', tier: 5, free: 'Free tier', defaults: ['DeepSeek-V3.1', 'Meta-Llama-3.3-70B-Instruct'], maxOut: 8000, keyUrl: 'https://cloud.sambanova.ai/apis' },
   { id: 'perplexity', name: 'Perplexity', wire: 'openai', baseUrl: 'https://api.perplexity.ai', prefixes: ['pplx-'], tier: 4, defaults: ['sonar-pro', 'sonar'], keyUrl: 'https://www.perplexity.ai/settings/api' },
   { id: 'pollinations', name: 'Pollinations', wire: 'openai', baseUrl: 'https://gen.pollinations.ai/v1', prefixes: ['sk_', 'pk_'], tier: 5, free: 'Free key with generous limits', defaults: ['openai-large', 'deepseek', 'openai'], maxOut: 16000, keyUrl: 'https://enter.pollinations.ai' },
-  { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', tier: 2, free: 'No key, slow (about 1 request per 15 s)', defaults: ['openai'], maxOut: 8000, keyless: true, keyUrl: '' },
+  { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', tier: 2, free: 'No key, slow (about 1 request per 15 s)', defaults: ['openai'], maxOut: 8000, maxPrompt: 15500, keyless: true, keyUrl: '' },
   { id: 'custom', name: 'Custom / local (OpenAI-compatible)', wire: 'openai', baseUrl: '', tier: 5, free: 'Ollama, LM Studio, vLLM, any gateway', defaults: [], keyUrl: '' },
 ];
 

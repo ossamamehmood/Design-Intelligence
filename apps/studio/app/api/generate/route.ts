@@ -105,6 +105,8 @@ export async function POST(req: Request) {
         if (attempts >= MAX_ATTEMPTS || req.signal.aborted) break;
         const sig = `${c.keyId}:${c.model}`;
         if (tried.has(sig)) continue;
+        // Skip models whose prompt budget is too small for this request (e.g. refining a long design).
+        if (c.provider.maxPrompt && system.length + messages.reduce((n, m) => n + m.content.length, 0) > c.provider.maxPrompt) continue;
         tried.add(sig);
         attempts++;
         const house = c.keyId.startsWith('house:');
@@ -130,7 +132,9 @@ export async function POST(req: Request) {
           // Free tiers often cap output length: ask the same model to continue exactly where it stopped.
           for (let k = 0; k < MAX_CONTINUATIONS && text.length > 300 && !/<\/html>\s*(```)?\s*$/i.test(text.trim()); k++) {
             const before = text.length;
-            await run([...messages, { role: 'assistant', content: text }, { role: 'user', content: 'Continue exactly where you stopped. Output only the remaining HTML, with no repetition and no commentary, until </html>.' }]);
+            // Send only the tail of what was written so far: works within small prompt budgets and saves tokens.
+            const tail = text.slice(-3500);
+            await run([{ role: 'user', content: `${messages[0].content.slice(0, 1500)}\n\nYou were writing the complete HTML document for this and your output was cut off. These are the last characters you wrote:\n\n${tail}\n\nContinue EXACTLY from the next character. Output only the remaining HTML, with no repetition, no markdown fences and no commentary, until </html>.` }]);
             if (text.length - before < 50) break;
           }
           const html = extractHtml(text);
