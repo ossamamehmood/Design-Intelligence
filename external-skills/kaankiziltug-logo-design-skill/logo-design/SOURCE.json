@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/kaankiziltug/logo-design-skill/tree/e9eaddc07895575253d6663320354a708f53e955/skills/logo-design",
+  "repo": "https://github.com/kaankiziltug/logo-design-skill",
+  "branch": "main",
+  "commit": "e9eaddc07895575253d6663320354a708f53e955",
+  "path": "skills/logo-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.014Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "assets/library/stats.json",
+    "references/color.md",
+    "references/critique.md",
+    "references/discovery-brief.md",
+    "references/identity-system.md",
+    "references/library-guide.md",
+    "references/mark-types.md",
+    "references/presentation-delivery.md",
+    "references/principles.md",
+    "references/process.md",
+    "references/redesign.md",
+    "references/svg-construction.md",
+    "references/testing-checklist.md",
+    "references/typography.md",
+    "references/visual-techniques.md",
+    "templates/brand-guidelines-template.md",
+    "templates/presentation-spec.example.json"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 1435,
+      "kb": 10925,
+      "reason": "Over the size budget for vendored text; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 9,
+      "kb": 143,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "di_logo_concepts"
+  ]
+}

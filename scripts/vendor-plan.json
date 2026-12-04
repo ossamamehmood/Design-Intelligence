@@ -1,0 +1,19 @@
+[
+  { "owner": "MengTo", "repo": "Skills", "license": "MIT", "include": ["agent-skills/ui/*", "agent-skills/web-design/*", "agent-skills/illustration/*"], "diEquivalents": ["di_design_project (web, visuals)", "di_audit_design (slop-* checks)"] },
+  { "owner": "ConardLi", "repo": "garden-skills", "license": "MIT", "include": ["skills/web-design-engineer", "skills/motion-showreel", "skills/beautiful-article", "skills/web-video-presentation"], "diEquivalents": ["di_motion_video", "di_design_project"] },
+  { "owner": "arnabbagxd", "repo": "Brand-building-skills", "license": "MIT", "include": ["skills/brand-strategy", "skills/brand-identity", "skills/brand-guidelines", "skills/brand-voice", "skills/brand-naming", "skills/brand-positioning", "skills/brand-messaging", "skills/brand-story", "skills/brand-architecture", "skills/brand-audit", "skills/rebranding", "skills/brand-packaging", "skills/competitor-branding", "skills/personal-brand", "skills/brand-manifesto", "skills/target-audience", "skills/brand-context"], "diEquivalents": ["di_analyze_brief", "di_creative_directions", "di_logo_concepts"] },
+  { "owner": "charlie947", "repo": "motion-graphics-skills", "license": "MIT", "include": ["skills/*"], "exclude": ["model-showdown"], "diEquivalents": ["di_motion_video (frame-exact MP4)", "di_motion_system", "di_spring_easing"] },
+  { "owner": "plugin87", "repo": "ux-ui-agent-skills", "license": "MIT", "include": [".claude/skills/*"], "exclude": ["grill-me", "ship", "observe", "governance", "gate", "scaffold-project", "performance"], "diEquivalents": ["di_design_tokens", "di_audit_design", "di_critique_design"] },
+  { "owner": "fatihaydost", "repo": "brand-identity-skill", "license": "MIT", "include": ["skills/brand-identity"], "diEquivalents": ["di_logo_concepts", "di_color_palette", "di_type_system"] },
+  { "owner": "oil-oil", "repo": "oil-ui", "license": "MIT", "include": [".", "skills/oil-motion-effect"] },
+  { "owner": "Dammyjay93", "repo": "interface-design", "license": "MIT", "include": [".claude/skills/interface-design"] },
+  { "owner": "LottieFiles", "repo": "motion-design-skill", "license": "MIT", "include": ["skills/motion-design"], "diEquivalents": ["di_motion_system", "di_motion_video"] },
+  { "owner": "kaankiziltug", "repo": "logo-design-skill", "license": "MIT", "include": ["skills/logo-design"], "diEquivalents": ["di_logo_concepts"] },
+  { "owner": "superdesigndev", "repo": "superdesign-skill", "license": "MIT", "include": ["skills/superdesign"] },
+  { "owner": "skydashnet", "repo": "material-design-3-ui-skill", "license": "MIT", "include": ["."] },
+  { "owner": "jaywilburn", "repo": "refactoring-ui-skill", "license": "MIT", "include": ["skills/refactoring-ui"] },
+  { "owner": "arvindrk", "repo": "extract-design-system", "license": "MIT", "include": ["skills/extract-design-system"], "diEquivalents": ["di_design_tokens"] },
+  { "owner": "zanwei", "repo": "design-dna", "license": "MIT", "include": ["."] },
+  { "owner": "joepUI", "repo": "motion-ref-skill", "license": "MIT", "include": ["."], "diEquivalents": ["di_motion_system"] },
+  { "owner": "NiazMorshed2007", "repo": "reanimate", "license": "MIT", "include": ["skills/reanimate"] }
+]

@@ -22,3 +22,7 @@ tmp/
 .cache/
 output/
 screenshots/
+evolve-summary.md
+.next/
+.vercel/
+next-env.d.ts

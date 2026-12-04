@@ -3,6 +3,7 @@
  * MCP (stdio + Streamable HTTP), REST + OpenAPI, OpenAI/Anthropic/Gemini function calling,
  * the CLI (`di call`) and DI's own agent loop are all generated from this list.
  */
+import { TAGS, feedbackIssueUrl, sanitizeEvent } from '../learning/collective.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateInput, type JsonSchema } from './schema.js';
@@ -254,8 +255,8 @@ export const TOOLS: DITool[] = [
     annotations: RO,
     handler: async (input, ctx) => {
       const spec = analyzeBrief(String(input.brief));
-      const { loadPreferences } = await import('../knowledge/preferences.js');
-      const concepts = generateConcepts(spec, loadPreferences(ctx.rt.config).weights);
+      const { effectivePreferences } = await import('../knowledge/preferences.js');
+      const concepts = generateConcepts(spec, effectivePreferences(ctx.rt.config));
       const data = concepts.map((c) => {
         const sys = buildDesignSystem(spec.brandName, c);
         return {
@@ -843,16 +844,26 @@ export const TOOLS: DITool[] = [
     name: 'di_record_feedback',
     title: 'Teach DI your taste',
     category: 'knowledge',
-    description: 'Rate a produced project 1–5 with an optional note. DI updates its preference memory (archetype, typeface pairing, hue) so future concepts lean toward what worked and away from what didn\'t.',
-    inputSchema: { type: 'object', properties: { task_id: { type: 'string', pattern: '^[a-z0-9-]{4,60}$' }, rating: { type: 'integer', minimum: 1, maximum: 5 }, note: { type: 'string', maxLength: 1000 } }, required: ['task_id', 'rating'], additionalProperties: false },
+    description: 'Rate a produced project 1–5 with optional tags and a note. DI updates its preference memory (archetype, typeface pairing, hue) so future concepts lean toward what worked. It also returns `share_url`: a prefilled GitHub issue with only anonymous data (job, skills, scores, tags) that the user can submit so DI learns for everyone. Offer it; never submit it for them.',
+    inputSchema: { type: 'object', properties: { task_id: { type: 'string', pattern: '^[a-z0-9-]{4,60}$' }, rating: { type: 'integer', minimum: 1, maximum: 5 }, note: { type: 'string', maxLength: 1000 }, tags: { type: 'array', maxItems: 8, items: { type: 'string', enum: Object.keys(TAGS) }, description: 'What worked or failed, e.g. great-type, too-generic, cramped, broken-mobile.' } }, required: ['task_id', 'rating'], additionalProperties: false },
     annotations: WRITES,
     handler: async (input, ctx) => {
       const manifestPath = path.join(ctx.rt.config.outputDir, String(input.task_id), 'manifest.json');
       if (!fs.existsSync(manifestPath)) throw new Error(`No project ${input.task_id} in the DI output folder.`);
-      const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as { chosen: { id: string }; conceptDetails?: Record<string, { archetypeId: string; fontPairingId: string; accentHue: number }> };
+      const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as { chosen: { id: string }; conceptDetails?: Record<string, { archetypeId: string; fontPairingId: string; accentHue: number }>; deliverables?: Array<{ kind?: string; qa?: { finalScore?: number } }>; skills?: { applied?: Array<{ name: string }> } };
       const d = m.conceptDetails?.[m.chosen.id];
       const res = recordFeedback(ctx.rt.config, ctx.rt.store, { taskId: String(input.task_id), rating: Number(input.rating), note: input.note as string | undefined, archetypeId: d?.archetypeId, fontPairingId: d?.fontPairingId, hue: d?.accentHue });
-      return { summary: `Recorded ${input.rating}/5 for ${input.task_id}; preferences updated.`, data: { weights: res.weights } };
+      const qa = (m.deliverables ?? []).map((x) => x.qa?.finalScore).filter((n): n is number => typeof n === 'number');
+      const event = sanitizeEvent({
+        v: 1, ts: new Date().toISOString(), source: ctx.caller.transport === 'cli' ? 'cli' : 'mcp', rating: Number(input.rating),
+        job: m.deliverables?.find((x) => x.kind && !['design-tokens', 'favicon-set', 'review-board'].includes(x.kind))?.kind, archetype: d?.archetypeId, fontPairing: d?.fontPairingId, hue: d?.accentHue,
+        skills: m.skills?.applied?.map((s) => s.name), qa: qa.length ? qa.reduce((a, b) => a + b, 0) / qa.length : undefined,
+        tags: input.tags, note: input.note,
+      })!;
+      fs.mkdirSync(ctx.rt.config.privateDataDir, { recursive: true });
+      fs.appendFileSync(path.join(ctx.rt.config.privateDataDir, 'feedback-outbox.jsonl'), JSON.stringify(event) + '\n');
+      const share_url = feedbackIssueUrl(event);
+      return { summary: `Recorded ${input.rating}/5 for ${input.task_id}; preferences updated. To help DI learn for everyone, the user can submit this anonymous rating: ${share_url}`, data: { weights: res.weights, event, share_url } };
     },
   },
   {

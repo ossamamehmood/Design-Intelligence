@@ -1,0 +1,82 @@
+{
+  "source": "https://github.com/ConardLi/garden-skills/tree/f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a/skills/web-video-presentation",
+  "repo": "https://github.com/ConardLi/garden-skills",
+  "branch": "main",
+  "commit": "f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a",
+  "path": "skills/web-video-presentation",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.904Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "SKILL.md",
+    "manifest.json",
+    "references/AUDIO.md",
+    "references/CHAPTER-CRAFT.md",
+    "references/EXAMPLES/README.md",
+    "references/EXAMPLES/case-tech-review/README.md",
+    "references/EXAMPLES/case-tech-review/outline-snippet.md",
+    "references/EXAMPLES/hook-chapter/README.md",
+    "references/EXAMPLES/list-reveal/README.md",
+    "references/OUTLINE-FORMAT.md",
+    "references/RECORDING.md",
+    "references/SCRIPT-STYLE.md",
+    "references/THEMES.md",
+    "templates/scripts/tts-providers/README.md",
+    "themes/bauhaus-bold/theme.json",
+    "themes/blueprint/theme.json",
+    "themes/bold-signal/theme.json",
+    "themes/chalk-garden/theme.json",
+    "themes/creative-voltage/theme.json",
+    "themes/dark-botanical/theme.json",
+    "themes/dune/theme.json",
+    "themes/electric-studio/theme.json",
+    "themes/forest-ink/theme.json",
+    "themes/indigo-porcelain/theme.json",
+    "themes/kraft-paper/theme.json",
+    "themes/midnight-press/theme.json",
+    "themes/monochrome-print/theme.json",
+    "themes/neon-cyber/theme.json",
+    "themes/newsroom/theme.json",
+    "themes/paper-press/theme.json",
+    "themes/pastel-dream/theme.json",
+    "themes/split-canvas/theme.json",
+    "themes/sunset-zine/theme.json",
+    "themes/swiss-ikb/theme.json",
+    "themes/terminal-green/theme.json",
+    "themes/vintage-editorial/theme.json",
+    "themes/warm-keynote/theme.json"
+  ],
+  "excluded": [
+    {
+      "path": "references/",
+      "files": 4,
+      "kb": 18,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 10,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 28,
+      "kb": 82,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "themes/",
+      "files": 23,
+      "kb": 81,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "di_motion_video",
+    "di_design_project"
+  ]
+}

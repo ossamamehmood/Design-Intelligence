@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/arvindrk/extract-design-system/tree/1873741ba8dea755e35e6e15134f7918cd58e036/skills/extract-design-system",
+  "repo": "https://github.com/arvindrk/extract-design-system",
+  "branch": "main",
+  "commit": "1873741ba8dea755e35e6e15134f7918cd58e036",
+  "path": "skills/extract-design-system",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.044Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/outputs.md",
+    "references/workflow.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_design_tokens"
+  ]
+}

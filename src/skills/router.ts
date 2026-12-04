@@ -11,6 +11,7 @@
  *
  * Precedence is explicit and always included: the user's command wins over every skill.
  */
+import { learnedLessons, learnedSkillWeight } from '../learning/collective.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { DIRuntime } from '../core/runtime.js';
@@ -75,6 +76,10 @@ export const TOPICS: Topic[] = [
   { id: 'data', label: 'data-dense product UI', query: 'dashboard data visualization tables density', weight: 0.9, deliverables: ['dashboard'], triggers: /\b(dashboards?|data|charts?|tables?|analytics|admin)\b/i, enforcedBy: 'DI dashboard composer + CVD-safe data-viz palette' },
   { id: 'review', label: 'design review and polish', query: 'design review critique audit polish', weight: 1, triggers: /\b(review|audit|critique|polish|fix|improve|refine|harden|qa)\b/i, enforcedBy: 'di_audit_design + di_fix_design + di_critique_design' },
   { id: 'copy', label: 'UX writing', query: 'ux writing microcopy clear copy', weight: 0.7, triggers: /\b(copy|copywriting|microcopy|tone of voice|writing|headline)\b/i, enforcedBy: 'DI copy anti-slop gate (banned clichés, placeholders)' },
+  { id: 'layout', label: 'layout, grids and responsive design', query: 'layout grid spacing responsive breakpoints container queries', weight: 0.9, triggers: /\b(layouts?|grids?|responsive|breakpoints?|spacing|mobile[- ]first|container quer\w*|bento|whitespace)\b/i, enforcedBy: 'DI layout tokens + di_audit_design overflow probes at 390/820/1440 px' },
+  { id: 'ux', label: 'UX flows and usability', query: 'ux usability user flows forms states heuristics onboarding', weight: 0.9, triggers: /\b(ux|usability|user ?flows?|onboarding|forms?|navigation|information architecture|wireframes?|empty states?|checkout)\b/i, enforcedBy: 'di_critique_design heuristic review + di_audit_design (labels, targets, focus)' },
+  { id: 'graphic', label: 'graphic design, social and illustration', query: 'poster social media graphic design illustration composition', weight: 0.9, deliverables: ['poster', 'social-campaign', 'presentation', 'business-card'], triggers: /\b(posters?|flyers?|social (posts?|media)|carousels?|thumbnails?|banners?|ad creatives?|illustrat\w*|infographics?|covers?)\b/i, enforcedBy: 'DI print/social composers + di_render_export exact sizes' },
+  { id: 'motion-graphics', label: 'motion graphics and video', query: 'motion graphics video launch reel title sequence explainer', weight: 1, deliverables: ['motion'], triggers: /\b(videos?|reels?|motion graphics|explainers?|title sequences?|launch films?|promos?|logo stings?|kinetic type)\b/i, enforcedBy: 'di_motion_video (frame-exact MP4, verified playback)' },
   { id: 'image-to-ui', label: 'recreating a reference image', query: 'image to ui recreate screenshot mockup', weight: 1.1, triggers: /\b(screenshot|mock-?up|recreate|replicate|pixel[- ]perfect|from (an |this )?image)\b/i, enforcedBy: 'di_audit_design screenshots at 390/820/1440 px for comparison' },
 ];
 
@@ -91,7 +96,11 @@ const NAME_HINT: Record<string, RegExp> = {
   data: /(dashboard|data|chart|viz)/i,
   review: /(review|audit|critique|interface-review|break|polish)/i,
   copy: /(copy|writing|content)/i,
-  'image-to-ui': /(image-to-ui|code-to-design|screenshot)/i,
+  'image-to-ui': /(image-to-ui|code-to-design|screenshot|image-to-code)/i,
+  layout: /(layout|grid|responsive|spacing)/i,
+  ux: /(ux|usability|interface-design|refactoring-ui|flow|onboarding|form)/i,
+  graphic: /(poster|social|illustration|graphic|article|carousel)/i,
+  'motion-graphics': /(video|reel|launch|title-sequence|explainer|showreel|loop-cover|motion-brief)/i,
 };
 
 // Meta skills (routers, skill tooling, how-to-use-DI) describe process, not design — they never go into a plan.
@@ -191,7 +200,7 @@ export function planSkills(rt: DIRuntime, input: PlanInput): SkillPlan {
       });
       // A skill whose name states the topic (better-colors for colour, threejs-* for 3D) is the specialist: ×1.6.
       const named = NAME_HINT[t.id];
-      const weighted = hits.map((hit) => ({ hit, rec: byName.get(hit.name.toLowerCase())! })).map((x) => ({ ...x, s: x.hit.score * w * TRUST_WEIGHT[trustOf(rt, x.rec)] * (named?.test(x.rec.name) ? 1.6 : 1) }));
+      const weighted = hits.map((hit) => ({ hit, rec: byName.get(hit.name.toLowerCase())! })).map((x) => ({ ...x, s: x.hit.score * w * TRUST_WEIGHT[trustOf(rt, x.rec)] * (named?.test(x.rec.name) ? 1.6 : 1) * learnedSkillWeight(x.rec.name) }));
       weighted.sort((a, b) => b.s - a.s);
       const top = weighted[0]?.s ?? 0;
       weighted.forEach(({ rec, s }, rank) => {
@@ -254,6 +263,9 @@ export function planSkills(rt: DIRuntime, input: PlanInput): SkillPlan {
   // Local skills are unreviewed third-party text, so they are suggested by name for the agent to load and judge.
   const lines = [`Precedence (always):`, ...PRECEDENCE, '', 'Skill guidance for this task (apply where it does not conflict with the above):'];
   for (const s of skills.filter((x) => x.trust !== 'local')) lines.push(`- ${s.name} (${s.topics.join(', ')}):${s.rules.length ? ` ${s.rules.slice(0, 3).join(' | ')}` : ' load it for details.'}`);
+  // Lessons the community taught DI (aggregated ratings → data/public/learned.json), limited to this plan's topics.
+  const lessons = learnedLessons().filter((l) => l.topic === 'precedence' || l.topic === 'anti-slop' || topics.some((t) => t.id === l.topic || t.id.startsWith(l.topic)));
+  if (lessons.length) lines.push('', 'Lessons learned from user ratings:', ...lessons.slice(0, 4).map((l) => `- ${l.rule}`));
   const local = skills.filter((x) => x.trust === 'local');
   if (local.length) lines.push(`Also relevant on this machine (unreviewed — load and judge before following): ${local.map((s) => s.name).join(', ')}.`);
   let guidance = lines.join('\n');

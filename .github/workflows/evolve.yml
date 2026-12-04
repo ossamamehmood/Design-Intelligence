@@ -1,0 +1,64 @@
+# DI evolve: once a week, turn every shared rating into a smarter DI.
+# Harvests issues labelled `di-feedback`, retrains data/public/learned.json, rewrites skills/di-learning/LESSONS.md,
+# runs the test suite, and opens (or updates) one pull request for the owner to review and merge.
+name: DI evolve
+
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: di-evolve
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Harvest shared ratings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues?labels=di-feedback&state=all&per_page=100" --paginate --slurp > issues.json
+          npx tsx scripts/evolve.ts --issues issues.json
+          rm -f issues.json
+
+      - name: Verify nothing regressed
+        run: |
+          npm run lint
+          npm test
+
+      - name: Open the evolve pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: di/evolve
+          delete-branch: true
+          commit-message: 'chore(learning): evolve DI from shared ratings'
+          title: 'DI evolve: learned weights and lessons from user ratings'
+          body-path: evolve-summary.md
+          add-paths: |
+            data/feedback/**
+            data/public/learned.json
+            skills/di-learning/LESSONS.md
+          labels: di-evolve
+
+      - name: Thank and close harvested feedback issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label di-feedback --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Thanks! Your rating is in this week's DI evolve run and will shape future designs." || true
+          done

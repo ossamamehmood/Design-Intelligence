@@ -1,0 +1,36 @@
+{
+  "source": "https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb/skills/motion-design",
+  "repo": "https://github.com/LottieFiles/motion-design-skill",
+  "branch": "main",
+  "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+  "path": "skills/motion-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.993Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "director/choreography.md",
+    "director/context-adaptation.md",
+    "director/core-philosophy.md",
+    "director/decision-framework.md",
+    "director/disney-principles.md",
+    "director/emotion-mapping.md",
+    "director/motion-personality.md",
+    "director/narrative-structure.md",
+    "patterns/ambient-continuous.md",
+    "patterns/entrance-exit.md",
+    "patterns/multi-element.md",
+    "patterns/state-feedback.md",
+    "reference/export-and-render.md",
+    "reference/property-selection.md",
+    "reference/quality-checklist.md",
+    "reference/timing-easing-tables.md",
+    "reference/troubleshooting.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_motion_system",
+    "di_motion_video"
+  ]
+}

@@ -7,6 +7,7 @@ import path from 'node:path';
 import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from './store.js';
 import type { PreferenceWeights } from '../design/direction/concepts.js';
+import { globalPreferenceWeights } from '../learning/collective.js';
 
 interface FeedbackRecord {
   taskId: string;
@@ -37,6 +38,24 @@ export function loadPreferences(config: DIConfig): PreferenceFile {
   } catch {
     return empty();
   }
+}
+
+/**
+ * The weights concept selection should use: the community's learned priors (data/public/learned.json) blended
+ * under this user's own taste. Personal signal wins wherever it exists; global priors fill the gaps at half strength.
+ */
+export function effectivePreferences(config: DIConfig): PreferenceWeights {
+  const own = loadPreferences(config).weights;
+  const global = globalPreferenceWeights();
+  const blend = (mine: Record<string, number>, crowd: Record<string, number>) => {
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(crowd)) out[k] = Number((v * 0.5).toFixed(3));
+    for (const [k, v] of Object.entries(mine)) out[k] = Number((v + (crowd[k] ?? 0) * 0.15).toFixed(3));
+    return out;
+  };
+  const hues = [...own.hues];
+  for (const h of global.hues) if (!hues.some((x) => Math.abs(x.hue - h.hue) < 20)) hues.push({ hue: h.hue, weight: Number((h.weight * 0.5).toFixed(3)) });
+  return { archetypes: blend(own.archetypes, global.archetypes), fontPairings: blend(own.fontPairings, global.fontPairings), hues };
 }
 
 /** Exponential moving average toward +1 (loved) / -1 (rejected) per decision. */

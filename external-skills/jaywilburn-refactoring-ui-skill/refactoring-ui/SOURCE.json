@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/jaywilburn/refactoring-ui-skill/tree/f3421560da3d01e3162cd17d91a61933bcf79b47/skills/refactoring-ui",
+  "repo": "https://github.com/jaywilburn/refactoring-ui-skill",
+  "branch": "main",
+  "commit": "f3421560da3d01e3162cd17d91a61933bcf79b47",
+  "path": "skills/refactoring-ui",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:50.037Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

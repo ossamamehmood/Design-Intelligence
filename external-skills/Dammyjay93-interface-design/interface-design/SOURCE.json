@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/Dammyjay93/interface-design/tree/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design",
+  "repo": "https://github.com/Dammyjay93/interface-design",
+  "branch": "main",
+  "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+  "path": ".claude/skills/interface-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.986Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}
