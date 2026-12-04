@@ -13,7 +13,7 @@ import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
 import { allowFree, coolHouse, houseCandidates } from '@/lib/freePool';
 import { buildCandidates, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage } from '@/lib/llm';
-import { buildSystemPrompt, extractHtml, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
+import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,6 +38,8 @@ interface Body {
 
 const MAX_ATTEMPTS = 10;
 const MAX_CONTINUATIONS = 3;
+
+
 
 export async function POST(req: Request) {
   let body: Body;
@@ -135,6 +137,7 @@ export async function POST(req: Request) {
             // Send only the tail of what was written so far: works within small prompt budgets and saves tokens.
             const tail = text.slice(-3500);
             await run([{ role: 'user', content: `${messages[0].content.slice(0, 1500)}\n\nYou were writing the complete HTML document for this and your output was cut off. These are the last characters you wrote:\n\n${tail}\n\nContinue EXACTLY from the next character. Output only the remaining HTML, with no repetition, no markdown fences and no commentary, until </html>.` }]);
+            text = stitch(text.slice(0, before), text.slice(before));
             if (text.length - before < 50) break;
           }
           const html = extractHtml(text);
