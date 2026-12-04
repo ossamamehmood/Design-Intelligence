@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/bergside/typeui/tree/efc5f21dff38692e4eaffc304fed465d7cb531e8/skills/fundamentals",
+  "repo": "https://github.com/bergside/typeui",
+  "branch": "main",
+  "commit": "efc5f21dff38692e4eaffc304fed465d7cb531e8",
+  "path": "skills/fundamentals",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.630Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "accessibility.md",
+    "spacing-principles.md",
+    "typography-principles.md",
+    "ui-principles.md",
+    "ux-principles.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

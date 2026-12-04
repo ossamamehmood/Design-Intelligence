@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/AThevon/genjutsu/tree/a22540b623590505879d6489dd03d7f3072bce05/skills/_jutsu/mobile-principles",
+  "repo": "https://github.com/AThevon/genjutsu",
+  "branch": "main",
+  "commit": "a22540b623590505879d6489dd03d7f3072bce05",
+  "path": "skills/_jutsu/mobile-principles",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.574Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/accessibility-mobile.md",
+    "references/gestures-deep.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -12,6 +12,12 @@
   "hues": [],
   "jobs": {},
   "models": {},
+  "arms": {},
   "tags": {},
-  "lessons": []
+  "lessons": [],
+  "health": {
+    "status": "ok",
+    "recent": null,
+    "previous": null
+  }
 }

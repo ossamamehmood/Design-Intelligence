@@ -15,7 +15,7 @@ const STEPS = [
   { n: '03', t: 'Solve the system', d: 'Colour in OKLCH with every text pair solved to WCAG AA, a fluid type scale, spacing, radius and motion tokens. Before a single pixel.' },
   { n: '04', t: 'Load the right skills', d: `A router picks from ${brain.skillCount} vetted skills (Impeccable, Hallmark, Taste, Emil Kowalski, GreenSock, three.js, Meng To and more) for this exact job.` },
   { n: '05', t: 'Compose with the best model', d: 'Your strongest key writes the design inside that system. Rate limit? It switches to the next key mid-flight, without you noticing.' },
-  { n: '06', t: 'Audit, fix, learn', d: 'Contrast, overflow, hierarchy and slop tells are checked in the page itself and fixed on request. Your rating teaches DI for everyone.' },
+  { n: '06', t: 'Audit, fix, learn', d: 'Contrast, overflow, hierarchy and slop tells are checked in the page itself and fixed on request. What you keep teaches DI for everyone.' },
 ];
 
 const EXPORTS: Array<{ t: string; d: string; big?: boolean; wide?: boolean }> = [
@@ -226,20 +226,20 @@ export default function Home() {
         <section className="learn">
           <div className="wrap learn-in">
             <div data-reveal>
-              <p className="eyebrow">Gets smarter every week</p>
+              <p className="eyebrow">Learns on its own</p>
               <h2>
                 Every rating makes the <span className="serif">next</span> design better.
               </h2>
               <p className="sub">
-                Rate a result and tag what worked. Shared ratings stay anonymous: no briefs, no names. Every week DI retrains which skills, directions and fonts to trust, turns repeat complaints into rules, and ships it as a reviewed update.
+                DI watches what people actually keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains itself, evolves new design strategies, and puts them live. Anonymous by design: no briefs, no names, no keys.
               </p>
             </div>
             <ol className="loop" data-reveal style={{ ['--i' as string]: 1 }}>
               {[
-                ['Rate', '1 to 5, plus tags like too-generic or great-type'],
-                ['Share', 'Anonymous, opt-in, one click'],
-                ['Evolve', 'Weekly retrain, bounded and spam-resistant'],
-                ['Improve', 'Better skills, directions and rules for everyone'],
+                ['Observe', 'Picks, exports, ratings and model results'],
+                ['Retrain', 'Every 2 hours, bounded and spam-resistant'],
+                ['Evolve', 'New prompt strategies compete; winners get traffic'],
+                ['Improve', 'Live for everyone, no deploy needed'],
               ].map(([t, d], i) => (
                 <li key={t}>
                   <span className="mono">{String(i + 1).padStart(2, '0')}</span>

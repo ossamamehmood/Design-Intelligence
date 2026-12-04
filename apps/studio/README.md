@@ -9,7 +9,7 @@ The web studio for Design Intelligence: describe anything, get a finished, on-br
 - **Explore 3 directions** in parallel, spread across your keys, then refine by chat, quick actions or inline text editing.
 - **Quality audit** in the preview: contrast, hierarchy, overflow, placeholder copy, clichés, emoji icons, gradient/glass overuse, monotonous rhythm, missing alt text and pause controls. One click sends the issues back for a fix.
 - **Exports:** Figma (native SVG paste, or the DI Figma plugin in `apps/figma-plugin`), PNG/JPEG (every slide), PDF (page per slide), SVG, HTML, React (`.tsx`), tokens (CSS, DTCG JSON, Tailwind v4).
-- **Learning:** ratings with tags become anonymous GitHub issues (opt-in). The weekly `DI evolve` workflow retrains `data/public/learned.json`; rebuild the brain to ship it to the Studio.
+- **Self-learning:** the Studio records anonymous picks, exports, refines, ratings and model outcomes (`/api/learn`), the `DI evolve` workflow retrains and evolves every 2 hours, and the Studio reads the new model and prompt strategies live from the `di-learning` branch (no redeploy). Users can switch it off in the studio.
 
 ## Security
 
@@ -34,6 +34,9 @@ npm run brain
 
 1. Import the GitHub repo in Vercel.
 2. Set **Root Directory** to `apps/studio` (framework: Next.js, detected automatically).
-3. Optional: set `NEXT_PUBLIC_SITE_URL` to your domain for correct Open Graph links.
+3. Environment variables:
+   - `DI_LEARN_GITHUB_TOKEN` (recommended): a fine-grained GitHub token with **Contents: Read and write** on this repository only. It lets `/api/learn` store anonymous learning events on the `di-learning` branch. Without it the Studio works but doesn't learn.
+   - `DI_LEARN_SALT` (recommended): any random string; it makes the anonymous per-source ids unguessable.
+   - `NEXT_PUBLIC_SITE_URL` (optional): your domain, for Open Graph links.
 
-No environment secrets are needed: users bring their own keys. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
+Users bring their own AI keys, so no model keys are needed on the server. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.

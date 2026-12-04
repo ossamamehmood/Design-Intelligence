@@ -42,7 +42,7 @@ for (const dir of fs.readdirSync(path.join(process.cwd(), 'skills'))) {
   if (fs.existsSync(file)) packs[dir] = keyRules(fs.readFileSync(file, 'utf8')).slice(0, 8);
 }
 
-const model = loadLearnedModel();
+const model = loadLearnedModel(path.join(process.cwd(), 'data/public/learned.json'));
 const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'external-skills/catalog.json'), 'utf8')) as unknown[];
 process.stdout.write(
   JSON.stringify({
@@ -53,5 +53,7 @@ process.stdout.write(
     packs,
     lessons: model?.lessons ?? [],
     priors: globalPreferenceWeights(model),
+    learned: model,
+    strategies: JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/public/strategies.json'), 'utf8')).strategies,
   }, null, 1)
 );

@@ -1,5 +1,185 @@
 [
   {
+    "name": "gsap",
+    "description": "GSAP animation engine sub-skill - core, timeline, ScrollTrigger, plugins.",
+    "path": "@di/external-skills/AThevon-genjutsu/athevon-gsap/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "canvas-generative",
+    "description": "Algorithmic and generative art with Canvas 2D - particles, flow fields, noise, fractals, L-systems.",
+    "path": "@di/external-skills/AThevon-genjutsu/canvas-generative/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "cast",
+    "description": "Cast genjutsu on a UI - creative coding for motion, micro-interactions, and wow-factor. Scans the stack, proposes an interaction thesis, loads the right sub-skills, implements the illusion. Adapts to Web, Android (Compose), Apple (SwiftUI).",
+    "path": "@di/external-skills/AThevon-genjutsu/cast/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "compose-motion",
+    "description": "Jetpack Compose animation foundations - animate*AsState, AnimatedVisibility, Crossfade, updateTransition, SharedTransitionLayout, gestures.",
+    "path": "@di/external-skills/AThevon-genjutsu/compose-motion/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "compose-multiplatform",
+    "description": "Compose Multiplatform / KMP patterns - expect/actual composables, platform-specific code, density and font handling cross-target, iOS/Android/Desktop interop.",
+    "path": "@di/external-skills/AThevon-genjutsu/compose-multiplatform/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "css-native",
+    "description": "Zero-dependency animations and visual techniques - scroll-driven, View Transitions, @starting-style, modern CSS.",
+    "path": "@di/external-skills/AThevon-genjutsu/css-native/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "design-audit",
+    "description": "Design audit checklist - motion gaps, accessibility, color consistency, responsive, performance.",
+    "path": "@di/external-skills/AThevon-genjutsu/design-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "desktop-principles",
+    "description": "Desktop-specific UX principles - hover states, pointer precision, keyboard shortcuts, multi-window, focus management. Covers macOS, Windows, Linux, web desktop.",
+    "path": "@di/external-skills/AThevon-genjutsu/desktop-principles/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "framer-motion",
+    "description": "Framer Motion / Motion sub-skill - AnimatePresence, layout animations, gestures, motion values.",
+    "path": "@di/external-skills/AThevon-genjutsu/framer-motion/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "mobile-principles",
+    "description": "Mobile-specific UX principles - touch targets, hover-less doctrine, thumb zones, safe areas, gestures, mobile perf budgets. Cross-platform (web mobile, iOS, Android).",
+    "path": "@di/external-skills/AThevon-genjutsu/mobile-principles/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "motion-principles",
+    "description": "Motion design foundation - timing, easing, enter/exit patterns, accessibility, performance.",
+    "path": "@di/external-skills/AThevon-genjutsu/motion-principles/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "paint",
+    "description": "Paint a complete visual universe with genjutsu - art direction brainstorm, design system, implementation, audit. Anti-AI-slop design pipeline. Adapts to Web, Android (Compose), Apple (SwiftUI).",
+    "path": "@di/external-skills/AThevon-genjutsu/paint/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "swiftui-graphics",
+    "description": "Advanced SwiftUI visuals - Metal shaders (.colorEffect, .layerEffect, .distortionEffect), .visualEffect, Liquid Glass (iOS 26), Canvas, holographic and CRT effects.",
+    "path": "@di/external-skills/AThevon-genjutsu/swiftui-graphics/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "swiftui-motion",
+    "description": "SwiftUI animation foundations - withAnimation, transitions, the zoom navigation transition, matchedGeometryEffect, PhaseAnimator, KeyframeAnimator, springs, gestures.",
+    "path": "@di/external-skills/AThevon-genjutsu/swiftui-motion/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "tells",
+    "description": "Internal genjutsu module - the reflexes a model falls into when nothing asked for them (invented data, decorative filler, converged layouts, hollow copy), each named by its evidence and a question back to the validated thesis. Loaded by cast and paint on web stacks, after the thesis gate.",
+    "path": "@di/external-skills/AThevon-genjutsu/tells/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "threejs-r3f",
+    "description": "Three.js and React Three Fiber sub-skill - 3D scenes, shaders, postprocessing.",
+    "path": "@di/external-skills/AThevon-genjutsu/threejs-r3f/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "appllama-app-design-skill",
+    "description": "Build native-feeling, benchmark-quality mobile app screens (Expo / React Native). Use when designing or implementing any mobile UI — screens, flows, onboarding, paywalls, tab bars, sheets, settings, empty states — or when polishing motion, navigation, typography, dark mode, or perceived performance. Enforces Apple HIG fidelity, semantic colors, native controls, anti-slop discipline, navigation semantics (push vs replace, modal vs sheet vs overlay, the one-way doors where back must not exist), purposeful Reanimated motion, a full-motion simulator-verified iteration loop, and a study-real-apps-first workflow (pairs with the Appllama MCP). Trigger on \"build a screen\", \"make this screen better\", \"design the onboarding\", \"wire up this flow\", \"polish the UI\", \"make it feel native\", or any mobile design/implementation task.",
+    "path": "@di/external-skills/Appllama-appllama-skills/appllama-app-design-skill/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "appllama-usage",
+    "description": "Use the Appllama MCP (mcp.appllama.io) well — research real top-grossing mobile apps, their screens, flows, and UI elements, then build from what you learn. Load when the Appllama MCP is connected and the task involves building a mobile app or screen, researching app design patterns, studying onboarding/paywall/feature flows, improving an existing screen, or whenever an appllama_* / search_apps / list_app_screens tool is available. Covers the tool map, pagination, expiring media, and the full build-from-research playbooks.",
+    "path": "@di/external-skills/Appllama-appllama-skills/appllama-usage/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "threejs-animation",
     "description": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
     "path": "@di/external-skills/CloudAI-X-threejs-skills/threejs-animation/SKILL.md",
@@ -180,6 +360,16 @@
     "quality": 85
   },
   {
+    "name": "ux-skill-foundations",
+    "description": "Build a brand's design system with ux-skill and bring it into Figma as variables and components that match the code. Use when the user wants Figma variables, modes or components from a brand color, a brief or an existing token file, or wants a Figma library checked against the tokens a site ships. Load figma-use alongside it for every use_figma call.",
+    "path": "@di/external-skills/Laith0003-ux-skill/ux-skill-foundations/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "design-taste-frontend",
     "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
     "path": "@di/external-skills/Leonxlnx-taste-skill/taste-skill/SKILL.md",
@@ -194,6 +384,36 @@
     "description": "Applies motion design principles to create emotionally-driven, technically sound animations and transitions. Provides timing, easing, choreography, and Disney animation principles adapted for UI. Use when creating animations, transitions, micro-interactions, loading states, page transitions, scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring, or any animation system.",
     "path": "@di/external-skills/LottieFiles-motion-design-skill/motion-design/SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "designlang-tokens",
+    "description": "Use when styling UI for v0.dev — references the extracted design system tokens instead of inventing colors, spacing, or typography.",
+    "path": "@di/external-skills/Manavarya09-design-extract/designlang/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 55
+  },
+  {
+    "name": "extract-design",
+    "description": "Extract the full design language from any website URL. Produces 8 output files including AI-optimized markdown, visual HTML preview, Tailwind config, React theme, shadcn/ui theme, Figma variables, W3C design tokens, and CSS variables. Also runs WCAG accessibility scoring. Use when user says 'extract design', 'get design system', 'design language', 'design tokens', 'what colors/fonts does this site use', 'turn this URL into design tokens', 'make a Tailwind theme from this site', or '/extract-design'. Do not use for building a new UI from scratch unless the user first wants to extract an existing website's design language.",
+    "path": "@di/external-skills/Manavarya09-design-extract/manavarya09-extract-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "frontend-ui-standards",
+    "description": "Use when implementing, refactoring, or reviewing frontend UI across SwiftUI, React, React Native, Flutter, web, or mobile apps. Applies to Figma-to-code work, visual consistency fixes, design tokens, typography, spacing, layout, buttons, cards, navigation chrome, safe areas, responsive behavior, and component reuse. Helps prevent scattered hardcoded values, one-off layout patches, duplicated components, and UI drift from the design system.",
+    "path": "@di/external-skills/MaxHan7-frontend-ui-standards-skill/frontend-ui-standards/SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -758,16 +978,6 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 65
-  },
-  {
-    "name": "gsap",
-    "description": "Use when you need to add or debug professional web animations with GSAP (timelines, ScrollTrigger, stagger, transforms) in HTML/CSS/JS/React. Includes patterns for smooth motion, performance, and common pitfalls.",
-    "path": "@di/external-skills/MengTo-Skills/gsap/SKILL.md",
-    "category": "motion_3d",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 85
   },
   {
     "name": "high-contrast-skeuomorphic-clean",
@@ -1530,6 +1740,1206 @@
     "quality": 95
   },
   {
+    "name": "variate",
+    "description": "Puts real design variations of one project file on the user's own localhost, behind a small card that flips them with the arrow keys, then keeps listening for their verdict. Use when the user wants design variations, alternatives, or directions to choose between; asks to try a different hero, layout, palette, section, or page; wants to design something new and compare a few takes; clicked the card (a vary, more, or done ask is queued); or wants to continue or finish a variate session. It works in an empty folder (serves a page, drafts four fresh designs) and in a real project (varies one file in place), on any stack. Not for a single change with one right answer, a refactor, or a non-visual edit: just edit the file for those.",
+    "path": "@di/external-skills/Nutlope-variate/variate/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "a-b-test-design",
+    "description": "Design an A/B experiment — hypothesis, variants, primary metric, and sample size. Use when a change can be measured quantitatively at scale. For observing behaviour qualitatively, use `test-scenario`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/a-b-test-design/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "accessibility-audit",
+    "description": "Audit an existing interface against WCAG, producing findings with severity ratings and remediation steps. Use when you have a design or build to assess now. Not for planning future sessions with assistive-technology users — use `accessibility-test-plan` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/accessibility-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "accessibility-test-plan",
+    "description": "Plan accessibility testing — assistive technologies, participant criteria, WCAG coverage, and session protocol. Use when scheduling testing with real AT users. Not for evaluating a design yourself — use `accessibility-audit` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/accessibility-test-plan/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "aesthetic-usability",
+    "description": "Apply the Aesthetic-Usability Effect — polished, consistent interfaces are perceived as more usable and forgive minor friction. Use when justifying visual polish or diagnosing why a functional design tests badly. For emotional resonance specifically, use `interfaces-that-feel` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/aesthetic-usability/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "affinity-diagram",
+    "description": "Cluster many qualitative data points into themes and insight statements. Use when synthesising across multiple sessions or sources. For a single transcript use `summarize-interview`; for one segment's inner state use `empathy-map`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/affinity-diagram/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "animation-principles",
+    "description": "Apply animation principles — easing, staging, follow-through — to one specific UI motion. Use when tuning how an animation feels. For product-wide duration and easing tokens use `motion-system` (design-systems); for a full interaction spec use `micro-interaction-spec`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/animation-principles/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "behavioural-analytics",
+    "description": "Read funnels, retention curves, and event data as a designer — separating a design problem from a tracking artefact. Use when handed product data you did not design and asked why people drop off. For choosing what to measure, use `metrics-definition` (ux-strategy); for running a controlled test, use `a-b-test-design` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/behavioural-analytics/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "card-sort-analysis",
+    "description": "Analyse open or closed card sort results into a proposed grouping and label set. Use after running a sort study. For turning that evidence into a full structure, use `information-architecture` (ux-strategy).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/card-sort-analysis/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "case-study",
+    "description": "Craft a portfolio case study with narrative arc, process evidence, and outcomes. Use when telling a project's story to an external audience. For an internal stakeholder deck, use `presentation-deck`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/case-study/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "click-test-plan",
+    "description": "Design first-click and click tests for findability and navigation. Use when testing whether people can locate something. For full task-based observation, use `test-scenario`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/click-test-plan/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "color-system",
+    "description": "Build a product colour system — tonal scales, semantic roles, and contrast compliance. Use when defining or rebuilding colour from scratch. For dark-mode adaptation use `dark-mode-design`; for chart palettes use `data-visualization`; for multi-brand token architecture use `theming-system` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/color-system/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "competitive-analysis",
+    "description": "Compare UX patterns, features, strengths, and gaps across rival products. Use when you need to know what others actually do. For deliberately adopting their conventions, use `jakobs-law` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/competitive-analysis/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "component-spec",
+    "description": "Specify one component — props, states, variants, accessibility, and usage rules. Use when defining a library component. For the reusable doc scaffold use `documentation-template`; for a problem-solution pattern use `pattern-library`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/component-spec/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "concept-selection",
+    "description": "Choose between competing concepts against criteria fixed in advance, and record what each rejected concept was testing. Use when several directions are alive and one has to win. For picking which problem to work on, use `opportunity-framework` (ux-strategy); for deciding by production traffic, use `a-b-test-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/concept-selection/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "content-strategy",
+    "description": "Define what content a product needs, how it is structured, and who owns it. Use when content itself is the problem. For the words in the interface use `ux-writing` (designer-toolkit); for structural hierarchy use `information-architecture`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/content-strategy/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "conversational-ux",
+    "description": "Design voice and conversational interfaces — dialog flows, error recovery, and persona. Use when the interface speaks and listens rather than being tapped. For graphical input collection, use `form-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/conversational-ux/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "critique-affordance",
+    "description": "Critique a rendered screen's affordances — what looks clickable, state visibility, CTA clarity, and action discoverability. Use when reviewing an existing screen. For sizing and positioning targets in new work, use `fitts-law` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-affordance/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "critique-brand-consistency",
+    "description": "Critique a rendered screen against mood.md, voice.md, and tokens.md. Use when those brand files exist and you are checking compliance. For defining the visual language itself, use `illustration-style` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-brand-consistency/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "critique-color",
+    "description": "Critique a rendered screen's colour — contrast ratios, palette coherence, and semantic meaning. Use when reviewing one screen. For a product-wide WCAG audit use `accessibility-audit` (design-systems); for building the palette use `color-system` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-color/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "critique-composition",
+    "description": "Critique a rendered screen's composition — balance, whitespace, rhythm, and gestalt grouping. Use when a layout feels off but hierarchy is fine. For emphasis and eye flow specifically, use `critique-visual-hierarchy`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-composition/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "critique-information-density",
+    "description": "Critique a rendered screen's density — cognitive load, content prioritisation, scanning patterns, and progressive disclosure. Use when a screen feels overwhelming. For the underlying choice-count principle, use `hicks-law` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-information-density/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "critique-typography",
+    "description": "Critique a rendered screen's typography — scale usage, readability, consistency, and token compliance. Use when reviewing type on a screen. For defining the scale itself, use `typography-scale` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-typography/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "critique-visual-hierarchy",
+    "description": "Critique a rendered screen's hierarchy — entry point, eye flow, weight distribution, and emphasis. Use when attention lands in the wrong place. For establishing hierarchy in new work, use `visual-hierarchy` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/critique-visual-hierarchy/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "dark-mode-design",
+    "description": "Adapt an existing palette to dark mode — surface elevation, contrast rebalancing, and desaturation rules. Use when you already have a light palette to translate. For building the base palette first, use `color-system`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/dark-mode-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "data-visualization",
+    "description": "Select chart types and design data encodings — marks, axes, labels, and accessible chart styling. Use when presenting data graphically. Owns chart selection and encoding only; the categorical colour ramp itself belongs to `color-system`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/data-visualization/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "design-brief",
+    "description": "Write a project brief — problem space, constraints, audience, and success criteria. Use at kickoff for one specific project. For long-horizon aspiration use `north-star-vision`; for reusable decision rules use `design-principles`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-brief/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 60
+  },
+  {
+    "name": "design-critique",
+    "description": "Facilitate a structured team critique — framing, feedback rules, and actionable outcomes. Use when running a session with people in the room. For a solo expert review, use `heuristic-evaluation` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-critique/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "design-debt-audit",
+    "description": "Inventory and prioritise accumulated design inconsistencies across a product. Use when drift has built up over time. For token coverage specifically use `design-token-audit` (designer-toolkit); for WCAG gaps use `accessibility-audit` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-debt-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "design-impact-reporting",
+    "description": "Communicate design's contribution to business and user outcomes in stakeholder language. Use when reporting results upward. For choosing the metrics in the first place, use `metrics-definition` (ux-strategy).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-impact-reporting/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "design-principles",
+    "description": "Define actionable principles that resolve trade-offs when the team disagrees. Use when the same decisions keep getting relitigated. For a single project's framing, use `design-brief`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-principles/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "design-qa-checklist",
+    "description": "Build a QA checklist for verifying that a build matches the design. Use at implementation review. For the spec engineers build from, use `handoff-spec`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-qa-checklist/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "design-rationale",
+    "description": "Write rationale connecting decisions to user needs, business goals, and principles. Use when a decision needs defending in writing. For a live conversation, use `design-negotiation`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-rationale/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "design-review-process",
+    "description": "Establish review gates — criteria, checkpoints, and approval flow. Use when work ships without consistent review. For running one individual session, use `design-critique`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-review-process/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "design-sprint-plan",
+    "description": "Plan and facilitate a design sprint from challenge framing through prototype testing. Use when compressing discovery into days. For ongoing team cadence, use `team-workflow`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-sprint-plan/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "design-system-adoption",
+    "description": "Create adoption strategy and enablement materials to drive design system usage. Use when the system exists but teams ignore it. For contribution and versioning rules, use `design-system-governance` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-system-adoption/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "design-system-governance",
+    "description": "Define how the system evolves — contribution model, versioning, deprecation, and change management. Use when multiple teams contribute. For driving uptake use `design-system-adoption` (designer-toolkit); for design file history use `version-control-strategy` (design-ops).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-system-governance/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "design-token-audit",
+    "description": "Audit token usage across a product for coverage, drift, and hard-coded values. Use when tokens exist and you suspect they are being bypassed. For defining tokens in the first place, use `design-token` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-token-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "design-token",
+    "description": "Define and organise tokens for colour, spacing, type, and elevation with naming and usage rules. Use when establishing the token layer. For auditing existing usage use `design-token-audit` (designer-toolkit); for multi-brand mapping use `theming-system`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/design-token/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "diary-study-plan",
+    "description": "Design a diary study — prompts, cadence, duration, participant criteria, and analysis frame. Use when behaviour unfolds over days or weeks. For a single-session study, use `usability-test-plan`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/diary-study-plan/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "documentation-template",
+    "description": "Generate a reusable documentation scaffold for components, patterns, or guidelines. Use when standardising how the system is documented. For the content of one component's spec, use `component-spec`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/documentation-template/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "doherty-threshold",
+    "description": "Apply the Doherty Threshold — keep system response under 400ms to preserve user flow. Use when diagnosing perceived slowness or setting a performance budget. For what to show during unavoidable waits, use `loading-states`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/doherty-threshold/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "empathy-map",
+    "description": "Build a Says, Thinks, Does, Feels map for one user or segment. Use when sharing user understanding quickly. For a composite archetype with goals and behaviours use `user-persona`; for cross-session themes use `affinity-diagram`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/empathy-map/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "error-handling-ux",
+    "description": "Design error prevention, detection, and recovery across a product — message content, placement, and escape routes. Use when errors span multiple flows. For validation inside a single form, use `form-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/error-handling-ux/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "experience-map",
+    "description": "Map the full ecosystem of touchpoints, channels, and relationships across a service. Use when the experience spans more than one product. For one persona's linear journey use `journey-map` (design-research); for backstage operations use `service-blueprint`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/experience-map/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "feedback-patterns",
+    "description": "Design confirmations, status updates, and notifications that tell users an action registered. Use when the system must acknowledge success or change. For waiting states use `loading-states`; for failures use `error-handling-ux`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/feedback-patterns/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "fitts-law",
+    "description": "Apply Fitts's Law — target acquisition time depends on size and distance. Use when sizing and positioning controls, especially for touch. For how many controls to show at once, use `hicks-law`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/fitts-law/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "form-design",
+    "description": "Design a form end to end — field order, grouping, validation, and completion. Use when the artifact is a form. For product-wide error strategy use `error-handling-ux`; for first-run signup use `onboarding-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/form-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "gesture-patterns",
+    "description": "Design gesture interactions for touch and pointer — swipe, drag, long-press, and their discoverability. Use when input is gestural. For OS-standard gestures on iOS and Android, use `platform-conventions` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/gesture-patterns/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "handoff-spec",
+    "description": "Write the implementation handoff — measurements, behaviours, assets, states, and edge cases. Use when engineering picks up the work. For verifying the result afterwards use `design-qa-checklist`; for reusable library components use `component-spec` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/handoff-spec/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "heuristic-evaluation",
+    "description": "Run an expert review against Nielsen's heuristics and domain criteria, with severity ratings. Use when you need findings without recruiting participants. For a facilitated team feedback session, use `design-critique` (design-ops).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/heuristic-evaluation/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "hicks-law",
+    "description": "Apply Hick's Law — decision time grows with the number of simultaneous choices. Use when a screen offers too many options at once. For how many items survive in memory afterwards, use `millers-law`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/hicks-law/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "icon-system",
+    "description": "Specify an icon system — grid, sizing, stroke weight, naming, categories, and implementation. Use when standardising iconography. For broader illustration, use `illustration-style` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/icon-system/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "illustration-style",
+    "description": "Define an illustration style guide — visual language, colour usage, and application rules. Use when commissioning or standardising illustration. For icons, use `icon-system` (design-systems).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/illustration-style/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "information-architecture",
+    "description": "Design content structure, hierarchy, labelling, and the navigation model. Use when organising what exists. For the UI that exposes it use `navigation-patterns` (interaction-design); for user-generated grouping evidence use `card-sort-analysis` (design-research).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/information-architecture/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "interfaces-that-feel",
+    "description": "Apply an emotional resonance lens to a UI that is technically correct but flat, prescribing changes at the copy, motion, and interaction layer. Use when a design tests fine but lands cold. For the polish-perception argument, use `aesthetic-usability` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/interfaces-that-feel/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "interview-script",
+    "description": "Write a structured interview guide — warm-up, core exploration, and wrap-up. Use before running interviews. For analysing what comes back, use `summarize-interview`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/interview-script/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "jakobs-law",
+    "description": "Apply Jakob's Law — users expect your product to work like the others they already use. Use when deciding whether to innovate on a familiar pattern. For OS-mandated conventions specifically, use `platform-conventions` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/jakobs-law/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "jobs-to-be-done",
+    "description": "Map functional, emotional, and social jobs with outcome expectations. Use when reframing decisions around motivation rather than features. For who the user is, use `user-persona`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/jobs-to-be-done/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "journey-map",
+    "description": "Map one persona's end-to-end experience with stages, touchpoints, emotions, and pain points. Use when improving an existing experience. For the multi-channel ecosystem use `experience-map` (ux-strategy); for screen-level paths use `user-flow-diagram` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/journey-map/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "law-of-closure",
+    "description": "Apply the Law of Closure — the eye completes implied shapes from partial forms. Use when reducing visual weight by dropping borders or letting negative space suggest structure. For explicit containers, use `law-of-common-region`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-closure/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "law-of-common-region",
+    "description": "Apply the Law of Common Region — a shared container, background, or border groups elements regardless of spacing. Use when grouping must survive a tight layout. For grouping by spacing alone, use `law-of-proximity`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-common-region/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "law-of-continuity",
+    "description": "Apply the Law of Continuity — the eye follows alignment and unbroken paths. Use when sequencing steps, aligning content, or designing carousels and timelines. For grouping rather than sequencing, use `law-of-proximity`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-continuity/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "law-of-figure-ground",
+    "description": "Apply the Law of Figure-Ground — establish which layer is foreground and actionable versus background. Use when designing modals, overlays, and depth. For emphasising one element among peers, use `von-restorff-effect`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-figure-ground/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "law-of-proximity",
+    "description": "Apply the Law of Proximity — spatial closeness groups elements more strongly than any other cue. Use when spacing alone must carry grouping. For grouping via containers use `law-of-common-region`; via shared appearance use `law-of-similarity`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-proximity/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "law-of-similarity",
+    "description": "Apply the Law of Similarity — shared colour, shape, or size signals that elements belong to one category. Use when signalling relationships across distance. For grouping by position, use `law-of-proximity`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/law-of-similarity/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "layout-grid",
+    "description": "Define a responsive grid — columns, gutters, margins, and breakpoint behaviour. Use when establishing page structure. For the spacing scale inside components use `spacing-system`; for cross-device behaviour use `responsive-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/layout-grid/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "loading-states",
+    "description": "Design waiting experiences — spinners, skeletons, optimistic updates, and progressive reveal. Use when content takes time to arrive. For the latency budget itself use `doherty-threshold`; for success confirmation use `feedback-patterns`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/loading-states/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "localization-design",
+    "description": "Design for multiple languages, writing directions, and cultural contexts — text expansion, RTL mirroring, and locale formats. Use when shipping beyond one locale. For the words themselves, use `ux-writing` (designer-toolkit).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/localization-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "metrics-definition",
+    "description": "Define UX metrics and KPIs that connect design decisions to measurable outcomes. Use when choosing what to measure. For presenting the results afterwards, use `design-impact-reporting` (design-ops).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/metrics-definition/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "micro-interaction-spec",
+    "description": "Specify one micro-interaction completely — trigger, rules, feedback, loops, and modes. Use when handing a single interaction to engineering. For motion craft alone use `animation-principles`; for multi-state components use `state-machine`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/micro-interaction-spec/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "millers-law",
+    "description": "Apply Miller's Law — chunk information into groups of about four to fit working memory. Use when grouping fields, menu items, or steps. For reducing the number of choices offered, use `hicks-law`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/millers-law/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "motion-system",
+    "description": "Define motion tokens — durations, easing vocabulary, and reduced-motion handling — for consistency product-wide. Use when standardising motion across a system. For crafting one specific animation, use `animation-principles` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/motion-system/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "naming-convention",
+    "description": "Establish naming rules for components, tokens, and layers with patterns and worked examples. Use when names are inconsistent or being set. For what the tokens actually contain, use `design-token`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/naming-convention/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "navigation-patterns",
+    "description": "Select and design a navigation pattern — tabs, drawer, hierarchy, or hub — matched to product structure and user tasks. Use when choosing how users move between sections. For the underlying content structure, use `information-architecture` (ux-strategy).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/navigation-patterns/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "north-star-vision",
+    "description": "Articulate a long-horizon product vision that aligns teams and anchors strategy. Use when direction is contested or absent. For near-term project scope, use `design-brief`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/north-star-vision/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "onboarding-design",
+    "description": "Design the first-run experience — activation path, progressive disclosure, and time to first value. Use for a user's very first session. For the mechanics of the signup form itself, use `form-design`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/onboarding-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "opportunity-framework",
+    "description": "Identify, score, and prioritise design opportunities against impact and effort. Use when there are more ideas than capacity. For framing the one you choose, use `design-brief`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/opportunity-framework/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "state-machine",
+    "description": "Model component behaviour as explicit states, events, and transitions. Use when a component has many interacting states that must be exhaustive. For the feel and feedback of a single interaction, use `micro-interaction-spec`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/owllistener-state-machine/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "ux-writing",
+    "description": "Write interface copy — microcopy, error messages, empty states, and CTAs. Use when the words are the deliverable. For content structure and ownership, use `content-strategy` (ux-strategy).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/owllistener-ux-writing/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "parallel-concepts",
+    "description": "Build several genuinely different solutions to the same problem at once, spread across what the user does rather than how it looks. Use when one direction is on the table and the team is about to refine it by default. For choosing between the concepts afterwards, use `concept-selection`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/parallel-concepts/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "pattern-library",
+    "description": "Structure a pattern entry — problem context, solution, usage examples, and related patterns. Use when documenting a recurring solution rather than a component. For a single component's API, use `component-spec`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/pattern-library/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "peak-end-rule",
+    "description": "Apply the Peak-End Rule — a flow is remembered by its most intense moment and its last. Use when designing completion, celebration, or cancellation moments. For sustaining engagement mid-flow, use `zeigarnik-effect`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/peak-end-rule/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "platform-conventions",
+    "description": "Design to iOS and Android conventions — what each OS mandates, where they diverge, and when to unify. Use when shipping native apps. For breakpoint adaptation use `responsive-design`; for matching competitor patterns use `jakobs-law` (interaction-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/platform-conventions/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "presentation-deck",
+    "description": "Structure a design presentation for a specific audience and decision. Use when presenting internally. For a portfolio narrative use `case-study`; for the written argument use `design-rationale`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/presentation-deck/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "prototype-strategy",
+    "description": "Choose prototype fidelity and method to match the design question and the decision at stake. Use before building a prototype. For what to test once it exists, use `test-scenario`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/prototype-strategy/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "qual-quant-triangulation",
+    "description": "Reconcile what the numbers say with what users say, and design the study that settles it rather than restates it. Use when behavioural data and research findings point different ways. For reading the data on its own, use `behavioural-analytics`; for synthesising interviews on their own, use `affinity-diagram`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/qual-quant-triangulation/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "readable-measure",
+    "description": "Set line length and measure for comfortable reading across type sizes and breakpoints. Use when tuning body text. Covers measure only — for the full size and weight scale, use `typography-scale`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/readable-measure/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "research-repository",
+    "description": "Build a repository that makes findings findable, reusable, and cumulative across teams. Use when the same research keeps getting redone. For synthesising one study, use `affinity-diagram`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/research-repository/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "responsive-design",
+    "description": "Design layouts and interactions that adapt across screen sizes and input methods. Use when one design must serve many viewports. For the underlying column grid use `layout-grid`; for OS-specific patterns use `platform-conventions`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/responsive-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "search-ux",
+    "description": "Design search — query input, zero results, refinement, and result presentation. Use when users retrieve rather than browse. For browse structure, use `navigation-patterns`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/search-ux/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "serial-position-effect",
+    "description": "Apply the Serial Position Effect — first and last items in a sequence are recalled best. Use when ordering menus, lists, and steps. For emphasising one item regardless of its position, use `von-restorff-effect` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/serial-position-effect/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "service-blueprint",
+    "description": "Map service delivery across frontstage actions, backstage processes, and supporting systems. Use when staff and operations are part of the experience. For the customer-visible layer only, use `experience-map`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/service-blueprint/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "spacing-system",
+    "description": "Create a spacing scale from a base unit with rules for when each step applies. Use when standardising padding and margins. For page-level columns and gutters, use `layout-grid`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/spacing-system/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "summarize-interview",
+    "description": "Turn one interview transcript into themes, supporting quotes, and action items. Use immediately after a session. For synthesising many sessions at once, use `affinity-diagram`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/summarize-interview/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "survey-design",
+    "description": "Design unbiased survey instruments — question wording, scales, and sampling — to measure attitudes at scale. Use when you need quantitative breadth. For behavioural experiments, use `a-b-test-design` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/survey-design/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "team-workflow",
+    "description": "Design the team's operating rhythm — task management, collaboration rituals, and tooling. Use when the day-to-day cadence needs structure. For a time-boxed sprint, use `design-sprint-plan`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/team-workflow/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "teslers-law",
+    "description": "Apply Tesler's Law — every process has irreducible complexity that someone must absorb. Use when deciding whether the product or the user carries it. For reducing apparent choice, use `hicks-law`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/teslers-law/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "test-scenario",
+    "description": "Write realistic usability task scenarios with success criteria and facilitation notes. Use when you have a study and need the tasks. For the surrounding study design, use `usability-test-plan` (design-research).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/test-scenario/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "theming-system",
+    "description": "Design theming architecture — brand variants, dark mode, and high-contrast — mapped through token layers. Use when one system must serve multiple themes. For a single palette use `color-system` (ui-design); for dark mode craft use `dark-mode-design` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/theming-system/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "typography-scale",
+    "description": "Create a modular type scale with size, weight, and line-height relationships. Use when establishing typographic structure. For line length only use `readable-measure`; for judging type on an existing screen use `critique-typography` (visual-critique).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/typography-scale/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "usability-test-plan",
+    "description": "Design a usability study — research questions, methodology, participant criteria, metrics, and facilitation guide. Use when planning the study as a whole. For writing the task scenarios inside it, use `test-scenario` (prototyping-testing).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/usability-test-plan/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "user-flow-diagram",
+    "description": "Diagram screen-level paths, decision points, and branch logic. Use when specifying how a feature is traversed. For the emotional end-to-end arc, use `journey-map` (design-research).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/user-flow-diagram/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "user-persona",
+    "description": "Build research-grounded personas with goals, frustrations, and behavioural patterns. Use when decisions need a consistent user reference. For one session's emotional snapshot use `empathy-map`; for motivation framing use `jobs-to-be-done`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/user-persona/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "visual-hierarchy",
+    "description": "Establish hierarchy through size, weight, colour, spacing, and position so the eye lands in the intended order. Use when composing new work. For judging an existing screen, use `critique-visual-hierarchy` (visual-critique).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/visual-hierarchy/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "von-restorff-effect",
+    "description": "Apply the Von Restorff Effect — the element that differs from its neighbours is the one remembered. Use when a single action must dominate. For overall ordering rather than single-element emphasis, use `visual-hierarchy`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/von-restorff-effect/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
+  },
+  {
+    "name": "wireframe-spec",
+    "description": "Specify wireframe layout — content priority, component placement, and annotation. Use when defining structure before visual design. For grid mechanics, use `layout-grid` (ui-design).",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/wireframe-spec/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "zeigarnik-effect",
+    "description": "Apply the Zeigarnik Effect — incomplete tasks stay mentally active. Use when designing progress indicators, saved drafts, and return hooks. For the emotional shape of the ending, use `peak-end-rule`.",
+    "path": "@di/external-skills/Owl-Listener-designer-skills/zeigarnik-effect/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "ab-test-design",
+    "description": "Design an A/B test that can answer its question — hypothesis, one primary metric, guardrails, randomization unit, minimum detectable effect, sample size and duration with a bundled calculator — decide whether a test is worth running at all, and implement the variant behind the project's feature-flag tool (GrowthBook, LaunchDarkly, Statsig, PostHog, Optimizely, Unleash or in-house flags). Use when asked to A/B test, experiment, split test, or validate a change with data before rolling it out.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/ab-test-design/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "adoption-plan",
+    "description": "Plan how users will discover, try, activate and keep using a feature — map entry points against the moments users need it, define the adoption funnel and the value moment, design empty states and onboarding, plan launch communication, and diagnose low adoption after launch. Use when launching or relaunching a feature, when a shipped feature is under-used, or when asked about discoverability, onboarding, activation or feature adoption.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/adoption-plan/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "design-system-extract",
+    "description": "Extract design tokens — color, typography, spacing, radii, shadows, motion, breakpoints — from a codebase, brand guide or screenshots into a tokens file in the project's own format (CSS variables, Tailwind theme, TypeScript or DTCG JSON), and report where the product disagrees with itself. Use when a project has no tokens yet, when asked to \"extract tokens\" or \"build a design system from the code\", or before measuring design-system adoption.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/design-system-extract/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "experiment-readout",
+    "description": "Analyze a finished A/B test and recommend a decision — validity checks first (sample ratio mismatch, duration, exposure), then lift, confidence intervals and p-values from a bundled script, guardrails and pre-registered segments, and a ship / iterate / roll back call with a stakeholder summary and flag cleanup. Use when an experiment has ended, or when someone asks \"did the test win?\", \"is this significant?\", or to read A/B results.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/experiment-readout/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "feature-brief",
+    "description": "Frame a feature before it is built — the user problem, a job story, one success metric with baseline and target, the adoption hypothesis, a click budget for the happy path, scope cuts, and kill criteria. Use when starting a new feature, epic or ticket, when someone says \"we should build X\", or when a spec has no measurable goal.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/feature-brief/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "flow-test",
+    "description": "Turn a user flow into an end-to-end test with a UX budget — the test fails when the happy path needs more clicks, fields or page loads than allowed, so UX regressions break CI the way performance regressions do. Playwright by default, adapted to Cypress or the project's existing E2E setup. Use when asked to test a flow, add a click budget, keep onboarding, signup or checkout from getting longer, or after a happy-path audit sets a budget.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/flow-test/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "happy-path-audit",
+    "description": "Count what it costs a user to finish a task — clicks, fields, characters typed, screens, decisions, waits — by tracing the flow through the real code, estimate task time with the Keystroke-Level Model, and propose ranked reductions with their savings and a click budget. Use when asked \"how many clicks does it take to…\", to audit or simplify a flow, onboarding, checkout or form, or to compare two versions of a flow.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/happy-path-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "instrument-feature",
+    "description": "Design and implement product analytics for a feature — a tracking plan with event names, properties and funnel definitions, wired into the analytics tool the project already uses (PostHog, Amplitude, Segment, Mixpanel, GA4, RudderStack, Snowplow or an in-house wrapper), then verified to fire once with the right data. Use when a feature needs metrics, when asked to add tracking, analytics or events, or when a brief, adoption plan or A/B test needs events that don't exist yet.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/instrument-feature/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "launch-review",
+    "description": "Check a shipped feature against what its brief promised — verify the data can be trusted, pull the real numbers for the primary metric, guardrails and adoption funnel, compare them with the targets and kill criteria, find the first broken funnel stage, and recommend keep, rework or remove, with flag and code cleanup. Use when a feature reaches its review date or has been live for a few weeks, when someone asks \"is this feature working?\", or before investing more in a feature.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/launch-review/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "unhappy-paths",
+    "description": "Map and fix everything that can go wrong along a user flow — validation errors, server failures, empty, loading and slow states, permissions, expired sessions, double submits, refresh and back button mid-flow — and flag dead ends where the user has no way forward. Use when a flow is about to ship or has just been audited, when users report \"it just spins\" or \"I lost my data\", or when asked about edge cases or error handling in the UI.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/unhappy-paths/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "user-interviews",
+    "description": "Prepare and synthesize discovery interviews — a research plan tied to a decision, a screener that checks real behavior, an interview guide built on past events rather than opinions, and a synthesis that turns notes or transcripts into evidence-backed jobs, pains and opportunities with counts and quotes. Use when a feature idea lacks evidence, when a brief marks the problem as an assumption, when planning customer research, or when you have interview notes or transcripts to synthesize.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/user-interviews/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "ux-review",
+    "description": "Review a pull request or branch for UX regressions before merge — flow cost before and after (clicks, fields, screens), missing error, empty and loading states, accessibility of the changed UI, design-system drift, missing analytics or feature flag, and unclear UI copy — and report blockers with file:line fixes. Use when asked to review a PR or branch for UX, before merging user-facing changes, or as the final check on a feature.",
+    "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/ux-review/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "accessibility",
     "description": "Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to \"improve accessibility\", \"a11y audit\", \"WCAG compliance\", \"screen reader support\", \"keyboard navigation\", or \"make accessible\".",
     "path": "@di/external-skills/addyosmani-web-quality-skills/accessibility/SKILL.md",
@@ -1588,6 +2998,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "auteur",
+    "description": "Design and build complete web experiences from scratch — award-level product and marketing pages, cinematic scroll-directed sites where the page is directed like a film, and multi-screen products (app, dashboard, admin, settings, onboarding, docs site) built as one design system with every component, state and route in one style. Use whenever the user wants to create or redesign a landing page, website, hero section, portfolio, promo or product page; wants scroll animations, storytelling pages, or a site that feels like a movie; or says \"make it beautiful\", \"make it wow\", \"cinematic\", or \"design system\" — even if they name no technique. Generates its own assets via local CLIs (images, video frames, depth maps, 3D), and gates every ship with an executable anti-slop linter and a screenshot verification loop. Not for polishing a UI someone else built, and not for backend-only work.",
+    "path": "@di/external-skills/agiwhitelist-auteur/auteur/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "algorithmic-art",
@@ -1820,6 +3240,56 @@
     "quality": 80
   },
   {
+    "name": "typeui-fundamentals",
+    "description": "Universal UI/UX design principles covering visual hierarchy, interaction laws, typography foundations, and WCAG accessibility requirements. Use when making design decisions not covered by a specific design system, validating principle compliance, or resolving conflicts between aesthetics and accessibility. Design-system-agnostic and applies to every surface.",
+    "path": "@di/external-skills/bergside-typeui/fundamentals/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "typeui",
+    "description": "Use TypeUI with Grok to access project design skills, brand kits, UI prompts, and layout variations through the TypeUI MCP server when creating or refining user interfaces.",
+    "path": "@di/external-skills/bergside-typeui/typeui/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
+    "name": "ss-learn",
+    "description": "Capture a human-approved UI design lesson as a privacy-minimized local StyleSeed candidate, review it, and prepare an opt-in share package without transmitting project code, prompts, screenshots, or brand data. Use when a person asks StyleSeed to remember, learn from, generalize, review, or prepare a reusable rule from an accepted design correction.",
+    "path": "@di/external-skills/bitjaru-styleseed/ss-learn/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "styleseed",
+    "description": "Build, improve, or inspect UI with StyleSeed. Preserves project design choices and routes setup, layout, tokens, review, rendered verification, and updates through one entry point.",
+    "path": "@di/external-skills/bitjaru-styleseed/styleseed/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "ui-design-brain",
+    "description": "Generate production-grade UI using real component patterns and best practices from 60+ documented interface components. Use when the user asks to build web interfaces, pages, dashboards, forms, navigation, or any UI — ensures modern, minimal, SaaS-quality output grounded in design system conventions rather than generic AI patterns.",
+    "path": "@di/external-skills/carmahhawwari-ui-design-brain/ui-design-brain/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "animated-chart",
     "description": "Make a looping animated chart for LinkedIn or a newsletter in code with Claude Code. Bars that become a line, a number that counts up, a before and after. Every value stays exactly as given. Use when someone says \"animate my chart\", \"animated graph\", \"make my results move\", \"stat animation\" or wants a data graphic that loops.",
     "path": "@di/external-skills/charlie947-motion-graphics-skills/animated-chart/SKILL.md",
@@ -1960,6 +3430,16 @@
     "quality": 85
   },
   {
+    "name": "ideagram",
+    "description": "Turn a concept, feature description, blog post, or pitch into a single beautiful, on-brand illustration by matching it to a real unDraw illustration in a local library and recoloring it to the brand accent — genuine illustrator quality, not an AI-drawn approximation. Use whenever the user asks to \"make an illustration,\" \"create a graphic,\" \"visualize this concept,\" \"explain this visually,\" wants something \"unDraw-style\" or \"Storyset-style,\" needs a hero/feature/blog illustration, or says an idea needs a picture. Trigger even if they don't name a style — \"make something to explain X\" or \"I need a graphic for this tweet\" both qualify.",
+    "path": "@di/external-skills/codeswithroh-tastemaker/ideagram/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "ad-creative",
     "description": "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting.",
     "path": "@di/external-skills/coreyhaines31-marketingskills/ad-creative/SKILL.md",
@@ -2080,9 +3560,209 @@
     "quality": 85
   },
   {
-    "name": "animate-expo",
-    "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
-    "path": "@di/external-skills/emilkowalski-skills/animate-expo/SKILL.md",
+    "name": "algorithmic-color-palette",
+    "description": "Derive a full UI palette from one or two brand colours — state variants, brand-tinted greys, semantic colours. Use when building or expanding a colour system.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/algorithmic-color-palette/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "app-shell",
+    "description": "Top bar, sidebar rail, app launcher, tenant and environment cue, status bar. Use when designing the persistent shell, a collapsible sidebar, or navigation between apps behind one login.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/app-shell/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "authentic-product-representation",
+    "description": "Product visuals must show the real product with real data. Use when building landing pages, hero sections, screenshots or demo panels.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/authentic-product-representation/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "brand-visual-language",
+    "description": "Shape language across type, radius and icons carries brand personality. Use when starting a design system, picking icons or radius tokens, or reviewing visual consistency.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/brand-visual-language/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "button-states",
+    "description": "Rest, hover, active, focus, disabled and loading states, derived from the base colour. Use when designing buttons, links, inputs or any clickable component.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/button-states/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "color-mode-and-theme",
+    "description": "Light, dark or both, and when a theme selector is worth it. Use when defining a base palette or deciding on dark mode support.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/color-mode-and-theme/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "component-family-consistency",
+    "description": "Buttons, inputs, badges and pills share radius, colour logic, shadow, border and spacing. Use when building, changing or reviewing UI components or a component library.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/component-family-consistency/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "coordinated-data-views",
+    "description": "Show a table and its map, diagram, timeline or chart together, with selection synced both ways. Use when data appears in two representations at once.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/coordinated-data-views/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "data-display-and-selection",
+    "description": "View modes, row selection, mass actions, sorting, filters, search and table patterns. Use when designing data tables, listings, file browsers or any collection.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/data-display-and-selection/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "domain-expert-configuration",
+    "description": "Settings for experts who are not developers — domain language, sane defaults, grouping by professional concept. Use when designing settings panels, solver configuration or constraint editors.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/domain-expert-configuration/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "elevation-and-depth",
+    "description": "Shadows and layering that lift elements above the surface. Use when designing cards, dropdowns, modals, tooltips or any floating element.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/elevation-and-depth/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "generate-ui-from-brand",
+    "description": "Pipeline from a URL or DESIGN.md to tokens, decisions and a UI spec. Use when building UI for an existing brand, auditing a design system or fixing visual inconsistency.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/generate-ui-from-brand/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "gestalt-ui-organisation",
+    "description": "Group controls with Gestalt principles so users see what belongs together. Use when laying out components, navigation, toolbars, forms or dashboards.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/gestalt-ui-organisation/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "global-toolbar-controls",
+    "description": "Currency, language, region and unit selectors live in a low-profile header or footer spot. Use when designing locale switchers or product-wide preference controls.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/global-toolbar-controls/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "layout-paradigms-and-consistency",
+    "description": "Choose a layout paradigm (feed, board, table, canvas, master-detail, dashboard) and reuse it across screens. Includes a landing page narrative framework. Use when structuring a screen, page template or landing page.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/layout-paradigms-and-consistency/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "loading-states-and-perceived-performance",
+    "description": "Spinners, skeletons and staggered reveals that manage wait times. Use when designing loading states, async data or the feel of a slow interface.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/loading-states-and-perceived-performance/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "marketing-vs-product-system",
+    "description": "A marketing site and its product may differ in density and scale but share one token layer. Use when the two drift apart, share components or need a single token owner.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/marketing-vs-product-system/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
+    "name": "micro-interactions",
+    "description": "Small purposeful animations — toggles, animated icons, success moments. Use when designing interactive feedback, success states or loaders.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/micro-interactions/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "modal-and-overlay-patterns",
+    "description": "Modals, drawers, bottom sheets and popovers, each with its scope and blocking level. Use when designing dialogs, confirmations, side panels or action sheets.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/modal-and-overlay-patterns/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "modular-scale-typography",
+    "description": "Ratio-based type scale where every size relates to the others. Use when defining font sizes or type tokens, or when typography feels arbitrary.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/modular-scale-typography/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "motion-and-storytelling",
+    "description": "Disney's animation principles and cinematic technique applied to UI motion. Use when designing transitions, scroll animations or onboarding motion.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/motion-and-storytelling/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -2090,9 +3770,489 @@
     "quality": 85
   },
   {
+    "name": "nielsen-usability-heuristics",
+    "description": "Nielsen's 10 usability heuristics. Use when auditing an interface, designing interaction flows, writing error messages or reviewing usability.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/nielsen-usability-heuristics/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "notifications-and-recovery",
+    "description": "Toasts, inline errors, banners and recovery paths. Use when designing error states, success confirmations, async feedback or in-place editing.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/notifications-and-recovery/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "operational-expert-tool-ui",
+    "description": "Dense, linear, status-at-a-glance UI for specialists who use a tool all day. Use when designing dispatch, warehouse, logistics, scheduling or other B2B operations tools.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/operational-expert-tool-ui/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "performance-and-web-vitals",
+    "description": "Lighthouse audits and Core Web Vitals — LCP, CLS, INP. Use when optimising page load, layout shift, input delay, images, fonts or render-blocking resources.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/performance-and-web-vitals/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "real-world-metaphors",
+    "description": "Cards, drawers, carousels and other patterns borrowed from the physical world. Use when designing layout patterns, gestures or navigation paradigms.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/real-world-metaphors/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "repeated-component-alignment",
+    "description": "Cards, rows, tiles and cells are fixed slot models that stay aligned when content length varies. Use when building or reviewing any repeated component.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/repeated-component-alignment/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "responsive-paradigms",
+    "description": "Mobile, tablet and desktop are different paradigms, not one layout scaled. Use when designing responsive layouts or deciding what each breakpoint shows.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/responsive-paradigms/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "scroll-areas",
+    "description": "Avoid inner scroll containers; when unavoidable, one axis at a time. Use when a layout, table or panel might scroll inside the page.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/scroll-areas/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "semantic-html-and-seo",
+    "description": "Semantic HTML5, SEO basics, alt text, progressive enhancement and SPA concerns. Use when building web UI, reviewing markup or optimising for search.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/semantic-html-and-seo/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "sizing-units",
+    "description": "rem, px or relative units for each kind of value. Use when defining spacing and sizing tokens, control heights or media queries, or when a layout breaks under enlarged text.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/sizing-units/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "status-colors-and-errors",
+    "description": "Few semantic colours, each meaning one thing, and errors with a way forward. Use when designing status indicators, validation, alerts or error states.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/status-colors-and-errors/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "sticky-and-fixed-elements",
+    "description": "Sticky headers, bottom toolbars, floating action buttons and pinned table headers. Use when deciding what stays on screen while the user scrolls.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/sticky-and-fixed-elements/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "surface-separation",
+    "description": "Set a surface apart by one means — border, elevation or fill — and keep opacity for state. Use when designing cards, panels, list rows, toolbars or any container.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/surface-separation/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 85
+  },
+  {
+    "name": "tab-navigation",
+    "description": "Tabs swap views under a shared context. Use when designing tabbed layouts, settings pages, detail views or dashboards with several data views.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/tab-navigation/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "ui-context-and-scope",
+    "description": "Show where the user is and what their actions affect — breadcrumbs, regions, scope labels, sign-in screens. Use when designing deep navigation, multi-section layouts or a sign-in page.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/ui-context-and-scope/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "ui-density",
+    "description": "Match information density to platform and user type. Use when designing data tables, dashboards or toolbars, or adapting a desktop product for mobile.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/ui-density/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "user-flows-and-guided-paths",
+    "description": "Guided multi-step paths and wizards. Use when designing onboarding, checkout, setup sequences or any multi-step journey.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/user-flows-and-guided-paths/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "visual-emphasis-and-hierarchy",
+    "description": "Size, colour, weight and position mark what matters most. Use when designing button groups, CTAs, cards, dashboards or any layout with a primary action.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/visual-emphasis-and-hierarchy/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "wcag-accessibility",
+    "description": "WCAG 2.2 AA compliance as required by the European Accessibility Act. Use when designing, building or reviewing any user-facing interface for accessibility.",
+    "path": "@di/external-skills/dembrandt-dembrandt-skills/wcag-accessibility/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "apple-design",
+    "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple's Human Interface Guidelines. Evaluates accessibility, typography, color, layout, navigation, components, dark mode, Liquid Glass, and visual consistency. Supports screenshots, Figma designs, wireframes, and source code. Provides actionable design recommendations.",
+    "path": "@di/external-skills/dickwu-apple-design-skill/dickwu-apple-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "hue",
+    "description": "Meta-skill that generates new design language skills. Works on Claude Code and Codex. Use when the user says 'create a design skill', 'generate design language', 'new design system skill', 'design skill inspired by X', 'design skill from this screenshot', '/hue', or 'use hue'. Also triggers for 'remix my design skill' or 'make my skill more X'.",
+    "path": "@di/external-skills/dominikmartn-hue/hue/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 95
+  },
+  {
+    "name": "adapt",
+    "description": "Responsive layout pass covering breakpoints, touch targets, safe areas, and fluid type. Use when the UI has layout or touch issues on mobile/tablet, when adding a new screen that hasn't been tested across viewports, or when the user says \"make it responsive\" / \"fix mobile layout\". Invoke when the user asks for adapt on their UI, or mentions 'adapt' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/adapt/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "audit",
+    "description": "Technical UI audit — a11y, performance, responsive. Produces a prioritized findings table. Invoke when the user asks for audit on their UI, or mentions 'audit' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 55
+  },
+  {
+    "name": "bolder",
+    "description": "Amplify personality — raises layout variance and motion, strengthens typography and one signature detail, without slop. Use when the UI works but feels safe, flat, or \"template-y\", or when the user says \"bolder\", \"more personality\", \"more creative\", or \"make it pop\" (still professional). Invoke when the user asks for bolder on their UI, or mentions 'bolder' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/bolder/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "brief",
+    "description": "Write or update the project's durable design brief at .ui-craft/brief.md. Invoke when the user asks for brief on their UI, or mentions 'brief' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/brief/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "clarify",
+    "description": "UX copy review across buttons, errors, empty states, and form hints — critiques by default, applies only on request. Use when copy feels vague, generic, or AI-sounding, or when the user says \"fix the labels\", \"improve error messages\", or \"review the copy\". Invoke when the user asks for clarify on their UI, or mentions 'clarify' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/clarify/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "colorize",
+    "description": "Color strategy pass — introduces a single accent at 3-5 intentional placements, or reduces an over-colored UI back to 90% neutral. Use when the UI has no color identity, uses blue by default, or is shouting with too many competing accents. Invoke when the user asks for colorize on their UI, or mentions 'colorize' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/colorize/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "craft",
+    "description": "One-shot build pipeline for a complete surface from an outcome recipe — inputs (or defaults) → composition → theme → build order → acceptance bar. Use when the user asks for a whole surface (\"build me a dashboard\", \"hazme un dashboard\") and expects a shippable result, not component-level help. Invoke when the user asks for craft on their UI, or mentions 'craft' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/craft/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "delight",
+    "description": "Delight pass — adds one or two memorable micro-interactions (copy specificity, hover choreography, state transitions, one signature detail) without decoration or confetti. Use when the UI works but feels generic, or when the user says \"make it feel special\" / \"add some personality\". Invoke when the user asks for delight on their UI, or mentions 'delight' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/delight/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "distill",
+    "description": "Reduction pass — cuts content, structure, visuals, and dead code that doesn't answer a user question or drive an action, respecting CRAFT_LEVEL. Use when the UI feels cluttered, has too many CTAs, walls of text, or decorative noise, or when the user says \"simplify this\" / \"it feels too busy\". Invoke when the user asks for distill on their UI, or mentions 'distill' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/distill/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "animate",
-    "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
-    "path": "@di/external-skills/emilkowalski-skills/animate/SKILL.md",
+    "description": "Motion design pass — adds purposeful animations or removes excessive ones, respecting MOTION_INTENSITY and the project's animation stack. Use when the user asks to add animation, \"make it feel smoother\", fix janky transitions, or trim motion that's distracting. Invoke when the user asks for animate on their UI, or mentions 'animate' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/educlopez-animate/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "critique",
+    "description": "Design lens critique covering visual hierarchy, clarity, and anti-slop patterns — produces a findings table, no code edits unless asked. Use when the user wants a design review, says \"what's wrong with this UI\", or needs a second opinion before a handoff or presentation. Invoke when the user asks for critique on their UI, or mentions 'critique' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/educlopez-critique/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "redesign",
+    "description": "Redesign an existing site or app without losing what already works — audits the current surface first, classifies what to preserve (brand, IA, SEO, content), picks a refresh/reskin/rebuild scope, then modernizes deliberately. Use when the user says \"redesign\", \"modernize this site\", \"refresh the UI\", \"make this look current\", or points at an existing page/URL they want improved rather than rebuilt from scratch. Invoke when the user asks for redesign on their UI, or mentions 'redesign' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/educlopez-redesign/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "extract",
+    "description": "Refactoring pass — extracts repeated Tailwind class combos and markup into components, and lifts magic values into design tokens. Use when the codebase has obvious duplication, hardcoded hex values or pixel sizes, or when the user says \"clean this up\" / \"extract components\" / \"tokenize styles\". Invoke when the user asks for extract on their UI, or mentions 'extract' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/extract/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "finalize",
+    "description": "Pre-ship gate — runs detector, verifies brief and tokens, applies the 10-pass finish bar, ranks findings by feedback hierarchy. Use when the user wants to ship, merge, or finalize a surface and needs a verdict (READY / NOT READY / BLOCKED) before committing. Invoke when the user asks for finalize on their UI, or mentions 'finalize' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/finalize/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "harden",
+    "description": "Production-readiness pass — audits and implements the full non-happy-path matrix: loading skeletons, empty states, error messages, partial data, i18n, offline, permissions, and first-run guidance. Use when preparing a surface for production or when the user says \"it crashes on empty data\" / \"there's no loading state\" / \"harden this\". Invoke when the user asks for harden on their UI, or mentions 'harden' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/harden/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "heuristic",
+    "description": "Produce a scored heuristic critique of the UI using Nielsen's 10 + 6 design laws + optional persona walkthroughs. Outputs a machine-parseable scorecard plus a 0-100 UsabilityScore (the judged companion to the deterministic UICraftScore). Invoke when the user asks for heuristic on their UI, or mentions 'heuristic' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/heuristic/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 55
+  },
+  {
+    "name": "polish",
+    "description": "Final craft pass applying the compound details from the polish checklist — micro-typography, spacing rhythm, hover states, and a signature detail — directly to code. Use when the surface is functionally complete but feels unfinished, or when the user says \"polish this\" / \"it looks generic\" / \"add the final touches\". Invoke when the user asks for polish on their UI, or mentions 'polish' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/polish/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "quieter",
+    "description": "Tone down visual noise — lowers variance and motion, simplifies layout and color weight, keeps hierarchy clear. Use when the UI feels loud, busy, or over-designed, or when the user says \"quieter\", \"more restrained\", \"simpler\", or \"tone it down\". Invoke when the user asks for quieter on their UI, or mentions 'quieter' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/quieter/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
+  },
+  {
+    "name": "sddesign",
+    "description": "Full spec-driven pipeline — walks brief → tokens → shape (spec) → craft (build) → converge → ship in one guided run. Writes `.ui-craft/spec.md`. Run when starting a net-new surface from scratch. Invoke when the user asks for sddesign on their UI, or mentions 'sddesign' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/sddesign/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "shape",
+    "description": "Wireframe-first pass — outputs an ASCII layout + state list + content inventory + question list before any code. Use when starting a new screen from scratch or when the user's brief is still ambiguous. Invoke when the user asks for shape on their UI, or mentions 'shape' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/shape/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "tokens",
+    "description": "Audit or establish the project's 3-layer token spine. Invoke when the user asks for tokens on their UI, or mentions 'tokens' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/tokens/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "typeset",
+    "description": "Typography pass covering font choice, modular scale, tracking, leading, weight hierarchy, and micro-typography details. Use when fonts feel generic (default Inter with no reason), the scale is ad hoc, hierarchy is flat, or the user says \"fix the typography\" / \"the text doesn't feel right\". Invoke when the user asks for typeset on their UI, or mentions 'typeset' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/typeset/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "ui-craft-dense-dashboard",
+    "description": "Dense dashboard / admin / Bloomberg / Retool / data-heavy internal tools. Locked knobs: CRAFT=7, MOTION=3, DENSITY=9. IBM Plex + mono numbers, semantic palette, 4/8px grid, sparklines, tabular-nums. Trigger on: dashboard, admin panel, data-dense, analytics, Bloomberg-like, Retool-like.",
+    "path": "@di/external-skills/educlopez-ui-craft/ui-craft-dense-dashboard/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "ui-craft-editorial",
+    "description": "Editorial / magazine / long-form / Medium / Substack / content-heavy UIs. Locked knobs: CRAFT=9, MOTION=4, DENSITY=3. Serif display + humanist body, wide reading column, drop caps, OpenType. Trigger on: editorial, magazine, long-form, blog, Medium-like, Substack-like.",
+    "path": "@di/external-skills/educlopez-ui-craft/ui-craft-editorial/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "ui-craft-minimal",
+    "description": "Minimal / clean / Linear / Notion / Vercel / whitespace-heavy UIs. Locked knobs: CRAFT=8, MOTION=3, DENSITY=2. Monochrome + one accent, Inter/Geist, hairline borders over shadows. Trigger on: minimal, clean, Linear-like, Notion-like, Vercel-like, whitespace-heavy.",
+    "path": "@di/external-skills/educlopez-ui-craft/ui-craft-minimal/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "ui-craft",
+    "description": "Use for UI design and implementation work to avoid generic AI-looking interfaces. Provides anti-slop rules, a required discovery phase before coding, and guidance for layout, typography, color, motion, accessibility, dashboards, tables, landing pages, theming, and polish. Trigger when editing UI code or reviewing and refining components, pages, screens, layouts, animations, responsive behavior, or design systems.",
+    "path": "@di/external-skills/educlopez-ui-craft/ui-craft/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "unhappy",
+    "description": "State-first design pass — inventories and implements all non-happy states (loading, empty, error, partial, conflict, offline) before the happy path, and refactors impossible boolean state to proper state machines. Use when starting a new screen, reviewing an existing one for edge-case gaps, or when the user says \"handle the error state\" / \"add loading states\" / \"what happens when data is missing\". Invoke when the user asks for unhappy on their UI, or mentions 'unhappy' alongside design / UI / frontend work.",
+    "path": "@di/external-skills/educlopez-ui-craft/unhappy/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "animate-expo",
+    "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+    "path": "@di/external-skills/emilkowalski-skills/animate-expo/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -2114,16 +4274,6 @@
     "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
     "path": "@di/external-skills/emilkowalski-skills/animation-vocabulary/SKILL.md",
     "category": "motion_3d",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 85
-  },
-  {
-    "name": "apple-design",
-    "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
-    "path": "@di/external-skills/emilkowalski-skills/apple-design/SKILL.md",
-    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -2460,6 +4610,16 @@
     "quality": 85
   },
   {
+    "name": "afk",
+    "description": "Works through a project while you're away, finding improvements and new ideas, building the best of them on a local branch and leaving a report for when you're back.",
+    "path": "@di/external-skills/jakubkrehel-skills/afk/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "better-accessibility",
     "description": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.",
     "path": "@di/external-skills/jakubkrehel-skills/better-accessibility/SKILL.md",
@@ -2580,10 +4740,10 @@
     "quality": 75
   },
   {
-    "name": "state-machine",
-    "description": "Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.",
-    "path": "@di/external-skills/jakubkrehel-skills/state-machine/SKILL.md",
-    "category": "accessibility_qa",
+    "name": "upskill",
+    "description": "Studies a project and your past agent sessions on it, proposes the skills, hooks and automations that would have saved you the most time, then builds the ones you pick.",
+    "path": "@di/external-skills/jakubkrehel-skills/upskill/SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -2620,6 +4780,36 @@
     "quality": 70
   },
   {
+    "name": "design-flow",
+    "description": "Run the full design-to-build workflow as a guided sequence. Orchestrates all designer skills in order, from grilling through review. Use when user wants to go through the complete design process, start a project from scratch, run the full flow, or mentions \"design flow\" or \"full workflow\".",
+    "path": "@di/external-skills/julianoczkowski-designer-skills/design-flow/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "design-review",
+    "description": "Run a structured design critique against the brief and codebase. Checks visual hierarchy, consistency, responsiveness, accessibility, and aesthetic fidelity. Use when user wants a design review, critique, QA pass, polish pass, or mentions \"review\" after building.",
+    "path": "@di/external-skills/julianoczkowski-designer-skills/julianoczkowski-design-review/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "design-tokens",
+    "description": "Generate a design tokens file (CSS variables or Tailwind config) based on a chosen aesthetic philosophy, with light and dark mode palettes, spacing scale, type ramp, and component-level tokens. Use when starting a new project, establishing a visual system, setting up tokens, or mentions \"tokens\" or \"design system\".",
+    "path": "@di/external-skills/julianoczkowski-designer-skills/julianoczkowski-design-tokens/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "logo-design",
     "description": "Professional logo and brand-mark design, from brief to production files. Guides discovery and the design brief, concept generation, choosing a mark type (wordmark, monogram, letterform, pictorial, abstract, emblem, mascot, combination), building clean geometric SVG logos, optical refinement, colour and typography, testing (16 px, one-colour, reversed, shelf test), client presentation, delivery variants and brand guidelines. Includes a searchable library of 1,400+ real-world SVG logos classified by type, technique, geometry and industry, plus scripts that audit SVGs and generate test sheets, presentation boards and export variants. Use this skill whenever the user wants a logo, logotype, wordmark, monogram, brand mark, symbol, app icon or favicon designed, redesigned, refreshed, critiqued or compared; asks for logo ideas or concepts; needs a design brief, logo guidelines, lockups or an identity system; or mentions branding a new company, product, app or project — even if they don't say the word \"logo\".",
     "path": "@di/external-skills/kaankiziltug-logo-design-skill/logo-design/SKILL.md",
@@ -2628,6 +4818,76 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "design-motion-principles",
+    "description": "Motion and interaction design expert based on Emil Kowalski, Jakub Krehel, and Jhey Tompkins' techniques. Two modes — build interactive components with purposeful motion, or audit existing animations to catch AI-slop motion patterns (audit emits a branded HTML report with looping demos). Use when creating, adding, animating, or reviewing UI motion: transitions, hover states, micro-interactions, enter/exit animations, or any motion design work in React, Framer Motion, CSS, or HTML. Provides per-designer perspectives with context-aware weighting.",
+    "path": "@di/external-skills/kylezantos-design-motion-principles/design-motion-principles/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "animate-text",
+    "description": "Curated text animation catalog with exact JSON specs for headings, labels, counters, and text swaps. Use when an agent needs to pick or translate named effects like soft blur in, typewriter, shared axis, line reveal, stagger, crossfade, or kinetic builds into WAAPI, Motion, Framer Motion, GSAP, CSS, Lottie, Rive, or similar stacks.",
+    "path": "@di/external-skills/marvkr-better-design/animate-text/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "better-design",
+    "description": "Build, improve, and review production interfaces with the Better Design MCP. Use for frontend design, UI, UX, interactions, flows, forms, navigation, components, styling, design systems, accessibility, responsive layouts, Better Widgets, calculators, estimators, converters, generators, quizzes, checklists, motion, React Native, Expo, Shopify, Three.js, and product video work, especially when creating, redesigning, polishing, or reviewing an interface.",
+    "path": "@di/external-skills/marvkr-better-design/better-design/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "structural-grid",
+    "description": "Structural Grid (Exposed Grid / Rail Layout) design system for modern SaaS landing pages. Use when building dark-themed marketing sites, landing pages, or SaaS product pages inspired by Linear, Vercel, Resend, and Planetscale. Provides CSS foundations, section patterns, component recipes, and responsive border logic for the visible-grid aesthetic.",
+    "path": "@di/external-skills/nabinkhair42-structural-grid-skill/structural-grid-skill/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "ux-audit",
+    "description": "Production-grade UX audit and design guidance skill. Transforms vague design feedback into actionable, implementable recommendations. Two modes: `guide` (principles + do/don't rules for modern interfaces) and `review` (structured audit with prioritized fixes). Covers task-first UX, information architecture, CRAP visual hierarchy, accessibility, responsive design, typography, color systems, cognitive psychology, and interaction patterns. Enforces a modern minimal aesthetic — clean, spacious, typography-led — with zero tolerance for emoji-as-icons, decoration-first design, or AI-generated visual excess.",
+    "path": "@di/external-skills/narenkatakam-ux-audit/ux-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "scroll-craft",
+    "description": "Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move. Create dimensional heroes with independent visual planes, restrained motion, and separate mobile composition. Use supplied photos and footage or generate photoreal assets through kie.ai, write semantic HTML, and verify desktop, mobile, and reduced-motion scroll states visually. Use for \"scrollcraft\", \"scroll craft\", \"layered hero\", \"premium hero\", \"cinematic hero\", \"scrollytelling\", \"scroll animation site\", \"a site where scrolling plays a video\", \"Apple-style landing page\", \"3D scroll world\", \"interactive landing page\", \"make my brand a scroll experience\", \"this looks like a template\", or requests for a distinctive website that feels like an experience rather than a document.",
+    "path": "@di/external-skills/nateherkai-scroll-craft/scroll-craft/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "logo-designer",
+    "description": "Design and iterate on logos using SVG. Use this skill when the user asks to\n\"create a logo\", \"design a logo\", \"make me a logo\", \"iterate on this logo\",\n\"logo for my project\", or discusses logo design, branding icons, or wordmarks.",
+    "path": "@di/external-skills/neonwatty-logo-designer-skill/logo-designer/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "banner-design",
@@ -2700,6 +4960,16 @@
     "quality": 85
   },
   {
+    "name": "gridgeist",
+    "description": "Use when creating, redesigning, or reviewing web interfaces that need product-specific structure, clear hierarchy, responsive composition, accessible interaction, or relief from generic AI-generated SaaS aesthetics. Adapt grid, typography, imagery, motion, and product evidence to the established brand—including technical, editorial, image-led, warm, playful, and utilitarian directions—across React, Next.js, Tailwind CSS, HTML/CSS, landing pages, dashboards, documentation, portfolios, and interactive tools.",
+    "path": "@di/external-skills/ohmiler-gridgeist/gridgeist/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "oil-motion-effect",
     "description": "设计、实现和优化网页与 App 的界面动效：按下与开关反馈、状态切换、弹层与页面转场、一镜到底、首屏出场、列表增删、数字变化、滚动与指针编排；先改掉廉价默认写法，再用脚本体检并逐帧截图看手感。用户要求优化网站或 App 的动画与动效体验、加转场、提升手感、排查动效廉价或卡顿时使用；不用于静态排版（交给 Oil UI）或需 AI 生成视频的动画。",
     "path": "@di/external-skills/oil-oil-oil-ui/oil-motion-effect/SKILL.md",
@@ -2748,16 +5018,6 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
-  },
-  {
-    "name": "critique",
-    "description": "Adversarial design critique of the current work. Render it, look at it, and argue for rejection. Run after the gates are green, never instead of them.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/critique/SKILL.md",
-    "category": "other",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "indexed",
-    "quality": 65
   },
   {
     "name": "data-dashboard",
@@ -2810,16 +5070,6 @@
     "quality": 75
   },
   {
-    "name": "design-review",
-    "description": "Review or audit a design/UI across 6 weighted dimensions with Nielsen's 10 heuristics and a prioritized findings table. Use when the user wants a design critique, quality score, heuristic evaluation, or audit of an existing screen, page, or product before/after build.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/design-review/SKILL.md",
-    "category": "accessibility_qa",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 70
-  },
-  {
     "name": "design-screen",
     "description": "Design or build a page, screen, landing page, website, app or UI from a request - the whole job, end to end. Use this for \"design a landing page\", \"build a settings screen\", \"make me a website\", \"design the onboarding\", \"ออกแบบหน้าเว็บ\", \"ทำหน้า landing\", \"ออกแบบ UI\", \"ทำแอป\". It runs the pipeline no single skill covers: the house doctrine, a written Brief Inference so the result is not the statistical mean, a committed visual direction, tokens, build, the objective gates, then an adversarial critic. Hands off to data-dashboard for dense data screens, redesign for existing UI, and image-to-code when a reference image is given.",
     "path": "@di/external-skills/plugin87-ux-ui-agent-skills/design-screen/SKILL.md",
@@ -2828,16 +5078,6 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
-  },
-  {
-    "name": "design-tokens",
-    "description": "Generate, extend, or audit design tokens in DTCG format with the 3-tier architecture (primitive → semantic → component). Use when the user wants a color palette, type scale, spacing/shadow/radius/motion tokens, multi-brand theming, or wants to validate token files. Covers colors, typography, spacing, shadows, borders, breakpoints, motion, gradients, opacity, blur, sizing, states, theming.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/design-tokens/SKILL.md",
-    "category": "ui_ux_hci",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 70
   },
   {
     "name": "figma-integration",
@@ -2860,29 +5100,9 @@
     "quality": 70
   },
   {
-    "name": "redesign",
-    "description": "Upgrade an existing website or app to premium quality without breaking functionality. Audit the current design, identify generic/AI tells, then apply taste and system rules surgically. Use when the user wants to improve, modernize, polish, or \"make better\" an existing UI/codebase.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/redesign/SKILL.md",
-    "category": "accessibility_qa",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 75
-  },
-  {
     "name": "token-build",
     "description": "Set up or run the token build pipeline. Transform the DTCG tokens/*.json (source of truth) into platform artifacts (CSS variables, Tailwind @theme, JS/TS, iOS Asset Catalog, Android, Compose) with Style Dictionary / Tokens Studio / W3C DTCG export. Use when the user wants to generate platform theme files from tokens, wire token CI, or multi-platform token output.",
     "path": "@di/external-skills/plugin87-ux-ui-agent-skills/token-build/SKILL.md",
-    "category": "ui_ux_hci",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 75
-  },
-  {
-    "name": "ux-writing",
-    "description": "Write or review UI copy (buttons, errors, empty states, microcopy, notifications, labels) using the voice & tone system (clear, concise, useful, human, honest) with the what→why→how error formula and inclusive-language rules. Use when the user needs interface copy, error messages, empty-state text, or a copy review.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/ux-writing/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3010,6 +5230,16 @@
     "quality": 80
   },
   {
+    "name": "mono-color",
+    "description": "Generate original one-ink or controlled two-ink editorial images from any theme, sentence, article idea, object, or reference photo. Always use this skill when the user asks for 单色海报、双色印刷、单色调视觉、蓝色/绿色孔版印刷、risograph、网点照片、复古或当代编辑排版、zine poster, monochrome editorial poster, duotone print, or asks to use the mono-color style. It uses an adaptive white, gray, or pale-beige substrate, no more than two printing inks, active negative space, terse human language, and strong serif/grotesk/mono typography without making retro styling the default or copying a source composition, wording, logo, or artwork. Produce both the final generation prompt and the generated raster image unless the user explicitly asks for prompt only.",
+    "path": "@di/external-skills/yanliudesign-mono-color-skill/mono-color-skill/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "design-dna",
     "description": "Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL, 3D, particles, shaders, scroll effects, etc.). Use this skill when: (1) a user wants to see the full 3-dimension design structure/schema, (2) a user provides images, screenshots, or URLs of reference designs and wants them analyzed into a structured JSON profile covering all three dimensions, (3) a user has a Design DNA JSON and content and wants a design generated from it, or (4) any combination of these phases. Triggers on \"design DNA\", \"extract design style\", \"analyze design\", \"design tokens from reference\", \"generate design from JSON\", \"design system from screenshot\", \"design profile\", \"style guide JSON\", \"visual effects analysis\", \"design with effects\", \"3d design analysis\".",
     "path": "@di/external-skills/zanwei-design-dna/design-dna/SKILL.md",
@@ -3018,6 +5248,16 @@
     "hasScripts": true,
     "integrationStatus": "active",
     "quality": 100
+  },
+  {
+    "name": "swiss-design",
+    "description": "Apply a Swiss International Style design system using Tailwind CSS. Use when asked to style a webpage, clean up a UI, apply a design system, make something look great, or when the user references Swiss design, grotesque fonts, Helvetica, grid systems, modernist typography, or 1960s/1950s design aesthetics. Implements IBM Plex Sans typography, stone color palette, opacity-based hierarchy, generous whitespace, and structured grid layouts.",
+    "path": "@di/external-skills/zeke-swiss-design-skill/swiss-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "design-intelligence",
@@ -3081,6 +5321,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 70
+  },
+  {
+    "name": "di-learning",
+    "description": "How DESIGN INTELLIGENCE learns from every user - rating results, tagging what worked or failed, sharing anonymous feedback, and applying the community's learned lessons - so its skill choice, directions, fonts and rules improve over time. Use after delivering any design (ask for a rating), when the user gives feedback on a result, or when the user asks how DI improves itself.",
+    "path": "@di/skills/di-learning/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 60
   },
   {
     "name": "di-motion-design",

@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/neonwatty/logo-designer-skill/tree/589b4120815b15e3a0cb80a44024d8baae1831e0/skills/logo-designer",
+  "repo": "https://github.com/neonwatty/logo-designer-skill",
+  "branch": "main",
+  "commit": "589b4120815b15e3a0cb80a44024d8baae1831e0",
+  "path": "skills/logo-designer",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.827Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 26,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

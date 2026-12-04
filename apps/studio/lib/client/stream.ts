@@ -15,6 +15,7 @@ export interface GenerateRequest {
   html?: string;
   instruction?: string;
   issues?: string[];
+  arm?: string;
 }
 
 export interface StreamHandlers {

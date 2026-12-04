@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/Laith0003/ux-skill/tree/b0a3aff443776a1e3a08d62a18ca390ec4d451b1/figma-skill/ux-skill-foundations",
+  "repo": "https://github.com/Laith0003/ux-skill",
+  "branch": "main",
+  "commit": "b0a3aff443776a1e3a08d62a18ca390ec4d451b1",
+  "path": "figma-skill/ux-skill-foundations",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.691Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/contracts.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

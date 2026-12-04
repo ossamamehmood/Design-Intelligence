@@ -9,7 +9,8 @@ import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
 import { dataUrlToBlob, download, htmlToReact, layersToFigmaJson, layersToSvg, slug, tokensFrom } from '@/lib/client/export';
-import { TAGS, feedbackIssueUrl } from '@/lib/client/feedback';
+import { TAGS } from '@/lib/client/feedback';
+import { track } from '@/lib/client/learn';
 
 interface KindInfo { id: string; label: string; width: number; height: number | null; responsive: boolean }
 interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
@@ -41,6 +42,8 @@ const EXAMPLES: Record<string, string> = {
   system: 'Design system for Atlas, a construction management SaaS. Practical, high-contrast, safety orange accent.',
   motion: 'Motion piece revealing the Ledgerly logo and the line “Your books, closed by Friday.” Crisp, confident.',
 };
+
+const designOf = (p?: PlanInfo | null) => (p ? { archetype: p.concept.archetypeId, fontPairing: p.concept.fontPairingId, hue: p.concept.accentHue, skills: p.skills, arm: p.arm ?? undefined } : {});
 
 export default function Studio({ kinds, providers }: { kinds: KindInfo[]; providers: ProviderInfo[] }) {
   const params = useSearchParams();
@@ -180,6 +183,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
 
   const pickVariant = (v: Variant) => {
     if (!project || !v.html) return;
+    if (v.plan && project.concept !== v.concept)
+      track({ kind: 'pick', job: project.kind, ...designOf(v.plan), rejected: variants.filter((x) => x.concept !== v.concept && x.plan).map((x) => ({ archetype: x.plan!.concept.archetypeId, fontPairing: x.plan!.concept.fontPairingId, arm: x.plan!.arm ?? undefined })) });
     const p2 = { ...project, concept: v.concept, plan: v.plan ?? project.plan };
     if (v.plan) setPlan(v.plan);
     const existing = p2.versions.findIndex((x) => x.html === v.html);
@@ -202,8 +207,9 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     setCode('');
     setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
     const proj = project;
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
     await generate(
-      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues },
+      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined },
       {
         model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
         delta: (t) => setCode((c) => c + t),
@@ -261,6 +267,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const doExport = async (what: string) => {
     if (!html) return;
     setBusyExport(what);
+    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan) });
     try {
       if (what === 'html') download(`${name}.html`, html, 'text/html');
       else if (what === 'copy-html') {
@@ -318,9 +325,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   };
   const sendRating = () => {
     if (!rating || !plan || !project) return;
-    const fb = { rating, job: project.kind, archetype: plan.concept.archetypeId, fontPairing: plan.concept.fontPairingId, hue: plan.concept.accentHue, skills: plan.skills, model: version?.model?.split(' · ')[1], qa: audit?.score, tags };
-    if (share) window.open(feedbackIssueUrl(fb), '_blank', 'noopener');
-    say(share ? 'Thanks. Submit the GitHub issue to teach DI for everyone.' : 'Thanks for rating. Turn on sharing to help DI learn for everyone.');
+    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: version?.model?.replace(' · ', ':'), qa: audit?.score, tags });
+    say(share ? 'Thanks. DI learns from this for everyone.' : 'Thanks for rating.');
     setRating(-1);
   };
 
@@ -457,6 +463,18 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                 </button>
               )}
             </form>
+
+            <label className="learn-opt" title="DI learns which directions, fonts, strategies and models people keep. Only anonymous design data is sent, never your brief, name or keys.">
+              <input
+                type="checkbox"
+                checked={share}
+                onChange={(e) => {
+                  setShare(e.target.checked);
+                  saveSettings({ shareFeedback: e.target.checked });
+                }}
+              />
+              Help DI learn (anonymous)
+            </label>
 
             {html && (
               <form
@@ -712,7 +730,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                   />
                   <span>
                     <b>Help DI learn</b>
-                    <small>Opens an anonymous GitHub issue: rating, tags, format and skills only.</small>
+                    <small>Anonymous: format, direction, tags and what you keep. Never your brief, name or keys.</small>
                   </span>
                 </label>
                 <button type="button" className="btn btn-sm btn-signal wide" onClick={sendRating}>Send rating</button>

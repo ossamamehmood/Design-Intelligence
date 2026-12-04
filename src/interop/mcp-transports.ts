@@ -4,6 +4,7 @@
  *  - Streamable HTTP: single POST endpoint; JSON or SSE responses; 202 for notifications; GET/DELETE -> 405;
  *    Origin validation; MCP-Protocol-Version / Mcp-Method / Mcp-Name header consistency for modern requests.
  */
+import { refreshLearnedModel } from '../learning/collective.js';
 import readline from 'node:readline';
 import type http from 'node:http';
 import { DIRuntime } from '../core/runtime.js';
@@ -18,6 +19,7 @@ export async function runMcpStdio(rootDir?: string): Promise<void> {
   console.warn = toErr;
 
   const rt = new DIRuntime(rootDir);
+  void refreshLearnedModel(); // keep DI's community model fresh, in the background
   const proto = new McpProtocol(rt, { transport: 'mcp-stdio', remote: false });
   const session: McpSession = {};
   const cancelled = new Set<string | number>();

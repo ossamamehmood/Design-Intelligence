@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/bitjaru/styleseed/tree/651fcc52a960a267d29e278ae2e86b9a3a8c7310/extensions/learning/skills/ss-learn",
+  "repo": "https://github.com/bitjaru/styleseed",
+  "branch": "main",
+  "commit": "651fcc52a960a267d29e278ae2e86b9a3a8c7310",
+  "path": "extensions/learning/skills/ss-learn",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.639Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/candidate-record.schema.json",
+    "references/candidate.schema.json",
+    "references/privacy-contract.md",
+    "references/share-package.schema.json"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 5,
+      "kb": 41,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

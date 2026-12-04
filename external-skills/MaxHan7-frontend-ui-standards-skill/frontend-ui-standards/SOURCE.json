@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/MaxHan7/frontend-ui-standards-skill/tree/0609cb07793ee1f8f6626c98042ee2e811f81735/frontend-ui-standards",
+  "repo": "https://github.com/MaxHan7/frontend-ui-standards-skill",
+  "branch": "main",
+  "commit": "0609cb07793ee1f8f6626c98042ee2e811f81735",
+  "path": "frontend-ui-standards",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.700Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

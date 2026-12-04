@@ -1,0 +1,86 @@
+{
+  "source": "https://github.com/Nutlope/variate/tree/3a82377d2e13160d879de18b40b323287f1636d9/",
+  "repo": "https://github.com/Nutlope/variate",
+  "branch": "master",
+  "commit": "3a82377d2e13160d879de18b40b323287f1636d9",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.710Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "client/inter/OFL.txt",
+    "client/inter/README.md",
+    "evals/evals.json",
+    "evals/files/mid-session/.variate/index/plan.json",
+    "evals/files/mid-session/.variate/requests/0001-done-index.json",
+    "evals/files/mid-session/.variate/state/last-switch.json",
+    "evals/files/vite-app/package.json",
+    "references/craft.md",
+    "references/frameworks.md",
+    "references/harnesses.md",
+    "vercel.json"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "client/",
+      "files": 2,
+      "kb": 424,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "dev/",
+      "files": 4,
+      "kb": 43,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 9,
+      "kb": 314,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "evals/",
+      "files": 11,
+      "kb": 11,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "fixtures/",
+      "files": 2,
+      "kb": 6,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 25,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "src/",
+      "files": 5,
+      "kb": 62,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.mjs",
+      "files": 1,
+      "kb": 28,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -63,12 +63,12 @@ const OUTPUT_RULES = (k: Kind) => `OUTPUT CONTRACT:
 - Inline all CSS in one <style> and any JS in one small <script> at the end of body. No external resources except the fonts DI injects.
 - THE JOB: ${k.contract}`;
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind): string {
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design']
     .flatMap((p) => (packs[p] ?? []).slice(0, 4));
-  const lessons = (brain.lessons as Array<{ rule: string }>).map((l) => `- ${l.rule}`).slice(0, 6);
+  const lessons = (learned.lessons ?? (brain.lessons as Array<{ rule: string }>)).map((l) => `- ${l.rule}`).slice(0, 6);
   return [
     CHARTER,
     '',
@@ -85,6 +85,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,
     lessons.length ? `\nLESSONS FROM USER RATINGS:\n${lessons.join('\n')}` : '',
+    learned.strategy ? `\nEMPHASIS FOR THIS DESIGN (a strategy DI is learning from what people keep; apply it inside the direction above):\n${learned.strategy}` : '',
     '',
     OUTPUT_RULES(kind),
   ].join('\n');

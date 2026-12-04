@@ -73,7 +73,7 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-anti-slop-design` | measurable AI/template tells and their fixes |
 | `di-learning` | rating results so DI improves for everyone |
 
-Behind them sit 300+ vetted skills (Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Emil Kowalski, GreenSock, three.js, Google Stitch, Vercel, Meng To, LottieFiles, brand and motion-graphics packs and more). The router picks them for you.
+Behind them sit 547 vetted skills (Anthropic, Vercel, Impeccable, Hallmark, Taste, UI UX Pro Max, Emil Kowalski, GreenSock, three.js, Google Stitch, Meng To, LottieFiles, Owl-Listener UX laws, dembrandt HCI, ui-craft, brand and motion-graphics packs and more). The router picks them for you.
 
 ## Install in one line
 

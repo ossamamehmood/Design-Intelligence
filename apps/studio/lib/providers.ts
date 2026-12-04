@@ -112,14 +112,15 @@ export interface Candidate {
 }
 
 /** Every (key, model) pair worth trying, best first. Keys on cooldown (rate-limited) are moved to the back. */
-export function buildCandidates(keys: KeyConfig[], cooldown: Record<string, number> = {}, now = Date.now()): Candidate[] {
+/** `bonus` adds what DI learned about each model's real reliability (see learning core: modelBonus). */
+export function buildCandidates(keys: KeyConfig[], cooldown: Record<string, number> = {}, now = Date.now(), bonus: (provider: string, model: string) => number = () => 0): Candidate[] {
   const out: Candidate[] = [];
   for (const k of keys) {
     if (k.disabled || !k.key) continue;
     const p = providerById(k.provider);
     if (!p) continue;
     const models = k.pinnedModel ? [k.pinnedModel] : k.models?.length ? k.models.slice(0, 3) : p.defaults.slice(0, 2);
-    models.forEach((m, i) => out.push({ keyId: k.id, provider: p, key: k.key, baseUrl: (p.id === 'custom' ? k.baseUrl : p.baseUrl) ?? '', model: m, score: (k.pinnedModel ? 100 : modelScore(m, p)) - i * 0.01 }));
+    models.forEach((m, i) => out.push({ keyId: k.id, provider: p, key: k.key, baseUrl: (p.id === 'custom' ? k.baseUrl : p.baseUrl) ?? '', model: m, score: (k.pinnedModel ? 100 : modelScore(m, p) + bonus(p.id, m)) - i * 0.01 }));
   }
   const cooling = (c: Candidate) => (cooldown[c.keyId] ?? 0) > now;
   return out.sort((a, b) => Number(cooling(a)) - Number(cooling(b)) || b.score - a.score);

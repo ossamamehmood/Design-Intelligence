@@ -1,0 +1,56 @@
+{
+  "source": "https://github.com/yanliudesign/mono-color-skill/tree/c8ff70597ddedcd65f21a0b528f6a70c35690b0a/",
+  "repo": "https://github.com/yanliudesign/mono-color-skill",
+  "branch": "main",
+  "commit": "c8ff70597ddedcd65f21a0b528f6a70c35690b0a",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.854Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".github/workflows/validate.yml",
+    "ASSET-LICENSE.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "README.zh.md",
+    "REFERENCES.md",
+    "SKILL.md",
+    "design-system/BOARD-DIRECTION.md",
+    "design-system/carriers.json",
+    "design-system/colors.json",
+    "design-system/compositions.json",
+    "design-system/imperfections.json",
+    "design-system/rhythm.json",
+    "design-system/typography.json",
+    "evals/evals.json",
+    "evals/schema.json"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 29,
+      "kb": 63304,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 36,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "swatches/",
+      "files": 17,
+      "kb": 17,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

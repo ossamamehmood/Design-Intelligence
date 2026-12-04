@@ -1,0 +1,66 @@
+{
+  "source": "https://github.com/agiwhitelist/auteur/tree/9bca227df9877e60dc45d49783c8cbd885eccd9b/",
+  "repo": "https://github.com/agiwhitelist/auteur",
+  "branch": "main",
+  "commit": "9bca227df9877e60dc45d49783c8cbd885eccd9b",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.722Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".claude-plugin/marketplace.json",
+    ".github/workflows/ci.yml",
+    "DESIGN.md",
+    "LICENSE",
+    "PRODUCT.md",
+    "README.md",
+    "README.zh-CN.md",
+    "SKILL.md",
+    "package-lock.json",
+    "package.json",
+    "reference/ambient-backgrounds.md",
+    "reference/assets.md",
+    "reference/build.md",
+    "reference/direct.md",
+    "reference/motion.md",
+    "reference/recon.md",
+    "reference/scroll-cinema.md",
+    "reference/scroll-flight.md",
+    "reference/system.md",
+    "reference/taste.md",
+    "reference/verify.md",
+    "skills.sh.json",
+    "templates/CINEMA-QA.md",
+    "templates/COMMIT-SHEET.md",
+    "templates/DESIGN.md",
+    "templates/STORYBOARD.md",
+    "templates/SYSTEM-SHEET.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 12,
+      "kb": 2474,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 8,
+      "kb": 128,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 1,
+      "kb": 35,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

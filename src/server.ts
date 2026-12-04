@@ -9,6 +9,7 @@
  * Security: binds 127.0.0.1 by default; DI_API_TOKEN (Bearer or /t/{token}/ prefix) is required for any
  * non-loopback bind; file access is confined to the DI output folder; private knowledge is not exposed.
  */
+import { refreshLearnedModel } from './learning/collective.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -30,6 +31,7 @@ import { STUDIO_HTML } from './studio-ui.js';
 import type { WorkflowKind } from './production/multi-discipline.js';
 
 const rt = new DIRuntime();
+void refreshLearnedModel(); // keep DI's community model fresh, in the background
 const config = rt.config;
 const HOST = process.env.DI_HOST ?? '127.0.0.1';
 const PORT = Number(process.env.DI_PORT ?? config.port);

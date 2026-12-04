@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-app-design-skill",
+  "repo": "https://github.com/Appllama/appllama-skills",
+  "branch": "main",
+  "commit": "7682d2c38224e35366029dfac57e22d64d17f9f8",
+  "path": "skills/appllama-app-design-skill",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.658Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/image-assets.md",
+    "references/motion.md",
+    "references/native-controls.md",
+    "references/performance.md",
+    "references/simulator-loop.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

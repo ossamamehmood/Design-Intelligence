@@ -15,17 +15,11 @@ After delivering, ask: *"How did this land, 1-5? Anything that felt off?"* Then 
 
 Map what they say to tags: "looks like every other site" → `too-generic`; "fonts are boring" → `weak-type`; "too busy" → `cramped`; "breaks on my phone" → `broken-mobile`; "love the type" → `great-type`. Tags are listed in the tool schema.
 
-## Collective loop (weekly, anonymous, opt-in)
+## Collective loop (automatic, anonymous)
 
-`di_record_feedback` returns `share_url`: a prefilled GitHub issue carrying only anonymous data (job type, direction, font pairing, hue, skill names, QA score, tags, a redacted note). Offer it in one line; the user decides and submits it themselves. Never submit it for them.
+DI Studio records what people keep (direction picks, exports, refines, ratings with tags, model outcomes) and stores the anonymous events on the `di-learning` branch. Every 2 hours the `DI evolve` workflow retrains the learned model, evolves new prompt strategies from the winners (guardrailed), verifies, and publishes to `di-learning`. DI Studio and every DI install read it automatically: better skill ranking, community priors under personal taste, more reliable models first, strategies chosen by Thompson sampling, and lessons injected into every skill plan.
 
-Every week the `DI evolve` workflow:
-1. harvests shared ratings (one per issue, capped per person, schema-validated);
-2. retrains `data/public/learned.json` with Bayesian shrinkage, so a skill needs real evidence to move and can only shift 0.75x-1.3x;
-3. turns recurring complaints into rules in [LESSONS.md](LESSONS.md);
-4. runs the full test suite and opens a pull request for the owner to approve.
-
-After the merge, every install that updates gets: better skill ranking in `di_skill_plan`, community priors under each user's own taste in concept selection, and the lessons injected into every skill plan's guidance.
+From the CLI or MCP, `di_record_feedback` sends the rating automatically when `DI_LEARN_ENDPOINT` is set (a Studio's `/api/learn`); otherwise it returns `share_url`, a prefilled anonymous GitHub issue the user can submit. Offer it; never submit it for them.
 
 ## Rules
 

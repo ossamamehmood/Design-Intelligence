@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/upskill",
+  "repo": "https://github.com/jakubkrehel/skills",
+  "branch": "main",
+  "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+  "path": "skills/upskill",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.874Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "reader-brief.md",
+    "sources.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

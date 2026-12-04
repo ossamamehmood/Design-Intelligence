@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-5A5CFF?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-5A5CFF?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-317%20bundled-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-559%20bundled-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
 </p>
 
@@ -266,13 +266,15 @@ The plan steers the AI brain (art direction, copy, critique). It's recorded in `
 | CLI | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
 | Automatically | `di_design_project` routes every brief (turn off with `use_skills: false`) |
 
-## Learns from every user
+## Learns from every user, automatically
 
-DI improves itself from ratings, globally, with GitHub as the only backend:
+DI improves itself continuously, with GitHub as the only backend and no human in the loop:
 
-1. After a design, rate it 1-5 with tags (`too-generic`, `weak-type`, `great-layout`…). `di_record_feedback` (or the Studio) updates your personal taste instantly and returns a **share link**: a prefilled GitHub issue with only anonymous data (format, direction, font pairing, hue, skill names, QA score, tags, a redacted note).
-2. Every Monday the **DI evolve** workflow ([`.github/workflows/evolve.yml`](.github/workflows/evolve.yml)) harvests shared ratings, retrains [`data/public/learned.json`](data/public/learned.json) (Bayesian, bounded to 0.75x-1.3x, capped per person so spam can't steer it), turns recurring complaints into rules in [`skills/di-learning/LESSONS.md`](skills/di-learning/LESSONS.md), runs the tests and opens a PR.
-3. Once merged, every install that updates ranks skills with the learned weights, blends the community's direction and font priors under each user's own taste, and injects the lessons into every skill plan.
+1. **Observe.** DI Studio records anonymous signals: which of three directions a person picks (and which they pass over), what they export, when they keep refining, their 1-5 ratings with tags, and every AI model's success, failure type and speed. The CLI and MCP send ratings too when `DI_LEARN_ENDPOINT` points at a Studio. No brief text, names, paths or keys, ever.
+2. **Store.** The Studio's `/api/learn` writes batches to the repo's `di-learning` branch (set `DI_LEARN_GITHUB_TOKEN` on Vercel). Issues labelled `di-feedback` are harvested as well.
+3. **Retrain and evolve, every 2 hours.** The **DI evolve** workflow ([`.github/workflows/evolve.yml`](.github/workflows/evolve.yml)) aggregates everything into `learned.json`: Bayesian skill, direction, font and hue weights (bounded 0.75x-1.3x, capped per source), model reliability, lessons from recurring complaints, and a bandit over **prompt strategies**. With `DI_EVOLVE_API_KEY` set as a repo secret, it also *evolves* new strategies from the winners (an LLM proposes, strict guardrails validate, losers retire, seeds are never deleted). This is the evolutionary, archive-of-generations idea from self-improving agent frameworks, applied safely to prompts and weights instead of letting the system rewrite its own code.
+4. **Verify and publish.** It runs the checks and commits straight to `di-learning`. No pull requests, and `main` isn't touched, so Vercel doesn't redeploy on every run.
+5. **Live everywhere.** DI Studio reads the newest model every 10 minutes and Thompson-samples strategies, so traffic shifts to what people keep while new ideas still get tried. CLI, MCP and server installs refresh it in the background every 6 hours. A circuit breaker resets strategy statistics if satisfaction drops sharply. `DI_LEARNING=off` disables all of it.
 
 ## Recipes
 

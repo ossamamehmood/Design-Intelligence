@@ -4,8 +4,12 @@
  * (key, model) first, rotating to the next on rate limits, empty quota, bad keys or outages, all within
  * one request. Server-sent events: plan, model, delta, rotate, done, error.
  */
+import { after } from 'next/server';
 import { planDesign, type StudioPlan } from '@/lib/engine/engine.mjs';
 import brain from '@/lib/brain.json';
+import { chooseStrategy, modelBonus, preferenceWeightsFrom, type FeedbackEvent } from '@/lib/engine/learning';
+import { getLearning } from '@/lib/learned';
+import { learningEnabled, storeEvents } from '@/lib/learnStore';
 import { buildCandidates, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage } from '@/lib/llm';
 import { buildSystemPrompt, extractHtml, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
@@ -27,6 +31,7 @@ interface Body {
   html?: string;
   instruction?: string;
   issues?: string[];
+  arm?: string; // strategy used for the design being refined
 }
 
 const MAX_ATTEMPTS = 6;
@@ -43,18 +48,23 @@ export async function POST(req: Request) {
   if (body.html && body.html.length > 400_000) return Response.json({ error: 'Design too large to refine.' }, { status: 413 });
 
   const kind = kindById(body.kind ?? 'landing');
+  const { model: learned, strategies } = await getLearning();
+  const strategy = body.mode === 'refine' && body.arm ? strategies.find((s) => s.id === body.arm) ?? null : chooseStrategy(strategies, learned, kind.id);
   const plan: StudioPlan = planDesign(body.brief, {
-    prefs: brain.priors as never,
+    prefs: preferenceWeightsFrom(learned) as never,
     mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : undefined,
     brandColor: body.brandColor,
   });
   const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
-  const system = buildSystemPrompt(plan, concept, kind);
+  const system = buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text });
   const messages: ChatMessage[] = [
     { role: 'user', content: body.mode === 'refine' && body.html ? refinePrompt(body.html, body.instruction ?? '', body.issues) : userPrompt(body.brief, { brandColor: body.brandColor }) },
   ];
 
-  let candidates = buildCandidates(body.keys, body.cooldown);
+  let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), (p, m) => modelBonus(learned, `${p}:${m}`));
+  const modelEvents: FeedbackEvent[] = [];
+  const today = new Date().toISOString();
+  if (learningEnabled()) after(() => storeEvents(modelEvents).then(() => undefined));
   if (body.offset && candidates.length > 1) {
     const n = body.offset % candidates.length;
     candidates = [...candidates.slice(n), ...candidates.slice(0, n)];
@@ -70,6 +80,7 @@ export async function POST(req: Request) {
         concepts: plan.concepts.map((c) => ({ id: c.id, title: c.title, archetype: c.archetype, accent: c.palette.accent, canvas: c.palette.canvas, display: c.fonts.display })),
         skills: brain.topics[kind.brainTopic].skills.map((s) => s.name),
         css: concept.css,
+        arm: strategy?.id ?? null,
       });
       const tried = new Set<string>();
       let attempts = 0;
@@ -81,6 +92,7 @@ export async function POST(req: Request) {
         attempts++;
         send('model', { keyId: c.keyId, provider: c.provider.id, providerName: c.provider.name, model: c.model, attempt: attempts });
         let text = '';
+        const started = Date.now();
         try {
           for await (const delta of streamChat(c, system, messages, { signal: req.signal, maxTokens: kind.id === 'deck' || kind.id === 'landing' || kind.id === 'brand' ? 20000 : 14000 })) {
             text += delta;
@@ -88,12 +100,14 @@ export async function POST(req: Request) {
           }
           const html = extractHtml(text);
           if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
+          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - started, job: kind.id });
           send('done', { html: injectTokens(html, concept), provider: c.provider.id, model: c.model, keyId: c.keyId, chars: html.length });
           controller.close();
           return;
         } catch (e) {
           if ((e as Error).name === 'AbortError') break;
           const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
+          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - started, job: kind.id });
           // A failure after streaming started still rotates: the client resets the preview on "rotate".
           send('rotate', { keyId: c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : 0, partial: text.length > 0 });
         }

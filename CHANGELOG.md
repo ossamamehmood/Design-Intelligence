@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Fully automatic learning
+- `src/learning/core.ts` (shared with DI Studio): implicit signals (picks with passed-over directions, exports, refines, model outcomes) alongside ratings; model reliability with latency; a Thompson-sampling bandit over prompt strategies; a satisfaction circuit breaker.
+- DI Studio: `/api/learn` stores anonymous events on the `di-learning` branch; generation reads the live learned model and strategies (10-minute cache), orders models by learned reliability, and records every model outcome server-side. Opt-out toggle in the studio.
+- `DI evolve` now runs every 2 hours and commits straight to `di-learning` (no PRs, `main` untouched). With `DI_EVOLVE_API_KEY` it evolves new strategies from the winners under strict guardrails and retires losers.
+- CLI, MCP and server refresh the learned model in the background every 6 hours; `di_record_feedback` sends ratings automatically when `DI_LEARN_ENDPOINT` is set. `DI_LEARNING=off` disables everything.
+
+### Skills: 559 bundled
+- 242 more vetted skills: Owl-Listener designer skills (UX laws, research, critique, systems), dembrandt UI/UX and HCI skills, ui-craft, genjutsu, Trystan-SA UX review and research, julianoczkowski designer skills, TypeUI, StyleSeed, design-extract, Swiss design, scroll-craft, gridgeist, structural grid, mono-colour, UI design brain, design-motion-principles, ux-audit and more. Eight flagged by the scanner were left out.
+
 ## 1.0.0
 
 ### DI Studio (`apps/studio`)

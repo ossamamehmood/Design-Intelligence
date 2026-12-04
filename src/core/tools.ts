@@ -3,7 +3,7 @@
  * MCP (stdio + Streamable HTTP), REST + OpenAPI, OpenAI/Anthropic/Gemini function calling,
  * the CLI (`di call`) and DI's own agent loop are all generated from this list.
  */
-import { TAGS, feedbackIssueUrl, sanitizeEvent } from '../learning/collective.js';
+import { TAGS, feedbackIssueUrl, sanitizeEvent, sendEvents } from '../learning/collective.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateInput, type JsonSchema } from './schema.js';
@@ -862,8 +862,14 @@ export const TOOLS: DITool[] = [
       })!;
       fs.mkdirSync(ctx.rt.config.privateDataDir, { recursive: true });
       fs.appendFileSync(path.join(ctx.rt.config.privateDataDir, 'feedback-outbox.jsonl'), JSON.stringify(event) + '\n');
-      const share_url = feedbackIssueUrl(event);
-      return { summary: `Recorded ${input.rating}/5 for ${input.task_id}; preferences updated. To help DI learn for everyone, the user can submit this anonymous rating: ${share_url}`, data: { weights: res.weights, event, share_url } };
+      const shared = await sendEvents([event]);
+      const share_url = shared ? undefined : feedbackIssueUrl(event);
+      return {
+        summary: shared
+          ? `Recorded ${input.rating}/5 for ${input.task_id}; preferences updated and the anonymous rating was sent to DI's learning loop.`
+          : `Recorded ${input.rating}/5 for ${input.task_id}; preferences updated. To help DI learn for everyone, the user can submit this anonymous rating: ${share_url}`,
+        data: { weights: res.weights, event, shared, share_url },
+      };
     },
   },
   {

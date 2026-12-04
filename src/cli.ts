@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { refreshLearnedModel } from './learning/collective.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig } from './config.js';
@@ -101,6 +102,7 @@ async function main() {
   }
 
   const rt = new DIRuntime();
+  void refreshLearnedModel(); // keep DI's community model fresh, in the background
   const caller = { transport: 'cli' as const, remote: false };
   // "Type one thing": `di do "<request>"`, or just `di "<request>"` — DI works out the job, skills and tool.
   const runRequest = async (runtime: DIRuntime, request: string) => {

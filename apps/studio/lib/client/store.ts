@@ -62,6 +62,7 @@ export interface PlanInfo {
   skills: string[];
   concept: { id: string; title: string; archetype: string; tagline: string; fonts: { display: string; body: string; url: string }; palette: Record<string, string>; mode: string; archetypeId: string; fontPairingId: string; accentHue: number };
   concepts: Array<{ id: string; title: string; archetype: string; accent: string; canvas: string; display: string }>;
+  arm?: string | null;
 }
 
 export const loadProjects = () => read<Project[]>(K.projects, []).sort((a, b) => b.updatedAt - a.updatedAt);
@@ -78,7 +79,8 @@ export const deleteProject = (id: string) => write(K.projects, loadProjects().fi
 export interface Settings {
   shareFeedback: boolean;
 }
-export const loadSettings = () => read<Settings>(K.settings, { shareFeedback: false });
+/** shareFeedback = anonymous learning, on by default (no brief text, names or keys are ever sent). */
+export const loadSettings = () => read<Settings>(K.settings, { shareFeedback: true });
 export const saveSettings = (s: Settings) => write(K.settings, s);
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);

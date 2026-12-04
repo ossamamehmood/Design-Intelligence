@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/ohmiler/gridgeist/tree/1c4aa9415aae3646c87947afee9009b294eed88c/skills/gridgeist",
+  "repo": "https://github.com/ohmiler/gridgeist",
+  "branch": "main",
+  "commit": "1c4aa9415aae3646c87947afee9009b294eed88c",
+  "path": "skills/gridgeist",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.834Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/design-language.md",
+    "references/review-checklist.md",
+    "references/system-contract.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 3,
+      "kb": 44,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}
