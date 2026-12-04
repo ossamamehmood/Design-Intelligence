@@ -16,6 +16,7 @@ export interface GenerateRequest {
   instruction?: string;
   issues?: string[];
   arm?: string;
+  useFree?: boolean;
 }
 
 export interface StreamHandlers {

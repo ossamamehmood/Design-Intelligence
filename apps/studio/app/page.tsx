@@ -76,7 +76,7 @@ export default function Home() {
                 </Link>
                 <a href="#build" className="btn btn-ghost">Install the skills</a>
               </div>
-              <p className="hero-note mono" data-reveal style={{ ['--i' as string]: 4 }}>Bring a free Gemini, Groq or OpenRouter key. Your keys stay in your browser.</p>
+              <p className="hero-note mono" data-reveal style={{ ['--i' as string]: 4 }}>Free to use. No key, no account. Add your own AI key any time for premium models.</p>
             </div>
             <div className="hero-demo" data-reveal style={{ ['--i' as string]: 2 }}>
               <HeroDemo />
@@ -148,16 +148,16 @@ export default function Home() {
         <section id="models" className="models">
           <div className="wrap models-in">
             <div data-reveal>
-              <p className="eyebrow">Any key, every model</p>
+              <p className="eyebrow">Free models built in</p>
               <h2>
-                Paste a key. DI finds the <span className="serif">best</span> model on it.
+                Free by default. <span className="serif">Better</span> with your key.
               </h2>
               <p className="sub">
-                Keys are recognised on paste, verified, and their models ranked for design work. Add several and DI writes with the strongest, then rotates to the next the moment one hits a rate limit or runs out of credit.
+                DI works free out of the box: a built-in pool of free models from Gemini, Groq, Cerebras, OpenRouter, NVIDIA and more, ranked for design and rotated automatically. Paste your own keys for priority and premium models; DI recognises them, ranks their models, and keeps the free pool as backup.
               </p>
               <ul className="checks">
                 <li>Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral</li>
-                <li>Free tiers on Gemini, Groq, Cerebras, OpenRouter, GitHub Models, NVIDIA</li>
+                <li>Built-in free pool: no key, no account, rotates across free models</li>
                 <li>Local models through Ollama or LM Studio</li>
                 <li>Keys live in your browser and are never stored on a server</li>
               </ul>

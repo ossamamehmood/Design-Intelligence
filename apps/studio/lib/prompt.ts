@@ -126,3 +126,17 @@ export function extractHtml(text: string): string {
   if (end > 0) t = t.slice(0, end + 7);
   return t.trim();
 }
+
+/** Joins a continuation onto a cut-off reply: strips fences, drops any overlap the model repeated, and keeps a
+ *  restarted document only if the model started over from <!DOCTYPE>. */
+export function stitch(prev: string, cont: string): string {
+  let c = cont.replace(/^\s*```(?:html)?\s*/i, '');
+  if (/^\s*<!doctype html/i.test(c)) return c;
+  for (let k = Math.min(800, c.length, prev.length); k >= 12; k--) {
+    if (prev.endsWith(c.slice(0, k))) {
+      c = c.slice(k);
+      break;
+    }
+  }
+  return prev + c;
+}

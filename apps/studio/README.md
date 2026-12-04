@@ -39,4 +39,19 @@ npm run brain
    - `DI_LEARN_SALT` (recommended): any random string; it makes the anonymous per-source ids unguessable.
    - `NEXT_PUBLIC_SITE_URL` (optional): your domain, for Open Graph links.
 
-Users bring their own AI keys, so no model keys are needed on the server. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
+**Free model pool (recommended).** So visitors can design with no key at all, add the free-tier keys you own as environment variables. DI discovers each provider's free models, ranks them, and rotates across all of them (and across several keys per provider, comma-separated) whenever one is rate limited, out of quota or down. Long designs on short-output free models are finished automatically with continuation calls. Visitors' own keys always go first; the pool backs them up.
+
+| Variable | Free key from | Notes |
+|---|---|---|
+| `GEMINI_API_KEY` | aistudio.google.com/apikey | Best free quality; Flash and Pro models |
+| `GROQ_API_KEY` | console.groq.com/keys | Very fast; Kimi K2, GPT-OSS 120B, Llama |
+| `CEREBRAS_API_KEY` | cloud.cerebras.ai | Very fast; Qwen3 Coder, GPT-OSS |
+| `OPENROUTER_API_KEY` | openrouter.ai/keys | Only `:free` models are used |
+| `NVIDIA_API_KEY` | build.nvidia.com | Kimi K2, Qwen3 Coder, DeepSeek |
+| `GITHUB_MODELS_TOKEN` | github.com/settings/tokens (Models: read) | GPT-4.1 and others, short outputs |
+| `MISTRAL_API_KEY`, `SAMBANOVA_API_KEY`, `HF_TOKEN`, `POLLINATIONS_API_KEY` | each provider's console | Extra capacity |
+| `DI_FREE_CUSTOM` | your own server | `https://host/v1|key|model-a,model-b; ...` (Ollama, vLLM) |
+| `DI_FREE_DAILY_LIMIT` | | Designs per visitor per day on the pool (default 40) |
+| `DI_FREE_KEYLESS=off` | | Disables the keyless last-resort provider |
+
+Check the pool any time: `/api/free` lists providers and models (never keys), `/api/free?probe=1` pings every key, and `/api/free?probe=design` runs a real design through the pool and reports which model delivered. Respect each provider's terms for free tiers. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.

@@ -68,7 +68,7 @@ function openaiHeaders(c: Candidate): Record<string, string> {
 
 /** Streams text deltas. Throws ProviderError before the first token so the router can fall through cleanly. */
 export async function* streamChat(c: Candidate, system: string, messages: ChatMessage[], opts: { maxTokens?: number; temperature?: number; signal?: AbortSignal } = {}): AsyncGenerator<string> {
-  const maxTokens = opts.maxTokens ?? 16000;
+  const maxTokens = Math.min(opts.maxTokens ?? 16000, c.provider.maxOut ?? 64000);
   const temperature = opts.temperature ?? 0.8;
   const base = c.baseUrl.replace(/\/$/, '');
   let res: Response;
@@ -99,7 +99,7 @@ export async function* streamChat(c: Candidate, system: string, messages: ChatMe
         body.max_tokens = maxTokens;
         body.temperature = temperature;
       }
-      res = await fetch(`${base}/chat/completions`, { method: 'POST', signal: opts.signal, headers: openaiHeaders(c), body: JSON.stringify(body) });
+      res = await fetch(c.provider.chatUrl ?? `${base}/chat/completions`, { method: 'POST', signal: opts.signal, headers: openaiHeaders(c), body: JSON.stringify(body) });
     }
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
@@ -130,6 +130,7 @@ export async function listModels(p: Provider, key: string, baseUrl?: string, sig
   if (p.wire === 'anthropic') res = await fetch(`${base}/models?limit=100`, { signal, headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' } });
   else if (p.wire === 'gemini') res = await fetch(`${base}/models?pageSize=200`, { signal, headers: { 'x-goog-api-key': key } });
   else if (p.id === 'github') res = await fetch('https://models.github.ai/catalog/models', { signal, headers: { authorization: `Bearer ${key}`, accept: 'application/vnd.github+json' } });
+  else if (p.keyless) return p.defaults;
   else res = await fetch(`${base}/models`, { signal, headers: key ? { authorization: `Bearer ${key}` } : {} });
   if (!res.ok) await fail(res);
   const j: any = await res.json();

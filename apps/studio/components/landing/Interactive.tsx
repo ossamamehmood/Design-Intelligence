@@ -120,9 +120,9 @@ export function CompareSlider() {
 }
 
 const KEYS = [
-  { name: 'Claude Opus', provider: 'Anthropic' },
-  { name: 'Gemini Pro', provider: 'Google · free tier' },
-  { name: 'Kimi K2', provider: 'Groq · free tier' },
+  { name: 'Gemini Pro', provider: 'DI free pool' },
+  { name: 'Kimi K2', provider: 'DI free pool · Groq' },
+  { name: 'Qwen3 Coder', provider: 'DI free pool · Cerebras' },
 ];
 
 export function KeyRotation() {

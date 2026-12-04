@@ -9,10 +9,11 @@ import { planDesign, type StudioPlan } from '@/lib/engine/engine.mjs';
 import brain from '@/lib/brain.json';
 import { chooseStrategy, modelBonus, preferenceWeightsFrom, type FeedbackEvent } from '@/lib/engine/learning';
 import { getLearning } from '@/lib/learned';
-import { learningEnabled, storeEvents } from '@/lib/learnStore';
+import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
+import { allowFree, coolHouse, houseCandidates } from '@/lib/freePool';
 import { buildCandidates, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage } from '@/lib/llm';
-import { buildSystemPrompt, extractHtml, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
+import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -32,9 +33,13 @@ interface Body {
   instruction?: string;
   issues?: string[];
   arm?: string; // strategy used for the design being refined
+  useFree?: boolean; // DI's built-in free model pool (default on)
 }
 
-const MAX_ATTEMPTS = 6;
+const MAX_ATTEMPTS = 10;
+const MAX_CONTINUATIONS = 3;
+
+
 
 export async function POST(req: Request) {
   let body: Body;
@@ -44,7 +49,11 @@ export async function POST(req: Request) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
   }
   if (!body.brief || typeof body.brief !== 'string' || body.brief.length > 8000) return Response.json({ error: 'A brief of up to 8000 characters is required.' }, { status: 400 });
-  if (!Array.isArray(body.keys) || !body.keys.some((k) => k.key || k.provider === 'custom')) return Response.json({ error: 'Add at least one AI key in Settings.' }, { status: 400 });
+  if (!Array.isArray(body.keys)) body.keys = [];
+  const hasOwnKeys = body.keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
+  const useFree = body.useFree !== false;
+  if (!hasOwnKeys && !useFree) return Response.json({ error: 'Add an AI key in Settings, or turn on DI free models.' }, { status: 400 });
+  if (!hasOwnKeys && !allowFree(sourceId(req))) return Response.json({ error: "You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going." }, { status: 429 });
   if (body.html && body.html.length > 400_000) return Response.json({ error: 'Design too large to refine.' }, { status: 413 });
 
   const kind = kindById(body.kind ?? 'landing');
@@ -61,13 +70,23 @@ export async function POST(req: Request) {
     { role: 'user', content: body.mode === 'refine' && body.html ? refinePrompt(body.html, body.instruction ?? '', body.issues) : userPrompt(body.brief, { brandColor: body.brandColor }) },
   ];
 
-  let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), (p, m) => modelBonus(learned, `${p}:${m}`));
+  const bonus = (p: string, m: string) => modelBonus(learned, `${p}:${m}`);
+  let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), bonus);
   const modelEvents: FeedbackEvent[] = [];
   const today = new Date().toISOString();
   if (learningEnabled()) after(() => storeEvents(modelEvents).then(() => undefined));
   if (body.offset && candidates.length > 1) {
     const n = body.offset % candidates.length;
     candidates = [...candidates.slice(n), ...candidates.slice(0, n)];
+  }
+  // The visitor's own keys go first; DI's free pool backs them up (or carries the whole design when they have none).
+  if (useFree) {
+    let house = await houseCandidates(bonus);
+    if (body.offset && house.length > 1) {
+      const n = body.offset % Math.min(house.length, 4);
+      house = [...house.slice(n), ...house.slice(0, n)];
+    }
+    candidates = [...candidates, ...house];
   }
 
   const enc = new TextEncoder();
@@ -88,31 +107,56 @@ export async function POST(req: Request) {
         if (attempts >= MAX_ATTEMPTS || req.signal.aborted) break;
         const sig = `${c.keyId}:${c.model}`;
         if (tried.has(sig)) continue;
+        // Skip models whose prompt budget is too small for this request (e.g. refining a long design).
+        if (c.provider.maxPrompt && system.length + messages.reduce((n, m) => n + m.content.length, 0) > c.provider.maxPrompt) continue;
         tried.add(sig);
         attempts++;
-        send('model', { keyId: c.keyId, provider: c.provider.id, providerName: c.provider.name, model: c.model, attempt: attempts });
+        const house = c.keyId.startsWith('house:');
+        send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: attempts, free: house });
         let text = '';
         const started = Date.now();
         try {
-          for await (const delta of streamChat(c, system, messages, { signal: req.signal, maxTokens: kind.id === 'deck' || kind.id === 'landing' || kind.id === 'brand' ? 20000 : 14000 })) {
-            text += delta;
-            send('delta', { t: delta });
+          let maxTokens = kind.id === 'deck' || kind.id === 'landing' || kind.id === 'brand' ? 20000 : 14000;
+          const run = async (msgs: ChatMessage[]) => {
+            for await (const delta of streamChat(c, system, msgs, { signal: req.signal, maxTokens })) {
+              text += delta;
+              send('delta', { t: delta });
+            }
+          };
+          try {
+            await run(messages);
+          } catch (e) {
+            // Output limit too high for this model: retry once with a smaller budget (continuations finish the rest).
+            if (!(e instanceof ProviderError && e.kind === 'context') || text) throw e;
+            maxTokens = 4000;
+            await run(messages);
+          }
+          // Free tiers often cap output length: ask the same model to continue exactly where it stopped.
+          for (let k = 0; k < MAX_CONTINUATIONS && text.length > 300 && !/<\/html>\s*(```)?\s*$/i.test(text.trim()); k++) {
+            const before = text.length;
+            // Send only the tail of what was written so far: works within small prompt budgets and saves tokens.
+            const tail = text.slice(-3500);
+            await run([{ role: 'user', content: `${messages[0].content.slice(0, 1500)}\n\nYou were writing the complete HTML document for this and your output was cut off. These are the last characters you wrote:\n\n${tail}\n\nContinue EXACTLY from the next character. Output only the remaining HTML, with no repetition, no markdown fences and no commentary, until </html>.` }]);
+            text = stitch(text.slice(0, before), text.slice(before));
+            if (text.length - before < 50) break;
           }
           const html = extractHtml(text);
           if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - started, job: kind.id });
-          send('done', { html: injectTokens(html, concept), provider: c.provider.id, model: c.model, keyId: c.keyId, chars: html.length });
+          send('done', { html: injectTokens(html, concept), provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house });
           controller.close();
           return;
         } catch (e) {
           if ((e as Error).name === 'AbortError') break;
           const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - started, job: kind.id });
+          const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
+          if (house) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // A failure after streaming started still rotates: the client resets the preview on "rotate".
-          send('rotate', { keyId: c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : 0, partial: text.length > 0 });
+          send('rotate', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: house ? 0 : cooldownMs, partial: text.length > 0, free: house });
         }
       }
-      send('error', { message: tried.size ? `All ${tried.size} model${tried.size > 1 ? 's' : ''} failed. Check your keys, add another provider, or try again in a minute.` : 'No usable key. Add one in Settings.' });
+      send('error', { message: tried.size ? `All ${tried.size} model${tried.size > 1 ? 's' : ''} failed. The free models may be busy: try again in a minute, or add your own key for priority.` : 'No model is available right now. Add a key in Settings.' });
       controller.close();
     },
   });

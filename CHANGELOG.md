@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+### DI Studio works free with no key
+- Built-in free model pool (`apps/studio/lib/freePool.ts`): the owner's free-tier keys from env (Gemini, Groq, Cerebras, OpenRouter `:free`, NVIDIA, GitHub Models, Mistral, SambaNova, Hugging Face, Pollinations, custom endpoints; several keys per provider), live discovery of free models, ranking by design quality and learned reliability, rotation across models, providers and keys with per-model and per-key cooldowns, a keyless last resort, and a per-visitor daily allowance.
+- Visitors' own keys go first; the pool backs them up. Opt out in the keys dialog.
+- Continuation calls finish long designs on free models with short output limits; automatic retry with a smaller budget on output-limit errors.
+- `/api/free` status, `?probe=1` key health, `?probe=design` end-to-end design test.
+
 ## 1.1.0
 
 ### Fully automatic learning

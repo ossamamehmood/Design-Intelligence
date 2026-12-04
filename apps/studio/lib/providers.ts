@@ -18,28 +18,38 @@ export interface Provider {
   free?: string;
   defaults: string[];
   keyUrl: string;
+  /** Safe max output tokens on this provider's free tier; longer designs are finished with continuation calls. */
+  maxOut?: number;
+  /** Full chat URL when it isn't `${baseUrl}/chat/completions`. */
+  chatUrl?: string;
+  /** Works with no key at all. */
+  keyless?: boolean;
+  /** Hard limit on total prompt characters (system + messages), when the provider has one. */
+  maxPrompt?: number;
 }
 
 export const PROVIDERS: Provider[] = [
   { id: 'anthropic', name: 'Anthropic Claude', wire: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', prefixes: ['sk-ant-'], tier: 10, defaults: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'], keyUrl: 'https://console.anthropic.com/settings/keys' },
   { id: 'openai', name: 'OpenAI', wire: 'openai', baseUrl: 'https://api.openai.com/v1', prefixes: ['sk-proj-', 'sk-svcacct-', 'sk-admin-'], tier: 9, defaults: ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1'], keyUrl: 'https://platform.openai.com/api-keys' },
-  { id: 'gemini', name: 'Google Gemini', wire: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', prefixes: ['AIza'], tier: 9, free: 'Free tier with daily limits', defaults: ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash'], keyUrl: 'https://aistudio.google.com/apikey' },
+  { id: 'gemini', name: 'Google Gemini', wire: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', prefixes: ['AIza'], tier: 9, free: 'Free tier with daily limits', defaults: ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash'], maxOut: 32000, keyUrl: 'https://aistudio.google.com/apikey' },
   { id: 'xai', name: 'xAI Grok', wire: 'openai', baseUrl: 'https://api.x.ai/v1', prefixes: ['xai-'], tier: 8, defaults: ['grok-4', 'grok-3'], keyUrl: 'https://console.x.ai' },
-  { id: 'openrouter', name: 'OpenRouter (300+ models)', wire: 'openai', baseUrl: 'https://openrouter.ai/api/v1', prefixes: ['sk-or-'], tier: 8, free: 'Free models with :free suffix', defaults: ['anthropic/claude-sonnet-4.5', 'openai/gpt-5', 'google/gemini-2.5-pro', 'deepseek/deepseek-chat-v3.1:free'], keyUrl: 'https://openrouter.ai/keys' },
+  { id: 'openrouter', name: 'OpenRouter (300+ models)', wire: 'openai', baseUrl: 'https://openrouter.ai/api/v1', prefixes: ['sk-or-'], tier: 8, free: 'Free models with :free suffix', defaults: ['anthropic/claude-sonnet-4.5', 'openai/gpt-5', 'google/gemini-2.5-pro', 'deepseek/deepseek-chat-v3.1:free'], maxOut: 16000, keyUrl: 'https://openrouter.ai/keys' },
   { id: 'deepseek', name: 'DeepSeek', wire: 'openai', baseUrl: 'https://api.deepseek.com/v1', tier: 7, defaults: ['deepseek-chat', 'deepseek-reasoner'], keyUrl: 'https://platform.deepseek.com/api_keys' },
-  { id: 'mistral', name: 'Mistral', wire: 'openai', baseUrl: 'https://api.mistral.ai/v1', tier: 6, free: 'Free experiment tier', defaults: ['mistral-large-latest', 'mistral-medium-latest', 'codestral-latest'], keyUrl: 'https://console.mistral.ai/api-keys' },
-  { id: 'groq', name: 'Groq', wire: 'openai', baseUrl: 'https://api.groq.com/openai/v1', prefixes: ['gsk_'], tier: 6, free: 'Generous free tier', defaults: ['moonshotai/kimi-k2-instruct-0905', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'], keyUrl: 'https://console.groq.com/keys' },
-  { id: 'cerebras', name: 'Cerebras', wire: 'openai', baseUrl: 'https://api.cerebras.ai/v1', prefixes: ['csk-'], tier: 6, free: 'Free tier', defaults: ['qwen-3-coder-480b', 'gpt-oss-120b', 'llama-3.3-70b'], keyUrl: 'https://cloud.cerebras.ai' },
-  { id: 'together', name: 'Together AI', wire: 'openai', baseUrl: 'https://api.together.xyz/v1', prefixes: ['tgp_'], tier: 6, defaults: ['Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8', 'moonshotai/Kimi-K2-Instruct-0905', 'deepseek-ai/DeepSeek-V3.1'], keyUrl: 'https://api.together.ai/settings/api-keys' },
-  { id: 'fireworks', name: 'Fireworks', wire: 'openai', baseUrl: 'https://api.fireworks.ai/inference/v1', prefixes: ['fw_'], tier: 6, defaults: ['accounts/fireworks/models/kimi-k2-instruct-0905', 'accounts/fireworks/models/deepseek-v3p1', 'accounts/fireworks/models/qwen3-coder-480b-a35b-instruct'], keyUrl: 'https://fireworks.ai/account/api-keys' },
+  { id: 'mistral', name: 'Mistral', wire: 'openai', baseUrl: 'https://api.mistral.ai/v1', tier: 6, free: 'Free experiment tier', defaults: ['mistral-large-latest', 'mistral-medium-latest', 'codestral-latest'], maxOut: 16000, keyUrl: 'https://console.mistral.ai/api-keys' },
+  { id: 'groq', name: 'Groq', wire: 'openai', baseUrl: 'https://api.groq.com/openai/v1', prefixes: ['gsk_'], tier: 6, free: 'Generous free tier', defaults: ['moonshotai/kimi-k2-instruct-0905', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'], maxOut: 16000, keyUrl: 'https://console.groq.com/keys' },
+  { id: 'cerebras', name: 'Cerebras', wire: 'openai', baseUrl: 'https://api.cerebras.ai/v1', prefixes: ['csk-'], tier: 6, free: 'Free tier', defaults: ['qwen-3-coder-480b', 'gpt-oss-120b', 'llama-3.3-70b'], maxOut: 8000, keyUrl: 'https://cloud.cerebras.ai' },
+  { id: 'together', name: 'Together AI', wire: 'openai', baseUrl: 'https://api.together.xyz/v1', prefixes: ['tgp_'], tier: 6, defaults: ['Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8', 'moonshotai/Kimi-K2-Instruct-0905', 'deepseek-ai/DeepSeek-V3.1'], maxOut: 16000, keyUrl: 'https://api.together.ai/settings/api-keys' },
+  { id: 'fireworks', name: 'Fireworks', wire: 'openai', baseUrl: 'https://api.fireworks.ai/inference/v1', prefixes: ['fw_'], tier: 6, defaults: ['accounts/fireworks/models/kimi-k2-instruct-0905', 'accounts/fireworks/models/deepseek-v3p1', 'accounts/fireworks/models/qwen3-coder-480b-a35b-instruct'], maxOut: 16000, keyUrl: 'https://fireworks.ai/account/api-keys' },
   { id: 'moonshot', name: 'Moonshot Kimi', wire: 'openai', baseUrl: 'https://api.moonshot.ai/v1', tier: 7, defaults: ['kimi-k2-0905-preview', 'kimi-k2-turbo-preview'], keyUrl: 'https://platform.moonshot.ai/console/api-keys' },
   { id: 'zhipu', name: 'Z.ai GLM', wire: 'openai', baseUrl: 'https://api.z.ai/api/paas/v4', tier: 7, defaults: ['glm-4.6', 'glm-4.5'], keyUrl: 'https://z.ai/manage-apikey/apikey-list' },
   { id: 'qwen', name: 'Alibaba Qwen', wire: 'openai', baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', tier: 7, defaults: ['qwen3-max', 'qwen3-coder-plus', 'qwen-plus'], keyUrl: 'https://modelstudio.console.alibabacloud.com' },
-  { id: 'github', name: 'GitHub Models', wire: 'openai', baseUrl: 'https://models.github.ai/inference', prefixes: ['github_pat_', 'ghp_'], tier: 6, free: 'Free with a GitHub account', defaults: ['openai/gpt-4.1', 'openai/gpt-5', 'deepseek/DeepSeek-V3-0324'], keyUrl: 'https://github.com/settings/personal-access-tokens' },
-  { id: 'huggingface', name: 'Hugging Face', wire: 'openai', baseUrl: 'https://router.huggingface.co/v1', prefixes: ['hf_'], tier: 5, free: 'Monthly free credits', defaults: ['moonshotai/Kimi-K2-Instruct-0905', 'Qwen/Qwen3-Coder-480B-A35B-Instruct', 'deepseek-ai/DeepSeek-V3.1'], keyUrl: 'https://huggingface.co/settings/tokens' },
-  { id: 'nvidia', name: 'NVIDIA NIM', wire: 'openai', baseUrl: 'https://integrate.api.nvidia.com/v1', prefixes: ['nvapi-'], tier: 5, free: 'Free developer credits', defaults: ['moonshotai/kimi-k2-instruct-0905', 'qwen/qwen3-coder-480b-a35b-instruct', 'deepseek-ai/deepseek-v3.1'], keyUrl: 'https://build.nvidia.com' },
-  { id: 'sambanova', name: 'SambaNova', wire: 'openai', baseUrl: 'https://api.sambanova.ai/v1', tier: 5, free: 'Free tier', defaults: ['DeepSeek-V3.1', 'Meta-Llama-3.3-70B-Instruct'], keyUrl: 'https://cloud.sambanova.ai/apis' },
+  { id: 'github', name: 'GitHub Models', wire: 'openai', baseUrl: 'https://models.github.ai/inference', prefixes: ['github_pat_', 'ghp_'], tier: 6, free: 'Free with a GitHub account', defaults: ['openai/gpt-4.1', 'openai/gpt-5', 'deepseek/DeepSeek-V3-0324'], maxOut: 4000, keyUrl: 'https://github.com/settings/personal-access-tokens' },
+  { id: 'huggingface', name: 'Hugging Face', wire: 'openai', baseUrl: 'https://router.huggingface.co/v1', prefixes: ['hf_'], tier: 5, free: 'Monthly free credits', defaults: ['moonshotai/Kimi-K2-Instruct-0905', 'Qwen/Qwen3-Coder-480B-A35B-Instruct', 'deepseek-ai/DeepSeek-V3.1'], maxOut: 8000, keyUrl: 'https://huggingface.co/settings/tokens' },
+  { id: 'nvidia', name: 'NVIDIA NIM', wire: 'openai', baseUrl: 'https://integrate.api.nvidia.com/v1', prefixes: ['nvapi-'], tier: 5, free: 'Free developer credits', defaults: ['moonshotai/kimi-k2-instruct-0905', 'qwen/qwen3-coder-480b-a35b-instruct', 'deepseek-ai/deepseek-v3.1'], maxOut: 16000, keyUrl: 'https://build.nvidia.com' },
+  { id: 'sambanova', name: 'SambaNova', wire: 'openai', baseUrl: 'https://api.sambanova.ai/v1', tier: 5, free: 'Free tier', defaults: ['DeepSeek-V3.1', 'Meta-Llama-3.3-70B-Instruct'], maxOut: 8000, keyUrl: 'https://cloud.sambanova.ai/apis' },
   { id: 'perplexity', name: 'Perplexity', wire: 'openai', baseUrl: 'https://api.perplexity.ai', prefixes: ['pplx-'], tier: 4, defaults: ['sonar-pro', 'sonar'], keyUrl: 'https://www.perplexity.ai/settings/api' },
+  { id: 'pollinations', name: 'Pollinations', wire: 'openai', baseUrl: 'https://gen.pollinations.ai/v1', prefixes: ['sk_', 'pk_'], tier: 5, free: 'Free key with generous limits', defaults: ['openai-large', 'deepseek', 'openai'], maxOut: 16000, keyUrl: 'https://enter.pollinations.ai' },
+  { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', tier: 2, free: 'No key, slow (about 1 request per 15 s)', defaults: ['openai'], maxOut: 8000, maxPrompt: 15500, keyless: true, keyUrl: '' },
   { id: 'custom', name: 'Custom / local (OpenAI-compatible)', wire: 'openai', baseUrl: '', tier: 5, free: 'Ollama, LM Studio, vLLM, any gateway', defaults: [], keyUrl: '' },
 ];
 
@@ -55,7 +65,7 @@ export function candidatesForKey(key: string): Provider[] {
   if (/^[a-f0-9]{32}\.[A-Za-z0-9]{16}$/.test(k)) return [providerById('zhipu')!];
   if (/^[A-Za-z0-9]{32}$/.test(k)) return ['mistral', 'sambanova'].map((id) => providerById(id)!);
   if (/^[a-f0-9]{64}$/.test(k)) return ['together', 'sambanova'].map((id) => providerById(id)!);
-  return PROVIDERS.filter((p) => p.id !== 'custom');
+  return PROVIDERS.filter((p) => p.id !== 'custom' && !p.keyless);
 }
 
 const BAD = /(embed|embedding|tts|whisper|transcri|audio|speech|realtime|moderation|image|dall-?e|imagen|veo|sora|vision-only|rerank|guard|search-preview|computer-use|-instruct-v0|davinci|babbage|ada-|lite|nano|tiny|(?<!\d)(1|3|7|8)b\b|small|\bmini\b|-mini|edge|ocr|distill)/i;
