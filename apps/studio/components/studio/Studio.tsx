@@ -1,0 +1,741 @@
+'use client';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Logo } from '@/components/Logo';
+import KeysDialog from './KeysDialog';
+import Preview, { type AuditResult, type PreviewHandle } from './Preview';
+import type { KeyConfig } from '@/lib/providers';
+import { generate } from '@/lib/client/stream';
+import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
+import { dataUrlToBlob, download, htmlToReact, layersToFigmaJson, layersToSvg, slug, tokensFrom } from '@/lib/client/export';
+import { TAGS, feedbackIssueUrl } from '@/lib/client/feedback';
+
+interface KindInfo { id: string; label: string; width: number; height: number | null; responsive: boolean }
+interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
+
+type Status = 'idle' | 'streaming' | 'done' | 'error';
+interface Variant { concept: number; status: Status; html: string; code: string; plan?: PlanInfo; model?: string; error?: string }
+
+const DEVICES = [
+  { id: 'desktop', label: 'Desktop', w: 1440 },
+  { id: 'tablet', label: 'Tablet', w: 820 },
+  { id: 'mobile', label: 'Phone', w: 390 },
+] as const;
+
+const QUICK = ['Make it bolder and more editorial', 'More whitespace, calmer', 'Switch to dark mode', 'Add a signature scroll animation', 'Tighten the copy, more specific', 'Add social proof and pricing'];
+
+const EXAMPLES: Record<string, string> = {
+  landing: 'Landing page for Tidewell, a sleep coach app for night-shift nurses. Calm, editorial, deep blue. Headline: Sleep on your schedule, not the sun’s.',
+  app: 'Project workspace screen for Atlas, a construction site management app. Task board with crews, weather risk and permits.',
+  dashboard: 'Analytics dashboard for Cargo North, a freight company. On-time rate, cost per mile, delayed shipments table. Teal accent.',
+  mobile: 'Onboarding flow for Sprout, a plant care app that diagnoses leaves from photos. Friendly, fresh green.',
+  poster: 'Poster for FOLD 26, an indie paper and print festival in Lahore, 14 to 16 March at Alhamra. Loud, playful, vermilion.',
+  social: 'Instagram post announcing Ledgerly’s new auto-matching feature: 94% of transactions reconciled automatically.',
+  carousel: '5 tips carousel from Brewlab coffee roasters: how to dial in espresso at home. Warm, crafted, earthy.',
+  story: 'Instagram story for Pulse Run Club’s sunrise 10K on Saturday 6:00 at Lake View Park.',
+  deck: 'Seed pitch deck for Ledgerly, bookkeeping that closes your books by Friday for one-person studios. $1.5M raise.',
+  brand: 'Brand identity for Kiln & Co, a ceramics studio and café in Karachi. Earthy, crafted, warm terracotta.',
+  logo: 'Logo concepts for Northwind, a freight analytics company. Precise, trustworthy, modern.',
+  email: 'Launch email for Tidewell’s new Shift Planner feature. Calm, clear, one CTA.',
+  system: 'Design system for Atlas, a construction management SaaS. Practical, high-contrast, safety orange accent.',
+  motion: 'Motion piece revealing the Ledgerly logo and the line “Your books, closed by Friday.” Crisp, confident.',
+};
+
+export default function Studio({ kinds, providers }: { kinds: KindInfo[]; providers: ProviderInfo[] }) {
+  const params = useSearchParams();
+  const [keys, setKeys] = useState<KeyConfig[]>([]);
+  const [keysOpen, setKeysOpen] = useState(false);
+  const [brief, setBrief] = useState('');
+  const [kind, setKind] = useState(params.get('kind') ?? 'landing');
+  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>('auto');
+  const [useColor, setUseColor] = useState(false);
+  const [color, setColor] = useState('#ff5a1f');
+  const [explore, setExplore] = useState(true);
+  const [project, setProject] = useState<Project | null>(null);
+  const [vIndex, setVIndex] = useState(-1);
+  const [variants, setVariants] = useState<Variant[]>([]);
+  const [status, setStatus] = useState<Status>('idle');
+  const [code, setCode] = useState('');
+  const [plan, setPlan] = useState<PlanInfo | null>(null);
+  const [modelLine, setModelLine] = useState('');
+  const [log, setLog] = useState<string[]>([]);
+  const [view, setView] = useState<'preview' | 'code'>('preview');
+  const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
+  const [audit, setAudit] = useState<AuditResult | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [instruction, setInstruction] = useState('');
+  const [exportOpen, setExportOpen] = useState(false);
+  const [busyExport, setBusyExport] = useState('');
+  const [toast, setToast] = useState('');
+  const [rating, setRating] = useState(0);
+  const [tags, setTags] = useState<string[]>([]);
+  const [share, setShare] = useState(false);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [panel, setPanel] = useState<'brief' | 'history'>('brief');
+  const abort = useRef<AbortController | null>(null);
+  const pv = useRef<PreviewHandle>(null);
+  const codeRef = useRef<HTMLPreElement>(null);
+
+  useEffect(() => {
+    const k = loadKeys();
+    setKeys(k);
+    setProjects(loadProjects());
+    setShare(loadSettings().shareFeedback);
+    if (!k.length) setKeysOpen(true);
+  }, []);
+
+  const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
+  const version: Version | undefined = project && vIndex >= 0 ? project.versions[vIndex] : undefined;
+  const html = version?.html ?? '';
+  const say = useCallback((t: string) => {
+    setToast(t);
+    setTimeout(() => setToast((x) => (x === t ? '' : x)), 2600);
+  }, []);
+  const updateKeys = (k: KeyConfig[]) => {
+    setKeys(k);
+    saveKeys(k);
+  };
+
+  useEffect(() => {
+    if (codeRef.current && status === 'streaming') codeRef.current.scrollTop = codeRef.current.scrollHeight;
+  }, [code, status]);
+
+  const commitVersion = useCallback((p: Project, v: Version) => {
+    const next = { ...p, versions: [...p.versions, v] };
+    setProject(next);
+    setVIndex(next.versions.length - 1);
+    saveProject(next);
+    setProjects(loadProjects());
+    setAudit(null);
+    setRating(0);
+    setTags([]);
+    return next;
+  }, []);
+
+  const run = async () => {
+    if (!brief.trim()) return say('Describe what you want to design first.');
+    if (!keys.some((k) => !k.disabled)) return setKeysOpen(true);
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    const base: Project = { id: uid(), title: brief.trim().split(/[.,\n]/)[0].slice(0, 60), brief: brief.trim(), kind, concept: 0, brandColor: useColor ? color : undefined, theme, versions: [], updatedAt: Date.now() };
+    setProject(base);
+    setVIndex(-1);
+    setAudit(null);
+    setLog([]);
+    setCode('');
+    setPlan(null);
+    setStatus('streaming');
+    setView('preview');
+    const count = explore ? 3 : 1;
+    setVariants(Array.from({ length: count }, (_, i) => ({ concept: i, status: 'streaming', html: '', code: '' })));
+    const plans: Array<PlanInfo | undefined> = [];
+    let firstDone = false;
+    await Promise.all(
+      Array.from({ length: count }, (_, i) =>
+        generate(
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i },
+          {
+            plan: (p) => {
+              plans[i] = p;
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, plan: p } : v)));
+              if (i === 0) setPlan(p);
+            },
+            model: (m) => {
+              if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);
+              setLog((l) => [...l, `Direction ${'ABC'[i]}: ${m.providerName} · ${m.model}`].slice(-8));
+            },
+            delta: (t) => {
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: v.code + t } : v)));
+              if (i === 0) setCode((c) => c + t);
+            },
+            rotate: (r) => {
+              coolDown(r.keyId, r.cooldownMs);
+              setLog((l) => [...l, `${r.provider} · ${r.model}: ${r.kind === 'rate' ? 'rate limited' : r.kind === 'quota' ? 'out of credit' : r.kind === 'auth' ? 'key rejected' : r.kind}, switching`].slice(-8));
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: '' } : v)));
+              if (i === 0) setCode('');
+            },
+            done: (d) => {
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}` } : v)));
+              if (!firstDone) {
+                firstDone = true;
+                const pl = plans[i];
+                commitVersion({ ...base, concept: i, plan: pl }, { id: uid(), at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}` });
+                if (pl) setPlan(pl);
+                setStatus('done');
+              }
+            },
+            error: (msg) => {
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'error', error: msg } : v)));
+              setLog((l) => [...l, `Direction ${'ABC'[i]}: ${msg}`].slice(-8));
+            },
+          },
+          ctrl.signal
+        )
+      )
+    );
+    if (!firstDone && !ctrl.signal.aborted) setStatus('error');
+  };
+
+  const pickVariant = (v: Variant) => {
+    if (!project || !v.html) return;
+    const p2 = { ...project, concept: v.concept, plan: v.plan ?? project.plan };
+    if (v.plan) setPlan(v.plan);
+    const existing = p2.versions.findIndex((x) => x.html === v.html);
+    if (existing >= 0) {
+      setProject(p2);
+      setVIndex(existing);
+      saveProject(p2);
+      return;
+    }
+    commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model });
+  };
+
+  const refine = async (text: string, issues: string[] = []) => {
+    if (!project || !html) return;
+    if (!keys.some((k) => !k.disabled)) return setKeysOpen(true);
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    setStatus('streaming');
+    setCode('');
+    setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
+    const proj = project;
+    await generate(
+      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues },
+      {
+        model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
+        delta: (t) => setCode((c) => c + t),
+        rotate: (r) => {
+          coolDown(r.keyId, r.cooldownMs);
+          setCode('');
+          setLog((l) => [...l, `${r.provider}: ${r.kind}, switching`].slice(-8));
+        },
+        done: (d) => {
+          commitVersion(proj, { id: uid(), at: Date.now(), html: d.html, note: text || 'Fixed audit issues', model: `${d.provider} · ${d.model}` });
+          setStatus('done');
+          setInstruction('');
+        },
+        error: (m) => {
+          setStatus('done');
+          say(m);
+        },
+      },
+      ctrl.signal
+    );
+  };
+
+  const stop = () => {
+    abort.current?.abort();
+    setStatus(html ? 'done' : 'idle');
+  };
+
+  const onReady = useCallback(() => {
+    setTimeout(async () => {
+      try {
+        const a = await pv.current?.audit();
+        if (a) setAudit(a);
+      } catch {
+        /* preview gone */
+      }
+    }, 400);
+  }, []);
+
+  const onEdited = useCallback(
+    (h: string) => {
+      setProject((p) => {
+        if (!p || vIndex < 0) return p;
+        const versions = p.versions.map((v, i) => (i === vIndex ? { ...v, html: h, note: v.note.endsWith('(edited)') ? v.note : `${v.note} (edited)` } : v));
+        const next = { ...p, versions };
+        saveProject(next);
+        return next;
+      });
+    },
+    [vIndex]
+  );
+
+  const name = slug(plan?.brandName ?? project?.title ?? 'design');
+  const isSlides = /class="[^"]*\bdi-slide\b/.test(html);
+
+  const doExport = async (what: string) => {
+    if (!html) return;
+    setBusyExport(what);
+    try {
+      if (what === 'html') download(`${name}.html`, html, 'text/html');
+      else if (what === 'copy-html') {
+        await navigator.clipboard.writeText(html);
+        say('HTML copied');
+      } else if (what === 'react') download(`${name}.tsx`, htmlToReact(html, plan?.brandName ?? 'Design'), 'text/plain');
+      else if (what === 'png' || what === 'jpeg') {
+        if (isSlides) {
+          const n = (html.match(/class="[^"]*\bdi-slide\b/g) ?? []).length;
+          for (let i = 0; i < n; i++) {
+            const c = await pv.current!.capture({ format: what, scale: 2, selector: '.di-slide', index: i });
+            download(`${name}-${String(i + 1).padStart(2, '0')}.${what === 'jpeg' ? 'jpg' : 'png'}`, await dataUrlToBlob(c.url));
+          }
+        } else {
+          const c = await pv.current!.capture({ format: what, scale: 2 });
+          download(`${name}.${what === 'jpeg' ? 'jpg' : 'png'}`, await dataUrlToBlob(c.url));
+        }
+      } else if (what === 'pdf') {
+        const { jsPDF } = await import('jspdf');
+        const shots: Array<{ url: string; width: number; height: number }> = [];
+        if (isSlides) {
+          const n = (html.match(/class="[^"]*\bdi-slide\b/g) ?? []).length;
+          for (let i = 0; i < n; i++) shots.push(await pv.current!.capture({ format: 'jpeg', scale: 2, selector: '.di-slide', index: i }));
+        } else shots.push(await pv.current!.capture({ format: 'jpeg', scale: 2 }));
+        const first = shots[0];
+        const pdf = new jsPDF({ unit: 'px', format: [first.width, first.height], orientation: first.width > first.height ? 'landscape' : 'portrait', hotfixes: ['px_scaling'], compress: true });
+        shots.forEach((s, i) => {
+          if (i) pdf.addPage([s.width, s.height], s.width > s.height ? 'landscape' : 'portrait');
+          pdf.addImage(s.url, 'JPEG', 0, 0, s.width, s.height);
+        });
+        pdf.save(`${name}.pdf`);
+      } else if (what === 'svg' || what === 'figma' || what === 'figma-json') {
+        const l = await pv.current!.layers(isSlides ? { selector: '.di-slide', index: 0 } : {});
+        const svg = layersToSvg(l.tree, l.width, l.height);
+        if (what === 'svg') download(`${name}.svg`, svg, 'image/svg+xml');
+        else if (what === 'figma') {
+          await navigator.clipboard.writeText(svg);
+          say('Copied. In Figma, press Cmd/Ctrl+V to paste as editable layers.');
+        } else download(`${name}.di-figma.json`, layersToFigmaJson(l.tree, l.width, l.height, plan?.brandName ?? name), 'application/json');
+      } else if (what.startsWith('tokens')) {
+        const t = tokensFrom(plan?.css ?? '');
+        if (what === 'tokens-css') download(`${name}-tokens.css`, t.css, 'text/css');
+        if (what === 'tokens-json') download(`${name}-tokens.json`, t.json, 'application/json');
+        if (what === 'tokens-tailwind') download(`${name}-tailwind.css`, t.tailwind, 'text/css');
+      }
+    } catch (e) {
+      say(`Export failed: ${(e as Error).message}`);
+    } finally {
+      setBusyExport('');
+    }
+  };
+
+  const rate = (n: number) => {
+    setRating(n);
+  };
+  const sendRating = () => {
+    if (!rating || !plan || !project) return;
+    const fb = { rating, job: project.kind, archetype: plan.concept.archetypeId, fontPairing: plan.concept.fontPairingId, hue: plan.concept.accentHue, skills: plan.skills, model: version?.model?.split(' · ')[1], qa: audit?.score, tags };
+    if (share) window.open(feedbackIssueUrl(fb), '_blank', 'noopener');
+    say(share ? 'Thanks. Submit the GitHub issue to teach DI for everyone.' : 'Thanks for rating. Turn on sharing to help DI learn for everyone.');
+    setRating(-1);
+  };
+
+  const fixed = Boolean(kindInfo.height);
+  const width = fixed ? kindInfo.width : DEVICES.find((d) => d.id === device)!.w;
+  const streamingNoHtml = status === 'streaming' && !html;
+  const activeKeys = keys.filter((k) => !k.disabled).length;
+  const issues = useMemo(() => audit?.issues.map((i) => i.msg) ?? [], [audit]);
+
+  return (
+    <div className="studio">
+      <header className="st-top">
+        <Link href="/" className="st-brand" aria-label="DI Studio home">
+          <Logo size={24} />
+          <span>DI Studio</span>
+        </Link>
+        <div className="st-title">
+          {project ? (
+            <>
+              <b>{plan?.brandName ?? project.title}</b>
+              {plan && <span className="chip">{plan.concept.title}</span>}
+            </>
+          ) : (
+            <span className="muted">New design</span>
+          )}
+        </div>
+        <div className="st-actions">
+          {modelLine && <span className="model-pill mono" title="Model that wrote the current design">{modelLine}</span>}
+          <button type="button" className="btn btn-sm btn-ghost" onClick={() => setKeysOpen(true)}>
+            <span className={`led ${activeKeys ? 'ok' : 'warn'}`} aria-hidden="true" />
+            {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''}` : 'Add a key'}
+          </button>
+          <div className="menu-wrap">
+            <button type="button" className="btn btn-sm btn-signal" disabled={!html} onClick={() => setExportOpen((o) => !o)} aria-expanded={exportOpen} aria-haspopup="menu">
+              Export
+            </button>
+            {exportOpen && html && (
+              <div className="menu" role="menu" onClick={() => setExportOpen(false)}>
+                <p className="menu-h">Figma</p>
+                <button role="menuitem" onClick={() => doExport('figma')}>Copy as Figma layers</button>
+                <button role="menuitem" onClick={() => doExport('figma-json')}>Download for DI Figma plugin</button>
+                <p className="menu-h">Image & print</p>
+                <button role="menuitem" onClick={() => doExport('png')}>PNG {isSlides ? '(every slide)' : '@2x'}</button>
+                <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
+                <button role="menuitem" onClick={() => doExport('pdf')}>PDF</button>
+                <button role="menuitem" onClick={() => doExport('svg')}>SVG (vector)</button>
+                <p className="menu-h">Code</p>
+                <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
+                <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>
+                <button role="menuitem" onClick={() => doExport('react')}>React component (.tsx)</button>
+                <p className="menu-h">Design tokens</p>
+                <button role="menuitem" onClick={() => doExport('tokens-css')}>CSS variables</button>
+                <button role="menuitem" onClick={() => doExport('tokens-json')}>JSON (DTCG)</button>
+                <button role="menuitem" onClick={() => doExport('tokens-tailwind')}>Tailwind v4 theme</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <aside className="st-left" aria-label="Brief and refinement">
+        <div className="seg" role="tablist" aria-label="Panel">
+          <button role="tab" aria-selected={panel === 'brief'} className={panel === 'brief' ? 'on' : ''} onClick={() => setPanel('brief')}>Design</button>
+          <button role="tab" aria-selected={panel === 'history'} className={panel === 'history' ? 'on' : ''} onClick={() => setPanel('history')}>History</button>
+        </div>
+
+        {panel === 'brief' ? (
+          <>
+            <form
+              className="brief"
+              onSubmit={(e) => {
+                e.preventDefault();
+                run();
+              }}
+            >
+              <label className="fld">
+                <span>What are we designing?</span>
+                <textarea
+                  rows={6}
+                  value={brief}
+                  onChange={(e) => setBrief(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run();
+                  }}
+                  placeholder="Name it, say who it's for and how it should feel. Add colours, fonts, headlines: DI keeps your words exactly."
+                />
+              </label>
+              <button type="button" className="link-btn" onClick={() => setBrief(EXAMPLES[kind] ?? EXAMPLES.landing)}>
+                Try an example
+              </button>
+
+              <fieldset className="kinds-pick">
+                <legend>Format</legend>
+                <div>
+                  {kinds.map((k) => (
+                    <label key={k.id} className={kind === k.id ? 'on' : ''}>
+                      <input type="radio" name="kind" value={k.id} checked={kind === k.id} onChange={() => setKind(k.id)} />
+                      {k.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div className="row">
+                <fieldset className="seg small">
+                  <legend className="sr-only">Theme</legend>
+                  {(['auto', 'light', 'dark'] as const).map((t) => (
+                    <label key={t} className={theme === t ? 'on' : ''}>
+                      <input type="radio" name="theme" checked={theme === t} onChange={() => setTheme(t)} />
+                      {t === 'auto' ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
+                    </label>
+                  ))}
+                </fieldset>
+                <label className="swatch-pick">
+                  <input type="checkbox" checked={useColor} onChange={(e) => setUseColor(e.target.checked)} />
+                  <span>Brand colour</span>
+                  <input type="color" value={color} onChange={(e) => { setColor(e.target.value); setUseColor(true); }} aria-label="Brand colour" />
+                </label>
+              </div>
+
+              <label className="toggle">
+                <input type="checkbox" checked={explore} onChange={(e) => setExplore(e.target.checked)} />
+                <span>
+                  <b>Explore 3 directions</b>
+                  <small>Three distinct concepts in parallel, spread across your keys.</small>
+                </span>
+              </label>
+
+              {status === 'streaming' ? (
+                <button type="button" className="btn btn-ghost wide" onClick={stop}>Stop</button>
+              ) : (
+                <button type="submit" className="btn btn-signal wide" title="Ctrl/Cmd + Enter">
+                  Design it
+                </button>
+              )}
+            </form>
+
+            {html && (
+              <form
+                className="refine"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (instruction.trim()) refine(instruction.trim());
+                }}
+              >
+                <label className="fld">
+                  <span>Refine</span>
+                  <textarea rows={3} value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder="Change anything: “bigger hero type”, “add a pricing section”, “make the CTA say Book a demo”" />
+                </label>
+                <div className="quick">
+                  {QUICK.map((q) => (
+                    <button key={q} type="button" onClick={() => refine(q)} disabled={status === 'streaming'}>{q}</button>
+                  ))}
+                </div>
+                <button type="submit" className="btn btn-ghost wide" disabled={!instruction.trim() || status === 'streaming'}>Apply change</button>
+              </form>
+            )}
+          </>
+        ) : (
+          <div className="history">
+            {project && project.versions.length > 0 && (
+              <>
+                <p className="menu-h">This design</p>
+                <ol className="versions">
+                  {project.versions.map((v, i) => (
+                    <li key={v.id}>
+                      <button type="button" className={i === vIndex ? 'on' : ''} onClick={() => setVIndex(i)}>
+                        <b>v{i + 1}</b> {v.note}
+                        <small className="mono">{new Date(v.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}{v.model ? ` · ${v.model.split(' · ')[1] ?? v.model}` : ''}</small>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            <p className="menu-h">Recent projects</p>
+            {projects.length ? (
+              <ul className="versions">
+                {projects.map((p) => (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProject(p);
+                        setVIndex(p.versions.length - 1);
+                        setPlan(p.plan ?? null);
+                        setKind(p.kind);
+                        setBrief(p.brief);
+                        setVariants([]);
+                        setStatus('done');
+                        setPanel('brief');
+                      }}
+                    >
+                      <b>{p.title}</b>
+                      <small className="mono">{kinds.find((k) => k.id === p.kind)?.label} · {p.versions.length} version{p.versions.length === 1 ? '' : 's'}</small>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted small">Your designs are saved in this browser.</p>
+            )}
+          </div>
+        )}
+      </aside>
+
+      <main className="st-canvas" aria-label="Canvas">
+        <div className="canvas-bar">
+          <div className="seg small" role="tablist" aria-label="View">
+            <button role="tab" aria-selected={view === 'preview'} className={view === 'preview' ? 'on' : ''} onClick={() => setView('preview')}>Preview</button>
+            <button role="tab" aria-selected={view === 'code'} className={view === 'code' ? 'on' : ''} onClick={() => setView('code')}>Code</button>
+          </div>
+          {!fixed && (
+            <div className="seg small" aria-label="Device width">
+              {DEVICES.map((d) => (
+                <button key={d.id} className={device === d.id ? 'on' : ''} onClick={() => setDevice(d.id)} aria-pressed={device === d.id}>
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <span className="mono dim">{width}{kindInfo.height ? `×${kindInfo.height}` : ' px'}</span>
+          {html && (
+            <button
+              type="button"
+              className={`btn btn-sm ${editing ? 'btn-signal' : 'btn-ghost'}`}
+              onClick={() => {
+                const on = !editing;
+                setEditing(on);
+                pv.current?.setEditing(on);
+              }}
+              aria-pressed={editing}
+            >
+              {editing ? 'Done editing' : 'Edit text'}
+            </button>
+          )}
+        </div>
+
+        {variants.length > 1 && (
+          <div className="variants" aria-label="Directions">
+            {variants.map((v) => (
+              <button key={v.concept} type="button" className={`variant ${project?.concept === v.concept && html === v.html ? 'on' : ''} ${v.status}`} onClick={() => pickVariant(v)} disabled={!v.html}>
+                <div className="variant-thumb">
+                  {v.html ? (
+                    <Preview html={v.html} width={kindInfo.width} height={kindInfo.height ?? 900} interactive={false} title={`Direction ${'ABC'[v.concept]} thumbnail`} />
+                  ) : (
+                    <div className="variant-wait">
+                      {v.status === 'error' ? <small>{v.error}</small> : <span className="spinner" aria-label="Designing" />}
+                    </div>
+                  )}
+                </div>
+                <span className="variant-meta">
+                  <b>{'ABC'[v.concept]}</b>
+                  {v.plan ? v.plan.concept.title : 'Choosing…'}
+                  {v.plan && <i style={{ background: v.plan.concept.palette.accent }} aria-hidden="true" />}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="canvas-area">
+          {view === 'code' ? (
+            <pre ref={codeRef} className="code mono">{status === 'streaming' ? code : html || '// The code of your design appears here.'}</pre>
+          ) : html ? (
+            <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} />
+          ) : streamingNoHtml ? (
+            <div className="thinking">
+              <div className="think-card">
+                <span className="spinner" aria-hidden="true" />
+                <b>{plan ? `Designing ${plan.brandName}` : 'Reading your brief'}</b>
+                {plan && (
+                  <ul>
+                    <li>Direction: {plan.concept.title}</li>
+                    <li>Type: {plan.concept.fonts.display} + {plan.concept.fonts.body}</li>
+                    <li className="swatches">
+                      Palette: {Object.values(plan.concept.palette).slice(0, 6).map((c, i) => <i key={i} style={{ background: c }} />)}
+                    </li>
+                    <li>Skills: {plan.skills.slice(0, 4).join(', ')}</li>
+                  </ul>
+                )}
+                <pre className="mini-code mono" aria-hidden="true">{code.slice(-900)}</pre>
+              </div>
+            </div>
+          ) : status === 'error' ? (
+            <div className="empty">
+              <b>That didn&apos;t work.</b>
+              <p>{log[log.length - 1] ?? 'Every model failed.'}</p>
+              <button className="btn btn-ghost" onClick={() => setKeysOpen(true)}>Check keys</button>
+            </div>
+          ) : (
+            <div className="empty">
+              <Logo size={40} />
+              <b>Describe it. DI designs it.</b>
+              <p>Pick a format, write a brief (or try an example) and press Design it. Add a free Gemini, Groq or OpenRouter key to start.</p>
+            </div>
+          )}
+          {status === 'streaming' && html && <div className="refining mono"><span className="spinner" aria-hidden="true" /> Updating…</div>}
+        </div>
+      </main>
+
+      <aside className="st-right" aria-label="Inspector">
+        {plan ? (
+          <section className="insp">
+            <h2>Direction</h2>
+            <p className="dir-title">{plan.concept.title}</p>
+            <p className="muted small">{plan.concept.tagline}</p>
+            <div className="palette">
+              {Object.entries(plan.concept.palette).map(([k, c]) => (
+                <button key={k} type="button" title={`${k} ${c}`} onClick={() => navigator.clipboard?.writeText(c).then(() => say(`${c} copied`))}>
+                  <i style={{ background: c }} />
+                  <small className="mono">{k}</small>
+                </button>
+              ))}
+            </div>
+            <p className="type-spec">
+              <span style={{ fontFamily: `'${plan.concept.fonts.display}'` }}>{plan.concept.fonts.display}</span>
+              <small className="mono">+ {plan.concept.fonts.body}</small>
+            </p>
+          </section>
+        ) : (
+          <section className="insp">
+            <h2>Direction</h2>
+            <p className="muted small">DI picks one of 13 design archetypes for your brief and solves its colours and type before writing a line.</p>
+          </section>
+        )}
+
+        <section className="insp">
+          <h2>
+            Quality
+            {audit && <span className={`score ${audit.score >= 90 ? 'ok' : audit.score >= 75 ? 'warn' : 'bad'}`}>{audit.score}</span>}
+          </h2>
+          {audit ? (
+            audit.issues.length ? (
+              <>
+                <ul className="issues">
+                  {audit.issues.map((i) => (
+                    <li key={i.rule} className={i.sev}>{i.msg}</li>
+                  ))}
+                </ul>
+                <button type="button" className="btn btn-sm btn-ghost wide" disabled={status === 'streaming'} onClick={() => refine('', issues)}>Fix these issues</button>
+              </>
+            ) : (
+              <p className="muted small">No issues found: contrast, hierarchy, copy, overflow and slop checks all pass.</p>
+            )
+          ) : (
+            <p className="muted small">Every design is checked for contrast, hierarchy, overflow, placeholder copy and AI-slop tells.</p>
+          )}
+        </section>
+
+        {plan && (
+          <section className="insp">
+            <h2>Skills used</h2>
+            <ul className="skills">
+              {plan.skills.map((s) => (
+                <li key={s} className="mono">{s}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {html && rating >= 0 && (
+          <section className="insp">
+            <h2>Rate this design</h2>
+            <div className="stars" role="radiogroup" aria-label="Rating">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} of 5`} className={n <= rating ? 'on' : ''} onClick={() => rate(n)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>
+                </button>
+              ))}
+            </div>
+            {rating > 0 && (
+              <>
+                <div className="tags">
+                  {TAGS.filter((t) => (rating >= 4 ? t.good : rating <= 2 ? !t.good : true)).map((t) => (
+                    <button key={t.id} type="button" aria-pressed={tags.includes(t.id)} className={tags.includes(t.id) ? 'on' : ''} onClick={() => setTags((x) => (x.includes(t.id) ? x.filter((y) => y !== t.id) : [...x, t.id]))}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                <label className="toggle small">
+                  <input
+                    type="checkbox"
+                    checked={share}
+                    onChange={(e) => {
+                      setShare(e.target.checked);
+                      saveSettings({ shareFeedback: e.target.checked });
+                    }}
+                  />
+                  <span>
+                    <b>Help DI learn</b>
+                    <small>Opens an anonymous GitHub issue: rating, tags, format and skills only.</small>
+                  </span>
+                </label>
+                <button type="button" className="btn btn-sm btn-signal wide" onClick={sendRating}>Send rating</button>
+              </>
+            )}
+          </section>
+        )}
+
+        {log.length > 0 && (
+          <section className="insp">
+            <h2>Activity</h2>
+            <ul className="log mono">
+              {log.map((l, i) => (
+                <li key={i}>{l}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+
+      <KeysDialog open={keysOpen} keys={keys} providers={providers} onChange={updateKeys} onClose={() => setKeysOpen(false)} cooldown={typeof window === 'undefined' ? {} : loadCooldown()} />
+      {busyExport && <div className="toast mono" role="status">Exporting {busyExport}…</div>}
+      {toast && !busyExport && <div className="toast" role="status">{toast}</div>}
+    </div>
+  );
+}

@@ -36,7 +36,8 @@ DI is an autonomous design studio exposed as 28 tools. Connect it one of three w
 6. **Check any page:** `di_audit_design` (real browser, 3 breakpoints, plus accessibility, motion, performance and `slop-*` design checks), `di_fix_design` (safe auto-fixes, writes `*.fixed.html`), `di_critique_design` (vision review, or screenshots for you to review).
 7. **Skills:** start with `di_skill_plan` (task → best skills, key rules, precedence, the DI tool that enforces each). Then use `di_load_skill`, or the `di://skills/<name>` resource, and follow the instructions. `di_read_skill_resource` reads references. In MCP clients, the `design_with_skills` and `use_skill` prompts do this for you. `di_design_project` plans skills automatically and returns them under `skills`. Scripts need the owner's local approval.
 8. **Retrieve files:** `di_read_file` (text, or images as image content). Over HTTP, download from `/files/{taskId}/{path}`.
-9. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, note). DI learns their taste.
+9. **Close the loop:** ask the user to rate the result → `di_record_feedback` (task_id, 1–5, tags, note). DI learns their taste, and the returned `share_url` lets the user share the rating anonymously so DI learns for everyone (see `skills/di-learning`). Offer it; never submit it for them.
+10. **Think first on open briefs:** load `di-creative-director` for anything ambitious or vague.
 
 **Always tell the user:** copy, metrics, testimonials and partner names DI generates are sample content to replace before publishing.
 
@@ -63,10 +64,12 @@ DI is an autonomous design studio exposed as 28 tools. Connect it one of three w
   - `src/interop/` MCP (dual-era protocol + stdio/HTTP transports), schema exporters, client configs.
   - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts), the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence) and the intent engine (`intent.ts`: one request → job, kept values, tool arguments).
   - Legacy v0.1–0.3 modules (`orchestrator/`, `production/`, `evaluation/`, `knowledge/`, `research/`, `connectors/`) remain and are tested.
+  - `src/learning/` collective learning (feedback events → `data/public/learned.json` → router weights, concept priors, lessons). `scripts/evolve.ts` + `.github/workflows/evolve.yml` retrain weekly via PR.
+  - `apps/studio/` DI Studio (Next.js): `npm run brain` there recompiles the engine slice and skill plans into `lib/`. `apps/figma-plugin/` imports Studio exports into Figma.
 - Rules:
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
   - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
-  - Third-party skills go in `external-skills/<owner>-<repo>/<id>/`:
+  - Third-party skills go in `external-skills/<owner>-<repo>/<id>/` (use `scripts/vendor-skills.ts` with a plan file; it scans, copies text only and writes SOURCE.json + catalog entries):
     - Only MIT or Apache content, reviewed first.
     - Text only: instructions, references, data and licences. Never executables or large assets.
     - Each skill needs a `SOURCE.json` (repo, commit, licence, `excluded` with reasons, `diEquivalents`).

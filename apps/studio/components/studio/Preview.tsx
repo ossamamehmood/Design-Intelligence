@@ -1,0 +1,118 @@
+'use client';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { withBridge } from '@/lib/client/bridge';
+import type { Layer } from '@/lib/client/export';
+
+export interface AuditResult {
+  score: number;
+  issues: Array<{ sev: 'serious' | 'moderate' | 'minor'; rule: string; msg: string }>;
+}
+export interface PreviewHandle {
+  audit(): Promise<AuditResult>;
+  capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number }): Promise<{ url: string; width: number; height: number }>;
+  layers(opts?: { selector?: string; index?: number }): Promise<{ tree: Layer; width: number; height: number; title: string }>;
+  setEditing(on: boolean): void;
+  count(selector: string): number;
+}
+
+interface Props {
+  html: string;
+  width: number;
+  height: number | null; // fixed canvas height, or null for responsive pages
+  fit?: 'width' | 'contain';
+  interactive?: boolean;
+  onReady?: (info: { height: number; width: number }) => void;
+  onEdited?: (html: string) => void;
+  title?: string;
+}
+
+let seq = 0;
+
+const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width, height, fit = 'contain', interactive = true, onReady, onEdited, title = 'Design preview' }, ref) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const pending = useRef(new Map<string, (m: any) => void>());
+  const [box_, setBox] = useState({ w: 0, h: 0 });
+  const [contentH, setContentH] = useState<number | null>(null);
+  const [origin, setOrigin] = useState('');
+  const slides = useRef(0);
+
+  useEffect(() => setOrigin(window.location.origin), []);
+  const doc = useMemo(() => (origin ? withBridge(html, origin) : ''), [html, origin]);
+
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setBox({ w: e.contentRect.width, h: e.contentRect.height }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || !e.data?.__di) return;
+      const m = e.data;
+      if (m.type === 'ready') {
+        setContentH(m.height);
+        onReady?.(m);
+      } else if (m.type === 'edited') onEdited?.(m.html);
+      else if (m.type === 'audit') pending.current.get('audit')?.(m);
+      else if (m.id && pending.current.has(m.id)) pending.current.get(m.id)!(m);
+    };
+    addEventListener('message', onMsg);
+    return () => removeEventListener('message', onMsg);
+  }, [onReady, onEdited]);
+
+  const ask = useCallback(<T,>(msg: Record<string, unknown>, key?: string, timeout = 45_000) => {
+    return new Promise<T>((resolve, reject) => {
+      const id = key ?? `m${++seq}`;
+      const t = setTimeout(() => {
+        pending.current.delete(id);
+        reject(new Error('The preview did not respond.'));
+      }, timeout);
+      pending.current.set(id, (m) => {
+        clearTimeout(t);
+        pending.current.delete(id);
+        if (m.error) reject(new Error(m.error));
+        else resolve(m as T);
+      });
+      frame.current?.contentWindow?.postMessage({ __di: 1, id, ...msg }, '*');
+    });
+  }, []);
+
+  useImperativeHandle(ref, () => ({
+    audit: () => ask<AuditResult>({ type: 'audit' }, 'audit', 15_000),
+    capture: (o) => ask({ type: 'capture', ...o }),
+    layers: (o = {}) => ask({ type: 'layers', ...o }),
+    setEditing: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'edit', on }, '*'),
+    count: (selector) => (selector === '.di-slide' ? slides.current : 0),
+  }), [ask]);
+
+  useEffect(() => {
+    slides.current = (html.match(/class="[^"]*\bdi-slide\b/g) ?? []).length;
+  }, [html]);
+
+  // Fixed canvases render at their true size and scale to fit; responsive pages fill the box at a device width.
+  const naturalH = height ? Math.max(height, contentH && slides.current > 1 ? contentH : height) : null;
+  const scale = box_.w ? Math.min(1, (box_.w - 2) / width, fit === 'contain' && naturalH && box_.h ? (box_.h - 2) / Math.min(naturalH, height ?? naturalH) : 1) : 0.5;
+  const frameH = naturalH ?? (box_.h ? box_.h / scale : 900);
+
+  return (
+    <div ref={box} className={`pv ${height ? 'pv-fixed' : 'pv-fluid'}`}>
+      <div className="pv-stage" style={{ width: width * scale, height: (naturalH ?? frameH) * scale }}>
+        {doc && (
+          <iframe
+            ref={frame}
+            title={title}
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            srcDoc={doc}
+            style={{ width, height: naturalH ?? frameH, transform: `scale(${scale})`, pointerEvents: interactive ? 'auto' : 'none' }}
+            tabIndex={interactive ? 0 : -1}
+          />
+        )}
+      </div>
+    </div>
+  );
+});
+
+export default Preview;

@@ -9,15 +9,16 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.5.0-5A5CFF?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-5A5CFF?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-1%2C803%20(113%20bundled)-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-317%20bundled-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
+  <a href="#di-studio-the-web-app">DI Studio</a> ·
   <a href="#type-one-thing">Type one thing</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#use-it-from-any-ai">Use it from any AI</a> ·
@@ -40,6 +41,16 @@
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
+
+**One line** (clones DI, installs it, links its skill packs into Claude Code, Codex, Gemini and generic agent folders, and registers the MCP server with Claude Code):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh | bash
+```
+
+Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`, then `/plugin install design-intelligence`. Skills only, for any agent: `npx skills add ossamamehmood/Design-Intelligence`.
+
+**Or by hand:**
 
 **You need:** Node.js ≥ 22.12, plus Chrome, Edge or Chromium for rendering, PDF and MP4. A model API key is optional.
 
@@ -65,6 +76,17 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 | `screens/`, `review.html`, `manifest.json` | Screenshots, the review board, and a machine-readable record of everything, including QA and applied skills |
 
 </details>
+
+## DI Studio: the web app
+
+[`apps/studio`](apps/studio) is a Stitch / Figma AI style studio built on the same brain. Describe a landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story, pitch deck, brand identity, logo set, email, design system or motion piece, and DI Studio:
+
+- decides the direction and solves the tokens with DI's engine, then writes the design with **your best AI model** inside that system, guided by the skills DI's router picked for that format;
+- takes **any key, free or paid** (Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral, Groq, Cerebras, OpenRouter, Together, Fireworks, GitHub Models, Hugging Face, NVIDIA, SambaNova, Perplexity, or any OpenAI-compatible/local endpoint), detects the provider, ranks its models, and **rotates automatically** on rate limits, empty credit or outages;
+- explores **3 directions in parallel**, then refines by chat, quick actions or inline text editing, with a live quality audit and one-click fixes;
+- exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
+
+Keys stay in the user's browser and designs run in a sandbox that can't read them. Run it with `cd apps/studio && npm install && npm run dev`; deploy on Vercel with Root Directory `apps/studio`. See [apps/studio/README.md](apps/studio/README.md).
 
 ## Type one thing
 
@@ -243,6 +265,14 @@ The plan steers the AI brain (art direction, copy, critique). It's recorded in `
 | Tools (MCP, REST, function calling) | `di_do` (plans skills for every job automatically), `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource` |
 | CLI | `di skills plan "<task>"`, `di skills search <q>`, `di skills load <name>` |
 | Automatically | `di_design_project` routes every brief (turn off with `use_skills: false`) |
+
+## Learns from every user
+
+DI improves itself from ratings, globally, with GitHub as the only backend:
+
+1. After a design, rate it 1-5 with tags (`too-generic`, `weak-type`, `great-layout`…). `di_record_feedback` (or the Studio) updates your personal taste instantly and returns a **share link**: a prefilled GitHub issue with only anonymous data (format, direction, font pairing, hue, skill names, QA score, tags, a redacted note).
+2. Every Monday the **DI evolve** workflow ([`.github/workflows/evolve.yml`](.github/workflows/evolve.yml)) harvests shared ratings, retrains [`data/public/learned.json`](data/public/learned.json) (Bayesian, bounded to 0.75x-1.3x, capped per person so spam can't steer it), turns recurring complaints into rules in [`skills/di-learning/LESSONS.md`](skills/di-learning/LESSONS.md), runs the tests and opens a PR.
+3. Once merged, every install that updates ranks skills with the learned weights, blends the community's direction and font priors under each user's own taste, and injects the lessons into every skill plan.
 
 ## Recipes
 

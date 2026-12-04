@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0
+
+### DI Studio (`apps/studio`)
+- Next.js web studio and landing page: 14 formats, 3 parallel directions, chat refinement, inline text editing, version history.
+- Bring any key: 19 providers plus any OpenAI-compatible or local endpoint. Keys are detected, verified and their models ranked for design; generation rotates across keys and models on rate limits, empty credit, bad keys and outages.
+- DI's engine and skill plans are compiled into the Studio (`npm run brain`), so the model designs inside contrast-solved tokens with the right skills for each format.
+- Sandboxed preview with a postMessage bridge: in-page quality audit with one-click fixes, captures and layer extraction.
+- Exports: Figma (native SVG paste and the new `apps/figma-plugin`), PNG/JPEG, PDF, SVG, HTML, React `.tsx`, tokens (CSS, DTCG JSON, Tailwind v4).
+
+### Collective learning
+- `src/learning/collective.ts`: anonymous, validated feedback events; Bayesian, bounded, per-source-capped aggregation into `data/public/learned.json`; lessons from recurring complaints.
+- The router multiplies skill scores by learned weights and adds lessons to plans; concept selection blends global priors under personal taste.
+- `di_record_feedback` takes tags and returns a prefilled GitHub issue link; `scripts/evolve.ts` and the weekly `DI evolve` workflow harvest, retrain, test and open a PR. Issue form `Rate a design`.
+
+### Skills: 317 bundled
+- 196 more vetted MIT skills via `scripts/vendor-skills.ts` (text only, commit-pinned, security and prompt-injection scanned; two flagged skills were left out): Meng To web design, UI and illustration; brand building; motion graphics; UX/UI agent skills; logo design; interface-design; LottieFiles motion; refactoring-ui; Material 3; design-dna; motion-ref; reanimate; extract-design-system; oil-ui; garden-skills.
+- 8 new DI packs: `di-creative-director`, `di-brand-identity`, `di-typography`, `di-layout-responsive`, `di-ux-principles`, `di-web-design`, `di-graphic-design`, `di-learning`.
+- Router topics for layout, UX, graphic design and motion graphics.
+
+### Install
+- `scripts/install.sh` one-liner, Claude Code plugin marketplace manifests (`.claude-plugin/`).
+
 ## Unreleased
 
 ### Type one thing
