@@ -52,7 +52,7 @@ export const LESSON_FOR: Partial<Record<FeedbackTag, { topic: string; rule: stri
   'bad-copy': { topic: 'copy', rule: 'Write headlines from a concrete brand fact; ban "unlock", "empower", "seamless", "next-gen", "revolutionize".' },
 };
 
-export type EventKind = 'rating' | 'pick' | 'export' | 'refine' | 'model';
+export type EventKind = 'rating' | 'pick' | 'export' | 'refine' | 'model' | 'critic';
 export type Outcome = 'ok' | 'auth' | 'quota' | 'rate' | 'model' | 'context' | 'server' | 'network' | 'blocked';
 
 export interface FeedbackEvent {
@@ -76,6 +76,7 @@ export interface FeedbackEvent {
   format?: string; // export events
   outcome?: Outcome; // model events
   ms?: number; // model events
+  vq?: number; // critic events: DI's visual critic, 1-10 (5 = generic template, 8 = portfolio-worthy)
 }
 
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
@@ -100,7 +101,7 @@ export function redactNote(s: string): string {
 export function sanitizeEvent(raw: unknown): FeedbackEvent | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
-  const kind: EventKind = ['rating', 'pick', 'export', 'refine', 'model'].includes(String(r.kind)) ? (r.kind as EventKind) : 'rating';
+  const kind: EventKind = ['rating', 'pick', 'export', 'refine', 'model', 'critic'].includes(String(r.kind)) ? (r.kind as EventKind) : 'rating';
   const rating = Number(r.rating);
   if (kind === 'rating' && (!Number.isInteger(rating) || rating < 1 || rating > 5)) return null;
   const source = ['cli', 'mcp', 'studio', 'issue', 'server'].includes(String(r.source)) ? (r.source as FeedbackEvent['source']) : 'issue';
@@ -127,13 +128,28 @@ export function sanitizeEvent(raw: unknown): FeedbackEvent | null {
     ev.outcome = OUTCOMES.includes(r.outcome as Outcome) ? (r.outcome as Outcome) : 'server';
     if (typeof r.ms === 'number' && Number.isFinite(r.ms)) ev.ms = Math.round(clamp(r.ms, 0, 900_000));
   }
+  if (kind === 'critic') {
+    const vq = Number(r.vq);
+    if (!Number.isFinite(vq) || vq < 1 || vq > 10) return null;
+    ev.vq = Math.round(vq);
+  }
   if (kind === 'pick' && !ev.archetype && !ev.arm) return null;
   return ev;
 }
 
 export interface Stat { n: number; mean: number; bayes: number; weight: number }
 export interface ArmStat { n: number; a: number; b: number; mean: number }
-export interface ModelStat { n: number; ok: number; rate: number; reliability: number; p50ms: number | null; fails: Partial<Record<Outcome, number>> }
+export interface ModelStat {
+  n: number;
+  ok: number;
+  rate: number;
+  reliability: number;
+  p50ms: number | null;
+  fails: Partial<Record<Outcome, number>>;
+  /** Mean automatic quality score (0-100) of the designs it finished, overall and per job. */
+  quality?: number | null;
+  jobs?: Record<string, { n: number; quality: number }>;
+}
 
 export interface LearnedModel {
   version: 1;
@@ -178,6 +194,8 @@ function scoreOf(e: FeedbackEvent): number | null {
 function rewardOf(e: FeedbackEvent): number | null {
   if (e.kind === 'rating') return (e.rating ?? 3) >= 4 ? 1 : (e.rating ?? 3) <= 2 ? 0 : null;
   if (e.kind === 'pick' || e.kind === 'export') return 1;
+  // The visual critic rewards strategies on its own, so they improve between human ratings.
+  if (e.kind === 'critic') return (e.vq ?? 6) >= 8 ? 1 : (e.vq ?? 6) <= 5 ? 0 : null;
   return null;
 }
 
@@ -213,19 +231,42 @@ export function aggregate(rawEvents: unknown[], now = new Date()): LearnedModel 
   // Model reliability: Beta(ok+4, fail+1) mean, so a new model starts optimistic (0.8) and earns its place.
   const models: Record<string, ModelStat> = {};
   const lat = new Map<string, number[]>();
+  const qa = new Map<string, number[]>();
   for (const e of events.filter((x) => x.kind === 'model' && x.model)) {
     const m = (models[e.model!] ??= { n: 0, ok: 0, rate: 0, reliability: 0, p50ms: null, fails: {} });
     m.n++;
     if (e.outcome === 'ok') {
       m.ok++;
       if (e.ms) lat.set(e.model!, [...(lat.get(e.model!) ?? []), e.ms]);
+      if (typeof e.qa === 'number') {
+        qa.set(e.model!, [...(qa.get(e.model!) ?? []), e.qa]);
+        if (e.job) {
+          const j = ((m.jobs ??= {})[e.job] ??= { n: 0, quality: 0 });
+          j.quality = r3((j.quality * j.n + e.qa) / (j.n + 1));
+          j.n++;
+        }
+      }
     } else if (e.outcome) m.fails[e.outcome] = (m.fails[e.outcome] ?? 0) + 1;
+  }
+  // The visual critic's verdicts count toward each model's quality, per job (they don't change reliability).
+  for (const e of events.filter((x) => x.kind === 'critic' && x.model && x.vq)) {
+    const m = models[e.model!];
+    if (!m) continue;
+    const v = e.vq! * 10;
+    qa.set(e.model!, [...(qa.get(e.model!) ?? []), v]);
+    if (e.job) {
+      const j = ((m.jobs ??= {})[e.job] ??= { n: 0, quality: 0 });
+      j.quality = r3((j.quality * j.n + v) / (j.n + 1));
+      j.n++;
+    }
   }
   for (const [id, m] of Object.entries(models)) {
     m.rate = r3(m.ok / m.n);
     m.reliability = r3((m.ok + 4) / (m.n + 5));
     const l = (lat.get(id) ?? []).sort((a, b) => a - b);
     m.p50ms = l.length ? l[Math.floor(l.length / 2)] : null;
+    const q = qa.get(id) ?? [];
+    m.quality = q.length ? r3(q.reduce((a, b) => a + b, 0) / q.length) : null;
   }
 
   // Strategy arms: Beta(successes+1, failures+1) per job and overall.
@@ -305,10 +346,19 @@ export function preferenceWeightsFrom(model: LearnedModel | null | undefined) {
 }
 
 /** Bonus (-6..+3) added to a model's design-quality score from how reliably it actually delivered. */
-export function modelBonus(model: LearnedModel | null | undefined, id: string): number {
+/**
+ * How much DI's live experience should move a model up or down the list: reliability (does it finish?) plus the
+ * quality of what it delivers, on this job when there's enough evidence, else overall. Shrunk toward neutral
+ * until a model has a track record, so a lucky streak can't take over.
+ */
+export function modelBonus(model: LearnedModel | null | undefined, id: string, job?: string): number {
   const m = model?.models?.[id.toLowerCase()];
   if (!m || m.n < 3) return 0;
-  return r3(clamp((m.reliability - 0.85) * 25, -6, 3));
+  const reliability = clamp((m.reliability - 0.85) * 25, -6, 3);
+  const j = job ? m.jobs?.[job] : undefined;
+  const q = j && j.n >= 3 ? j : m.quality != null && m.ok >= 3 ? { n: m.ok, quality: m.quality } : null;
+  const quality = q ? clamp(((q.quality - 70) / 4) * (q.n / (q.n + 5)), -8, 6) : 0;
+  return r3(reliability + quality);
 }
 
 export interface Strategy { id: string; text: string; jobs?: string[]; origin: 'seed' | 'evolved'; parent?: string; createdAt?: string }

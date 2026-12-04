@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/JacobLinCool/ux-discovery-interviewer-skill/tree/305a4b94c4513bc773c2b2b8366ca795f114f0f5/.agents/skills/ux-discovery-interviewer",
+  "repo": "https://github.com/JacobLinCool/ux-discovery-interviewer-skill",
+  "branch": "main",
+  "commit": "305a4b94c4513bc773c2b2b8366ca795f114f0f5",
+  "path": ".agents/skills/ux-discovery-interviewer",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.285Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/agent.yaml",
+    "references/interview-guide.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

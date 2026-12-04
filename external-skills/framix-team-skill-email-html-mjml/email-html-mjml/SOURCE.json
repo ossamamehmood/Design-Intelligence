@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/framix-team/skill-email-html-mjml/tree/c756db33010abf1d3e19153c56f78ece7f79cda4/email-html-mjml",
+  "repo": "https://github.com/framix-team/skill-email-html-mjml",
+  "branch": "master",
+  "commit": "c756db33010abf1d3e19153c56f78ece7f79cda4",
+  "path": "email-html-mjml",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.333Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "compilation.md",
+    "components/advanced.md",
+    "components/content.md",
+    "components/head.md",
+    "components/interactive.md",
+    "components/layout.md",
+    "mjml-reference.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 5,
+      "kb": 22,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

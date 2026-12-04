@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/alima-max/prototype-to-figma-skill/tree/6e2e1befaa6f6df34a046956127b1d4f54bcb158/",
+  "repo": "https://github.com/alima-max/prototype-to-figma-skill",
+  "branch": "main",
+  "commit": "6e2e1befaa6f6df34a046956127b1d4f54bcb158",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.278Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "figma-patterns.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

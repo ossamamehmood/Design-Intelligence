@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/Community-Access/accessibility-agents/tree/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/alt-text-headings",
+  "repo": "https://github.com/Community-Access/accessibility-agents",
+  "branch": "main",
+  "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+  "path": "skills/alt-text-headings",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.152Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "examples/findings.json",
+    "references/alternative-text-the-rules.md",
+    "references/image-analysis-workflow.md",
+    "references/logo-alt-text.md",
+    "references/validation-checklist.md",
+    "references/video-and-audio.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

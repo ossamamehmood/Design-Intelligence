@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/Community-Access/accessibility-agents/tree/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/kb-email-accessibility",
+  "repo": "https://github.com/Community-Access/accessibility-agents",
+  "branch": "main",
+  "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+  "path": "skills/kb-email-accessibility",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.162Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

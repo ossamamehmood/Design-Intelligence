@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/ReScienceLab/super-prototyping/tree/46a40c480815f3b4dbe79bd6e8e8664ed8ec956d/skills/sp-canvas",
+  "repo": "https://github.com/ReScienceLab/super-prototyping",
+  "branch": "main",
+  "commit": "46a40c480815f3b4dbe79bd6e8e8664ed8ec956d",
+  "path": "skills/sp-canvas",
+  "license": "Apache-2.0",
+  "importedAt": "2026-12-04T19:17:20.263Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/install.md",
+    "references/layout.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 3,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -96,3 +96,18 @@ test('evolved strategies must pass guardrails', () => {
   assert.equal(sanitizeEvent({ kind: 'model', outcome: 'ok' }), null, 'model events need a model id');
   assert.equal(sanitizeEvent({ kind: 'pick' }), null, 'picks need something to learn from');
 });
+
+test('visual critic: rewards strategies and feeds per-job model quality, not human taste weights', () => {
+  const day = new Date().toISOString();
+  const critic = (arm: string, vq: number, model = 'kilo:m') => ({ v: 1, ts: day, source: 'server', kind: 'critic', arm, job: 'landing', model, vq, archetype: 'editorial' });
+  const ok = (model: string) => ({ v: 1, ts: day, source: 'server', kind: 'model', model, outcome: 'ok', job: 'landing', qa: 70, ms: 9000 });
+  const m = aggregate([
+    ...Array.from({ length: 6 }, () => ok('kilo:m')),
+    ...Array.from({ length: 6 }, () => critic('bold', 9)),
+    ...Array.from({ length: 6 }, () => critic('plain', 4)),
+  ]);
+  assert.ok(m.arms.landing.bold.mean > m.arms.landing.plain.mean, 'critic-approved strategy wins');
+  assert.equal(m.models['kilo:m'].jobs!.landing.n, 18, 'server scores (6) and critic verdicts (12) both count');
+  assert.equal(m.archetypes.editorial, undefined, 'critic does not move human taste weights');
+  assert.equal(sanitizeEvent({ kind: 'critic', vq: 11, model: 'x' }), null, 'out-of-range score rejected');
+});

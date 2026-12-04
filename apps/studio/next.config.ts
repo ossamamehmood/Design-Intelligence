@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // This app lives inside the Design Intelligence repo; it is its own workspace root.
   turbopack: { root: path.resolve(__dirname) },
   poweredByHeader: false,
+  // The repo keeps its own AGENTS.md; don't let `next dev` write another one here.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       {

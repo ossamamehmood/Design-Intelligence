@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "postinstall": "node scripts/copy-vendor.mjs"
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:models": "tsx scripts/test-free-models.ts"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -26,6 +28,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "esbuild": "0.28.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "tsx": "^4.19.3"
   }
 }

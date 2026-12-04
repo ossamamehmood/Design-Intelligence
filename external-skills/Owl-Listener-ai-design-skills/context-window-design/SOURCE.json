@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/Owl-Listener/ai-design-skills/tree/f41b650435b62dec6d5b1dc3598ac4679f8b7ae7/claude-plugin/model-interaction-design/skills/context-window-design",
+  "repo": "https://github.com/Owl-Listener/ai-design-skills",
+  "branch": "main",
+  "commit": "f41b650435b62dec6d5b1dc3598ac4679f8b7ae7",
+  "path": "claude-plugin/model-interaction-design/skills/context-window-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.252Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

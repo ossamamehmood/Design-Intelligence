@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/kwakseongjae/oh-my-design/tree/52afddb3d362b61952abc23fab99b4dff3e7b4b4/skills/omd-feel",
+  "repo": "https://github.com/kwakseongjae/oh-my-design",
+  "branch": "main",
+  "commit": "52afddb3d362b61952abc23fab99b4dff3e7b4b4",
+  "path": "skills/omd-feel",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.205Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "provenance.md",
+    "reference.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

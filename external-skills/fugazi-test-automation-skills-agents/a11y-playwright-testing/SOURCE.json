@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/fugazi/test-automation-skills-agents/tree/73052201c9a096a38f519821def281c107a0e3b4/skills/a11y-playwright-testing",
+  "repo": "https://github.com/fugazi/test-automation-skills-agents",
+  "branch": "main",
+  "commit": "73052201c9a096a38f519821def281c107a0e3b4",
+  "path": "skills/a11y-playwright-testing",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.340Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/aria-patterns-mistakes.md",
+    "references/aria-patterns-widgets-1.md",
+    "references/aria-patterns-widgets-2.md",
+    "references/axe-tags-reference.md",
+    "references/snippets-keyboard-focus-semantic.md",
+    "references/snippets-setup-and-scanning.md",
+    "references/snippets-visual-names-checklist.md",
+    "references/wcag21aa-checklist.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/abdiraimov-otabek/dashboard-design-skill/tree/2bbb2b55fbee7e26cff74595b575af41e005b9f8/skills/dashboard-design",
+  "repo": "https://github.com/abdiraimov-otabek/dashboard-design-skill",
+  "branch": "main",
+  "commit": "2bbb2b55fbee7e26cff74595b575af41e005b9f8",
+  "path": "skills/dashboard-design",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.294Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/case-study-datafast.md",
+    "references/case-study-school-dashboard.md",
+    "references/components.md",
+    "references/inspiration.md",
+    "references/layout-ideas.md",
+    "references/layout.md",
+    "references/motion.md",
+    "references/perception.md",
+    "references/playbooks.md",
+    "references/qa.md",
+    "references/snippets.md",
+    "references/sources.md",
+    "references/swiftui.md",
+    "references/tokens.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

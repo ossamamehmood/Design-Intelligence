@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/kwakseongjae/oh-my-design/tree/52afddb3d362b61952abc23fab99b4dff3e7b4b4/skills/omd-humanize",
+  "repo": "https://github.com/kwakseongjae/oh-my-design",
+  "branch": "main",
+  "commit": "52afddb3d362b61952abc23fab99b4dff3e7b4b4",
+  "path": "skills/omd-humanize",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.206Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/locale-playbooks.md",
+    "references/sources.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -39,19 +39,45 @@ npm run brain
    - `DI_LEARN_SALT` (recommended): any random string; it makes the anonymous per-source ids unguessable.
    - `NEXT_PUBLIC_SITE_URL` (optional): your domain, for Open Graph links.
 
-**Free model pool (recommended).** So visitors can design with no key at all, add the free-tier keys you own as environment variables. DI discovers each provider's free models, ranks them, and rotates across all of them (and across several keys per provider, comma-separated) whenever one is rate limited, out of quota or down. Long designs on short-output free models are finished automatically with continuation calls. Visitors' own keys always go first; the pool backs them up.
+**Free models, no setup.** The Studio designs out of the box with no key, no sign-up and no environment variables. It uses free models that need no key at all:
+
+| Provider | What it gives | Limits we measured |
+|---|---|---|
+| Kilo Gateway | NVIDIA Nemotron 3.5 Super VL and Lightning, ERNIE 5.5, Particle and other `:free` models | About 200 requests an hour per IP; some models get busy upstream |
+| OVHcloud AI Endpoints | Qwen 3.5, DeepSeek V4, GPT-OSS and more, hosted in the EU | About 2 requests a minute per model |
+| Pollinations | A fast GPT model | 1,500 tokens per reply, one request every 15 s (long pages take several calls) |
+| LLM7 | Turbo-tier models | A small hourly allowance |
+| ch.at | One small model | Last resort |
+
+How DI uses them:
+
+- **Picks per job.** Each request is scored for the job (a social post is short, a landing page or deck is long, a refine has to fit the whole design in context): measured quality, whether the model can finish in time, speed, how many continuation calls it would need, and what DI has learned about that model on that kind of job.
+- **Switches on trouble.** Rate limits (it reads "retry in N seconds" and waits that long), quota errors, a model that goes silent, one that only thinks and never writes, and replies that fail the quality check all move to the next model. A model that stops mid-design hands its partial work to the next one, which finishes it instead of starting over.
+- **Spreads the work.** The three directions of an "Explore 3 directions" run go to different providers, and each provider is paced so one visitor never trips its limit.
+- **Checks the result.** Every design gets a server-side craft score, an in-browser audit (contrast, hierarchy, overflow, AI-slop tells), and a visual critique from a free vision model, with a one-click "Apply the critic's fix".
+- **Keeps measuring.** `npm run test:models` (in `apps/studio`, with the Studio running) makes every free model design real pages, renders and judges them, and with `--write lib/free-models.json` stores quality, speed and failures. The "DI measure free models" workflow does this daily and publishes the results to the `di-learning` branch, which the Studio reads every 10 minutes. Critic scores from real use also flow into learning, so models that make better work rise on their own.
+
+Visitors' own keys (Anthropic, OpenAI, Gemini, Groq and more) always go first when added, and the free pool backs them up. You can also add free-tier keys you own to widen the pool:
 
 | Variable | Free key from | Notes |
 |---|---|---|
-| `GEMINI_API_KEY` | aistudio.google.com/apikey | Best free quality; Flash and Pro models |
+| `GEMINI_API_KEY` | aistudio.google.com/apikey | Flash and Pro models |
 | `GROQ_API_KEY` | console.groq.com/keys | Very fast; Kimi K2, GPT-OSS 120B, Llama |
 | `CEREBRAS_API_KEY` | cloud.cerebras.ai | Very fast; Qwen3 Coder, GPT-OSS |
 | `OPENROUTER_API_KEY` | openrouter.ai/keys | Only `:free` models are used |
 | `NVIDIA_API_KEY` | build.nvidia.com | Kimi K2, Qwen3 Coder, DeepSeek |
+| `KILO_API_KEY` | app.kilo.ai | Higher limits on the same Kilo models |
 | `GITHUB_MODELS_TOKEN` | github.com/settings/tokens (Models: read) | GPT-4.1 and others, short outputs |
 | `MISTRAL_API_KEY`, `SAMBANOVA_API_KEY`, `HF_TOKEN`, `POLLINATIONS_API_KEY` | each provider's console | Extra capacity |
 | `DI_FREE_CUSTOM` | your own server | `https://host/v1|key|model-a,model-b; ...` (Ollama, vLLM) |
-| `DI_FREE_DAILY_LIMIT` | | Designs per visitor per day on the pool (default 40) |
-| `DI_FREE_KEYLESS=off` | | Disables the keyless last-resort provider |
+| `DI_FREE_DAILY_LIMIT` | | Designs per visitor per day on the pool (default 60) |
+| `DI_FREE_KEYLESS=off` | | Turns off the keyless providers |
+| `DI_FREE_DISABLE` | | Comma-separated provider ids to leave out |
+| `DI_CRITIQUE_DAILY_LIMIT` | | Visual critiques per visitor per day (default 80) |
 
-Check the pool any time: `/api/free` lists providers and models (never keys), `/api/free?probe=1` pings every key, and `/api/free?probe=design` runs a real design through the pool and reports which model delivered. Respect each provider's terms for free tiers. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
+Check the pool any time: `/api/free?kind=landing` shows how DI ranks free models for a job, `/api/free?all=1` lists every free model (never keys), `/api/free?probe=1` pings every key, and `/api/free?probe=design` runs a real design through the pool and reports which model delivered. Respect each provider's terms for free tiers. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
+
+## Tests
+
+- `npm test`: the real `/api/generate` route against a local mock provider that fails on demand (rate limits, quota, silence, cut-off replies, dropped connections, think-only models, junk output). No network.
+- `npm run test:models -- --kinds social,landing [--providers kilo,ovh] [--shots dir]`: live tests of every free model on real designs. Needs the Studio running with `DI_TEST_PIN=1` (default base `http://localhost:3100`).

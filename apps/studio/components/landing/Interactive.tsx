@@ -120,9 +120,9 @@ export function CompareSlider() {
 }
 
 const KEYS = [
-  { name: 'Gemini Pro', provider: 'DI free pool' },
-  { name: 'Kimi K2', provider: 'DI free pool · Groq' },
-  { name: 'Qwen3 Coder', provider: 'DI free pool · Cerebras' },
+  { name: 'Nemotron 3.5 Super', provider: 'DI free pool · Kilo Gateway' },
+  { name: 'Qwen 3.5', provider: 'DI free pool · OVHcloud' },
+  { name: 'GPT fast', provider: 'DI free pool · Pollinations' },
 ];
 
 export function KeyRotation() {

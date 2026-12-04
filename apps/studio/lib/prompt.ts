@@ -132,7 +132,8 @@ export function extractHtml(text: string): string {
 export function stitch(prev: string, cont: string): string {
   let c = cont.replace(/^\s*```(?:html)?\s*/i, '');
   if (/^\s*<!doctype html/i.test(c)) return c;
-  for (let k = Math.min(800, c.length, prev.length); k >= 12; k--) {
+  // Only a sizeable exact repeat counts as overlap: short matches ("</div></div>") are often just the next markup.
+  for (let k = Math.min(800, c.length, prev.length); k >= 32; k--) {
     if (prev.endsWith(c.slice(0, k))) {
       c = c.slice(k);
       break;

@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/ux-writing",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/ux-writing",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.243Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "docs/figma-integration.md",
+    "examples/real-world-improvements.md",
+    "references/accessibility-guidelines.md",
+    "references/content-usability-checklist.md",
+    "references/patterns-detailed.md",
+    "references/voice-chart-template.md",
+    "templates/empty-state-template.md",
+    "templates/error-message-template.md",
+    "templates/onboarding-flow-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

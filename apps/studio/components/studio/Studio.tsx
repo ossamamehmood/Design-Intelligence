@@ -11,6 +11,10 @@ import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys,
 import { dataUrlToBlob, download, htmlToReact, layersToFigmaJson, layersToSvg, slug, tokensFrom } from '@/lib/client/export';
 import { TAGS } from '@/lib/client/feedback';
 import { track } from '@/lib/client/learn';
+import type { Critique } from '@/lib/critic';
+
+/** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
+const modelId = (label?: string) => (label ? label.replace(/^DI free · /, '').replace(' · ', ':').toLowerCase() : undefined);
 
 interface KindInfo { id: string; label: string; width: number; height: number | null; responsive: boolean }
 interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
@@ -66,6 +70,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
   const [audit, setAudit] = useState<AuditResult | null>(null);
+  // DI's visual critic, once per design version: a verdict, 'busy' while it looks, or 'off' when unavailable.
+  const [critiques, setCritiques] = useState<Record<string, Critique | 'busy' | 'off'>>({});
   const [editing, setEditing] = useState(false);
   const [instruction, setInstruction] = useState('');
   const [exportOpen, setExportOpen] = useState(false);
@@ -74,6 +80,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [rating, setRating] = useState(0);
   const [tags, setTags] = useState<string[]>([]);
   const [share, setShare] = useState(false);
+  const [critic, setCritic] = useState(true);
   const [projects, setProjects] = useState<Project[]>([]);
   const [panel, setPanel] = useState<'brief' | 'history'>('brief');
   const abort = useRef<AbortController | null>(null);
@@ -85,11 +92,15 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     setKeys(k);
     setProjects(loadProjects());
     setShare(loadSettings().shareFeedback);
+    setCritic(loadSettings().critique !== false);
   }, []);
 
   const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
   const version: Version | undefined = project && vIndex >= 0 ? project.versions[vIndex] : undefined;
   const html = version?.html ?? '';
+  const live = useRef<{ version?: Version; kind?: string; brief?: string; plan?: PlanInfo | null; streaming: boolean; asked: Set<string> }>({ streaming: false, asked: new Set() });
+  live.current = { ...live.current, version, kind: project?.kind, brief: project?.brief, plan, streaming: status === 'streaming' };
+  const critique = version ? critiques[version.id] : undefined;
   const say = useCallback((t: string) => {
     setToast(t);
     setTimeout(() => setToast((x) => (x === t ? '' : x)), 2600);
@@ -154,9 +165,11 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             },
             rotate: (r) => {
               coolDown(r.keyId, r.cooldownMs);
-              setLog((l) => [...l, `${r.provider} · ${r.model}: ${r.kind === 'rate' ? 'rate limited' : r.kind === 'quota' ? 'out of credit' : r.kind === 'auth' ? 'key rejected' : r.kind}, switching`].slice(-8));
-              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: '' } : v)));
-              if (i === 0) setCode('');
+              setLog((l) => [...l, `${r.provider} · ${r.model}: ${r.kind === 'rate' ? 'rate limited' : r.kind === 'quota' ? 'out of credit' : r.kind === 'auth' ? 'key rejected' : r.kind}, ${r.keep ? 'next model finishes it' : 'switching'}`].slice(-8));
+              if (!r.keep) {
+                setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: '' } : v)));
+                if (i === 0) setCode('');
+              }
             },
             done: (d) => {
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}` } : v)));
@@ -214,8 +227,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
         delta: (t) => setCode((c) => c + t),
         rotate: (r) => {
           coolDown(r.keyId, r.cooldownMs);
-          setCode('');
-          setLog((l) => [...l, `${r.provider}: ${r.kind}, switching`].slice(-8));
+          if (!r.keep) setCode('');
+          setLog((l) => [...l, `${r.provider}: ${r.kind}, ${r.keep ? 'next model finishes it' : 'switching'}`].slice(-8));
         },
         done: (d) => {
           commitVersion(proj, { id: uid(), at: Date.now(), html: d.html, note: text || 'Fixed audit issues', model: `${d.provider} · ${d.model}` });
@@ -243,6 +256,23 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
         if (a) setAudit(a);
       } catch {
         /* preview gone */
+      }
+      // Then the visual critic looks at the first screens of each new version (once per version).
+      const { version: v, kind: k, brief, plan: pl, streaming, asked } = live.current;
+      if (!v || streaming || asked.has(v.id) || !loadSettings().critique) return;
+      asked.add(v.id);
+      setCritiques((c) => ({ ...c, [v.id]: 'busy' }));
+      try {
+        const shot = await pv.current!.capture({ format: 'jpeg', scale: 1, maxHeight: 2000, quality: 0.7 });
+        const res = await fetch('/api/critique', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ image: shot.url, kind: k, brief, model: modelId(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
+        });
+        const c = res.ok ? ((await res.json()) as Critique) : null;
+        setCritiques((all) => ({ ...all, [v.id]: c ?? 'off' }));
+      } catch {
+        setCritiques((all) => ({ ...all, [v.id]: 'off' }));
       }
     }, 400);
   }, []);
@@ -474,6 +504,17 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
               />
               Help DI learn (anonymous)
             </label>
+            <label className="toggle small" title="A free vision model looks at each new design and names its weakest point, with a one-click fix.">
+              <input
+                type="checkbox"
+                checked={critic}
+                onChange={(e) => {
+                  setCritic(e.target.checked);
+                  saveSettings({ ...loadSettings(), critique: e.target.checked });
+                }}
+              />
+              Visual critique
+            </label>
 
             {html && (
               <form
@@ -685,6 +726,23 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             )
           ) : (
             <p className="muted small">Every design is checked for contrast, hierarchy, overflow, placeholder copy and AI-slop tells.</p>
+          )}
+          {critique === 'busy' && <p className="muted small critic">DI's critic is looking at the design…</p>}
+          {critique && typeof critique === 'object' && (
+            <div className="critic">
+              <p className="small">
+                <b>Critic: {critique.overall}/10</b>{' '}
+                <span className="muted">
+                  type {critique.typography} · layout {critique.layout} · colour {critique.colour} · polish {critique.polish} · originality {critique.originality}
+                </span>
+              </p>
+              {critique.worst && <p className="small">Weakest: {critique.worst}</p>}
+              {critique.fix && critique.overall < 9 && (
+                <button type="button" className="btn btn-sm btn-ghost wide" disabled={status === 'streaming'} title={critique.fix} onClick={() => refine(critique.fix)}>
+                  Apply the critic's fix
+                </button>
+              )}
+            </div>
           )}
         </section>
 

@@ -1029,3 +1029,13 @@ kbd {
 .free-toggle {
   margin-top: 18px;
 }
+
+/* DI's visual critic, under the audit */
+.critic {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.2));
+  display: grid;
+  gap: 6px;
+}
+.critic p { margin: 0; }

@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/mastepanoski/claude-skills/tree/ac3023830834f9c7c181649f31fbfd48c91837d3/skills/cognitive-walkthrough",
+  "repo": "https://github.com/mastepanoski/claude-skills",
+  "branch": "main",
+  "commit": "ac3023830834f9c7c181649f31fbfd48c91837d3",
+  "path": "skills/cognitive-walkthrough",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.185Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/common-findings-and-metrics.md",
+    "references/report-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

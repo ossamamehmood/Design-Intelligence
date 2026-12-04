@@ -1,0 +1,67 @@
+# DI measure free models: once a day, every keyless free model designs a social post and a landing page through
+# the real Studio route. Each design is rendered, audited, and judged by DI's free visual critic. The results
+# (quality, speed, output size, which models are broken) go to `data/public/free-models.json` on the `di-learning`
+# branch. DI Studio reads that file every 10 minutes and ranks the free pool by it, so a model that gets better,
+# worse or disappears is picked up without a deploy. `main` is never touched.
+name: DI measure free models
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: di-learning-branch
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: apps/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - run: npm ci
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+
+      - name: Build and start the Studio
+        env:
+          DI_TEST_PIN: '1'
+          DI_LEARNING: 'off'
+        run: |
+          npx next build
+          (npx next start -p 3100 > ../../studio.log 2>&1 &)
+          for i in $(seq 60); do curl -sf http://localhost:3100/api/free >/dev/null && break; sleep 2; done
+
+      - name: Fetch the current measurements
+        run: |
+          mkdir -p measured
+          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/di-learning/data/public/free-models.json" -o measured/free-models.json || echo '{"updatedAt":null,"models":{}}' > measured/free-models.json
+
+      - name: Test every free model on real designs
+        run: npx tsx scripts/test-free-models.ts --kinds social,landing --write measured/free-models.json --out measured/run.json
+
+      - name: Publish to di-learning
+        run: |
+          git fetch --depth 1 origin di-learning
+          git worktree add ../../learning origin/di-learning
+          cd ../../learning
+          git checkout -B di-learning
+          mkdir -p data/public
+          cp ../apps/studio/measured/free-models.json data/public/free-models.json
+          git config user.name "di-evolve[bot]"
+          git config user.email "di-evolve@users.noreply.github.com"
+          git add data/public/free-models.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "measure free models: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin di-learning

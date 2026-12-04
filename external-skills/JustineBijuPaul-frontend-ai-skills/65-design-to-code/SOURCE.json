@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/JustineBijuPaul/frontend-ai-skills/tree/f52d23c5b8f51caefccb97ea2bc88f6db7bc6120/skills/65-design-to-code",
+  "repo": "https://github.com/JustineBijuPaul/frontend-ai-skills",
+  "branch": "main",
+  "commit": "f52d23c5b8f51caefccb97ea2bc88f6db7bc6120",
+  "path": "skills/65-design-to-code",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.352Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

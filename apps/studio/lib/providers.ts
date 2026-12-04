@@ -26,6 +26,17 @@ export interface Provider {
   keyless?: boolean;
   /** Hard limit on total prompt characters (system + messages), when the provider has one. */
   maxPrompt?: number;
+  /** Extra request fields that switch a model's hidden reasoning off (free reasoning models otherwise spend the
+   *  whole output budget thinking and write nothing). Dropped automatically if a model insists on reasoning. */
+  noThink?: Record<string, unknown>;
+  /** Minimum gap between two requests to the same model from one IP (anonymous tiers are paced per IP). */
+  gapMs?: number;
+  /** The provider's endpoints allow direct browser calls (CORS), so visitors can use their own per-IP quota. */
+  browser?: boolean;
+  /** Which of the provider's listed models are free on the anonymous / free tier. */
+  freeOnly?: (id: string, meta: Record<string, unknown>) => boolean;
+  /** Where to list models, when it isn't `${baseUrl}/models`. */
+  modelsUrl?: string;
 }
 
 export const PROVIDERS: Provider[] = [
@@ -49,7 +60,12 @@ export const PROVIDERS: Provider[] = [
   { id: 'sambanova', name: 'SambaNova', wire: 'openai', baseUrl: 'https://api.sambanova.ai/v1', tier: 5, free: 'Free tier', defaults: ['DeepSeek-V3.1', 'Meta-Llama-3.3-70B-Instruct'], maxOut: 8000, keyUrl: 'https://cloud.sambanova.ai/apis' },
   { id: 'perplexity', name: 'Perplexity', wire: 'openai', baseUrl: 'https://api.perplexity.ai', prefixes: ['pplx-'], tier: 4, defaults: ['sonar-pro', 'sonar'], keyUrl: 'https://www.perplexity.ai/settings/api' },
   { id: 'pollinations', name: 'Pollinations', wire: 'openai', baseUrl: 'https://gen.pollinations.ai/v1', prefixes: ['sk_', 'pk_'], tier: 5, free: 'Free key with generous limits', defaults: ['openai-large', 'deepseek', 'openai'], maxOut: 16000, keyUrl: 'https://enter.pollinations.ai' },
-  { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', tier: 2, free: 'No key, slow (about 1 request per 15 s)', defaults: ['openai'], maxOut: 8000, maxPrompt: 15500, keyless: true, keyUrl: '' },
+  // ---- Keyless: work for every visitor with no key and no account (verified live; see lib/free-models.json).
+  { id: 'kilo', name: 'Kilo Gateway', wire: 'openai', baseUrl: 'https://ai-gateway.kilo.ai/api/v1', tier: 6, free: 'No key: free NVIDIA Nemotron, ERNIE and more (about 200 requests an hour)', defaults: ['nvidia/nemotron-3.5-super-vl:free', 'baidu/ernie-5.5-flash-preview:free', 'nvidia/nemotron-3.5-lightning:free'], maxOut: 32000, keyless: true, gapMs: 2000, noThink: { reasoning: { enabled: false } }, freeOnly: (id) => /:free$/.test(id) && !/(toolcall|guard|embed|whisper|tts)/i.test(id), keyUrl: 'https://app.kilo.ai' },
+  { id: 'ovh', name: 'OVHcloud AI Endpoints', wire: 'openai', baseUrl: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1', tier: 5, free: 'No key: open models hosted in the EU (2 requests a minute per model)', defaults: ['Qwen3.5-397B-A17B', 'DeepSeek-V4.1-Flash-1017', 'gpt-oss-120b'], maxOut: 16000, keyless: true, gapMs: 31_000, browser: true, noThink: { reasoning_effort: 'low' }, freeOnly: (id) => !/(guard|olala|whisper|tts|bge|embed|diffusion|clef|solaria|vl-|-vl)/i.test(id), keyUrl: 'https://endpoints.ai.cloud.ovh.net' },
+  { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', modelsUrl: 'https://text.pollinations.ai/models', tier: 3, free: 'No key: short replies (1,500 tokens), about 1 request per 15 s', defaults: ['openai'], maxOut: 1500, maxPrompt: 15500, keyless: true, gapMs: 15_000, browser: true, keyUrl: 'https://enter.pollinations.ai' },
+  { id: 'llm7', name: 'LLM7', wire: 'openai', baseUrl: 'https://api.llm7.io/v1', tier: 3, free: 'No key: small hourly allowance', defaults: ['codestral-latest', 'mistral-Nemo-Instruct-2407'], maxOut: 8000, keyless: true, gapMs: 4000, browser: true, freeOnly: (_id, m) => m.tier === 'turbo', keyUrl: 'https://token.llm7.io' },
+  { id: 'chat-at', name: 'ch.at', wire: 'openai', baseUrl: 'https://ch.at/v1', tier: 1, free: 'No key: small model, short replies', defaults: ['default'], maxOut: 4000, keyless: true, gapMs: 3000, browser: true, keyUrl: '' },
   { id: 'custom', name: 'Custom / local (OpenAI-compatible)', wire: 'openai', baseUrl: '', tier: 5, free: 'Ollama, LM Studio, vLLM, any gateway', defaults: [], keyUrl: '' },
 ];
 
@@ -75,6 +91,7 @@ const GOOD: Array<[RegExp, number]> = [
   [/gemini-(3|\d{2,})[\w.-]*pro/i, 38], [/gemini-2\.5-pro/i, 33], [/gemini-[23][\w.-]*flash/i, 24],
   [/grok-[45]/i, 33], [/grok-3/i, 25],
   [/kimi-k2/i, 30], [/glm-[45]\.\d/i, 29], [/qwen3[-_ ]?(max|coder)/i, 30], [/qwen3/i, 24], [/deepseek.*(v3|chat|r1|reasoner)/i, 28],
+  [/nemotron-3[\w.-]*(ultra|super)/i, 26], [/ernie-5/i, 25], [/qwen3\.[5-9]/i, 27], [/deepseek-v4/i, 29], [/kimi-k3/i, 32], [/glm-5/i, 31],
   [/gpt-oss-120b/i, 24], [/mistral-large|devstral|codestral/i, 24], [/llama-?4.*maverick/i, 22], [/llama-?3\.3-70b/i, 16], [/sonar-pro/i, 14],
 ];
 

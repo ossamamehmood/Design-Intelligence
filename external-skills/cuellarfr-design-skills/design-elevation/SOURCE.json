@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/design-elevation",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/design-elevation",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.224Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/carbon-design-system.md",
+    "references/color-systems.md",
+    "references/data-visualization.md",
+    "references/design-exemplars.md",
+    "references/design-interrogation.md",
+    "references/elevation-protocol.md",
+    "references/grid-systems.md",
+    "references/lightning-design-system.md",
+    "references/polaris-design-system.md",
+    "references/spacing-systems.md",
+    "references/spectrum-design-system.md",
+    "references/technique-catalog.md",
+    "references/typography-scales.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

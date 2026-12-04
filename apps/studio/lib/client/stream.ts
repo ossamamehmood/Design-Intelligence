@@ -17,14 +17,15 @@ export interface GenerateRequest {
   issues?: string[];
   arm?: string;
   useFree?: boolean;
+  prefer?: string;
 }
 
 export interface StreamHandlers {
   plan?: (p: PlanInfo) => void;
   model?: (m: { provider: string; providerName: string; model: string; attempt: number; keyId: string }) => void;
   delta?: (text: string) => void;
-  rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean }) => void;
-  done?: (d: { html: string; provider: string; model: string; keyId: string }) => void;
+  rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
+  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number }) => void;
   error?: (message: string) => void;
 }
 

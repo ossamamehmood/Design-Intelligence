@@ -9,7 +9,7 @@ export interface AuditResult {
 }
 export interface PreviewHandle {
   audit(): Promise<AuditResult>;
-  capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number }): Promise<{ url: string; width: number; height: number }>;
+  capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number; maxHeight?: number; quality?: number }): Promise<{ url: string; width: number; height: number }>;
   layers(opts?: { selector?: string; index?: number }): Promise<{ tree: Layer; width: number; height: number; title: string }>;
   setEditing(on: boolean): void;
   count(selector: string): number;

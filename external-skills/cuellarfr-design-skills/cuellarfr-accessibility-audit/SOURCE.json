@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/accessibility-audit",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/accessibility-audit",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.217Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "examples/audit-walkthrough.md",
+    "examples/quick-wins.md",
+    "references/common-issues-and-fixes.md",
+    "references/testing-tools-and-techniques.md",
+    "references/wcag-checklist.md",
+    "templates/accessibility-rules-file.md",
+    "templates/audit-report-template.md",
+    "templates/quick-checklist-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

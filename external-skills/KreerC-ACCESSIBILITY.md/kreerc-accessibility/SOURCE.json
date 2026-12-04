@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/KreerC/ACCESSIBILITY.md/tree/2bf8ddcf87e09dd0caac609abb979cc19aca2555/accessibility",
+  "repo": "https://github.com/KreerC/ACCESSIBILITY.md",
+  "branch": "main",
+  "commit": "2bf8ddcf87e09dd0caac609abb979cc19aca2555",
+  "path": "accessibility",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.178Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

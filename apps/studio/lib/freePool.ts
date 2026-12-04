@@ -1,19 +1,27 @@
 /**
- * DI's built-in free model pool: designs work with zero setup.
+ * DI's built-in free model pool: designs work with zero setup, for every visitor, with no key.
  *
- * The site owner adds free-tier keys once as Vercel environment variables (several per provider allowed,
- * comma-separated). Visitors never see them. DI discovers each provider's free models, ranks them for design
- * quality and learned reliability, and rotates through all of them: the best first, the next the moment one is
- * rate limited, out of quota or down, across providers and across keys. A keyless provider is the last resort.
- * Visitors who add their own keys go first; the pool backs them up.
+ * Two layers, both invisible to visitors:
+ *  1. Keyless providers that answer anonymously (Kilo Gateway, OVHcloud AI Endpoints, Pollinations, LLM7, ch.at).
+ *     Their free models are discovered live, so new free models join the day they appear.
+ *  2. Optional free-tier keys the site owner adds as environment variables (several per provider allowed,
+ *     comma-separated). They raise limits; nothing needs them.
+ *
+ * Every request is matched to models that suit the job (see `Task`): long pages go to models fast enough to finish
+ * inside the time budget, refines to models whose context fits the current design, short graphics to the best
+ * writer, and parallel directions spread across providers so no single free quota carries all three. Quality and
+ * speed come from live measurements (lib/free-models.json, written by scripts/test-free-models.mjs and refreshed by
+ * the evolve job) plus what DI learns from every real generation. Visitors who add their own keys go first.
  *
  *   GEMINI_API_KEY  GROQ_API_KEY  CEREBRAS_API_KEY  OPENROUTER_API_KEY  NVIDIA_API_KEY  GITHUB_MODELS_TOKEN
- *   MISTRAL_API_KEY  SAMBANOVA_API_KEY  HF_TOKEN  POLLINATIONS_API_KEY        (each may hold "key1,key2,...")
+ *   MISTRAL_API_KEY  SAMBANOVA_API_KEY  HF_TOKEN  POLLINATIONS_API_KEY  KILO_API_KEY  (each may hold "key1,key2,...")
  *   DI_FREE_CUSTOM  extra OpenAI-compatible endpoints: "https://host/v1|key|model-a,model-b; ..." (e.g. your own Ollama)
- *   DI_FREE_DAILY_LIMIT  designs per visitor per day on the pool (default 40)   DI_FREE_KEYLESS=off  no keyless fallback
+ *   DI_FREE_DAILY_LIMIT  designs per visitor per day on the pool (default 60)
+ *   DI_FREE_KEYLESS=off  no keyless providers   DI_FREE_DISABLE=ovh,llm7  switch off single keyless providers
  */
-import { listModels } from './llm';
-import { modelScore, providerById, rankModels, type Candidate, type Provider } from './providers';
+import measured from './free-models.json';
+import { listModelsMeta } from './llm';
+import { modelScore, PROVIDERS, providerById, type Candidate, type Provider } from './providers';
 
 const ENV: Array<{ provider: string; vars: string[] }> = [
   { provider: 'gemini', vars: ['GEMINI_API_KEY', 'GEMINI_API_KEYS', 'GOOGLE_API_KEY'] },
@@ -26,19 +34,43 @@ const ENV: Array<{ provider: string; vars: string[] }> = [
   { provider: 'sambanova', vars: ['SAMBANOVA_API_KEY'] },
   { provider: 'huggingface', vars: ['HF_TOKEN', 'HUGGINGFACE_API_KEY'] },
   { provider: 'pollinations', vars: ['POLLINATIONS_API_KEY'] },
+  { provider: 'kilo', vars: ['KILO_API_KEY'] },
 ];
 
-/** Only models that are free on these providers' free tiers. */
+/** Only models that are free on these providers' free tiers (keyed). Keyless providers carry their own `freeOnly`. */
 const FREE_FILTER: Record<string, (id: string) => boolean> = {
   openrouter: (id) => /:free$/.test(id) || id === 'openrouter/free',
+  kilo: (id) => /:free$/.test(id),
   gemini: (id) => /gemini-[\d.]+-(flash|pro)/i.test(id) && !/(image|tts|audio|live|embedding|thinking-exp)/i.test(id),
 };
+
+// ------------------------------------------------------------------------------------------ measured catalog
+
+export interface Measured {
+  ok: boolean; // completed a real design in the last test
+  quality?: number; // 0..100, rendered audit + structure checks of real designs
+  cps?: number; // output characters per second while streaming
+  ttft?: number; // seconds to first visible token
+  maxChars?: number; // longest single reply seen (before a continuation was needed)
+  context?: number; // context window in tokens, when the provider reports it
+  thinks?: boolean; // reasoning cannot be switched off
+  error?: string; // why it failed, when it did
+  testedAt?: string;
+}
+export type Catalog = { updatedAt: string | null; models: Record<string, Measured> };
+let catalog: Catalog = measured as Catalog;
+/** Newer measurements (the evolve job's health check) replace the bundled ones without a deploy. */
+export function useCatalog(c: Catalog | null | undefined) {
+  if (c?.models && (!catalog.updatedAt || (c.updatedAt ?? '') > catalog.updatedAt)) catalog = c;
+}
+export const measuredFor = (provider: string, model: string): Measured | undefined => catalog.models[`${provider}:${model}`];
+
+// ------------------------------------------------------------------------------------------------ the pool
 
 export interface HouseKey {
   id: string; // house:<provider>:<n>  (never contains the key)
   provider: Provider;
   key: string;
-  models?: string[];
 }
 
 export function houseKeys(): HouseKey[] {
@@ -55,59 +87,162 @@ export function houseKeys(): HouseKey[] {
     const base = providerById('custom')!;
     out.push({ id: `house:custom:${n + 1}`, provider: { ...base, name: 'Custom', baseUrl, defaults: models.split(',').map((m) => m.trim()).filter(Boolean) }, key });
   });
-  if (process.env.DI_FREE_KEYLESS !== 'off') out.push({ id: 'house:pollinations-open:1', provider: providerById('pollinations-open')!, key: '' });
+  if (process.env.DI_FREE_KEYLESS !== 'off') {
+    const off = new Set((process.env.DI_FREE_DISABLE ?? '').split(',').map((x) => x.trim()).filter(Boolean));
+    for (const p of PROVIDERS.filter((x) => x.keyless && !off.has(x.id))) out.push({ id: `house:${p.id}:open`, provider: p, key: '' });
+  }
   return out;
 }
 
-const discovered = new Map<string, { at: number; models: string[] }>();
+const discovered = new Map<string, { at: number; models: Array<{ id: string; context?: number }> }>();
 
-async function modelsFor(h: HouseKey): Promise<string[]> {
+/** A provider's free models: live from its catalogue (cached 6 h), else the measured list, else defaults. */
+async function modelsFor(h: HouseKey): Promise<Array<{ id: string; context?: number }>> {
   const cached = discovered.get(h.id);
   if (cached && Date.now() - cached.at < 6 * 3600_000) return cached.models;
-  let ranked = h.provider.defaults;
-  try {
-    const all = await listModels(h.provider, h.key, h.provider.id === 'custom' ? h.provider.baseUrl : undefined, AbortSignal.timeout(4000));
-    const free = all.filter(FREE_FILTER[h.provider.id] ?? (() => true));
-    const r = rankModels(free, h.provider, 4);
-    if (r.length) ranked = r;
-  } catch {
-    /* defaults */
+  const known = Object.keys(catalog.models).filter((k) => k.startsWith(`${h.provider.id}:`)).map((k) => k.slice(h.provider.id.length + 1));
+  let models = [...new Set([...known, ...h.provider.defaults])].map((id) => ({ id }));
+  if (h.provider.id !== 'chat-at') {
+    try {
+      const all = await listModelsMeta(h.provider, h.key, h.provider.id === 'custom' ? h.provider.baseUrl : undefined, AbortSignal.timeout(4000));
+      const freeOnly = h.provider.keyless && h.provider.freeOnly ? h.provider.freeOnly : FREE_FILTER[h.provider.id] ? (id: string) => FREE_FILTER[h.provider.id](id) : () => true;
+      const free = all.filter((m) => freeOnly(m.id, m.meta) && (modelScore(m.id, h.provider) > 0 || measuredFor(h.provider.id, m.id)?.ok));
+      if (free.length) models = free.map((m) => ({ id: m.id, context: m.context }));
+    } catch {
+      /* keep the measured list */
+    }
   }
-  discovered.set(h.id, { at: Date.now(), models: ranked });
-  return ranked;
+  discovered.set(h.id, { at: Date.now(), models });
+  return models;
 }
 
-/** Server-side cooldowns for pool keys (per instance), so a rate-limited key is skipped for a while. */
+// --------------------------------------------------------------------------------------- choosing models
+
+/** What a request needs, so the pool can pick models that will actually finish it well. */
+export interface Task {
+  kind: string;
+  mode: 'generate' | 'refine';
+  promptChars: number; // system + messages
+  expectChars: number; // roughly how much HTML the reply will be
+  budgetMs: number; // time left for the whole request
+}
+
+/** Typical finished size of each format, in characters of HTML (measured from good designs). */
+const EXPECT: Record<string, number> = { landing: 30000, deck: 34000, brand: 26000, system: 30000, app: 22000, dashboard: 24000, mobile: 22000, carousel: 20000, email: 14000, logo: 14000, motion: 12000, poster: 9000, social: 8000, story: 8000 };
+export const expectedChars = (kind: string, mode: 'generate' | 'refine', htmlChars = 0) => (mode === 'refine' && htmlChars ? Math.round(htmlChars * 1.1) : EXPECT[kind] ?? 20000);
+
+/** Unmeasured models: speed and quality guesses from the model name, so new free models still get a fair try. */
+function prior(p: Provider, model: string): Required<Pick<Measured, 'quality' | 'cps' | 'ttft'>> {
+  const s = modelScore(model, p); // ~10..45
+  return { quality: Math.max(20, Math.min(70, s * 1.6)), cps: 200, ttft: 5 };
+}
+
+/** Expected seconds to finish this task on this model, including continuation calls and the provider's pacing. */
+export function estimateSeconds(p: Provider, model: string, task: Task): number {
+  const m = measuredFor(p.id, model);
+  const pr = prior(p, model);
+  const cps = m?.cps ?? pr.cps;
+  const perCall = Math.min(m?.maxChars ?? Infinity, (p.maxOut ?? 16000) * 3.2);
+  const calls = Math.max(1, Math.ceil(task.expectChars / perCall));
+  const gaps = (calls - 1) * Math.max(0, (p.gapMs ?? 0) / 1000 - task.expectChars / calls / cps);
+  return (m?.ttft ?? pr.ttft) * calls + task.expectChars / cps + gaps;
+}
+
+/** How well a (provider, model) suits a task: design quality first, then whether it finishes in time, then speed. */
+export function fitScore(p: Provider, model: string, task: Task, context?: number): number {
+  const m = measuredFor(p.id, model);
+  if (m && !m.ok) return -1; // failed its last real test: only tried after everything else
+  if (p.maxPrompt && task.promptChars > p.maxPrompt) return -1;
+  const ctx = context ?? m?.context;
+  if (ctx && (task.promptChars + task.expectChars) / 3.4 > ctx) return -1;
+  const quality = m?.quality ?? prior(p, model).quality;
+  const secs = estimateSeconds(p, model, task);
+  const budget = task.budgetMs / 1000;
+  // Finishing matters more than polish: a model that can't finish in time loses most of its quality.
+  const timeFit = secs <= budget * 0.6 ? 0 : secs <= budget * 0.9 ? -12 : -40;
+  const speed = Math.max(0, 8 - secs / 30); // up to +8 for very fast models
+  const unmeasured = m ? 0 : -6; // a measured model beats an equally promising guess
+  // Every continuation call is another wait and another seam that can break: prefer models that write it in one go.
+  const perCall = Math.min(m?.maxChars ?? Infinity, (p.maxOut ?? 16000) * 3.2);
+  const seams = -3 * Math.max(0, Math.ceil(task.expectChars / perCall) - 2);
+  return quality + timeFit + speed + unmeasured + seams;
+}
+
+// Pacing and cooldowns, per server instance. Anonymous tiers are limited per IP, so DI spaces its own calls.
+const lastUse = new Map<string, number>();
 const cooldown = new Map<string, number>();
+const gapKey = (c: Candidate) => (c.provider.id === 'ovh' ? `${c.keyId}|${c.model}` : c.keyId);
+export function markUsed(c: Candidate) {
+  if (c.provider.gapMs) lastUse.set(gapKey(c), Date.now());
+}
+/** Milliseconds until this candidate may be called again without tripping its provider's per-IP limit. */
+export function waitFor(c: Candidate, now = Date.now()): number {
+  const g = c.provider.gapMs ? (lastUse.get(gapKey(c)) ?? 0) + c.provider.gapMs - now : 0;
+  const cool = Math.max(cooldown.get(c.keyId) ?? 0, cooldown.get(`${c.keyId}|${c.model}`) ?? 0) - now;
+  return Math.max(0, g, cool);
+}
 export function coolHouse(keyId: string, ms: number) {
   if (keyId.startsWith('house:') && ms > 0) cooldown.set(keyId, Date.now() + ms);
 }
 
-export async function houseCandidates(bonus: (provider: string, model: string) => number): Promise<Candidate[]> {
+/**
+ * Every free (key, model) pair worth trying for this task, best first. `bonus` adds what DI learned about each
+ * model's real reliability and quality on this kind of job. `spread` (0, 1, 2 for the parallel directions) starts
+ * each direction on a different provider when a comparable one exists, so they don't share one rate limit.
+ */
+export async function houseCandidates(bonus: (provider: string, model: string) => number, task: Task, spread = 0, pin?: string): Promise<Candidate[]> {
   const keys = houseKeys();
   const lists = await Promise.all(keys.map(async (h) => ({ h, models: await modelsFor(h) })));
   const out: Candidate[] = [];
-  for (const { h, models } of lists)
-    models.slice(0, 3).forEach((m, i) =>
-      out.push({ keyId: h.id, provider: h.provider, key: h.key, baseUrl: h.provider.baseUrl, model: m, score: modelScore(m, h.provider) + bonus(h.provider.id, m) - i * 0.01 - (h.provider.keyless ? 50 : 0) })
-    );
+  for (const { h, models } of lists) {
+    const scored = models
+      .map((m) => ({ id: m.id, s: fitScore(h.provider, m.id, task, m.context) + bonus(h.provider.id, m.id) }))
+      .sort((a, b) => b.s - a.s)
+      // The best few per provider; a model the visitor picked is always included.
+      .filter((m, i) => i < (h.provider.keyless ? 5 : 3) || `${h.provider.id}:${m.id}` === pin);
+    for (const m of scored) out.push({ keyId: h.id, provider: h.provider, key: h.key, baseUrl: h.provider.baseUrl, model: m.id, score: m.s });
+  }
   const now = Date.now();
-  const cooling = (c: Candidate) => (cooldown.get(c.keyId) ?? 0) > now || (cooldown.get(`${c.keyId}|${c.model}`) ?? 0) > now;
-  // Interleave keys of the same provider so load spreads across them.
-  return out.sort((a, b) => Number(cooling(a)) - Number(cooling(b)) || b.score - a.score);
+  const busy = (c: Candidate) => waitFor(c, now) > 20_000; // usable within 20 s: wait for it; longer: try others first
+  let ranked = out.sort((a, b) => Number(busy(a)) - Number(busy(b)) || Number(a.score < 0) - Number(b.score < 0) || b.score - a.score);
+  if (spread > 0 && ranked.length > 1) {
+    // Lead with the best model of the spread-th best provider, if it is within reach of the overall best.
+    const leaders: Candidate[] = [];
+    for (const c of ranked) if (!leaders.some((l) => l.provider.id === c.provider.id)) leaders.push(c);
+    const pick = leaders[spread % leaders.length];
+    if (pick && pick.score >= ranked[0].score - 15 && !busy(pick)) ranked = [pick, ...ranked.filter((c) => c !== pick)];
+  }
+  return ranked;
+}
+
+/** Every free model the pool can reach right now, per provider (for health checks and the test harness). */
+export async function allFreeModels(): Promise<Array<{ provider: string; keyless: boolean; models: Array<{ id: string; context?: number }> }>> {
+  const keys = houseKeys();
+  const seen = new Set<string>();
+  const out = [];
+  for (const h of keys) {
+    if (seen.has(h.provider.id)) continue;
+    seen.add(h.provider.id);
+    out.push({ provider: h.provider.id, keyless: !!h.provider.keyless, models: await modelsFor(h) });
+  }
+  return out;
 }
 
 export function poolSummary() {
   const keys = houseKeys();
-  const by = new Map<string, number>();
-  for (const k of keys) by.set(k.provider.name, (by.get(k.provider.name) ?? 0) + 1);
-  return { providers: [...by.entries()].map(([name, keys]) => ({ name, keys })), models: [...discovered.entries()].map(([id, d]) => ({ key: id, models: d.models })) };
+  const by = new Map<string, { keys: number; keyless: boolean }>();
+  for (const k of keys) by.set(k.provider.name, { keys: (by.get(k.provider.name)?.keys ?? 0) + (k.key ? 1 : 0), keyless: !!k.provider.keyless });
+  return {
+    providers: [...by.entries()].map(([name, v]) => ({ name, ...v })),
+    measuredAt: catalog.updatedAt,
+    models: [...discovered.entries()].map(([id, d]) => ({ key: id, models: d.models.map((m) => m.id) })),
+  };
 }
 
 // Per-visitor daily allowance on the pool (best-effort, per instance): protects the shared free quotas.
 const usage = new Map<string, { day: string; n: number }>();
 export function allowFree(sid: string): boolean {
-  const limit = Number(process.env.DI_FREE_DAILY_LIMIT ?? 40);
+  const limit = Number(process.env.DI_FREE_DAILY_LIMIT ?? 60);
   const day = new Date().toISOString().slice(0, 10);
   const u = usage.get(sid);
   const cur = u && u.day === day ? u : { day, n: 0 };

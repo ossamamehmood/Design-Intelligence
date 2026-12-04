@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/design-ops",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/design-ops",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.227Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "examples/design-sprint-walkthrough.md",
+    "examples/handoff-walkthrough.md",
+    "references/design-qa.md",
+    "references/design-sprints.md",
+    "references/documentation-standards.md",
+    "references/handoff-process.md",
+    "references/team-rituals.md",
+    "templates/design-sprint-template.md",
+    "templates/handoff-checklist-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/design-systems",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/design-systems",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.229Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "examples/component-spec-walkthrough.md",
+    "examples/system-audit-walkthrough.md",
+    "references/component-hierarchy.md",
+    "references/design-tokens.md",
+    "references/governance-and-maintenance.md",
+    "references/pattern-documentation.md",
+    "references/perceptual-patterns.md",
+    "templates/component-spec-template.md",
+    "templates/design-system-audit-template.md",
+    "templates/token-architecture-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

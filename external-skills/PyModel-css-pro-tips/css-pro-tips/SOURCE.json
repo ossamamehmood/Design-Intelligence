@@ -1,0 +1,71 @@
+{
+  "source": "https://github.com/PyModel/css-pro-tips/tree/e2072b7b509006fc6c3ebc0d3de73ffa60559de7/",
+  "repo": "https://github.com/PyModel/css-pro-tips",
+  "branch": "main",
+  "commit": "e2072b7b509006fc6c3ebc0d3de73ffa60559de7",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.326Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".github/workflows/validate.yml",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "content/capabilities.yml",
+    "content/evidence.yml",
+    "content/manifest.yml",
+    "content/modules/00-operating-policy.md",
+    "content/modules/01-architecture.md",
+    "content/modules/02-layout-containers.md",
+    "content/modules/03-typography-fonts.md",
+    "content/modules/04-color-theming.md",
+    "content/modules/05-state-forms-interaction.md",
+    "content/modules/06-motion-transitions.md",
+    "content/modules/07-accessibility-preferences.md",
+    "content/modules/08-performance.md",
+    "content/modules/09-tooling.md",
+    "content/modules/10-experimental-watchlist.md",
+    "content/modules/11-execution-contract.md",
+    "content/policies.yml",
+    "docs/evidence-index.md",
+    "docs/review-2026-09-04.md",
+    "package-lock.json",
+    "package.json",
+    "references/accessibility-preferences.md",
+    "references/architecture.md",
+    "references/color-theming.md",
+    "references/compatibility.md",
+    "references/execution-contract.md",
+    "references/experimental-watchlist.md",
+    "references/layout-containers.md",
+    "references/motion-transitions.md",
+    "references/performance.md",
+    "references/policies.md",
+    "references/state-forms-interaction.md",
+    "references/tooling.md",
+    "references/typography-fonts.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 1,
+      "kb": 6,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 5,
+      "kb": 79,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

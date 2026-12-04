@@ -47,7 +47,8 @@ function capture(m){
  function go(){var H=window.htmlToImage;var target=m.selector?document.querySelectorAll(m.selector)[m.index||0]:document.documentElement;if(!target){post({type:'capture',id:m.id,error:'Nothing to capture'});return}
   var r=target.getBoundingClientRect();var opts={pixelRatio:m.scale||2,cacheBust:true,width:Math.ceil(target===document.documentElement?document.documentElement.scrollWidth:r.width),height:Math.ceil(target===document.documentElement?document.documentElement.scrollHeight:r.height),backgroundColor:getComputedStyle(document.body).backgroundColor,filter:function(n){return !(n.tagName==='SCRIPT'||(n.hasAttribute&&n.hasAttribute('data-di-ui')))}};
   if(target===document.documentElement){opts.style={transform:'none'}}
-  var f=m.format==='jpeg'?H.toJpeg:H.toPng;if(m.format==='jpeg')opts.quality=0.92;
+  if(m.maxHeight&&opts.height>m.maxHeight){opts.height=m.maxHeight}
+  var f=m.format==='jpeg'?H.toJpeg:H.toPng;if(m.format==='jpeg')opts.quality=m.quality||0.92;
   document.documentElement.classList.add('di-capturing');
   f(target===document.documentElement?document.body:target,target===document.documentElement?Object.assign(opts,{width:opts.width,height:opts.height}):opts).then(function(url){document.documentElement.classList.remove('di-capturing');post({type:'capture',id:m.id,url:url,width:opts.width,height:opts.height})}).catch(function(e){document.documentElement.classList.remove('di-capturing');post({type:'capture',id:m.id,error:String(e&&e.message||e)})})}
  if(window.htmlToImage){go()}else{var s=document.createElement('script');s.src=ORIGIN+'/vendor/html-to-image.js';s.onload=go;s.onerror=function(){post({type:'capture',id:m.id,error:'Could not load the capture library'})};document.head.appendChild(s)}

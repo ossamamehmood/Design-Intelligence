@@ -153,7 +153,7 @@ export default function Home() {
                 Free by default. <span className="serif">Better</span> with your key.
               </h2>
               <p className="sub">
-                DI works free out of the box: a built-in pool of free models from Gemini, Groq, Cerebras, OpenRouter, NVIDIA and more, ranked for design and rotated automatically. Paste your own keys for priority and premium models; DI recognises them, ranks their models, and keeps the free pool as backup.
+                DI works free out of the box: a built-in pool of free models that needs no key and no sign-up (Kilo Gateway, OVHcloud, Pollinations, LLM7 and more). Every model is tested on real designs, and DI picks the best one for each job and switches the moment one is busy. Paste your own keys for priority and premium models; DI recognises them, ranks their models, and keeps the free pool as backup.
               </p>
               <ul className="checks">
                 <li>Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral</li>

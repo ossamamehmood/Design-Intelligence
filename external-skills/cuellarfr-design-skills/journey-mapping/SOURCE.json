@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/cuellarfr/design-skills/tree/7e25e66e87f64f9d3dea22198f9e29937e7c48f5/skills/journey-mapping",
+  "repo": "https://github.com/cuellarfr/design-skills",
+  "branch": "main",
+  "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+  "path": "skills/journey-mapping",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.234Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "examples/cjm-walkthrough.md",
+    "examples/diagram-selection-scenarios.md",
+    "references/alignment-workshops.md",
+    "references/customer-journey-maps.md",
+    "references/experience-maps-and-models.md",
+    "references/flow-diagramming-visual-vocabulary.md",
+    "references/service-blueprints.md",
+    "templates/customer-journey-map-template.md",
+    "templates/empathy-map-template.md",
+    "templates/service-blueprint-template.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

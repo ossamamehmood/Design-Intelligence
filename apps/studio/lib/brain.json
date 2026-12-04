@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-04",
- "skillCount": 559,
+ "skillCount": 660,
  "topics": {
   "landing": {
    "skills": [
@@ -88,10 +88,11 @@
   "app": {
    "skills": [
     {
-     "name": "di-ux-principles",
-     "trust": "di",
+     "name": "ui-radar",
+     "trust": "vetted",
      "rules": [
-      "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."
+      "Keep zero to three strong references. One can be enough.",
+      "any brand-specific element that must not be copied."
      ]
     },
     {
@@ -115,13 +116,10 @@
      ]
     },
     {
-     "name": "nielsen-usability-heuristics",
-     "trust": "vetted",
+     "name": "di-ux-principles",
+     "trust": "di",
      "rules": [
-      "Never leave a user wondering whether an action was registered",
-      "Use terminology the target audience uses, not what the engineering team uses",
-      "Use the same label for the same action across the entire product",
-      "Do not rename standard web patterns (e.g. calling a \"breadcrumb\" a \"path trail\")"
+      "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."
      ]
     },
     {
@@ -135,24 +133,6 @@
      ]
     },
     {
-     "name": "frontend-ui-standards",
-     "trust": "vetted",
-     "rules": [
-      "Extending the old component would make it unclear or fragile.",
-      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
-      "Use the project type scale or platform text styles first.",
-      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
-     ]
-    },
-    {
-     "name": "ui-radar",
-     "trust": "vetted",
-     "rules": [
-      "Keep zero to three strong references. One can be enough.",
-      "any brand-specific element that must not be copied."
-     ]
-    },
-    {
      "name": "material-design-3-ui",
      "trust": "vetted",
      "rules": [
@@ -161,9 +141,29 @@
       "Use semantic design tokens instead of scattered one-off values.",
       "Choose components by purpose and behavior, not visual resemblance."
      ]
+    },
+    {
+     "name": "web-design-engineer",
+     "trust": "vetted",
+     "rules": [
+      "Prefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch",
+      "Use text-wrap: pretty for better line breaking",
+      "Use @container queries for component-level responsiveness",
+      "❌ Using emoji as icon substitutes (\"I don't have an icon library, so I'll use 🚀 ⚡ ✨ as fillers\")"
+     ]
+    },
+    {
+     "name": "frontend-ui-standards",
+     "trust": "vetted",
+     "rules": [
+      "Extending the old component would make it unclear or fragile.",
+      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
+      "Use the project type scale or platform text styles first.",
+      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
+     ]
     }
    ],
-   "guidance": "Jakob: use conventions users already know (logo top-left goes home, cart top-right).\nCheck against all rules in the guidelines\nGet the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha\nReview the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nNever leave a user wondering whether an action was registered\nUse terminology the target audience uses, not what the engineering team uses\nUse the same label for the same action across the entire product\nSpacing is structure. Use an 8 px grid. Tighter gaps group related elements; generous gaps let hero content breathe.\nModal inside modal — use a page or drawer for complex flows\nDisabled submit with no explanation — always indicate what's missing\nExtending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.\nUse the project type scale or platform text styles first.\nKeep zero to three strong references. One can be enough.\nany brand-specific element that must not be copied."
+   "guidance": "Keep zero to three strong references. One can be enough.\nany brand-specific element that must not be copied.\nCheck against all rules in the guidelines\nGet the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha\nReview the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nJakob: use conventions users already know (logo top-left goes home, cart top-right).\nSpacing is structure. Use an 8 px grid. Tighter gaps group related elements; generous gaps let hero content breathe.\nModal inside modal — use a page or drawer for complex flows\nDisabled submit with no explanation — always indicate what's missing\nDo not silently mix Material 2 rules into Material 3.\nStart from the user’s task, content, hierarchy, and platform before styling.\nUse semantic design tokens instead of scattered one-off values.\nPrefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch\nUse text-wrap: pretty for better line breaking\nUse @container queries for component-level responsiveness"
   },
   "dashboard": {
    "skills": [
@@ -205,13 +205,23 @@
      ]
     },
     {
-     "name": "data-visualization",
+     "name": "data-visualization-accessibility",
      "trust": "vetted",
      "rules": [
-      "Use annotation to highlight key insights",
-      "Colorblind-safe palettes (avoid red-green only)",
-      "Choose the simplest chart that communicates the insight",
-      "Label directly on the chart when possible (avoid legends)"
+      "Color - CVD-safe palette, patterns/textures/labels beyond color, 3:1 adjacent element contrast",
+      "Keyboard - Tab to chart, arrows between points, Enter for tooltips, Escape to dismiss, visible focus",
+      "Screen Reader - Chart type/title/summary on focus, meaningful data point announcements, trend descriptions",
+      "Responsive - Reflow at 400% zoom, pointer targets at least 24x24 CSS px (2.5.8, AA; 44x44 for 2.5.5, AAA), scalable text"
+     ]
+    },
+    {
+     "name": "dashboard-design",
+     "trust": "vetted",
+     "rules": [
+      "Honest: a number is the same everywhere it appears, estimates are labelled, a tiny base never shouts.",
+      "Pick a layout, then the hierarchy. For a new screen, propose two named layouts from references/layout-ideas.md with one line each and let the user choose.",
+      "Comparison: the previous period is a grey or dashed line; an unfinished period is drawn dashed. A base under ~5 reads \"was 1\" in grey, never a red −100%.",
+      "Width grows with the screen on dashboards: more columns, never a narrow column floating in white space."
      ]
     },
     {
@@ -233,19 +243,9 @@
       "Accessibility-First: Leverage Radix UI primitives, add focus states, use semantic HTML",
       "Design Tokens: Use consistent spacing scale, color palettes, typography system"
      ]
-    },
-    {
-     "name": "frontend-design",
-     "trust": "vetted",
-     "rules": [
-      "Accenting just a single word or phrase in a headline, like putting one word in italic/bold or a different color.",
-      "Adding unnecessary typographic labels above content.",
-      "a near-black background with a single bright acid-green or vermilion accent;",
-      "a broadsheet-style layout with hairline rules, zero border-radius, and dense newspaper-like columns;"
-     ]
     }
    ],
-   "guidance": "Never saturated hues — dashboards live on screens for 8 hours.\nProportional figures in numeric columns — always tabular-nums.\nVertical bar chart for time-series — use area/line.\nWho reads this, and what decision do they make from it? A revenue console for an operator and a trading desk for a dealer look nothing alike.\nA stacked area sums to the total; bands must not cross or leave gaps. The usual bug is reversing the baseline by index instead of by coordinate, which shows as dark wedges between bands.\nA waterfall needs connectors, and the closing bar must equal opening plus the steps.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nJakob: use conventions users already know (logo top-left goes home, cart top-right).\nUse annotation to highlight key insights\nColorblind-safe palettes (avoid red-green only)\nChoose the simplest chart that communicates the insight\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nUtility-First Styling: Use Tailwind classes directly; extract components only for true repetition\nMobile-First Responsive: Start with mobile styles, layer responsive variants"
+   "guidance": "Never saturated hues — dashboards live on screens for 8 hours.\nProportional figures in numeric columns — always tabular-nums.\nVertical bar chart for time-series — use area/line.\nWho reads this, and what decision do they make from it? A revenue console for an operator and a trading desk for a dealer look nothing alike.\nA stacked area sums to the total; bands must not cross or leave gaps. The usual bug is reversing the baseline by index instead of by coordinate, which shows as dark wedges between bands.\nA waterfall needs connectors, and the closing bar must equal opening plus the steps.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nJakob: use conventions users already know (logo top-left goes home, cart top-right).\nColor - CVD-safe palette, patterns/textures/labels beyond color, 3:1 adjacent element contrast\nKeyboard - Tab to chart, arrows between points, Enter for tooltips, Escape to dismiss, visible focus\nScreen Reader - Chart type/title/summary on focus, meaningful data point announcements, trend descriptions\nHonest: a number is the same everywhere it appears, estimates are labelled, a tiny base never shouts.\nPick a layout, then the hierarchy. For a new screen, propose two named layouts from references/layout-ideas.md with one line each and let the user choose.\nComparison: the previous period is a grey or dashed line; an unfinished period is drawn dashed. A base under ~5 reads \"was 1\" in grey, never a red −100%.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily"
   },
   "mobile": {
    "skills": [
@@ -374,32 +374,27 @@
      ]
     },
     {
-     "name": "brand",
+     "name": "sp-brand-kit",
      "trust": "vetted",
      "rules": []
     },
     {
-     "name": "brand-visual-language",
+     "name": "brand-guidelines",
      "trust": "vetted",
      "rules": [
-      "Keep the brand font for headings and display — this is where brand identity lives",
-      "Avoid two display fonts or two highly characterful fonts together",
-      "[ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding, and a drawn shape where a strong mark needs proportions the icon set lacks?",
-      "[ ] Are verb icons reserved for actions, never used as type markers?"
+      "Accessibility requirements (contrast ratios for digital use)",
+      "[ ] Never use the logo smaller than [X]px",
+      "[ ] Never use colors outside the approved palette",
+      "[ ] Never use fonts outside the brand system"
      ]
     },
     {
-     "name": "brand-audit",
+     "name": "brand",
      "trust": "vetted",
-     "rules": [
-      "Are there 3 or more versions of the logo in active use?",
-      "What three words would you use to describe how the brand currently writes?",
-      "Does the brand use the audience's language?",
-      "Is there a clear reason to choose this brand over alternatives?"
-     ]
+     "rules": []
     }
    ],
-   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nSubstrate: choose Neutral White #FAFAF7, Cool Gray #E9E9E5, or Pale Beige #F5F1E8.\nPlate limit: use two assigned printing plates by default and never more than two ink plates; explicit one-ink requests use one plate.\nPaper exposure: keep the paper visible. Never tint the whole page into a digital monochrome wash.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nKeep the brand font for headings and display — this is where brand identity lives\nAvoid two display fonts or two highly characterful fonts together\n[ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding, and a drawn shape where a strong mark needs proportions the icon set lacks?\nAre there 3 or more versions of the logo in active use?"
+   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nSubstrate: choose Neutral White #FAFAF7, Cool Gray #E9E9E5, or Pale Beige #F5F1E8.\nPlate limit: use two assigned printing plates by default and never more than two ink plates; explicit one-ink requests use one plate.\nPaper exposure: keep the paper visible. Never tint the whole page into a digital monochrome wash.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nAccessibility requirements (contrast ratios for digital use)\n[ ] Never use the logo smaller than [X]px\n[ ] Never use colors outside the approved palette"
   },
   "social": {
    "skills": [
@@ -451,6 +446,11 @@
      ]
     },
     {
+     "name": "sp-brand-kit",
+     "trust": "vetted",
+     "rules": []
+    },
+    {
      "name": "di-brand-identity",
      "trust": "di",
      "rules": [
@@ -461,27 +461,17 @@
      ]
     },
     {
-     "name": "brand-identity",
+     "name": "brand-guidelines",
      "trust": "vetted",
      "rules": [
-      "Avoid — anything that must not appear in the identity?",
-      "Use case — where will the identity live? (digital, print, packaging, signage)",
-      "2 sentences on what this means in practice for this brand's visual decisions",
-      "Write for a designer who hasn't seen the brand yet"
-     ]
-    },
-    {
-     "name": "brand-audit",
-     "trust": "vetted",
-     "rules": [
-      "Are there 3 or more versions of the logo in active use?",
-      "What three words would you use to describe how the brand currently writes?",
-      "Does the brand use the audience's language?",
-      "Is there a clear reason to choose this brand over alternatives?"
+      "Accessibility requirements (contrast ratios for digital use)",
+      "[ ] Never use the logo smaller than [X]px",
+      "[ ] Never use colors outside the approved palette",
+      "[ ] Never use fonts outside the brand system"
      ]
     }
    ],
-   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nEm dashes in posts. Use a period or a line break.\nGet transcript — use Whisper, Descript, or your podcast host's transcription\nCheck what's connected. Ask the user what they schedule with.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nSafe zones: critical content in central 70-80% of canvas\nCTA: one per banner, bottom-right, min 44px height, action verb\nTypography: max 2 fonts, min 16px body, ≥32px headline\nUse a subset of the product color palette\nWhen to use vs when not to use illustrations\nKeep a consistent style across all illustrations\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAvoid — anything that must not appear in the identity?"
+   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nEm dashes in posts. Use a period or a line break.\nGet transcript — use Whisper, Descript, or your podcast host's transcription\nCheck what's connected. Ask the user what they schedule with.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nSafe zones: critical content in central 70-80% of canvas\nCTA: one per banner, bottom-right, min 44px height, action verb\nTypography: max 2 fonts, min 16px body, ≥32px headline\nUse a subset of the product color palette\nWhen to use vs when not to use illustrations\nKeep a consistent style across all illustrations\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAccessibility requirements (contrast ratios for digital use)"
   },
   "deck": {
    "skills": [
@@ -538,6 +528,16 @@
      ]
     },
     {
+     "name": "design-elevation",
+     "trust": "vetted",
+     "rules": [
+      "Use font-sans (Inter/system) for UI, font-serif for editorial",
+      "Use font-semibold for emphasis over font-bold — subtler hierarchy",
+      "For numbers in data contexts: always tabular-nums",
+      "bg-white or bg-gray-50 for backgrounds — never stark white with stark black"
+     ]
+    },
+    {
      "name": "responsive-design",
      "trust": "vetted",
      "rules": [
@@ -546,16 +546,9 @@
       "Art direction: different crops per breakpoint",
       "Test on real devices, not just browser resize"
      ]
-    },
-    {
-     "name": "theme-factory",
-     "trust": "vetted",
-     "rules": [
-      "Ensure proper contrast and readability"
-     ]
     }
    ],
-   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nPrefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch\nUse text-wrap: pretty for better line breaking\nUse @container queries for component-level responsiveness\nMobile-first: Start with smallest, enhance upward\nResponsive images with appropriate srcset\nArt direction: different crops per breakpoint\nEnsure proper contrast and readability"
+   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nPrefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch\nUse text-wrap: pretty for better line breaking\nUse @container queries for component-level responsiveness\nUse font-sans (Inter/system) for UI, font-serif for editorial\nUse font-semibold for emphasis over font-bold — subtler hierarchy\nFor numbers in data contexts: always tabular-nums\nMobile-first: Start with smallest, enhance upward"
   },
   "brand": {
    "skills": [
@@ -580,9 +573,14 @@
      ]
     },
     {
-     "name": "brand",
+     "name": "brand-guidelines",
      "trust": "vetted",
-     "rules": []
+     "rules": [
+      "Accessibility requirements (contrast ratios for digital use)",
+      "[ ] Never use the logo smaller than [X]px",
+      "[ ] Never use colors outside the approved palette",
+      "[ ] Never use fonts outside the brand system"
+     ]
     },
     {
      "name": "di-graphic-design",
@@ -593,14 +591,14 @@
      ]
     },
     {
-     "name": "brand-audit",
+     "name": "brand",
      "trust": "vetted",
-     "rules": [
-      "Are there 3 or more versions of the logo in active use?",
-      "What three words would you use to describe how the brand currently writes?",
-      "Does the brand use the audience's language?",
-      "Is there a clear reason to choose this brand over alternatives?"
-     ]
+     "rules": []
+    },
+    {
+     "name": "sp-brand-kit",
+     "trust": "vetted",
+     "rules": []
     },
     {
      "name": "logo-design",
@@ -620,40 +618,30 @@
       "One CTA per banner, bottom-right, min 44px height",
       "Max 2 fonts, min 16px body, ≥32px headline"
      ]
-    },
-    {
-     "name": "brand-visual-language",
-     "trust": "vetted",
-     "rules": [
-      "Keep the brand font for headings and display — this is where brand identity lives",
-      "Avoid two display fonts or two highly characterful fonts together",
-      "[ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding, and a drawn shape where a strong mark needs proportions the icon set lacks?",
-      "[ ] Are verb icons reserved for actions, never used as type markers?"
-     ]
     }
    ],
-   "guidance": "Test: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nOne focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nAre there 3 or more versions of the logo in active use?\nWhat three words would you use to describe how the brand currently writes?\nDoes the brand use the audience's language?\nIdentify, don't explain — one signpost, not a catalogue of services.\nSimple, but not plain — reduce until the idea is clear, then make one detail ownable.\nRelevant, not literal — evoke the attitude; don't draw the product. Fresh forms of familiar signs work.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nKeep the brand font for headings and display — this is where brand identity lives"
+   "guidance": "Test: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nAccessibility requirements (contrast ratios for digital use)\n[ ] Never use the logo smaller than [X]px\n[ ] Never use colors outside the approved palette\nOne focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nIdentify, don't explain — one signpost, not a catalogue of services.\nSimple, but not plain — reduce until the idea is clear, then make one detail ownable.\nRelevant, not literal — evoke the attitude; don't draw the product. Fresh forms of familiar signs work.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline"
   },
   "email": {
    "skills": [
     {
-     "name": "frontend-design",
+     "name": "frontend-ui-standards",
      "trust": "vetted",
      "rules": [
-      "Accenting just a single word or phrase in a headline, like putting one word in italic/bold or a different color.",
-      "Adding unnecessary typographic labels above content.",
-      "a near-black background with a single bright acid-green or vermilion accent;",
-      "a broadsheet-style layout with hairline rules, zero border-radius, and dense newspaper-like columns;"
+      "Extending the old component would make it unclear or fragile.",
+      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
+      "Use the project type scale or platform text styles first.",
+      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
      ]
     },
     {
-     "name": "ux-writing",
+     "name": "email-html-mjml",
      "trust": "vetted",
      "rules": [
-      "Use a human tone (not robotic or blaming)",
-      "Voice (consistent): brand personality, vocabulary, perspective",
-      "Avoid jargon, abbreviations, and idioms",
-      "Consider translation and localization from the start"
+      "Structural Integrity — All visual content MUST be in <mj-column> inside <mj-section>. Sections cannot be nested.",
+      "Responsive Defaults — Assume 600px width. Use <mj-group> to prevent mobile stacking for side-by-side elements (social bars, logo rows).",
+      "Outlook Compatibility — Use <mj-font> for web fonts (prevents Times New Roman fallback). Always provide a fallback stack (Arial, sans-serif).",
+      "Gmail Optimization — Use inline=\"inline\" on <mj-style> for custom CSS. Prefer component attributes (color, font-size) over CSS classes for critical styles."
      ]
     },
     {
@@ -664,6 +652,16 @@
       "Alternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.",
       "Prefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().",
       "Never fixed heights on text containers. Use min-height and svh/dvh for full-screen heroes."
+     ]
+    },
+    {
+     "name": "55-frontend-testing",
+     "trust": "vetted",
+     "rules": [
+      "Choose the simplest technique that satisfies the requirement.",
+      "Do not introduce a library merely because it is popular.",
+      "Prefer composition and clear boundaries.",
+      "Avoid unnecessary abstractions and global state."
      ]
     },
     {
@@ -677,47 +675,37 @@
      ]
     },
     {
-     "name": "taste-design",
+     "name": "tailwindcss",
      "trust": "vetted",
      "rules": [
-      "Use absolute neutral bases (Zinc/Slate) with high-contrast singular accents",
-      "Never use pure black (#000000) — use Off-Black, Zinc-950, or Charcoal",
-      "Dashboard Constraint: Use Sans-Serif pairings exclusively (Geist + Geist Mono or Satoshi + JetBrains Mono)",
-      "High-Density Override: When density exceeds 7, all numbers must use Monospace"
+      "Arbitrary values (use sparingly): w-[42rem], bg-[#0b1220], translate-y-[3px]",
+      "Ensure content paths include all templates/components.",
+      "Avoid building class names dynamically (e.g. \"text-\" + color) unless safelisted.",
+      "Use component composition; break into subcomponents; use clsx/cva when needed."
      ]
     },
     {
-     "name": "frontend-ui-standards",
+     "name": "17-frontend-performance",
      "trust": "vetted",
      "rules": [
-      "Extending the old component would make it unclear or fragile.",
-      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
-      "Use the project type scale or platform text styles first.",
-      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
+      "Choose the simplest technique that satisfies the requirement.",
+      "Do not introduce a library merely because it is popular.",
+      "Prefer composition and clear boundaries.",
+      "Avoid unnecessary abstractions and global state."
      ]
     },
     {
-     "name": "gridgeist",
+     "name": "frontend-design",
      "trust": "vetted",
      "rules": [
-      "Keep Gridgeist as the sole owner of product and visual direction. Do not automatically combine it with another broad frontend-design or art-direction skill.",
-      "Use context capabilities during Inspect, asset generation after the thesis, technical audits after implementation, and browser automation during Verify.",
-      "Treat companions as optional. Do not block work or add dependencies when they are unavailable.",
-      "Give grid visibility, borders, radii, shadows, gradients, and motion defined roles."
-     ]
-    },
-    {
-     "name": "responsive-paradigms",
-     "trust": "vetted",
-     "rules": [
-      "[ ] Does mobile navigation use a bottom tab bar or drawer — not a top nav that requires thumb stretching?",
-      "[ ] Are touch targets ≥ 44×44px on all interactive elements?",
-      "[ ] Are secondary sections hidden or collapsed on mobile rather than just shrunk?",
-      "[ ] Does a full-bleed block use container query units, so it follows the column at any width?"
+      "Accenting just a single word or phrase in a headline, like putting one word in italic/bold or a different color.",
+      "Adding unnecessary typographic labels above content.",
+      "a near-black background with a single bright acid-green or vermilion accent;",
+      "a broadsheet-style layout with hairline rules, zero border-radius, and dense newspaper-like columns;"
      ]
     }
    ],
-   "guidance": "Accenting just a single word or phrase in a headline, like putting one word in italic/bold or a different color.\nAdding unnecessary typographic labels above content.\na near-black background with a single bright acid-green or vermilion accent;\nUse a human tone (not robotic or blaming)\nVoice (consistent): brand personality, vocabulary, perspective\nAvoid jargon, abbreviations, and idioms\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nUse absolute neutral bases (Zinc/Slate) with high-contrast singular accents\nNever use pure black (#000000) — use Off-Black, Zinc-950, or Charcoal\nDashboard Constraint: Use Sans-Serif pairings exclusively (Geist + Geist Mono or Satoshi + JetBrains Mono)\nExtending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.\nUse the project type scale or platform text styles first."
+   "guidance": "Extending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.\nUse the project type scale or platform text styles first.\nStructural Integrity — All visual content MUST be in <mj-column> inside <mj-section>. Sections cannot be nested.\nResponsive Defaults — Assume 600px width. Use <mj-group> to prevent mobile stacking for side-by-side elements (social bars, logo rows).\nOutlook Compatibility — Use <mj-font> for web fonts (prevents Times New Roman fallback). Always provide a fallback stack (Arial, sans-serif).\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nChoose the simplest technique that satisfies the requirement.\nDo not introduce a library merely because it is popular.\nPrefer composition and clear boundaries.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nArbitrary values (use sparingly): w-[42rem], bg-[#0b1220], translate-y-[3px]\nEnsure content paths include all templates/components.\nAvoid building class names dynamically (e.g. \"text-\" + color) unless safelisted."
   },
   "system": {
    "skills": [
@@ -729,23 +717,13 @@
      ]
     },
     {
-     "name": "web-design-guidelines",
-     "trust": "vetted",
+     "name": "di-brand-identity",
+     "trust": "di",
      "rules": [
-      "Check against all rules in the guidelines",
-      "Get the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha",
-      "Review the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)",
-      "Regenerate skills/web-design-guidelines.zip so it matches the updated folder"
-     ]
-    },
-    {
-     "name": "design-token",
-     "trust": "vetted",
-     "rules": [
-      "Start with global tokens, then create semantic aliases",
-      "Never reference raw values in components",
-      "Version tokens alongside your design system",
-      "Support theming by keeping alias tokens abstract"
+      "Test: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.",
+      "Start from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.",
+      "Construction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.",
+      "Wordmark: start from a typeface, then customise 1-2 letters (ligature, cut, terminal). Kern by eye. Never stock fonts unmodified for flagship marks."
      ]
     },
     {
@@ -759,6 +737,16 @@
      ]
     },
     {
+     "name": "design-systems",
+     "trust": "vetted",
+     "rules": [
+      "Accessibility violations keep recurring in the same categories",
+      "Use functional names: \"Primary action\" communicates purpose. \"Blue button\" communicates appearance (which will change)",
+      "Use the name everywhere: In design files, in code (class names, component names), in conversation, in documentation",
+      "[ ] System-first workflow: changes originate in the system, then propagate to products — never the reverse"
+     ]
+    },
+    {
      "name": "di-layout-responsive",
      "trust": "di",
      "rules": [
@@ -769,13 +757,13 @@
      ]
     },
     {
-     "name": "color-system",
+     "name": "design-token",
      "trust": "vetted",
      "rules": [
-      "Success (green), warning (amber), error (red), info (blue)",
-      "Each with background, foreground, border, and icon variants",
-      "Neutral pairings for text/surface combinations",
-      "Include dark mode mappings from the start"
+      "Start with global tokens, then create semantic aliases",
+      "Never reference raw values in components",
+      "Version tokens alongside your design system",
+      "Support theming by keeping alias tokens abstract"
      ]
     },
     {
@@ -789,17 +777,17 @@
      ]
     },
     {
-     "name": "di-brand-identity",
-     "trust": "di",
+     "name": "color-system",
+     "trust": "vetted",
      "rules": [
-      "Test: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.",
-      "Start from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.",
-      "Construction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.",
-      "Wordmark: start from a typeface, then customise 1-2 letters (ligature, cut, terminal). Kern by eye. Never stock fonts unmodified for flagship marks."
+      "Success (green), warning (amber), error (red), info (blue)",
+      "Each with background, foreground, border, and icon variants",
+      "Neutral pairings for text/surface combinations",
+      "Include dark mode mappings from the start"
      ]
     }
    ],
-   "guidance": "Spacing — the scale in use, usually on a 4 px or 8 px base.\nCheck against all rules in the guidelines\nGet the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha\nReview the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)\nStart with global tokens, then create semantic aliases\nNever reference raw values in components\nVersion tokens alongside your design system\nAlways generate both light and dark mode palettes. Use [data-theme=\"dark\"] or prefers-color-scheme media query.\nTight philosophies (Brutalist, Swiss): 4px base\nDo not simply invert colors. Dark backgrounds should be warm or cool depending on the philosophy.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nSuccess (green), warning (amber), error (red), info (blue)\nEach with background, foreground, border, and icon variants\nNeutral pairings for text/surface combinations\nExtending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it."
+   "guidance": "Spacing — the scale in use, usually on a 4 px or 8 px base.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAlways generate both light and dark mode palettes. Use [data-theme=\"dark\"] or prefers-color-scheme media query.\nTight philosophies (Brutalist, Swiss): 4px base\nDo not simply invert colors. Dark backgrounds should be warm or cool depending on the philosophy.\nAccessibility violations keep recurring in the same categories\nUse functional names: \"Primary action\" communicates purpose. \"Blue button\" communicates appearance (which will change)\nUse the name everywhere: In design files, in code (class names, component names), in conversation, in documentation\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nStart with global tokens, then create semantic aliases\nNever reference raw values in components\nVersion tokens alongside your design system\nExtending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it."
   },
   "motion": {
    "skills": [
@@ -858,16 +846,6 @@
      ]
     },
     {
-     "name": "animation-principles",
-     "trust": "vetted",
-     "rules": [
-      "Quick: faster is almost always better in UI",
-      "Don't animate for the sake of it",
-      "Keep animations under 400ms for responsive feel",
-      "Use will-change or transform for performance"
-     ]
-    },
-    {
      "name": "choreograph",
      "trust": "vetted",
      "rules": [
@@ -876,9 +854,19 @@
       "Choreography never blocks interaction. Everything on screen must be clickable as soon as it's visible, and a delayed item must not hold back a button the user is already reaching for.",
       "Every sequence must survive interruption. If a sequence breaks or replays out of order when triggered mid-flight, it isn't finished (see \"Interruption\")."
      ]
+    },
+    {
+     "name": "animation-principles",
+     "trust": "vetted",
+     "rules": [
+      "Quick: faster is almost always better in UI",
+      "Don't animate for the sake of it",
+      "Keep animations under 400ms for responsive feel",
+      "Use will-change or transform for performance"
+     ]
     }
    ],
-   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nContent is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.\nprefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.\nPick the display face for voice (what it says), the text face for reading (how long it holds attention).\nPairing rule: contrast in one axis (serif vs sans, or width, or weight), agreement in others (x-height, era, mood). Never two display faces.\nOveruse penalty: don't reach for Inter, Roboto, Poppins, Montserrat or Open Sans for a flagship brand unless asked.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nQuick: faster is almost always better in UI\nDon't animate for the sake of it\nKeep animations under 400ms for responsive feel"
+   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nContent is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.\nprefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.\nPick the display face for voice (what it says), the text face for reading (how long it holds attention).\nPairing rule: contrast in one axis (serif vs sans, or width, or weight), agreement in others (x-height, era, mood). Never two display faces.\nOveruse penalty: don't reach for Inter, Roboto, Poppins, Montserrat or Open Sans for a flagship brand unless asked.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nOne entrance per container. If the panel slides in, its content is already there. Never animate a parent's entrance *and* stagger its children.\nNever stagger on high-frequency or keyboard-triggered UI. Dropdown items, menu rows, command palettes, tab content and list rows the user opens many times a day appear together, or with no animation.\nChoreography never blocks interaction. Everything on screen must be clickable as soon as it's visible, and a delayed item must not hold back a button the user is already reaching for."
   }
  },
  "packs": {

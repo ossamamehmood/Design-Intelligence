@@ -4921,5 +4921,914 @@
     "skillPath": "skills/upskill/SKILL.md",
     "license": "MIT",
     "category": "ui_ux_hci"
+  },
+  {
+    "id": "a11y-core",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/a11y-core/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "alt-text-headings",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/alt-text-headings/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "aria-specialist",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/aria-specialist/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "cognitive-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/cognitive-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "contrast-master",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/contrast-master/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "data-visualization-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/data-visualization-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-system-auditor",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/design-system-auditor/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "email-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/email-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "forms-specialist",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/forms-specialist/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "i18n-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/i18n-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-accessibility-rules",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-accessibility-rules/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-cognitive-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-cognitive-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-data-visualization-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-data-visualization-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-design-system",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-design-system/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-email-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-email-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-mobile-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-mobile-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kb-web-severity-scoring",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/kb-web-severity-scoring/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "keyboard-navigator",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/keyboard-navigator/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "live-region-controller",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/live-region-controller/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "media-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/media-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "mobile-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/mobile-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "modal-specialist",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/modal-specialist/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "performance-accessibility",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/performance-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "tables-data-specialist",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/tables-data-specialist/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "text-quality-reviewer",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/text-quality-reviewer/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "wcag-aaa",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/wcag-aaa/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "wcag-guide",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/wcag-guide/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "web-component-specialist",
+    "owner": "Community-Access",
+    "repo": "accessibility-agents",
+    "branch": "main",
+    "skillPath": "skills/web-component-specialist/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "kreerc-accessibility",
+    "owner": "KreerC",
+    "repo": "ACCESSIBILITY.md",
+    "branch": "main",
+    "skillPath": "accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "accessibility-testing",
+    "owner": "KreerC",
+    "repo": "ACCESSIBILITY.md",
+    "branch": "main",
+    "skillPath": "accessibility-testing/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "cognitive-walkthrough",
+    "owner": "mastepanoski",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/cognitive-walkthrough/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "plugin87-performance",
+    "owner": "plugin87",
+    "repo": "ux-ui-agent-skills",
+    "branch": "main",
+    "skillPath": ".claude/skills/performance/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "omd-designer-review",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-designer-review/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "omd-feel",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-feel/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "omd-final-qa",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-final-qa/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "omd-humanize",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-humanize/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "omd-restraint",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-restraint/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "omd-slop-audit",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-slop-audit/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "omd-taste",
+    "owner": "kwakseongjae",
+    "repo": "oh-my-design",
+    "branch": "main",
+    "skillPath": "skills/omd-taste/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "cuellarfr-accessibility-audit",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/accessibility-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "cuellarfr-design-critique",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/design-critique/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-elevation",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/design-elevation/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "design-ops",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/design-ops/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-systems",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/design-systems/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "interaction-design",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/interaction-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "journey-mapping",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/journey-mapping/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-research",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/ux-research/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "ux-strategy",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/ux-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "cuellarfr-ux-writing",
+    "owner": "cuellarfr",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/ux-writing/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "heuristic-evaluation-ai",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/evaluation/skills/heuristic-evaluation-ai/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "output-quality-rubrics",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/evaluation/skills/output-quality-rubrics/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "user-satisfaction-signals",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/evaluation/skills/user-satisfaction-signals/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "context-window-design",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/context-window-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "conversation-patterns",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/conversation-patterns/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "feedback-loops",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/feedback-loops/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "frustration-detection",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/frustration-detection/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "generative-ui",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/generative-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "mixed-initiative-flow",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/mixed-initiative-flow/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "multimodal-orchestration",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/multimodal-orchestration/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "progressive-disclosure",
+    "owner": "Owl-Listener",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "claude-plugin/model-interaction-design/skills/progressive-disclosure/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "sp-brand-kit",
+    "owner": "ReScienceLab",
+    "repo": "super-prototyping",
+    "branch": "main",
+    "skillPath": "skills/sp-brand-kit/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "sp-canvas",
+    "owner": "ReScienceLab",
+    "repo": "super-prototyping",
+    "branch": "main",
+    "skillPath": "skills/sp-canvas/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "sp-define-product",
+    "owner": "ReScienceLab",
+    "repo": "super-prototyping",
+    "branch": "main",
+    "skillPath": "skills/sp-define-product/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "sp-new-ui-mock",
+    "owner": "ReScienceLab",
+    "repo": "super-prototyping",
+    "branch": "main",
+    "skillPath": "skills/sp-new-ui-mock/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "prototype-to-figma-skill",
+    "owner": "alima-max",
+    "repo": "prototype-to-figma-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "ux-discovery-interviewer",
+    "owner": "JacobLinCool",
+    "repo": "ux-discovery-interviewer-skill",
+    "branch": "main",
+    "skillPath": ".agents/skills/ux-discovery-interviewer/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "dashboard-design",
+    "owner": "abdiraimov-otabek",
+    "repo": "dashboard-design-skill",
+    "branch": "main",
+    "skillPath": "skills/dashboard-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "css-pro-tips",
+    "owner": "PyModel",
+    "repo": "css-pro-tips",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "email-html-mjml",
+    "owner": "framix-team",
+    "repo": "skill-email-html-mjml",
+    "branch": "master",
+    "skillPath": "email-html-mjml/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "a11y-playwright-testing",
+    "owner": "fugazi",
+    "repo": "test-automation-skills-agents",
+    "branch": "main",
+    "skillPath": "skills/a11y-playwright-testing/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "playwright-regression-testing",
+    "owner": "fugazi",
+    "repo": "test-automation-skills-agents",
+    "branch": "main",
+    "skillPath": "skills/playwright-regression-testing/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "05-html",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/05-html/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "06-css",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/06-css/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "07-responsive-design",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/07-responsive-design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "08-ui-ux-design",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/08-ui-ux-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "09-design-systems",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/09-design-systems/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "10-component-engineering",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/10-component-engineering/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "11-accessibility",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/11-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "12-forms-validation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/12-forms-validation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "17-frontend-performance",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/17-frontend-performance/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "18-image-optimization",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/18-image-optimization/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "21-animation-fundamentals",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/21-animation-fundamentals/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "27-scroll-storytelling",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/27-scroll-storytelling/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "31-svg-animation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/31-svg-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "32-text-animation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/32-text-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "37-micro-interactions",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/37-micro-interactions/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "38-page-transitions",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/38-page-transitions/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "39-loading-experiences",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/39-loading-experiences/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "49-responsive-animation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/49-responsive-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "50-motion-accessibility",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/50-motion-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "51-animation-performance",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/51-animation-performance/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "53-touch-interactions",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/53-touch-interactions/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "54-visual-regression",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/54-visual-regression/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "55-frontend-testing",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/55-frontend-testing/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "57-web-vitals",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/57-web-vitals/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "61-component-documentation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/61-component-documentation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "63-frontend-code-review",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/63-frontend-code-review/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "65-design-to-code",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/65-design-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "66-screenshot-to-code",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/66-screenshot-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "67-figma-to-code",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/67-figma-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "68-ai-ui-generation",
+    "owner": "JustineBijuPaul",
+    "repo": "frontend-ai-skills",
+    "branch": "main",
+    "skillPath": "skills/68-ai-ui-generation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
   }
 ]

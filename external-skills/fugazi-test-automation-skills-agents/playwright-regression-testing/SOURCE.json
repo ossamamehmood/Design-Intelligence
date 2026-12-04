@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/fugazi/test-automation-skills-agents/tree/73052201c9a096a38f519821def281c107a0e3b4/skills/playwright-regression-testing",
+  "repo": "https://github.com/fugazi/test-automation-skills-agents",
+  "branch": "main",
+  "commit": "73052201c9a096a38f519821def281c107a0e3b4",
+  "path": "skills/playwright-regression-testing",
+  "license": "MIT",
+  "importedAt": "2026-12-04T19:17:20.341Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/ci-cd-integration.md",
+    "references/flaky-management.md",
+    "references/regression-best-practices.md",
+    "references/regression-catalogs.md",
+    "references/regression-selection.md",
+    "references/regression-strategy.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

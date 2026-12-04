@@ -97,7 +97,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
         />
         <span>
           <b>Use DI free models</b>
-          <small>Built in, no key needed. Rotates across free Gemini, Groq, Cerebras, OpenRouter, NVIDIA and more. With your own keys added, they go first and the free pool backs them up.</small>
+          <small>Built in, no key and no sign-up. DI picks the best free model for each job (Kilo Gateway, OVHcloud, Pollinations, LLM7 and more), switches when one is busy or slow, and a model that stops mid-design hands its work to the next. Your own keys, if you add any, go first and the free pool backs them up.</small>
         </span>
       </label>
 

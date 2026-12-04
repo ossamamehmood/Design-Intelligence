@@ -1,0 +1,49 @@
+[
+  { "owner": "Community-Access", "repo": "accessibility-agents", "license": "MIT", "include": [
+    "skills/a11y-core", "skills/aria-specialist", "skills/alt-text-headings", "skills/cognitive-accessibility", "skills/contrast-master",
+    "skills/data-visualization-accessibility", "skills/design-system-auditor", "skills/email-accessibility", "skills/forms-specialist",
+    "skills/keyboard-navigator", "skills/live-region-controller", "skills/media-accessibility", "skills/mobile-accessibility",
+    "skills/modal-specialist", "skills/performance-accessibility", "skills/i18n-accessibility", "skills/tables-data-specialist",
+    "skills/text-quality-reviewer", "skills/wcag-guide", "skills/wcag-aaa", "skills/web-component-specialist",
+    "skills/kb-accessibility-rules", "skills/kb-cognitive-accessibility", "skills/kb-data-visualization-accessibility",
+    "skills/kb-design-system", "skills/kb-email-accessibility", "skills/kb-mobile-accessibility", "skills/kb-web-severity-scoring"
+  ] },
+  { "owner": "KreerC", "repo": "ACCESSIBILITY.md", "license": "MIT", "include": ["accessibility", "accessibility-testing"] },
+  { "owner": "mastepanoski", "repo": "claude-skills", "license": "MIT", "include": [
+    "skills/nielsen-heuristics-audit", "skills/ui-design-review", "skills/wcag-accessibility-audit", "skills/don-norman-principles-audit",
+    "skills/ux-audit-rethink", "skills/cognitive-walkthrough", "skills/information-architecture-audit"
+  ] },
+  { "owner": "plugin87", "repo": "ux-ui-agent-skills", "license": "MIT", "include": [
+    ".claude/skills/data-dashboard", ".claude/skills/design-qa", ".claude/skills/migrate-design-system", ".claude/skills/brandkit",
+    ".claude/skills/redesign", ".claude/skills/apply-aesthetic", ".claude/skills/prototype", ".claude/skills/critique",
+    ".claude/skills/ux-writing", ".claude/skills/token-build", ".claude/skills/performance", ".claude/skills/design-tokens",
+    ".claude/skills/design-review", ".claude/skills/a11y-audit", ".claude/skills/design-screen", ".claude/skills/design-doctrine",
+    ".claude/skills/design-component"
+  ] },
+  { "owner": "kwakseongjae", "repo": "oh-my-design", "license": "MIT", "include": [
+    "skills/omd-slop-audit", "skills/omd-restraint", "skills/omd-taste", "skills/omd-final-qa", "skills/omd-designer-review", "skills/omd-humanize", "skills/omd-feel"
+  ] },
+  { "owner": "cuellarfr", "repo": "design-skills", "license": "MIT", "include": ["skills/*"] },
+  { "owner": "Owl-Listener", "repo": "ai-design-skills", "license": "MIT", "include": [
+    "claude-plugin/model-interaction-design/skills/*", "claude-plugin/evaluation/skills/output-quality-rubrics", "claude-plugin/evaluation/skills/user-satisfaction-signals",
+    "claude-plugin/evaluation/skills/heuristic-evaluation-ai"
+  ] },
+  { "owner": "ReScienceLab", "repo": "super-prototyping", "license": "Apache-2.0", "include": ["skills/sp-new-ui-mock", "skills/sp-canvas", "skills/sp-define-product", "skills/sp-brand-kit"] },
+  { "owner": "Magdoub", "repo": "claude-wireframe-skill", "license": "MIT", "include": ["."] },
+  { "owner": "alima-max", "repo": "prototype-to-figma-skill", "license": "MIT", "include": ["."] },
+  { "owner": "JacobLinCool", "repo": "ux-discovery-interviewer-skill", "license": "MIT", "include": [".agents/skills/ux-discovery-interviewer"] },
+  { "owner": "abdiraimov-otabek", "repo": "dashboard-design-skill", "license": "MIT", "include": ["skills/dashboard-design"] },
+  { "owner": "jiji262", "repo": "claude-design-skill", "license": "MIT", "include": ["."] },
+  { "owner": "Vanszs", "repo": "AntiSlopUI", "license": "MIT", "include": ["."] },
+  { "owner": "PyModel", "repo": "css-pro-tips", "license": "MIT", "include": ["."] },
+  { "owner": "framix-team", "repo": "skill-email-html-mjml", "license": "MIT", "include": ["email-html-mjml"] },
+  { "owner": "fugazi", "repo": "test-automation-skills-agents", "license": "MIT", "include": ["skills/a11y-playwright-testing", "skills/playwright-regression-testing"] },
+  { "owner": "JustineBijuPaul", "repo": "frontend-ai-skills", "license": "MIT", "include": [
+    "skills/05-html", "skills/06-css", "skills/07-responsive-design", "skills/08-ui-ux-design", "skills/09-design-systems", "skills/10-component-engineering",
+    "skills/11-accessibility", "skills/12-forms-validation", "skills/17-frontend-performance", "skills/18-image-optimization", "skills/21-animation-fundamentals",
+    "skills/27-scroll-storytelling", "skills/31-svg-animation", "skills/32-text-animation", "skills/37-micro-interactions", "skills/38-page-transitions",
+    "skills/39-loading-experiences", "skills/49-responsive-animation", "skills/50-motion-accessibility", "skills/51-animation-performance",
+    "skills/53-touch-interactions", "skills/54-visual-regression", "skills/55-frontend-testing", "skills/57-web-vitals", "skills/61-component-documentation",
+    "skills/63-frontend-code-review", "skills/65-design-to-code", "skills/66-screenshot-to-code", "skills/67-figma-to-code", "skills/68-ai-ui-generation"
+  ] }
+]

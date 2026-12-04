@@ -79,9 +79,11 @@ export const deleteProject = (id: string) => write(K.projects, loadProjects().fi
 export interface Settings {
   shareFeedback: boolean;
   useFree?: boolean;
+  /** DI's visual critic: a screenshot of each new design goes to a free vision model for an honest critique. */
+  critique?: boolean;
 }
 /** shareFeedback = anonymous learning, on by default (no brief text, names or keys are ever sent). */
-export const loadSettings = () => ({ shareFeedback: true, useFree: true, ...read<Partial<Settings>>(K.settings, {}) }) as Settings;
+export const loadSettings = () => ({ shareFeedback: true, useFree: true, critique: true, ...read<Partial<Settings>>(K.settings, {}) }) as Settings;
 export const saveSettings = (s: Settings) => write(K.settings, s);
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
