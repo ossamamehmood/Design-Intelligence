@@ -31,6 +31,7 @@ export async function GET(req: Request) {
     const events = [...text.matchAll(/event: (\w+)\ndata: (.*)\n/g)].map((m) => ({ e: m[1], d: JSON.parse(m[2]) }));
     const done = events.find((x) => x.e === 'done')?.d as { html?: string; provider?: string; model?: string } | undefined;
     const html = done?.html ?? '';
+    if (url.searchParams.get('raw') === '1' && html) return new Response(html, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     return Response.json({
       ok: Boolean(html),
       seconds: Math.round((Date.now() - t) / 1000),
