@@ -86,6 +86,13 @@ test('brief understanding: industry, audience, deliverables and constraints', ()
   assert.equal(new Set(concepts.map((x) => x.archetypeId)).size, 3);
 });
 
+test('brief understanding: right-to-left comes from the script or an explicit ask, not a cuisine or culture', () => {
+  for (const b of ['Saffron Table, a Persian restaurant in Toronto', 'Arabic coffee house in London', 'Urdu poetry night poster', 'Landing page for مقهى الشام, a cafe'])
+    assert.equal(analyzeBrief(b).direction, 'ltr', b);
+  for (const b of ['Landing page in Arabic for a Dubai cafe', 'RTL dashboard for a bank', 'مقهى في دبي', 'עמוד נחיתה לחנות ספרים'])
+    assert.equal(analyzeBrief(b).direction, 'rtl', b);
+});
+
 test('design tokens: W3C DTCG 2025.10 shapes (color objects, px dimensions)', () => {
   const spec = analyzeBrief('Northwind — logistics dashboard, dark mode.');
   const bundle = buildDesignSystem(spec.brandName, generateConcepts(spec)[0]);

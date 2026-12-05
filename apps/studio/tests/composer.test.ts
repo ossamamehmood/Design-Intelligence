@@ -150,6 +150,18 @@ describe('composer units', () => {
       }
   });
 
+  test('page language follows the copy: English for "a Persian restaurant", Arabic and right-to-left for Arabic copy', async () => {
+    const { draft } = await import('../lib/compose/index');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const en = planDesign('Saffron Table, a Persian restaurant in Toronto');
+    assert.match(draft('landing', en, en.concepts[0], 'Saffron Table, a Persian restaurant in Toronto'), /<html lang="en">/);
+    const ar = planDesign('مقهى في دبي');
+    const { langOf } = await import('../lib/compose/kit');
+    assert.equal(ar.direction, 'rtl');
+    assert.equal(langOf('مقهى في دبي قهوة مختصة'), 'ar');
+    assert.equal(langOf('חנות ספרים בתל אביב'), 'he');
+  });
+
   test('restyle keeps the archetype and fonts while switching to dark', async () => {
     const { restyle } = await import('../lib/compose/index');
     const { planDesign } = await import('../lib/engine/engine.mjs');

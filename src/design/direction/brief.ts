@@ -213,7 +213,16 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
   const aaa = /\b(wcag ?2\.?[12]? ?aaa|aaa contrast|aaa)\b/.test(lower) || /\b(low vision|elderly|seniors)\b/.test(lower);
   if (aaa) constraints.push('WCAG AAA contrast');
   else constraints.push('WCAG 2.2 AA');
-  if (/\b(rtl|arabic|hebrew|urdu|persian|farsi)\b/.test(lower) || /[֐-ࣿ]/.test(text)) constraints.push('Right-to-left layout');
+  // Right-to-left only when the brief is written in an RTL script or asks for RTL copy. "A Persian restaurant" or
+  // "Arabic coffee" written in English is still an English, left-to-right page.
+  const rtlLang = '(?:arabic|hebrew|urdu|persian|farsi)';
+  const rtlAsked =
+    /\b(rtl|right[- ]to[- ]left)\b/.test(lower) ||
+    new RegExp(`\\b(?:in|into|written in|copy in|language:?)\\s+${rtlLang}\\b`).test(lower) ||
+    new RegExp(`\\b${rtlLang}[- ](?:language|copy|text|version|script|only)\\b`).test(lower);
+  const rtlChars = (text.match(/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/g) ?? []).length;
+  const rtlScript = rtlChars > 0 && rtlChars >= 0.4 * (text.match(/\p{L}/gu) ?? []).length;
+  if (rtlAsked || rtlScript) constraints.push('Right-to-left layout');
   if (/\b(print|cmyk|press)\b/.test(lower)) constraints.push('Print production (bleed, CMYK review)');
   if (/\b(fast|performance|lightweight|low bandwidth)\b/.test(lower)) constraints.push('Performance budget');
 
