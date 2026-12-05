@@ -308,8 +308,13 @@ export async function POST(req: Request) {
           q.score = Math.max(0, q.score - words.penalty);
           q.issues = [...words.issues, ...q.issues];
           // A broken design is a failed attempt while there's time to get a better one from the next model.
-          if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`)))
+          if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`))) {
+            // A weak design is a finished run with a low score, not a broken model: the ranking learns from the
+            // score, and the model stays available (a cooldown here benched DI's best designer after one off result).
+            recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
+            modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
             throw new ProviderError('model', `Low quality output (${q.score}/100): ${q.issues.slice(0, 2).join(' ')}`);
+          }
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
           recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
           results.push({ lane, html, q, calls, ttft: firstToken, ms: Date.now() - t0 });
@@ -317,13 +322,14 @@ export async function POST(req: Request) {
         } catch (e) {
           if ((e as Error).name === 'AbortError' && (req.signal.aborted || lane.ctrl.signal.aborted)) return;
           const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
-          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
-          if (err.kind !== 'auth') recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: false, ms: Date.now() - t0 });
+          const weak = /^Low quality/.test(err.message);
+          if (!weak) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
+          if (err.kind !== 'auth' && !weak) recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: false, ms: Date.now() - t0 });
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
-          if (house) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
+          if (house && !weak) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
           const partial = extractHtml(lane.text);
-          const relay = !/^Low quality/.test(err.message) && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
+          const relay = !weak && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
           if (relay && lane.text.length > carry.length) carry = lane.text;
           const wasLeader = leader === sig;
           kept = wasLeader && relay && running.size <= 1;

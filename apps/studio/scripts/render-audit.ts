@@ -14,6 +14,11 @@ export async function audit(browser: Browser, html: string, kind: string, shot?:
     await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await page.setContent(withBridge(html, 'http://localhost'), { waitUntil: 'load', timeout: 30_000 });
     await page.waitForTimeout(600);
+    // DI's loader fetches generated photos one at a time after load. Wait for the ones in the first screens (what the
+    // critic sees), or an empty photo slot gets judged as an unfinished design.
+    await page
+      .waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('img[data-di-src]')].filter((i) => i.getBoundingClientRect().top < 1800).every((i) => i.classList.contains('in') || (i.complete && i.naturalWidth > 1)), null, { timeout: 60_000, polling: 500 })
+      .catch(() => undefined);
     const r = await page.evaluate(
       () =>
         new Promise<{ score: number; issues: Array<{ msg: string }> }>((resolve) => {
