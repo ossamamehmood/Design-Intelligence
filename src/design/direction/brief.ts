@@ -62,10 +62,20 @@ const DELIVERABLE_PATTERNS: Array<{ kind: DeliverableKind; re: RegExp }> = [
   { kind: 'landing-page', re: /\b(landing page|homepage|home page|website|web ?site|web page|site|microsite)\b/ },
 ];
 
+const DEFAULT_TONE: Record<string, string[]> = {
+  fintech: ['trustworthy', 'precise'], ai: ['technical', 'futuristic'], devtools: ['technical', 'developer'], logistics: ['efficient', 'professional'],
+  saas: ['clean', 'precise'], health: ['calm', 'caring'], wellness: ['calm', 'natural'], education: ['friendly', 'clear'],
+  ecommerce: ['friendly', 'creative'], fashion: ['elegant', 'refined'], beauty: ['elegant', 'natural'], food: ['warm', 'crafted'],
+  hospitality: ['warm', 'elegant'], travel: ['calm', 'warm'], 'real-estate': ['refined', 'trustworthy'], architecture: ['minimal', 'editorial'],
+  legal: ['trustworthy', 'professional'], nonprofit: ['warm', 'caring'], government: ['accessible', 'clear'], gaming: ['bold', 'energetic'],
+  sport: ['bold', 'energetic'], music: ['bold', 'experimental'], media: ['editorial', 'bold'], agency: ['creative', 'bold'],
+  automotive: ['bold', 'premium'], kids: ['playful', 'friendly'], events: ['bold', 'energetic'], sustainability: ['natural', 'warm'],
+};
+
 const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
-  { key: 'fintech', re: /\b(fintech|bank|banking|payments?|finance|financial|invest\w*|insurance|accounting|bookkeep\w*|tax(es)?|invoic\w*|payroll|expenses?|budget\w*|wealth|lending)\b/ },
+  { key: 'fintech', re: /\b(fintech|neo-?bank|bank|banking|payments?|finance|financial|invest\w*|insurance|accounting|bookkeep\w*|tax(es)?|invoic\w*|payroll|expenses?|budget\w*|wealth|lending)\b/ },
   { key: 'ai', re: /\b(ai|artificial intelligence|machine learning|ml|llm|copilot|agentic)\b/ },
-  { key: 'devtools', re: /\b(developer|devtools?|api|sdk|cli|open source|infrastructure|devops)\b/ },
+  { key: 'devtools', re: /\b(developers?|devtools?|api|sdk|cli|ci\/cd|ci|deploy\w*|open source|infrastructure|devops)\b/ },
   { key: 'logistics', re: /\b(logistics|dispatch|fleet|shipping|freight|supply chain|warehouse|delivery operations|courier)\b/ },
   { key: 'saas', re: /\b(saas|software|platform|b2b|workspace|productivity|startup)\b/ },
   { key: 'health', re: /\b(health|medical|clinic|hospital|patient|doctor|dental|pharma|therapy|telehealth)\b/ },
@@ -228,7 +238,8 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
     summary: text.length > 220 ? `${text.slice(0, 217)}…` : text,
     industry,
     audience: extractAudience(text),
-    tone: tone.length > 0 ? tone : ['clean', 'trustworthy'],
+    // No tone words in the brief: take the industry's usual register, so a gym does not default to a bank's look.
+    tone: tone.length > 0 ? tone : /\b(wedding|bridal|elopement)/.test(lower) ? ['romantic', 'elegant'] : DEFAULT_TONE[industry] ?? ['clean', 'friendly'],
     deliverables,
     platform,
     colorHints: { hexes, words: colorWords },
