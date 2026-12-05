@@ -66,6 +66,12 @@ const MOTION = (p: Profile) => `:root{${MOTION_VARS[p.motion]}}
 
 const initial = (b: string) => esc(b[0] ?? 'D');
 
+/** How a photo-led post is composed, by direction, so posts from different directions don't share one layout. */
+const POST_LAYOUT: Record<string, 'split' | 'overlay' | 'framed'> = {
+  'dark-tech-luxe': 'overlay', 'bold-sport': 'overlay', 'quiet-luxury': 'overlay', 'gallery-avant': 'overlay',
+  'soft-organic': 'framed', 'playful-pop': 'framed', 'nordic-calm': 'framed', 'civic-accessible': 'framed', 'swiss-precision': 'framed', 'retro-modern': 'framed',
+};
+
 /** Social post, story or poster. */
 export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan, concept: StudioConcept): string {
   const p = profileOf(concept);
@@ -80,8 +86,51 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
   const arrow = icon('arrow', 0, 28);
   let css = BASE(p, w, h);
   let inner: string;
-  if (photoLed) {
-    // Photo-led: the image owns the top, the type sits on a solid panel so it reads at thumbnail size.
+  const layout = photoLed ? POST_LAYOUT[concept.archetypeId] ?? 'split' : 'type';
+  const details = c.details.length ? `<div class="details">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : '';
+  const foot = `<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div>`;
+  if (layout === 'overlay') {
+    // Overlay: the photo fills the frame, a deep scrim carries white type at the foot. Loud and immersive, for
+    // directions that sell a mood. The scrim is a fixed near-black so the type reads on any photo or theme.
+    const size = fitType(c.headline, w - pad * 2, Math.round(h * (kind === 'story' ? 0.26 : 0.27)), { gw, lh: 0.96, max, min: 56, maxLines: 4 });
+    css += `
+.cv{color:#fff}
+.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgb(8 8 12/.9) 0,rgb(8 8 12/.7) 34%,rgb(8 8 12/0) 66%),linear-gradient(to bottom,rgb(8 8 12/.5),rgb(8 8 12/0) 24%)}
+.top{position:absolute;left:${pad}px;right:${pad}px;top:${safeTop}px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.cv .eb{background:rgb(255 255 255/.16);color:#fff;padding:12px 22px;border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.handle{font-size:24px;color:rgb(255 255 255/.82);font-family:var(--font-mono)}
+.bottom{position:absolute;left:${pad}px;right:${pad}px;bottom:${safeBottom}px}
+.head{font-size:${size}px;line-height:.96;letter-spacing:-.02em;color:#fff}
+.cv .hl{background:var(--fill-accent-img,linear-gradient(var(--color-accent),var(--color-accent))) 0 55%/100% 84% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--color-on-accent);padding:0 .1em;font-style:normal}
+.sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;color:rgb(255 255 255/.86);max-width:30ch;margin-top:26px}
+.details{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:${kind === 'poster' ? 32 : 26}px;color:rgb(255 255 255/.92);margin-top:26px;padding-top:22px;border-top:1px solid rgb(255 255 255/.3)}.details span:first-child{font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:40px}
+.mark{color:#fff}`;
+    inner = `<div style="position:absolute;inset:0;--mark-size:${Math.round(h * 0.9)}px">${photo(c.imagePrompt, w, h, concept, c.headline, '', true, c.brand[0] ?? '')}</div><div class="scrim" aria-hidden="true"></div>
+<div class="top"><span class="eb">${esc(c.eyebrow)}</span><span class="handle">${esc(c.handle)}</span></div>
+<div class="bottom"><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${details}${foot}</div>`;
+  } else if (layout === 'framed') {
+    // Framed: the hook leads on the canvas, the photo sits in a card below with the facts as chips on it. Calm,
+    // friendly and clearly ordered, for directions that read as considerate rather than loud.
+    const size = fitType(c.headline, w - pad * 2, Math.round(h * (kind === 'story' ? 0.2 : 0.21)), { gw, lh: 0.98, max: Math.round(max * 0.92), min: 52, maxLines: 3 });
+    const cardH = Math.max(320, Math.round(h * (kind === 'story' ? 0.4 : 0.38)));
+    const hard = p.card === 'hard';
+    css += `
+.cv{padding:${safeTop}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;gap:${kind === 'story' ? 44 : 34}px}
+.frame{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.handle{font-size:24px;opacity:.75;font-family:var(--font-mono)}
+.head{font-size:${size}px;line-height:.98;letter-spacing:-.025em}
+.sub{font-size:${kind === 'poster' ? 34 : 30}px;line-height:1.35;color:var(--color-text-secondary);max-width:32ch;margin-top:22px}
+.card{position:relative;flex:1;min-height:${cardH}px;border-radius:var(--g-radius-lg,28px);overflow:hidden${hard ? ';border:3px solid var(--color-text);box-shadow:10px 10px 0 var(--color-text)' : ';box-shadow:0 30px 60px -30px rgb(0 0 0/.35)'}}
+.details{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-wrap:wrap;gap:10px}
+.details span{background:var(--color-canvas);color:var(--color-text);padding:12px 20px;border-radius:999px;font-size:${kind === 'poster' ? 28 : 24}px;font-weight:600;box-shadow:0 6px 18px -8px rgb(0 0 0/.35)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px}`;
+    inner = `<div class="frame"><span class="eb">${esc(c.eyebrow)}</span><span class="handle">${esc(c.handle)}</span></div>
+<div><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
+<div class="card" style="--mark-size:${Math.round(cardH * 1.1)}px">${photo(c.imagePrompt, w - pad * 2, cardH, concept, c.headline, '', true, c.brand[0] ?? '')}${details}</div>
+${foot}`;
+  } else if (photoLed) {
+    // Split: the image owns the top, the type sits on a solid panel so it reads at thumbnail size.
     const split = Math.round(h * (kind === 'story' ? 0.5 : kind === 'poster' ? 0.48 : 0.5));
     // Room for the headline: the panel minus its padding, the sub, the details and the footer.
     const room = h - split - Math.round(pad * 0.9) - safeBottom - 90 - 130 - (c.details.length ? 80 : 0);
@@ -93,8 +142,9 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .head{font-size:${size}px;line-height:.98;letter-spacing:-.02em}
 .sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;opacity:.82;max-width:28ch;margin-top:28px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
-.panel .btn{${p.band !== 'sunken' ? 'background:currentColor;' : ''}}
-.panel .btn span,.panel .btn svg{${p.band === 'inverse' ? 'color:var(--color-text)' : p.band === 'accent' ? 'color:var(--color-accent)' : ''}}
+/* On a coloured panel the button swaps the panel's own two colours (not currentColor: inside .btn that is the
+   button's text colour, which left a white button with light text on dark inverse panels). */
+${p.band === 'inverse' ? '.panel .btn{background:var(--color-text-inverse);color:var(--color-text)}' : p.band === 'accent' ? '.panel .btn{background:var(--color-on-accent);color:var(--color-accent)}' : ''}
 .chip{position:absolute;left:${pad}px;top:${safeTop}px}
 .tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
 .details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
