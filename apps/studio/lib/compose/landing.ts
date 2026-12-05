@@ -6,7 +6,7 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { LandingContent } from './content';
-import { doc, esc, icon, photo, profileOf, sparkArea, withHighlight, type Profile } from './kit';
+import { doc, esc, icon, photo, profileOf, sparkArea, withHighlight, type Motion, type Profile } from './kit';
 
 const CSS = (p: Profile) => `
 *,*::before,*::after{box-sizing:border-box}
@@ -84,7 +84,7 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .hero.bold-type .h1{text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
 /* The headline fits its column: the longest word never clips and long headlines stay within a few lines. */
 .hero-copy{container-type:inline-size;width:100%}
-.hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(2rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
+.hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(1.5rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
 .hero.editorial .hero-copy .h1,.hero.bold-type .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale) * 1.06)}
 .hero.split .hero-copy .h1,.hero.editorial .hero-copy .h1{max-width:18ch}
 .stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-top:var(--space-10);border-top:1px solid var(--color-border-subtle);width:100%;max-width:560px}
@@ -128,9 +128,9 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .typeart .big{--fs:clamp(9rem,22vw,20rem);position:relative;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(9rem,22vw,20rem);line-height:.8;letter-spacing:-.04em}
 .typeart .cap{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:var(--text-sm);border-top:1px solid color-mix(in oklch,currentColor 40%,transparent);padding-top:var(--space-4)}
 /* immersive hero: the photo fills the screen and the headline sits on it */
-.hero.immersive{min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;padding-block:clamp(140px,20vh,220px) clamp(56px,8vw,104px);isolation:isolate}
+.hero.immersive{min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;padding-block:clamp(140px,20vh,220px) clamp(56px,8vw,104px);isolation:isolate;overflow:hidden}
 .hero.immersive::before{display:none}
-.hero.immersive .bleed{position:absolute;inset:0;z-index:-2;margin:0}
+.hero.immersive .bleed{position:absolute;inset:0 0 calc(var(--m-par,0px) * -1);z-index:-2;margin:0}
 .hero.immersive .bleed .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
 .hero.immersive .bleed .ph-art{background:linear-gradient(160deg,color-mix(in oklch,var(--color-accent) 45%,#15120f),#0d0c0b)}
 .hero.immersive .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.28) 0,rgb(0 0 0/0) 28%,rgb(0 0 0/.18) 52%,rgb(0 0 0/.72) 100%)}
@@ -286,15 +286,70 @@ details p{padding:0 0 var(--space-6);color:var(--color-text-secondary);max-width
 .foot li a{display:inline-block;padding-block:3px;color:var(--color-text-secondary);font-size:var(--text-sm)}
 .foot li a:hover{color:var(--color-text)}
 .legal{margin-top:var(--space-12);padding-top:var(--space-6);border-top:1px solid var(--color-border-subtle);display:flex;justify-content:space-between;gap:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
-/* motion */
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-copy>*,.hero .visual{animation:rise .7s var(--ease-enter) both}
-.hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}.hero .visual{animation-delay:.16s}
+.statement{padding-block:clamp(4.5rem,9vw,8.5rem)}
+.statement .wrap{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:var(--space-10);align-items:start}
+.statement .eb{margin:0;justify-self:start;margin-top:.9em}
+.say{font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(1.6rem,.9rem + 3vw,${p.scale >= 1.1 ? '4.4rem' : '3.9rem'});line-height:1.14;letter-spacing:-.022em;max-width:26ch;text-wrap:pretty;overflow-wrap:break-word;text-transform:var(--heading-case,none)}
+${p.italic ? '.say>span:nth-last-child(-n+3){font-style:italic;color:var(--color-accent-text)}' : '.say>span:nth-last-child(-n+3){color:var(--color-accent-text)}'}
+.marq .tick{display:flex;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.proof.marq ul{display:flex;flex:none;gap:var(--space-16,4rem);padding-right:var(--space-16,4rem);align-items:center}
+.marq li{white-space:nowrap;font-size:var(--text-xl);flex:none}
+.marq li::after{content:"";display:inline-block;width:.32em;height:.32em;margin-left:calc(var(--space-16,4rem) / 2 + .2em);vertical-align:middle;border-radius:${p.card === 'hard' ? '0' : '50%'};background:var(--color-accent);translate:0 -.1em}
+@keyframes ticker{to{translate:-100% 0}}
+.di-still .marq .dup,.di-capturing .marq .dup{display:none}
+.di-still .marq ul,.di-capturing .marq ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:var(--space-4) var(--space-8);padding-right:0}
+.di-still .marq li,.di-capturing .marq li{white-space:normal;flex:0 1 auto;min-width:0}
+.di-still .marq li::after,.di-capturing .marq li::after{display:none}
+.di-still .marq .tick,.di-capturing .marq .tick{-webkit-mask-image:none;mask-image:none}
+/* motion: load-in for the hero, scroll-driven reveals for the rest (CSS only, no script). Exports and captures add
+   .di-still, which freezes everything in its finished state; reduced-motion visitors get no movement at all. */
+:root{${MOTION_VARS[p.motion]}}
+@keyframes rise{from{opacity:0;translate:0 var(--m-y)}}
+@keyframes reveal{from{opacity:0;translate:0 var(--m-y);scale:var(--m-scale);filter:blur(var(--m-blur))}}
+@keyframes settle{from{scale:1.16}}
+@keyframes drift{to{translate:0 calc(var(--m-par) * -1)}}
+@keyframes progress{to{scale:1 1}}
+@keyframes ink{from{opacity:.16}}
+@keyframes lift{to{box-shadow:0 10px 30px -18px color-mix(in oklch,var(--color-text) 35%,transparent)}}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--color-accent);transform-origin:0 50%;scale:0 1;pointer-events:none}
+.gi .ph img{transition:opacity .8s var(--ease-standard),transform 1.2s var(--ease-standard)}
+.gi:hover .ph img{transform:scale(1.045)}
+${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -26px color-mix(in oklch,var(--color-text) 40%,transparent)}' : ''}
+.plan{transition:transform var(--duration-base) var(--ease-standard)}
+.plan:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:no-preference){
+.hero-copy>*,.hero .visual{animation:rise var(--m-load) var(--ease-enter) both}
+.marq ul{animation:ticker 38s linear infinite}.marq .tick:hover ul{animation-play-state:paused}
+.hero-copy>*:nth-child(2){animation-delay:.07s}.hero-copy>*:nth-child(3){animation-delay:.14s}.hero-copy>*:nth-child(4){animation-delay:.21s}.hero-copy>*:nth-child(5){animation-delay:.28s}.hero .visual{animation-delay:.18s}
+@supports (animation-timeline:view()){
+.head,.show-copy,.fsplit .head-side,.bigstats>:first-child,.faq>:first-child,.cta .wrap>*{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry var(--m-end)}
+.grid3>*,.grid2>*,.bento>*,.steps>li,.rows>li,.plans>*,.quotes>*,.gal>*,.bigstats li,.faq details,.proof li{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry var(--m-end)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(2){animation-range:entry 8% entry calc(var(--m-end) + 8%)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(3){animation-range:entry 16% entry calc(var(--m-end) + 16%)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(n+4){animation-range:entry 24% entry calc(var(--m-end) + 24%)}
+.ph img,.ph-art{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.hero .visual>.ph,.hero.immersive .bleed{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.say{view-timeline-name:--say}
+.say>span{animation:ink linear both;animation-timeline:--say;animation-range:cover calc(12% + var(--p) * .38%) cover calc(20% + var(--p) * .38%)}
+.top::after{animation:progress linear both;animation-timeline:scroll(root)}
+.top{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 120px}
+}}
+.di-still *,.di-still *::before,.di-still *::after,.di-capturing *,.di-capturing *::before,.di-capturing *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){.marq .dup,.marq li::after{display:none}.marq ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:var(--space-4) var(--space-8);padding-right:0}.marq li{white-space:normal;flex:0 1 auto;min-width:0}.marq .tick{-webkit-mask-image:none;mask-image:none}}
+@media print{*,*::before,*::after{animation:none!important}}
 /* responsive */
-@media (max-width:1024px){.rows>li{grid-template-columns:56px minmax(0,1fr);row-gap:var(--space-2)}.rows>li p{grid-column:2}.proof .wrap{grid-template-columns:1fr;gap:var(--space-5)}.proof ul{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
+@media (max-width:1024px){.rows>li{grid-template-columns:56px minmax(0,1fr);row-gap:var(--space-2)}.rows>li p{grid-column:2}.proof .wrap,.statement .wrap{grid-template-columns:1fr;gap:var(--space-5)}.proof ul{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.gal{grid-template-columns:1fr;grid-auto-rows:260px}.gal .gi{grid-column:auto!important;grid-row:auto!important}.hero.immersive{min-height:auto}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-row:auto;grid-template-rows:none;padding-bottom:var(--space-6)}.grid3>.card,.grid2>.card{grid-row:auto;grid-template-rows:none}.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.rows>li p{grid-column:auto}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
 `;
+
+/** Motion personalities: travel, scale, blur, how much of the entry the reveal takes, hero load time, parallax. */
+const MOTION_VARS: Record<Motion, string> = {
+  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px',
+  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px',
+  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px',
+  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px',
+};
 
 /**
  * Size hints for .fit: how many characters must fit across the cell. Words wrap, so a heading only needs its
@@ -386,6 +441,22 @@ function gallery(c: LandingContent, concept: StudioConcept, H2: (t: string) => s
     .join('')}</div></div></section>`;
 }
 
+/** The logo row. Directions with bold or smooth motion run it as a ticker (a second, hidden copy makes the loop). */
+function proof(c: LandingContent, p: Profile): string {
+  const lis = c.proof.names.map((n) => `<li>${esc(n)}</li>`).join('');
+  if (p.motion === 'bold' || p.motion === 'smooth')
+    return `<section class="proof marq" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><div class="tick"><ul>${lis}</ul><ul class="dup" aria-hidden="true">${lis}</ul></div></div></section>`;
+  return `<section class="proof" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><ul style="--n:${c.proof.names.length}">${lis}</ul></div></section>`;
+}
+
+/** One large sentence of belief. On scroll its words ink in one after another; still, it reads as a set piece. */
+function statement(c: LandingContent): string {
+  const words = (c.statement ?? '').trim().split(/\s+/).filter(Boolean);
+  if (words.length < 6) return '';
+  const last = words.length - 1;
+  return `<section class="statement" data-di-section="statement"><div class="wrap"><span class="eb">${esc(c.brand)}</span><p class="say">${words.map((w, i) => `<span style="--p:${Math.round((i / last) * 100)}">${esc(w)}</span>`).join(' ')}</p></div></section>`;
+}
+
 /** Businesses people visit or experience: a full-bleed photo hero sells them better than a boxed image. */
 const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport)$/;
 
@@ -411,7 +482,8 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
 <header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
 <main id="main">
 <section class="hero ${heroKind}" id="top" data-di-section="hero">${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1" style="${fitStyle(c.hero.headline, heroKind)}">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
-<section class="proof" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><ul style="--n:${c.proof.names.length}">${c.proof.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></section>
+${proof(c, p)}
+${statement(c)}
 <section id="features" data-di-section="features"><div class="wrap">${features(c, p, H2)}</div></section>
 <section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy cell"><span class="eb">${esc(c.showcase.eyebrow)}</span>${H2(c.showcase.title)}<p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>
 <section data-di-section="steps"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.steps.eyebrow)}</span>${H2(c.steps.title)}</div></div><ol class="steps" style="--n:${Math.min(4, c.steps.items.length)}">${c.steps.items.map((s) => `<li><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></div></section>

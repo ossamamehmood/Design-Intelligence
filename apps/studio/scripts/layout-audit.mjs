@@ -25,6 +25,7 @@ for (const f of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) for (con
   const p = await b.newPage({ viewport: { width: w, height: 900 } });
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto('file://' + path.join(out, f));
+  await p.evaluate(() => document.documentElement.classList.add('di-still'));
   await p.addScriptTag({ content: geom });
   const probs = await p.evaluate(() => window.__geom());
   if (probs.length) { bad += probs.length; console.log(`${f} @${w}\n  ` + probs.map((x) => x.join(' ')).join('\n  ')); }

@@ -25,7 +25,10 @@ ${p.eyebrow === 'mono' ? '.eb::before{content:"";width:16px;height:16px;backgrou
 .btn svg{width:28px;height:28px}
 .ph{margin:0;position:absolute;inset:0;overflow:hidden}
 .ph-art{position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 15%,color-mix(in oklch,var(--color-accent) 45%,var(--color-surface)),transparent 65%),radial-gradient(70% 60% at 85% 85%,color-mix(in oklch,var(--color-secondary) 40%,var(--color-surface)),transparent 60%),linear-gradient(160deg,var(--color-surface-sunken),var(--color-surface))}
-.ph-art::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,color-mix(in oklch,var(--color-text) 6%,transparent) 0 2px,transparent 2px 22px)}
+/* Until (or unless) the photo arrives, the slot is a designed piece: a soft duotone field, a fine dot grid and the
+   brand's initial cropped huge, so a post never shows an empty box. */
+.ph-art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in oklch,var(--color-text) 14%,transparent) 1.2px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
+.ph-art::before{content:attr(data-mark);position:absolute;right:-.04em;bottom:-.3em;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--mark-size,620px);line-height:1;letter-spacing:-.04em;color:color-mix(in oklch,var(--color-accent) 62%,transparent);${p.italic ? 'font-style:italic;' : ''}text-transform:var(--heading-case)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 .ph img.in{opacity:1}
 .rule{height:${p.divider === 'thick' ? '4px' : '2px'};background:var(--color-text);opacity:${p.divider === 'thick' ? 1 : 0.85}}
@@ -65,8 +68,8 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .chip{position:absolute;left:${pad}px;top:${safeTop}px}
 .tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
 .details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
-.mark{color:inherit}${p.band === 'accent' ? '.panel .mark i{background:currentColor;color:var(--color-accent)}' : ''}`;
-    inner = `<div class="top">${photo(c.imagePrompt, w, split, concept, c.headline, '', true)}<span class="eb chip" style="background:var(--color-canvas)${p.eyebrow === 'tag' ? ';color:var(--color-text)' : ''}">${esc(c.eyebrow)}</span></div>
+.mark{color:inherit}${p.band === 'accent' ? '.panel .mark i{background:var(--color-on-accent);color:var(--color-accent)}' : ''}`;
+    inner = `<div class="top" style="--mark-size:${Math.round(split * 1.15)}px">${photo(c.imagePrompt, w, split, concept, c.headline, '', true, c.brand[0] ?? '')}<span class="eb chip" style="background:var(--color-canvas)${p.eyebrow === 'tag' ? ';color:var(--color-text)' : ''}">${esc(c.eyebrow)}</span></div>
 <div class="panel"><div><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
 <div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   } else {
@@ -160,8 +163,8 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
       let mid: string;
       if (first && c.visual === 'photo') {
         mid = deck
-          ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl">${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true)}</div></div>`
-          : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true)}</div></div><div><span class="k">${esc(s.kicker)}</span><h1 class="t">${esc(s.title)}</h1></div>`;
+          ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl">${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true, c.brand[0] ?? '')}</div></div>`
+          : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true, c.brand[0] ?? '')}</div></div><div><span class="k">${esc(s.kicker)}</span><h1 class="t">${esc(s.title)}</h1></div>`;
       } else if (s.data?.length && deck) {
         mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 870 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
       } else if (s.stat && deck) {

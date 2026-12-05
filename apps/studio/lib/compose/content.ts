@@ -22,6 +22,7 @@ export interface LandingContent {
   hero: { eyebrow: string; headline: string; highlight?: string; sub: string; cta: string; cta2?: string; stats: Stat[]; imagePrompt: string };
   ui?: { title: string; metric: { label: string; value: string; delta: string }; series: number[]; rows: Array<{ name: string; value: string; status: string }> };
   proof: { label: string; names: string[] };
+  statement?: string; // one big sentence of belief, set large between the logos and the features
   features: { eyebrow: string; title: string; intro: string; items: Item[] };
   showcase: { eyebrow: string; title: string; body: string; bullets: string[]; imagePrompt: string };
   gallery?: { eyebrow: string; title: string; items: Array<{ caption: string; imagePrompt: string }> };
@@ -65,6 +66,7 @@ const SCHEMAS: Record<string, string> = {
  "hero": {"eyebrow": "2-5 words", "headline": "6-10 words", "highlight": "1-3 words copied exactly from the headline to accent", "sub": "one or two sentences, max 28 words", "cta": "2-4 words", "cta2": "2-4 words", "stats": [3 x {"value": "short figure like 48h or 4.9/5", "label": "2-4 words"}], "imagePrompt": "a specific photo description for the hero, subject + setting + light + mood, no text in image"},
  "ui": {"title": "screen title", "metric": {"label","value","delta": "+12.4%"}, "series": [12 numbers trending], "rows": [4 x {"name","value","status": "one word"}]},   // only when visual is ui
  "proof": {"label": "e.g. Trusted by, As featured in", "names": [5 invented organisation names: client companies for B2B, press titles or local partners for consumer and local businesses; never competitors]},
+ "statement": "one bold sentence, 12-24 words, what this business believes or promises, in its own voice, concrete not abstract",
  "features": {"eyebrow","title": "5-9 words","intro": "one sentence","items": [3-6 x {"title": "2-5 words","body": "one or two sentences, max 24 words","icon": one of ${ICONS}}]},
  "showcase": {"eyebrow","title","body": "2-3 sentences","bullets": [3 short lines],"imagePrompt": "a second, different photo description"},
  "gallery": {"eyebrow","title": "4-8 words","items": [4 x {"caption": "2-5 words","imagePrompt": "a distinct photo: a detail, a place, a product or a moment, each different from the hero"}]},   // only when visual is photo
@@ -302,6 +304,7 @@ export function normalizeLanding(raw: Record<string, unknown> | null, fb: Landin
         }
       : fb.ui,
     proof: { label: str(obj(r.proof).label, fb.proof.label, 40), names: arr(obj(r.proof).names, (x) => (typeof x === 'string' && x.trim().length <= 34 ? str(x, '', 34) : null), fb.proof.names, 3, 6) },
+    statement: str(r.statement, fb.statement ?? '', 200) || undefined,
     features: { eyebrow: str(f.eyebrow, fb.features.eyebrow, 40), title: str(f.title, fb.features.title, 90), intro: str(f.intro, fb.features.intro, 200), items: arr(f.items, item, fb.features.items, 3, 6) },
     gallery: galleryOf(obj(r.gallery), fb),
     showcase: { eyebrow: str(sc.eyebrow, fb.showcase.eyebrow, 40), title: str(sc.title, fb.showcase.title, 90), body: str(sc.body, fb.showcase.body, 360), bullets: arr(sc.bullets, (x) => (typeof x === 'string' ? str(x, '', 90) : null), fb.showcase.bullets, 2, 4), imagePrompt: str(sc.imagePrompt, fb.showcase.imagePrompt, 300) },

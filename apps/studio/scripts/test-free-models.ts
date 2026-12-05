@@ -78,6 +78,12 @@ async function design(model: string, kind: string): Promise<Run & { html?: strin
   const fails = events.filter((x) => x.e === 'rotate').map((x) => `${x.d.kind}: ${String(x.d.message).slice(0, 160)}`);
   const seconds = Math.round((Date.now() - t) / 1000);
   if (!done) return { model, kind, ok: false, seconds, error: fails.join(' | ') || events.find((x) => x.e === 'error')?.d?.message || text.slice(0, 200) };
+  // The composer always finishes: when every model call failed it ships DI's own fallback copy. That is not the
+  // model's work, so it must not count as a pass (it used to, and slow or broken models ranked as fast and good).
+  if (done.composed && (!done.provider || done.provider === 'DI' || done.model === 'composer' || /no change/.test(String(done.model))))
+    return { model, kind, ok: false, seconds, error: `no content from the model (DI fallback used)${fails.length ? ': ' + fails.join(' | ') : ''}` };
+  if (done.composed && typeof done.coverage === 'number' && done.coverage < 50)
+    return { model, kind, ok: false, seconds, error: `model filled only ${done.coverage}% of the copy` };
   const streamSecs = Math.max(1, (done.ms - (done.ttft ?? 0)) / 1000);
   return {
     model,
@@ -87,7 +93,7 @@ async function design(model: string, kind: string): Promise<Run & { html?: strin
     ttft: Math.round((done.ttft ?? 0) / 100) / 10,
     chars: done.chars,
     cps: Math.round(done.chars / streamSecs),
-    calls: done.calls,
+    calls: done.calls ?? 1,
     serverQuality: done.quality,
     issues: done.issues,
     delivered: `${done.provider}:${done.model}`,
@@ -114,6 +120,7 @@ async function audit(browser: Browser, html: string, kind: string, shot?: string
           setTimeout(() => resolve({ score: -1, issues: [{ msg: 'audit timed out' }] }), 8000);
         })
     );
+    await page.evaluate(() => document.documentElement.classList.add('di-still')); // motion in its finished state
     if (shot) await page.screenshot({ path: shot, fullPage: kind !== 'landing', clip: kind === 'landing' ? { x: 0, y: 0, width, height: 2400 } : undefined }).catch(() => page.screenshot({ path: shot }));
     // What the critic sees: the first screens, as a compact JPEG.
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);

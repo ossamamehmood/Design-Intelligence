@@ -295,6 +295,7 @@ export function fallbackLanding(plan: StudioPlan, brief: string): LandingContent
     ui: { title: 'Overview', metric: { label: 'Active this week', value: '18,240', delta: '+12.4%' }, series: [22, 26, 24, 31, 29, 35, 38, 36, 42, 47, 45, 53], rows: [{ name: 'Onboarding flow', value: '92%', status: 'Healthy' }, { name: 'Weekly report', value: '1,204', status: 'Sent' }, { name: 'Renewals', value: '$84.1k', status: 'On track' }, { name: 'Support queue', value: '7', status: 'Low' }] },
     proof: { label: c.proofLabel, names: c.proof },
     features: { eyebrow: 'Why ' + b, title: c.featuresTitle, intro: `What you get when you choose ${b}.`, items: c.features.map(([icon, title, body]) => ({ icon, title, body })) },
+    statement: c.showcase.body,
     showcase: { eyebrow: 'Inside ' + b, title: c.showcase.title, body: c.showcase.body, bullets: c.showcase.bullets, imagePrompt: photoPrompt(plan, brief, c.showcase.shot) },
     gallery: { eyebrow: 'In pictures', title: `A closer look at ${b}`, items: [c.showcase.shot, ...c.features.map(([, title]) => title)].slice(0, 4).map((t, i) => ({ caption: i === 0 ? c.showcase.title : t, imagePrompt: photoPrompt(plan, brief, i === 0 ? t : `${t.toLowerCase()}, detail`) })) },
     steps: { eyebrow: 'How it works', title: c.stepsTitle, items: c.steps.map(([title, body]) => ({ title, body })) },
