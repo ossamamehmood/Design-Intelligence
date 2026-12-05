@@ -89,3 +89,6 @@ export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mod
     concepts,
   };
 }
+
+// Live WebGL backgrounds (brand-palette shaders) and the scrim that proves text contrast over them.
+export { scrimAlphaFor, shaderCanvasHtml, shaderRuntimeJs, SHADER_CSS, SHADER_PRESETS, type ShaderId } from '../../../src/design/three/shaders.js';

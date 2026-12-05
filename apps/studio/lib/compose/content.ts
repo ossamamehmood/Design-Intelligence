@@ -17,6 +17,8 @@ export interface Item { title: string; body: string; icon?: string }
 export interface LandingContent {
   brand: string;
   visual: Visual;
+  /** The living background the art direction chose (see world.ts); unset means the direction's default. */
+  world?: string;
   nav: string[];
   navCta: string;
   hero: { eyebrow: string; headline: string; highlight?: string; sub: string; cta: string; cta2?: string; stats: Stat[]; imagePrompt: string };

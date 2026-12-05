@@ -6,9 +6,11 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { LandingContent } from './content';
-import { doc, esc, icon, kinetic, MOTION_VARS, photo, profileOf, sparkArea, withHighlight, type Profile } from './kit';
+import { doc, esc, icon, kinetic, MOTION_VARS, photo, profileOf, sparkArea, type Profile } from './kit';
+import { bandSky, heroSky, seedOf, SKY_CSS, skyScript, worldOf, type World } from './world';
 
 const CSS = (p: Profile) => `
+${SKY_CSS}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--color-canvas);color:var(--color-text);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-base);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;--scale:${p.scale};--btn-r:${p.eyebrow === 'pill' ? 'var(--radius-pill)' : 'var(--radius-md)'};--card-r:${p.card === 'hard' ? 'var(--radius-md)' : 'var(--radius-lg)'}}
@@ -70,7 +72,36 @@ ${p.card === 'hard' ? '.btn{border:2px solid var(--color-text);box-shadow:4px 4p
 /* hero */
 .hero{padding-block:clamp(48px,7vw,104px) var(--section-y);position:relative;overflow:hidden}
 ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--color-border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--color-border-subtle) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 30% 20%,#000 20%,transparent 75%);opacity:.55;pointer-events:none}' : p.texture === 'dots' ? '.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in oklch,var(--color-accent) 40%,transparent) 1.5px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 70%);opacity:.5;pointer-events:none}' : ''}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative;z-index:2}
+.hero.has-sky::before{z-index:1;opacity:.22}
+.hero.has-sky .lead,.hero.has-sky .stats span,.hero.has-sky .eb{color:var(--color-text)}
+.hero.has-sky .stats,.hero.has-sky .stats>div+div{border-color:color-mix(in srgb,var(--color-text) 22%,transparent)}
+/* stage: a product hero over the light field, the app as a glass window with a glow beneath */
+.stage .visual::before{content:"";position:absolute;inset:12% 6% -4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-accent) 55%,transparent),transparent);filter:blur(48px);z-index:-1;pointer-events:none}
+.stage .app{background:color-mix(in srgb,var(--color-surface) 76%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-color:color-mix(in srgb,var(--color-text) 14%,transparent)}
+.stage .app-bar{background:color-mix(in srgb,var(--color-surface-sunken) 60%,transparent)}
+.di-still .stage .app,.di-capturing .stage .app{background:var(--color-surface);backdrop-filter:none}
+/* glass stack: the showcase as layered cards instead of a second app window */
+.stack{position:relative;aspect-ratio:5/4;isolation:isolate}
+.stack::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-accent) 42%,transparent),transparent);filter:blur(36px);z-index:-1}
+.glass{position:absolute;border-radius:var(--card-r);padding:var(--space-5);${p.card === 'hard' ? 'background:var(--color-surface);border:2px solid var(--color-text);box-shadow:6px 6px 0 var(--color-text)' : 'background:color-mix(in srgb,var(--color-surface) 80%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);box-shadow:var(--shadow-lg)'}}
+.di-still .glass,.di-capturing .glass{backdrop-filter:none;background:var(--color-surface)}
+.glass small{display:block;font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:6px}
+.glass .kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.glass .kpi b{font-family:var(--font-display);font-size:var(--text-3xl);line-height:1;font-variant-numeric:tabular-nums}
+.glass .spark{height:96px;margin-top:var(--space-3)}
+.s1{left:0;top:4%;width:62%;z-index:1}
+.s2{right:0;top:40%;width:58%;z-index:2;display:grid;gap:10px}
+.s2 .r{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--text-sm)}
+.s2 .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s2 .r em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.s2 .dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent)}
+.s2 .r:nth-child(2) .dot{background:var(--color-warning,#d9a400)}.s2 .r:nth-child(3) .dot{background:var(--color-success,#1f9d55)}
+.s3{left:6%;bottom:0;width:54%;z-index:3;display:flex;gap:12px;align-items:center}
+.s3 .ic{flex:none;width:36px;height:36px;padding:8px;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent)}
+.s3 b{display:block;font-size:var(--text-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s3 span{font-size:var(--text-xs);color:var(--color-text-secondary)}
+.s3>div{min-width:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,88px);align-items:center}
 .hero-copy .h1{margin-bottom:var(--space-6)}
 .hero-copy .lead{margin-bottom:var(--space-8)}
@@ -145,6 +176,8 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .hero.immersive .stats{border-color:rgb(255 255 255/.32)}
 .hero.immersive .stats>div+div{border-color:rgb(255 255 255/.32)}
 .hero.immersive .stats span{color:rgb(255 255 255/.78)}
+/* light worlds: the highlight words carry a gradient of the accent into the text colour (live view only) */
+html:not(.di-still):not(.di-capturing) .fx .hero .hl .w{background:linear-gradient(100deg,var(--color-accent-text),color-mix(in srgb,var(--color-accent-text) 45%,var(--color-text)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* gallery: an editorial grid of photos with captions */
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(200px,24vw,360px);gap:var(--space-5)}
 .gi{position:relative;margin:0;grid-column:span 5}
@@ -156,7 +189,7 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .gi figcaption{position:absolute;left:var(--space-4);bottom:var(--space-4);z-index:1;background:color-mix(in oklch,var(--color-canvas) 92%,transparent);backdrop-filter:blur(6px);color:var(--color-text);font-size:var(--text-sm);font-weight:600;padding:.5em .9em;border-radius:${p.card === 'hard' ? '0' : 'var(--radius-pill)'};max-width:calc(100% - 2*var(--space-4))}
 /* footer wordmark */
 .wordmark{margin-top:var(--space-12);overflow:hidden;line-height:.78;user-select:none}
-.wordmark span{--fs:22rem;display:block;font-family:var(--font-display);font-weight:var(--heading-weight);text-transform:var(--heading-case);letter-spacing:-.045em;white-space:nowrap;color:color-mix(in oklch,var(--color-text) 10%,var(--color-canvas));padding-bottom:.04em}
+.wordmark span{--fs:22rem;display:block;font-family:var(--font-display);font-weight:var(--heading-weight);text-transform:var(--heading-case);letter-spacing:-.045em;white-space:nowrap;color:color-mix(in srgb,var(--color-text) 9%,var(--color-canvas));padding-bottom:.04em;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
 /* proof */
 .proof{padding-block:var(--space-10);${p.divider === 'none' ? '' : `border-block:${p.divider === 'thick' ? '2px solid var(--color-text)' : '1px solid var(--color-border-subtle)'}`}}
 .proof .wrap{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);align-items:center;gap:var(--space-10)}
@@ -197,7 +230,7 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .bento-art b{--fs:clamp(3.5rem,7vw,var(--text-6xl));font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(3.5rem,7vw,var(--text-6xl));line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bento-art span{margin-top:var(--space-2);opacity:.8}
 .bento .card:first-child h3{font-size:var(--text-4xl);line-height:var(--leading-4xl);max-width:14ch}
-.bento.n4 .card:nth-child(4),.bento.n5 .card:nth-child(n+4){grid-column:span 2}
+.bento.n5 .card:nth-child(n+4){grid-column:span 3}
 .bento.n4 .card:nth-child(4){grid-column:span 6}
 .rows{border-top:1px solid var(--color-border-strong)}
 .rows>li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-8);padding-block:var(--space-8);border-bottom:1px solid var(--color-border-subtle);align-items:baseline}
@@ -231,10 +264,11 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .band.accent{--band-bg:var(--color-accent);--band-fg:var(--color-on-accent)}
 .band.sunken{--band-bg:var(--color-surface-sunken);--band-fg:var(--color-text)}
 .band .muted,.band .lead{color:color-mix(in oklch,var(--band-fg) 76%,var(--band-bg))}
-.bigstats{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(32px,6vw,96px);align-items:end}
+.bigstats{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,72px)}
+.bigstats>.cell .h2{max-width:20ch}
 .bigstats ul{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--space-6)}
 .bigstats li{border-top:1px solid color-mix(in oklch,var(--band-fg) 30%,transparent);padding-top:var(--space-5)}
-.bigstats b{--fs:clamp(2rem,3.6vw,var(--text-5xl));display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(2rem,3.6vw,var(--text-5xl));white-space:nowrap;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:var(--space-3)}
+.bigstats b{--fs:clamp(2.5rem,5.2vw,var(--text-6xl));display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(2.5rem,5.2vw,var(--text-6xl));white-space:nowrap;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:var(--space-3)}
 .bigstats span{font-size:var(--text-sm);color:color-mix(in oklch,var(--band-fg) 76%,var(--band-bg))}
 /* testimonials */
 .quotes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--space-6);align-items:stretch}
@@ -252,6 +286,7 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .plans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-6);align-items:stretch}
 .plan{display:flex;flex-direction:column;gap:var(--space-5)}
 .plan .price b{--fs:var(--text-5xl);display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-5xl);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.plan .price b.pw{font-size:var(--text-3xl);line-height:1.6}
 .plan .price small{display:block;margin-top:var(--space-2);font-size:var(--text-sm);color:var(--color-text-secondary)}
 .plan ul{display:grid;gap:var(--space-3);flex:1}
 .plan li{display:flex;gap:var(--space-2);font-size:var(--text-sm)}
@@ -273,6 +308,7 @@ summary .ic{flex:none;transition:transform var(--duration-base) var(--ease-stand
 details[open] summary .ic{transform:rotate(45deg)}
 details p{padding:0 0 var(--space-6);color:var(--color-text-secondary);max-width:var(--measure)}
 /* cta */
+.band.has-sky{position:relative;overflow:hidden;isolation:isolate}.band.has-sky .wrap{position:relative;z-index:1}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--space-10);align-items:end}
 .cta .h2{--fs:calc(var(--text-5xl) * var(--scale));font-size:calc(var(--text-5xl) * var(--scale))}
 .cta-side{display:grid;gap:var(--space-5);justify-items:start}
@@ -297,8 +333,8 @@ ${p.italic ? '.say>span:nth-last-child(-n+3){font-style:italic;color:var(--color
 .marq li::after{content:"";display:inline-block;width:.32em;height:.32em;margin-left:calc(var(--space-16,4rem) / 2 + .2em);vertical-align:middle;border-radius:${p.card === 'hard' ? '0' : '50%'};background:var(--color-accent);translate:0 -.1em}
 @keyframes ticker{to{translate:-100% 0}}
 .di-still .marq .dup,.di-capturing .marq .dup{display:none}
-.di-still .marq ul,.di-capturing .marq ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:var(--space-4) var(--space-8);padding-right:0}
-.di-still .marq li,.di-capturing .marq li{white-space:normal;flex:0 1 auto;min-width:0}
+.di-still .marq ul,.di-capturing .marq ul{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4) var(--space-10,2.5rem);padding-right:0}
+.di-still .marq li,.di-capturing .marq li{white-space:normal;flex:0 0 auto;max-width:100%}
 .di-still .marq li::after,.di-capturing .marq li::after{display:none}
 .di-still .marq .tick,.di-capturing .marq .tick{-webkit-mask-image:none;mask-image:none}
 /* motion: load-in for the hero, scroll-driven reveals for the rest (CSS only, no script). Exports and captures add
@@ -310,6 +346,7 @@ ${p.italic ? '.say>span:nth-last-child(-n+3){font-style:italic;color:var(--color
 @keyframes drift{to{translate:0 calc(var(--m-par) * -1)}}
 @keyframes progress{to{scale:1 1}}
 @keyframes ink{from{opacity:.16}}
+@keyframes tilt{from{transform:perspective(1800px) rotateX(14deg) scale(.95)}}
 @keyframes lift{to{box-shadow:0 10px 30px -18px color-mix(in oklch,var(--color-text) 35%,transparent)}}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--color-accent);transform-origin:0 50%;scale:0 1;pointer-events:none}
 .gi .ph img{transition:opacity .8s var(--ease-standard),transform 1.2s var(--ease-standard)}
@@ -333,6 +370,7 @@ ${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -
 .say{view-timeline-name:--say}
 .say>span{animation:ink linear both;animation-timeline:--say;animation-range:cover calc(12% + var(--p) * .38%) cover calc(20% + var(--p) * .38%)}
 .top::after{animation:progress linear both;animation-timeline:scroll(root)}
+.stage .visual .app{transform-origin:50% 0;animation:tilt linear both;animation-timeline:scroll(root);animation-range:0 65vh}
 .top{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 120px}
 }}
 .di-still *,.di-still *::before,.di-still *::after,.di-capturing *,.di-capturing *::before,.di-capturing *::after{animation:none!important;transition:none!important}
@@ -341,7 +379,7 @@ ${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -
 @media print{*,*::before,*::after{animation:none!important}}
 /* responsive */
 @media (max-width:1024px){.rows>li{grid-template-columns:56px minmax(0,1fr);row-gap:var(--space-2)}.rows>li p{grid-column:2}.proof .wrap,.statement .wrap{grid-template-columns:1fr;gap:var(--space-5)}.proof ul{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.gal{grid-template-columns:1fr;grid-auto-rows:260px}.gal .gi{grid-column:auto!important;grid-row:auto!important}.hero.immersive{min-height:auto}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-row:auto;grid-template-rows:none;padding-bottom:var(--space-6)}.grid3>.card,.grid2>.card{grid-row:auto;grid-template-rows:none}.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.rows>li p{grid-column:auto}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
+@media (max-width:640px){.stack{aspect-ratio:auto;display:grid;gap:var(--space-4)}.glass{position:relative;inset:auto;width:auto}.gal{grid-template-columns:1fr;grid-auto-rows:260px}.gal .gi{grid-column:auto!important;grid-row:auto!important}.hero.immersive{min-height:auto}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-row:auto;grid-template-rows:none;padding-bottom:var(--space-6)}.grid3>.card,.grid2>.card{grid-row:auto;grid-template-rows:none}.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4),.bento.n5 .card:nth-child(n+4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.rows>li p{grid-column:auto}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
 `;
 
 /** Motion personalities: travel, scale, blur, how much of the entry the reveal takes, hero load time, parallax. */
@@ -365,10 +403,7 @@ function visual(c: LandingContent, concept: StudioConcept, which: 'hero' | 'show
     const u = c.ui;
     const side = ['Overview', 'Reports', 'Customers', 'Automations', 'Settings'];
     const icons = ['chart', 'layers', 'users', 'bolt', 'compass'];
-    if (which === 'show')
-      return `<div class="app"><div class="app-bar"><i></i><i></i><i></i><span>${esc(c.brand.toLowerCase())}.app / ${esc(u.rows[0]?.name ?? 'detail')}</span></div><div class="app-main">${u.rows
-        .map((r, i) => `<div class="card" style="padding:var(--space-5);display:flex;justify-content:space-between;align-items:center;gap:12px">${icon(icons[i % icons.length], i, 20)}<span style="flex:1">${esc(r.name)}</span><b class="num">${esc(r.value)}</b><span class="pill">${esc(r.status)}</span></div>`)
-        .join('')}</div></div>`;
+    if (which === 'show') return stack(c);
     return `<div class="app"><div class="app-bar"><i></i><i></i><i></i><span>${esc(c.brand.toLowerCase())}.app / ${esc(u.title.toLowerCase())}</span></div><div class="app-body"><nav class="app-side" aria-label="App">${side
       .map((s, i) => `<a class="${i === 0 ? 'on' : ''}">${icon(icons[i], i, 16)}${esc(i === 0 ? u.title : s)}</a>`)
       .join('')}</nav><div class="app-main"><div class="app-kpi"><div><small>${esc(u.metric.label)}</small><b>${esc(u.metric.value)}</b></div><span class="delta">${esc(u.metric.delta)}</span></div>${sparkArea(u.series)}<div class="app-table">${u.rows
@@ -384,6 +419,15 @@ function visual(c: LandingContent, concept: StudioConcept, which: 'hero' | 'show
   }
   const mark = initials(c.brand) || c.brand[0];
   return `<div class="typeart cell" aria-hidden="true"${wide ? ' style="aspect-ratio:16/9"' : ''}><span class="cap"><span>${esc(which === 'hero' ? c.hero.eyebrow : c.showcase.eyebrow)}</span><span>${esc(c.brand)}</span></span><span class="big fit"${fitAttr(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark), true, 0.66)}>${esc(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark))}</span><span class="cap"><span>${esc(c.hero.stats[0]?.label ?? '')}</span><span>${esc(c.hero.stats[0]?.value ?? '')}</span></span></div>`;
+}
+
+/** The showcase for software: three layered glass cards (a metric, a live list, a notification). */
+function stack(c: LandingContent): string {
+  const u = c.ui!;
+  const r = u.rows.slice(0, 3);
+  return `<div class="stack"><div class="glass s1"><small>${esc(u.metric.label)}</small><div class="kpi"><b>${esc(u.metric.value)}</b><span class="delta">${esc(u.metric.delta)}</span></div>${sparkArea(u.series, 420, 96).replace(/id="sg"/, 'id="sg3"').replace(/url\(#sg\)/, 'url(#sg3)')}</div><div class="glass s2">${r
+    .map((x) => `<div class="r"><i class="dot"></i><span>${esc(x.name)}</span><em>${esc(x.value)}</em></div>`)
+    .join('')}</div>${r[0] ? `<div class="glass s3">${icon('bolt', 0, 20)}<div><b>${esc(r[0].name)}</b><span>${esc(r[0].status)} · just now</span></div></div>` : ''}</div>`;
 }
 
 /**
@@ -489,8 +533,15 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
   const index = plan.concepts.findIndex((x) => x.id === concept.id);
   const heroKind = c.visual === 'photo' && EXPERIENTIAL.test(plan.industry) && index === 1 ? 'immersive' : base;
   const stacked = heroKind === 'centered' || heroKind === 'product-shot';
+  // The direction's living background, and the product hero that sits on it.
+  const world: World = heroKind === 'immersive' ? 'none' : worldOf(concept, plan, c.world as World | undefined);
+  const seed = seedOf(c.brand);
+  const hs = heroSky(world, concept, seed);
+  const stage = hs.html && c.visual === 'ui' && stacked;
+  const fx = hs.html && /^(aurora|flow|mesh)$/.test(world) && p.card !== 'hard' && p.eyebrow !== 'tag';
   const statsBand = p.band === 'accent' ? 'sunken' : p.band;
-  const ctaBand = p.band === 'inverse' ? 'accent' : p.band === 'accent' ? 'accent' : 'inverse';
+  const ctaBand = hs.html || p.band !== 'sunken' ? 'accent' : 'inverse';
+  const cs = ctaBand === 'accent' && /^(aurora|flow|mesh|waves)$/.test(world) ? bandSky(world, concept, seed) : { html: '' };
   const ids = c.nav.map((n, i) => ['features', 'showcase', 'pricing', 'faq'][i] ?? 'top');
   const arrow = icon('arrow', 0, 18);
 
@@ -509,20 +560,20 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
     })
     .join('')}${c.testimonials.items.length === 2 ? '</div>' : ''}</div></div></section>`,
     pricing: `${c.pricing ? `<section id="pricing" class="alt" data-di-section="pricing"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.pricing.eyebrow)}</span>${H2(c.pricing.title)}</div><p class="lead">${esc(c.pricing.intro)}</p></div><div class="plans" style="--n:${c.pricing.plans.length}">${c.pricing.plans
-    .map((pl) => `<article class="card plan${pl.featured ? ' feat' : ''}">${pl.featured ? '<span class="badge">Most popular</span>' : ''}<div><h3 class="h3">${esc(pl.name)}</h3><p class="muted" style="margin-top:6px">${esc(pl.desc)}</p></div><div class="price cell">${NUM(pl.price, c.pricing!.plans.map((x) => x.price))}${pl.period ? `<small>${esc(pl.period.replace(/^\/\s*/, 'per '))}</small>` : ''}</div><ul>${pl.features.map((f) => `<li>${icon('check', 0, 18)}<span>${esc(f)}</span></li>`).join('')}</ul><a class="btn ${pl.featured ? 'btn-p' : 'btn-s'}" href="#cta">${esc(pl.cta)}</a></article>`)
+    .map((pl) => `<article class="card plan${pl.featured ? ' feat' : ''}">${pl.featured ? '<span class="badge">Most popular</span>' : ''}<div><h3 class="h3">${esc(pl.name)}</h3><p class="muted" style="margin-top:6px">${esc(pl.desc)}</p></div><div class="price cell">${/\d/.test(pl.price) ? NUM(pl.price, c.pricing!.plans.map((x) => x.price).filter((x) => /\d/.test(x))) : `<b class="pw">${esc(pl.price)}</b>`}${pl.period ? `<small>${esc(pl.period.replace(/^\/\s*/, 'per '))}</small>` : ''}</div><ul>${pl.features.map((f) => `<li>${icon('check', 0, 18)}<span>${esc(f)}</span></li>`).join('')}</ul><a class="btn ${pl.featured ? 'btn-p' : 'btn-s'}" href="#cta">${esc(pl.cta)}</a></article>`)
     .join('')}</div></div></section>` : ''}`,
     faq: `<section id="faq" data-di-section="faq"><div class="wrap faq"><div class="cell">${H2(c.faq.title)}<p class="lead">Still unsure? <a href="#cta" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:3px">Talk to us</a>.</p></div><div>${c.faq.items.map((q) => `<details><summary>${esc(q.q)}${icon('plus', 0, 22)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></div></section>`,
-    cta: `<section id="cta" class="band ${ctaBand} on-band cta" data-di-section="cta"><div class="wrap"><div class="cell">${H2(c.cta.title)}</div><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>`,
+    cta: `<section id="cta" class="band ${ctaBand} on-band cta${cs.html ? ' has-sky' : ''}" data-di-section="cta">${cs.html}<div class="wrap"><div class="cell">${H2(c.cta.title)}</div><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>`,
   };
   const body = `<a class="skip" href="#main">Skip to content</a>
 <header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
 <main id="main">
-<section class="hero ${heroKind}" id="top" data-di-section="hero">${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1 kin" style="${fitStyle(c.hero.headline, heroKind)}">${kinetic(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
+<section class="hero ${heroKind}${stage ? ' stage' : ''}${hs.html ? ' has-sky' : ''}" id="top" data-di-section="hero">${hs.html}${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"${hs.hl ? ` style="--color-accent-text:${hs.hl}"` : ''}><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1 kin" style="${fitStyle(c.hero.headline, heroKind)}">${kinetic(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
 ${partsFor(concept.archetypeId).map((k) => S[k]).filter(Boolean).join('\n')}
 </main>
 <footer class="foot" data-di-section="footer"><div class="wrap"><div class="foot-grid"><div><a class="logo" href="#top"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><p>${esc(c.footer.tagline)}</p></div>${c.footer.columns
     .slice(0, 3)
     .map((col) => `<div><h4>${esc(col.title)}</h4><ul>${col.links.map((l) => `<li><a href="#top">${esc(l)}</a></li>`).join('')}</ul></div>`)
     .join('')}</div><div class="legal"><span>${esc(c.footer.legal)}</span><span>Designed with DI</span></div><div class="wordmark cell" aria-hidden="true"><span class="fit"${fitAttr(c.brand, true, caps ? 0.7 : 0.56)}>${esc(c.brand)}</span></div></div></footer>`;
-  return doc(`${c.brand} | ${c.hero.headline}`, CSS(p), body, { dir: plan.direction });
+  return doc(`${c.brand} | ${c.hero.headline}`, CSS(p), `<div class="${fx ? 'fx' : ''}" style="display:contents">${body}</div>${skyScript(!!(hs.html || cs.html))}`, { dir: plan.direction });
 }
