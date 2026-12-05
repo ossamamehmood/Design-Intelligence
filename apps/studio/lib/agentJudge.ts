@@ -1,7 +1,8 @@
 /** How DI ranks free models for whole-page design, and what it checks in the words of a finished design. */
 
 // Free models that design whole pages well, best first (DI's own agent runs); anything small goes last.
-const DESIGNERS = [/ernie-5\.5/i, /nemotron-3\.5-super/i, /nemotron-3-ultra/i, /deepseek-v4/i, /kimi-k2/i, /glm-(5|4\.6)/i, /qwen3\.[68]-27b/i, /gpt-oss-120b/i, /openai-fast/i, /openrouter\/free/i];
+// Re-measured 2026-12-05: Particle 1 joins the top tier; Nemotron Ultra is good but takes over a minute, so it waits.
+const DESIGNERS = [/ernie-5\.5/i, /nemotron-3\.5-super/i, /particle-1/i, /deepseek-v4/i, /nemotron-3-ultra/i, /kimi-k2/i, /glm-(5|4\.6)/i, /qwen3\.[68]-27b/i, /openrouter\/free/i, /gpt-oss-120b/i, /openai-fast/i];
 const SMALL = /\b(xs|mini|nano|lightning|tiny|small|flash-lite)\b|[^\d.](1|2|3|4|7|8|9|12|14|20|26|30)b\b/i;
 export const designRank = (model: string) => {
   const i = DESIGNERS.findIndex((r) => r.test(model));

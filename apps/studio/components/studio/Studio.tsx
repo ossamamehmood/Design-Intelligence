@@ -371,7 +371,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         }
         if (a && cur && (cur.content as { agent?: boolean } | undefined)?.agent && !live.current.streaming && !fixes.current.done.has(cur.id)) {
           fixes.current.done.set(cur.id, 1);
-          const broken = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow)$/.test(x.rule)).map((x) => x.msg);
+          const serious = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow)$/.test(x.rule)).map((x) => x.msg);
+          // CSS-drawn text rides along with a real fix; on its own it isn't worth a model call.
+          const broken = serious.length ? [...serious, ...a.issues.filter((x) => x.rule === 'css-text').map((x) => x.msg)] : [];
           const todo = [...(fixes.current.pending.get(cur.id) ?? []), ...broken];
           if (todo.length) {
             setLog((l) => [...l, `DI checked the render and is fixing ${todo.length} issue${todo.length > 1 ? 's' : ''}`].slice(-8));
