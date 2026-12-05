@@ -45,7 +45,7 @@
 - **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
 - **Type one thing.** Say what you want in plain words. DI works out the job, keeps every value you typed, picks the skills and runs the right tool.
 - **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
-- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 20 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
+- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 23 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
@@ -252,11 +252,11 @@ Inside any AI, ask naturally ("design a landing page for…", "audit this page",
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 20 packs and 109 vetted sources ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 23 packs and 109 vetted sources ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills), 20) | `design-intelligence`, `di-creative-director`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design` and 10 more | Written for DI; their rules are injected into prompts |
+| **DI packs** ([`skills/`](skills), 23) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design` and 10 more | Written for DI; their rules are injected into prompts |
 | **Vetted packs** ([`external-skills/`](external-skills), 109, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 

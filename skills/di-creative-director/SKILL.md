@@ -46,14 +46,15 @@ Load only what the job needs (DI tool `di_skill_plan` does this automatically):
 
 | Job | DI packs | Strong vetted skills |
 |---|---|---|
-| Brand, logo, naming, voice | di-brand-identity, di-typography | brand-strategy, brand-identity, logo-design, brand-voice, brand-naming |
-| Website, landing page | di-landing-pages, di-web-design, di-layout-responsive, di-scroll-motion, di-react-motion-kit, di-layout-qa, di-anti-slop-design | hallmark, impeccable, taste-skill, web-design-engineer, build-awwwards-quality-sites |
+| Brand, logo, naming, voice | di-brand-identity, di-logo-design, di-typography, di-copywriting | brand-strategy, brand-identity, logo-design, brand-voice, brand-naming |
+| Website, landing page | di-landing-pages, di-copywriting, di-web-design, di-layout-responsive, di-scroll-motion, di-react-motion-kit, di-layout-qa, di-anti-slop-design | hallmark, impeccable, taste-skill, web-design-engineer, build-awwwards-quality-sites |
 | App / product UI | di-ux-principles, di-layout-responsive, di-vercel-grade-ui | interface-design, refactoring-ui, better-interface, material-design-3 |
 | Dashboard / data | di-ux-principles | data-dashboard, animated-chart |
 | Motion UI | di-motion-design, di-scroll-motion, di-react-animation, di-react-motion-kit | emil animate skills, gsap-*, motion-design (LottieFiles), motion-ref-skill |
 | Motion graphics / video | di-launch-film, di-remotion-video, di-motion-design | launch-video, motion-brief-writer, title-sequence-3d, loop-cover, reel-export |
 | 3D / WebGL | di-web-3d | threejs-*, build-threejs-scroll-worlds, webgl-3d-object |
-| Poster, social, print, illustration | di-graphic-design, di-typography | illustration-*, beautiful-article |
+| Poster, social, print, illustration | di-graphic-design, di-typography, di-copywriting | illustration-*, beautiful-article |
+| Ads, sponsored posts, banners | di-ad-creative, di-graphic-design, di-copywriting | ad-creative |
 | Design system / tokens | di-layout-responsive, di-typography | design-tokens, token-build, extract-design-system |
 
 ## 4. Build with a system

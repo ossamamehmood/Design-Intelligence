@@ -2243,6 +2243,16 @@
     "quality": 85
   },
   {
+    "name": "di-ad-creative",
+    "description": "Ad creative playbook from DESIGN INTELLIGENCE - performance and brand ads that stop the scroll and get the click. Hook formulas, the 1-second test, layouts for Meta, Instagram, TikTok, LinkedIn, YouTube, Google Display and out-of-home, offer and proof framing, safe zones per placement, variant matrices for testing, and a pre-flight checklist. Use for any paid ad, sponsored post, banner, display ad, promo graphic, sale or launch creative, UGC-style ad, thumbnail ad, or when the user asks for ad variations, A/B tests or creatives that convert.",
+    "path": "@di/skills/di-ad-creative/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "di-anti-slop-design",
     "description": "Make design work look authored, not AI-generated — the measurable tells of template/AI \"slop\" (gradient and glass overuse, centred-everything layouts, emoji icons, weak type hierarchy, monotonous section rhythm, mixed icon styles, placeholder and cliché copy, decorative motion) and the craft moves that replace them, checked automatically by DESIGN INTELLIGENCE's rendered audit. Use when the user says a design looks generic, templated, \"AI-ish\", bland or cheap, asks to make it feel premium/designed/intentional, or wants a design review or critique.",
     "path": "@di/skills/di-anti-slop-design/SKILL.md",
@@ -2261,6 +2271,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "di-copywriting",
+    "description": "Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, invented-detail rules (plausible, never false claims), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.",
+    "path": "@di/skills/di-copywriting/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "di-creative-director",
@@ -2331,6 +2351,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 60
+  },
+  {
+    "name": "di-logo-design",
+    "description": "Logo design playbook from DESIGN INTELLIGENCE - from brief to a mark that works at 16 px and on a billboard. Strategy questions, the seven logo types and when each fits, concept generation methods, geometry and optical corrections, wordmark craft (custom letterforms, kerning, case), colour and mono versions, lockups and clear space, testing at real sizes, SVG delivery and a final checklist. Use for any logo, logomark, wordmark, monogram, emblem, app icon, favicon, brand mark, rebrand or logo refresh, or when the user asks for logo concepts or variations.",
+    "path": "@di/skills/di-logo-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "di-motion-design",
