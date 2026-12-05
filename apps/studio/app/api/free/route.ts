@@ -6,8 +6,11 @@
  * and reports which models were tried, which one delivered, how long it took and basic quality checks.
  * Add &model=provider:model to start with one model, &kind= and &brief= to change the job.
  * GET /api/free?kind=landing → the order DI would try free models in for that job, with expected seconds.
+ * GET /api/free?roles=1 → which models do which job right now (design, refine, vision, photo) and which free tiers
+ * the site could still switch on.
  */
 import { streamChat, ProviderError } from '@/lib/llm';
+import { roleMap } from '@/lib/roles';
 import { allFreeModels, estimateSeconds, expectedChars, houseCandidates, measuredFor, poolSummary, type Task } from '@/lib/freePool';
 
 export const runtime = 'nodejs';
@@ -47,6 +50,7 @@ export async function GET(req: Request) {
       preview: html.slice(0, 1500),
     });
   }
+  if (url.searchParams.get('roles') === '1') return Response.json(await roleMap());
   if (url.searchParams.get('all') === '1') return Response.json({ providers: await allFreeModels() });
   const kind = url.searchParams.get('kind') ?? 'social';
   const task: Task = { kind, mode: 'generate', promptChars: 9000, expectChars: expectedChars(kind, 'generate'), budgetMs: 285_000 };
