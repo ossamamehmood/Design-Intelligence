@@ -29,7 +29,7 @@ ${p.eyebrow === 'mono' ? '.eb::before{content:"";width:16px;height:16px;backgrou
    brand's initial cropped huge, so a post never shows an empty box. */
 .ph-art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in oklch,var(--color-text) 14%,transparent) 1.2px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
 .ph-art::before{content:attr(data-mark);position:absolute;right:-.04em;bottom:-.3em;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--mark-size,620px);line-height:1;letter-spacing:-.04em;color:color-mix(in oklch,var(--color-accent) 62%,transparent);${p.italic ? 'font-style:italic;' : ''}text-transform:var(--heading-case)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.ph img{position:absolute;inset:0 0 auto 0;width:100%;height:112%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 .ph img.in{opacity:1}
 .rule{height:${p.divider === 'thick' ? '4px' : '2px'};background:var(--color-text);opacity:${p.divider === 'thick' ? 1 : 0.85}}
 .num{font-variant-numeric:tabular-nums}

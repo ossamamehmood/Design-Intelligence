@@ -72,6 +72,8 @@ const DEFAULT_TONE: Record<string, string[]> = {
   automotive: ['bold', 'premium'], kids: ['playful', 'friendly'], events: ['bold', 'energetic'], sustainability: ['natural', 'warm'],
 };
 
+const SPORT_RE = /\b(sport|sports|athlet\w*|football|soccer|basketball|running|gym|fitness|marathon|swim\w*|surf\w*|climb\w*|boulder\w*|cycl(ing|ists?)|bik(e|es|ing)|tennis|padel|golf|rowing|paddle\w*|kayak\w*|ski(ing)?|snowboard\w*|boxing|martial arts|jiu[- ]?jitsu|crossfit|triathlon|cold[- ]water|dive|diving|sailing)\b/;
+
 const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
   { key: 'fintech', re: /\b(fintech|neo-?bank|bank|banking|payments?|finance|financial|invest\w*|insurance|accounting|bookkeep\w*|tax(es)?|invoic\w*|payroll|expenses?|budget\w*|wealth|lending)\b/ },
   { key: 'ai', re: /\b(ai|artificial intelligence|machine learning|ml|llm|copilot|agentic)\b/ },
@@ -93,8 +95,8 @@ const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
   { key: 'nonprofit', re: /\b(nonprofit|non-profit|charity|ngo|foundation|donat\w*|volunteer)\b/ },
   { key: 'government', re: /\b(government|council|municipal|public service|civic|ministry)\b/ },
   { key: 'gaming', re: /\b(game|gaming|esports|studio games?|indie game)\b/ },
-  { key: 'sport', re: /\b(sport|sports|athlet\w*|football|soccer|basketball|running|gym|fitness|marathon)\b/ },
-  { key: 'music', re: /\b(music|band|album|concert|festival|label|dj|podcast)\b/ },
+  { key: 'sport', re: SPORT_RE },
+  { key: 'music', re: /\b(music|band|album|concert|festival|label|dj|podcast|jazz|blues|live music|night ?club|music venue|gig venue)\b/ },
   { key: 'media', re: /\b(media|news|magazine|journal|publication|publishing|newsletter)\b/ },
   { key: 'agency', re: /\b(agency|studio|consultancy|creative studio|design studio)\b/ },
   { key: 'web3', re: /\b(crypto|web3|blockchain|defi|nft|token)\b/ },
@@ -195,6 +197,8 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
   // head of the description ("Fieldnote — a slow-living magazine about…" / "Fieldnote is a quarterly journal…").
   const head = (lower.match(/(?:—|–|-|:|\bis)\s+(?:an?|the|our)\s+([^.,;]{0,60})/)?.[1] ?? lower.slice(0, 80)).split(/\b(?:about|for|on|covering|that|which|with)\b/)[0];
   if (/\b(magazine|journal|publication|newsletter|podcast|zine|blog|newspaper|publisher)\b/.test(head)) industry = 'media';
+  // "A surf school" or "a swimming club" is sport first: the activity says more than the word school or club.
+  if ((industry === 'education' || industry === 'general' || industry === 'music') && SPORT_RE.test(lower)) industry = 'sport';
   // A wedding photographer's "studio" is not an agency.
   if ((industry === 'agency' || industry === 'general') && /\b(wedding|bridal|elopement)/.test(lower)) industry = 'events';
 

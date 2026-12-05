@@ -17,6 +17,7 @@ export interface GenerateRequest {
   issues?: string[];
   arm?: string;
   useFree?: boolean;
+  best?: boolean;
   prefer?: string;
   /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
   content?: unknown;
