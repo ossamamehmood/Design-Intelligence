@@ -1,0 +1,50 @@
+/**
+ * GET /api/photo?u=<a Pollinations photo URL DI built> → the same photo without a watermark, from the free sources
+ * the site has keys for (lib/photoSource), or 404 so the Studio falls back to the original URL.
+ *
+ * Results are cached on the CDN for a year (same prompt, size and seed, same photo), so a design that is opened again
+ * costs no GPU time. Only DI's own pages may ask, and each visitor gets a modest per-minute allowance, because every
+ * miss spends the owner's free quota.
+ */
+import { findPhoto, parsePhotoUrl } from '@/lib/photoSource';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+const recent = new Map<string, number[]>();
+const PER_MINUTE = 20;
+
+function allowed(ip: string): boolean {
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < 60_000);
+  if (hits.length >= PER_MINUTE) return false;
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) recent.clear();
+  return true;
+}
+
+const miss = (status: number) => new Response(null, { status, headers: { 'cache-control': 'no-store' } });
+
+export async function GET(req: Request) {
+  // Browsers say where a request came from; anything other than DI's own pages is turned away.
+  const site = req.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin') return miss(403);
+  const ask = parsePhotoUrl(new URL(req.url).searchParams.get('u') ?? '');
+  if (!ask) return miss(400);
+  if (!process.env.PEXELS_API_KEY && !process.env.HF_TOKEN && !process.env.HUGGINGFACE_API_KEY) return miss(404);
+  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
+  if (!allowed(ip)) return miss(429);
+
+  const photo = await findPhoto(ask, process.env, AbortSignal.any([req.signal, AbortSignal.timeout(55_000)]));
+  if (!photo) return miss(404);
+  return new Response(photo.bytes, {
+    headers: {
+      'content-type': photo.type,
+      'cache-control': 'public, max-age=86400, s-maxage=31536000, immutable',
+      'x-di-photo-source': photo.source,
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}

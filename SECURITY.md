@@ -51,6 +51,7 @@ DI runs on your machine, renders untrusted-looking content in a real browser, ta
 - **Files.** Remote callers can reach only DI's output folder, and paths are resolved through `realpath` so symlinks can't escape. Local callers may also use the DI folder, a working directory inside your home folder, and `DI_ALLOWED_ROOTS`.
 - **Remote URLs.** Audits are limited to localhost unless `DI_ALLOW_REMOTE_URLS=1`.
 - **DI Studio outbound requests.** A reference URL or a custom model endpoint that a visitor types is fetched only if every DNS answer is a public address, and every redirect hop is checked again (`apps/studio/lib/netGuard.ts`). Cloud metadata, loopback, private and link-local ranges are refused, so the server can't be used for SSRF. Self-hosters who want Ollama or LM Studio on their own machine set `DI_ALLOW_PRIVATE_PROVIDERS=1`.
+- **DI Studio photos (`/api/photo`).** The route takes only a photo URL DI built itself, reads the prompt, size and seed out of it, and calls fixed hosts (Pexels with `PEXELS_API_KEY`, the FLUX.1 Schnell space on Hugging Face with `HF_TOKEN`). A FLUX answer that points anywhere but the space is refused. Browsers that say the request came from another site get 403, each visitor gets 20 photos a minute, and results are cached on the CDN so a repeat costs nothing. Use a Hugging Face token scoped to inference only.
 - **Requests and served files.** Request bodies are capped at 2 MB. Served deliverables carry `nosniff` and a restrictive CSP.
 
 ## Skills
