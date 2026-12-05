@@ -101,8 +101,10 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
 
   // Fixed canvases render at their true size and scale to fit; responsive pages fill the box at a device width.
   const naturalH = height ? Math.max(height, contentH && slides.current > 1 ? contentH : height) : null;
-  const scale = box_.w ? Math.min(1, (box_.w - 2) / width, fit === 'contain' && naturalH && box_.h ? (box_.h - 2) / Math.min(naturalH, height ?? naturalH) : 1) : 0.5;
-  const frameH = naturalH ?? (box_.h ? box_.h / scale : 900);
+  // A box with no real height yet (mid-layout) must not drive the scale: fit to width until it has one.
+  const fitH = fit === 'contain' && naturalH && box_.h > 80 ? (box_.h - 2) / Math.min(naturalH, height ?? naturalH) : 1;
+  const scale = box_.w > 40 ? Math.max(0.05, Math.min(1, (box_.w - 2) / width, fitH)) : 0.5;
+  const frameH = naturalH ?? (box_.h > 80 ? box_.h / scale : 900);
 
   return (
     <div ref={box} className={`pv ${height ? 'pv-fixed' : 'pv-fluid'}`}>

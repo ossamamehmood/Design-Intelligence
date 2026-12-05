@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import Studio from '@/components/studio/Studio';
 import { KINDS } from '@/lib/prompt';
 import { PROVIDERS } from '@/lib/providers';
+import { FONT_CHOICES } from '@/lib/engine/engine.mjs';
 import '../studio.css';
 
 export const metadata: Metadata = { title: 'Studio | DI Studio' };
@@ -12,7 +13,7 @@ export default function StudioPage() {
   const providers = PROVIDERS.map((p) => ({ id: p.id, name: p.name, free: p.free ?? null, keyUrl: p.keyUrl, wire: p.wire }));
   return (
     <Suspense fallback={<div className="studio-loading">Loading DI Studio…</div>}>
-      <Studio kinds={kinds} providers={providers} />
+      <Studio kinds={kinds} providers={providers} fonts={FONT_CHOICES} />
     </Suspense>
   );
 }

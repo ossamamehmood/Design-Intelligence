@@ -65,8 +65,11 @@ ${body}
 
 /** Design tokens as CSS variables, DTCG-style JSON and a Tailwind v4 @theme block. */
 export function tokensFrom(css: string): { css: string; json: string; tailwind: string } {
-  const root = css.match(/:root\s*{([^}]*)}/)?.[1] ?? '';
-  const vars = [...root.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()] as const);
+  // Every :root block, in order, so the theme layer (fill, radius) overrides the direction's tokens.
+  const root = [...css.matchAll(/:root\s*{([^}]*)}/g)].map((m) => m[1]).join('\n');
+  const seen = new Map<string, string>();
+  for (const m of root.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) seen.set(m[1], m[2].trim());
+  const vars = [...seen.entries()];
   const group: Record<string, Record<string, { $value: string; $type?: string }>> = {};
   for (const [k, v] of vars) {
     const g = k.startsWith('color-') || k.startsWith('brand-') || k.startsWith('neutral-') ? 'color' : k.split('-')[0];
@@ -74,6 +77,59 @@ export function tokensFrom(css: string): { css: string; json: string; tailwind: 
   }
   const tw = vars.filter(([k]) => /^(color|font|radius|shadow|text-|space-)/.test(k)).map(([k, v]) => `  --${k.replace(/^space-/, 'spacing-')}: ${v};`);
   return { css, json: JSON.stringify(group, null, 2), tailwind: `@import "tailwindcss";\n\n@theme {\n${tw.join('\n')}\n}\n` };
+}
+
+/** The design's token CSS as it ships: the direction's tokens plus the theme layer, read from the finished HTML. */
+export const tokenCssOf = (html: string, fallback = '') => html.match(/<style id="di-tokens">([\s\S]*?)<\/style>/)?.[1] ?? fallback;
+
+/**
+ * DESIGN.md: a portable, plain-language rules file for the design, so any agent or person can keep building in the
+ * same system. Same idea as the open DESIGN.md format: tokens plus the reasons and rules behind them.
+ */
+export function designMd(p: { brandName: string; kind: string; concept: { title: string; archetype: string; tagline: string; fonts: { display: string; body: string }; palette: Record<string, string>; mode: string } }, tokenCss: string): string {
+  const v = (k: string) => [...tokenCss.matchAll(new RegExp(`--${k}:\\s*([^;]+);`, 'g'))].map((m) => m[1].trim()).at(-1) ?? '';
+  const fill = v('fill-accent');
+  const gradient = fill.startsWith('linear-gradient');
+  const c = p.concept;
+  const rows = Object.entries(c.palette).map(([k, hex]) => `| ${k} | \`${hex}\` |`).join('\n');
+  return `# ${p.brandName} design system
+
+Made with Design Intelligence. Direction: **${c.title}**${c.archetype && c.archetype !== c.title ? ` (${c.archetype})` : ''}. ${c.tagline}
+
+## Colour
+
+Mode: ${c.mode}. Text and surfaces were solved for WCAG AA contrast; keep these pairs together.
+
+| Role | Value |
+| --- | --- |
+${rows}
+
+Accent fill: ${gradient ? `gradient, \`${fill}\`. Use it on primary buttons, the brand mark and one feature card. Never on body text or large backgrounds.` : 'solid accent. Use it on primary buttons, the brand mark and small highlights. One accent per screen.'}
+
+## Type
+
+- Display: **${c.fonts.display}**, for headlines only. Keep them short and set them large.
+- Body: **${c.fonts.body}**, for everything else. 16 to 19 px, line height about 1.6.
+- Use the fluid scale tokens (\`--text-*\`); don't invent sizes in between.
+
+## Shape and space
+
+- Corners: \`--radius-sm\` ${v('radius-sm')}, \`--radius-md\` ${v('radius-md')}, \`--radius-lg\` ${v('radius-lg')}, \`--radius-xl\` ${v('radius-xl')}.
+- Spacing uses the \`--space-*\` scale. Give sections real air: \`--space-13\` or more between them.
+
+## Rules
+
+1. One idea per section, one primary action per screen.
+2. Copy is specific: real numbers, real names, no filler like "unlock" or "seamless".
+3. Every text and background pair passes AA. Check at 390, 820 and 1440 px.
+4. Motion is short (\`--duration-base\`) and respects reduced motion.
+
+## Tokens
+
+\`\`\`css
+${tokenCss.trim()}
+\`\`\`
+`;
 }
 
 export function download(name: string, data: string | Blob, type = 'text/plain') {

@@ -15,7 +15,7 @@ import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
 import { scoreDesign } from '@/lib/quality';
-import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, restyle, type Content } from '@/lib/compose';
+import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
 import { copyScore } from '@/lib/compose/judge';
 
@@ -43,6 +43,7 @@ interface Body {
   engine?: 'compose' | 'freeform'; // compose (default where available): models write content, DI's library designs it
   content?: Content; // the current design's content, for refining a composed design
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
+  style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
 }
 
 const MAX_ATTEMPTS = 10;
@@ -79,6 +80,7 @@ export async function POST(req: Request) {
     prefs: preferenceWeightsFrom(learned) as never,
     mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : undefined,
     brandColor: body.brandColor,
+    fontPairingId: readStyle(body.style)?.font,
   });
   const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
   const refining = body.mode === 'refine' && !!(body.html || body.content);
@@ -90,7 +92,7 @@ export async function POST(req: Request) {
       role: 'user',
       content: composing
         ? refining
-          ? `${contentUserPrompt(body.brief)}\n\nCURRENT CONTENT (JSON):\n${JSON.stringify(body.content).slice(0, 30_000)}\n\nCHANGE REQUESTED: ${body.instruction || 'Make the copy sharper, more specific and more persuasive.'}${body.issues?.length ? `\nAlso address: ${body.issues.slice(0, 6).join(' ')}` : ''}\n\nReply with the complete updated JSON in the same shape. Keep everything the request does not touch. If the request is about colour or light/dark, also include "style": {"mode": "light" or "dark", "accent": "#RRGGBB"} with only the keys that change.`
+          ? `${contentUserPrompt(body.brief)}\n\nCURRENT CONTENT (JSON):\n${JSON.stringify(body.content).slice(0, 30_000)}\n\nCHANGE REQUESTED: ${body.instruction || 'Make the copy sharper, more specific and more persuasive.'}${body.issues?.length ? `\nAlso address: ${body.issues.slice(0, 6).join(' ')}` : ''}\n\nReply with the complete updated JSON in the same shape. Keep everything the request does not touch. If the request is about colour, light/dark, a gradient or corner shape, also include "style": {"mode": "light" or "dark", "accent": "#RRGGBB", "fill": "solid" or "gradient", "accent2": "#RRGGBB" (gradient end), "radius": "sharp", "soft" or "round"} with only the keys that change.`
           : contentUserPrompt(body.brief)
         : refining && body.html
           ? refinePrompt(body.html, body.instruction ?? '', body.issues)
@@ -123,7 +125,7 @@ export async function POST(req: Request) {
     const best = !!body.best && !refining;
     // Instant first paint: the full design from DI's own content, replaced as soon as a model's copy arrives.
     const base = refining ? body.content : undefined;
-    if (!refining) send('draft', { html: draft(kind.id, plan, concept, body.brief) });
+    if (!refining) send('draft', { html: compose(kind.id, plan, concept, body.brief, null, undefined, readStyle(body.style)).html });
     const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: best ? 3 : 2, maxTokens: big ? 7000 : 2500, softMs: big ? (best ? 28_000 : 20_000) : 12_000, graceMs: big ? (best ? 12_000 : 7000) : best ? 6000 : 3000, judge: best ? (raw) => copyScore(raw, body.brief) : undefined }, {
       start: (c, n) => {
         const house = c.keyId.startsWith('house:');
@@ -146,10 +148,13 @@ export async function POST(req: Request) {
     const ask = `${body.instruction ?? ''}`;
     if (asked?.mode && !/\b(dark|light|night|white|black|mode|theme|invert)\b/i.test(ask)) delete asked.mode;
     if (asked?.accent && !/colou?r|accent|palette|brand|hue|tone|#[0-9a-f]{3}|\b(red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|gold|brown|warm|cool|vibrant|muted)\b/i.test(ask)) delete asked.accent;
-    const style = refining ? { ...readStyle((body.content as { style?: unknown } | undefined)?.style), ...asked } : null;
-    if (style && (style.mode || style.accent)) ({ plan: pl, concept: cc } = restyle(body.brief, concept, body.concept ?? 0, style, { prefs: preferenceWeightsFrom(learned) as never, brandColor: body.brandColor }));
-    const out = compose(kind.id, pl, cc, body.brief, r.raw, base);
-    if (style && (style.mode || style.accent)) (out.content as { style?: unknown }).style = style;
+    if (asked?.font) delete asked.font;
+    if (asked?.fill && !/gradient|solid|flat|fill|ombre|fade/i.test(ask)) delete asked.fill;
+    if (asked?.radius && !/round|sharp|corner|radius|square|pill|soft/i.test(ask)) delete asked.radius;
+    if (asked?.accent2 && !/gradient/i.test(ask)) delete asked.accent2;
+    const style = refining ? { ...readStyle((body.content as { style?: unknown } | undefined)?.style), ...asked } : readStyle(body.style);
+    if (replans(style)) ({ plan: pl, concept: cc } = restyle(body.brief, concept, body.concept ?? 0, style!, { prefs: preferenceWeightsFrom(learned) as never, brandColor: body.brandColor }));
+    const out = compose(kind.id, pl, cc, body.brief, r.raw, base, style && Object.keys(style).length ? style : null);
     const q = scoreDesign(out.html, kind.id);
     const w = r.winner;
     const house = !!w?.keyId.startsWith('house:');

@@ -18,6 +18,8 @@ export interface GenerateRequest {
   arm?: string;
   useFree?: boolean;
   best?: boolean;
+  /** A fresh design's theme: fill (solid, gradient), radius, font pairing. */
+  style?: Record<string, unknown>;
   prefer?: string;
   /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
   content?: unknown;
