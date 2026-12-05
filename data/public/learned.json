@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05",
+  "events": 0,
+  "prior": {
+    "mean": 3.5,
+    "strength": 8
+  },
+  "skills": {},
+  "archetypes": {},
+  "fontPairings": {},
+  "hues": [],
+  "jobs": {},
+  "models": {},
+  "arms": {},
+  "tags": {},
+  "lessons": [],
+  "health": {
+    "status": "ok",
+    "recent": null,
+    "previous": null
+  }
+}
