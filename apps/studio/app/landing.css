@@ -2223,3 +2223,62 @@ h2 {
     animation: none !important;
   }
 }
+
+/* Film in the hero: a muted preview loops with captions, the overlay shrinks to a pill. */
+.hero-stage .transcript {
+  margin: 18px auto 0;
+  text-align: left;
+}
+.live-stage {
+  margin-top: 0;
+}
+.film-preview .film-play {
+  inset: auto auto clamp(14px, 2.4vw, 28px) clamp(14px, 2.4vw, 28px);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border-radius: var(--r-pill);
+  background: rgba(7, 8, 15, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(242, 244, 248, 0.16);
+}
+.film-preview .film-btn {
+  width: 44px;
+  box-shadow: none;
+}
+.film-preview .film-btn svg {
+  width: 52%;
+  margin-left: 0;
+}
+.film-preview .film-meta b {
+  font-size: 1rem;
+}
+.film-preview .film-meta span {
+  font-size: 0.7rem;
+}
+.film-preview .film-play:hover .film-btn {
+  box-shadow: none;
+}
+.film video::cue {
+  font-family: var(--font-sans, system-ui), sans-serif;
+  font-size: clamp(0.8rem, 1.6vw, 1.15rem);
+  background: rgba(7, 8, 15, 0.7);
+  color: #f2f4f8;
+}
+@media (max-width: 560px) {
+  .film-preview .film-play {
+    gap: 8px;
+    padding: 4px 12px 4px 4px;
+    inset: auto auto 10px 10px;
+  }
+  .film-preview .film-btn {
+    width: 28px;
+  }
+  .film-preview .film-meta b {
+    font-size: 0.78rem;
+  }
+  .film-preview .film-meta span {
+    display: none;
+  }
+}

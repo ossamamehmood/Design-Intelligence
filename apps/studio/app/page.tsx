@@ -106,27 +106,30 @@ export default function Home() {
               <div className="rise" style={{ ['--i' as string]: 4 }}><HeroBrief /></div>
             </div>
           </div>
-          <div className="wrap hero-stage rise" style={{ ['--i' as string]: 5 }}>
-            <span className="redline redline-x mono" aria-hidden="true"><i />1440<i /></span>
-            <LiveCanvas />
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ film */}
-        <section id="film" className="sec film-sec">
-          <div className="wrap">
-            <header className="sec-head split" data-reveal>
-              <div>
-                <Frame n="02">Film</Frame>
-                <h2>Watch a brief become a finished design.</h2>
-              </div>
-              <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored in Python. The project ships in the repo, so your agent can make one too.</p>
-            </header>
-            <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}><Film /></div>
-            <details className="transcript" data-reveal style={{ ['--i' as string]: 2 }}>
+          <div id="film" className="wrap hero-stage rise" style={{ ['--i' as string]: 5 }}>
+            <span className="redline redline-x mono" aria-hidden="true"><i />Film · 0:47<i /></span>
+            <div className="sel-box"><Film /></div>
+            <details className="transcript">
               <summary className="mono">Read the transcript</summary>
               {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
             </details>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------ live canvas */}
+        <section id="live" className="sec film-sec">
+          <div className="wrap">
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="02">Live</Frame>
+                <h2>Watch it think, then build.</h2>
+              </div>
+              <p className="sub">A brief goes in. DI picks a direction, sets the type and the grid, renders the page and checks it at every width, in front of you.</p>
+            </header>
+            <div className="hero-stage live-stage" data-reveal style={{ ['--i' as string]: 1 }}>
+              <span className="redline redline-x mono" aria-hidden="true"><i />1440<i /></span>
+              <LiveCanvas />
+            </div>
           </div>
         </section>
 

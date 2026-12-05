@@ -155,7 +155,7 @@ export default function Brand() {
             <ul className="b-lockups">
               {LOCKUPS.map((m, i) => (
                 <li key={m.f} data-reveal style={{ ['--i' as string]: i % 2 }}>
-                  <a href={`/brand/${m.f}`} download className={`b-tile wide ${m.bg}`} aria-label={`Download ${m.t} lockup`}>
+                  <a href={`/brand/${m.f}`} download className={`b-tile wide ${m.bg}${m.f.includes('stacked') ? ' stacked' : ''}`} aria-label={`Download ${m.t} lockup`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/brand/${m.f}`} alt="" />
                   </a>
