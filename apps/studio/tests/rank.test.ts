@@ -43,3 +43,12 @@ test('learned bonus from everyone\'s events moves the order', () => {
   assert.ok(rankModel('z', 'unknown-a', 'social', 4).total > base);
   assert.ok(rankModel('z', 'unknown-a', 'social', -4).total < base);
 });
+
+test('three directions get three different macrostructures and variance levels', async () => {
+  const { tasteDials } = await import('../lib/prompt');
+  for (const k of [{ height: 1350 }, { height: null }]) {
+    const d = ['A', 'B', 'C'].map((id) => tasteDials(k as never, 'Halden Ceramics', id));
+    assert.equal(new Set(d.map((x) => x.macro)).size, 3);
+    assert.deepEqual(d.map((x) => x.variance.n), [5, 7, 9]);
+  }
+});

@@ -1,0 +1,37 @@
+/**
+ * Renders a design in Chromium and runs the same audit the Studio preview uses (lib/client/bridge). Returns the
+ * audit score and issues, and a compact JPEG of the first screens for DI's visual critic. Shared by the model
+ * sweep (test-free-models.ts) and the fixed eval set (eval-designs.ts).
+ */
+import type { Browser } from 'playwright';
+import { withBridge } from '../lib/client/bridge';
+
+export async function audit(browser: Browser, html: string, kind: string, shot?: string): Promise<{ score: number; issues: string[]; jpeg?: string }> {
+  const width = { landing: 1440, dashboard: 1440, poster: 1240, social: 1080 }[kind] ?? 1440;
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  try {
+    // Fonts come from Google Fonts, which the test sandbox may not reach: don't wait on them.
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.setContent(withBridge(html, 'http://localhost'), { waitUntil: 'load', timeout: 30_000 });
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(
+      () =>
+        new Promise<{ score: number; issues: Array<{ msg: string }> }>((resolve) => {
+          addEventListener('message', (e) => {
+            const m = (e as MessageEvent).data;
+            if (m?.__di && m.type === 'audit' && typeof m.score === 'number') resolve(m);
+          });
+          postMessage({ __di: 1, type: 'audit' }, '*');
+          setTimeout(() => resolve({ score: -1, issues: [{ msg: 'audit timed out' }] }), 8000);
+        })
+    );
+    await page.evaluate(() => document.documentElement.classList.add('di-still')); // motion in its finished state
+    if (shot) await page.screenshot({ path: shot, fullPage: kind !== 'landing', clip: kind === 'landing' ? { x: 0, y: 0, width, height: 2400 } : undefined }).catch(() => page.screenshot({ path: shot }));
+    // What the critic sees: the first screens, as a compact JPEG.
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    const jpeg = await page.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width, height: Math.min(tall, kind === 'landing' ? 2400 : 2000) } }).catch(() => null);
+    return { score: r.score, issues: r.issues.map((i) => i.msg), jpeg: jpeg ? `data:image/jpeg;base64,${jpeg.toString('base64')}` : undefined };
+  } finally {
+    await page.close();
+  }
+}
