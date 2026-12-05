@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "postinstall": "node scripts/copy-vendor.mjs",
     "test": "tsx --test tests/*.test.ts",
-    "test:models": "tsx scripts/test-free-models.ts"
+    "test:models": "tsx scripts/test-free-models.ts",
+    "layout": "node scripts/layout-audit.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

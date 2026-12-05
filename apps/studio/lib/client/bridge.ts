@@ -3,7 +3,7 @@
  * can read the user's keys. The parent talks to it only through this bridge (postMessage):
  *   audit   → DI's in-browser quality checks (contrast, slop tells, structure, overflow)
  *   capture → PNG/JPEG data URL of the page or of one slide (html-to-image, loaded from our origin)
- *   layers  → a layer tree (frames, text, vectors) for Figma and SVG export
+ *   layers  → exact layers (frames, text rows, vectors, baked images) for Figma, SVG, Photoshop and Illustrator
  *   edit    → toggles inline text editing; edits are posted back as the updated document
  */
 export function bridgeScript(origin: string): string {
@@ -54,18 +54,8 @@ function capture(m){
  if(window.htmlToImage){go()}else{var s=document.createElement('script');s.src=ORIGIN+'/vendor/html-to-image.js';s.onload=go;s.onerror=function(){post({type:'capture',id:m.id,error:'Could not load the capture library'})};document.head.appendChild(s)}
 }
 function layers(m){
- var root=m.selector?document.querySelectorAll(m.selector)[m.index||0]:document.body;var origin=root.getBoundingClientRect();var sx=window.scrollX,sy=window.scrollY;
- function px(v){return Math.round(v*100)/100}
- function walk(el,depth){if(depth>40||!visible(el))return null;var cs=getComputedStyle(el);var r=el.getBoundingClientRect();
-  var node={type:'frame',name:(el.getAttribute('data-di-section')||el.getAttribute('aria-label')||el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')).slice(0,60),x:px(r.left-origin.left),y:px(r.top-origin.top),w:px(r.width),h:px(r.height),fill:cs.backgroundColor,bgImage:cs.backgroundImage!=='none'?cs.backgroundImage:null,radius:cs.borderTopLeftRadius,stroke:parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=='none'?{w:parseFloat(cs.borderTopWidth),c:cs.borderTopColor}:null,opacity:Number(cs.opacity),shadow:cs.boxShadow!=='none'?cs.boxShadow:null,clip:cs.overflow!=='visible',children:[]};
-  if(el.tagName==='svg'){node.type='svg';node.svg=el.outerHTML.replace(/currentColor/g,cs.color);return node}
-  if(el.tagName==='IMG'){node.type='image';node.src=el.currentSrc||el.src;return node}
-  [].forEach.call(el.childNodes,function(c){
-   if(c.nodeType===3){var t=c.textContent.replace(/\\s+/g,' ');if(!t.trim())return;var range=document.createRange();range.selectNodeContents(c);var rects=range.getClientRects();if(!rects.length)return;var b=range.getBoundingClientRect();
-    node.children.push({type:'text',text:t.trim(),x:px(b.left-origin.left),y:px(b.top-origin.top),w:px(b.width),h:px(b.height),lines:rects.length,font:cs.fontFamily.split(',')[0].replace(/["']/g,'').trim(),size:parseFloat(cs.fontSize),weight:Number(cs.fontWeight)||400,italic:cs.fontStyle==='italic',lh:cs.lineHeight==='normal'?parseFloat(cs.fontSize)*1.2:parseFloat(cs.lineHeight),ls:cs.letterSpacing==='normal'?0:parseFloat(cs.letterSpacing),color:cs.color,align:cs.textAlign,transform:cs.textTransform})}
-   else if(c.nodeType===1&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE'&&!c.hasAttribute('data-di-ui')){var k=walk(c,depth+1);if(k)node.children.push(k)}});
-  return node}
- var tree=walk(root,0);post({type:'layers',id:m.id,tree:tree,width:Math.ceil(root===document.body?document.documentElement.scrollWidth:origin.width),height:Math.ceil(root===document.body?document.documentElement.scrollHeight:origin.height),title:document.title})
+ function go(){window.DILayers.extract({selector:m.selector,index:m.index,origin:ORIGIN}).then(function(d){post({type:'layers',id:m.id,title:d.title,pages:d.pages})}).catch(function(e){post({type:'layers',id:m.id,error:String(e&&e.message||e)})})}
+ if(window.DILayers){go()}else{var s=document.createElement('script');s.src=ORIGIN+'/vendor/di-layers.js';s.onload=go;s.onerror=function(){post({type:'layers',id:m.id,error:'Could not load the layer reader'})};document.head.appendChild(s)}
 }
 var editing=false,timer=0;
 function serialize(){var clone=document.documentElement.cloneNode(true);[].forEach.call(clone.querySelectorAll('[data-di-bridge],[data-di-ui]'),function(n){n.remove()});[].forEach.call(clone.querySelectorAll('[contenteditable]'),function(n){n.removeAttribute('contenteditable')});clone.classList.remove('di-editing');return '<!DOCTYPE html>\\n'+clone.outerHTML}

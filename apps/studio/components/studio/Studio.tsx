@@ -8,7 +8,9 @@ import Preview, { type AuditResult, type PreviewHandle } from './Preview';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
-import { dataUrlToBlob, download, htmlToReact, layersToFigmaJson, layersToSvg, slug, tokensFrom } from '@/lib/client/export';
+import { dataUrlToBlob, download, htmlToReact, slug, tokensFrom } from '@/lib/client/export';
+import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
+import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { TAGS } from '@/lib/client/feedback';
 import { track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
@@ -337,14 +339,34 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
           pdf.addImage(s.url, 'JPEG', 0, 0, s.width, s.height);
         });
         pdf.save(`${name}.pdf`);
-      } else if (what === 'svg' || what === 'figma' || what === 'figma-json') {
-        const l = await pv.current!.layers(isSlides ? { selector: '.di-slide', index: 0 } : {});
-        const svg = layersToSvg(l.tree, l.width, l.height);
-        if (what === 'svg') download(`${name}.svg`, svg, 'image/svg+xml');
-        else if (what === 'figma') {
-          await navigator.clipboard.writeText(svg);
-          say('Copied. In Figma, press Cmd/Ctrl+V to paste as editable layers.');
-        } else download(`${name}.di-figma.json`, layersToFigmaJson(l.tree, l.width, l.height, plan?.brandName ?? name), 'application/json');
+      } else if (what === 'figma') {
+        // Read the layers inside the click's clipboard window: the clipboard item resolves once the SVG is built.
+        const svg = pv.current!.layers(isSlides ? { selector: '.di-slide' } : {}).then(layersToSvg);
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': svg.then((t) => new Blob([t], { type: 'text/plain' })) })]);
+        } catch {
+          await navigator.clipboard.writeText(await svg).catch(() => {
+            throw new Error('the browser blocked the clipboard. Use "SVG file" and drag it into Figma instead');
+          });
+        }
+        say('Copied. In Figma, press Cmd/Ctrl+V: frames, text and images arrive as editable layers.');
+      } else if (['svg', 'figma-json', 'photoshop', 'illustrator', 'copy-photoshop', 'copy-illustrator'].includes(what)) {
+        const doc = await pv.current!.layers(isSlides ? { selector: '.di-slide' } : {});
+        const title = plan?.brandName ?? project?.title ?? name;
+        if (what === 'svg') download(`${name}.svg`, layersToSvg(doc), 'image/svg+xml');
+        else if (what === 'figma-json') download(`${name}.di-figma.json`, layersToFigmaJson(doc, title), 'application/json');
+        else {
+          const ps = what.endsWith('photoshop');
+          const script = ps ? layersToPhotoshop(doc, title) : layersToIllustrator(doc, title);
+          const app = ps ? 'Photoshop' : 'Illustrator';
+          if (what.startsWith('copy-')) {
+            await navigator.clipboard.writeText(script);
+            say(`${app} script copied. Save it as a .jsx file, then in ${app} choose File > Scripts > Browse… and pick it.`);
+          } else {
+            download(`${name}-${ps ? 'photoshop' : 'illustrator'}.jsx`, script, 'application/javascript');
+            say(`Downloaded. In ${app}, choose File > Scripts > Browse… and pick the .jsx file. Every layer stays editable.`);
+          }
+        }
       } else if (what.startsWith('tokens')) {
         const t = tokensFrom(plan?.css ?? '');
         if (what === 'tokens-css') download(`${name}-tokens.css`, t.css, 'text/css');
@@ -404,13 +426,18 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             {exportOpen && html && (
               <div className="menu" role="menu" onClick={() => setExportOpen(false)}>
                 <p className="menu-h">Figma</p>
-                <button role="menuitem" onClick={() => doExport('figma')}>Copy as Figma layers</button>
-                <button role="menuitem" onClick={() => doExport('figma-json')}>Download for DI Figma plugin</button>
+                <button role="menuitem" onClick={() => doExport('figma')}>Copy, then paste in Figma</button>
+                <button role="menuitem" onClick={() => doExport('figma-json')}>File for the DI Figma plugin</button>
+                <p className="menu-h">Photoshop & Illustrator</p>
+                <button role="menuitem" onClick={() => doExport('photoshop')}>Photoshop script (.jsx)</button>
+                <button role="menuitem" onClick={() => doExport('illustrator')}>Illustrator script (.jsx)</button>
+                <button role="menuitem" onClick={() => doExport('copy-photoshop')}>Copy Photoshop script</button>
+                <button role="menuitem" onClick={() => doExport('copy-illustrator')}>Copy Illustrator script</button>
                 <p className="menu-h">Image & print</p>
                 <button role="menuitem" onClick={() => doExport('png')}>PNG {isSlides ? '(every slide)' : '@2x'}</button>
                 <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
                 <button role="menuitem" onClick={() => doExport('pdf')}>PDF</button>
-                <button role="menuitem" onClick={() => doExport('svg')}>SVG (vector)</button>
+                <button role="menuitem" onClick={() => doExport('svg')}>SVG file (vector{isSlides ? ', every slide' : ''})</button>
                 <p className="menu-h">Code</p>
                 <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
                 <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>

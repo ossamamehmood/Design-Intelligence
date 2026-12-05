@@ -21,9 +21,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .wrap{width:min(100% - 2*var(--gutter),var(--container-max));margin-inline:auto}
 section{padding-block:var(--section-y)}
 .skip{position:absolute;inset-inline-start:16px;top:16px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;z-index:99;background:var(--color-surface);padding:8px 12px}
+/* Fit: display type never outgrows its cell. A cell is a size container; --ch is the longest word (or the whole
+   figure for numbers that must stay on one line), --gw the face's average glyph width in em. */
+.cell{container-type:inline-size;min-width:0}
+.fit{font-size:min(var(--fs),calc(100cqi / (var(--ch,8) * var(--gw,.6))))!important}
 /* type */
 .h1{font-size:calc(var(--text-6xl) * var(--scale));line-height:var(--leading-6xl);letter-spacing:var(--tracking-6xl)}
-.h2{font-size:var(--text-4xl);line-height:var(--leading-4xl);letter-spacing:var(--tracking-4xl)}
+.h2{--fs:var(--text-4xl);font-size:var(--text-4xl);line-height:var(--leading-4xl);letter-spacing:var(--tracking-4xl)}
 .h3{font-size:var(--text-xl);line-height:var(--leading-xl);letter-spacing:var(--tracking-xl)}
 .lead{font-size:var(--text-lg);line-height:var(--leading-lg);color:var(--color-text-secondary);max-width:var(--measure)}
 .muted{color:var(--color-text-secondary)}
@@ -83,18 +87,17 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(2rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
 .hero.editorial .hero-copy .h1,.hero.bold-type .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale) * 1.06)}
 .hero.split .hero-copy .h1,.hero.editorial .hero-copy .h1{max-width:18ch}
-.stats{display:flex;gap:0;margin-top:var(--space-10);border-top:1px solid var(--color-border-subtle)}
-.stats>div{padding:var(--space-5) var(--space-6) 0 0;margin-right:var(--space-6);min-width:0}
-.stats>div+div{padding-left:var(--space-6);border-left:1px solid var(--color-border-subtle)}
-.stats b{display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-2xl);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats b.long{font-size:var(--text-xl)}
-.stats span{font-size:var(--text-sm);color:var(--color-text-secondary)}
+.stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-top:var(--space-10);border-top:1px solid var(--color-border-subtle);width:100%;max-width:560px}
+.hero.centered .stats,.hero.product-shot .stats{margin-inline:auto}
+.stats>div{padding:var(--space-5) var(--space-5) 0 0}
+.stats>div+div{padding-left:var(--space-5);border-left:1px solid var(--color-border-subtle)}
+.stats b{--fs:var(--text-2xl);display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-2xl);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:var(--space-1)}
+.stats span{display:block;font-size:var(--text-sm);line-height:1.35;color:var(--color-text-secondary)}
 /* visuals */
 .visual{position:relative}
 .ph{margin:0;position:relative;overflow:hidden;border-radius:${p.card === 'hard' ? '0' : 'var(--radius-xl)'};aspect-ratio:4/5;background:var(--color-surface-sunken);${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:8px 8px 0 var(--color-text)' : ''}}
 .ph.wide{aspect-ratio:16/10}
-.ph-art{position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 12%,color-mix(in oklch,var(--color-accent) 34%,var(--color-surface)),transparent 62%),radial-gradient(70% 60% at 90% 90%,color-mix(in oklch,var(--color-secondary) 30%,var(--color-surface)),transparent 60%),linear-gradient(160deg,var(--color-surface),var(--color-surface-sunken))}
-.ph-art::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,color-mix(in oklch,var(--color-text) 5%,transparent) 0 1px,transparent 1px 14px)}
+.ph-art{position:absolute;inset:0;background:linear-gradient(155deg,color-mix(in oklch,var(--color-accent) 12%,var(--color-surface-sunken)),var(--color-surface-sunken) 55%,color-mix(in oklch,var(--color-text) 6%,var(--color-surface-sunken)))}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-standard)}
 .ph img.in{opacity:1}
 .float{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,40px);background:var(--color-surface);color:var(--color-text);padding:var(--space-4) var(--space-5);border-radius:var(--card-r);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);max-width:260px;${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:4px 4px 0 var(--color-text)' : ''}}
@@ -122,14 +125,44 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .pill{justify-self:end;font-size:11px;padding:3px 8px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);color:var(--color-text-secondary)}
 .typeart{position:relative;aspect-ratio:4/5;background:var(--color-accent);color:var(--color-on-accent);border-radius:${p.card === 'hard' ? '0' : 'var(--radius-xl)'};overflow:hidden;display:grid;align-content:space-between;padding:var(--space-8);${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:8px 8px 0 var(--color-text)' : ''}}
 .typeart::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 78% 22%,transparent 0 23%,color-mix(in oklch,currentColor 22%,transparent) 23% 23.4%,transparent 23.4% 33%,color-mix(in oklch,currentColor 16%,transparent) 33% 33.3%,transparent 33.3%),linear-gradient(color-mix(in oklch,currentColor 10%,transparent) 1px,transparent 1px);background-size:100% 100%,100% 48px}
-.typeart .big{position:relative;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(9rem,22vw,20rem);line-height:.8;letter-spacing:-.04em}
+.typeart .big{--fs:clamp(9rem,22vw,20rem);position:relative;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(9rem,22vw,20rem);line-height:.8;letter-spacing:-.04em}
 .typeart .cap{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:var(--text-sm);border-top:1px solid color-mix(in oklch,currentColor 40%,transparent);padding-top:var(--space-4)}
+/* immersive hero: the photo fills the screen and the headline sits on it */
+.hero.immersive{min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;padding-block:clamp(140px,20vh,220px) clamp(56px,8vw,104px);isolation:isolate}
+.hero.immersive::before{display:none}
+.hero.immersive .bleed{position:absolute;inset:0;z-index:-2;margin:0}
+.hero.immersive .bleed .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+.hero.immersive .bleed .ph-art{background:linear-gradient(160deg,color-mix(in oklch,var(--color-accent) 45%,#15120f),#0d0c0b)}
+.hero.immersive .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.28) 0,rgb(0 0 0/0) 28%,rgb(0 0 0/.18) 52%,rgb(0 0 0/.72) 100%)}
+.hero.immersive .hero-grid{grid-template-columns:minmax(0,1fr)}
+.hero.immersive .hero-copy{max-width:920px}
+.hero.immersive .hero-copy .h1{max-width:16ch;text-shadow:0 2px 30px rgb(0 0 0/.25)}
+.hero.immersive .lead{color:rgb(255 255 255/.88)}
+.hero.immersive .eb{color:#fff;${p.eyebrow === 'pill' || p.eyebrow === 'tag' ? 'background:rgb(255 255 255/.16);backdrop-filter:blur(8px)' : ''}}
+.hero.immersive .hl{${p.card === 'hard' || p.eyebrow === 'tag' ? '' : 'color:inherit'}}
+.hero.immersive .btn-s{color:#fff;border-color:rgb(255 255 255/.55);background:rgb(255 255 255/.06);backdrop-filter:blur(8px)}
+.hero.immersive .btn-s:hover{background:rgb(255 255 255/.16)}
+.hero.immersive .stats{border-color:rgb(255 255 255/.32)}
+.hero.immersive .stats>div+div{border-color:rgb(255 255 255/.32)}
+.hero.immersive .stats span{color:rgb(255 255 255/.78)}
+/* gallery: an editorial grid of photos with captions */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(200px,24vw,360px);gap:var(--space-5)}
+.gi{position:relative;margin:0;grid-column:span 5}
+.gi .ph{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.gi:nth-child(1){grid-column:span 7;grid-row:span 2}
+.gal.n4 .gi:nth-child(4),.gal.n6 .gi:nth-child(n+4){grid-column:span 12}
+.gal.n6 .gi:nth-child(n+4){grid-column:span 4}
+.gal.n5 .gi:nth-child(n+4){grid-column:span 6}
+.gi figcaption{position:absolute;left:var(--space-4);bottom:var(--space-4);z-index:1;background:color-mix(in oklch,var(--color-canvas) 92%,transparent);backdrop-filter:blur(6px);color:var(--color-text);font-size:var(--text-sm);font-weight:600;padding:.5em .9em;border-radius:${p.card === 'hard' ? '0' : 'var(--radius-pill)'};max-width:calc(100% - 2*var(--space-4))}
+/* footer wordmark */
+.wordmark{margin-top:var(--space-12);overflow:hidden;line-height:.78;user-select:none}
+.wordmark span{--fs:22rem;display:block;font-family:var(--font-display);font-weight:var(--heading-weight);text-transform:var(--heading-case);letter-spacing:-.045em;white-space:nowrap;color:color-mix(in oklch,var(--color-text) 10%,var(--color-canvas));padding-bottom:.04em}
 /* proof */
 .proof{padding-block:var(--space-10);${p.divider === 'none' ? '' : `border-block:${p.divider === 'thick' ? '2px solid var(--color-text)' : '1px solid var(--color-border-subtle)'}`}}
-.proof .wrap{display:flex;align-items:center;gap:var(--space-10);flex-wrap:wrap}
-.proof small{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-muted);flex:none}
-.proof ul{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-8);flex:1;justify-content:space-between;align-items:center}
-.proof li{font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-lg);white-space:nowrap;color:var(--color-text-muted);letter-spacing:-.01em;opacity:.85}
+.proof .wrap{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);align-items:center;gap:var(--space-10)}
+.proof small{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em;line-height:1.5;color:var(--color-text-muted)}
+.proof ul{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:var(--space-4) var(--space-8);align-items:center}
+.proof li{font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-base);line-height:1.25;text-align:center;text-wrap:balance;color:var(--color-text-muted);letter-spacing:-.01em;opacity:.9}
 /* section heads */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:var(--space-8) clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .head .lead{justify-self:end}
@@ -151,6 +184,8 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .card h3{margin-bottom:var(--space-3)}
 .card p{color:var(--color-text-secondary)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.grid3>.card,.grid2>.card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.grid3,.grid2{grid-auto-rows:auto}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-5)}
 .bento .card{grid-column:span 2}
@@ -159,7 +194,7 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .bento .card:first-child .fi{background:color-mix(in oklch,var(--color-on-accent) 16%,transparent);color:var(--color-on-accent)}
 .bento-art{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:var(--space-6);min-height:140px}
 .bento-art .spark{width:100%;height:150px}
-.bento-art b{font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(3.5rem,7vw,var(--text-6xl));line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bento-art b{--fs:clamp(3.5rem,7vw,var(--text-6xl));font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(3.5rem,7vw,var(--text-6xl));line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bento-art span{margin-top:var(--space-2);opacity:.8}
 .bento .card:first-child h3{font-size:var(--text-4xl);line-height:var(--leading-4xl);max-width:14ch}
 .bento.n4 .card:nth-child(4),.bento.n5 .card:nth-child(n+4){grid-column:span 2}
@@ -186,10 +221,10 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .ticks .ic{flex:none;width:22px;height:22px;color:var(--color-accent-text);margin-top:2px}
 .alt{background:var(--color-surface-sunken)}
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8);counter-reset:s}
-.steps li{position:relative;padding-top:var(--space-8);border-top:${p.divider === 'thick' ? '2px solid var(--color-text)' : '1px solid var(--color-border-strong)'}}
+.steps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:var(--space-8);row-gap:0;counter-reset:s}
+.steps li{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding-top:var(--space-8);border-top:${p.divider === 'thick' ? '2px solid var(--color-text)' : '1px solid var(--color-border-strong)'}}
 .steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--font-display);font-size:var(--text-5xl);line-height:1;color:var(--color-accent-text);margin-bottom:var(--space-6);font-variant-numeric:tabular-nums}
-.steps h3{margin-bottom:var(--space-2)}
+.steps h3{margin-bottom:var(--space-3);align-self:end}
 .steps p{color:var(--color-text-secondary)}
 /* bands */
 .band{--band-bg:var(--color-text);--band-fg:var(--color-text-inverse);background:var(--band-bg);color:var(--band-fg)}
@@ -197,15 +232,16 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .band.sunken{--band-bg:var(--color-surface-sunken);--band-fg:var(--color-text)}
 .band .muted,.band .lead{color:color-mix(in oklch,var(--band-fg) 76%,var(--band-bg))}
 .bigstats{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(32px,6vw,96px);align-items:end}
-.bigstats ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.bigstats ul{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--space-6)}
 .bigstats li{border-top:1px solid color-mix(in oklch,var(--band-fg) 30%,transparent);padding-top:var(--space-5)}
-.bigstats b{display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(2rem,3.6vw,var(--text-5xl));white-space:nowrap;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:var(--space-3)}
+.bigstats b{--fs:clamp(2rem,3.6vw,var(--text-5xl));display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(2rem,3.6vw,var(--text-5xl));white-space:nowrap;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:var(--space-3)}
 .bigstats span{font-size:var(--text-sm);color:color-mix(in oklch,var(--band-fg) 76%,var(--band-bg))}
 /* testimonials */
 .quotes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--space-6);align-items:stretch}
 .q{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8)}
 .q blockquote{margin:0;font-size:var(--text-lg);line-height:var(--leading-lg)}
 .q.main blockquote{font-family:var(--font-display);font-size:var(--text-3xl);line-height:var(--leading-3xl);letter-spacing:var(--tracking-3xl)}
+.q.main.long blockquote{font-size:var(--text-2xl);line-height:var(--leading-2xl)}
 .q.main blockquote::before{content:"\\201C";display:block;font-size:2.4em;line-height:.6;color:var(--color-accent-text);margin-bottom:.15em}
 .q figcaption{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)}
 .q figcaption b{display:block}
@@ -215,9 +251,8 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-6);align-items:stretch}
 .plan{display:flex;flex-direction:column;gap:var(--space-5)}
-.plan .price{font-family:var(--font-display);font-size:var(--text-5xl);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.plan .price.long{font-size:var(--text-4xl)}.plan .price.xlong{font-size:var(--text-3xl)}
-.plan .price small{font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text-secondary);margin-left:4px}
+.plan .price b{--fs:var(--text-5xl);display:block;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:var(--text-5xl);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.plan .price small{display:block;margin-top:var(--space-2);font-size:var(--text-sm);color:var(--color-text-secondary)}
 .plan ul{display:grid;gap:var(--space-3);flex:1}
 .plan li{display:flex;gap:var(--space-2);font-size:var(--text-sm)}
 .plan li .ic{width:18px;height:18px;color:var(--color-accent-text);flex:none;margin-top:2px}
@@ -226,7 +261,7 @@ ${p.card === 'bare' ? '' : '.card:hover{transform:translateY(-3px)}'}
 .plan.feat p,.plan.feat .price small{color:color-mix(in oklch,currentColor 75%,transparent)}
 .plan.feat li .ic{color:inherit}
 .plan.feat .btn-p{${p.card === 'bare' ? '' : 'background:var(--color-accent);color:var(--color-on-accent)'}}
-.badge{position:absolute;top:var(--space-5);right:var(--space-5);font-size:var(--text-xs);font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent)}
+.badge{position:absolute;top:calc(-1 * var(--space-3));right:var(--space-5);box-shadow:var(--shadow-sm);font-size:var(--text-xs);font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent)}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px)}
 .faq .lead{margin-top:var(--space-5)}
@@ -239,7 +274,7 @@ details[open] summary .ic{transform:rotate(45deg)}
 details p{padding:0 0 var(--space-6);color:var(--color-text-secondary);max-width:var(--measure)}
 /* cta */
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--space-10);align-items:end}
-.cta .h2{font-size:calc(var(--text-5xl) * var(--scale))}
+.cta .h2{--fs:calc(var(--text-5xl) * var(--scale));font-size:calc(var(--text-5xl) * var(--scale))}
 .cta-side{display:grid;gap:var(--space-5);justify-items:start}
 .cta-side small{font-size:var(--text-sm);opacity:.8}
 /* footer */
@@ -257,9 +292,19 @@ details p{padding:0 0 var(--space-6);color:var(--color-text-secondary);max-width
 .hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}.hero .visual{animation-delay:.16s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* responsive */
-@media (max-width:1024px){.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
+@media (max-width:1024px){.rows>li{grid-template-columns:56px minmax(0,1fr);row-gap:var(--space-2)}.rows>li p{grid-column:2}.proof .wrap{grid-template-columns:1fr;gap:var(--space-5)}.proof ul{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.gal{grid-template-columns:1fr;grid-auto-rows:260px}.gal .gi{grid-column:auto!important;grid-row:auto!important}.hero.immersive{min-height:auto}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-row:auto;grid-template-rows:none;padding-bottom:var(--space-6)}.grid3>.card,.grid2>.card{grid-row:auto;grid-template-rows:none}.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.rows>li p{grid-column:auto}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
 `;
+
+/**
+ * Size hints for .fit: how many characters must fit across the cell. Words wrap, so a heading only needs its
+ * longest word to fit; a figure ("Rs 420,000") stays on one line, so all of it must.
+ */
+function fitAttr(text: string, whole = false, gw = 0.6): string {
+  const t = text.trim();
+  const ch = whole ? [...t].length : Math.max(4, ...t.split(/\s+/).map((w) => [...w].length));
+  return ` style="--ch:${Math.max(whole ? 2 : 4, ch * 1.04).toFixed(1)};--gw:${gw}"`;
+}
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
@@ -286,7 +331,7 @@ function visual(c: LandingContent, concept: StudioConcept, which: 'hero' | 'show
     return photo(prompt, w, h, concept, which === 'hero' ? c.hero.headline : c.showcase.title, wide ? 'wide' : '', which === 'hero') + float;
   }
   const mark = initials(c.brand) || c.brand[0];
-  return `<div class="typeart" aria-hidden="true"${wide ? ' style="aspect-ratio:16/9"' : ''}><span class="cap"><span>${esc(which === 'hero' ? c.hero.eyebrow : c.showcase.eyebrow)}</span><span>${esc(c.brand)}</span></span><span class="big">${esc(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark))}</span><span class="cap"><span>${esc(c.hero.stats[0]?.label ?? '')}</span><span>${esc(c.hero.stats[0]?.value ?? '')}</span></span></div>`;
+  return `<div class="typeart cell" aria-hidden="true"${wide ? ' style="aspect-ratio:16/9"' : ''}><span class="cap"><span>${esc(which === 'hero' ? c.hero.eyebrow : c.showcase.eyebrow)}</span><span>${esc(c.brand)}</span></span><span class="big fit"${fitAttr(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark), true, 0.66)}>${esc(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark))}</span><span class="cap"><span>${esc(c.hero.stats[0]?.label ?? '')}</span><span>${esc(c.hero.stats[0]?.value ?? '')}</span></span></div>`;
 }
 
 /**
@@ -315,26 +360,47 @@ function bentoArt(c: LandingContent): string {
   if (c.visual === 'ui' && c.ui?.series?.length)
     return `<div class="bento-art">${sparkArea(c.ui.series, 640, 150).replace(/var\(--color-accent\)/g, 'currentColor').replace(/var\(--color-border-subtle\)/g, 'color-mix(in oklch,currentColor 18%,transparent)').replace(/id="sg"/, 'id="sg2"').replace(/url\(#sg\)/, 'url(#sg2)')}</div>`;
   const s = freshStat(c, 2);
-  return s ? `<div class="bento-art"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>` : '';
+  return s ? `<div class="bento-art cell"><b class="fit"${fitAttr(s.value, true, 0.62)}>${esc(s.value)}</b><span>${esc(s.label)}</span></div>` : '';
 }
 
-function features(c: LandingContent, p: Profile): string {
+function features(c: LandingContent, p: Profile, H2: (t: string) => string): string {
   const f = c.features;
   const items = f.items;
   if (p.features === 'list')
-    return `<div class="head"><div><span class="eb">${esc(f.eyebrow)}</span><h2 class="h2">${esc(f.title)}</h2></div><p class="lead">${esc(f.intro)}</p></div><ol class="rows">${items.map((it, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></li>`).join('')}</ol>`;
+    return `<div class="head"><div class="cell"><span class="eb">${esc(f.eyebrow)}</span>${H2(f.title)}</div><p class="lead">${esc(f.intro)}</p></div><ol class="rows">${items.map((it, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></li>`).join('')}</ol>`;
   if (p.features === 'split')
-    return `<div class="fsplit"><div class="head-side"><span class="eb">${esc(f.eyebrow)}</span><h2 class="h2">${esc(f.title)}</h2><p class="lead">${esc(f.intro)}</p></div><div class="grid2">${items.map((it, i) => `<div>${icon(it.icon, i, 28)}<h3 class="h3">${esc(it.title)}</h3><p>${esc(it.body)}</p></div>`).join('')}</div></div>`;
+    return `<div class="fsplit"><div class="head-side cell"><span class="eb">${esc(f.eyebrow)}</span>${H2(f.title)}<p class="lead">${esc(f.intro)}</p></div><div class="grid2">${items.map((it, i) => `<div>${icon(it.icon, i, 28)}<h3 class="h3">${esc(it.title)}</h3><p>${esc(it.body)}</p></div>`).join('')}</div></div>`;
   if (p.features === 'bento' && items.length >= 3)
-    return `<div class="head"><div><span class="eb">${esc(f.eyebrow)}</span><h2 class="h2">${esc(f.title)}</h2></div><p class="lead">${esc(f.intro)}</p></div><div class="bento n${Math.min(items.length, 6)}">${items.map((it, i) => `<article class="card"><div><div class="fi">${icon(it.icon, i)}</div><h3 class="h3">${esc(it.title)}</h3></div>${i === 0 ? bentoArt(c) : ''}<p>${esc(it.body)}</p></article>`).join('')}</div>`;
-  return `<div class="head"><div><span class="eb">${esc(f.eyebrow)}</span><h2 class="h2">${esc(f.title)}</h2></div><p class="lead">${esc(f.intro)}</p></div><div class="${items.length === 4 ? 'grid2' : 'grid3'}">${items.map((it, i) => `<article class="card"><div class="fi">${icon(it.icon, i)}</div><h3 class="h3">${esc(it.title)}</h3><p>${esc(it.body)}</p></article>`).join('')}</div>`;
+    return `<div class="head"><div class="cell"><span class="eb">${esc(f.eyebrow)}</span>${H2(f.title)}</div><p class="lead">${esc(f.intro)}</p></div><div class="bento n${Math.min(items.length, 6)}">${items.map((it, i) => `<article class="card"><div><div class="fi">${icon(it.icon, i)}</div><h3 class="h3">${esc(it.title)}</h3></div>${i === 0 ? bentoArt(c) : ''}<p>${esc(it.body)}</p></article>`).join('')}</div>`;
+  return `<div class="head"><div class="cell"><span class="eb">${esc(f.eyebrow)}</span>${H2(f.title)}</div><p class="lead">${esc(f.intro)}</p></div><div class="${items.length === 4 ? 'grid2' : 'grid3'}">${items.map((it, i) => `<article class="card"><div class="fi">${icon(it.icon, i)}</div><h3 class="h3">${esc(it.title)}</h3><p>${esc(it.body)}</p></article>`).join('')}</div>`;
 }
+
+function gallery(c: LandingContent, concept: StudioConcept, H2: (t: string) => string): string {
+  const g = c.gallery;
+  if (c.visual !== 'photo' || !g || g.items.length < 3) return '';
+  const n = Math.min(g.items.length, 6);
+  const size = (i: number): [number, number] => (i === 0 ? [1100, 1000] : n === 4 && i === 3 ? [1800, 700] : [900, 700]);
+  return `<section data-di-section="gallery"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(g.eyebrow)}</span>${H2(g.title)}</div></div><div class="gal n${n}">${g.items
+    .slice(0, n)
+    .map((it, i) => `<div class="gi">${photo(it.imagePrompt, ...size(i), concept, it.caption || g.title)}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</div>`)
+    .join('')}</div></div></section>`;
+}
+
+/** Businesses people visit or experience: a full-bleed photo hero sells them better than a boxed image. */
+const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport)$/;
 
 export function renderLanding(c: LandingContent, plan: StudioPlan, concept: StudioConcept): string {
   const p = profileOf(concept);
+  const caps = /--heading-case:\s*uppercase/.test(concept.css);
+  const gw = caps ? 0.74 : 0.6;
+  const H2 = (t: string, extra = '') => `<h2 class="h2 fit${extra}"${fitAttr(t, false, gw)}>${esc(t)}</h2>`;
+  // Figures in one row share a size: the longest one decides, so "8 weeks" and "12" sit at the same height.
+  const NUM = (v: string, row: string[] = [v]) => `<b class="fit"${fitAttr(row.reduce((a, x) => ([...x].length > [...a].length ? x : a), v), true, 0.62)}>${esc(v)}</b>`;
   const hero = ['split', 'editorial', 'centered', 'bold-type', 'product-shot'].includes(concept.hero) ? concept.hero : 'split';
   // A UI mockup reads best wide; a photo reads best tall beside the copy.
-  const heroKind = c.visual === 'ui' && hero === 'split' ? 'product-shot' : c.visual !== 'ui' && hero === 'product-shot' ? 'split' : hero;
+  const base = c.visual === 'ui' && hero === 'split' ? 'product-shot' : c.visual !== 'ui' && hero === 'product-shot' ? 'split' : hero;
+  const index = plan.concepts.findIndex((x) => x.id === concept.id);
+  const heroKind = c.visual === 'photo' && EXPERIENTIAL.test(plan.industry) && index === 1 ? 'immersive' : base;
   const stacked = heroKind === 'centered' || heroKind === 'product-shot';
   const statsBand = p.band === 'accent' ? 'sunken' : p.band;
   const ctaBand = p.band === 'inverse' ? 'accent' : p.band === 'accent' ? 'accent' : 'inverse';
@@ -344,27 +410,28 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
   const body = `<a class="skip" href="#main">Skip to content</a>
 <header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
 <main id="main">
-<section class="hero ${heroKind}" id="top" data-di-section="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1" style="${fitStyle(c.hero.headline, heroKind)}">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats">${c.hero.stats.map((s) => `<div><b${s.value.length > 7 ? ' class="long"' : ''}>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div></div><div class="visual">${visual(c, concept, 'hero', p, stacked)}</div></div></section>
-<section class="proof" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><ul>${c.proof.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></section>
-<section id="features" data-di-section="features"><div class="wrap">${features(c, p)}</div></section>
-<section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy"><span class="eb">${esc(c.showcase.eyebrow)}</span><h2 class="h2">${esc(c.showcase.title)}</h2><p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>
-<section data-di-section="steps"><div class="wrap"><div class="head"><div><span class="eb">${esc(c.steps.eyebrow)}</span><h2 class="h2">${esc(c.steps.title)}</h2></div></div><ol class="steps">${c.steps.items.map((s) => `<li><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></div></section>
-<section class="band ${statsBand} on-band" data-di-section="stats"><div class="wrap bigstats"><h2 class="h2">${esc(c.stats.title)}</h2><ul>${c.stats.items.map((s) => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join('')}</ul></div></section>
+<section class="hero ${heroKind}" id="top" data-di-section="hero">${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1" style="${fitStyle(c.hero.headline, heroKind)}">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
+<section class="proof" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><ul style="--n:${c.proof.names.length}">${c.proof.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></section>
+<section id="features" data-di-section="features"><div class="wrap">${features(c, p, H2)}</div></section>
+<section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy cell"><span class="eb">${esc(c.showcase.eyebrow)}</span>${H2(c.showcase.title)}<p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>
+<section data-di-section="steps"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.steps.eyebrow)}</span>${H2(c.steps.title)}</div></div><ol class="steps" style="--n:${Math.min(4, c.steps.items.length)}">${c.steps.items.map((s) => `<li><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></div></section>
+${gallery(c, concept, H2)}
+<section class="band ${statsBand} on-band" data-di-section="stats"><div class="wrap bigstats"><div class="cell">${H2(c.stats.title)}</div><ul style="--n:${c.stats.items.length}">${c.stats.items.map((s) => `<li class="cell">${NUM(s.value, c.stats.items.map((x) => x.value))}<span>${esc(s.label)}</span></li>`).join('')}</ul></div></section>
 <section data-di-section="testimonials"><div class="wrap"><div class="head"><div><span class="eb">${esc(c.testimonials.title)}</span></div></div><div class="quotes">${c.testimonials.items
     .map((q, i) => {
-      const fig = `<figure class="card q${i === 0 ? ' main' : ''}"><blockquote>${esc(q.quote)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(initials(q.name))}</span><span><b>${esc(q.name)}</b><span>${esc(q.role)}</span></span></figcaption></figure>`;
+      const fig = `<figure class="card q${i === 0 ? ' main' : ''}${i === 0 && q.quote.length > 150 ? ' long' : ''}"><blockquote>${esc(q.quote)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(initials(q.name))}</span><span><b>${esc(q.name)}</b><span>${esc(q.role)}</span></span></figcaption></figure>`;
       return i === 1 ? `<div class="qcol">${fig}` : i === c.testimonials.items.length - 1 && i > 0 ? `${fig}</div>` : fig;
     })
     .join('')}${c.testimonials.items.length === 2 ? '</div>' : ''}</div></div></section>
-${c.pricing ? `<section id="pricing" class="alt" data-di-section="pricing"><div class="wrap"><div class="head"><div><span class="eb">${esc(c.pricing.eyebrow)}</span><h2 class="h2">${esc(c.pricing.title)}</h2></div><p class="lead">${esc(c.pricing.intro)}</p></div><div class="plans" style="--n:${c.pricing.plans.length}">${c.pricing.plans
-    .map((pl) => `<article class="card plan${pl.featured ? ' feat' : ''}">${pl.featured ? '<span class="badge">Most popular</span>' : ''}<div><h3 class="h3">${esc(pl.name)}</h3><p class="muted" style="margin-top:6px">${esc(pl.desc)}</p></div><div class="price${pl.price.length > 7 ? ' xlong' : pl.price.length > 4 ? ' long' : ''}">${esc(pl.price)}<small>${esc(pl.period)}</small></div><ul>${pl.features.map((f) => `<li>${icon('check', 0, 18)}<span>${esc(f)}</span></li>`).join('')}</ul><a class="btn ${pl.featured ? 'btn-p' : 'btn-s'}" href="#cta">${esc(pl.cta)}</a></article>`)
+${c.pricing ? `<section id="pricing" class="alt" data-di-section="pricing"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.pricing.eyebrow)}</span>${H2(c.pricing.title)}</div><p class="lead">${esc(c.pricing.intro)}</p></div><div class="plans" style="--n:${c.pricing.plans.length}">${c.pricing.plans
+    .map((pl) => `<article class="card plan${pl.featured ? ' feat' : ''}">${pl.featured ? '<span class="badge">Most popular</span>' : ''}<div><h3 class="h3">${esc(pl.name)}</h3><p class="muted" style="margin-top:6px">${esc(pl.desc)}</p></div><div class="price cell">${NUM(pl.price, c.pricing!.plans.map((x) => x.price))}${pl.period ? `<small>${esc(pl.period.replace(/^\/\s*/, 'per '))}</small>` : ''}</div><ul>${pl.features.map((f) => `<li>${icon('check', 0, 18)}<span>${esc(f)}</span></li>`).join('')}</ul><a class="btn ${pl.featured ? 'btn-p' : 'btn-s'}" href="#cta">${esc(pl.cta)}</a></article>`)
     .join('')}</div></div></section>` : ''}
-<section id="faq" data-di-section="faq"><div class="wrap faq"><div><h2 class="h2">${esc(c.faq.title)}</h2><p class="lead">Still unsure? <a href="#cta" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:3px">Talk to us</a>.</p></div><div>${c.faq.items.map((q) => `<details><summary>${esc(q.q)}${icon('plus', 0, 22)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></div></section>
-<section id="cta" class="band ${ctaBand} on-band cta" data-di-section="cta"><div class="wrap"><h2 class="h2">${esc(c.cta.title)}</h2><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>
+<section id="faq" data-di-section="faq"><div class="wrap faq"><div class="cell">${H2(c.faq.title)}<p class="lead">Still unsure? <a href="#cta" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:3px">Talk to us</a>.</p></div><div>${c.faq.items.map((q) => `<details><summary>${esc(q.q)}${icon('plus', 0, 22)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></div></section>
+<section id="cta" class="band ${ctaBand} on-band cta" data-di-section="cta"><div class="wrap"><div class="cell">${H2(c.cta.title)}</div><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>
 </main>
 <footer class="foot" data-di-section="footer"><div class="wrap"><div class="foot-grid"><div><a class="logo" href="#top"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><p>${esc(c.footer.tagline)}</p></div>${c.footer.columns
     .slice(0, 3)
     .map((col) => `<div><h4>${esc(col.title)}</h4><ul>${col.links.map((l) => `<li><a href="#top">${esc(l)}</a></li>`).join('')}</ul></div>`)
-    .join('')}</div><div class="legal"><span>${esc(c.footer.legal)}</span><span>Designed with DI</span></div></div></footer>`;
+    .join('')}</div><div class="legal"><span>${esc(c.footer.legal)}</span><span>Designed with DI</span></div><div class="wordmark cell" aria-hidden="true"><span class="fit"${fitAttr(c.brand, true, caps ? 0.7 : 0.56)}>${esc(c.brand)}</span></div></div></footer>`;
   return doc(`${c.brand} | ${c.hero.headline}`, CSS(p), body, { dir: plan.direction });
 }
