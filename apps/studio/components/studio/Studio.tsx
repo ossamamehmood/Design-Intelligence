@@ -77,6 +77,28 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [draft, setDraft] = useState('');
   const [plan, setPlan] = useState<PlanInfo | null>(null);
   const [modelLine, setModelLine] = useState('');
+  const [reference, setReference] = useState<{ kind: 'url' | 'md' | 'image'; value: string; name?: string } | null>(null);
+  // A reference file: a DESIGN.md is read as text; an image is scaled to fit the vision model (JPEG, at most 1400 px).
+  const attachReference = async (f: File) => {
+    if (f.type.startsWith('image/')) {
+      const url = URL.createObjectURL(f);
+      try {
+        const img = new Image();
+        await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+        const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+        setReference({ kind: 'image', value: c.toDataURL('image/jpeg', 0.82), name: f.name });
+      } catch {
+        say('That image could not be read.');
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } else if (f.size < 200_000) setReference({ kind: 'md', value: await f.text(), name: f.name });
+    else say('That file is too large for a reference (200 KB at most).');
+  };
   const [log, setLog] = useState<string[]>([]);
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
@@ -163,7 +185,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill } },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, reference: reference ?? undefined },
           {
             plan: (p) => {
               plans[i] = p;
@@ -199,7 +221,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 const pl = plans[i];
                 const vid = uid();
                 fixes.current.pending.set(vid, d.fix ?? []);
-                if (d.reference) setLog((l) => [...l, `Designed from ${d.reference!.named ? 'your' : 'a'} DESIGN.md reference: ${d.reference!.name}`].slice(-8));
+                if (d.reference) setLog((l) => [...l, d.reference!.via ? `Designed in the style of your ${d.reference!.via}: ${d.reference!.name}` : `Designed from a DESIGN.md reference: ${d.reference!.name}`].slice(-8));
+                if (d.referenceNote) say(d.referenceNote);
                 commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
                 setDraft('');
                 if (pl) setPlan(pl);
@@ -561,6 +584,35 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               <button type="button" className="link-btn" onClick={() => setBrief(EXAMPLES[kind] ?? EXAMPLES.landing)}>
                 Try an example
               </button>
+
+              <div className="fld ref-fld">
+                <span>Reference <i className="muted">(optional)</i></span>
+                {reference?.kind === 'image' || reference?.kind === 'md' && reference.name ? (
+                  <div className="ref-chip">
+                    {reference.kind === 'image' ? <img src={reference.value} alt="" /> : <b className="mono">MD</b>}
+                    <span>{reference.name}</span>
+                    <button type="button" aria-label="Remove the reference" onClick={() => setReference(null)}>×</button>
+                  </div>
+                ) : (
+                  <div className="ref-row">
+                    <textarea
+                      rows={2}
+                      value={reference?.value ?? ''}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setReference(v.trim() ? { kind: /^\s*(---|#|name:)|\n.*\n/.test(v) ? 'md' : 'url', value: v } : null);
+                      }}
+                      placeholder="A website URL, or paste a DESIGN.md"
+                      aria-label="Reference: a website URL or a DESIGN.md"
+                    />
+                    <label className="btn btn-sm btn-ghost">
+                      Upload
+                      <input type="file" accept=".md,.markdown,.txt,image/png,image/jpeg,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void attachReference(f); e.target.value = ''; }} />
+                    </label>
+                  </div>
+                )}
+                <small className="muted">DI designs in that style for your brand. Images and DESIGN.md files from getdesign.md or awesome-design-md work.</small>
+              </div>
 
               <fieldset className="kinds-pick">
                 <legend>Format</legend>

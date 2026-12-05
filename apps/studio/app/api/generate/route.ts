@@ -16,6 +16,7 @@ import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
+import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
@@ -42,7 +43,8 @@ interface Body {
   useFree?: boolean; // DI's built-in free model pool (default on)
   prefer?: string; // "provider:model" a visitor picked from the free models: tried first, the rest back it up
   only?: string; // "provider:model": test harness only (DI_TEST_PIN=1), no fallback
-  engine?: 'agent' | 'compose' | 'freeform'; // agent (default): the model designs the page itself; compose: DI's section library renders model-written content
+  engine?: 'agent' | 'compose' | 'freeform';
+  reference?: UserReference; // the user's own reference: a website URL, a DESIGN.md or an image // agent (default): the model designs the page itself; compose: DI's section library renders model-written content
   content?: Content; // the current design's content, for refining a composed design
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
   style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
@@ -93,8 +95,10 @@ export async function POST(req: Request) {
   const agentContent = !!(body.content as { agent?: unknown } | undefined)?.agent;
   const composing = canCompose(kind.id) && (refining ? !!body.content && !agentContent : body.engine === 'compose');
   // The agent designs from a DESIGN.md reference: the one the brief names, or one DI matches to this direction.
-  const ref = composing || refining ? null : pickReference(body.brief, plan, concept, body.concept ?? 0);
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text }, ref);
+  // The user's own reference (a site, a DESIGN.md, an image) wins over DI's library.
+  const mine = !composing && !refining && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
+  const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text }, mine ? { block: userReferenceBlock(mine) } : ref);
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -286,7 +290,7 @@ export async function POST(req: Request) {
           const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
           const invented = PUBLISHED.has(kind.id) ? inventedFacts(html, facts) : [];
           const issues = [...(invented.length ? [`States facts the brief never gave (${invented.join(', ')}). Remove them or replace them with true details from the brief.`] : []), ...q.issues].slice(0, 6);
-          send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: ref ? { name: ref.card.name, named: ref.named } : null, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls, ttft: firstToken, ms: Date.now() - t0 });
+          send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls, ttft: firstToken, ms: Date.now() - t0 });
           controller.close();
           return;
         } catch (e) {

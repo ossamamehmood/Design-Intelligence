@@ -116,3 +116,36 @@ describe('agent output', () => {
     assert.equal((next.match(/data-di-safe/g) ?? []).length, 1);
   });
 });
+
+describe('user references', () => {
+  test('only public https pages are fetched', async () => {
+    const { safeUrl } = await import('../lib/userRef');
+    for (const bad of ['localhost:3000', 'http://127.0.0.1', 'https://10.0.0.1/x', 'https://intranet.corp', 'https://user:pw@site.com', 'https://site.com:8443', 'file:///etc/passwd', 'https://[::1]/']) assert.equal(safeUrl(bad), null, bad);
+    assert.equal(safeUrl('stripe.com')?.href, 'https://stripe.com/');
+    assert.equal(safeUrl('http://example.org/a')?.protocol, 'https:');
+  });
+
+  test('a page becomes a design description: colours, fonts, radius, structure', async () => {
+    const { siteGuide } = await import('../lib/userRef');
+    const html = `<html><head><title>Acme Cloud</title><meta name="description" content="Ship faster."><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter" rel="stylesheet"><style>:root{--brand:#ff5a1f;--ink:#0b0b0c}body{font-family:"Space Grotesk",sans-serif;color:#0b0b0c;background:#fafaf7}.btn{border-radius:999px;background:#ff5a1f}.card{border-radius:14px}</style></head><body><header></header><main><section><h1>Deploy in one click</h1></section><section><h2>Built for teams</h2></section></main><footer></footer></body></html>`;
+    const g = siteGuide(new URL('https://acme.dev'), html, '.x{color:#ff5a1f}');
+    assert.ok(g);
+    assert.equal(g!.name, 'Acme Cloud');
+    assert.match(g!.guide, /--brand: #ff5a1f/);
+    assert.match(g!.guide, /#ff5a1f \(\d+x\)/);
+    assert.match(g!.guide, /Space Grotesk/);
+    assert.match(g!.guide, /999px/);
+    assert.match(g!.guide, /header > main > section > section > footer/);
+    assert.match(g!.guide, /h1 "Deploy in one click"/);
+  });
+
+  test("a DESIGN.md reference goes into the prompt as the user's look, never their brand", async () => {
+    const { resolveUserReference, userReferenceBlock } = await import('../lib/userRef');
+    const r = await resolveUserReference({ kind: 'md', value: '---\nname: Midnight Gallery\ncolors:\n  primary: "#111"\n---\n## Overview\nQuiet, dark, lots of space.' }, AbortSignal.timeout(1000));
+    assert.equal(r?.name, 'Midnight Gallery');
+    const block = userReferenceBlock(r!);
+    assert.match(block, /THE USER'S REFERENCE/);
+    assert.match(block, /Never copy its brand name/);
+    assert.match(block, /Quiet, dark/);
+  });
+});

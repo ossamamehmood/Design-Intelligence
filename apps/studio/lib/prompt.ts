@@ -78,7 +78,7 @@ const AGENT_CRAFT = (k: Kind) => `DESIGN IT, DON'T TEMPLATE IT:
 - Copy: write it like the brand's best copywriter, from the brief's real details: one concrete promise, proof, and buttons named by what the reader gets. Never invent prices, dates, addresses or phone numbers on a post, story or poster; on a landing page or deck, placeholder figures are fine. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
 - Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.`;
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | null): string {
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design']
@@ -97,7 +97,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
 - Motion: ${concept.motion} · Density: ${concept.density} · Corners: ${concept.radius} · Mode: ${concept.mode}
 - Type: display "${concept.fonts.display}", body "${concept.fonts.body}". Palette: canvas ${concept.palette.canvas}, text ${concept.palette.text}, accent ${concept.palette.accent} (≈10% of surface, for actions and key moments), secondary ${concept.palette.secondary}.`,
     '',
-    ref ? `${referenceBlock(ref.card, ref.named)}\n` : '',
+    ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
     AGENT_CRAFT(kind),
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):

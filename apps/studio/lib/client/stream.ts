@@ -24,6 +24,8 @@ export interface GenerateRequest {
   /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
   content?: unknown;
   engine?: 'agent' | 'compose' | 'freeform';
+  /** The user's own reference: a website URL, a DESIGN.md or an image (data URL). */
+  reference?: { kind: 'url' | 'md' | 'image'; value: string; name?: string };
 }
 
 export interface StreamHandlers {
@@ -33,7 +35,7 @@ export interface StreamHandlers {
   /** A complete design from DI's own content, sent before any model replies (instant first paint). */
   draft?: (html: string) => void;
   rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
-  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean } | null }) => void;
+  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean; via?: string } | null; referenceNote?: string }) => void;
   error?: (message: string) => void;
 }
 
