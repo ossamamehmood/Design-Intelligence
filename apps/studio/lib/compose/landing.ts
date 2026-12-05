@@ -319,6 +319,7 @@ ${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -
 .plan:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:no-preference){
 .hero-copy>*,.hero .visual{animation:rise var(--m-load) var(--ease-enter) both}
+.hero-copy>.kin{animation:none}.kin .w{display:inline-block;animation:rise var(--m-load) var(--ease-enter) both;animation-delay:calc(.04s + var(--i) * var(--m-word))}
 .marq ul{animation:ticker 38s linear infinite}.marq .tick:hover ul{animation-play-state:paused}
 .hero-copy>*:nth-child(2){animation-delay:.07s}.hero-copy>*:nth-child(3){animation-delay:.14s}.hero-copy>*:nth-child(4){animation-delay:.21s}.hero-copy>*:nth-child(5){animation-delay:.28s}.hero .visual{animation-delay:.18s}
 @supports (animation-timeline:view()){
@@ -345,11 +346,35 @@ ${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -
 
 /** Motion personalities: travel, scale, blur, how much of the entry the reveal takes, hero load time, parallax. */
 const MOTION_VARS: Record<Motion, string> = {
-  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px',
-  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px',
-  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px',
-  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px',
+  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px;--m-word:70ms',
+  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px;--m-word:80ms',
+  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px;--m-word:40ms',
+  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px;--m-word:60ms',
 };
+
+/**
+ * The headline split into words for the load-in (each word rises a beat after the last). The highlight words keep
+ * their accent wrapper; a highlight that starts or ends mid-word falls back to the plain accent treatment.
+ */
+function kinetic(text: string, hl?: string): string {
+  const t = text.trim();
+  const lo = hl ? t.toLowerCase().indexOf(hl.toLowerCase()) : -1;
+  const hi = lo >= 0 ? lo + hl!.length : -1;
+  const words: Array<{ w: string; at: number }> = [];
+  for (const m of t.matchAll(/\S+/g)) words.push({ w: m[0], at: m.index ?? 0 });
+  const inside = (x: { w: string; at: number }) => lo >= 0 && x.at >= lo && x.at + x.w.length <= hi;
+  if (lo >= 0 && !words.some(inside)) return withHighlight(text, hl);
+  let out = '';
+  let open = false;
+  words.forEach((x, i) => {
+    const h = inside(x);
+    if (h && !open) { out += (i ? ' ' : '') + '<em class="hl">'; open = true; }
+    else if (!h && open) { out += '</em> '; open = false; }
+    else if (i) out += ' ';
+    out += `<span class="w" style="--i:${i}">${esc(x.w)}</span>`;
+  });
+  return out + (open ? '</em>' : '');
+}
 
 /**
  * Size hints for .fit: how many characters must fit across the cell. Words wrap, so a heading only needs its
@@ -457,6 +482,25 @@ function statement(c: LandingContent): string {
   return `<section class="statement" data-di-section="statement"><div class="wrap"><span class="eb">${esc(c.brand)}</span><p class="say">${words.map((w, i) => `<span style="--p:${Math.round((i / last) * 100)}">${esc(w)}</span>`).join(' ')}</p></div></section>`;
 }
 
+/**
+ * Section order per direction, so an editorial hotel and a data product don't share one SaaS skeleton. Editorial
+ * directions lead with the story and pictures, data directions with what the product does and its numbers, loud
+ * ones with a statement and big figures. Bands (stats, cta) never touch and tinted sections never sit together.
+ */
+type Part = 'proof' | 'statement' | 'features' | 'showcase' | 'steps' | 'gallery' | 'stats' | 'testimonials' | 'pricing' | 'faq' | 'cta';
+const ORDERS: Record<string, Part[]> = {
+  story: ['statement', 'showcase', 'gallery', 'proof', 'features', 'testimonials', 'steps', 'stats', 'pricing', 'faq', 'cta'],
+  data: ['proof', 'features', 'stats', 'showcase', 'gallery', 'steps', 'statement', 'testimonials', 'pricing', 'faq', 'cta'],
+  loud: ['proof', 'statement', 'stats', 'features', 'gallery', 'showcase', 'testimonials', 'steps', 'pricing', 'faq', 'cta'],
+  base: ['proof', 'statement', 'features', 'showcase', 'steps', 'gallery', 'stats', 'testimonials', 'pricing', 'faq', 'cta'],
+};
+const RHYTHM: Record<string, keyof typeof ORDERS> = {
+  'editorial-warmth': 'story', 'quiet-luxury': 'story', 'gallery-avant': 'story', 'nordic-calm': 'story',
+  'swiss-precision': 'data', 'data-dense-pro': 'data', 'dark-tech-luxe': 'data', 'civic-accessible': 'data',
+  'neo-brutalist': 'loud', 'playful-pop': 'loud', 'bold-sport': 'loud', 'retro-modern': 'loud',
+};
+export const partsFor = (archetypeId: string): Part[] => ORDERS[RHYTHM[archetypeId] ?? 'base'];
+
 /** Businesses people visit or experience: a full-bleed photo hero sells them better than a boxed image. */
 const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport)$/;
 
@@ -478,28 +522,31 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
   const ids = c.nav.map((n, i) => ['features', 'showcase', 'pricing', 'faq'][i] ?? 'top');
   const arrow = icon('arrow', 0, 18);
 
-  const body = `<a class="skip" href="#main">Skip to content</a>
-<header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
-<main id="main">
-<section class="hero ${heroKind}" id="top" data-di-section="hero">${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1" style="${fitStyle(c.hero.headline, heroKind)}">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
-${proof(c, p)}
-${statement(c)}
-<section id="features" data-di-section="features"><div class="wrap">${features(c, p, H2)}</div></section>
-<section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy cell"><span class="eb">${esc(c.showcase.eyebrow)}</span>${H2(c.showcase.title)}<p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>
-<section data-di-section="steps"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.steps.eyebrow)}</span>${H2(c.steps.title)}</div></div><ol class="steps" style="--n:${Math.min(4, c.steps.items.length)}">${c.steps.items.map((s) => `<li><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></div></section>
-${gallery(c, concept, H2)}
-<section class="band ${statsBand} on-band" data-di-section="stats"><div class="wrap bigstats"><div class="cell">${H2(c.stats.title)}</div><ul style="--n:${c.stats.items.length}">${c.stats.items.map((s) => `<li class="cell">${NUM(s.value, c.stats.items.map((x) => x.value))}<span>${esc(s.label)}</span></li>`).join('')}</ul></div></section>
-<section data-di-section="testimonials"><div class="wrap"><div class="head"><div><span class="eb">${esc(c.testimonials.title)}</span></div></div><div class="quotes">${c.testimonials.items
+  const S: Record<Part, string> = {
+    proof: `${proof(c, p)}`,
+    statement: `${statement(c)}`,
+    features: `<section id="features" data-di-section="features"><div class="wrap">${features(c, p, H2)}</div></section>`,
+    showcase: `<section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy cell"><span class="eb">${esc(c.showcase.eyebrow)}</span>${H2(c.showcase.title)}<p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>`,
+    steps: `<section data-di-section="steps"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.steps.eyebrow)}</span>${H2(c.steps.title)}</div></div><ol class="steps" style="--n:${Math.min(4, c.steps.items.length)}">${c.steps.items.map((s) => `<li><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></div></section>`,
+    gallery: `${gallery(c, concept, H2)}`,
+    stats: `<section class="band ${statsBand} on-band" data-di-section="stats"><div class="wrap bigstats"><div class="cell">${H2(c.stats.title)}</div><ul style="--n:${c.stats.items.length}">${c.stats.items.map((s) => `<li class="cell">${NUM(s.value, c.stats.items.map((x) => x.value))}<span>${esc(s.label)}</span></li>`).join('')}</ul></div></section>`,
+    testimonials: `<section data-di-section="testimonials"><div class="wrap"><div class="head"><div><span class="eb">${esc(c.testimonials.title)}</span></div></div><div class="quotes">${c.testimonials.items
     .map((q, i) => {
       const fig = `<figure class="card q${i === 0 ? ' main' : ''}${i === 0 && q.quote.length > 150 ? ' long' : ''}"><blockquote>${esc(q.quote)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(initials(q.name))}</span><span><b>${esc(q.name)}</b><span>${esc(q.role)}</span></span></figcaption></figure>`;
       return i === 1 ? `<div class="qcol">${fig}` : i === c.testimonials.items.length - 1 && i > 0 ? `${fig}</div>` : fig;
     })
-    .join('')}${c.testimonials.items.length === 2 ? '</div>' : ''}</div></div></section>
-${c.pricing ? `<section id="pricing" class="alt" data-di-section="pricing"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.pricing.eyebrow)}</span>${H2(c.pricing.title)}</div><p class="lead">${esc(c.pricing.intro)}</p></div><div class="plans" style="--n:${c.pricing.plans.length}">${c.pricing.plans
+    .join('')}${c.testimonials.items.length === 2 ? '</div>' : ''}</div></div></section>`,
+    pricing: `${c.pricing ? `<section id="pricing" class="alt" data-di-section="pricing"><div class="wrap"><div class="head"><div class="cell"><span class="eb">${esc(c.pricing.eyebrow)}</span>${H2(c.pricing.title)}</div><p class="lead">${esc(c.pricing.intro)}</p></div><div class="plans" style="--n:${c.pricing.plans.length}">${c.pricing.plans
     .map((pl) => `<article class="card plan${pl.featured ? ' feat' : ''}">${pl.featured ? '<span class="badge">Most popular</span>' : ''}<div><h3 class="h3">${esc(pl.name)}</h3><p class="muted" style="margin-top:6px">${esc(pl.desc)}</p></div><div class="price cell">${NUM(pl.price, c.pricing!.plans.map((x) => x.price))}${pl.period ? `<small>${esc(pl.period.replace(/^\/\s*/, 'per '))}</small>` : ''}</div><ul>${pl.features.map((f) => `<li>${icon('check', 0, 18)}<span>${esc(f)}</span></li>`).join('')}</ul><a class="btn ${pl.featured ? 'btn-p' : 'btn-s'}" href="#cta">${esc(pl.cta)}</a></article>`)
-    .join('')}</div></div></section>` : ''}
-<section id="faq" data-di-section="faq"><div class="wrap faq"><div class="cell">${H2(c.faq.title)}<p class="lead">Still unsure? <a href="#cta" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:3px">Talk to us</a>.</p></div><div>${c.faq.items.map((q) => `<details><summary>${esc(q.q)}${icon('plus', 0, 22)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></div></section>
-<section id="cta" class="band ${ctaBand} on-band cta" data-di-section="cta"><div class="wrap"><div class="cell">${H2(c.cta.title)}</div><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>
+    .join('')}</div></div></section>` : ''}`,
+    faq: `<section id="faq" data-di-section="faq"><div class="wrap faq"><div class="cell">${H2(c.faq.title)}<p class="lead">Still unsure? <a href="#cta" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:3px">Talk to us</a>.</p></div><div>${c.faq.items.map((q) => `<details><summary>${esc(q.q)}${icon('plus', 0, 22)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></div></section>`,
+    cta: `<section id="cta" class="band ${ctaBand} on-band cta" data-di-section="cta"><div class="wrap"><div class="cell">${H2(c.cta.title)}</div><div class="cta-side"><p class="lead">${esc(c.cta.body)}</p><a class="btn btn-p" href="#top">${esc(c.cta.cta)}${arrow}</a>${c.cta.note ? `<small>${esc(c.cta.note)}</small>` : ''}</div></div></section>`,
+  };
+  const body = `<a class="skip" href="#main">Skip to content</a>
+<header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
+<main id="main">
+<section class="hero ${heroKind}" id="top" data-di-section="hero">${heroKind === 'immersive' ? `<div class="bleed" aria-hidden="true">${photo(c.hero.imagePrompt, 1600, 1000, concept, '', '', true)}</div><div class="scrim"></div>` : ''}<div class="wrap hero-grid"><div class="hero-copy cell"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1 kin" style="${fitStyle(c.hero.headline, heroKind)}">${kinetic(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats" style="--n:${c.hero.stats.length}">${c.hero.stats.map((s) => `<div class="cell">${NUM(s.value, c.hero.stats.map((x) => x.value))}<span>${esc(s.label)}</span></div>`).join('')}</div></div>${heroKind === 'immersive' ? '' : `<div class="visual">${visual(c, concept, 'hero', p, stacked)}</div>`}</div></section>
+${partsFor(concept.archetypeId).map((k) => S[k]).filter(Boolean).join('\n')}
 </main>
 <footer class="foot" data-di-section="footer"><div class="wrap"><div class="foot-grid"><div><a class="logo" href="#top"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><p>${esc(c.footer.tagline)}</p></div>${c.footer.columns
     .slice(0, 3)
