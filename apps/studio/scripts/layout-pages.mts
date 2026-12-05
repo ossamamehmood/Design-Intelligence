@@ -21,4 +21,16 @@ for (const brief of gBriefs) {
   const plan = planDesign(brief);
   for (const c of plan.concepts) for (const kind of ['social', 'story', 'poster', 'carousel', 'deck']) fs.writeFileSync(`${out}/g${g++}-${kind}-${c.archetypeId}.html`, compose(kind, plan, c, brief, null).html);
 }
-console.log(`${n * 2} pages and ${g} graphics in ${out}`);
+// Photo-led posts take a different layout per direction (split, overlay, framed): render each direction found across
+// a spread of briefs with a long headline and three details, so every layout is checked at its worst.
+const photoPost = { visual: 'photo', eyebrow: 'New single origin', headline: 'Yirgacheffe Konga roasted fresh every single Thursday morning', highlight: 'every single Thursday', sub: 'Jasmine, citrus and a honeyed body from a small-lot Ethiopian washing station.', cta: 'Order your bag', handle: '@brewlab', imagePrompt: 'coffee beans', details: ['Roasted in Lahore', 'Rs 1,850 for 250 g', 'brewlab.pk'] };
+const seen = new Set<string>();
+for (const brief of [...gBriefs, ...briefs, 'Pulse, a running club app', 'Saffron Table, a quiet fine-dining restaurant in Dubai', 'Fernhouse, a plant shop in Oslo', 'Velo Labs, an AI bike fitting studio', 'Civic Line, the city bus service of Leeds'])
+  for (const mode of ['light', 'dark'] as const)
+    for (const c of planDesign(brief, { mode }).concepts) {
+      if (seen.has(c.archetypeId)) continue;
+      seen.add(c.archetypeId);
+      const plan = planDesign(brief, { mode });
+      for (const kind of ['social', 'story', 'poster']) fs.writeFileSync(`${out}/g${g++}-${kind}-photo-${c.archetypeId}.html`, compose(kind, plan, c, `${brief}. Rs 1,850 for 250 g`, photoPost).html);
+    }
+console.log(`${n * 2} pages and ${g} graphics (photo posts in ${seen.size} directions) in ${out}`);
