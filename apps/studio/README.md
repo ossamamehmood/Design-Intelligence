@@ -46,7 +46,7 @@ npm run brain
 | Kilo Gateway | NVIDIA Nemotron 3.5 Super VL and Lightning, ERNIE 5.5, Particle and other `:free` models | About 200 requests an hour per IP; some models get busy upstream |
 | OVHcloud AI Endpoints | Qwen 3.5, DeepSeek V4, GPT-OSS and more, hosted in the EU | About 2 requests a minute per model |
 | Pollinations | A fast GPT model | 1,500 tokens per reply, one request every 15 s (long pages take several calls) |
-| LLM7 | Turbo-tier models | A small hourly allowance |
+| BlockRun | Poolside Laguna, NVIDIA Nemotron Bolt, MiniMax M3.1 Flash and more | Busy at peak times |
 | ch.at | One small model | Last resort |
 
 How DI uses them:
@@ -75,7 +75,29 @@ Visitors' own keys (Anthropic, OpenAI, Gemini, Groq and more) always go first wh
 | `DI_FREE_DISABLE` | | Comma-separated provider ids to leave out |
 | `DI_CRITIQUE_DAILY_LIMIT` | | Visual critiques per visitor per day (default 80) |
 
+**Photos without a watermark.** Pictures in designs come from the first free image source the site has a key for, best first. Without any of these, photos fall back to keyless Pollinations, which adds its watermark.
+
+| Variable | Free key from | What it gives |
+|---|---|---|
+| `PEXELS_API_KEY` | pexels.com/api | Real stock photos, searched by subject (200 an hour). Pexels asks apps that use its API to link back to Pexels |
+| `POLLINATIONS_API_KEY` | enter.pollinations.ai | Z-Image Turbo, FLUX.2 Klein and FLUX.1 Schnell, no watermark; cheap enough that the free daily allowance covers many pictures. `POLLINATIONS_IMAGE_MODELS` changes the order |
+| `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com (token with Workers AI) | FLUX.1 Schnell in the free daily Workers AI allowance |
+| `TOGETHER_API_KEY` | api.together.ai | The free FLUX.1 Schnell endpoint (`TOGETHER_IMAGE_MODEL` if Together renames it) |
+| `HF_TOKEN` | huggingface.co/settings/tokens | FLUX.1 Schnell on Hugging Face's free GPUs, a few minutes a day. The same token also adds Hugging Face text and vision models, which spend its small monthly credits |
+
+A source that runs out of quota rests for a while and the next one takes over, and several comma-separated keys for one source take turns.
+
+**Which model does which job.** `/api/free?roles=1` shows the models on each job right now, best first: design (per format), refine, vision (the critic and reference images) and photo, plus every free tier the site hasn't switched on yet with where to get its key. Keys never appear in it. Adding a model is one entry; see [Adding models](#adding-models).
+
 Check the pool any time: `/api/free?kind=landing` shows how DI ranks free models for a job, `/api/free?all=1` lists every free model (never keys), `/api/free?probe=1` pings every key, and `/api/free?probe=design` runs a real design through the pool and reports which model delivered. Respect each provider's terms for free tiers. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
+
+## Adding models
+
+Everything is a registry, so a new free model or provider is one entry, and DI ranks, paces and rests it like the rest.
+
+- **A text provider** (OpenAI-compatible, Anthropic or Gemini wire): one entry in `lib/providers.ts` with its `baseUrl`, `defaults`, `maxOut` and the `env` variables for its key. Set `keyless: true` and a `freeOnly` filter if it answers without a key. Its free models are then discovered live from its catalogue, measured by the daily workflow and ranked per format.
+- **A vision model**: one line in `VISION` in `lib/vision.ts`. Free models in keyless catalogues that accept images join on their own.
+- **An image source**: a file in `lib/images/sources/` that exports an `ImageSource` (`id`, the `env` it needs, `free`, `keyUrl`, and `run()`, which returns the picture or throws `Busy` when out of quota), plus one line in `SOURCES` in `lib/images/index.ts`. Paid services such as Higgsfield fit the same shape if you ever want one; DI only ships free ones.
 
 ## Tests
 

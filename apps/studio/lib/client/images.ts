@@ -1,26 +1,32 @@
 'use client';
 /**
- * One image queue for every preview on the page. Free image generation allows roughly one picture per visitor every
- * 45 seconds, so the main design asks first, thumbnails wait, the same picture is fetched once, and a rate-limit
- * reply (which comes with a placeholder picture) is never shown: only a real image is handed back.
+ * One image queue for every preview on the page. The same picture is fetched once, the design being looked at asks
+ * first, and a rate-limit reply (which comes with a placeholder picture) is never shown: only a real image is handed
+ * back.
+ *
+ * Two lanes. DI's own photo route (/api/photo: Pexels, Pollinations with a key, Cloudflare, Together, FLUX on
+ * Hugging Face, whichever the site has keys for) is fast and runs a few at a time. What it can't serve falls to the
+ * keyless Pollinations URL, which allows about one picture per visitor every 45 seconds, so that lane runs one at a
+ * time, in priority order.
  */
 type Job = { url: string; prio: number; resolve: (b: Blob | null) => void };
 const cache = new Map<string, Promise<Blob | null>>();
-const jobs = new Map<string, Job>();
-let busy = false;
+const fast = new Map<string, Job>();
+const slow = new Map<string, Job>();
+const FAST_AT_ONCE = 3;
+let fastRunning = 0;
+let slowBusy = false;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const next = (q: Map<string, Job>) => [...q.values()].sort((a, b) => a.prio - b.prio)[0];
 
-/**
- * DI's own photo route first: it returns the same photo without a watermark when the site has a free key for it
- * (Pexels, FLUX on Hugging Face). One try per photo; a miss falls back to the original URL below.
- */
 let ownRoute = true;
 async function fromOwnRoute(url: string): Promise<Blob | null> {
   if (!ownRoute || !/^https:\/\/image\.pollinations\.ai\/prompt\//.test(url)) return null;
   try {
     const r = await fetch(`/api/photo?u=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(65_000) });
     if (r.status === 400 || r.status === 403) ownRoute = false; // this deployment can't serve photos: stop asking
+    if (r.status === 404 && !r.headers.get('x-di-photo-miss')) ownRoute = false; // no image keys on this site
     const ct = r.headers.get('content-type') ?? '';
     return r.ok && ct.startsWith('image') ? await r.blob() : null;
   } catch {
@@ -28,9 +34,7 @@ async function fromOwnRoute(url: string): Promise<Blob | null> {
   }
 }
 
-async function fetchImage(url: string): Promise<Blob | null> {
-  const own = await fromOwnRoute(url);
-  if (own) return own;
+async function fromKeyless(url: string): Promise<Blob | null> {
   for (let n = 0; n < 6; n++) {
     try {
       const r = await fetch(url);
@@ -46,26 +50,43 @@ async function fetchImage(url: string): Promise<Blob | null> {
   return null;
 }
 
-async function pump() {
-  if (busy) return;
-  busy = true;
-  while (jobs.size) {
-    const job = [...jobs.values()].sort((a, b) => a.prio - b.prio)[0];
-    jobs.delete(job.url);
-    job.resolve(await fetchImage(job.url));
+function pumpFast() {
+  while (fastRunning < FAST_AT_ONCE && fast.size) {
+    const job = next(fast);
+    fast.delete(job.url);
+    fastRunning++;
+    void fromOwnRoute(job.url).then((blob) => {
+      fastRunning--;
+      if (blob) job.resolve(blob);
+      else {
+        slow.set(job.url, job);
+        void pumpSlow();
+      }
+      pumpFast();
+    });
   }
-  busy = false;
+}
+
+async function pumpSlow() {
+  if (slowBusy) return;
+  slowBusy = true;
+  while (slow.size) {
+    const job = next(slow);
+    slow.delete(job.url);
+    job.resolve(await fromKeyless(job.url));
+  }
+  slowBusy = false;
 }
 
 /** prio 0 = the design being looked at, 1 = thumbnails. Asking again with a better priority moves it up. */
 export function loadImage(url: string, prio: number): Promise<Blob | null> {
-  const queued = jobs.get(url);
+  const queued = fast.get(url) ?? slow.get(url);
   if (queued) queued.prio = Math.min(queued.prio, prio);
   let p = cache.get(url);
   if (!p) {
-    p = new Promise<Blob | null>((resolve) => jobs.set(url, { url, prio, resolve }));
+    p = new Promise<Blob | null>((resolve) => fast.set(url, { url, prio, resolve }));
     cache.set(url, p);
-    void pump();
+    pumpFast();
   }
   return p;
 }

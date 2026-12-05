@@ -13,8 +13,8 @@
  * speed come from live measurements (lib/free-models.json, written by scripts/test-free-models.mjs and refreshed by
  * the evolve job) plus what DI learns from every real generation. Visitors who add their own keys go first.
  *
- *   GEMINI_API_KEY  GROQ_API_KEY  CEREBRAS_API_KEY  OPENROUTER_API_KEY  NVIDIA_API_KEY  GITHUB_MODELS_TOKEN
- *   MISTRAL_API_KEY  SAMBANOVA_API_KEY  HF_TOKEN  POLLINATIONS_API_KEY  KILO_API_KEY  (each may hold "key1,key2,...")
+ *   Each provider's key variables sit on its entry in lib/providers.ts (`env`), e.g. GEMINI_API_KEY, GROQ_API_KEY,
+ *   OPENROUTER_API_KEY, HF_TOKEN, POLLINATIONS_API_KEY (each may hold "key1,key2,..."). A new provider is one entry.
  *   DI_FREE_CUSTOM  extra OpenAI-compatible endpoints: "https://host/v1|key|model-a,model-b; ..." (e.g. your own Ollama)
  *   DI_FREE_DAILY_LIMIT  designs per visitor per day on the pool (default 60)
  *   DI_FREE_KEYLESS=off  no keyless providers   DI_FREE_DISABLE=ovh,llm7  switch off single keyless providers
@@ -23,19 +23,8 @@ import measured from './free-models.json';
 import { listModelsMeta } from './llm';
 import { modelScore, PROVIDERS, providerById, type Candidate, type Provider } from './providers';
 
-const ENV: Array<{ provider: string; vars: string[] }> = [
-  { provider: 'gemini', vars: ['GEMINI_API_KEY', 'GEMINI_API_KEYS', 'GOOGLE_API_KEY'] },
-  { provider: 'groq', vars: ['GROQ_API_KEY', 'GROQ_API_KEYS'] },
-  { provider: 'cerebras', vars: ['CEREBRAS_API_KEY', 'CEREBRAS_API_KEYS'] },
-  { provider: 'openrouter', vars: ['OPENROUTER_API_KEY', 'OPENROUTER_API_KEYS'] },
-  { provider: 'nvidia', vars: ['NVIDIA_API_KEY', 'NVIDIA_NIM_API_KEY'] },
-  { provider: 'github', vars: ['GITHUB_MODELS_TOKEN'] },
-  { provider: 'mistral', vars: ['MISTRAL_API_KEY'] },
-  { provider: 'sambanova', vars: ['SAMBANOVA_API_KEY'] },
-  { provider: 'huggingface', vars: ['HF_TOKEN', 'HUGGINGFACE_API_KEY'] },
-  { provider: 'pollinations', vars: ['POLLINATIONS_API_KEY'] },
-  { provider: 'kilo', vars: ['KILO_API_KEY'] },
-];
+/** Providers the site owner can give the pool a key for: whichever carry `env` in lib/providers.ts. */
+const ENV = () => PROVIDERS.filter((p) => p.env?.length).map((p) => ({ provider: p.id, vars: p.env! }));
 
 /** Only models that are free on these providers' free tiers (keyed). Keyless providers carry their own `freeOnly`. */
 const FREE_FILTER: Record<string, (id: string) => boolean> = {
@@ -76,7 +65,7 @@ export interface HouseKey {
 
 export function houseKeys(): HouseKey[] {
   const out: HouseKey[] = [];
-  for (const { provider, vars } of ENV) {
+  for (const { provider, vars } of ENV()) {
     const p = providerById(provider);
     if (!p) continue;
     const keys = [...new Set(vars.flatMap((v) => (process.env[v] ?? '').split(',')).map((k) => k.trim()).filter(Boolean))];
