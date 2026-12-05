@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Exports that open as real layers in Figma, Photoshop and Illustrator
+- New layer reader (`apps/studio/public/vendor/di-layers.js`): every colour normalised to RGB (themes use `oklch` and `color-mix`, which design apps could not read, so Figma got empty fills), text split into the rows the browser drew with exact baselines, `::before`/`::after` content (step numbers, quote marks, markers) turned into real layers, photos cropped like `object-fit` and embedded with their corners, gradients and textures rasterised, closed `<details>` left out, every slide of a deck.
+- Figma: the clipboard paste now carries exact text, embedded photos, clip paths and Figma-style shadows; the plugin builds image fills, per-side borders, drop shadows, real font styles and one frame per slide.
+- Photoshop and Illustrator: new `.jsx` scripts (download or copy) rebuild the design as shape layers with corner radii, strokes and shadows, editable point text in the design's fonts, embedded photos and vector icons, grouped by page section. Missing fonts fall back and are fitted to the original line widths, with a list of what to install.
+- Composer layouts: a fit system that sizes headings and figures to their column, subgrid-aligned cards and steps, an immersive photo hero, a gallery and a footer wordmark; a geometry audit (`npm run layout`) over 30 pages at four widths.
+
 ## 1.2.0
 
 ### DI Studio works free with no key

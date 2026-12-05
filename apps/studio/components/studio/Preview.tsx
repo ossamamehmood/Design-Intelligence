@@ -2,7 +2,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { withBridge } from '@/lib/client/bridge';
 import { loadImage } from '@/lib/client/images';
-import type { Layer } from '@/lib/client/export';
+import type { LayerDoc } from '@/lib/client/layers';
 
 export interface AuditResult {
   score: number;
@@ -11,7 +11,7 @@ export interface AuditResult {
 export interface PreviewHandle {
   audit(): Promise<AuditResult>;
   capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number; maxHeight?: number; quality?: number }): Promise<{ url: string; width: number; height: number }>;
-  layers(opts?: { selector?: string; index?: number }): Promise<{ tree: Layer; width: number; height: number; title: string }>;
+  layers(opts?: { selector?: string; index?: number }): Promise<LayerDoc>;
   setEditing(on: boolean): void;
   count(selector: string): number;
 }
@@ -90,7 +90,7 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
   useImperativeHandle(ref, () => ({
     audit: () => ask<AuditResult>({ type: 'audit' }, 'audit', 15_000),
     capture: (o) => ask({ type: 'capture', ...o }),
-    layers: (o = {}) => ask({ type: 'layers', ...o }),
+    layers: (o = {}) => ask({ type: 'layers', ...o }, undefined, 90_000),
     setEditing: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'edit', on }, '*'),
     count: (selector) => (selector === '.di-slide' ? slides.current : 0),
   }), [ask]);

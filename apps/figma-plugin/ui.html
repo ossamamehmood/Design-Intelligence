@@ -13,6 +13,7 @@
       try {
         const data = JSON.parse(text);
         if (data.di !== 'figma-layers') throw new Error('Not a DI Studio export');
+        if (!data.pages) throw new Error('This file is from an older DI Studio. Export it again.');
         msg.textContent = 'Building…';
         parent.postMessage({ pluginMessage: { type: 'import', data } }, '*');
       } catch (e) { msg.textContent = 'Could not read that file: ' + e.message; }
