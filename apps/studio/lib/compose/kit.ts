@@ -197,3 +197,35 @@ export function fitType(text: string, width: number, height: number, opts: { gw?
   }
   return opts.min ?? 40;
 }
+
+/** Motion personality variables, shared by landing pages and graphics so a brand moves the same everywhere. */
+export const MOTION_VARS: Record<Motion, string> = {
+  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px;--m-word:70ms',
+  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px;--m-word:80ms',
+  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px;--m-word:40ms',
+  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px;--m-word:60ms',
+};
+
+/**
+ * The headline split into words for the load-in (each word rises a beat after the last). The highlight words keep
+ * their accent wrapper; a highlight that starts or ends mid-word falls back to the plain accent treatment.
+ */
+export function kinetic(text: string, hl?: string): string {
+  const t = text.trim();
+  const lo = hl ? t.toLowerCase().indexOf(hl.toLowerCase()) : -1;
+  const hi = lo >= 0 ? lo + hl!.length : -1;
+  const words: Array<{ w: string; at: number }> = [];
+  for (const m of t.matchAll(/\S+/g)) words.push({ w: m[0], at: m.index ?? 0 });
+  const inside = (x: { w: string; at: number }) => lo >= 0 && x.at >= lo && x.at + x.w.length <= hi;
+  if (lo >= 0 && !words.some(inside)) return withHighlight(text, hl);
+  let out = '';
+  let open = false;
+  words.forEach((x, i) => {
+    const h = inside(x);
+    if (h && !open) { out += (i ? ' ' : '') + '<em class="hl">'; open = true; }
+    else if (!h && open) { out += '</em> '; open = false; }
+    else if (i) out += ' ';
+    out += `<span class="w" style="--i:${i}">${esc(x.w)}</span>`;
+  });
+  return out + (open ? '</em>' : '');
+}

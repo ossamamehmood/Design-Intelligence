@@ -15,10 +15,10 @@ One brand, one personality. DI Studio maps each direction to one of four and dri
 
 | Personality | Feels like | Rise `--m-y` | Word stagger `--m-word` | Use for |
 |---|---|---|---|---|
-| calm | a museum wall | 12px | 70ms | quiet luxury, editorial, nordic, civic |
-| smooth | a good camera move | 20px | 80ms | most SaaS, gallery, warm brands |
-| snappy | a well-made tool | 10px | 40ms | data products, Swiss, dev tools |
-| bold | a stadium screen | 36px + scale | 60ms | sport, brutalist, pop, festivals |
+| calm | a museum wall | 16px | 70ms | quiet luxury, editorial, nordic, civic |
+| smooth | a good camera move | 26px + soft blur | 80ms | dark tech, soft organic, gallery |
+| snappy | a well-made tool | 12px | 40ms | Swiss precision, data-dense products |
+| bold | a stadium screen | 56px + scale | 60ms | sport, brutalist, playful pop, retro |
 
 - Always set motion through custom properties (`--m-y`, `--m-scale`, `--m-blur`, `--m-load`, `--m-word`) on the root, so one switch changes the whole page and the reduced-motion and still modes can zero them in one place.
 - Never give two sections different easing families. Pick one enter curve and one exit curve per brand.
@@ -40,6 +40,7 @@ Use `animation-timeline: view()` for reveals and `scroll()` for progress. It run
 - Always finish a reveal by `cover 30%` at the latest. Content still fading in at the middle of the screen reads as broken.
 - Never animate `width`, `height`, `top`, `left`, `margin` or `padding` on scroll. Use `transform`, `opacity`, `clip-path` and `filter` only.
 - Never scroll-jack (no wheel listeners, no forced snap on long pages, no pinned sections longer than one screen).
+- A box with `overflow: hidden` is a scroll container, so `view()` inside it measures against that box and never moves. For slides and clipped cards, name the box's own timeline (`view-timeline: --slide`) and point its children at it (`animation-timeline: --slide`), or clip with `overflow: clip`.
 
 ## 3. Kinetic headlines
 

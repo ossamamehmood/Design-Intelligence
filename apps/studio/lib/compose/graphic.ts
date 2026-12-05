@@ -5,7 +5,7 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { GraphicContent, SlidesContent } from './content';
-import { bars, doc, esc, fitType, icon, photo, profileOf, withHighlight, type Profile } from './kit';
+import { bars, doc, esc, fitType, icon, kinetic, MOTION_VARS, photo, type Profile, profileOf, withHighlight } from './kit';
 
 const BASE = (p: Profile, w: number, h: number) => `
 *,*::before,*::after{box-sizing:border-box}
@@ -33,7 +33,36 @@ ${p.eyebrow === 'mono' ? '.eb::before{content:"";width:16px;height:16px;backgrou
 .ph img.in{opacity:1}
 .rule{height:${p.divider === 'thick' ? '4px' : '2px'};background:var(--color-text);opacity:${p.divider === 'thick' ? 1 : 0.85}}
 .num{font-variant-numeric:tabular-nums}
-`;
+${MOTION(p)}`;
+
+/**
+ * Motion for graphics, in the HTML only. Posts play a short load-in (the headline word by word, then the details);
+ * slides animate as each one scrolls into view and chart bars grow from the baseline. Everything sits behind
+ * reduced-motion, scroll timelines behind @supports, and .di-still / .di-capturing (exports) show the finished frame.
+ */
+const MOTION = (p: Profile) => `:root{${MOTION_VARS[p.motion]}}
+@keyframes rise{from{opacity:0;translate:0 var(--m-y)}}
+@keyframes settle{from{scale:1.1}}
+@keyframes grow{from{scale:1 0}}
+@media (prefers-reduced-motion:no-preference){
+.kin .w{display:inline-block;animation:rise var(--m-load) var(--ease-enter) both;animation-delay:calc(.12s + var(--i) * var(--m-word))}
+.cv .eb,.cv .handle,.cv .sub,.cv .details,.cv .foot{animation:rise var(--m-load) var(--ease-enter) both;animation-delay:var(--d,.5s)}
+.cv .eb{--d:0s}.cv .handle{--d:.06s}.cv .details{--d:.65s}.cv .foot{--d:.8s}
+.ph-art,.ph img.in{animation:settle 2.4s var(--ease-standard) both}
+.cv .device,.di-slide .ring{animation:rise 1.4s var(--ease-enter) both}
+.di-slide:first-of-type :is(.k,.t,.b,.media,.stat){animation:rise var(--m-load) var(--ease-enter) both}
+.di-slide:first-of-type .t{animation-delay:.1s}.di-slide:first-of-type .b{animation-delay:.25s}
+@supports (animation-timeline:view()){
+/* Each slide clips its overflow, which makes it a scroll container of its own; its content follows the slide's
+   timeline on the page instead of view(), which would measure against the slide and never move. */
+.di-slide{view-timeline:--slide}
+.di-slide:not(:first-of-type) :is(.k,.t,.b,.stat,.media,.ui,.cards li,.bl li,.big-n){animation:rise linear both;animation-timeline:--slide;animation-range:entry 10% entry 70%}
+.di-slide:not(:first-of-type) :is(.b,.cards li:nth-child(2),.bl li:nth-child(2)){animation-range:entry 16% entry 76%}
+.di-slide:not(:first-of-type) :is(.stat,.ui,.cards li:nth-child(3),.bl li:nth-child(3)){animation-range:entry 22% entry 82%}
+.di-slide:not(:first-of-type) .bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:grow linear both;animation-timeline:--slide;animation-range:entry 30% entry 95%}
+}
+}
+.di-still *,.di-still *::before,.di-still *::after,.di-capturing *,.di-capturing *::before,.di-capturing *::after{animation:none!important;transition:none!important}`;
 
 const initial = (b: string) => esc(b[0] ?? 'D');
 
@@ -45,7 +74,8 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
   const safeTop = kind === 'story' ? 260 : pad;
   const safeBottom = kind === 'story' ? 260 : pad;
   const photoLed = c.visual === 'photo';
-  const gw = p.scale > 1.1 ? 0.66 : 0.58; // bold display archetypes set wider type
+  // Bold display archetypes set wider type, and uppercase wider still (the longest word must fit the column).
+  const gw = /--heading-case:\s*uppercase/.test(concept.css) ? 0.72 : p.scale > 1.1 ? 0.66 : 0.58;
   const max = Math.round((kind === 'poster' ? 220 : 180) * Math.min(1.15, p.scale));
   const arrow = icon('arrow', 0, 28);
   let css = BASE(p, w, h);
@@ -70,7 +100,7 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
 .mark{color:inherit}${p.band === 'accent' ? '.panel .mark i{background:var(--color-on-accent);color:var(--color-accent)}' : ''}`;
     inner = `<div class="top" style="--mark-size:${Math.round(split * 1.15)}px">${photo(c.imagePrompt, w, split, concept, c.headline, '', true, c.brand[0] ?? '')}<span class="eb chip" style="background:var(--color-canvas)${p.eyebrow === 'tag' ? ';color:var(--color-text)' : ''}">${esc(c.eyebrow)}</span></div>
-<div class="panel"><div><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
+<div class="panel"><div><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
 <div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   } else {
     // Type-led: one huge hook, an accent device, and a quiet frame.
@@ -91,7 +121,7 @@ ${accentBg ? '.cv .hl{color:inherit;background:var(--color-text);color:var(--col
 .handle{font-size:24px;opacity:.75;font-family:var(--font-mono)}`;
     inner = `<div class="device" aria-hidden="true"></div>
 <div class="frame" style="position:relative"><span class="eb">${esc(c.eyebrow)}</span><span class="handle">${esc(c.handle)}</span></div>
-<div style="position:relative"><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
+<div style="position:relative"><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
 <div style="position:relative">${c.details.length ? `<div class="details">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   }
   return doc(`${c.brand}: ${c.headline}`, css, `<main class="cv" data-di-section="${kind}">${inner}</main>`, { dir: plan.direction });

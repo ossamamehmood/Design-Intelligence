@@ -11,6 +11,15 @@ window.__geom = function () {
     const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     // 1. text clipped by its own box
     if (ownText && (el.scrollWidth > el.clientWidth + 2) && cs.overflow !== 'visible') out.push(['clipped-text', name(el)]);
+    // 1b. text running past its own box (a word too wide for its column), visible or not
+    if (ownText && cs.display !== 'inline' && cs.overflow === 'visible') {
+      const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        if ([...rg.getClientRects()].some((x) => x.width > 0 && (x.right > r.right - pr + 3 || x.left < r.left + pl - 3))) { out.push(['text-overflows-box', name(el)]); break; }
+      }
+    }
     // 2. off the page
     // (decoration that bleeds past a clipping frame inside the page is deliberate: the frame hides it)
     const clipped = () => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const acs = getComputedStyle(a); if (acs.overflow !== 'visible' || acs.overflowX !== 'visible') return a.getBoundingClientRect().right <= W + 2; } return false; };

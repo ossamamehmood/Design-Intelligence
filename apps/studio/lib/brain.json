@@ -45,13 +45,11 @@
      ]
     },
     {
-     "name": "di-scroll-motion",
+     "name": "di-creative-director",
      "trust": "di",
      "rules": [
-      "Never give two sections different easing families. Pick one enter curve and one exit curve per brand.",
-      "Always finish a reveal by cover 30% at the latest. Content still fading in at the middle of the screen reads as broken.",
-      "Never animate width, height, top, left, margin or padding on scroll. Use transform, opacity, clip-path and filter only.",
-      "Never scroll-jack (no wheel listeners, no forced snap on long pages, no pinned sections longer than one screen)."
+      "Would a designer screenshot this for inspiration? If not, what single change gets it there? Make that change.",
+      "Remove test: delete one element. If nothing is lost, keep it deleted."
      ]
     },
     {
@@ -85,7 +83,7 @@
      ]
     }
    ],
-   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nNever give two sections different easing families. Pick one enter curve and one exit curve per brand.\nAlways finish a reveal by cover 30% at the latest. Content still fading in at the middle of the screen reads as broken.\nNever animate width, height, top, left, margin or padding on scroll. Use transform, opacity, clip-path and filter only.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
+   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nWould a designer screenshot this for inspiration? If not, what single change gets it there? Make that change.\nRemove test: delete one element. If nothing is lost, keep it deleted.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nUse absolute neutral bases (Zinc/Slate) with high-contrast singular accents"
   },
   "app": {
    "skills": [
