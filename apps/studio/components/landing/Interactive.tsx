@@ -44,7 +44,7 @@ export function Marquee({ items }: { items: Array<{ name: string; free?: boolean
       {items.map((p) => (
         <li key={p.name}>
           {p.name}
-          {p.free && <span className="free mono">free tier</span>}
+          {p.free && <span className="free mono">free</span>}
         </li>
       ))}
     </ul>
@@ -57,7 +57,7 @@ export function Marquee({ items }: { items: Array<{ name: string; free?: boolean
           {items.map((p) => (
             <li key={p.name}>
               {p.name}
-              {p.free && <span className="free mono">free tier</span>}
+              {p.free && <span className="free mono">free</span>}
             </li>
           ))}
         </ul>

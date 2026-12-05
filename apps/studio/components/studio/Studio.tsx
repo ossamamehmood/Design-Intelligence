@@ -59,7 +59,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [kind, setKind] = useState(params.get('kind') ?? 'landing');
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>('auto');
   const [useColor, setUseColor] = useState(false);
-  const [color, setColor] = useState('#ff5a1f');
+  const [color, setColor] = useState('#5a5cff');
   const [explore, setExplore] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [vIndex, setVIndex] = useState(-1);

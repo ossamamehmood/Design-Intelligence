@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-05",
- "skillCount": 662,
+ "skillCount": 668,
  "topics": {
   "landing": {
    "skills": [
@@ -26,13 +26,13 @@
      ]
     },
     {
-     "name": "auteur",
-     "trust": "vetted",
+     "name": "di-landing-pages",
+     "trust": "di",
      "rules": [
-      "A product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.",
-      "Someone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.",
-      "direct or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.",
-      "system or the brief has more than one screen that must feel like one product — app, dashboard, admin, settings, onboarding, a docs or content site with real navigation → load reference/system.md."
+      "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
+      "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
+      "Pick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.",
+      "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
      ]
     },
     {
@@ -45,11 +45,13 @@
      ]
     },
     {
-     "name": "di-creative-director",
-     "trust": "di",
+     "name": "auteur",
+     "trust": "vetted",
      "rules": [
-      "Would a designer screenshot this for inspiration? If not, what single change gets it there? Make that change.",
-      "Remove test: delete one element. If nothing is lost, keep it deleted."
+      "A product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.",
+      "Someone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.",
+      "direct or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.",
+      "system or the brief has more than one screen that must feel like one product — app, dashboard, admin, settings, onboarding, a docs or content site with real navigation → load reference/system.md."
      ]
     },
     {
@@ -83,7 +85,7 @@
      ]
     }
    ],
-   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nWould a designer screenshot this for inspiration? If not, what single change gets it there? Make that change.\nRemove test: delete one element. If nothing is lost, keep it deleted.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes\nUse absolute neutral bases (Zinc/Slate) with high-contrast singular accents"
+   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nComparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.\nUse cases / audiences: tabs or cards per role, each with a specific scenario.\nPick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
   },
   "app": {
    "skills": [
@@ -235,13 +237,13 @@
      ]
     },
     {
-     "name": "ui-styling",
+     "name": "data-visualization",
      "trust": "vetted",
      "rules": [
-      "Utility-First Styling: Use Tailwind classes directly; extract components only for true repetition",
-      "Mobile-First Responsive: Start with mobile styles, layer responsive variants",
-      "Accessibility-First: Leverage Radix UI primitives, add focus states, use semantic HTML",
-      "Design Tokens: Use consistent spacing scale, color palettes, typography system"
+      "Use annotation to highlight key insights",
+      "Colorblind-safe palettes (avoid red-green only)",
+      "Choose the simplest chart that communicates the insight",
+      "Label directly on the chart when possible (avoid legends)"
      ]
     }
    ],
@@ -583,12 +585,9 @@
      ]
     },
     {
-     "name": "di-graphic-design",
-     "trust": "di",
-     "rules": [
-      "One focal point, one message, one action. If you need two, make two pieces.",
-      "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
-     ]
+     "name": "sp-brand-kit",
+     "trust": "vetted",
+     "rules": []
     },
     {
      "name": "brand",
@@ -596,9 +595,12 @@
      "rules": []
     },
     {
-     "name": "sp-brand-kit",
-     "trust": "vetted",
-     "rules": []
+     "name": "di-graphic-design",
+     "trust": "di",
+     "rules": [
+      "One focal point, one message, one action. If you need two, make two pieces.",
+      "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
+     ]
     },
     {
      "name": "logo-design",
@@ -802,13 +804,13 @@
      ]
     },
     {
-     "name": "di-scroll-motion",
+     "name": "di-remotion-video",
      "trust": "di",
      "rules": [
-      "Never give two sections different easing families. Pick one enter curve and one exit curve per brand.",
-      "Always finish a reveal by cover 30% at the latest. Content still fading in at the middle of the screen reads as broken.",
-      "Never animate width, height, top, left, margin or padding on scroll. Use transform, opacity, clip-path and filter only.",
-      "Never scroll-jack (no wheel listeners, no forced snap on long pages, no pinned sections longer than one screen)."
+      "Kinetic type: words rise 0.55 em out of a 14 px blur with 50-120 ms stagger. One gradient or accent word per line. Max six words per card, held at least 1.2 s.",
+      "Real UI, framed. Screenshots of real output in Browser and Phone frames, scrolling slowly, with annotation boxes (mono labels) that appear on beats.",
+      "Transitions: dive into the carrier (scale 5x with blur), whip (translateX 260 px + 10 px blur in 0.3 s), or slide-up cut with blur for beat montages. Pick two kinds and repeat them.",
+      "Fonts: ship TTFs in public/fonts and load them with @remotion/fonts loadFont inside delayRender, so frames never render with fallback fonts."
      ]
     },
     {
@@ -856,17 +858,17 @@
      ]
     },
     {
-     "name": "32-text-animation",
+     "name": "choreograph",
      "trust": "vetted",
      "rules": [
-      "Choose the simplest technique that satisfies the requirement.",
-      "Do not introduce a library merely because it is popular.",
-      "Prefer composition and clear boundaries.",
-      "Avoid unnecessary abstractions and global state."
+      "One entrance per container. If the panel slides in, its content is already there. Never animate a parent's entrance *and* stagger its children.",
+      "Never stagger on high-frequency or keyboard-triggered UI. Dropdown items, menu rows, command palettes, tab content and list rows the user opens many times a day appear together, or with no animation.",
+      "Choreography never blocks interaction. Everything on screen must be clickable as soon as it's visible, and a delayed item must not hold back a button the user is already reaching for.",
+      "Every sequence must survive interruption. If a sequence breaks or replays out of order when triggered mid-flight, it isn't finished (see \"Interruption\")."
      ]
     }
    ],
-   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nContent is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.\nprefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.\nNever give two sections different easing families. Pick one enter curve and one exit curve per brand.\nAlways finish a reveal by cover 30% at the latest. Content still fading in at the middle of the screen reads as broken.\nNever animate width, height, top, left, margin or padding on scroll. Use transform, opacity, clip-path and filter only.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nQuick: faster is almost always better in UI\nDon't animate for the sake of it\nKeep animations under 400ms for responsive feel"
+   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nContent is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.\nprefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.\nKinetic type: words rise 0.55 em out of a 14 px blur with 50-120 ms stagger. One gradient or accent word per line. Max six words per card, held at least 1.2 s.\nReal UI, framed. Screenshots of real output in Browser and Phone frames, scrolling slowly, with annotation boxes (mono labels) that appear on beats.\nTransitions: dive into the carrier (scale 5x with blur), whip (translateX 260 px + 10 px blur in 0.3 s), or slide-up cut with blur for beat montages. Pick two kinds and repeat them.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nQuick: faster is almost always better in UI\nDon't animate for the sake of it\nKeep animations under 400ms for responsive feel"
   }
  },
  "packs": {
@@ -894,6 +896,18 @@
    "One focal point, one message, one action. If you need two, make two pieces.",
    "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
   ],
+  "di-landing-pages": [
+   "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
+   "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
+   "Pick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.",
+   "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
+  ],
+  "di-launch-film": [
+   "Every shot is legible in 1.5 s: one focal point, big type, real UI scaled up (crop to the part that matters).",
+   "Use the brand system: palette, type, logo motion, the signature shape (orbit, lens, contour, grid).",
+   "Camera language: slow push-ins on UI (scale 1 to 1.06), quick whip or mask transitions between acts, never random spins.",
+   "The landing player starts muted on click-to-play or plays with sound only after an explicit click. Never autoplay with sound."
+  ],
   "di-layout-qa": [
    "Always set buttons as inline-flex with align-items: center, justify-content: center and gap for the icon. Never centre with padding tricks or line-height hacks.",
    "An icon sits on the text's centre line, at about 1em, with flex: none so it never squashes. Arrow icons go after the label, never before.",
@@ -915,6 +929,24 @@
    "prefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.",
    "Count-ups keep the final value in the DOM and skip values like \"24/7\"."
   ],
+  "di-react-animation": [
+   "Animate scale on layout elements carefully: children distort. Use layout=\"position\" for text-heavy elements.",
+   "useScroll({ target, offset: ['start end', 'end start'] }) + useTransform for scroll-linked values; prefer CSS scroll timelines when the effect is purely visual.",
+   "Import from motion/react (current package). In server components, keep motion in a small client leaf.",
+   "Use gsap.matchMedia() for reduced motion and breakpoints."
+  ],
+  "di-react-motion-kit": [
+   "Tokens, not literals. Colours come from --color-accent, --color-text and friends, durations from --m-* motion tokens. A component never hard-codes a brand colour.",
+   "Text stays text. Split text into spans for animation but keep aria-label on the parent with the whole string and aria-hidden on the pieces, so screen readers read one sentence, not letters.",
+   "Compositor only. Animate transform, opacity, filter and clip-path. Never width, top or box-shadow per frame.",
+   "Particles / flow field: canvas, at most ~120 particles on mobile, devicePixelRatio capped at 2, paused off screen. For shaders use di-web-3d."
+  ],
+  "di-remotion-video": [
+   "Kinetic type: words rise 0.55 em out of a 14 px blur with 50-120 ms stagger. One gradient or accent word per line. Max six words per card, held at least 1.2 s.",
+   "Real UI, framed. Screenshots of real output in Browser and Phone frames, scrolling slowly, with annotation boxes (mono labels) that appear on beats.",
+   "Transitions: dive into the carrier (scale 5x with blur), whip (translateX 260 px + 10 px blur in 0.3 s), or slide-up cut with blur for beat montages. Pick two kinds and repeat them.",
+   "Fonts: ship TTFs in public/fonts and load them with @remotion/fonts loadFont inside delayRender, so frames never render with fallback fonts."
+  ],
   "di-scroll-motion": [
    "Never give two sections different easing families. Pick one enter curve and one exit curve per brand.",
    "Always finish a reveal by cover 30% at the latest. Content still fading in at the middle of the screen reads as broken.",
@@ -929,6 +961,12 @@
   ],
   "di-ux-principles": [
    "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."
+  ],
+  "di-vercel-grade-ui": [
+   "Every action gives feedback within 100 ms: pressed state, spinner inside the button (keep width), or optimistic result.",
+   "Buttons show their loading state in place, disabled while pending, and keep their label width (no jump).",
+   "Hover reveals, never hides. Anything only visible on hover must also be reachable by focus.",
+   "Links look like links in prose; nav and buttons don't need underlines."
   ],
   "di-web-3d": [
    "Use one 3D moment per page, in the hero or on a product reveal. Don't scatter 3D everywhere.",
