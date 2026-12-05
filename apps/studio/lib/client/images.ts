@@ -4,11 +4,13 @@
  * first, and a rate-limit reply (which comes with a placeholder picture) is never shown: only a real image is handed
  * back.
  *
- * Two lanes. DI's own photo route (/api/photo: Pexels, Pollinations with a key, Cloudflare, Together, FLUX on
- * Hugging Face, whichever the site has keys for) is fast and runs a few at a time. What it can't serve falls to the
- * keyless Pollinations URL, which allows about one picture per visitor every 45 seconds, so that lane runs one at a
- * time, in priority order.
+ * Two lanes. The fast lane runs a few at a time: first DI's own photo route (/api/photo: whichever free image sources
+ * the site has keys for, cached on the CDN), then free Hugging Face Spaces called from this browser on the visitor's
+ * own free GPU allowance. What neither can serve falls to the keyless Pollinations URL, which adds a watermark and
+ * allows about one picture per visitor every 45 seconds, so that lane runs one at a time, in priority order.
  */
+import { fromBrowserSpaces } from './spaces';
+
 type Job = { url: string; prio: number; resolve: (b: Blob | null) => void };
 const cache = new Map<string, Promise<Blob | null>>();
 const fast = new Map<string, Job>();
@@ -55,7 +57,8 @@ function pumpFast() {
     const job = next(fast);
     fast.delete(job.url);
     fastRunning++;
-    void fromOwnRoute(job.url).then((blob) => {
+    void fromOwnRoute(job.url).then(async (own) => {
+      const blob = own ?? (await fromBrowserSpaces(job.url).catch(() => null));
       fastRunning--;
       if (blob) job.resolve(blob);
       else {

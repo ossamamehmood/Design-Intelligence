@@ -75,17 +75,24 @@ Visitors' own keys (Anthropic, OpenAI, Gemini, Groq and more) always go first wh
 | `DI_FREE_DISABLE` | | Comma-separated provider ids to leave out |
 | `DI_CRITIQUE_DAILY_LIMIT` | | Visual critiques per visitor per day (default 80) |
 
-**Photos without a watermark.** Pictures in designs come from the first free image source the site has a key for, best first. Without any of these, photos fall back to keyless Pollinations, which adds its watermark.
+**Photos without a watermark, free.** Pictures in designs are painted by free image Spaces on Hugging Face (Z-Image Turbo, FLUX.1 Schnell, Stable Diffusion 3.5 Turbo, SDXL Lightning, Qwen Image), the same Gradio apps that also serve as MCP servers. DI reads each Space's published API and fills its inputs in by name, so a new Space is just its name. They are tried three ways, and only if all three miss does a photo fall back to keyless Pollinations with its watermark:
+
+1. On the server with `HF_TOKEN` (the token's free GPU minutes), cached on the CDN for a year.
+2. On the server with no key (the server's anonymous allowance).
+3. From the visitor's own browser, on the visitor's own free allowance. No key, nothing through DI's server, and capacity that grows with every visitor.
+
+A caller that runs out of free GPU time rests for a while, so DI stops asking and moves on at once. `DI_IMAGE_SPACES` adds Spaces (`owner/name` or `owner/name:endpoint`, comma-separated), ahead of the built-in ones.
+
+Optional free keys add more sources ahead of the Spaces:
 
 | Variable | Free key from | What it gives |
 |---|---|---|
 | `PEXELS_API_KEY` | pexels.com/api | Real stock photos, searched by subject (200 an hour). Pexels asks apps that use its API to link back to Pexels |
-| `POLLINATIONS_API_KEY` | enter.pollinations.ai | Z-Image Turbo, FLUX.2 Klein and FLUX.1 Schnell, no watermark; cheap enough that the free daily allowance covers many pictures. `POLLINATIONS_IMAGE_MODELS` changes the order |
+| `POLLINATIONS_API_KEY` | enter.pollinations.ai | Z-Image Turbo, FLUX.2 Klein and FLUX.1 Schnell, no watermark. `POLLINATIONS_IMAGE_MODELS` changes the order |
 | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com (token with Workers AI) | FLUX.1 Schnell in the free daily Workers AI allowance |
 | `TOGETHER_API_KEY` | api.together.ai | The free FLUX.1 Schnell endpoint (`TOGETHER_IMAGE_MODEL` if Together renames it) |
-| `HF_TOKEN` | huggingface.co/settings/tokens | FLUX.1 Schnell on Hugging Face's free GPUs, a few minutes a day. The same token also adds Hugging Face text and vision models, which spend its small monthly credits |
 
-A source that runs out of quota rests for a while and the next one takes over, and several comma-separated keys for one source take turns.
+`HF_TOKEN` also adds Hugging Face text and vision models, which spend its small monthly credits.
 
 **Which model does which job.** `/api/free?roles=1` shows the models on each job right now, best first: design (per format), refine, vision (the critic and reference images) and photo, plus every free tier the site hasn't switched on yet with where to get its key. Keys never appear in it. Adding a model is one entry; see [Adding models](#adding-models).
 
@@ -97,6 +104,7 @@ Everything is a registry, so a new free model or provider is one entry, and DI r
 
 - **A text provider** (OpenAI-compatible, Anthropic or Gemini wire): one entry in `lib/providers.ts` with its `baseUrl`, `defaults`, `maxOut` and the `env` variables for its key. Set `keyless: true` and a `freeOnly` filter if it answers without a key. Its free models are then discovered live from its catalogue, measured by the daily workflow and ranked per format.
 - **A vision model**: one line in `VISION` in `lib/vision.ts`. Free models in keyless catalogues that accept images join on their own.
+- **A free image Space**: its name in `SPACES` in `lib/images/gradio.ts` (or `DI_IMAGE_SPACES`). DI reads the Space's API and fills the prompt, seed and size in by name.
 - **An image source**: a file in `lib/images/sources/` that exports an `ImageSource` (`id`, the `env` it needs, `free`, `keyUrl`, and `run()`, which returns the picture or throws `Busy` when out of quota), plus one line in `SOURCES` in `lib/images/index.ts`. Paid services such as Higgsfield fit the same shape if you ever want one; DI only ships free ones.
 
 ## Tests

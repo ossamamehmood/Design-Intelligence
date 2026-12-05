@@ -14,6 +14,7 @@ import { expectedChars, houseCandidates, houseKeys, type Task } from './freePool
 import { PROVIDERS } from './providers';
 import { visionCandidates } from './vision';
 import { availableSources, SOURCES } from './images';
+import { spaces } from './images/sources/hfSpaces';
 
 const task = (kind: string, mode: 'generate' | 'refine' = 'generate'): Task => ({ kind, mode, promptChars: 9000, expectChars: expectedChars(kind, mode, mode === 'refine' ? 20000 : 0), budgetMs: 285_000 });
 const top = async (t: Task, n = 6) => (await houseCandidates(() => 0, t)).slice(0, n).map((c) => `${c.provider.id}:${c.model}`);
@@ -26,7 +27,13 @@ export async function roleMap() {
     design: { social, landing },
     refine,
     vision: vision.map((v) => `${v.provider}:${v.model}`),
-    photo: [...photo.map((p) => ({ id: p.id, name: p.name, keys: p.keys, coolingFor: p.coolingFor })), { id: 'pollinations-open', name: 'Pollinations without a key (watermarked, last resort)', keys: 0, coolingFor: 0 }],
+    photo: [
+      ...photo.map((p) => ({ id: p.id, name: p.name, keys: p.keys, coolingFor: p.coolingFor })),
+      { id: 'browser-spaces', name: "The same Spaces from the visitor's browser, on their own free GPU allowance", keys: 0, coolingFor: 0 },
+      { id: 'pollinations-open', name: 'Pollinations without a key (watermarked, last resort)', keys: 0, coolingFor: 0 },
+    ],
+    // Free Hugging Face Spaces that paint photos, best first (add more with DI_IMAGE_SPACES).
+    spaces: spaces().map((s) => s.id),
     // Free tiers this site hasn't switched on yet: add the variable in Vercel and they join on the next deploy.
     unlock: [
       ...SOURCES.filter((s) => !photo.some((p) => p.id === s.id)).map((s) => ({ role: 'photo', name: s.name, env: s.env.map((e) => e.split('|')[0]), free: s.free, keyUrl: s.keyUrl })),
