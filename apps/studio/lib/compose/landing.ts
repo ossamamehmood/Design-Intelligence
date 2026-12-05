@@ -31,7 +31,7 @@ section{padding-block:var(--section-y)}
 .h3{font-size:var(--text-xl);line-height:var(--leading-xl);letter-spacing:var(--tracking-xl)}
 .lead{font-size:var(--text-lg);line-height:var(--leading-lg);color:var(--color-text-secondary);max-width:var(--measure)}
 .muted{color:var(--color-text-secondary)}
-.hl{font-style:${p.italic ? 'italic' : 'normal'};color:var(--color-accent-text)${p.card === 'hard' || p.eyebrow === 'tag' ? ';background:var(--color-accent);color:var(--color-on-accent);padding:0 .12em;font-style:normal' : ''}}
+.hl{font-style:${p.italic ? 'italic' : 'normal'};color:var(--color-accent-text)${p.card === 'hard' || p.eyebrow === 'tag' ? ';background:linear-gradient(var(--color-accent),var(--color-accent)) 0 55%/100% 84% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--color-on-accent);padding:0 .12em;font-style:normal' : ''}}
 .num{font-variant-numeric:tabular-nums}
 /* eyebrow */
 .eb{display:inline-flex;align-items:center;gap:.6em;font-size:var(--text-xs);line-height:1.2;margin-bottom:var(--space-5);${

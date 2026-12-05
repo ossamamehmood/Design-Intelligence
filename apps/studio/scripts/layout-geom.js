@@ -41,8 +41,11 @@ window.__geom = function () {
     }
     // 6. in-flow siblings that overlap
     if (el.children.length >= 2 && cs.display !== 'inline') {
+      // Words and inline highlights inside a line of text always overlap a little under tight leading; skip them.
+      const inl = (k) => /^inline/.test(getComputedStyle(k).display) && !/btn|chip|tag|eb/.test(typeof k.className === 'string' ? k.className : '');
       const kids = [...el.children].filter(vis).filter((k) => ['static', 'relative'].includes(getComputedStyle(k).position) && !+getComputedStyle(k).marginTop.startsWith('-'));
       for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
+        if (inl(kids[i]) && inl(kids[j])) continue;
         const a = kids[i].getBoundingClientRect(), b = kids[j].getBoundingClientRect();
         const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
         if (ox > 6 && oy > 6) out.push(['overlap', name(kids[i]) + ' x ' + name(kids[j])]);
