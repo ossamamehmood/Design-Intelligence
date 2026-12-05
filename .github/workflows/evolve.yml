@@ -42,6 +42,9 @@ jobs:
             mkdir -p learning/events
             printf '# DI learning data\n\nWritten automatically by the DI evolve workflow and DI Studio. Anonymous events live in `events/`; the trained model in `data/public/`.\n' > learning/README.md
           fi
+          # Learning commits are data, not site changes: keep Vercel from building this branch.
+          mkdir -p learning/apps/studio
+          printf '{ "git": { "deploymentEnabled": false } }\n' > learning/apps/studio/vercel.json
 
       - name: Harvest feedback issues
         env:

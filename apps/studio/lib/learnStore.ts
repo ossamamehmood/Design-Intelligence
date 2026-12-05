@@ -12,9 +12,31 @@ const API = (process.env.DI_LEARN_API ?? 'https://api.github.com').replace(/\/$/
 
 export const learningEnabled = () => Boolean(process.env.DI_LEARN_GITHUB_TOKEN) && process.env.DI_LEARNING !== 'off';
 
+const gh = (token: string) => ({ authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'di-studio', 'x-github-api-version': '2022-11-28' });
+
+/**
+ * Every stored batch is a commit, and Vercel builds every commit it sees. A one-line vercel.json on the learning
+ * branch turns that off, so learning never uses up the site's daily deploy allowance. Checked once per server.
+ */
+const NO_DEPLOY = 'apps/studio/vercel.json';
+let noDeploy: Promise<void> | null = null;
+export function ensureNoDeploy(token: string): Promise<void> {
+  noDeploy ??= (async () => {
+    const url = `${API}/repos/${REPO}/contents/${NO_DEPLOY}`;
+    const has = await fetch(`${url}?ref=${encodeURIComponent(BRANCH)}`, { headers: gh(token), signal: AbortSignal.timeout(5000) });
+    if (has.status !== 404) return;
+    const content = Buffer.from('{ "git": { "deploymentEnabled": false } }\n').toString('base64');
+    await fetch(url, { method: 'PUT', headers: gh(token), body: JSON.stringify({ message: 'Keep Vercel from building the learning branch', content, branch: BRANCH }), signal: AbortSignal.timeout(8000) });
+  })().catch(() => {
+    noDeploy = null; // try again with the next batch
+  });
+  return noDeploy;
+}
+
 export async function storeEvents(events: FeedbackEvent[]): Promise<boolean> {
   const token = process.env.DI_LEARN_GITHUB_TOKEN;
   if (!token || !events.length || process.env.DI_LEARNING === 'off') return false;
+  await ensureNoDeploy(token);
   const now = new Date();
   const day = now.toISOString().slice(0, 10).replace(/-/g, '/');
   const file = `events/${day}/${now.getTime()}-${crypto.randomBytes(4).toString('hex')}.jsonl`;
@@ -22,7 +44,7 @@ export async function storeEvents(events: FeedbackEvent[]): Promise<boolean> {
   try {
     const res = await fetch(`${API}/repos/${REPO}/contents/${file}`, {
       method: 'PUT',
-      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'di-studio', 'x-github-api-version': '2022-11-28' },
+      headers: gh(token),
       body: JSON.stringify({ message: `learn: ${events.length} event${events.length > 1 ? 's' : ''}`, content, branch: BRANCH }),
       signal: AbortSignal.timeout(8000),
     });
