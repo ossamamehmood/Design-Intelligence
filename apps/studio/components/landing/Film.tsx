@@ -29,9 +29,9 @@ export default function Film() {
           <track kind="captions" src="/film/launch-film.vtt" srcLang="en" label="English" default />
         </video>
         {!playing && (
-          <button type="button" className="film-play" onClick={play} aria-label="Play the Design Intelligence launch film, 42 seconds">
+          <button type="button" className="film-play" onClick={play} aria-label="Play the Design Intelligence launch film, 47 seconds">
             <span className="film-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-            <span className="film-meta"><b>Watch the film</b><span className="mono">0:42 · sound on</span></span>
+            <span className="film-meta"><b>Watch the film</b><span className="mono">0:47 · sound on</span></span>
           </button>
         )}
       </div>

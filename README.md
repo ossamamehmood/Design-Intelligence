@@ -14,7 +14,7 @@
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-642%20indexed-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-58%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
@@ -33,8 +33,8 @@
 </p>
 
 <p align="center">
-  <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch the full 42 seconds with sound." width="100%" /></a>
-  <br /><sub>42 seconds, voiced and scored. Made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a> or grab the <a href="apps/studio/public/film/launch-film.mp4">MP4</a>.</sub>
+  <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch the full 47 seconds with sound." width="100%" /></a>
+  <br /><sub>47 seconds, voiced and scored. Made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a> or grab the <a href="apps/studio/public/film/launch-film.mp4">MP4</a>.</sub>
 </p>
 
 ---
@@ -103,7 +103,7 @@ The film at the top was built the way the [`di-launch-film`](skills/di-launch-fi
 
 1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
 2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
-3. **Picture in React.** Eight scenes in [`video/src`](video/src) use the real brand, real DI output and real screenshots. `npm run render` writes a 1080p H.264 file.
+3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas: a cursor opens into the DI mark, a real brief is typed, the direction, grid and wireframe appear, the real Kiln page renders and is checked at 1440, 820 and 390 px, then the theme flips to light for everything else DI makes. Every frame uses the brand v2 tokens, and `npm run render` writes a 1080p H.264 file.
 
 Any AI can do the same through DI's skill tools:
 
@@ -478,7 +478,7 @@ tests/             node:test suites (browser tests skip without Chromium)
 
 ```bash
 npm run lint        # tsc --noEmit
-npm test            # 47 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
+npm test            # 58 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
 npm run build       # dist/
 npm run interop     # regenerate integrations/ after changing tools
 ```

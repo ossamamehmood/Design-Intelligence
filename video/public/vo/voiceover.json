@@ -5,38 +5,38 @@
   "lines": [
     {
       "id": "hook",
-      "text": "Every brief deserves a designer.",
-      "seconds": 1.813
+      "text": "Every design starts with a blinking cursor.",
+      "seconds": 2.368
     },
     {
       "id": "tension",
-      "text": "Most AI tools just start typing. Same template. Same gradient. Same page as everyone else.",
-      "seconds": 6.571
+      "text": "Most AI tools fill it with the same page. Same template. Same gradient. Same guess.",
+      "seconds": 5.696
     },
     {
-      "id": "reveal1",
-      "text": "Design Intelligence starts thinking.",
-      "seconds": 1.856
+      "id": "turn",
+      "text": "Design Intelligence decides first.",
+      "seconds": 2.027
     },
     {
-      "id": "reveal2",
-      "text": "It reads your brief, picks a direction, and solves the colour, the type, and the layout.",
-      "seconds": 4.288
+      "id": "think",
+      "text": "It reads your brief, commits to a direction, and solves the colour, the type, and the grid.",
+      "seconds": 4.565
     },
     {
-      "id": "reveal3",
-      "text": "Then it checks every page in a real browser, and fixes what breaks before you ever see it.",
-      "seconds": 4.907
+      "id": "build",
+      "text": "Then it builds the page, checks it in a real browser at every width, and fixes what breaks.",
+      "seconds": 5.163
     },
     {
-      "id": "proof1",
-      "text": "Websites. Brands. Decks. Posts. Even video.",
-      "seconds": 3.008
+      "id": "range",
+      "text": "Websites, brands, decks and posts. On free models, with no keys.",
+      "seconds": 4.117
     },
     {
-      "id": "proof2",
-      "text": "Free models, no keys. And it works inside Claude, ChatGPT, Cursor, or any AI you already use.",
-      "seconds": 6.912
+      "id": "anyai",
+      "text": "Right inside Claude, ChatGPT, Cursor, or the AI you already use.",
+      "seconds": 4.864
     },
     {
       "id": "sign",

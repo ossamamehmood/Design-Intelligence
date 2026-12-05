@@ -174,51 +174,77 @@ PROG = [  # (pad notes, bass root, arp tones) one per bar
     ([53, 57, 60, 64, 67], 41, [60, 65, 69, 72]),   # Fmaj9
     ([48, 55, 60, 62, 67], 36, [62, 67, 72, 74]),   # Csus2
 ]
+C = TL['cues']
+FLIP_DARK = C['flipDark']
 bars = int(np.ceil(DUR / BAR))
 for b in range(bars):
     t0 = b * BAR
     notes, root, arp = PROG[b % 4]
-    if t0 < 10:  # intro and tension: dark, filtered, closing in
-        pad(notes, t0, BAR, 380 + 90 * b, gain=0.17, attack=1.0 if b == 0 else 0.5)
-        for k in range(4):  # a mechanical clock: the same note, every beat
-            pluck(81, t0 + k * BEAT, gain=0.028 + 0.004 * b, pan=-0.3, decay=14)
+    if t0 < 10:  # hook and tension: dark, filtered, closing in, a clock ticking under it
+        pad(notes, t0, BAR, 360 + 80 * b, gain=0.17, attack=1.0 if b == 0 else 0.5)
+        for k in range(4):
+            pluck(81, t0 + k * BEAT, gain=0.026 + 0.004 * b, pan=-0.3, decay=14)
         if b >= 2:
             bass(root, t0, BAR * 0.95, gain=0.16)
-    elif t0 < 34:  # DI thinks: groove opens up
-        full = t0 >= 22
-        pad(notes, t0, BAR, 1800 if full else 1150, gain=0.15)
+    elif t0 < 38:  # DI at work: the groove opens at 10, fills out at 20, brightens in the light section at 28
+        full = t0 >= 20
+        bright = t0 >= 28
+        pad(notes, t0, BAR, 2500 if bright else 1800 if full else 1100, gain=0.15)
         for k in range(4):
-            kick(t0 + k * BEAT, 0.5 if full else 0.42)
-            hat(t0 + k * BEAT + BEAT / 2, 0.05 if full else 0.035)
-            if full and k in (1, 3): clap(t0 + k * BEAT)
+            kick(t0 + k * BEAT, 0.5 if full else 0.4)
+            hat(t0 + k * BEAT + BEAT / 2, 0.05 if full else 0.033)
+            if full and k in (1, 3): clap(t0 + k * BEAT, 0.12 if bright else 0.1)
             for e in range(2):  # eighth-note bass, root and octave
                 bass(root + (12 if (k * 2 + e) % 4 == 3 else 0), t0 + k * BEAT + e * BEAT / 2, BEAT / 2 * 0.9, 0.24)
-        for s in range(16 if full else 8):  # arp, ping-pong
+        for i in range(16 if full else 8):  # arp, ping-pong
             step = BEAT / 4 if full else BEAT / 2
-            pluck(arp[s % 4] + (12 if full and s % 8 >= 6 else 0), t0 + s * step, gain=0.05 if full else 0.045, pan=-0.45 if s % 2 else 0.45)
-    else:  # sign-off: resolve, open, let it ring
-        if t0 < 36:
-            pad([46, 50, 53, 57, 60, 65], t0, BAR * 1.0, 2600, gain=0.17, attack=0.05)
-        else:
-            pad([53, 57, 60, 64, 67, 72], 36, 6.0, 2200, gain=0.17, attack=0.3, release=3.0)
-            bass(41, 36, 5.0, gain=0.2)
-            break
+            pluck(arp[i % 4] + (12 if bright and i % 8 >= 6 else 0), t0 + i * step, gain=0.05 if full else 0.042, pan=-0.45 if i % 2 else 0.45)
+    elif t0 < FLIP_DARK:  # one bar of air before the sign-off
+        pad(notes, t0, FLIP_DARK - t0, 3000, gain=0.13, attack=0.05, release=0.3)
+        for i in range(6):
+            pluck(arp[i % 4] + 12, t0 + i * BEAT / 2, gain=0.04, pan=-0.4 if i % 2 else 0.4, decay=8)
+    else:
+        break
+# The resolve: F major 9 opening out, held to the end.
+pad([53, 57, 60, 64, 67, 72], FLIP_DARK, DUR - FLIP_DARK - 1.5, 2400, gain=0.18, attack=0.25, release=3.0)
+bass(41, FLIP_DARK, 5.5, gain=0.2)
+for i, m in enumerate([72, 76, 79, 84]):
+    pluck(m, C['tagline'] + i * BEAT / 2, gain=0.045, pan=-0.3 + 0.2 * i, decay=3)
 
-# Sound design on the act changes.
-riser(7.2, 2.8, 0.13); impact(10.0, 0.55); whoosh(10.0, 0.6, 0.12)
-for a in TL['acts'][3:7]:
-    whoosh(a['from'], 0.42, 0.1, pan=rng.uniform(-0.4, 0.4))
-riser(20.4, 2.1, 0.08); riser(31.5, 2.5, 0.12)
-impact(34.0, 0.7); bell([74, 77, 81, 84], 34.0, 0.09, 0.9)
-for i, at in enumerate(np.arange(13.4, 16.8, 0.5)):  # direction chips land
-    tick(at, 0.07, pan=-0.3 + 0.1 * i, f=2000 + 120 * i)
-for i, at in enumerate(np.arange(19.0, 22.2, 0.5)):  # audit checks pass
-    tick(at, 0.06, pan=0.3, f=3100)
-for i, at in enumerate(np.arange(22.5, 26.3, 0.5)):  # range cuts on the beat
-    tick(at, 0.05, f=1600)
-# Cursor typing the brief.
-for at in np.arange(12.8, 14.6, 0.075):
-    tick(at + rng.uniform(-0.015, 0.015), 0.035, pan=-0.15, f=rng.uniform(3500, 4500))
+# Sound design, keyed to the picture.
+for i in range(15):  # the identical pages pop in
+    order = ((i // 5) * 7 + (i % 5) * 3) % 15
+    tick(C['slopGrid'] + order * 0.1, 0.05, pan=-0.6 + 0.08 * order, f=900 + 30 * order)
+for at in (7.05, 7.95, 8.95):  # same template, same gradient, same guess
+    tick(at, 0.1, f=520)
+riser(7.4, 2.6, 0.13); whoosh(C['collapse'] + 0.4, 0.5, 0.1)
+impact(C['mark'], 0.55); bell([74, 77, 81, 86], C['mark'], 0.08, 0.9)
+whoosh(13.9, 0.5, 0.08)
+for at in np.arange(C['typeStart'], C['typeEnd'], 0.055):  # typing the brief
+    tick(at + rng.uniform(-0.012, 0.012), 0.03, pan=-0.15, f=rng.uniform(3500, 4500))
+for i, at in enumerate(C['rows'] + [C['grid']]):  # each decision lands
+    tick(at, 0.07, pan=0.35, f=2000 + 200 * i)
+for i in range(13):  # wireframe boxes
+    tick(C['wireStart'] + i * C['wireStep'], 0.04, pan=-0.3 + 0.05 * i, f=2600 + 40 * i)
+whoosh(C['render'] + 0.3, 0.7, 0.12); riser(C['scan'], 1.2, 0.05)
+for at in C['widths']:
+    whoosh(at + 0.25, 0.5, 0.09, pan=rng.uniform(-0.3, 0.3))
+for at in C['checks']:
+    tick(at, 0.07, pan=0.3, f=3100)
+riser(26.4, 1.6, 0.08)
+whoosh(C['flipLight'] + 0.3, 0.8, 0.16); impact(C['flipLight'], 0.25)
+for i in range(5):
+    tick(C['boards'] + i * 0.12, 0.035, f=1700 + 90 * i)
+for a0, a1 in ((34.0, 34.9), (35.4, 36.4)):  # the terminal
+    for at in np.arange(a0, a1, 0.045):
+        tick(at + rng.uniform(-0.01, 0.01), 0.025, pan=0.1, f=rng.uniform(3800, 4600))
+for at in (35.05, 36.6, 37.0, 37.5):
+    tick(at, 0.05, pan=0.2, f=2900)
+for i in range(10):  # the clients arrive
+    tick(C['clients'] + i * 0.09, 0.04, pan=-0.5 + 0.1 * i, f=1500 + 70 * i)
+riser(37.6, FLIP_DARK - 37.6, 0.12)
+impact(FLIP_DARK, 0.6); whoosh(FLIP_DARK + 0.3, 0.8, 0.14)
+bell([77, 81, 84, 88], C['lockup'] + 0.1, 0.08, 0.7)
 
 music = reverb(music, 1.8, 0.22)
 sfx = reverb(sfx, 2.4, 0.28)

@@ -1,35 +1,45 @@
 import React from 'react';
 import { continueRender, delayRender, Easing, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont } from '@remotion/fonts';
+import TL from '../timeline.json';
 
-// ------------------------------------------------------------------------------------------------- brand
-export const C = {
-  ink: '#07080F', ink2: '#0E1119', ink3: '#1A1F2C', line: '#262C3C',
-  paper: '#F5F7FB', mist: '#A7B0C2', slate: '#6E7891',
-  aqua: '#02FEDC', indigo: '#5A5CFF', magenta: '#F502FD',
+// ------------------------------------------------------------------------------------------------- brand v2
+export type Theme = {
+  canvas: string; surface: string; well: string; raised: string; text: string; muted: string; faint: string;
+  line: string; lineStrong: string; dot: string; accent: string; accentSoft: string; verified: string; measure: string; shadow: string;
 };
-export const GRAD = `linear-gradient(100deg, ${C.aqua} 0%, ${C.indigo} 50%, ${C.magenta} 100%)`;
-export const F = { display: 'Funnel Display', body: 'Geist', mono: 'Geist Mono', serif: 'Fraunces' };
+export const DARK: Theme = {
+  canvas: '#07080F', surface: '#0D0F17', well: '#151925', raised: '#222838', text: '#F2F4F8', muted: '#A3ABBD', faint: '#737B90',
+  line: 'rgba(160,170,195,.12)', lineStrong: 'rgba(160,170,195,.24)', dot: 'rgba(160,170,195,.17)',
+  accent: '#7577FF', accentSoft: 'rgba(117,119,255,.16)', verified: '#2BF5D8', measure: '#F24DF7', shadow: '0 50px 120px -40px rgba(0,0,0,.9)',
+};
+export const LIGHT: Theme = {
+  canvas: '#F7F8FA', surface: '#FFFFFF', well: '#EEF0F4', raised: '#DFE3EA', text: '#0B0D14', muted: '#4A5266', faint: '#6A7287',
+  line: 'rgba(11,13,20,.09)', lineStrong: 'rgba(11,13,20,.17)', dot: 'rgba(11,13,20,.14)',
+  accent: '#4446E8', accentSoft: 'rgba(68,70,232,.1)', verified: '#00806D', measure: '#B000B8', shadow: '0 50px 110px -46px rgba(20,24,40,.45)',
+};
+export const BRAND = { aqua: '#02FEDC', indigo: '#5A5CFF', magenta: '#F502FD', tile: '#0B0D14', paper: '#F2F4F8' };
+export const F = { sans: 'Host Grotesk', mono: 'Geist Mono' };
+export const CUE = TL.cues;
 
-const fonts: [string, string, string, string?][] = [
-  ['Funnel Display', 'FunnelDisplay-500.ttf', '500'], ['Funnel Display', 'FunnelDisplay-600.ttf', '600'], ['Funnel Display', 'FunnelDisplay-700.ttf', '700'],
-  ['Geist', 'Geist-400.ttf', '400'], ['Geist', 'Geist-500.ttf', '500'], ['Geist', 'Geist-600.ttf', '600'],
+const fonts: [string, string, string][] = [
+  ['Host Grotesk', 'HostGrotesk-400.ttf', '400'], ['Host Grotesk', 'HostGrotesk-500.ttf', '500'], ['Host Grotesk', 'HostGrotesk-600.ttf', '600'],
   ['Geist Mono', 'GeistMono-400.ttf', '400'], ['Geist Mono', 'GeistMono-500.ttf', '500'],
-  ['Fraunces', 'Fraunces-600.ttf', '600'], ['Fraunces', 'Fraunces-600i.ttf', '600', 'italic'],
 ];
 const wait = delayRender('fonts');
-Promise.all(fonts.map(([family, file, weight, style]) => loadFont({ family, url: staticFile(`fonts/${file}`), weight, style: style ?? 'normal' })))
+Promise.all(fonts.map(([family, file, weight]) => loadFont({ family, url: staticFile(`fonts/${file}`), weight })))
   .then(() => continueRender(wait)).catch((e) => { console.error(e); continueRender(wait); });
 
 // ------------------------------------------------------------------------------------------------- timing
 export const FPS = 30;
 export const s = (sec: number) => Math.round(sec * FPS);
+export const T = (frame: number) => frame / FPS;
 export const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 export const IN = Easing.bezier(0.7, 0, 0.84, 0);
 export const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-/** 0..1 over [from, from+dur] seconds (absolute film time = frame). */
+/** 0..1 over [from, from + dur] seconds of film time. */
 export function prog(frame: number, from: number, dur: number, ease = OUT) {
   return interpolate(frame, [s(from), s(from + dur)], [0, 1], { ...clamp, easing: ease });
 }
@@ -37,12 +47,23 @@ export function useSpring(at: number, cfg: { damping?: number; stiffness?: numbe
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   return spring({ frame: frame - s(at), fps, config: { damping: 18, stiffness: 140, mass: 1, ...cfg } });
 }
+/** The cursor blinks on the beat: on for the first half of every beat (120 BPM). */
+export const blink = (frame: number, start = 0) => (frame < s(start) ? 1 : Math.floor((T(frame) - start) / 0.5) % 2 === 0 ? 1 : 0.08);
 
-// -------------------------------------------------------------------------------------------- text reveal
-/** Words rise out of a blur, one after another. `at` in seconds of film time. */
-export const Words: React.FC<{
-  text: string; at: number; stagger?: number; style?: React.CSSProperties; grad?: string[]; dur?: number; out?: number; outDur?: number;
-}> = ({ text, at, stagger = 0.07, style, grad = [], dur = 0.7, out, outDur = 0.35 }) => {
+export const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+export const contrast = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+
+// ------------------------------------------------------------------------------------------------- text
+/** Words rise out of a light blur, one after another. */
+export const Words: React.FC<{ text: string; at: number; stagger?: number; style?: React.CSSProperties; dim?: string[]; dimColor?: string; dur?: number; out?: number; outDur?: number }> = ({
+  text, at, stagger = 0.06, style, dim = [], dimColor, dur = 0.65, out, outDur = 0.35,
+}) => {
   const frame = useCurrentFrame();
   const words = text.split(' ');
   const o = out == null ? 0 : prog(frame, out, outDur, IN);
@@ -50,15 +71,11 @@ export const Words: React.FC<{
     <span style={{ display: 'inline-block', ...style }}>
       {words.map((w, i) => {
         const p = prog(frame, at + i * stagger, dur);
-        const g = grad.includes(w.replace(/[.,]/g, ''));
         return (
-          <span key={i} style={{ display: 'inline-block', whiteSpace: 'pre', overflow: 'visible' }}>
+          <span key={i} style={{ display: 'inline-block', whiteSpace: 'pre' }}>
             <span style={{
-              display: 'inline-block',
-              transform: `translateY(${(1 - p) * 0.55 + o * -0.3}em)`,
-              opacity: p * (1 - o),
-              filter: `blur(${(1 - p) * 14 + o * 10}px)`,
-              ...(g ? gradText(frame) : {}),
+              display: 'inline-block', transform: `translateY(${(1 - p) * 0.4 - o * 0.25}em)`, opacity: p * (1 - o),
+              filter: `blur(${(1 - p) * 10 + o * 8}px)`, color: dim.includes(w.replace(/[.,]/g, '')) ? dimColor : undefined,
             }}>{w}</span>{i < words.length - 1 ? ' ' : ''}
           </span>
         );
@@ -67,79 +84,107 @@ export const Words: React.FC<{
   );
 };
 
-export function gradText(frame: number): React.CSSProperties {
-  return {
-    backgroundImage: `linear-gradient(100deg, ${C.aqua}, ${C.indigo} 35%, ${C.magenta} 65%, ${C.aqua})`,
-    backgroundSize: '300% 100%', backgroundPosition: `${(frame * 0.6) % 300}% 0`,
-    WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-  };
-}
+/** Typed text with a caret. `n` characters shown. */
+export const Typed: React.FC<{ text: string; from: number; to: number; caret?: string; style?: React.CSSProperties }> = ({ text, from, to, caret, style }) => {
+  const frame = useCurrentFrame();
+  const n = Math.round(interpolate(frame, [s(from), s(to)], [0, text.length], clamp));
+  return (
+    <span style={style}>
+      {text.slice(0, n)}
+      {caret && <span style={{ display: 'inline-block', width: '0.08em', height: '1em', marginLeft: '0.06em', verticalAlign: '-0.12em', background: caret, opacity: blink(frame, to) }} />}
+    </span>
+  );
+};
 
-// ------------------------------------------------------------------------------------------------- lens
-/** The DI mark: a ring that sees, a pupil that thinks. Drawn on a 128 grid. */
-export const Lens: React.FC<{ size: number; ring?: number; pupil?: number; tile?: number; glow?: number; spin?: number; ringWidth?: number; style?: React.CSSProperties }> = ({
-  size, ring = 1, pupil = 1, tile = 0, glow = 0.6, spin = 0, ringWidth = 6, style,
-}) => {
+// ------------------------------------------------------------------------------------------------- the mark
+/**
+ * The DI mark on a 128 grid: a square (design), a cursor-wide gap, a half circle (intelligence).
+ * `open` 0..1 grows both shapes out of the cursor that sits in the gap; `cursor` is that cursor's opacity.
+ */
+export const Mark: React.FC<{ size: number; open?: number; cursor?: number; square?: string; style?: React.CSSProperties }> = ({ size, open = 1, cursor = 0, square = BRAND.paper, style }) => {
   const id = React.useId().replace(/:/g, '');
-  const circ = 2 * Math.PI * 28;
-  const tileLen = 4 * 112 - 8 * 30 + 2 * Math.PI * 30;
+  const w = 52 * open; const a = 30 * open;
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" style={{ overflow: 'visible', ...style }}>
       <defs>
-        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1" gradientTransform={`rotate(${spin} .5 .5)`}>
-          <stop offset="0" stopColor={C.aqua} /><stop offset=".5" stopColor={C.indigo} /><stop offset="1" stopColor={C.magenta} />
-        </linearGradient>
-        <filter id={`b${id}`} x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9" /></filter>
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={BRAND.aqua} /><stop offset=".5" stopColor={BRAND.indigo} /><stop offset="1" stopColor={BRAND.magenta} /></linearGradient>
+        <linearGradient id={`c${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BRAND.aqua} /><stop offset=".55" stopColor={BRAND.indigo} /><stop offset="1" stopColor={BRAND.magenta} /></linearGradient>
+        <clipPath id={`k${id}`}><rect x="79" y="30" width={a} height="68" /></clipPath>
       </defs>
-      {tile > 0 && (
-        <rect x="8" y="8" width="112" height="112" rx="30" fill={C.ink} fillOpacity={Math.min(1, tile * 1.4)} stroke={`url(#g${id})`} strokeWidth="4"
-          pathLength={tileLen} strokeDasharray={tileLen} strokeDashoffset={tileLen * (1 - tile)} />
-      )}
-      {glow > 0 && <circle cx="64" cy="64" r="28" fill="none" stroke={`url(#g${id})`} strokeWidth={ringWidth * 2.4} opacity={glow * ring} filter={`url(#b${id})`} />}
-      <circle cx="64" cy="64" r="28" fill="none" stroke={`url(#g${id})`} strokeWidth={ringWidth} strokeLinecap="round"
-        strokeDasharray={circ} strokeDashoffset={circ * (1 - ring)} transform={`rotate(${-90 + spin * 0.5} 64 64)`} />
-      <circle cx="64" cy="64" r={9 * pupil} fill={C.paper} />
+      <rect x={71 - w} y="34" width={w} height="60" fill={square} />
+      <path d="M79 34a30 30 0 0 1 0 60z" fill={`url(#g${id})`} clipPath={`url(#k${id})`} />
+      {cursor > 0 && <rect x="72.5" y="34" width="5" height="60" rx="1.5" fill={`url(#c${id})`} opacity={cursor} />}
     </svg>
   );
 };
 
-// --------------------------------------------------------------------------------------------- contours
-function noise(a: number, i: number, t: number) {
-  return Math.sin(a * 2 + i * 0.7 + t * 0.9) * 0.55 + Math.sin(a * 3 - i * 0.43 + t * 0.6) * 0.3 + Math.sin(a * 5 + i * 1.3 - t * 1.1) * 0.15;
-}
-/** Topographic rings around (cx, cy): the banner motif, alive. */
-export const Contours: React.FC<{ cx?: number; cy?: number; count?: number; base?: number; gap?: number; opacity?: number; draw?: number; squeeze?: number; t?: number; hot?: number }> = ({
-  cx = 960, cy = 540, count = 26, base = 70, gap = 46, opacity = 0.5, draw = 1, squeeze = 1, t, hot = -1,
-}) => {
-  const frame = useCurrentFrame();
-  const time = t ?? frame / 30;
-  const paths = [];
-  for (let i = 0; i < count; i++) {
-    const r = (base + i * gap) * squeeze;
-    const amp = 10 + i * 3.2;
-    let d = '';
-    for (let k = 0; k <= 120; k++) {
-      const a = (k / 120) * Math.PI * 2;
-      const rr = r + amp * noise(a, i, time * 0.35);
-      d += `${k ? 'L' : 'M'}${(cx + Math.cos(a) * rr * 1.18).toFixed(1)} ${(cy + Math.sin(a) * rr * 0.86).toFixed(1)}`;
-    }
-    const local = Math.max(0, Math.min(1, draw * 1.6 - (i / count) * 0.6));
-    const isHot = Math.abs(i - hot) < 0.5;
-    paths.push(
-      <path key={i} d={d + 'Z'} fill="none" stroke={isHot ? 'url(#cgrad)' : C.mist} strokeWidth={isHot ? 2.2 : 1}
-        strokeOpacity={isHot ? 1 : opacity * (1 - i / count) * 0.9 + 0.05} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - local} />,
-    );
-  }
+// ------------------------------------------------------------------------------------------------- canvas
+export const Dots: React.FC<{ th: Theme; x?: number; y?: number; scale?: number; fade?: boolean }> = ({ th, x = 0, y = 0, scale = 1, fade = true }) => {
+  const g = 26 * scale;
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, background: `radial-gradient(circle at ${1.2 * scale}px ${1.2 * scale}px, ${th.dot} ${1.2 * scale}px, transparent 0) ${x % g}px ${y % g}px / ${g}px ${g}px, ${th.canvas}`,
+      WebkitMaskImage: fade ? 'radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, rgba(0,0,0,.35) 100%)' : undefined,
+    }} />
+  );
+};
+
+/** Rulers along the top and left edge, drawn in by `p`. */
+export const Rulers: React.FC<{ th: Theme; p: number; labels?: boolean }> = ({ th, p, labels = true }) => {
+  const ticks = Array.from({ length: 49 }, (_, i) => i);
   return (
     <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
-      <defs><linearGradient id="cgrad" x1="0" x2="1"><stop offset="0" stopColor={C.aqua} /><stop offset=".5" stopColor={C.indigo} /><stop offset="1" stopColor={C.magenta} /></linearGradient></defs>
-      {paths}
+      <rect x="0" y="0" width={1920 * p} height="30" fill={th.surface} />
+      <rect x="0" y="0" width="30" height={1080 * p} fill={th.surface} />
+      <line x1="0" y1="30" x2={1920 * p} y2="30" stroke={th.lineStrong} />
+      <line x1="30" y1="0" x2="30" y2={1080 * p} stroke={th.lineStrong} />
+      {ticks.map((i) => {
+        const x = 30 + i * 40;
+        if (x > 1920 * p) return null;
+        return (
+          <g key={i}>
+            <line x1={x} y1={i % 6 === 0 ? 14 : 22} x2={x} y2={30} stroke={th.lineStrong} />
+            {labels && i % 6 === 0 && <text x={x + 4} y={13} fill={th.faint} style={{ font: `500 10px ${F.mono}` }}>{i * 30}</text>}
+          </g>
+        );
+      })}
+      {Array.from({ length: 27 }, (_, i) => 30 + i * 40).filter((y) => y < 1080 * p).map((y, i) => <line key={i} x1={i % 6 === 0 ? 14 : 22} y1={y} x2={30} y2={y} stroke={th.lineStrong} />)}
     </svg>
   );
 };
 
-// -------------------------------------------------------------------------------------------- surfaces
-export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => {
+/** A selection box with four handles, an optional name tag and a size tag. */
+export const Sel: React.FC<{ th: Theme; x: number; y: number; w: number; h: number; name?: string; size?: string; o?: number }> = ({ th, x, y, w, h, name, size, o = 1 }) => {
+  const H = 9;
+  const handle = (l: number, t: number) => <div style={{ position: 'absolute', left: l - H / 2, top: t - H / 2, width: H, height: H, background: th.canvas, border: `2px solid ${th.accent}` }} />;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, outline: `2px solid ${th.accent}`, opacity: o, pointerEvents: 'none' }}>
+      {handle(0, 0)}{handle(w, 0)}{handle(0, h)}{handle(w, h)}
+      {name && <div style={{ position: 'absolute', left: -2, bottom: h + 8, padding: '4px 8px', borderRadius: 4, background: th.accent, color: '#fff', font: `500 14px ${F.mono}`, whiteSpace: 'nowrap' }}>{name}</div>}
+      {size && <div style={{ position: 'absolute', right: -2, top: h + 8, padding: '4px 8px', borderRadius: 4, background: th.measure, color: '#fff', font: `500 14px ${F.mono}`, whiteSpace: 'nowrap' }}>{size}</div>}
+    </div>
+  );
+};
+
+/** A horizontal measurement line with end ticks and a label in the middle. */
+export const Redline: React.FC<{ th: Theme; x: number; y: number; w: number; label: string; o?: number }> = ({ th, x, y, w, label, o = 1 }) => (
+  <div style={{ position: 'absolute', left: x, top: y - 10, width: w, height: 20, opacity: o, color: th.measure }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 10, height: 2, background: 'currentColor' }} />
+    <div style={{ position: 'absolute', left: 0, top: 2, width: 2, height: 18, background: 'currentColor' }} />
+    <div style={{ position: 'absolute', right: 0, top: 2, width: 2, height: 18, background: 'currentColor' }} />
+    <div style={{ position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', padding: '0 12px', background: th.canvas, font: `500 17px ${F.mono}`, lineHeight: '20px', whiteSpace: 'nowrap' }}>{label}</div>
+  </div>
+);
+
+/** A frame label, the way a design tool names a frame. */
+export const FrameLabel: React.FC<{ th: Theme; n?: string; children: React.ReactNode; style?: React.CSSProperties; size?: number }> = ({ th, n, children, style, size = 15 }) => (
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, font: `500 ${size}px ${F.mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: th.muted, whiteSpace: 'nowrap', ...style }}>
+    {n && <span style={{ padding: '2px 7px', borderRadius: 4, background: th.accentSoft, color: th.accent }}>{n}</span>}
+    {children}
+  </div>
+);
+
+export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.05 }) => {
   const frame = useCurrentFrame();
   return (
     <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, opacity, mixBlendMode: 'overlay', pointerEvents: 'none' }}>
@@ -149,41 +194,19 @@ export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => {
   );
 };
 
-export const Vignette: React.FC = () => (
-  <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.65) 100%)', pointerEvents: 'none' }} />
+export const Vignette: React.FC<{ o?: number }> = ({ o = 1 }) => (
+  <div style={{ position: 'absolute', inset: 0, opacity: o, background: 'radial-gradient(130% 100% at 50% 45%, transparent 60%, rgba(0,0,0,.45) 100%)', pointerEvents: 'none' }} />
 );
 
-export const Glow: React.FC<{ x: number; y: number; size: number; color: string; opacity?: number }> = ({ x, y, size, color, opacity = 0.5 }) => (
-  <div style={{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: '50%', background: `radial-gradient(circle, ${color} 0%, transparent 65%)`, opacity, filter: 'blur(20px)' }} />
-);
-
-/** A browser window around a screenshot, with the page scrolling inside. */
-export const Browser: React.FC<{ src: string; w: number; h: number; scroll?: number; url?: string; style?: React.CSSProperties; children?: React.ReactNode }> = ({ src, w, h, scroll = 0, url = '', style, children }) => (
-  <div style={{ position: 'absolute', width: w, height: h, borderRadius: 18, overflow: 'hidden', background: C.ink2, border: `1px solid rgba(167,176,194,.18)`, boxShadow: '0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04) inset', ...style }}>
-    <div style={{ height: 40, display: 'flex', alignItems: 'center', gap: 8, padding: '0 16px', background: '#10131C', borderBottom: '1px solid rgba(167,176,194,.12)' }}>
-      {['#3A4154', '#3A4154', '#3A4154'].map((c, i) => <div key={i} style={{ width: 11, height: 11, borderRadius: 6, background: c }} />)}
-      <div style={{ marginLeft: 18, height: 24, flex: 1, maxWidth: 420, borderRadius: 7, background: 'rgba(255,255,255,.05)', color: C.slate, font: `500 13px ${F.mono}`, display: 'flex', alignItems: 'center', padding: '0 12px' }}>{url}</div>
-    </div>
-    <div style={{ position: 'relative', height: h - 40, overflow: 'hidden' }}>
-      <img src={staticFile(src)} style={{ width: '100%', display: 'block', transform: `translateY(${-scroll}px)` }} />
-      {children}
-    </div>
-  </div>
-);
-
-export const Phone: React.FC<{ src: string; w: number; scroll?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ src, w, scroll = 0, style, children }) => {
-  const h = w * 2.08;
-  return (
-    <div style={{ position: 'absolute', width: w, height: h, borderRadius: w * 0.16, padding: w * 0.035, background: '#0B0D14', border: '1px solid rgba(167,176,194,.25)', boxShadow: '0 60px 120px -20px rgba(0,0,0,.85)', ...style }}>
-      <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: w * 0.13, overflow: 'hidden', background: '#fff' }}>
-        <img src={staticFile(src)} style={{ width: '100%', display: 'block', transform: `translateY(${-scroll}px)` }} />
-        <div style={{ position: 'absolute', top: w * 0.03, left: '50%', width: w * 0.3, height: w * 0.08, marginLeft: -w * 0.15, borderRadius: 99, background: '#000' }} />
-        {children}
+/** A screenshot in a plain frame, scrolled to `scroll` px of the image's own width-scaled height. */
+export const Shot: React.FC<{ th: Theme; src: string; w: number; h: number; scroll?: number; radius?: number; style?: React.CSSProperties; bar?: string }> = ({ th, src, w, h, scroll = 0, radius = 10, style, bar }) => (
+  <div style={{ position: 'absolute', width: w, height: h, borderRadius: radius, overflow: 'hidden', background: th.surface, boxShadow: `0 0 0 1px ${th.lineStrong}, ${th.shadow}`, ...style }}>
+    {bar && (
+      <div style={{ height: 34, display: 'flex', alignItems: 'center', gap: 7, padding: '0 14px', background: th.surface, borderBottom: `1px solid ${th.line}` }}>
+        {[0, 1, 2].map((i) => <div key={i} style={{ width: 9, height: 9, borderRadius: 5, background: th.raised }} />)}
+        <div style={{ marginLeft: 'auto', marginRight: 'auto', font: `500 12px ${F.mono}`, color: th.faint }}>{bar}</div>
       </div>
-    </div>
-  );
-};
-
-export const Mono: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <span style={{ font: `500 18px ${F.mono}`, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.mist, ...style }}>{children}</span>
+    )}
+    <img src={staticFile(src)} style={{ width: '100%', display: 'block', transform: `translateY(${-scroll}px)` }} />
+  </div>
 );

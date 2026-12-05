@@ -40,12 +40,13 @@ const SKILLS = [
 ];
 
 const TRANSCRIPT = [
-  'Every brief deserves a designer.',
-  'Most AI tools just start typing. Same template. Same gradient. Same page as everyone else.',
-  'Design Intelligence starts thinking. It reads your brief, picks a direction, and solves the colour, the type, and the layout.',
-  'Then it checks every page in a real browser, and fixes what breaks before you ever see it.',
-  'Websites. Brands. Decks. Posts. Even video.',
-  'Free models, no keys. And it works inside Claude, ChatGPT, Cursor, or any AI you already use.',
+  'Every design starts with a blinking cursor.',
+  'Most AI tools fill it with the same page. Same template. Same gradient. Same guess.',
+  'Design Intelligence decides first.',
+  'It reads your brief, commits to a direction, and solves the colour, the type, and the grid.',
+  'Then it builds the page, checks it in a real browser at every width, and fixes what breaks.',
+  'Websites, brands, decks and posts. On free models, with no keys.',
+  'Right inside Claude, ChatGPT, Cursor, or the AI you already use.',
   'Design Intelligence. Brief in. Finished design out.',
 ];
 
@@ -237,7 +238,7 @@ export default function Home() {
             <header className="sec-head split" data-reveal>
               <div>
                 <Frame n="06">Film</Frame>
-                <h2>Forty-two seconds, made with DI’s own skills.</h2>
+                <h2>Forty-seven seconds, made with DI’s own skills.</h2>
               </div>
               <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored in Python. The project ships in the repo, so your agent can make one too.</p>
             </header>
