@@ -187,3 +187,14 @@ describe('agent judging', () => {
     assert.equal(judgeWords('<h1>Crumb &amp; Co</h1>', 'A post for Crumb & Co bakery', 'Crumb & Co').penalty, 0);
   });
 });
+
+describe('copy judge', () => {
+  test("the brief's style words printed as copy are caught, real copy is not", async () => {
+    const { toneEcho, judgeWords } = await import('../lib/agentJudge');
+    const brief = 'Instagram post for Nightjar, a jazz bar in Lisbon, announcing Thursday late sessions with live trios. Moody, warm, a little playful.';
+    assert.equal(toneEcho('<p>Nightjar. Thursday nights.</p><p>Moody, warm, a little playful.</p>', brief), 'Moody, warm, a little playful');
+    assert.equal(toneEcho('<p>Live trios every Thursday, warm room, late finish.</p>', brief), undefined);
+    assert.equal(toneEcho('<h1>Calm skin</h1>', 'Landing page for Oreum. Calm, premium, tactile.'), undefined);
+    assert.ok(judgeWords('<h1>Nightjar</h1><p>Moody, warm, a little playful.</p>', brief, 'Nightjar').penalty >= 12);
+  });
+});
