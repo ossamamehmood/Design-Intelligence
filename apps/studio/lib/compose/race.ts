@@ -4,7 +4,7 @@
  * that fails is replaced straight away by the next one. If nothing usable arrives in time, the best partial answer
  * (or DI's own content) is used, so a composed design never ends in an error.
  */
-import { coolHouse, markUsed, waitFor } from '../freePool';
+import { BUSY_AT, begin, coolHouse, end, inFlight, markUsed, waitFor } from '../freePool';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '../llm';
 import type { Candidate } from '../providers';
 import { parseJsonLoose } from './content';
@@ -72,8 +72,10 @@ export async function raceContent(
       const left = opts.deadlineMs - (now - t0);
       // Prefer a different provider from those already running, and one that is ready (or nearly) now.
       const ok = (c: Candidate) => waitFor(c, now) <= Math.min(4000, left - 15_000);
-      const i = queue.findIndex((c) => ok(c) && !busyProviders.has(c.provider.id));
-      const j = i >= 0 ? i : queue.findIndex(ok);
+      // Quality order, but skip a model other visitors are already keeping busy while a free one is ready.
+      const free = (c: Candidate) => ok(c) && inFlight(c) < BUSY_AT;
+      const i = queue.findIndex((c) => free(c) && !busyProviders.has(c.provider.id));
+      const j = i >= 0 ? i : (() => { const f = queue.findIndex(free); return f >= 0 ? f : queue.findIndex(ok); })();
       return j >= 0 ? queue.splice(j, 1)[0] : undefined;
     };
 
@@ -107,6 +109,7 @@ export async function raceContent(
       const t = Date.now();
       hooks.start?.(c, tried);
       let text = '';
+      begin(c);
       try {
         markUsed(c);
         const info: StreamInfo = {};
@@ -134,6 +137,8 @@ export async function raceContent(
         const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
         if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);
         hooks.fail?.(c, err, Date.now() - t);
+      } finally {
+        end(c);
       }
     };
 
