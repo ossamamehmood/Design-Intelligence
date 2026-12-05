@@ -13,9 +13,17 @@ export interface Profile {
   texture: 'grid' | 'dots' | 'none';
   band: 'inverse' | 'accent' | 'sunken';
   italic: boolean; // accent words set in italic display (serif directions)
+  motion: Motion;
 }
 
-const P = (divider: Profile['divider'], eyebrow: Profile['eyebrow'], card: Profile['card'], features: Profile['features'], scale: number, texture: Profile['texture'], band: Profile['band'], italic = false): Profile => ({ divider, eyebrow, card, features, scale, texture, band, italic });
+/** How a direction moves: calm (short, soft fades), smooth (blur-in), snappy (quick, small), bold (big travel). */
+export type Motion = 'calm' | 'smooth' | 'snappy' | 'bold';
+const MOTION: Record<string, Motion> = {
+  'swiss-precision': 'snappy', 'editorial-warmth': 'calm', 'dark-tech-luxe': 'smooth', 'neo-brutalist': 'bold', 'quiet-luxury': 'calm', 'soft-organic': 'smooth',
+  'playful-pop': 'bold', 'nordic-calm': 'calm', 'data-dense-pro': 'snappy', 'bold-sport': 'bold', 'civic-accessible': 'calm', 'retro-modern': 'bold', 'gallery-avant': 'smooth',
+};
+
+const P = (divider: Profile['divider'], eyebrow: Profile['eyebrow'], card: Profile['card'], features: Profile['features'], scale: number, texture: Profile['texture'], band: Profile['band'], italic = false): Profile => ({ divider, eyebrow, card, features, scale, texture, band, italic, motion: 'calm' });
 
 const PROFILES: Record<string, Profile> = {
   'swiss-precision': P('hairline', 'mono', 'flat', 'split', 1, 'grid', 'inverse'),
@@ -35,7 +43,7 @@ const PROFILES: Record<string, Profile> = {
 
 export function profileOf(c: StudioConcept): Profile {
   const p = PROFILES[c.archetypeId] ?? P('hairline', 'caps', 'soft', 'grid', 1, 'none', 'sunken');
-  return { ...p, italic: p.italic || /serif|fraunces|playfair|cormorant|instrument|lora|baskerville|newsreader|dm-serif/i.test(c.fontPairingId + c.fonts.display) };
+  return { ...p, motion: MOTION[c.archetypeId] ?? 'calm', italic: p.italic || /serif|fraunces|playfair|cormorant|instrument|lora|baskerville|newsreader|dm-serif/i.test(c.fontPairingId + c.fonts.display) };
 }
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

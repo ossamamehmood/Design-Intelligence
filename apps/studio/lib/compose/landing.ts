@@ -6,7 +6,7 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { LandingContent } from './content';
-import { doc, esc, icon, photo, profileOf, sparkArea, withHighlight, type Profile } from './kit';
+import { doc, esc, icon, photo, profileOf, sparkArea, withHighlight, type Motion, type Profile } from './kit';
 
 const CSS = (p: Profile) => `
 *,*::before,*::after{box-sizing:border-box}
@@ -84,7 +84,7 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .hero.bold-type .h1{text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
 /* The headline fits its column: the longest word never clips and long headlines stay within a few lines. */
 .hero-copy{container-type:inline-size;width:100%}
-.hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(2rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
+.hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(1.5rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
 .hero.editorial .hero-copy .h1,.hero.bold-type .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale) * 1.06)}
 .hero.split .hero-copy .h1,.hero.editorial .hero-copy .h1{max-width:18ch}
 .stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-top:var(--space-10);border-top:1px solid var(--color-border-subtle);width:100%;max-width:560px}
@@ -128,9 +128,9 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .typeart .big{--fs:clamp(9rem,22vw,20rem);position:relative;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:clamp(9rem,22vw,20rem);line-height:.8;letter-spacing:-.04em}
 .typeart .cap{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:var(--text-sm);border-top:1px solid color-mix(in oklch,currentColor 40%,transparent);padding-top:var(--space-4)}
 /* immersive hero: the photo fills the screen and the headline sits on it */
-.hero.immersive{min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;padding-block:clamp(140px,20vh,220px) clamp(56px,8vw,104px);isolation:isolate}
+.hero.immersive{min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;padding-block:clamp(140px,20vh,220px) clamp(56px,8vw,104px);isolation:isolate;overflow:hidden}
 .hero.immersive::before{display:none}
-.hero.immersive .bleed{position:absolute;inset:0;z-index:-2;margin:0}
+.hero.immersive .bleed{position:absolute;inset:0 0 calc(var(--m-par,0px) * -1);z-index:-2;margin:0}
 .hero.immersive .bleed .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
 .hero.immersive .bleed .ph-art{background:linear-gradient(160deg,color-mix(in oklch,var(--color-accent) 45%,#15120f),#0d0c0b)}
 .hero.immersive .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.28) 0,rgb(0 0 0/0) 28%,rgb(0 0 0/.18) 52%,rgb(0 0 0/.72) 100%)}
@@ -286,15 +286,50 @@ details p{padding:0 0 var(--space-6);color:var(--color-text-secondary);max-width
 .foot li a{display:inline-block;padding-block:3px;color:var(--color-text-secondary);font-size:var(--text-sm)}
 .foot li a:hover{color:var(--color-text)}
 .legal{margin-top:var(--space-12);padding-top:var(--space-6);border-top:1px solid var(--color-border-subtle);display:flex;justify-content:space-between;gap:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
-/* motion */
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-copy>*,.hero .visual{animation:rise .7s var(--ease-enter) both}
-.hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}.hero .visual{animation-delay:.16s}
+/* motion: load-in for the hero, scroll-driven reveals for the rest (CSS only, no script). Exports and captures add
+   .di-still, which freezes everything in its finished state; reduced-motion visitors get no movement at all. */
+:root{${MOTION_VARS[p.motion]}}
+@keyframes rise{from{opacity:0;translate:0 var(--m-y)}}
+@keyframes reveal{from{opacity:0;translate:0 var(--m-y);scale:var(--m-scale);filter:blur(var(--m-blur))}}
+@keyframes settle{from{scale:1.16}}
+@keyframes drift{to{translate:0 calc(var(--m-par) * -1)}}
+@keyframes progress{to{scale:1 1}}
+@keyframes lift{to{box-shadow:0 10px 30px -18px color-mix(in oklch,var(--color-text) 35%,transparent)}}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--color-accent);transform-origin:0 50%;scale:0 1;pointer-events:none}
+.gi .ph img{transition:opacity .8s var(--ease-standard),transform 1.2s var(--ease-standard)}
+.gi:hover .ph img{transform:scale(1.045)}
+${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -26px color-mix(in oklch,var(--color-text) 40%,transparent)}' : ''}
+.plan{transition:transform var(--duration-base) var(--ease-standard)}
+.plan:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:no-preference){
+.hero-copy>*,.hero .visual{animation:rise var(--m-load) var(--ease-enter) both}
+.hero-copy>*:nth-child(2){animation-delay:.07s}.hero-copy>*:nth-child(3){animation-delay:.14s}.hero-copy>*:nth-child(4){animation-delay:.21s}.hero-copy>*:nth-child(5){animation-delay:.28s}.hero .visual{animation-delay:.18s}
+@supports (animation-timeline:view()){
+.head,.show-copy,.fsplit .head-side,.bigstats>:first-child,.faq>:first-child,.cta .wrap>*{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry var(--m-end)}
+.grid3>*,.grid2>*,.bento>*,.steps>li,.rows>li,.plans>*,.quotes>*,.gal>*,.bigstats li,.faq details,.proof li{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry var(--m-end)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(2){animation-range:entry 8% entry calc(var(--m-end) + 8%)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(3){animation-range:entry 16% entry calc(var(--m-end) + 16%)}
+:is(.grid3,.grid2,.bento,.steps,.plans,.quotes,.gal,.proof ul,.bigstats ul)>:nth-child(n+4){animation-range:entry 24% entry calc(var(--m-end) + 24%)}
+.ph img,.ph-art{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.hero .visual>.ph,.hero.immersive .bleed{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.top::after{animation:progress linear both;animation-timeline:scroll(root)}
+.top{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 120px}
+}}
+.di-still *,.di-still *::before,.di-still *::after,.di-capturing *,.di-capturing *::before,.di-capturing *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 /* responsive */
 @media (max-width:1024px){.rows>li{grid-template-columns:56px minmax(0,1fr);row-gap:var(--space-2)}.rows>li p{grid-column:2}.proof .wrap{grid-template-columns:1fr;gap:var(--space-5)}.proof ul{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{display:none}.hero-grid,.hero.editorial .hero-grid,.hero.bold-type .hero-grid,.show,.fsplit,.faq,.cta .wrap,.bigstats,.quotes,.head{grid-template-columns:1fr}.head .lead{justify-self:start}.fsplit .head-side{position:static}.show.flip .show-copy{order:0}.bigstats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}.grid3,.plans{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.gal{grid-template-columns:1fr;grid-auto-rows:260px}.gal .gi{grid-column:auto!important;grid-row:auto!important}.hero.immersive{min-height:auto}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{grid-row:auto;grid-template-rows:none;padding-bottom:var(--space-6)}.grid3>.card,.grid2>.card{grid-row:auto;grid-template-rows:none}.grid3,.grid2,.plans,.steps,.bento,.bigstats ul{grid-template-columns:1fr}.bento .card,.bento .card:first-child,.bento.n4 .card:nth-child(4){grid-column:auto;grid-row:auto}.rows>li{grid-template-columns:1fr;gap:var(--space-3)}.rows>li p{grid-column:auto}.stats{flex-wrap:wrap}.stats>div+div{border-left:0;padding-left:0}.app-body{grid-template-columns:1fr}.app-side{display:none}.foot-grid{grid-template-columns:1fr}.legal{flex-direction:column}.float{left:12px}.top .btn{padding:.7em 1em}}
 `;
+
+/** Motion personalities: travel, scale, blur, how much of the entry the reveal takes, hero load time, parallax. */
+const MOTION_VARS: Record<Motion, string> = {
+  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px',
+  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px',
+  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px',
+  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px',
+};
 
 /**
  * Size hints for .fit: how many characters must fit across the cell. Words wrap, so a heading only needs its

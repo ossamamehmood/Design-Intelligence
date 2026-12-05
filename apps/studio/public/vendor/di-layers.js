@@ -409,13 +409,14 @@
     if (!roots.length) return Promise.reject(new Error('Nothing to export'));
     var freeze = document.createElement('style');
     freeze.setAttribute('data-di-ui', '');
-    freeze.textContent = '*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;caret-color:transparent!important}[data-di-np]::before,[data-di-np]::after{content:none!important}';
+    freeze.textContent = '*,*::before,*::after{transition:none!important;animation-timeline:auto!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;caret-color:transparent!important}[data-di-np]::before,[data-di-np]::after{content:none!important}';
     var sx = window.scrollX, sy = window.scrollY;
     window.scrollTo(0, 0);
     document.head.appendChild(freeze);
+    document.documentElement.classList.add('di-still');
     var undo = materialize(opts.selector ? roots[0].parentElement || document.body : document.body);
     var ready = opts.origin ? loadScript(opts.origin + '/vendor/html-to-image.js') : Promise.resolve();
-    var finish = function () { undo(); freeze.remove(); window.scrollTo(sx, sy); };
+    var finish = function () { undo(); freeze.remove(); document.documentElement.classList.remove('di-still'); window.scrollTo(sx, sy); };
     return ready.then(function () {
       var pages = [];
       return roots.reduce(function (p, el, i) {
