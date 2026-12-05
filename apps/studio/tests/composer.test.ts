@@ -38,7 +38,9 @@ describe('composed generation', () => {
     const order = r.events.map((x) => x.e);
     assert.ok(order.indexOf('draft') >= 0 && order.indexOf('draft') < order.indexOf('done'), `draft before done: ${order.join(',')}`);
     assert.equal(r.done.composed, true);
-    assert.match(r.done.html, /Ethiopia <em class="hl">Guji<\/em> lands Friday/);
+    // The headline is split into words for the load-in; the highlight keeps its word and the sentence reads whole.
+    assert.match(r.done.html, /<em class="hl"><span class="w"[^>]*>Guji<\/span><\/em>/);
+    assert.match(r.done.html.replace(/<[^>]+>/g, ''), /Ethiopia Guji lands Friday/);
     assert.ok(r.done.html.includes('id="di-tokens"'), 'design system injected');
     assert.equal(r.done.content.headline, SOCIAL_JSON.headline);
     assert.equal(r.done.coverage, 100);

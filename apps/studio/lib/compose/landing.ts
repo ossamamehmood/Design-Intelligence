@@ -6,7 +6,7 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { LandingContent } from './content';
-import { doc, esc, icon, photo, profileOf, sparkArea, withHighlight, type Motion, type Profile } from './kit';
+import { doc, esc, icon, kinetic, MOTION_VARS, photo, profileOf, sparkArea, withHighlight, type Profile } from './kit';
 
 const CSS = (p: Profile) => `
 *,*::before,*::after{box-sizing:border-box}
@@ -345,36 +345,8 @@ ${p.card === 'soft' || p.card === 'glow' ? '.card:hover{box-shadow:0 22px 44px -
 `;
 
 /** Motion personalities: travel, scale, blur, how much of the entry the reveal takes, hero load time, parallax. */
-const MOTION_VARS: Record<Motion, string> = {
-  calm: '--m-y:16px;--m-scale:1;--m-blur:0px;--m-end:55%;--m-load:.8s;--m-par:40px;--m-word:70ms',
-  smooth: '--m-y:26px;--m-scale:.985;--m-blur:6px;--m-end:70%;--m-load:.9s;--m-par:70px;--m-word:80ms',
-  snappy: '--m-y:12px;--m-scale:1;--m-blur:0px;--m-end:35%;--m-load:.5s;--m-par:30px;--m-word:40ms',
-  bold: '--m-y:56px;--m-scale:.94;--m-blur:0px;--m-end:60%;--m-load:.7s;--m-par:90px;--m-word:60ms',
-};
 
-/**
- * The headline split into words for the load-in (each word rises a beat after the last). The highlight words keep
- * their accent wrapper; a highlight that starts or ends mid-word falls back to the plain accent treatment.
- */
-function kinetic(text: string, hl?: string): string {
-  const t = text.trim();
-  const lo = hl ? t.toLowerCase().indexOf(hl.toLowerCase()) : -1;
-  const hi = lo >= 0 ? lo + hl!.length : -1;
-  const words: Array<{ w: string; at: number }> = [];
-  for (const m of t.matchAll(/\S+/g)) words.push({ w: m[0], at: m.index ?? 0 });
-  const inside = (x: { w: string; at: number }) => lo >= 0 && x.at >= lo && x.at + x.w.length <= hi;
-  if (lo >= 0 && !words.some(inside)) return withHighlight(text, hl);
-  let out = '';
-  let open = false;
-  words.forEach((x, i) => {
-    const h = inside(x);
-    if (h && !open) { out += (i ? ' ' : '') + '<em class="hl">'; open = true; }
-    else if (!h && open) { out += '</em> '; open = false; }
-    else if (i) out += ' ';
-    out += `<span class="w" style="--i:${i}">${esc(x.w)}</span>`;
-  });
-  return out + (open ? '</em>' : '');
-}
+
 
 /**
  * Size hints for .fit: how many characters must fit across the cell. Words wrap, so a heading only needs its

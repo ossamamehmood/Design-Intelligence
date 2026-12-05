@@ -2283,6 +2283,16 @@
     "quality": 70
   },
   {
+    "name": "di-layout-qa",
+    "description": "Pixel-level layout quality and responsive QA with DESIGN INTELLIGENCE - button anatomy (label centred, never wrapping, icon on the text's centre line, equal heights in a row), text that always fits its box at every breakpoint, type fitted to fixed canvases (posts, stories, posters, slides), spacing and alignment to the grid, overflow and overlap guards, and an automated layout audit across responsive widths. Use when the user says text is breaking out, buttons look off, spacing or alignment is wrong, a slide or post overflows, or asks for a pixel-perfect, polished or production-ready layout.",
+    "path": "@di/skills/di-layout-qa/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "di-layout-responsive",
     "description": "Layout, grids, spacing and responsive design with DESIGN INTELLIGENCE - macrostructures, 12-column and asymmetric grids, 4/8 px spacing, fluid type and space, container queries, breakpoints, mobile-first composition, design tokens - so pages hold up from 320 px phones to 2560 px screens. Use when building or fixing a layout, making something responsive, when a page feels cramped, flat or repetitive, or when setting up a design system's foundations.",
     "path": "@di/skills/di-layout-responsive/SKILL.md",
@@ -2306,6 +2316,16 @@
     "name": "di-motion-design",
     "description": "Design and ship purposeful web motion and motion graphics with DESIGN INTELLIGENCE — per-brand motion languages, physically based springs compiled to CSS linear(), scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic buttons, View Transitions, and frame-perfect MP4 videos (logo sting, kinetic type, product reel, stat counter, 9:16 story). Use when the user asks for animation, micro-interactions, motion design, easing, springs, scroll effects, page transitions, animated logos, motion graphics, social video or \"make it feel alive\".",
     "path": "@di/skills/di-motion-design/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "di-scroll-motion",
+    "description": "Scroll-driven and kinetic web motion with DESIGN INTELLIGENCE - CSS scroll timelines and view timelines, word-by-word kinetic headlines, scroll \"ink\" statements, marquee tickers, parallax and count-ups, tuned by a per-brand motion personality (calm, smooth, snappy, bold), with zero JavaScript where possible and a guaranteed still frame for design-tool, SVG and print exports. Use when the user wants a page that moves as you scroll, animated or kinetic typography, a futuristic or \"alive\" landing page, an Awwwards-style scroll story, or motion that must also export cleanly as a static design.",
+    "path": "@di/skills/di-scroll-motion/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
