@@ -153,3 +153,65 @@ export async function paint(space: Space, ask: Ask, opts: { token?: string; sign
 
 /** For tests. */
 export const forgetPlans = () => plans.clear();
+
+/**
+ * Background removal Spaces, best first. Both run BiRefNet (MIT licence). The image goes in as a data URL, the
+ * cut-out comes back as a transparent PNG.
+ */
+export const CUTOUT_SPACES: Space[] = [
+  { id: 'not-lain/background-removal', api: 'png' },
+  { id: 'ZhengPeng7/BiRefNet_demo', api: 'image' },
+];
+
+/** The last file URL in a Gradio answer: an image slider holds [before, after], and the cut-out is the after. */
+export function lastFileUrl(out: unknown): string | undefined {
+  if (!out || typeof out !== 'object') return undefined;
+  if (Array.isArray(out)) {
+    for (let i = out.length - 1; i >= 0; i--) {
+      const u = lastFileUrl(out[i]);
+      if (u) return u;
+    }
+    return undefined;
+  }
+  const o = out as Record<string, unknown>;
+  if (typeof o.url === 'string') return o.url;
+  return lastFileUrl(Object.values(o));
+}
+
+/** A cut-out Space's inputs: the picture for the image or file input, every other input at its default. */
+export function cutoutInputs(params: Param[], dataUrl: string): unknown[] {
+  return params.map((p) => {
+    const name = `${p.parameter_name ?? ''} ${p.label ?? ''} ${p.component ?? ''}`.toLowerCase();
+    if (/image|file|upload/.test(name) && !/weight|resolution|model/.test(name)) return { url: dataUrl, meta: { _type: 'gradio.FileData' } };
+    if (/resolution/.test(name)) return p.parameter_default ?? '';
+    return p.parameter_default ?? null;
+  });
+}
+
+/**
+ * Removes the background of one picture (a data URL, PNG/JPEG/WebP) with a Space and returns the PNG response.
+ * Throws SpaceBusy when the caller is out of free GPU time or the queue is full; returns null on any other miss.
+ */
+export async function cutout(space: Space, dataUrl: string, opts: { token?: string; signal?: AbortSignal } = {}): Promise<Response | null> {
+  const p = await plan(space, opts.signal);
+  if (!p) return null;
+  const auth: Record<string, string> = opts.token ? { authorization: `Bearer ${opts.token}` } : {};
+  const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data: cutoutInputs(p.params, dataUrl) }), signal: opts.signal });
+  if (start.status === 429) throw new SpaceBusy(`${space.id} 429`, false);
+  if (!start.ok) return null;
+  const { event_id } = (await start.json()) as { event_id?: string };
+  if (!event_id || !/^[\w-]+$/.test(event_id)) return null;
+  const stream = await fetch(`${p.base}/call/${p.api}/${event_id}`, { headers: auth, signal: opts.signal });
+  if (!stream.ok) return null;
+  const text = await stream.text();
+  const done = text.match(/event: complete\ndata: (.*)/);
+  if (!done) {
+    if (QUOTA.test(text) || /event: error\ndata: null/.test(text)) throw new SpaceBusy(`${space.id} quota`, true);
+    if (/queue|too many|busy/i.test(text)) throw new SpaceBusy(`${space.id} busy`, false);
+    return null;
+  }
+  const file = lastFileUrl(JSON.parse(done[1]));
+  if (!file || !file.startsWith(`${spaceOrigin(space.id)}/`)) return null; // only ever fetch from the Space itself
+  const img = await fetch(file, { headers: auth, signal: opts.signal });
+  return img.ok && (img.headers.get('content-type') ?? '').startsWith('image/') ? img : null;
+}

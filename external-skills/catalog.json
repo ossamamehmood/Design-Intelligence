@@ -5830,5 +5830,122 @@
     "skillPath": "SKILL.md",
     "license": "MIT",
     "category": "graphic_brand"
+  },
+  {
+    "id": "article-magazine",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/article-magazine/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "brand-extract",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/brand-extract/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "nexuio-brandkit",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/brandkit/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brutalist-skill",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/brutalist-skill/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "data-report",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/data-report/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "deck-swiss-international",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/deck-swiss-international/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "frame-liquid-bg-hero",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/frame-liquid-bg-hero/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
+  },
+  {
+    "id": "imagegen-frontend-web",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/imagegen-frontend-web/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "mockup-device-3d",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/mockup-device-3d/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
+  },
+  {
+    "id": "redesign-skill",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/redesign-skill/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "reference-design-contract",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/reference-design-contract/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "nexuio-review-animations",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/review-animations/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
+  },
+  {
+    "id": "soft-skill",
+    "owner": "nexu-io",
+    "repo": "open-design",
+    "branch": "main",
+    "skillPath": "skills/soft-skill/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "motion_3d"
   }
 ]

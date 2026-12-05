@@ -8,11 +8,25 @@ export interface AuditResult {
   score: number;
   issues: Array<{ sev: 'serious' | 'moderate' | 'minor'; rule: string; msg: string }>;
 }
+/** One element the user selected in the preview (select and regenerate). */
+export interface Picked {
+  path: number[] | null;
+  tag: string;
+  text: string;
+  html: string;
+  doc: string;
+  outline: string;
+  size: number;
+  canWiden: boolean;
+  img: { photo: string; src: string; path: number[] | null; w: number; h: number } | null;
+}
 export interface PreviewHandle {
   audit(): Promise<AuditResult>;
   capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number; maxHeight?: number; quality?: number }): Promise<{ url: string; width: number; height: number }>;
   layers(opts?: { selector?: string; index?: number }): Promise<LayerDoc>;
   setEditing(on: boolean): void;
+  setPicking(on: boolean): void;
+  pickUp(): void;
   count(selector: string): number;
 }
 
@@ -24,12 +38,13 @@ interface Props {
   interactive?: boolean;
   onReady?: (info: { height: number; width: number }) => void;
   onEdited?: (html: string) => void;
+  onPicked?: (p: Picked) => void;
   title?: string;
 }
 
 let seq = 0;
 
-const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width, height, fit = 'contain', interactive = true, onReady, onEdited, title = 'Design preview' }, ref) {
+const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width, height, fit = 'contain', interactive = true, onReady, onEdited, onPicked, title = 'Design preview' }, ref) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const pending = useRef(new Map<string, (m: any) => void>());
@@ -57,6 +72,7 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
         setContentH(m.height);
         onReady?.(m);
       } else if (m.type === 'edited') onEdited?.(m.html);
+      else if (m.type === 'picked') onPicked?.(m as Picked);
       else if (m.type === 'img' && typeof m.url === 'string') {
         // DI's image loader inside the page asks here, so all previews share one prioritised queue.
         const win = e.source as Window;
@@ -68,7 +84,7 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
     };
     addEventListener('message', onMsg);
     return () => removeEventListener('message', onMsg);
-  }, [onReady, onEdited, interactive]);
+  }, [onReady, onEdited, onPicked, interactive]);
 
   const ask = useCallback(<T,>(msg: Record<string, unknown>, key?: string, timeout = 45_000) => {
     return new Promise<T>((resolve, reject) => {
@@ -92,6 +108,8 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
     capture: (o) => ask({ type: 'capture', ...o }),
     layers: (o = {}) => ask({ type: 'layers', ...o }, undefined, 90_000),
     setEditing: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'edit', on }, '*'),
+    setPicking: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'pick', on }, '*'),
+    pickUp: () => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'pick-up' }, '*'),
     count: (selector) => (selector === '.di-slide' ? slides.current : 0),
   }), [ask]);
 

@@ -15,5 +15,6 @@
   { "owner": "arvindrk", "repo": "extract-design-system", "license": "MIT", "include": ["skills/extract-design-system"], "diEquivalents": ["di_design_tokens"] },
   { "owner": "zanwei", "repo": "design-dna", "license": "MIT", "include": ["."] },
   { "owner": "joepUI", "repo": "motion-ref-skill", "license": "MIT", "include": ["."], "diEquivalents": ["di_motion_system"] },
-  { "owner": "NiazMorshed2007", "repo": "reanimate", "license": "MIT", "include": ["skills/reanimate"] }
+  { "owner": "NiazMorshed2007", "repo": "reanimate", "license": "MIT", "include": ["skills/reanimate"] },
+  { "owner": "nexu-io", "repo": "open-design", "license": "Apache-2.0", "include": ["skills/deck-swiss-international", "skills/brand-extract", "skills/reference-design-contract", "skills/frame-liquid-bg-hero", "skills/mockup-device-3d", "skills/data-report", "skills/article-magazine", "skills/redesign-skill", "skills/soft-skill", "skills/brutalist-skill", "skills/brandkit", "skills/review-animations", "skills/imagegen-frontend-web"], "diEquivalents": ["di_design_project (decks, brand, landing)", "di_audit_design"] }
 ]
