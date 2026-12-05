@@ -302,10 +302,10 @@ const BOARDS: { src: string; x: number; y: number; w: number; h: number; label: 
 export const Range: React.FC = () => {
   const frame = useCurrentFrame();
   const t = T(frame);
-  const zoom = interpolate(t, [CUE.flipLight, 30.2, 33.8], [1.05, 0.7, 0.4], { ...clamp, easing: INOUT });
-  const cx = interpolate(t, [CUE.flipLight, 33.8], [480, 1000], { ...clamp, easing: INOUT });
-  const cy = interpolate(t, [CUE.flipLight, 33.8], [262, 212], { ...clamp, easing: INOUT });
-  const pill = prog(frame, 30.9, 0.5);
+  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.05, 0.7, 0.4, 0.385], { ...clamp, easing: INOUT });
+  const cx = interpolate(t, [CUE.flipLight, 32.6], [480, 1000], { ...clamp, easing: INOUT });
+  const cy = interpolate(t, [CUE.flipLight, 32.6], [262, 212], { ...clamp, easing: INOUT });
+  const pill = prog(frame, 32.5, 0.5);
   return (
     <AbsoluteFill style={{ background: L.canvas }}>
       <Dots th={L} scale={zoom} x={960 - cx * zoom} y={540 - cy * zoom} fade={false} />
