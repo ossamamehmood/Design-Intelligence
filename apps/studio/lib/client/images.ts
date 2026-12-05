@@ -11,7 +11,26 @@ let busy = false;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * DI's own photo route first: it returns the same photo without a watermark when the site has a free key for it
+ * (Pexels, FLUX on Hugging Face). One try per photo; a miss falls back to the original URL below.
+ */
+let ownRoute = true;
+async function fromOwnRoute(url: string): Promise<Blob | null> {
+  if (!ownRoute || !/^https:\/\/image\.pollinations\.ai\/prompt\//.test(url)) return null;
+  try {
+    const r = await fetch(`/api/photo?u=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(65_000) });
+    if (r.status === 400 || r.status === 403) ownRoute = false; // this deployment can't serve photos: stop asking
+    const ct = r.headers.get('content-type') ?? '';
+    return r.ok && ct.startsWith('image') ? await r.blob() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchImage(url: string): Promise<Blob | null> {
+  const own = await fromOwnRoute(url);
+  if (own) return own;
   for (let n = 0; n < 6; n++) {
     try {
       const r = await fetch(url);
