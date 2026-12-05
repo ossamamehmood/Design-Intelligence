@@ -22,7 +22,7 @@ const NATIVE_MAP: Array<{ re: RegExp; tool: string }> = [
   { re: /\b(spring|easing|cubic-bezier|linear\(\))\b/i, tool: 'di_spring_easing' },
   { re: /\b(video|mp4|motion graphics?|kinetic typography|logo (sting|reveal|animation)|reels?|stories)\b/i, tool: 'di_motion_video / di_design_project(motion)' },
   // Review/quality skills often also mention animation; the job is the review, so this precedes the motion entry.
-  { re: /\b(a11y|accessib\w*|audit|visual qa|usability|slop|generic design|polish|critique|harden|interface guidelines)\b/i, tool: 'di_audit_design / di_fix_design / di_critique_design' },
+  { re: /\b(a11y|accessib\w*|audit|visual qa|layout qa|usability|slop|generic design|polish|critique|harden|interface guidelines)\b/i, tool: 'di_audit_design / di_fix_design / di_critique_design' },
   { re: /\b(motion|animation|animate|gsap|scroll[- ]?(trigger|driven)|micro-?interactions?|view transitions?|parallax|lottie)\b/i, tool: 'di_motion_system / di_design_project(motion)' },
   { re: /\b(color|colour|palette|oklch|contrast|wcag)\b/i, tool: 'di_color_palette / di_check_contrast' },
   { re: /\b(typograph\w*|font|type scale)\b/i, tool: 'di_type_system' },

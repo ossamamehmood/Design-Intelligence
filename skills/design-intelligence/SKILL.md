@@ -65,10 +65,12 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-brand-identity` | strategy, naming, logo, colour, voice, guidelines |
 | `di-typography` | font choice, pairing, scales, setting, loading |
 | `di-layout-responsive` | grids, spacing, macrostructures, responsive, container queries |
+| `di-layout-qa` | buttons, text that fits its box, fitted type on fixed canvases, the geometry audit |
 | `di-ux-principles` | flows, states, forms, dashboards, mobile, heuristics |
 | `di-web-design` | websites and landing pages that convert |
 | `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration |
 | `di-motion-design` | UI motion and motion graphics |
+| `di-scroll-motion` | scroll-driven reveals, kinetic headlines, tickers, motion personalities, still frames for export |
 | `di-web-3d` | WebGL shaders and Three.js |
 | `di-anti-slop-design` | measurable AI/template tells and their fixes |
 | `di-learning` | rating results so DI improves for everyone |

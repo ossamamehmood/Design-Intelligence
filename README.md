@@ -218,7 +218,7 @@ DI connects 1,803 skills to its pipeline and makes every one usable from any AI.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills), 4) | `design-intelligence`, `di-motion-design`, `di-web-3d`, `di-anti-slop-design` | Written for DI; their rules are injected into prompts |
+| **DI packs** ([`skills/`](skills), 14) | `design-intelligence`, `di-creative-director`, `di-motion-design`, `di-scroll-motion`, `di-layout-qa`, `di-web-3d`, `di-anti-slop-design` and 7 more | Written for DI; their rules are injected into prompts |
 | **Vetted packs** ([`external-skills/`](external-skills), 109, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
