@@ -113,8 +113,8 @@ export function photoUrl(prompt: string, w: number, h: number, concept: StudioCo
   return `https://image.pollinations.ai/prompt/${encodeURIComponent(style.slice(0, 420))}?width=${w}&height=${h}&nologo=true&seed=${hash(prompt)}`;
 }
 
-export function photo(prompt: string, w: number, h: number, concept: StudioConcept, alt: string, cls = '', eager = false): string {
-  return `<figure class="ph ${cls}"><div class="ph-art" aria-hidden="true"></div><img data-di-src="${esc(photoUrl(prompt, w, h, concept))}" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async"></figure>`;
+export function photo(prompt: string, w: number, h: number, concept: StudioConcept, alt: string, cls = '', eager = false, mark = ''): string {
+  return `<figure class="ph ${cls}"><div class="ph-art" aria-hidden="true"${mark ? ` data-mark="${esc(mark)}"` : ''}></div><img data-di-src="${esc(photoUrl(prompt, w, h, concept))}" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async"></figure>`;
 }
 
 /** Loads generated images one at a time, and only shows real ones. The keyless tier allows about one image per
