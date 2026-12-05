@@ -26,10 +26,47 @@ export async function storeEvents(events: FeedbackEvent[]): Promise<boolean> {
       body: JSON.stringify({ message: `learn: ${events.length} event${events.length > 1 ? 's' : ''}`, content, branch: BRANCH }),
       signal: AbortSignal.timeout(8000),
     });
+    if (!res.ok) {
+      lastError = `${res.status} ${(await res.text().catch(() => '')).slice(0, 120)}`;
+      console.warn(`[di-learn] storing ${events.length} event(s) failed: ${lastError}`);
+    } else lastError = null;
     return res.ok;
-  } catch {
+  } catch (e) {
+    lastError = (e as Error).message.slice(0, 120);
+    console.warn(`[di-learn] storing events failed: ${lastError}`);
     return false;
   }
+}
+
+let lastError: string | null = null;
+let health: { at: number; status: string } | null = null;
+
+/**
+ * Can the store write right now? Checks the token against the learning branch (read-only call, cached 10 minutes).
+ * Says only "ok", "no-token", "auth" (token rejected), "forbidden" (no write access), "missing-branch" or "error".
+ */
+export async function storeHealth(): Promise<{ status: string; lastError: string | null }> {
+  const token = process.env.DI_LEARN_GITHUB_TOKEN;
+  if (!token) return { status: 'no-token', lastError };
+  if (health && Date.now() - health.at < 600_000) return { status: health.status, lastError };
+  let status = 'error';
+  try {
+    const res = await fetch(`${API}/repos/${REPO}`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'di-studio' }, signal: AbortSignal.timeout(5000) });
+    if (res.status === 401) status = 'auth';
+    else if (!res.ok) status = res.status === 404 ? 'forbidden' : `http-${res.status}`;
+    else {
+      const repo = (await res.json()) as { permissions?: { push?: boolean } };
+      if (repo.permissions && !repo.permissions.push) status = 'forbidden';
+      else {
+        const b = await fetch(`${API}/repos/${REPO}/branches/${BRANCH}`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'di-studio' }, signal: AbortSignal.timeout(5000) });
+        status = b.ok ? 'ok' : b.status === 404 ? 'missing-branch' : `http-${b.status}`;
+      }
+    }
+  } catch {
+    status = 'error';
+  }
+  health = { at: Date.now(), status };
+  return { status, lastError };
 }
 
 /** An anonymous, daily-rotating source id (for per-source caps only): no IP or user agent is stored. */

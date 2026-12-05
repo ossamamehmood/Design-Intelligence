@@ -4,7 +4,7 @@
  * `di-learning` branch, and learned from by the DI evolve workflow every 2 hours.
  */
 import { sanitizeEvent, type FeedbackEvent } from '@/lib/engine/learning';
-import { allow, learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
+import { allow, learningEnabled, sourceId, storeEvents, storeHealth } from '@/lib/learnStore';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,6 +30,9 @@ export async function POST(req: Request) {
   return Response.json({ ok, stored: ok ? events.length : 0 });
 }
 
+/** Whether learning is on and whether the store can write (no secrets in the answer). */
 export async function GET() {
-  return Response.json({ learning: learningEnabled() });
+  if (!learningEnabled()) return Response.json({ learning: false });
+  const h = await storeHealth();
+  return Response.json({ learning: true, store: h.status, lastError: h.lastError ? h.lastError.replace(/gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+/g, '[redacted]') : null });
 }

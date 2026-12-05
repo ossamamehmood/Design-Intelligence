@@ -15,7 +15,7 @@ import { dataUrlToBlob, designMd, download, htmlToReact, slug, tokenCssOf, token
 import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { TAGS } from '@/lib/client/feedback';
-import { track } from '@/lib/client/learn';
+import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 
 /** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
@@ -422,7 +422,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const doExport = async (what: string) => {
     if (!html) return;
     setBusyExport(what);
-    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan) });
+    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model) });
     try {
       if (what === 'html') download(`${name}.html`, html, 'text/html');
       else if (what === 'copy-html') {
@@ -502,7 +502,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
   const sendRating = () => {
     if (!rating || !plan || !project) return;
-    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: version?.model?.replace(' · ', ':'), qa: audit?.score, tags });
+    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: modelIdOf(version?.model), qa: audit?.score, tags });
     say(share ? 'Thanks. DI learns from this for everyone.' : 'Thanks for rating.');
     setRating(-1);
   };
