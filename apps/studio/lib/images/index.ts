@@ -2,7 +2,8 @@
  * DI's image sources, best first. Each is one file in ./sources; a source is used only when the site has its key.
  * To add a free image model: write ./sources/<name>.ts exporting an ImageSource, then add it to SOURCES.
  *
- * Order: real photos first (they never look generated), then generators by picture quality. When a source runs out
+ * Order: real photos first (they never look generated), then generators by picture quality, then free Hugging Face
+ * Spaces (with the site's token, then anonymously). When a source runs out
  * of free quota it is skipped for a while (Busy), so the next photo goes straight to the next source. Several keys
  * for one source (comma-separated) take turns, so each key's free allowance adds up.
  */
@@ -11,12 +12,12 @@ import { pexels } from './sources/pexels';
 import { pollinations } from './sources/pollinations';
 import { cloudflare } from './sources/cloudflare';
 import { together } from './sources/together';
-import { hfSpace } from './sources/hfSpace';
+import { hfSpaces, hfSpacesOpen } from './sources/hfSpaces';
 
 export * from './types';
 export { parsePhotoUrl } from './parse';
 
-export const SOURCES: ImageSource[] = [pexels, pollinations, cloudflare, together, hfSpace];
+export const SOURCES: ImageSource[] = [pexels, pollinations, cloudflare, together, hfSpaces, hfSpacesOpen];
 
 type Env = Record<string, string | undefined>;
 const values = (env: Env, spec: string) =>
@@ -28,6 +29,7 @@ const values = (env: Env, spec: string) =>
 
 /** Every credential set this source can use: one list per key, in turn. Empty when a needed variable is missing. */
 export function credsFor(source: ImageSource, env: Env = process.env): string[][] {
+  if (!source.env.length) return [[]]; // keyless
   const per = source.env.map((spec) => values(env, spec));
   if (per.some((v) => !v.length)) return [];
   const n = Math.max(...per.map((v) => v.length));

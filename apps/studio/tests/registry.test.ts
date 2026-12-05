@@ -62,7 +62,8 @@ test('the role map lists each job and the free tiers left to switch on, never a 
   globalThis.fetch = (async () => new Response('down', { status: 503 })) as typeof fetch; // no live catalogues
   const r = await roleMap();
   assert.ok(r.design.social.length && r.design.landing.length && r.refine.length && r.vision.length);
-  assert.deepEqual(r.photo.map((p) => p.id), ['together', 'pollinations-open']);
+  assert.deepEqual(r.photo.map((p) => p.id), ['together', 'hf-spaces-open', 'browser-spaces', 'pollinations-open']);
+  assert.equal(r.spaces[0], 'Tongyi-MAI/Z-Image-Turbo');
   assert.ok(r.unlock.some((u) => u.role === 'photo' && u.env.includes('PEXELS_API_KEY')));
   assert.ok(r.unlock.some((u) => u.env.includes('GEMINI_API_KEY')));
   assert.ok(!JSON.stringify(r).includes('secret-together-key'));
