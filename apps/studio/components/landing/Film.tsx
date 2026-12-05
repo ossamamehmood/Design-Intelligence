@@ -1,66 +1,45 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-type Mode = 'poster' | 'preview' | 'sound';
-
-/** Skip the muted preview for people who asked for less motion or less data. */
-function canPreview() {
-  if (typeof window === 'undefined') return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (c?.saveData) return false;
-  if (c?.effectiveType && /(^|-)2g|3g/.test(c.effectiveType)) return false;
-  return true;
-}
+type State = 'idle' | 'playing' | 'paused';
 
 /**
- * The launch film. In the hero it plays muted with captions as soon as it is on screen, then
- * "Play with sound" restarts it from the top with audio and controls. With reduced motion or
- * data saver it stays a poster until clicked.
+ * The launch film. One control and nothing else: a play/pause button. It starts from the poster with sound, the
+ * button fades away while the film plays and comes back when the pointer moves, on focus, or when it is paused.
+ * Clicking anywhere on the film also toggles it. A transcript sits under the film on the page for anyone who
+ * can't play sound.
  */
 export default function Film() {
   const ref = useRef<HTMLVideoElement>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<Mode>('poster');
+  const [state, setState] = useState<State>('idle');
+  const [awake, setAwake] = useState(true);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => {
-    const v = ref.current;
-    const el = box.current;
-    if (!v || !el || !canPreview()) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!ref.current) return;
-        if (e.isIntersecting) {
-          setMode((m) => {
-            if (m === 'poster') {
-              v.muted = true;
-              v.loop = true;
-              v.play().then(() => setMode((x) => (x === 'poster' ? 'preview' : x))).catch(() => {});
-            } else if (m === 'preview') v.play().catch(() => {});
-            return m;
-          });
-        } else if (!v.paused && v.muted) v.pause();
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // While playing, the button hides 1.6 s after the last pointer movement.
+  const wake = () => {
+    setAwake(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAwake(false), 1600);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const withSound = () => {
+  const toggle = () => {
     const v = ref.current;
     if (!v) return;
-    v.loop = false;
-    v.currentTime = 0;
-    v.muted = false;
-    v.play()
-      .then(() => setMode('sound'))
-      .catch(() => { v.muted = true; v.play().then(() => setMode('sound')).catch(() => {}); });
+    if (v.paused) {
+      v.muted = false;
+      v.play().catch(() => {
+        // Browsers that refuse sound without a gesture still get the film, muted.
+        v.muted = true;
+        void v.play().catch(() => {});
+      });
+      wake();
+    } else v.pause();
   };
 
-  const sound = mode === 'sound';
+  const playing = state === 'playing';
   return (
-    <div ref={box} className={`film film-${mode}`}>
+    <div className={`film film-${state}${playing && !awake ? ' film-quiet' : ''}`} onPointerMove={playing ? wake : undefined}>
       <div className="film-frame">
         <video
           ref={ref}
@@ -68,30 +47,31 @@ export default function Film() {
           poster="/film/poster.jpg"
           preload="none"
           playsInline
-          muted={!sound}
-          controls={sound}
-          onEnded={() => setMode('poster')}
+          onPlay={() => setState('playing')}
+          onPause={() => setState((s) => (s === 'idle' ? s : 'paused'))}
+          onEnded={() => {
+            if (ref.current) ref.current.currentTime = 0;
+            setState('idle');
+            setAwake(true);
+          }}
+          onClick={toggle}
           width={1920}
           height={1080}
           aria-label="Design Intelligence launch film"
+        />
+        <button
+          type="button"
+          className="film-toggle"
+          onClick={toggle}
+          onFocus={() => setAwake(true)}
+          aria-label={playing ? 'Pause the film' : 'Play the Design Intelligence launch film, 47 seconds, with sound'}
         >
-          <track kind="captions" src="/film/launch-film.vtt" srcLang="en" label="English" default />
-        </video>
-        {!sound && (
-          <button type="button" className="film-play" onClick={withSound} aria-label="Play the Design Intelligence launch film with sound, 47 seconds">
-            <span className="film-btn" aria-hidden="true">
-              {mode === 'preview' ? (
-                <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" /></svg>
-              ) : (
-                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-              )}
-            </span>
-            <span className="film-meta">
-              <b>{mode === 'preview' ? 'Play with sound' : 'Watch the film'}</b>
-              <span className="mono">0:47 · sound on</span>
-            </span>
-          </button>
-        )}
+          {playing ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor" /><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10-6.4a.8.8 0 0 0 0-1.4l-10-6.4a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg>
+          )}
+        </button>
       </div>
     </div>
   );

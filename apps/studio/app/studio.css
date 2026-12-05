@@ -116,6 +116,8 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  flex: none;
+  white-space: nowrap;
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 650;
