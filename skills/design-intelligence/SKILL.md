@@ -71,6 +71,9 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-landing-pages` | one promise per page, hero patterns, a section library, launch checklists |
 | `di-vercel-grade-ui` | the quiet precision of developer tools: hairlines, states, keyboard paths, honest loading |
 | `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration |
+| `di-ad-creative` | paid ads that stop the scroll: hooks, offers, placements, safe zones, variant matrices |
+| `di-logo-design` | logos from brief to SVG: types, concepts, geometry, wordmarks, lockups, size tests |
+| `di-copywriting` | the words when the brief has none: voice, promise, proof, action, headlines, microcopy |
 | `di-motion-design` | UI motion and motion graphics |
 | `di-scroll-motion` | scroll-driven reveals, kinetic headlines, tickers, motion personalities, still frames for export |
 | `di-react-motion-kit` | split-text reveals, spotlight cards, magnetic buttons, aurora and grid backgrounds, in React and CSS |

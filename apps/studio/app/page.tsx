@@ -25,6 +25,9 @@ const STEPS = [
 ];
 
 const SKILLS = [
+  { n: 'di-ad-creative', d: 'Ads that stop the scroll: hook formulas, offers, safe zones per placement and variant matrices.', fresh: true },
+  { n: 'di-logo-design', d: 'Logos from brief to SVG: the seven types, concept methods, optical geometry and 16 px tests.', fresh: true },
+  { n: 'di-copywriting', d: 'The words when a brief has none: promise, proof, action, and no filler.', fresh: true },
   { n: 'di-landing-pages', d: 'One promise per page, hero patterns, a section library, conversion and launch checklists.', fresh: true },
   { n: 'di-react-motion-kit', d: 'Split-text reveals, spotlight cards, magnetic buttons, aurora and grid backgrounds, in React and CSS.', fresh: true },
   { n: 'di-react-animation', d: 'Motion, GSAP and View Transitions in React: timing tokens, exits, layout, hydration-safe.', fresh: true },
