@@ -99,7 +99,7 @@ export async function POST(req: Request) {
   const started = Date.now();
   const promptChars = system.length + messages.reduce((n, m) => n + m.content.length, 0);
   const mode = refining ? 'refine' : 'generate';
-  const task: Task = { kind: kind.id, mode, promptChars, expectChars: composing ? CONTENT_CHARS[kind.id] ?? 3000 : expectedChars(kind.id, mode, body.html?.length), budgetMs: composing ? 60_000 : BUDGET_MS };
+  const task: Task = { kind: kind.id, mode, promptChars, expectChars: composing ? CONTENT_CHARS[kind.id] ?? 3000 : expectedChars(kind.id, mode, body.html?.length), budgetMs: composing ? 60_000 : BUDGET_MS, oneCall: composing };
   const bonus = (p: string, m: string) => modelBonus(learned, `${p}:${m}`, kind.id);
   let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), bonus);
   const modelEvents: FeedbackEvent[] = [];
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
     // Instant first paint: the full design from DI's own content, replaced as soon as a model's copy arrives.
     const base = refining ? body.content : undefined;
     if (!refining) send('draft', { html: draft(kind.id, plan, concept, body.brief) });
-    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500, softMs: kind.id === 'landing' || kind.id === 'deck' ? 20_000 : 12_000 }, {
+    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500, softMs: kind.id === 'landing' || kind.id === 'deck' ? 20_000 : 12_000, graceMs: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 3000 }, {
       start: (c, n) => {
         const house = c.keyId.startsWith('house:');
         send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: n, free: house });
