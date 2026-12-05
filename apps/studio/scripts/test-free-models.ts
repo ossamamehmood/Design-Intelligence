@@ -63,7 +63,15 @@ interface Run {
   delivered?: string;
 }
 
+/** One design, retried once after a rate limit: a busy model says nothing about how well it designs. */
 async function design(model: string, kind: string): Promise<Run & { html?: string }> {
+  const r = await designOnce(model, kind);
+  if (r.ok || !/\b(rate|429)\b/i.test(r.error ?? '')) return r;
+  await new Promise((res) => setTimeout(res, 35_000));
+  return designOnce(model, kind);
+}
+
+async function designOnce(model: string, kind: string): Promise<Run & { html?: string }> {
   const t = Date.now();
   const res = await fetch(`${BASE}/api/generate`, {
     method: 'POST',

@@ -189,6 +189,22 @@ export function waitFor(c: Candidate, now = Date.now()): number {
   const cool = Math.max(cooldown.get(c.keyId) ?? 0, cooldown.get(`${c.keyId}|${c.model}`) ?? 0) - now;
   return Math.max(0, g, cool);
 }
+// Calls running right now, per (key, model). When the best model is already busy with several visitors, the next
+// visitor starts on the next best one instead of queueing behind them: the pool spreads load in quality order.
+const running = new Map<string, number>();
+const runKey = (c: Candidate) => `${c.keyId}|${c.model}`;
+export const BUSY_AT = 3;
+export function inFlight(c: Candidate): number {
+  return running.get(runKey(c)) ?? 0;
+}
+export function begin(c: Candidate) {
+  running.set(runKey(c), inFlight(c) + 1);
+}
+export function end(c: Candidate) {
+  const n = inFlight(c) - 1;
+  if (n > 0) running.set(runKey(c), n);
+  else running.delete(runKey(c));
+}
 export function coolHouse(keyId: string, ms: number) {
   if (keyId.startsWith('house:') && ms > 0) cooldown.set(keyId, Date.now() + ms);
 }

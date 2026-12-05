@@ -138,6 +138,26 @@ describe('content race: grace for a better answer', () => {
   });
 });
 
+describe('content race: spreading load', () => {
+  test('a model already busy with other visitors is skipped for the next best one that is free', async () => {
+    const { buildCandidates } = await import('../lib/providers');
+    const { raceContent } = await import('../lib/compose/race');
+    const { begin, end, BUSY_AT } = await import('../lib/freePool');
+    const list = buildCandidates(['stall', 'json'].map((m, i) => ({ id: `l${i}`, provider: 'custom', baseUrl: mock.url, key: 'test', pinnedModel: m })) as never);
+    for (let i = 0; i < BUSY_AT; i++) begin(list[0]);
+    const started: string[] = [];
+    const t = Date.now();
+    try {
+      const r = await raceContent(list, 'social', 'sys', [{ role: 'user', content: 'go' }], { signal: new AbortController().signal, deadlineMs: 40_000, maxTokens: 2000, parallel: 1, widenMs: 60_000 }, { start: (c) => started.push(c.model) });
+      assert.equal(r.winner?.model, 'json');
+      assert.deepEqual(started, ['json'], 'the busy model was not started');
+      assert.ok(Date.now() - t < 3000);
+    } finally {
+      for (let i = 0; i < BUSY_AT; i++) end(list[0]);
+    }
+  });
+});
+
 describe('composer units', () => {
   test('parseJsonLoose repairs what free models send', async () => {
     const { parseJsonLoose } = await import('../lib/compose/content');
