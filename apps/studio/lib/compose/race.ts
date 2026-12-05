@@ -145,7 +145,7 @@ export async function raceContent(
           keep(r.raw, r.cov, c);
         }
         const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
-        if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);
+        if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless) ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);
         hooks.fail?.(c, err, Date.now() - t);
       } finally {
         end(c);

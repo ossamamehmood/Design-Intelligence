@@ -17,6 +17,7 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 
 ### Free models, free photos
 - A keyless free pool (Kilo, BlockRun, OVHcloud, Pollinations, ch.at and more) with task-aware routing, hedged requests, a learned ranking per format, and a daily measurement workflow. Every model is in a registry, and `/api/free?roles=1` shows who does which job.
+- A gateway that lists a paid model among its free ones (Kilo's `recursive/flint-v1.1` answers 401 "paid model") now rests only that model. Before, one such refusal could bench every free model on that provider for a day.
 - Watermark-free photos from free Hugging Face Spaces (Z-Image Turbo, FLUX.1 Schnell, SD 3.5 Turbo, SDXL Lightning, Qwen Image): on the server with `HF_TOKEN`, anonymously, then from the visitor's browser, before falling back to keyless Pollinations.
 
 ### Learning, security, brand

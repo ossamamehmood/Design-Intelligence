@@ -18,8 +18,11 @@ export class ProviderError extends Error {
   }
 }
 
-function classify(status: number, body: string): FailureKind {
+export function classify(status: number, body: string): FailureKind {
   const b = body.toLowerCase();
+  // A gateway that lists a paid model next to its free ones refuses that one model, not the caller: the key (or a
+  // keyless provider as a whole) is fine, so this must never bench every model behind it.
+  if (/paid.?model|model.{0,40}(requires|needs).{0,30}(paid|credits|subscription|upgrade)|not (available|included) (on|in) (the )?free/.test(b)) return 'model';
   if (status === 401 || /invalid.{0,20}(api )?key|unauthor|authentication/.test(b)) return 'auth';
   if (status === 402 || /insufficient|quota|billing|credit|balance|payment/.test(b)) return 'quota';
   if (status === 429 || /rate.?limit|too many requests|resource.?exhausted/.test(b)) return /quota|daily|per.?day/.test(b) ? 'quota' : 'rate';

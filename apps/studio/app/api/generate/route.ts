@@ -326,7 +326,9 @@ export async function POST(req: Request) {
           if (!weak) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
           if (err.kind !== 'auth' && !weak) recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: false, ms: Date.now() - t0 });
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
-          if (house && !weak) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
+          // A keyless provider has no key to be wrong: an auth refusal there is about one model, so only it rests.
+          const perModel = err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless);
+          if (house && !weak) coolHouse(perModel ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
           const partial = extractHtml(lane.text);
           const relay = !weak && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);

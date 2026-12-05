@@ -127,3 +127,11 @@ test('a Space that is out of free GPU time says so', async () => {
     globalThis.fetch = real;
   }
 });
+
+test("a gateway's paid-model refusal benches that model, never the whole provider", async () => {
+  const { classify } = await import('../lib/llm');
+  assert.equal(classify(401, '{"error":{"code":"PAID_MODEL_AUTH_REQUIRED","message":"This is a paid model"}}'), 'model');
+  assert.equal(classify(403, 'This model requires a paid plan or credits'), 'model');
+  assert.equal(classify(401, '{"error":"Invalid API key"}'), 'auth');
+  assert.equal(classify(429, 'rate limit'), 'rate');
+});
