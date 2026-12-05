@@ -1,11 +1,15 @@
 """
-Builds the DESIGN INTELLIGENCE brand pack into assets/brand/.
+Builds the DESIGN INTELLIGENCE brand pack (v2) into assets/brand/.
 
   pip install fonttools uharfbuzz
   python3 scripts/brand/build_brand.py
+  node scripts/brand/render_png.mjs        # app icons and the social card, from these SVGs
 
 Wordmarks are converted to outlines (kerned with HarfBuzz), so every SVG renders the same everywhere, GitHub
 included, with no font installed. Fonts (SIL OFL) are fetched from Google Fonts into a cache folder.
+
+The mark: a square (design) and a half circle (intelligence) with a cursor-wide gap. Together they read as a D,
+the gap is the I, and it is also the text cursor where every brief begins.
 """
 import os, re, json, urllib.request
 import uharfbuzz as hb
@@ -19,10 +23,14 @@ CACHE = os.path.join(os.path.expanduser('~'), '.cache', 'di-brand-fonts')
 os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
 
 # ----------------------------------------------------------------------------------------------- brand tokens
-INK, INK2, INK3, LINE = '#07080F', '#0E1119', '#1A1F2C', '#262C3C'
-PAPER, MIST, SLATE = '#F5F7FB', '#A7B0C2', '#6E7891'
 AQUA, INDIGO, MAGENTA = '#02FEDC', '#5A5CFF', '#F502FD'
+DARK = {'canvas': '#07080F', 'surface': '#0D0F17', 'well': '#151925', 'raised': '#222838', 'text': '#F2F4F8',
+        'muted': '#A3ABBD', 'faint': '#737B90', 'accent': '#7577FF', 'verified': '#2BF5D8', 'measure': '#F24DF7'}
+LIGHT = {'canvas': '#F7F8FA', 'surface': '#FFFFFF', 'well': '#EEF0F4', 'raised': '#DFE3EA', 'text': '#0B0D14',
+         'muted': '#4A5266', 'faint': '#6A7287', 'accent': '#4446E8', 'verified': '#00806D', 'measure': '#B000B8'}
+INK, PAPER, TILE = DARK['canvas'], DARK['text'], '#0B0D14'
 GRAD = f'<linearGradient id="dig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{AQUA}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{MAGENTA}"/></linearGradient>'
+WORD_FONT, WORD_WEIGHT, WORD_TRACK = 'Host Grotesk', 600, -0.035
 
 
 def font(family, weight):
@@ -52,20 +60,19 @@ def outline(text, family, weight, size, tracking=0.0):
     return ' '.join(c for c in d if c), x - tracking * size
 
 
-def mark(size=128, tile=True, mono=None):
-    """The lens: a ring that sees, a pupil that thinks. Drawn on a 128 grid."""
-    stroke = mono or 'url(#dig)'
-    pupil = mono or PAPER
-    g = []
-    if tile:
-        g.append(f'<rect x="8" y="8" width="112" height="112" rx="30" fill="{INK if not mono else "none"}" stroke="{stroke}" stroke-width="4"/>')
-    g.append(f'<circle cx="64" cy="64" r="28" fill="none" stroke="{stroke}" stroke-width="6"/>')
-    g.append(f'<circle cx="64" cy="64" r="9" fill="{pupil}"/>')
-    return '\n'.join(g)
+def glyph(square=PAPER, arc='url(#dig)'):
+    """The mark without a tile, on a 128 grid: square 52x60, a 8-unit gap, half circle of radius 30."""
+    return f'<rect x="19" y="34" width="52" height="60" fill="{square}"/><path d="M79 34a30 30 0 0 1 0 60z" fill="{arc}"/>'
+
+
+def tile(arc='url(#dig)'):
+    """The app tile: same idea, sized for a rounded square."""
+    return f'<rect width="128" height="128" rx="28" fill="{TILE}"/><rect x="24" y="40" width="40" height="48" fill="{PAPER}"/><path d="M71 40a24 24 0 0 1 0 48z" fill="{arc}"/>'
 
 
 def svg(w, h, body, label, defs=GRAD):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" role="img" aria-label="{label}">\n<defs>{defs}</defs>\n{body}\n</svg>\n'
+    d = f'\n<defs>{defs}</defs>' if defs else ''
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" role="img" aria-label="{label}">{d}\n{body}\n</svg>\n'
 
 
 def write(name, data):
@@ -75,44 +82,52 @@ def write(name, data):
 
 WORD = 'Design Intelligence'
 # ------------------------------------------------------------------------------------------------------ marks
-write('di-mark.svg', svg(128, 128, mark(), 'Design Intelligence mark'))
-write('di-mark-glyph.svg', svg(128, 128, mark(tile=False), 'Design Intelligence mark'))
-write('di-mark-white.svg', svg(128, 128, mark(mono=PAPER), 'Design Intelligence mark', ''))
-write('di-mark-ink.svg', svg(128, 128, mark(mono=INK), 'Design Intelligence mark', ''))
-# Favicon: the tile at small sizes needs a heavier ring.
-write('favicon.svg', svg(64, 64, f'<rect x="2" y="2" width="60" height="60" rx="16" fill="{INK}" stroke="url(#dig)" stroke-width="3"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="url(#dig)" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="{PAPER}"/>', 'Design Intelligence'))
+write('di-mark.svg', svg(128, 128, tile(), 'Design Intelligence'))
+write('di-mark-glyph.svg', svg(128, 128, glyph(PAPER), 'Design Intelligence mark, for dark grounds'))
+write('di-mark-glyph-light.svg', svg(128, 128, glyph(TILE), 'Design Intelligence mark, for light grounds'))
+write('di-mark-white.svg', svg(128, 128, glyph(PAPER, PAPER), 'Design Intelligence mark', ''))
+write('di-mark-ink.svg', svg(128, 128, glyph(TILE, TILE), 'Design Intelligence mark', ''))
+# Favicon: the tile, with the shapes enlarged so the gap survives at 16 px.
+write('favicon.svg', svg(64, 64, f'<rect width="64" height="64" rx="14" fill="{TILE}"/><rect x="10" y="17" width="22" height="30" fill="{PAPER}"/><path d="M36 17a15 15 0 0 1 0 30z" fill="url(#dig)"/>', 'Design Intelligence'))
 
 # -------------------------------------------------------------------------------------------------- wordmarks
-d, w = outline(WORD, 'Funnel Display', 600, 64, -0.025)
-for theme, col in (('dark', PAPER), ('light', INK)):
-    write(f'di-wordmark-{theme}.svg', svg(round(w + 4), 80, f'<path transform="translate(2 60)" fill="{col}" d="{d}"/>', 'Design Intelligence'))
-    # Horizontal lockup: mark at cap-height x 1.6, gap = ring radius.
-    H = 120; m = 120 / 128; gap = 26
-    body = f'<g transform="translate(0 0) scale({m:.4f})">{mark()}</g><path transform="translate({120 + gap} 82)" fill="{col}" d="{d}"/>'
-    write(f'di-lockup-{theme}.svg', svg(round(120 + gap + w + 4), H, body, 'Design Intelligence'))
-    # Stacked lockup.
-    d2, w2 = outline('Design', 'Funnel Display', 600, 64, -0.025)
-    d3, w3 = outline('Intelligence', 'Funnel Display', 600, 64, -0.025)
+d, w = outline(WORD, WORD_FONT, WORD_WEIGHT, 64, WORD_TRACK)
+d2, w2 = outline('Design', WORD_FONT, WORD_WEIGHT, 64, WORD_TRACK)
+d3, w3 = outline('Intelligence', WORD_FONT, WORD_WEIGHT, 64, WORD_TRACK)
+for theme, col in (('dark', PAPER), ('light', TILE)):
+    write(f'di-wordmark-{theme}.svg', svg(round(w + 4), 80, f'<path transform="translate(2 60)" fill="{col}" d="{d}"/>', 'Design Intelligence', ''))
+    # Horizontal lockup: the glyph's square matches the wordmark's cap height plus descender room; gap = square width / 2.
+    m = 96 / 128
+    body = f'<g transform="translate(-14 -4.5) scale({m:.4f})">{glyph(col)}</g><path transform="translate({96 - 14 + 6} 66)" fill="{col}" d="{d}"/>'
+    write(f'di-lockup-{theme}.svg', svg(round(96 - 14 + 6 + w + 4), 96, body, 'Design Intelligence'))
+    # Stacked lockup, with the app tile.
     W = max(w2, w3) + 8
-    body = f'<g transform="translate({(W - 140) / 2:.1f} 0) scale({140/128:.4f})">{mark()}</g><path transform="translate({(W - w2) / 2:.1f} 214)" fill="{col}" d="{d2}"/><path transform="translate({(W - w3) / 2:.1f} 282)" fill="{col}" d="{d3}"/>'
+    body = f'<g transform="translate({(W - 140) / 2:.1f} 0) scale({140/128:.4f})">{tile()}</g><path transform="translate({(W - w2) / 2:.1f} 214)" fill="{col}" d="{d2}"/><path transform="translate({(W - w3) / 2:.1f} 282)" fill="{col}" d="{d3}"/>'
     write(f'di-lockup-stacked-{theme}.svg', svg(round(W), 300, body, 'Design Intelligence'))
-
-# Gradient wordmark for hero moments.
-dg, wg = outline('Intelligence', 'Funnel Display', 600, 64, -0.025)
-da, wa = outline('Design ', 'Funnel Display', 600, 64, -0.025)
-gl = f'<linearGradient id="dgt" gradientUnits="userSpaceOnUse" x1="{wa:.0f}" y1="0" x2="{wa + wg:.0f}" y2="0"><stop offset="0" stop-color="{AQUA}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{MAGENTA}"/></linearGradient>'
-write('di-wordmark-gradient.svg', svg(round(wa + wg + 4), 80, f'<g transform="translate(2 60)"><path fill="{PAPER}" d="{da}"/><path transform="translate({wa:.2f} 0)" fill="url(#dgt)" d="{dg}"/></g>', 'Design Intelligence', gl.replace(f'x1="{wa:.0f}"', 'x1="0"').replace(f'x2="{wa + wg:.0f}"', f'x2="{wg:.0f}"')))
+stale = os.path.join(OUT, 'di-wordmark-gradient.svg')
+if os.path.exists(stale):
+    os.remove(stale)
 
 # ------------------------------------------------------------------------------------------------------ tokens
 tokens = {
     'color': {
-        'ink': INK, 'ink-2': INK2, 'ink-3': INK3, 'line': LINE, 'paper': PAPER, 'mist': MIST, 'slate': SLATE,
-        'aqua': AQUA, 'indigo': INDIGO, 'magenta': MAGENTA,
-        'gradient': f'linear-gradient(110deg, {AQUA} 0%, {INDIGO} 50%, {MAGENTA} 100%)',
+        'dark': DARK, 'light': LIGHT,
+        'brand': {'aqua': AQUA, 'indigo': INDIGO, 'magenta': MAGENTA,
+                  'gradient': f'linear-gradient(135deg, {AQUA} 0%, {INDIGO} 50%, {MAGENTA} 100%)'},
     },
-    'font': {'display': 'Funnel Display', 'body': 'Geist', 'mono': 'Geist Mono'},
-    'radius': {'sm': '8px', 'md': '14px', 'lg': '22px', 'tile': '30/128 of the tile'},
+    'usage': {
+        'gradient': 'The mark and one signature moment per view. Never a fill for buttons, cards or backgrounds.',
+        'accent': 'Interactive: links, buttons, focus, selection.',
+        'verified': 'Passed checks and live states.',
+        'measure': 'Measurements, rulers and redlines.',
+    },
+    'font': {'display': 'Host Grotesk', 'body': 'Host Grotesk', 'mono': 'Geist Mono'},
+    'radius': {'sm': '6px', 'md': '12px', 'lg': '18px', 'tile': '28/128 of the tile'},
 }
 write('tokens.json', json.dumps(tokens, indent=2) + '\n')
-write('tokens.css', ':root{\n' + '\n'.join(f'  --di-{k}: {v};' for k, v in tokens['color'].items()) + f"\n  --di-font-display: '{tokens['font']['display']}', 'Geist', system-ui, sans-serif;\n  --di-font-body: 'Geist', system-ui, sans-serif;\n  --di-font-mono: 'Geist Mono', ui-monospace, monospace;\n}}\n")
+css = [':root,', "[data-theme='dark'] {"] + [f'  --di-{k}: {v};' for k, v in DARK.items()] + ['}', "[data-theme='light'] {"] + [f'  --di-{k}: {v};' for k, v in LIGHT.items()] + ['}', ':root {']
+css += [f'  --di-aqua: {AQUA};', f'  --di-indigo: {INDIGO};', f'  --di-magenta: {MAGENTA};', f"  --di-gradient: {tokens['color']['brand']['gradient']};",
+        "  --di-font-display: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;", "  --di-font-body: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;",
+        "  --di-font-mono: 'Geist Mono', ui-monospace, monospace;", '}']
+write('tokens.css', '\n'.join(css) + '\n')
 print('brand pack written to', OUT)

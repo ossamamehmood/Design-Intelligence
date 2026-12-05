@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 import KeysDialog from './KeysDialog';
 import Preview, { type AuditResult, type PreviewHandle } from './Preview';
 import type { KeyConfig } from '@/lib/providers';
@@ -55,7 +56,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const params = useSearchParams();
   const [keys, setKeys] = useState<KeyConfig[]>([]);
   const [keysOpen, setKeysOpen] = useState(false);
-  const [brief, setBrief] = useState('');
+  const [brief, setBrief] = useState(() => (params.get('brief') ?? '').slice(0, 2000));
   const [kind, setKind] = useState(params.get('kind') ?? 'landing');
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>('auto');
   const [useColor, setUseColor] = useState(false);
@@ -415,6 +416,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
         </div>
         <div className="st-actions">
           {modelLine && <span className="model-pill mono" title="Model that wrote the current design">{modelLine}</span>}
+          <ThemeToggle />
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setKeysOpen(true)}>
             <span className="led ok" aria-hidden="true" />
             {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''} + free` : 'Free models'}

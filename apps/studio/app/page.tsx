@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import brain from '@/lib/brain.json';
 import { KINDS } from '@/lib/prompt';
-import Field from '@/components/landing/Field';
 import Film from '@/components/landing/Film';
-import HeroDemo from '@/components/landing/HeroDemo';
-import { SHOWCASE } from '@/lib/showcase';
+import HeroBrief from '@/components/landing/HeroBrief';
+import LiveCanvas from '@/components/landing/LiveCanvas';
+import WorkGallery from '@/components/landing/WorkGallery';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 import './landing.css';
 
 const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
@@ -48,8 +49,15 @@ const TRANSCRIPT = [
   'Design Intelligence. Brief in. Finished design out.',
 ];
 
+const CHECKS = ['Text contrast 4.5:1 or better', 'No sideways scroll at 390 px', 'Tap targets 44 px or larger', 'Headings in order', 'Images sized, zero layout shift', 'No emoji icons or lorem ipsum'];
+
 function Arrow() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+/** A section's "frame label", the way a design tool names a frame. */
+function Frame({ n, children }: { n: string; children: React.ReactNode }) {
+  return <p className="frame-label mono"><span>{n}</span>{children}</p>;
 }
 
 export default function Home() {
@@ -59,130 +67,93 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
         <div className="nav-in">
-          <Link href="/" className="brand" aria-label="Design Intelligence home"><Lockup size={30} /></Link>
+          <Link href="/" className="brand" aria-label="Design Intelligence home"><Lockup size={26} /></Link>
           <nav aria-label="Primary">
             <ul>
               <li><a href="#work">Work</a></li>
-              <li><a href="#how">How it thinks</a></li>
-              <li><a href="#skills">Skills</a></li>
+              <li><a href="#how">How it works</a></li>
               <li><a href="#film">Film</a></li>
+              <li><a href="#build">Skills</a></li>
               <li><Link href="/brand">Brand</Link></li>
             </ul>
           </nav>
           <div className="nav-cta">
-            <a className="gh" href={REPO} aria-label="Design Intelligence on GitHub">
+            <ThemeToggle />
+            <a className="icon-btn" href={REPO} aria-label="Design Intelligence on GitHub">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
             </a>
-            <Link href="/studio" className="btn btn-sm btn-signal">Open Studio</Link>
+            <Link href="/studio" className="btn btn-sm btn-primary">Open Studio</Link>
           </div>
         </div>
       </header>
 
       <main id="main">
         {/* ------------------------------------------------------------------ hero */}
-        <section className="hero">
-          <Field focus={[0.74, 0.42]} />
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="wrap hero-in">
+        <section className="hero canvas-bg">
+          <div className="wrap">
             <div className="hero-copy">
-              <p className="eyebrow hero-rise" style={{ ['--i' as string]: 0 }}>Free · No API keys · Works inside any AI</p>
-              <h1 className="hero-title">
-                {'Brief in.'.split(' ').map((w, i) => <span key={i} className="w" style={{ ['--i' as string]: i + 1 }}>{w} </span>)}
-                <br />
-                {'Finished design out.'.split(' ').map((w, i) => <span key={i} className="w grad" style={{ ['--i' as string]: i + 3 }}>{w} </span>)}
-              </h1>
-              <p className="lede hero-rise" style={{ ['--i' as string]: 6 }}>
-                Design Intelligence reads your brief, picks a direction and solves the colour, type and layout. Then it checks every page in a real browser and fixes what breaks, before you see it.
+              <p className="hero-tag mono rise" style={{ ['--i' as string]: 0 }}>
+                <span className="dot" aria-hidden="true" />Free models · No API keys · Works inside any AI
               </p>
-              <div className="hero-cta hero-rise" style={{ ['--i' as string]: 7 }}>
-                <Link href="/studio" className="btn btn-signal">Start designing<Arrow /></Link>
-                <a href="#film" className="btn btn-ghost play-btn">
-                  <span className="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-                  Watch the film <span className="mono dim">0:42</span>
-                </a>
-              </div>
-              <dl className="hero-stats hero-rise" style={{ ['--i' as string]: 8 }}>
-                <div><dt>18-30 s</dt><dd>per finished page</dd></div>
-                <div><dt>0</dt><dd>keys or accounts needed</dd></div>
-                <div><dt>{brain.skillCount}</dt><dd>design skills, routed per job</dd></div>
-              </dl>
+              <h1 className="hero-title">
+                <span className="line rise" style={{ ['--i' as string]: 1 }}>Brief in.<i className="cursor" aria-hidden="true" /></span>
+                <span className="line rise" style={{ ['--i' as string]: 2 }}>Finished design out.</span>
+              </h1>
+              <p className="lede rise" style={{ ['--i' as string]: 3 }}>
+                Design Intelligence reads your brief, commits to a direction and solves colour, type and layout. Then it checks the page in a real browser and fixes what breaks, before you see it.
+              </p>
+              <div className="rise" style={{ ['--i' as string]: 4 }}><HeroBrief /></div>
             </div>
-            <div className="hero-demo hero-rise" style={{ ['--i' as string]: 4 }}>
-              <HeroDemo />
-            </div>
+          </div>
+          <div className="wrap hero-stage rise" style={{ ['--i' as string]: 5 }}>
+            <span className="redline redline-x mono" aria-hidden="true"><i />1440<i /></span>
+            <LiveCanvas />
           </div>
         </section>
 
-        <section className="band" aria-label="Works inside these tools, with these free models">
-          <p className="mono band-label">Works inside</p>
-          <Marquee items={[...CLIENTS, ...FREE]} />
+        {/* ------------------------------------------------------------------ spec strip */}
+        <section className="spec" aria-label="Design Intelligence in numbers">
+          <div className="wrap">
+            <dl className="spec-row">
+              <div><dt className="mono">Skills</dt><dd>{brain.skillCount}</dd><small>design playbooks, routed per job</small></div>
+              <div><dt className="mono">Directions</dt><dd>13</dd><small>scored against every brief</small></div>
+              <div><dt className="mono">Widths checked</dt><dd>3</dd><small>390, 820 and 1440 px, every page</small></div>
+              <div><dt className="mono">Keys needed</dt><dd>0</dd><small>free models by default</small></div>
+            </dl>
+          </div>
+          <div className="spec-band">
+            <p className="mono band-label">Works inside</p>
+            <Marquee items={[...CLIENTS, ...FREE]} />
+          </div>
         </section>
 
         {/* ------------------------------------------------------------------ work */}
-        <section id="work" className="work">
+        <section id="work" className="sec work">
           <div className="wrap">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow">The proof</p>
-              <h2>Five briefs. Five pages. <span className="grad">One try each.</span></h2>
-              <p className="sub">Every page below came straight out of DI on free models, in under 31 seconds, untouched. Hover to scroll the page, or open it live.</p>
-            </div>
-            <ul className="work-grid">
-              {SHOWCASE.map((s, i) => (
-                <li key={s.id} className={`work-card ${i < 2 ? 'big' : ''}`} data-reveal style={{ ['--i' as string]: i % 3 }}>
-                  <a href={`/showcase/${s.id}.html`} target="_blank" rel="noopener" aria-label={`Open the ${s.name} page DI made, in a new tab`}>
-                    <div className="work-bar" aria-hidden="true"><i /><i /><i /><span className="mono">{s.url}</span><em className="mono">{s.secs.toFixed(1)} s</em></div>
-                    <div className="work-shot">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/showcase/${s.id}-long.webp`} alt={`The ${s.name} landing page, generated by DI`} loading="lazy" width={960} height={4800} />
-                    </div>
-                    <div className="work-meta">
-                      <div>
-                        <b>{s.name}</b>
-                        <span className="mono">{s.direction} · {s.type}</span>
-                      </div>
-                      <span className="work-pal" aria-hidden="true">{s.palette.map((c) => <i key={c} style={{ background: c }} />)}</span>
-                    </div>
-                    <p className="work-brief">“{s.brief}”</p>
-                    <p className="work-model mono">{s.model} <span>Open live ↗</span></p>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ film */}
-        <section id="film" className="film-sec">
-          <Field focus={[0.5, 0.55]} rings={26} className="soft" />
-          <div className="wrap">
-            <div className="section-head center" data-reveal>
-              <p className="eyebrow">The launch film</p>
-              <h2>Forty-two seconds. <span className="grad">Made with DI’s own skills.</span></h2>
-              <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored by a few hundred lines of Python. The project ships in the repo, so your agent can make one too.</p>
-            </div>
-            <div data-reveal style={{ ['--i' as string]: 1 }}><Film /></div>
-            <details className="transcript" data-reveal style={{ ['--i' as string]: 2 }}>
-              <summary className="mono">Read the transcript</summary>
-              {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
-            </details>
+            <header className="sec-head" data-reveal>
+              <Frame n="02">Work</Frame>
+              <h2>Five briefs. Five pages. One try each.</h2>
+              <p className="sub">Every page here came straight out of DI on free models, in under 31 seconds, untouched. Pick a brief and scroll the page it became.</p>
+            </header>
+            <div data-reveal style={{ ['--i' as string]: 1 }}><WorkGallery /></div>
           </div>
         </section>
 
         {/* ------------------------------------------------------------------ how */}
-        <section id="how" className="how">
+        <section id="how" className="sec how">
           <div className="wrap how-in">
-            <div className="how-head" data-reveal>
-              <p className="eyebrow">How it thinks</p>
-              <h2>A creative director <span className="grad">before</span> a code generator.</h2>
-              <p className="sub">Most AI design tools start typing. DI decides first, then holds the model to its decisions. Here is one real run, Kiln, second by second.</p>
+            <header className="how-head" data-reveal>
+              <Frame n="03">Process</Frame>
+              <h2>It decides before it types.</h2>
+              <p className="sub">Most AI design tools start writing code straight away. DI works like a creative director first, then holds the model to its decisions. Here is one real run, Kiln, second by second.</p>
               <Link href="/studio" className="btn btn-ghost">Try a brief<Arrow /></Link>
-            </div>
+            </header>
             <ol className="rail" data-rail>
-              {STEPS.map((s) => (
+              {STEPS.map((s, n) => (
                 <li key={s.t} data-step>
-                  <span className="at mono">{s.at}</span>
-                  <span className="node" aria-hidden="true" />
-                  <div className="step-body" data-at={s.at}>
+                  <span className="node mono" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+                  <div className="step">
+                    <p className="step-at mono">{s.at}</p>
                     <h3>{s.t}</h3>
                     <p>{s.d}</p>
                     <div className="chips">{s.chips.map((c) => <span key={c} className="mono">{c}</span>)}</div>
@@ -193,28 +164,37 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ compare */}
-        <section className="slop">
+        {/* ------------------------------------------------------------------ standards */}
+        <section className="sec standards">
           <div className="wrap">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow">No slop</p>
-              <h2>Same prompt. <span className="grad">Different standards.</span></h2>
-              <p className="sub">Purple gradients on everything, centred everything, emoji icons and lorem ipsum get caught before you ever see them. Drag to compare.</p>
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="04">Standards</Frame>
+                <h2>Same prompt. Different standards.</h2>
+              </div>
+              <p className="sub">Purple gradients on everything, emoji icons and lorem ipsum get caught before you see them. Drag the handle to compare.</p>
+            </header>
+            <div className="std-grid">
+              <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}>
+                <CompareSlider />
+              </div>
+              <ul className="audit" data-reveal style={{ ['--i' as string]: 2 }} aria-label="Checks DI runs on every page">
+                {CHECKS.map((c) => <li key={c}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{c}</li>)}
+              </ul>
             </div>
-            <div data-reveal style={{ ['--i' as string]: 1 }}><CompareSlider /></div>
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ what it makes */}
-        <section id="make" className="make">
+        {/* ------------------------------------------------------------------ formats */}
+        <section id="make" className="sec make">
           <div className="wrap">
-            <div className="section-head" data-reveal>
-              <p className="eyebrow">What it makes</p>
-              <h2>From a logo to a <span className="grad">launch</span>.</h2>
-            </div>
+            <header className="sec-head" data-reveal>
+              <Frame n="05">Formats</Frame>
+              <h2>From a logo to a launch.</h2>
+            </header>
             <div className="bento">
-              <article className="cell c-web" data-reveal>
-                <div className="cell-copy"><h3>Websites and apps</h3><p>Responsive pages with motion, shader skies and real copy. Checked at three widths.</p></div>
+              <article className="cell c-web sel-hover" data-reveal>
+                <div className="cell-copy"><h3>Websites and apps</h3><p>Responsive pages with motion, real copy and working layouts. Checked at three widths.</p></div>
                 <div className="phones" aria-hidden="true">
                   {['tidewell', 'kiln', 'orbit'].map((id) => (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -222,25 +202,25 @@ export default function Home() {
                   ))}
                 </div>
               </article>
-              <article className="cell c-brand" data-reveal style={{ ['--i' as string]: 1 }}>
-                <div className="mono-tile" aria-hidden="true">K</div>
-                <div className="pal" aria-hidden="true">{['#F7F4EF', '#9A523C', '#FFF4F1', '#211F1C'].map((c) => <i key={c} style={{ background: c }} />)}</div>
-                <div className="cell-copy"><h3>Brands</h3><p>Logo concepts, lockups, palettes, type and guidelines as PDF.</p></div>
+              <article className="cell c-brand sel-hover" data-reveal style={{ ['--i' as string]: 1 }}>
+                <div className="brand-demo" aria-hidden="true">
+                  <span className="bd-mark">K</span>
+                  <span className="bd-pal">{['#F7F4EF', '#9A523C', '#FFF4F1', '#211F1C'].map((c) => <i key={c} style={{ background: c }} />)}</span>
+                </div>
+                <div className="cell-copy"><h3>Brands</h3><p>Logo concepts, lockups, palettes, type and guidelines.</p></div>
               </article>
-              <article className="cell c-motion" data-reveal style={{ ['--i' as string]: 2 }}>
-                <div className="spin-lens" aria-hidden="true"><Logo size={96} tile={false} /></div>
+              <article className="cell c-motion sel-hover" data-reveal style={{ ['--i' as string]: 2 }}>
+                <div className="motion-demo" aria-hidden="true"><Logo size={84} /></div>
                 <div className="cell-copy"><h3>Motion and video</h3><p>Logo stings, reels and launch films as MP4, Lottie or Remotion code.</p></div>
               </article>
-              <article className="cell c-check" data-reveal style={{ ['--i' as string]: 1 }}>
-                <div className="cell-copy"><h3>Checked, not hoped</h3><p>Every page is audited in a real browser and fixed.</p></div>
-                <ul className="audit" aria-label="Checks DI runs">
-                  {['Contrast 4.5:1 or better', 'No overflow at 390 px', 'Tap targets 44 px', 'Headings in order', 'Images sized, zero shift'].map((c) => <li key={c}>{c}</li>)}
-                </ul>
+              <article className="cell c-deck sel-hover" data-reveal style={{ ['--i' as string]: 1 }}>
+                <div className="deck-demo" aria-hidden="true"><i /><i /><i /></div>
+                <div className="cell-copy"><h3>Decks and posts</h3><p>Pitch decks, carousels, stories and posters, sized exactly.</p></div>
               </article>
-              <article className="cell c-export" data-reveal style={{ ['--i' as string]: 2 }}>
+              <article className="cell c-export sel-hover" data-reveal style={{ ['--i' as string]: 2 }}>
                 <div className="cell-copy"><h3>Out to anything</h3><p>Editable Figma layers, React, clean HTML, PNG, PDF, SVG and design tokens.</p></div>
                 <div className="layers" aria-hidden="true">
-                  {['Frame · Hero', 'Text · Headline', 'Frame · Features', 'Vector · Logo', 'Text · Button'].map((l, n) => <span key={l} style={{ ['--d' as string]: n }}>{l}</span>)}
+                  {['Frame · Hero', 'Text · Headline', 'Frame · Features', 'Vector · Logo', 'Text · Button'].map((l, n) => <span key={l} className="mono" style={{ ['--d' as string]: n }}>{l}</span>)}
                 </div>
               </article>
             </div>
@@ -251,49 +231,47 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ models */}
-        <section id="models" className="models">
-          <div className="wrap models-in">
-            <div data-reveal>
-              <p className="eyebrow">Any AI, or none</p>
-              <h2>Free models first. <span className="grad">Your key when you want it.</span></h2>
-              <p className="sub">DI ships with a pool of free models that needs no key and no sign-up. It tests them on real designs, races the best three for every page and swaps out any that get busy. Paste your own key for premium models; the free pool stays as backup.</p>
-              <ul className="checks">
-                <li>Use it inside Claude, ChatGPT, Gemini, Cursor, Codex or Copilot over MCP</li>
-                <li>Or call it over REST, OpenAPI or plain function calling</li>
-                <li>Local models through Ollama and LM Studio</li>
-                <li>Keys stay in your browser, never on a server</li>
-              </ul>
-            </div>
-            <div className="orbit" data-reveal style={{ ['--i' as string]: 1 }} aria-hidden="true">
-              <div className="orbit-ring r1" /><div className="orbit-ring r2" />
-              {['Claude', 'ChatGPT', 'Cursor', 'Gemini', 'Codex'].map((c, i, a) => <span key={c} className="chip o1" style={{ ['--k' as string]: i / a.length }}>{c}</span>)}
-              {['DeepSeek', 'Qwen', 'Kimi', 'GLM', 'Llama', 'Mistral', 'Copilot'].map((c, i, a) => <span key={c} className="chip o2" style={{ ['--k' as string]: i / a.length }}>{c}</span>)}
-              <div className="orbit-core"><Logo size={120} /></div>
-            </div>
+        {/* ------------------------------------------------------------------ film */}
+        <section id="film" className="sec film-sec">
+          <div className="wrap">
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="06">Film</Frame>
+                <h2>Forty-two seconds, made with DI’s own skills.</h2>
+              </div>
+              <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored in Python. The project ships in the repo, so your agent can make one too.</p>
+            </header>
+            <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}><Film /></div>
+            <details className="transcript" data-reveal style={{ ['--i' as string]: 2 }}>
+              <summary className="mono">Read the transcript</summary>
+              {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
+            </details>
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ skills */}
-        <section id="skills" className="skills">
+        {/* ------------------------------------------------------------------ build */}
+        <section id="build" className="sec build">
           <div className="wrap">
-            <div className="skills-head">
-              <div data-reveal>
-                <p className="eyebrow">Skills any AI can call</p>
-                <h2>The playbooks are <span className="grad">yours too.</span></h2>
-                <p className="sub">Everything DI knows lives in plain Markdown skills with an MCP server and a REST API on top. Any model can search them, load them and run their scripts, so your agent designs the way DI does.</p>
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="07">Skills and MCP</Frame>
+                <h2>The same brain, inside your agent.</h2>
               </div>
-              <pre className="call mono" data-reveal style={{ ['--i' as string]: 1 }}><code>
+              <p className="sub">Everything DI knows lives in plain Markdown skills, with an MCP server and a REST API on top. Claude, ChatGPT, Cursor, Codex or a local model can search them, load them and run their scripts.</p>
+            </header>
+            <div className="build-grid">
+              <div data-reveal style={{ ['--i' as string]: 1 }}><InstallTabs /></div>
+              <pre className="call mono" data-reveal style={{ ['--i' as string]: 2 }}><code>
                 <span className="c">{'// from Claude, ChatGPT, Cursor or a local model'}</span>{'\n'}
                 <span className="f">di_search_skills</span>{'({ query: "landing page hero motion" })\n'}
-                <span className="c">{'→ di-landing-pages, di-react-motion-kit, di-scroll-motion'}</span>{'\n\n'}
+                <span className="c">{'→ di-landing-pages, di-react-motion-kit'}</span>{'\n\n'}
                 <span className="f">di_load_skill</span>{'({ name: "di-landing-pages" })\n'}
                 <span className="f">di_run_skill_script</span>{'({ name: "di-remotion-video",\n  script: "voiceover.py" })'}
               </code></pre>
             </div>
             <ul className="skill-grid">
               {SKILLS.map((s, i) => (
-                <li key={s.n} data-reveal style={{ ['--i' as string]: i % 4 }}>
+                <li key={s.n} className="sel-hover" data-reveal style={{ ['--i' as string]: i % 4 }}>
                   <span className="mono">{s.n}{s.fresh && <em>New</em>}</span>
                   <p>{s.d}</p>
                 </li>
@@ -303,13 +281,13 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------------ learn */}
-        <section className="learn">
+        <section className="sec learn">
           <div className="wrap learn-in">
-            <div data-reveal>
-              <p className="eyebrow">Learns on its own</p>
-              <h2>Every rating makes the <span className="grad">next</span> design better.</h2>
-              <p className="sub">DI watches what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains, evolves new strategies and puts them live. No briefs, names or keys are kept.</p>
-            </div>
+            <header data-reveal>
+              <Frame n="08">Learning</Frame>
+              <h2>Every rating makes the next design better.</h2>
+              <p className="sub">DI notices what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains and puts the winners live. No briefs, names or keys are stored.</p>
+            </header>
             <ol className="loop" data-reveal style={{ ['--i' as string]: 1 }}>
               {[['Observe', 'Picks, exports, ratings, model results'], ['Retrain', 'Every 2 hours, bounded and spam-resistant'], ['Evolve', 'New strategies compete; winners get traffic'], ['Improve', 'Live for everyone, no deploy needed']].map(([t, d], i) => (
                 <li key={t}><span className="mono">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><small>{d}</small></li>
@@ -318,27 +296,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ build */}
-        <section id="build" className="build">
-          <div className="wrap build-in">
-            <div data-reveal>
-              <p className="eyebrow">For developers and agents</p>
-              <h2>The same brain, inside <span className="grad">your</span> agent.</h2>
-              <p className="sub">DI is a skill pack and an MCP server for Claude Code, Cursor, Codex, Gemini CLI, VS Code and more. One line installs it all.</p>
-            </div>
-            <div data-reveal style={{ ['--i' as string]: 1 }}><InstallTabs /></div>
-          </div>
-        </section>
-
         {/* ------------------------------------------------------------------ final */}
-        <section className="final">
-          <div className="final-ring" aria-hidden="true" />
+        <section className="final canvas-bg">
           <div className="wrap">
-            <div className="final-mark" data-reveal><Logo size={88} /></div>
-            <h2 data-reveal style={{ ['--i' as string]: 1 }}>Stop shipping <span className="grad">defaults.</span></h2>
+            <div className="final-mark" data-reveal><Logo size={120} /></div>
+            <h2 data-reveal style={{ ['--i' as string]: 1 }}>Stop shipping defaults.</h2>
             <p className="sub" data-reveal style={{ ['--i' as string]: 2 }}>Type one brief. Get a page you’d be happy to put your name on.</p>
             <div className="final-cta" data-reveal style={{ ['--i' as string]: 3 }}>
-              <Link href="/studio" className="btn btn-signal">Open DI Studio<Arrow /></Link>
+              <Link href="/studio" className="btn btn-primary">Open DI Studio<Arrow /></Link>
               <a href={REPO} className="btn btn-ghost">Star on GitHub</a>
             </div>
           </div>
@@ -347,7 +312,7 @@ export default function Home() {
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <Lockup size={26} />
+          <Lockup size={22} />
           <p className="mono">Design Intelligence by Ossama Mehmood. Showcase pages are unedited DI output; their copy and numbers are samples.</p>
           <ul>
             <li><Link href="/studio">Studio</Link></li>
