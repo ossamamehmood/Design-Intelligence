@@ -74,7 +74,7 @@ ${p.card === 'hard' ? '.btn{border:2px solid var(--color-text);box-shadow:4px 4p
 ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--color-border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--color-border-subtle) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 30% 20%,#000 20%,transparent 75%);opacity:.55;pointer-events:none}' : p.texture === 'dots' ? '.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in oklch,var(--color-accent) 40%,transparent) 1.5px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 70%);opacity:.5;pointer-events:none}' : ''}
 .hero .wrap{position:relative;z-index:2}
 .hero.has-sky::before{z-index:1;opacity:.22}
-.hero.has-sky .lead,.hero.has-sky .stats span,.hero.has-sky .eb{color:var(--color-text)}
+.hero.has-sky .lead,.hero.has-sky .stats span${p.eyebrow === 'tag' || p.eyebrow === 'pill' ? '' : ',.hero.has-sky .eb'}{color:var(--color-text)}
 .hero.has-sky .stats,.hero.has-sky .stats>div+div{border-color:color-mix(in srgb,var(--color-text) 22%,transparent)}
 /* stage: a product hero over the light field, the app as a glass window with a glow beneath */
 .stage .visual::before{content:"";position:absolute;inset:12% 6% -4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-accent) 55%,transparent),transparent);filter:blur(48px);z-index:-1;pointer-events:none}
@@ -129,7 +129,7 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .ph{margin:0;position:relative;overflow:hidden;border-radius:${p.card === 'hard' ? '0' : 'var(--radius-xl)'};aspect-ratio:4/5;background:var(--color-surface-sunken);${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:8px 8px 0 var(--color-text)' : ''}}
 .ph.wide{aspect-ratio:16/10}
 .ph-art{position:absolute;inset:0;background:linear-gradient(155deg,color-mix(in oklch,var(--color-accent) 12%,var(--color-surface-sunken)),var(--color-surface-sunken) 55%,color-mix(in oklch,var(--color-text) 6%,var(--color-surface-sunken)))}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-standard)}
+.ph img{position:absolute;inset:0 0 auto 0;width:100%;height:112%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-standard)}
 .ph img.in{opacity:1}
 .float{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,40px);background:var(--color-surface);color:var(--color-text);padding:var(--space-4) var(--space-5);border-radius:var(--card-r);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);max-width:260px;${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:4px 4px 0 var(--color-text)' : ''}}
 .float b{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;font-variant-numeric:tabular-nums}
@@ -437,7 +437,9 @@ function stack(c: LandingContent): string {
 function freshStat(c: LandingContent, n: number) {
   const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9%]/g, '');
   const shown = new Set(c.hero.stats.map((s) => norm(s.value)));
-  const fresh = c.stats.items.filter((s) => !shown.has(norm(s.value)));
+  // A zero ("0 incidents") is a fine fact in a row of figures but a strange headline number for a big card.
+  const zero = (v: string) => /^[^1-9]*0[^1-9]*$/.test(v);
+  const fresh = c.stats.items.filter((s) => !shown.has(norm(s.value))).sort((a, b) => +zero(a.value) - +zero(b.value));
   return fresh[n - 1] ?? fresh[0] ?? (n === 1 ? undefined : c.stats.items[c.stats.items.length - 1]);
 }
 
@@ -521,13 +523,16 @@ export const partsFor = (archetypeId: string): Part[] => ORDERS[RHYTHM[archetype
 const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport)$/;
 
 export function renderLanding(c: LandingContent, plan: StudioPlan, concept: StudioConcept): string {
-  const p = profileOf(concept);
+  // The art direction (written with the copy) may re-pick the feature layout and the hero for this brief.
+  const p0 = profileOf(concept);
+  const p = c.art?.features ? { ...p0, features: c.art.features as typeof p0.features } : p0;
   const caps = /--heading-case:\s*uppercase/.test(concept.css);
   const gw = caps ? 0.74 : 0.6;
   const H2 = (t: string, extra = '') => `<h2 class="h2 fit${extra}"${fitAttr(t, false, gw)}>${esc(t)}</h2>`;
   // Figures in one row share a size: the longest one decides, so "8 weeks" and "12" sit at the same height.
   const NUM = (v: string, row: string[] = [v]) => `<b class="fit"${fitAttr(row.reduce((a, x) => ([...x].length > [...a].length ? x : a), v), true, 0.62)}>${esc(v)}</b>`;
-  const hero = ['split', 'editorial', 'centered', 'bold-type', 'product-shot'].includes(concept.hero) ? concept.hero : 'split';
+  const asked = c.art?.hero ?? concept.hero;
+  const hero = ['split', 'editorial', 'centered', 'bold-type', 'product-shot'].includes(asked) ? asked : 'split';
   // A UI mockup reads best wide; a photo reads best tall beside the copy.
   const base = c.visual === 'ui' && hero === 'split' ? 'product-shot' : c.visual !== 'ui' && hero === 'product-shot' ? 'split' : hero;
   const index = plan.concepts.findIndex((x) => x.id === concept.id);

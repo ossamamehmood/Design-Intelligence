@@ -54,10 +54,36 @@ const hex = (c: number[]) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(
 export const mix = (a: string, b: string, t: number) => { const A = rgb(a), B = rgb(b); return hex(A.map((v, i) => v + (B[i] - v) * t)); };
 const isHex = (s: string) => /^#[0-9a-f]{3,8}$/i.test(s.trim());
 
+/** Hue in degrees (HSL) and a copy of the colour turned by `deg` around the wheel, same saturation and lightness. */
+function hsl(h: string): [number, number, number] {
+  const [r, g, b] = rgb(h).map((v) => v / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(hue * 60 + 360) % 360, s, l];
+}
+function turn(h: string, deg: number): string {
+  const [hue, s, l] = hsl(h);
+  const H = (hue + deg + 360) % 360, c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((H / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+  return hex([r + m, g + m, b + m].map((v) => v * 255));
+}
+/**
+ * The second light of a sky. Light mixes like paint here: a complementary secondary (teal with rust) blends into
+ * mud where the two meet. Near the accent it is kept; far from it, a neighbour of the accent stands in, which is
+ * how real auroras and glows look (one family of hues, a little apart).
+ */
+function partner(accent: string, secondary: string): string {
+  if (!isHex(secondary)) return turn(accent, 38);
+  const a = hsl(accent)[0], b = hsl(secondary)[0], gap = Math.abs(((b - a + 540) % 360) - 180);
+  return gap <= 75 ? secondary : turn(accent, 38);
+}
+
 /** Four shader colours from the palette: the field, then the lights. Dark worlds glow, light worlds stay pastel. */
 function colours(world: World, concept: StudioConcept): [string, string, string, string] {
   const { canvas, accent, secondary, surface } = concept.palette;
-  const sec = isHex(secondary) ? secondary : accent;
+  const sec = partner(accent, secondary);
   if (concept.mode === 'dark') {
     if (world === 'aurora') return [canvas, mix(canvas, accent, 0.85), mix(canvas, sec, 0.7), mix(accent, sec, 0.5)];
     if (world === 'dots' || world === 'topo') return [canvas, mix(canvas, accent, 0.7), mix(canvas, sec, 0.45), mix(canvas, accent, 0.3)];
@@ -115,7 +141,7 @@ export function heroSky(world: World, concept: StudioConcept, seed: number): Sky
 export function bandSky(world: World, concept: StudioConcept, seed: number): Sky {
   const { accent, onAccent, secondary, canvas } = concept.palette;
   if (world === 'none' || !isHex(accent) || !isHex(onAccent)) return { world: 'none', html: '' };
-  const sec = isHex(secondary) ? secondary : accent;
+  const sec = partner(accent, secondary);
   const cols: [string, string, string, string] = [accent, mix(accent, sec, 0.55), mix(accent, canvas, 0.35), mix(accent, onAccent, 0.18)];
   return sky(world === 'dots' || world === 'topo' ? world : world === 'waves' ? 'waves' : 'flow', cols, accent, [[onAccent, 4.5]], seed + 7);
 }

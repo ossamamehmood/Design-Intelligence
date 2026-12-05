@@ -17,6 +17,7 @@ import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refineP
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
+import { copyScore } from '@/lib/compose/judge';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -41,6 +42,7 @@ interface Body {
   only?: string; // "provider:model": test harness only (DI_TEST_PIN=1), no fallback
   engine?: 'compose' | 'freeform'; // compose (default where available): models write content, DI's library designs it
   content?: Content; // the current design's content, for refining a composed design
+  best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
 }
 
 const MAX_ATTEMPTS = 10;
@@ -116,10 +118,13 @@ export async function POST(req: Request) {
   else if (body.prefer) candidates = [...candidates.filter(pin(body.prefer)), ...candidates.filter((c) => !pin(body.prefer)(c))];
 
   async function composeFlow(send: (event: string, data: unknown) => void) {
+    const big = kind.id === 'landing' || kind.id === 'deck';
+    // Best mode only for a fresh design: a refine is one change, the fastest good answer is the right one.
+    const best = !!body.best && !refining;
     // Instant first paint: the full design from DI's own content, replaced as soon as a model's copy arrives.
     const base = refining ? body.content : undefined;
     if (!refining) send('draft', { html: draft(kind.id, plan, concept, body.brief) });
-    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500, softMs: kind.id === 'landing' || kind.id === 'deck' ? 20_000 : 12_000, graceMs: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 3000 }, {
+    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: best ? 3 : 2, maxTokens: big ? 7000 : 2500, softMs: big ? (best ? 28_000 : 20_000) : 12_000, graceMs: big ? (best ? 12_000 : 7000) : best ? 6000 : 3000, judge: best ? (raw) => copyScore(raw, body.brief) : undefined }, {
       start: (c, n) => {
         const house = c.keyId.startsWith('house:');
         send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: n, free: house });

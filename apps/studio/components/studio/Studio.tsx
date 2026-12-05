@@ -60,7 +60,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>('auto');
   const [useColor, setUseColor] = useState(false);
   const [color, setColor] = useState('#ff5a1f');
-  const [explore, setExplore] = useState(true);
+  const [explore, setExplore] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [vIndex, setVIndex] = useState(-1);
   const [variants, setVariants] = useState<Variant[]>([]);
@@ -152,7 +152,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1 },
           {
             plan: (p) => {
               plans[i] = p;
@@ -516,7 +516,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                 <input type="checkbox" checked={explore} onChange={(e) => setExplore(e.target.checked)} />
                 <span>
                   <b>Explore 3 directions</b>
-                  <small>Three distinct concepts in parallel, spread across your keys.</small>
+                  <small>Off: one design, written by several models at once, and DI keeps the sharpest. On: three distinct concepts side by side.</small>
                 </span>
               </label>
 

@@ -19,6 +19,8 @@ export interface LandingContent {
   visual: Visual;
   /** The living background the art direction chose (see world.ts); unset means the direction's default. */
   world?: string;
+  /** Art direction for this brief: hero composition and feature layout; unset keeps the direction's own. */
+  art?: { hero?: string; features?: string };
   nav: string[];
   navCta: string;
   hero: { eyebrow: string; headline: string; highlight?: string; sub: string; cta: string; cta2?: string; stats: Stat[]; imagePrompt: string };
@@ -64,6 +66,7 @@ const VOICE = `Write like the brand's best copywriter: concrete, specific, true 
 const SCHEMAS: Record<string, string> = {
   landing: `{
  "visual": "photo" | "ui" | "type",   // photo for physical products, places, food, fashion, people; ui for software, finance, data; type when neither fits
+ "art": {"world": "aurora" | "mesh" | "flow" | "grain" | "waves" | "dots" | "topo" | "none", "hero": "centered" | "split" | "editorial" | "bold-type", "features": "bento" | "grid" | "list" | "split"},   // you are also the art director. world is the living background: aurora or mesh for software, AI and finance; flow for bold, creative or sport brands; grain for warm, crafted, food or luxury; waves for calm, wellness and nature; dots for retro or playful; topo for places, travel and outdoors; none for strict, institutional or very minimal brands. hero: centered for one big idea, split when a photo sells it, editorial for story-led brands, bold-type for loud ones. features: bento when one feature leads, grid for equal ones, list for many short ones, split for detailed ones. Pick what fits this brand and the direction, not the first option
  "nav": [4 short labels], "navCta": "2-3 words",
  "hero": {"eyebrow": "2-5 words", "headline": "6-10 words", "highlight": "1-3 words copied exactly from the headline to accent", "sub": "one or two sentences, max 28 words", "cta": "2-4 words", "cta2": "2-4 words", "stats": [3 x {"value": "short figure like 48h or 4.9/5", "label": "2-4 words"}], "imagePrompt": "a specific photo description for the hero, subject + setting + light + mood, no text in image"},
  "ui": {"title": "screen title", "metric": {"label","value","delta": "+12.4%"}, "series": [12 numbers trending], "rows": [4 x {"name","value","status": "one word"}]},   // only when visual is ui
@@ -259,6 +262,17 @@ const item = (x: unknown): Item | null => {
   const o = obj(x);
   return o.title ? { title: str(o.title, '', 60), body: str(o.body, '', 220), icon: str(o.icon, '', 20) || undefined } : null;
 };
+const WORLDS = /^(aurora|mesh|flow|grain|waves|dots|topo|none)$/;
+const HEROES = /^(centered|split|editorial|bold-type)$/;
+const FEATURES = /^(bento|grid|list|split)$/;
+/** The model's art direction, kept only where it names something DI can draw. */
+function artOf(r: Record<string, any>): Pick<LandingContent, 'world' | 'art'> {
+  const a = obj(r.art);
+  const pick = (v: unknown, re: RegExp) => (typeof v === 'string' && re.test(v.trim().toLowerCase()) ? v.trim().toLowerCase() : undefined);
+  const world = pick(a.world ?? r.world, WORLDS);
+  const art = { hero: pick(a.hero, HEROES), features: pick(a.features, FEATURES) };
+  return { ...(world ? { world } : {}), ...(art.hero || art.features ? { art } : {}) };
+}
 const visualOf = (v: unknown, fb: Visual): Visual => (v === 'photo' || v === 'ui' || v === 'type' ? v : fb);
 
 /** Photos for the gallery: the model's, or variations on the hero and showcase shots built from the features. */
@@ -285,6 +299,7 @@ export function normalizeLanding(raw: Record<string, unknown> | null, fb: Landin
   const out: LandingContent = {
     brand: fb.brand,
     visual: visualOf(r.visual, fb.visual),
+    ...artOf(r),
     nav: arr(r.nav, (x) => (typeof x === 'string' ? str(x, '', 22) : null), fb.nav, 3, 5),
     navCta: str(r.navCta, fb.navCta, 24),
     hero: {

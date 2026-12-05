@@ -255,4 +255,27 @@ describe('composer units', () => {
     assert.equal(r.concept.fonts.display, c.fonts.display);
     assert.equal(r.concept.css.match(/--font-display:[^;]+/)?.[0], c.css.match(/--font-display:[^;]+/)?.[0]);
   });
+  test('the copy judge prefers specific copy over stock phrases', async () => {
+    const { copyScore } = await import('../lib/compose/judge');
+    const brief = 'Landing page for Harbour Bakery, a sourdough bakery in Lisbon open from 7am';
+    const base = { nav: ['Menu', 'Story', 'Visit', 'Order'], navCta: 'Order now', proof: { label: 'As featured in', names: ['Time Out', 'Lisbon Eats'] } };
+    const sharp = { ...base, hero: { eyebrow: 'Sourdough in Lisbon', headline: 'Bread that takes 36 hours', sub: 'Harbour Bakery bakes 400 sourdough loaves in Lisbon every morning, ready from 7am.', cta: 'See the menu' }, features: { items: [{ title: '36-hour ferment', body: 'Slow dough for a crust that cracks.' }, { title: 'Open 7am', body: 'Warm loaves before your first coffee.' }] } };
+    const stock = { ...base, hero: { eyebrow: 'Welcome', headline: 'Elevate your bread experience', sub: 'Unlock a seamless, cutting-edge, world-class bakery solution.', cta: 'Learn more' }, features: { items: [{ title: 'Innovative', body: 'Leverage our robust and innovative approach.' }, { title: 'Innovative', body: 'Leverage our robust and innovative approach.' }] } };
+    assert.ok(copyScore(sharp, brief) > copyScore(stock, brief) + 0.2, `${copyScore(sharp, brief)} vs ${copyScore(stock, brief)}`);
+    assert.equal(copyScore(null, brief), 0);
+  });
+
+  test('art direction from the model picks the world, hero and features, and ignores what DI cannot draw', async () => {
+    const { compose } = await import('../lib/compose/index');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const brief = 'Stillwater, a yoga retreat on the coast of Portugal';
+    const plan = planDesign(brief);
+    const c = plan.concepts[0];
+    const a = compose('landing', plan, c, brief, { art: { world: 'Waves', hero: 'editorial', features: 'list' } });
+    assert.deepEqual([(a.content as any).world, (a.content as any).art], ['waves', { hero: 'editorial', features: 'list' }]);
+    assert.match(a.html, /class="hero editorial/);
+    const b = compose('landing', plan, c, brief, { art: { world: 'lava-lamp', hero: 'diagonal', features: 'carousel' } });
+    assert.equal((b.content as any).world, undefined);
+    assert.equal((b.content as any).art, undefined);
+  });
 });

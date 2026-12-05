@@ -13,6 +13,8 @@ import { coverage } from './index';
 export interface RaceResult {
   raw: Record<string, unknown> | null;
   cov: number;
+  /** cov, or with a judge, coverage blended with the judge's score: what the race kept the best answer by. */
+  score?: number;
   winner?: Candidate;
   ms: number;
   tried: number;
@@ -29,7 +31,7 @@ export async function raceContent(
   kind: string,
   system: string,
   messages: ChatMessage[],
-  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number; firstTokenMs?: number; softMs?: number; softCov?: number; widenMs?: number; maxParallel?: number; graceMs?: number; full?: number },
+  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number; firstTokenMs?: number; softMs?: number; softCov?: number; widenMs?: number; maxParallel?: number; graceMs?: number; full?: number; judge?: (raw: Record<string, unknown> | null) => number },
   hooks: RaceHooks = {}
 ): Promise<RaceResult> {
   const t0 = Date.now();
@@ -53,7 +55,15 @@ export async function raceContent(
   const busyProviders = new Set<string>();
   let active = 0;
   let tried = 0;
-  let best: RaceResult = { raw: null, cov: 0, ms: 0, tried: 0 };
+  let best: RaceResult = { raw: null, cov: 0, score: 0, ms: 0, tried: 0 };
+  // Best mode: answers are ranked by coverage and the judge's read of the copy, and a complete answer no longer
+  // ends the race on its own while another model is still writing (the grace period decides).
+  const judge = opts.judge;
+  const rank = (raw: Record<string, unknown> | null, cov: number) => (judge && cov >= good ? cov * 0.55 + judge(raw) * 0.45 : cov * (judge ? 0.55 : 1));
+  const keep = (raw: Record<string, unknown> | null, cov: number, c: Candidate) => {
+    const sc = rank(raw, cov);
+    if (sc > (best.score ?? best.cov)) best = { raw, cov, score: sc, winner: c, ms: 0, tried };
+  };
 
   return new Promise<RaceResult>((resolve) => {
     let settled = false;
@@ -117,11 +127,11 @@ export async function raceContent(
         for await (const d of streamChat(c, system, messages, { signal: call, maxTokens: Math.min(opts.maxTokens, c.provider.maxOut ?? opts.maxTokens), temperature: 0.8, info, firstTokenMs: opts.firstTokenMs ?? 15_000, stallMs: 20_000 })) text += d;
         const raw = parseJsonLoose(text);
         const cov = coverage(kind, raw);
-        if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
+        keep(raw, cov, c);
         if (cov >= good) {
           hooks.ok?.(c, cov, Date.now() - t);
           const left = opts.deadlineMs - (Date.now() - t0) - 5000;
-          if (best.cov >= full || active <= 1 || graceMs <= 0 || left <= 0) return finish(best);
+          if ((!judge && best.cov >= full) || active <= 1 || graceMs <= 0 || left <= 0) return finish(best);
           grace ??= setTimeout(() => finish(best), Math.min(graceMs, left));
           return;
         }
@@ -131,8 +141,7 @@ export async function raceContent(
         // A cut-off reply may still hold most of the content.
         if (text) {
           const raw = parseJsonLoose(text);
-          const cov = coverage(kind, raw);
-          if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
+          keep(raw, coverage(kind, raw), c);
         }
         const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
         if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);

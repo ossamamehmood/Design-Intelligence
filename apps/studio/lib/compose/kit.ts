@@ -104,8 +104,9 @@ const hash = (s: string) => {
   return Math.abs(h) % 1_000_000;
 };
 
-/** A generated photo for the prompt (keyless, per visitor IP). The design always has a designed backdrop under
- *  it, so a slow or refused image never leaves a hole. */
+/** A generated photo for the prompt (keyless, per visitor IP). The keyless tier stamps a small mark in the bottom
+ *  corner whatever nologo says, so every .ph img box is 112% of its frame: the bottom strip is always clipped.
+ *  The design always has a designed backdrop under it, so a slow or refused image never leaves a hole. */
 export function photoUrl(prompt: string, w: number, h: number, concept: StudioConcept): string {
   // Free image models draw objects, places and materials well and faces badly: keep people distant or out of frame.
   // (The archetype's imagery note is not added: for some directions it asks for UI mockups, which ruins photos.)

@@ -69,6 +69,8 @@ const MOOD_TABLE: Array<{ re: RegExp; hue: number; chroma: number; tag: string; 
   { re: /\b(health|medical|clinic|care|wellness|pharma|dental|therapy|hospital)\b/, hue: 190, chroma: 0.11, tag: 'care', alt: [160, 245] },
   { re: /\b(eco|nature|sustainab\w*|organic|garden|agri\w*|climate|forest|plant\w*|green)\b/, hue: 148, chroma: 0.13, tag: 'nature', alt: [95, 40] },
   { re: /\b(food|restaurant|cafe|coffee|bakery|kitchen|bistro|pizza|recipe|chef)\b/, hue: 42, chroma: 0.15, tag: 'appetite', alt: [25, 140] },
+  // Water first: a swimming club or a surf school reads as sea and sky, not as gym orange.
+  { re: /\b(swim\w*|surf\w*|ocean|sea|seaside|coast\w*|beach\w*|marine|harbou?r|lake|river|sailing|diving|kayak\w*|cold[- ]water|aquatic)\b/, hue: 218, chroma: 0.13, tag: 'water', alt: [190, 35] },
   { re: /\b(sport|fitness|gym|athlet\w*|energy|gaming|esports|racing|action)\b/, hue: 28, chroma: 0.2, tag: 'energy', alt: [255, 125] },
   { re: /\b(luxury|premium|jewel\w*|boutique|hotel|resort|couture|watch(es)?|wine)\b/, hue: 75, chroma: 0.1, tag: 'luxury', alt: [355, 160] },
   { re: /\b(beauty|cosmetic\w*|skincare|wedding|bridal|florist|salon|spa)\b/, hue: 12, chroma: 0.11, tag: 'beauty', alt: [330, 60] },
@@ -77,7 +79,7 @@ const MOOD_TABLE: Array<{ re: RegExp; hue: number; chroma: number; tag: string; 
   { re: /\b(calm|meditation|mindful\w*|sleep|yoga|retreat)\b/, hue: 205, chroma: 0.07, tag: 'calm', alt: [150, 265] },
   { re: /\b(travel|ocean|sea|surf|aviation|airline|sky|tourism|voyage)\b/, hue: 222, chroma: 0.14, tag: 'travel', alt: [40, 180] },
   { re: /\b(real estate|architecture|architect|construction|interior|property|industrial)\b/, hue: 60, chroma: 0.045, tag: 'material', alt: [30, 200] },
-  { re: /\b(music|nightlife|club|entertainment|film|cinema|festival|concert|podcast)\b/, hue: 325, chroma: 0.2, tag: 'entertainment', alt: [270, 45] },
+  { re: /\b(music|nightlife|night ?club|club nights?|jazz|live music|entertainment|film|cinema|festival|concert|podcast)\b/, hue: 325, chroma: 0.2, tag: 'entertainment', alt: [270, 45] },
   { re: /\b(crypto|web3|blockchain|defi|nft)\b/, hue: 285, chroma: 0.2, tag: 'web3', alt: [190, 330] },
   { re: /\b(nonprofit|charity|community|civic|government|public service|ngo)\b/, hue: 235, chroma: 0.12, tag: 'civic', alt: [150, 25] },
   { re: /\b(editorial|magazine|journal|publishing|news|book\w*|literary|newsletter)\b/, hue: 35, chroma: 0.12, tag: 'editorial', alt: [5, 220] },
