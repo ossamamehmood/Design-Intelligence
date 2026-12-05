@@ -5,9 +5,11 @@
  */
 import type { Browser } from 'playwright';
 import { withBridge } from '../lib/client/bridge';
+import { KINDS } from '../lib/prompt';
 
 export async function audit(browser: Browser, html: string, kind: string, shot?: string): Promise<{ score: number; issues: string[]; jpeg?: string }> {
-  const width = { landing: 1440, dashboard: 1440, poster: 1240, social: 1080 }[kind] ?? 1440;
+  // Each format's own canvas width (a 1080px story rendered in a 1440px window looked broken to the critic).
+  const width = KINDS.find((k) => k.id === kind)?.width ?? 1440;
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   try {
     // Fonts come from Google Fonts, which the test sandbox may not reach: don't wait on them.

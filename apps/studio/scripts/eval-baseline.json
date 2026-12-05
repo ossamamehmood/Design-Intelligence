@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-05T20:04:38.288Z",
+  "runs": 1,
+  "designs": 8,
+  "finished": 8,
+  "score": 69.8,
+  "critic": 5,
+  "audit": 86.1,
+  "seconds": 31.3,
+  "perBrief": {
+    "social-launch": 49,
+    "social-event": 62,
+    "social-saas": 70,
+    "story-sale": 78,
+    "poster-gig": 77,
+    "poster-talk": 74,
+    "landing-app": 73,
+    "landing-brand": 75
+  },
+  "note": "story-sale re-measured at its own 1080px width"
+}
