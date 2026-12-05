@@ -40,13 +40,13 @@ const SKILLS = [
 ];
 
 const TRANSCRIPT = [
-  'Every design starts with a blinking cursor.',
+  'Every design starts as a blank canvas.',
   'Most AI tools fill it with the same page. Same template. Same gradient. Same guess.',
   'Design Intelligence decides first.',
   'It reads your brief, commits to a direction, and solves the colour, the type, and the grid.',
   'Then it builds the page, checks it in a real browser at every width, and fixes what breaks.',
-  'Websites, brands, decks and posts. On free models, with no keys.',
-  'Right inside Claude, ChatGPT, Cursor, or the AI you already use.',
+  'Websites, brands, decks and posts. Every one designed, not templated.',
+  'And it works inside the AI tools you already use.',
   'Design Intelligence. Brief in. Finished design out.',
 ];
 
@@ -71,9 +71,9 @@ export default function Home() {
           <Link href="/" className="brand" aria-label="Design Intelligence home"><Lockup size={26} /></Link>
           <nav aria-label="Primary">
             <ul>
+              <li><a href="#film">Film</a></li>
               <li><a href="#work">Work</a></li>
               <li><a href="#how">How it works</a></li>
-              <li><a href="#film">Film</a></li>
               <li><a href="#build">Skills</a></li>
               <li><Link href="/brand">Brand</Link></li>
             </ul>
@@ -112,6 +112,24 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------------------------------------------ film */}
+        <section id="film" className="sec film-sec">
+          <div className="wrap">
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="02">Film</Frame>
+                <h2>Watch a brief become a finished design.</h2>
+              </div>
+              <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored in Python. The project ships in the repo, so your agent can make one too.</p>
+            </header>
+            <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}><Film /></div>
+            <details className="transcript" data-reveal style={{ ['--i' as string]: 2 }}>
+              <summary className="mono">Read the transcript</summary>
+              {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
+            </details>
+          </div>
+        </section>
+
         {/* ------------------------------------------------------------------ spec strip */}
         <section className="spec" aria-label="Design Intelligence in numbers">
           <div className="wrap">
@@ -132,7 +150,7 @@ export default function Home() {
         <section id="work" className="sec work">
           <div className="wrap">
             <header className="sec-head" data-reveal>
-              <Frame n="02">Work</Frame>
+              <Frame n="03">Work</Frame>
               <h2>Five briefs. Five pages. One try each.</h2>
               <p className="sub">Every page here came straight out of DI on free models, in under 31 seconds, untouched. Pick a brief and scroll the page it became.</p>
             </header>
@@ -144,7 +162,7 @@ export default function Home() {
         <section id="how" className="sec how">
           <div className="wrap how-in">
             <header className="how-head" data-reveal>
-              <Frame n="03">Process</Frame>
+              <Frame n="04">Process</Frame>
               <h2>It decides before it types.</h2>
               <p className="sub">Most AI design tools start writing code straight away. DI works like a creative director first, then holds the model to its decisions. Here is one real run, Kiln, second by second.</p>
               <Link href="/studio" className="btn btn-ghost">Try a brief<Arrow /></Link>
@@ -170,7 +188,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head split" data-reveal>
               <div>
-                <Frame n="04">Standards</Frame>
+                <Frame n="05">Standards</Frame>
                 <h2>Same prompt. Different standards.</h2>
               </div>
               <p className="sub">Purple gradients on everything, emoji icons and lorem ipsum get caught before you see them. Drag the handle to compare.</p>
@@ -190,7 +208,7 @@ export default function Home() {
         <section id="make" className="sec make">
           <div className="wrap">
             <header className="sec-head" data-reveal>
-              <Frame n="05">Formats</Frame>
+              <Frame n="06">Formats</Frame>
               <h2>From a logo to a launch.</h2>
             </header>
             <div className="bento">
@@ -229,24 +247,6 @@ export default function Home() {
               {KINDS.map((k) => <li key={k.id}><Link href={`/studio?kind=${k.id}`}>{k.label}</Link></li>)}
               <li><Link href="/studio">Something else? Describe it.</Link></li>
             </ul>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ film */}
-        <section id="film" className="sec film-sec">
-          <div className="wrap">
-            <header className="sec-head split" data-reveal>
-              <div>
-                <Frame n="06">Film</Frame>
-                <h2>Forty-seven seconds, made with DI’s own skills.</h2>
-              </div>
-              <p className="sub">Built in code with Remotion, voiced by Kokoro (an open model that runs offline) and scored in Python. The project ships in the repo, so your agent can make one too.</p>
-            </header>
-            <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}><Film /></div>
-            <details className="transcript" data-reveal style={{ ['--i' as string]: 2 }}>
-              <summary className="mono">Read the transcript</summary>
-              {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
-            </details>
           </div>
         </section>
 

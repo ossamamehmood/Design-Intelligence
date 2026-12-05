@@ -103,7 +103,7 @@ The film at the top was built the way the [`di-launch-film`](skills/di-launch-fi
 
 1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
 2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
-3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas: a cursor opens into the DI mark, a real brief is typed, the direction, grid and wireframe appear, the real Kiln page renders and is checked at 1440, 820 and 390 px, then the theme flips to light for everything else DI makes. Every frame uses the brand v2 tokens, and `npm run render` writes a 1080p H.264 file.
+3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas. A cold open of finished pages collapses into an empty canvas, a cursor opens into the DI mark, and a real brief is typed. Direction, grid and wireframe appear, then the real Kiln page renders and gets checked at 1440, 820 and 390 px. The theme flips to light for everything else DI makes, and the film closes back on the cursor. Every artboard is real DI output, and the film carries no dates, links or model names, so it stays accurate. `npm run render` writes a 1080p H.264 file.
 
 Any AI can do the same through DI's skill tools:
 

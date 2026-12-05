@@ -356,7 +356,7 @@ export function fallbackSlides(plan: StudioPlan, brief: string, kind: 'carousel'
     visual: visualFor(plan.industry, brief),
     imagePrompt: photoPrompt(plan, brief),
     slides: [
-      { kicker: 'Seed round, 2026', title: `${b}: ${(describe(brief, b).replace(/\.$/, '').replace(/^./, (x) => x.toLowerCase()) || 'a better way to work').slice(0, 70)}`, body: 'Investor presentation' },
+      { kicker: 'Seed round', title: `${b}: ${(describe(brief, b).replace(/\.$/, '').replace(/^./, (x) => x.toLowerCase()) || 'a better way to work').slice(0, 70)}`, body: 'Investor presentation' },
       { kicker: 'The problem', title: 'Teams lose a day a week to work about work', body: 'Status updates, chasing approvals and copying data between tools eat time that should go to customers.', stat: { value: '8.2h', label: 'lost per person, per week' } },
       { kicker: 'The insight', title: 'The data already exists; nobody connects it', body: 'Every tool holds part of the answer. The missing piece is one place that joins it up and explains it.' },
       { kicker: 'The solution', title: `${b} turns scattered signals into one clear plan`, body: 'It connects to the tools teams already use and writes the weekly brief for them.', bullets: ['Connects in minutes', 'Explains what changed and why', 'Suggests the next action'] },

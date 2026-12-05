@@ -2,13 +2,37 @@
   "voice": "af_heart",
   "speed": 1.0,
   "lines": [
-    { "id": "hook", "text": "Every design starts with a blinking cursor." },
-    { "id": "tension", "text": "Most AI tools fill it with the same page. Same template. Same gradient. Same guess." },
-    { "id": "turn", "text": "Design Intelligence decides first." },
-    { "id": "think", "text": "It reads your brief, commits to a direction, and solves the colour, the type, and the grid." },
-    { "id": "build", "text": "Then it builds the page, checks it in a real browser at every width, and fixes what breaks." },
-    { "id": "range", "text": "Websites, brands, decks and posts. On free models, with no keys." },
-    { "id": "anyai", "text": "Right inside Claude, ChatGPT, Cursor, or the AI you already use." },
-    { "id": "sign", "text": "Design Intelligence. Brief in. Finished design out." }
+    {
+      "id": "hook",
+      "text": "Every design starts as a blank canvas."
+    },
+    {
+      "id": "tension",
+      "text": "Most AI tools fill it with the same page. Same template. Same gradient. Same guess."
+    },
+    {
+      "id": "turn",
+      "text": "Design Intelligence decides first."
+    },
+    {
+      "id": "think",
+      "text": "It reads your brief, commits to a direction, and solves the colour, the type, and the grid."
+    },
+    {
+      "id": "build",
+      "text": "Then it builds the page, checks it in a real browser at every width, and fixes what breaks."
+    },
+    {
+      "id": "range",
+      "text": "Websites, brands, decks and posts. Every one designed, not templated."
+    },
+    {
+      "id": "anyai",
+      "text": "And it works inside the AI tools you already use."
+    },
+    {
+      "id": "sign",
+      "text": "Design Intelligence. Brief in. Finished design out."
+    }
   ]
 }
