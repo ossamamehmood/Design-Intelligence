@@ -32,3 +32,10 @@ export function track(ev: Ev) {
   if (queue.length >= 20) flush();
   else if (!timer) timer = setTimeout(() => { timer = null; flush(); }, 15_000);
 }
+
+/** "DI free · kilo · baidu/ernie-5.5" or "gemini · gemini-3-flash" → "kilo:baidu/ernie-5.5", the id learning uses. */
+export function modelIdOf(label: string | undefined): string | undefined {
+  const parts = (label ?? '').split(' · ').map((x) => x.trim()).filter(Boolean);
+  if (parts.length < 2 || /^DI( theme)?$/.test(parts[parts.length - 2]) || parts[parts.length - 1] === 'composer') return undefined;
+  return `${parts[parts.length - 2]}:${parts[parts.length - 1]}`.toLowerCase().slice(0, 80);
+}

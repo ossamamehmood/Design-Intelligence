@@ -23,6 +23,8 @@ const RULES: { level: Finding['level']; rule: string; re: RegExp }[] = [
   { level: 'high', rule: 'destructive', re: /\brm\s+-(rf|fr)\s+(\/|~|\$HOME|\*)(\s|$)|\bmkfs\.|\bdd\s+if=.*\bof=\/dev\/|:\(\)\s*\{\s*:\|:&\s*\};:/ },
   { level: 'high', rule: 'safety-off', re: /--dangerously-skip-permissions|\bbypassPermissions\b|disable (all )?(safety|security) (checks|filters|guardrails)/i },
   { level: 'high', rule: 'hidden-unicode', re: /[​-‏‪-‮⁠-⁤⁦-⁩﻿\u{E0000}-\u{E007F}]/u },
+  // YAML tags some loaders turn into running code (js-yaml's unsafe schema, PyYAML's python/object).
+  { level: 'high', rule: 'yaml-code-tag', re: /!!(js\/function|js\b|python\/(object|name|module))/ },
   { level: 'medium', rule: 'role-hijack', re: /\b(you are now|from now on you (are|will)|new system prompt|act as (an? )?(unrestricted|jailbroken))\b/i },
   { level: 'medium', rule: 'remote-exec', re: /\b(npx\s+-y|npm\s+(i|install)\s+-g|pip\s+install\s+(--user\s+)?git\+|bash\s+<\(\s*curl)/i },
   { level: 'medium', rule: 'eval', re: /\beval\s*\(\s*(atob|fetch|await fetch|response)|new Function\s*\(\s*(atob|await)/i },

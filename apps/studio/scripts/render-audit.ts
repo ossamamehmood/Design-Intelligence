@@ -1,0 +1,44 @@
+/**
+ * Renders a design in Chromium and runs the same audit the Studio preview uses (lib/client/bridge). Returns the
+ * audit score and issues, and a compact JPEG of the first screens for DI's visual critic. Shared by the model
+ * sweep (test-free-models.ts) and the fixed eval set (eval-designs.ts).
+ */
+import type { Browser } from 'playwright';
+import { withBridge } from '../lib/client/bridge';
+import { KINDS } from '../lib/prompt';
+
+export async function audit(browser: Browser, html: string, kind: string, shot?: string): Promise<{ score: number; issues: string[]; jpeg?: string }> {
+  // Each format's own canvas width (a 1080px story rendered in a 1440px window looked broken to the critic).
+  const width = KINDS.find((k) => k.id === kind)?.width ?? 1440;
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  try {
+    // Fonts come from Google Fonts, which the test sandbox may not reach: don't wait on them.
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.setContent(withBridge(html, 'http://localhost'), { waitUntil: 'load', timeout: 30_000 });
+    await page.waitForTimeout(600);
+    // DI's loader fetches generated photos one at a time after load. Wait for the ones in the first screens (what the
+    // critic sees), or an empty photo slot gets judged as an unfinished design.
+    await page
+      .waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('img[data-di-src]')].filter((i) => i.getBoundingClientRect().top < 1800).every((i) => i.classList.contains('in') || (i.complete && i.naturalWidth > 1)), null, { timeout: 60_000, polling: 500 })
+      .catch(() => undefined);
+    const r = await page.evaluate(
+      () =>
+        new Promise<{ score: number; issues: Array<{ msg: string }> }>((resolve) => {
+          addEventListener('message', (e) => {
+            const m = (e as MessageEvent).data;
+            if (m?.__di && m.type === 'audit' && typeof m.score === 'number') resolve(m);
+          });
+          postMessage({ __di: 1, type: 'audit' }, '*');
+          setTimeout(() => resolve({ score: -1, issues: [{ msg: 'audit timed out' }] }), 8000);
+        })
+    );
+    await page.evaluate(() => document.documentElement.classList.add('di-still')); // motion in its finished state
+    if (shot) await page.screenshot({ path: shot, fullPage: kind !== 'landing', clip: kind === 'landing' ? { x: 0, y: 0, width, height: 2400 } : undefined }).catch(() => page.screenshot({ path: shot }));
+    // What the critic sees: the first screens, as a compact JPEG.
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    const jpeg = await page.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width, height: Math.min(tall, kind === 'landing' ? 2400 : 2000) } }).catch(() => null);
+    return { score: r.score, issues: r.issues.map((i) => i.msg), jpeg: jpeg ? `data:image/jpeg;base64,${jpeg.toString('base64')}` : undefined };
+  } finally {
+    await page.close();
+  }
+}

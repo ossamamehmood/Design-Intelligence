@@ -1,5 +1,5 @@
 /**
- * DI's design reference library: 142 DESIGN.md files (MIT, from VoltAgent/awesome-design-md and Donald-Edinam/weft,
+ * DI's design reference library: 155 DESIGN.md files (MIT, from VoltAgent/awesome-design-md, Donald-Edinam/weft and rohitg00/awesome-claude-design,
  * see data/design-refs/NOTICE.md) condensed into cards by scripts/refs/build_refs.py.
  *
  * An agent designs *from* a reference: it borrows the system (type scale, spacing rhythm, density, component
@@ -28,7 +28,7 @@ export const refById = (id: string) => byId.get(id);
 
 /** Plain names a brief may use for a reference ("like Linear", "Stripe-style", "the Vercel look"). */
 const aliases = (c: RefCard) => {
-  const base = c.id.replace(/^weft\//, '').replace(/\.(app|ai|com)$/, '');
+  const base = c.id.replace(/^[\w-]+\//, '').replace(/-x-/g, ' x ').replace(/\.(app|ai|com)$/, '');
   return [...new Set([c.name.replace(/\s*\(.*\)$/, ''), base.replace(/[-.]/g, ' ')].map((s) => s.toLowerCase().trim()).filter((s) => s.length > 2))];
 };
 const ALIASES = REFS.filter((c) => c.source !== 'weft').map((c) => ({ c, names: aliases(c) }));
@@ -37,14 +37,17 @@ const ALIASES = REFS.filter((c) => c.source !== 'weft').map((c) => ({ c, names: 
 export function namedReference(brief: string): RefCard | undefined {
   const b = ` ${brief.toLowerCase()} `;
   if (!/\b(like|inspired|style|styled|vibe|look|feel|similar|as|à la|ala|reference)\b/.test(b)) return undefined;
+  // The longest name wins, so "Stripe x A24" picks the remix, not plain Stripe.
+  let best: { c: RefCard; len: number } | undefined;
   for (const { c, names } of ALIASES) for (const n of names) {
+    if (best && n.length <= best.len) continue;
     const at = b.search(new RegExp(`[^a-z0-9]${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^a-z0-9]`));
     if (at < 0) continue;
     // The name must sit near a "like/style/inspired" word, so "Stripe payments" in a brief is not a style request.
     const near = b.slice(Math.max(0, at - 40), at + n.length + 40);
-    if (/\b(like|inspired|style|styled|vibe|look|feel|similar|à la|ala|reference)\b/.test(near)) return c;
+    if (/\b(like|inspired|style|styled|vibe|look|feel|similar|à la|ala|reference)\b/.test(near)) best = { c, len: n.length };
   }
-  return undefined;
+  return best?.c;
 }
 
 // How each library category fits the brief's industry words (DI's engine names the industry).

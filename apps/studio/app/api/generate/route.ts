@@ -16,7 +16,8 @@ import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
-import { designRank, judgeWords } from '@/lib/agentJudge';
+import { judgeWords } from '@/lib/agentJudge';
+import { rankForDesign, recordRun } from '@/lib/modelRank';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
@@ -133,11 +134,12 @@ export async function POST(req: Request) {
   }
   // The visitor's own keys go first; DI's free pool backs them up (or carries the whole design when they have none).
   if (useFree) candidates = [...candidates, ...(await houseCandidates(bonus, task, body.offset ?? 0, body.only ?? body.prefer))];
-  // Agent jobs: DI's free pool leads with the models that design whole pages best (from DI's own runs); small
-  // models go last. Explore rotates the leaders so three directions don't all queue on one model.
+  // Agent jobs: DI's free pool leads with the models that design whole pages best and fastest right now: a prior
+  // from DI's own runs, the daily measurements, live results on this server and what DI learned from everyone
+  // (lib/modelRank). Explore rotates the leaders so three directions don't all queue on one model.
   if (!composing) {
     const own = candidates.filter((c) => !c.keyId.startsWith('house:'));
-    const house = candidates.filter((c) => c.keyId.startsWith('house:')).map((c, i) => ({ c, i })).sort((a, b) => designRank(a.c.model) - designRank(b.c.model) || a.i - b.i).map((x) => x.c);
+    const house = rankForDesign(candidates.filter((c) => c.keyId.startsWith('house:')), kind.id, bonus);
     const k = Math.min(4, house.length);
     const n = body.offset && k ? body.offset % k : 0;
     candidates = [...own, ...house.slice(n, k), ...house.slice(0, n), ...house.slice(k)];
@@ -306,20 +308,28 @@ export async function POST(req: Request) {
           q.score = Math.max(0, q.score - words.penalty);
           q.issues = [...words.issues, ...q.issues];
           // A broken design is a failed attempt while there's time to get a better one from the next model.
-          if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`)))
+          if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`))) {
+            // A weak design is a finished run with a low score, not a broken model: the ranking learns from the
+            // score, and the model stays available (a cooldown here benched DI's best designer after one off result).
+            recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
+            modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
             throw new ProviderError('model', `Low quality output (${q.score}/100): ${q.issues.slice(0, 2).join(' ')}`);
+          }
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
+          recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
           results.push({ lane, html, q, calls, ttft: firstToken, ms: Date.now() - t0 });
           if (!firstResultAt) firstResultAt = Date.now();
         } catch (e) {
           if ((e as Error).name === 'AbortError' && (req.signal.aborted || lane.ctrl.signal.aborted)) return;
           const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
-          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
+          const weak = /^Low quality/.test(err.message);
+          if (!weak) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
+          if (err.kind !== 'auth' && !weak) recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: false, ms: Date.now() - t0 });
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
-          if (house) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
+          if (house && !weak) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
           const partial = extractHtml(lane.text);
-          const relay = !/^Low quality/.test(err.message) && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
+          const relay = !weak && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
           if (relay && lane.text.length > carry.length) carry = lane.text;
           const wasLeader = leader === sig;
           kept = wasLeader && relay && running.size <= 1;

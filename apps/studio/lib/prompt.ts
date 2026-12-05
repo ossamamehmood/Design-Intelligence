@@ -69,8 +69,25 @@ const OUTPUT_RULES = (k: Kind) => `OUTPUT CONTRACT:
  * The agent's design brief beyond the charter: invent the layout for this job instead of reaching for a template,
  * write true copy, and ask for photos by description (DI generates them).
  */
-const AGENT_CRAFT = (k: Kind) => `DESIGN IT, DON'T TEMPLATE IT:
-- Invent the composition for THIS brief. Before writing, pick: one macrostructure (${k.height ? 'for a fixed canvas: type-as-image, split, full-bleed photo with scrim, framed card, collage, big number, grid of facts, diagonal or offset layers' : 'e.g. editorial long-read, product tour, bento, manifesto, catalogue, timeline, comparison, case-study, single-scroll story'}), one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
+const MACRO_FIXED = ['type as image: the headline is the picture', 'split canvas: image or colour field one side, words the other', 'full-bleed photo with a scrim and the words set into it', 'framed card floating on a textured ground', 'collage of cut shapes, photo and type', 'one big number or word that owns the canvas', 'a grid of facts, like a spec sheet or ticket', 'diagonal or offset layers with a strong angle'];
+const MACRO_PAGE = ['editorial long-read with a magazine opener', 'product tour that walks through the product in steps', 'bento grid of mixed-size tiles', 'manifesto: big statements, few images', 'catalogue of items with prices or specs', 'timeline or story told in order', 'comparison against the old way', 'case study with one customer story', 'single-scroll story with one idea per screen'];
+const VARIANCE = [
+  { n: 5, say: 'refined: a clear grid, quiet confidence, the craft is in the details' },
+  { n: 7, say: 'bold: one rule-breaking move (an oversized element, an asymmetric split, a cropped word)' },
+  { n: 9, say: 'experimental: an unexpected layout a design annual would print, still easy to read' },
+];
+const hashStr = (x: string) => [...x].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+
+/** Each direction gets its own macrostructure and variance, so three directions never collapse into one layout. */
+export function tasteDials(k: Kind, brand: string, conceptId: string) {
+  const list = k.height ? MACRO_FIXED : MACRO_PAGE;
+  const i = Math.max(0, 'ABC'.indexOf(conceptId));
+  return { macro: list[(hashStr(brand.toLowerCase()) + i * 3) % list.length], variance: VARIANCE[i % VARIANCE.length] };
+}
+
+const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; say: string } }) => `DESIGN IT, DON'T TEMPLATE IT:
+- ${dials ? `Macrostructure for this direction: ${dials.macro} (DI assigned it so the three directions differ; make it your own). Variance ${dials.variance.n}/10: ${dials.variance.say}.` : `Pick one macrostructure (${k.height ? MACRO_FIXED.join('; ') : MACRO_PAGE.join('; ')}).`} Then invent one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
+- AI tells that make work look generated; avoid every one: pure #000 or #fff for large areas (use the tokens); a second accent colour; purple-to-blue neon glows or gradient blobs the palette doesn't have; three equal cards in a row; a centred hero over a soft gradient; emoji as icons; glass panels everywhere; a "Trusted by" row of fake logos; "LABEL // 2026" tech captions; every section the same height and padding; Inter or a generic serif when the direction names other fonts; the stock "tasteful AI" look (warm cream page, high-contrast serif headline, terracotta accent, tiny all-caps tracked labels, 01/02/03 numbering) unless the brief or the direction asks for it.
 - Avoid the default "hero, three cards, testimonials, CTA" order unless the brief needs exactly that. Vary section rhythm: dense, airy, visual, proof. Break the grid once on purpose.
 - Lay text out in flow (grid and flex), never absolutely positioned on top of other text. Overlap only decorative layers (shapes, outlined or faint giant type marked aria-hidden="true"). ${k.height ? `Every text block must sit fully inside the ${k.width}x${k.height} canvas with at least 6% margins; size display type so the longest line fits (a 12-letter word at 140px is about 1000px wide).` : 'Nothing may cause sideways scroll at 360px.'}
 - Put every visible word and number in the HTML itself, never in CSS content (::before/::after strings or counters): DI's text editing and its Figma and Adobe exports only see real text.
@@ -78,7 +95,8 @@ const AGENT_CRAFT = (k: Kind) => `DESIGN IT, DON'T TEMPLATE IT:
 - Draw what you need: icons, illustrations, product UI, charts, patterns and logos in inline SVG and CSS, consistent in stroke and corner.
 - Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea.
 - Copy: write it like the brand's best copywriter, from the brief's real details: one concrete promise, proof, and buttons named by what the reader gets. Never invent prices, dates, addresses or phone numbers on a post, story or poster; on a landing page or deck, placeholder figures are fine. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
-- Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.`;
+- Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.
+- Bold never breaks the basics, and DI checks each one in a real browser: text at 4.5:1 against what is actually behind it (small grey labels and text on accent fills fail first); buttons, links and nav items at least 44px tall; no element wider than ${k.height ? 'the canvas' : 'the viewport'}; every word fits its box at its size; reading text left-aligned.`;
 
 export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
@@ -100,7 +118,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
 - Type: display "${concept.fonts.display}", body "${concept.fonts.body}". Palette: canvas ${concept.palette.canvas}, text ${concept.palette.text}, accent ${concept.palette.accent} (≈10% of surface, for actions and key moments), secondary ${concept.palette.secondary}.`,
     '',
     ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
-    AGENT_CRAFT(kind),
+    AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id)),
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,

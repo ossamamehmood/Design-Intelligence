@@ -15,11 +15,10 @@ import { dataUrlToBlob, designMd, download, htmlToReact, slug, tokenCssOf, token
 import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { TAGS } from '@/lib/client/feedback';
-import { track } from '@/lib/client/learn';
+import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 
 /** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
-const modelId = (label?: string) => (label ? label.replace(/^DI free · /, '').replace(' · ', ':').toLowerCase() : undefined);
 
 interface KindInfo { id: string; label: string; width: number; height: number | null; responsive: boolean }
 interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
@@ -104,6 +103,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
   const [audit, setAudit] = useState<AuditResult | null>(null);
   // DI's visual critic, once per design version: a verdict, 'busy' while it looks, or 'off' when unavailable.
+  const [autoCritic, setAutoCritic] = useState(true);
   const [critiques, setCritiques] = useState<Record<string, Critique | 'busy' | 'off'>>({});
   const [editing, setEditing] = useState(false);
   const [instruction, setInstruction] = useState('');
@@ -119,8 +119,10 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const abort = useRef<AbortController | null>(null);
   const pv = useRef<PreviewHandle>(null);
   // The agent loop: after a design renders, DI audits it and sends the model back once to fix what broke.
-  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number>; before: Map<string, { id: string; score: number }> }>({ pending: new Map(), done: new Map(), before: new Map() });
-  const refineRef = useRef<(text: string, issues?: string[], note?: string, before?: { id: string; score: number }) => void>(() => {});
+  // critic: versions made from the critic's fix → the version and critic score they replaced. criticRuns: projects
+  // that already had their one automatic critic pass.
+  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number>; before: Map<string, { id: string; score: number }>; critic: Map<string, { id: string; overall: number }>; criticRuns: Set<string> }>({ pending: new Map(), done: new Map(), before: new Map(), critic: new Map(), criticRuns: new Set() });
+  const refineRef = useRef<(text: string, issues?: string[], note?: string, before?: { id: string; score: number; critic?: number }) => void>(() => {});
   const backTo = useRef<(id: string) => void>(() => {});
   const codeRef = useRef<HTMLPreElement>(null);
 
@@ -130,13 +132,14 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setProjects(loadProjects());
     setShare(loadSettings().shareFeedback);
     setCritic(loadSettings().critique !== false);
+    setAutoCritic(loadSettings().autoCritic !== false);
   }, []);
 
   const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
   const version: Version | undefined = project && vIndex >= 0 ? project.versions[vIndex] : undefined;
   const html = version?.html ?? '';
-  const live = useRef<{ version?: Version; kind?: string; brief?: string; plan?: PlanInfo | null; streaming: boolean; asked: Set<string> }>({ streaming: false, asked: new Set() });
-  live.current = { ...live.current, version, kind: project?.kind, brief: project?.brief, plan, streaming: status === 'streaming' };
+  const live = useRef<{ version?: Version; kind?: string; brief?: string; plan?: PlanInfo | null; streaming: boolean; asked: Set<string>; projectId?: string }>({ streaming: false, asked: new Set() });
+  live.current = { ...live.current, version, kind: project?.kind, brief: project?.brief, plan, streaming: status === 'streaming', projectId: project?.id };
   const critique = version ? critiques[version.id] : undefined;
   const say = useCallback((t: string) => {
     setToast(t);
@@ -258,7 +261,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content });
   };
 
-  const refine = async (text: string, issues: string[] = [], note?: string, before?: { id: string; score: number }) => {
+  const refine = async (text: string, issues: string[] = [], note?: string, before?: { id: string; score: number; critic?: number }) => {
     if (!project || !html) return;
     if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
     abort.current?.abort();
@@ -283,7 +286,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           const vid = uid();
           // A fix pass gets one check of its own, never a second automatic fix.
           if (note) fixes.current.done.set(vid, 1);
-          if (before) fixes.current.before.set(vid, before);
+          if (before) fixes.current.before.set(vid, { id: before.id, score: before.score });
+          if (before?.critic != null) fixes.current.critic.set(vid, { id: before.id, overall: before.critic });
           commitVersion(proj, { id: vid, at: Date.now(), html: d.html, note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
@@ -354,9 +358,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
 
   const onReady = useCallback(() => {
     setTimeout(async () => {
+      let auditScore = 0;
       try {
         const a = await pv.current?.audit();
         if (a) setAudit(a);
+        auditScore = a?.score ?? 0;
         // Agent designs: broken layout (text colliding or cut off, a crashing script, sideways scroll) or facts
         // the brief never gave go straight back to the model, once, before the user has to ask.
         const cur = live.current.version;
@@ -393,10 +399,24 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         const res = await fetch('/api/critique', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ image: shot.url, kind: k, brief, model: modelId(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
+          body: JSON.stringify({ image: shot.url, kind: k, brief, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
         });
         const c = res.ok ? ((await res.json()) as Critique) : null;
         setCritiques((all) => ({ ...all, [v.id]: c ?? 'off' }));
+        // Screenshot in the loop: a weak agent design gets the critic's own fix once, automatically, and DI keeps
+        // whichever of the two the critic rates higher.
+        const prev = fixes.current.critic.get(v.id);
+        if (c && prev) {
+          fixes.current.critic.delete(v.id);
+          if (c.overall < prev.overall) {
+            setLog((l) => [...l, `The critic liked the original more (${prev.overall} vs ${c.overall}/10): kept it`].slice(-8));
+            backTo.current(prev.id);
+          } else setLog((l) => [...l, `The critic's fix took the design from ${prev.overall} to ${c.overall}/10`].slice(-8));
+        } else if (c && c.fix && c.overall <= 6 && (v.content as { agent?: boolean } | undefined)?.agent && live.current.projectId && !fixes.current.criticRuns.has(live.current.projectId) && loadSettings().autoCritic !== false) {
+          fixes.current.criticRuns.add(live.current.projectId);
+          setLog((l) => [...l, `DI's critic gave it ${c.overall}/10 and is improving it: ${c.fix}`].slice(-8));
+          refineRef.current(c.fix, [], `DI applied the critic's fix (${c.overall}/10)`, { id: v.id, score: auditScore, critic: c.overall });
+        }
       } catch {
         setCritiques((all) => ({ ...all, [v.id]: 'off' }));
       }
@@ -422,7 +442,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const doExport = async (what: string) => {
     if (!html) return;
     setBusyExport(what);
-    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan) });
+    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model) });
     try {
       if (what === 'html') download(`${name}.html`, html, 'text/html');
       else if (what === 'copy-html') {
@@ -502,7 +522,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
   const sendRating = () => {
     if (!rating || !plan || !project) return;
-    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: version?.model?.replace(' · ', ':'), qa: audit?.score, tags });
+    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: modelIdOf(version?.model), qa: audit?.score, tags });
     say(share ? 'Thanks. DI learns from this for everyone.' : 'Thanks for rating.');
     setRating(-1);
   };
@@ -712,6 +732,12 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               />
               Visual critique
             </label>
+            {critic && (
+              <label className="toggle small" title="When the critic rates a design 6/10 or lower, DI applies its fix once and keeps whichever version the critic rates higher.">
+                <input type="checkbox" checked={autoCritic} onChange={(e) => { setAutoCritic(e.target.checked); saveSettings({ ...loadSettings(), autoCritic: e.target.checked }); }} />
+                Auto-improve weak designs
+              </label>
+            )}
 
             {html && (
               <form

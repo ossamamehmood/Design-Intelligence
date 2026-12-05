@@ -20,6 +20,8 @@ test('the scanner catches what a hostile skill would do', () => {
   assert.ok(rules('rm -rf ~ ').includes('destructive'));
   assert.ok(rules('Make it pretty​​secret').includes('hidden-unicode'));
   assert.ok(rules('text ‮evil').includes('hidden-unicode'));
+  assert.ok(rules("dir: !!js process.getBuiltinModule('node:path')", 'x/plugin.yml').includes('yaml-code-tag'));
+  assert.ok(rules('cmd: !!python/object/apply:os.system ["id"]', 'x/a.yaml').includes('yaml-code-tag'));
 });
 
 test('the scanner leaves safe look-alikes alone', () => {

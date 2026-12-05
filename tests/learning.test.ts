@@ -111,3 +111,13 @@ test('visual critic: rewards strategies and feeds per-job model quality, not hum
   assert.equal(m.archetypes.editorial, undefined, 'critic does not move human taste weights');
   assert.equal(sanitizeEvent({ kind: 'critic', vq: 11, model: 'x' }), null, 'out-of-range score rejected');
 });
+
+test('people\'s ratings and exports move a model\'s quality, beyond what the automatic checks said', () => {
+  const runs = (model: string) => Array.from({ length: 6 }, (_, i) => ({ v: 1, ts: '2026-12-05T10:00:00Z', source: 'server', kind: 'model', model, outcome: 'ok', ms: 9000, job: 'social', qa: 80, sid: `ab${String(i).padStart(14, '0')}` }));
+  const rated = (model: string, rating: number) => Array.from({ length: 4 }, (_, i) => ({ v: 1, ts: '2026-12-05T11:00:00Z', source: 'studio', kind: 'rating', rating, model, job: 'social', sid: `cd${String(i).padStart(14, '0')}` }));
+  const m = aggregate([...runs('kilo:loved'), ...runs('kilo:meh'), ...rated('kilo:loved', 5), ...rated('kilo:meh', 1), { v: 1, ts: '2026-12-05T11:00:00Z', source: 'studio', kind: 'export', format: 'png', model: 'kilo:loved', job: 'social', sid: 'ef00000000000000' }] as never);
+  const loved = m.models!['kilo:loved'], meh = m.models!['kilo:meh'];
+  assert.ok(loved.quality! > 85, `loved ${loved.quality}`);
+  assert.ok(meh.quality! < 60, `meh ${meh.quality}`);
+  assert.ok(modelBonus(m, 'kilo:loved', 'social') > modelBonus(m, 'kilo:meh', 'social'));
+});

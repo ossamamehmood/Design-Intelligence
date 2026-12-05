@@ -259,6 +259,21 @@ export function aggregate(rawEvents: unknown[], now = new Date()): LearnedModel 
       j.n++;
     }
   }
+  // People count most: a rating (1-5) or an export of a design names the model that made it. A rating of 5 or an
+  // export reads as 95, a 1 as 20. Each counts twice, because a person looked at the actual design.
+  const human = (e: FeedbackEvent) => (e.kind === 'rating' ? (e.rating ?? 3) * 18.75 + 1.25 : e.kind === 'export' ? 95 : null);
+  for (const e of events.filter((x) => (x.kind === 'rating' || x.kind === 'export') && x.model)) {
+    const v = human(e);
+    const id = e.model!.toLowerCase();
+    const m = models[id];
+    if (v == null || !m) continue;
+    qa.set(id, [...(qa.get(id) ?? []), v, v]);
+    if (e.job) {
+      const j = ((m.jobs ??= {})[e.job] ??= { n: 0, quality: 0 });
+      j.quality = r3((j.quality * j.n + 2 * v) / (j.n + 2));
+      j.n += 2;
+    }
+  }
   for (const [id, m] of Object.entries(models)) {
     m.rate = r3(m.ok / m.n);
     m.reliability = r3((m.ok + 4) / (m.n + 5));
