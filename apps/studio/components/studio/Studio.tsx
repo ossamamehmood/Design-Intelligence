@@ -5,11 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import KeysDialog from './KeysDialog';
+import ThemePanel, { type FontChoice, type ThemeState } from './ThemePanel';
 import Preview, { type AuditResult, type PreviewHandle } from './Preview';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
-import { dataUrlToBlob, download, htmlToReact, slug, tokensFrom } from '@/lib/client/export';
+import { dataUrlToBlob, designMd, download, htmlToReact, slug, tokenCssOf, tokensFrom } from '@/lib/client/export';
 import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { TAGS } from '@/lib/client/feedback';
@@ -52,7 +53,7 @@ const EXAMPLES: Record<string, string> = {
 
 const designOf = (p?: PlanInfo | null) => (p ? { archetype: p.concept.archetypeId, fontPairing: p.concept.fontPairingId, hue: p.concept.accentHue, skills: p.skills, arm: p.arm ?? undefined } : {});
 
-export default function Studio({ kinds, providers }: { kinds: KindInfo[]; providers: ProviderInfo[] }) {
+export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[]; providers: ProviderInfo[]; fonts: FontChoice[] }) {
   const params = useSearchParams();
   const [keys, setKeys] = useState<KeyConfig[]>([]);
   const [keysOpen, setKeysOpen] = useState(false);
@@ -62,6 +63,11 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [useColor, setUseColor] = useState(false);
   const [color, setColor] = useState('#5a5cff');
   const [explore, setExplore] = useState(false);
+  const [fill, setFill] = useState<'auto' | 'solid' | 'gradient'>('auto');
+  const [themeBusy, setThemeBusy] = useState(false);
+  const [resolved, setResolved] = useState<{ fill: 'solid' | 'gradient'; accent2?: string }>({ fill: 'solid' });
+  const themeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const themeCtrl = useRef<AbortController | null>(null);
   const [project, setProject] = useState<Project | null>(null);
   const [vIndex, setVIndex] = useState(-1);
   const [variants, setVariants] = useState<Variant[]>([]);
@@ -153,7 +159,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1 },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill } },
           {
             plan: (p) => {
               plans[i] = p;
@@ -254,6 +260,50 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
       },
       ctrl.signal
     );
+  };
+
+  // ------------------------------------------------------------------ theme panel: instant restyles, no model call
+  const themeOf = (v?: Version): ThemeState => ((v?.content as { style?: ThemeState } | undefined)?.style ?? {});
+  const applyTheme = (patch: Partial<ThemeState> | null) => {
+    if (!project || !version?.content) return say('Theme changes work on designs DI composed: landing pages, decks, carousels, posts, stories, posters.');
+    const proj = project;
+    const v0 = version;
+    const next: Record<string, unknown> = patch ? { ...themeOf(v0), ...patch } : {};
+    for (const k of Object.keys(next)) if (next[k] === undefined || next[k] === 'auto') delete next[k];
+    if (themeTimer.current) clearTimeout(themeTimer.current);
+    // Colour pickers fire on every drag step: wait for a short pause before rendering.
+    const wait = patch && ('accent' in patch || 'accent2' in patch) ? 260 : 0;
+    themeTimer.current = setTimeout(async () => {
+      themeCtrl.current?.abort();
+      const ctrl = new AbortController();
+      themeCtrl.current = ctrl;
+      setThemeBusy(true);
+      try {
+        const r = await fetch('/api/restyle', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify({ brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, content: v0.content, style: next }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error ?? `Restyle failed (${r.status})`);
+        setResolved({ fill: d.fill, accent2: d.accent2 });
+        const pl = proj.plan ?? plan ?? undefined;
+        const p2 = pl ? { ...proj, plan: { ...pl, concept: { ...pl.concept, ...d.concept }, css: d.css } } : proj;
+        if (pl) setPlan(p2.plan!);
+        const label = !patch ? 'Theme reset' : `Theme: ${Object.entries(patch).map(([k, v]) => `${k === 'accent2' ? 'gradient end' : k} ${v ?? 'auto'}`).join(', ')}`;
+        const item: Version = { id: uid(), at: Date.now(), html: d.html, note: label, model: 'DI theme', content: d.content };
+        // A run of quick tweaks (dragging a colour) updates one history entry instead of filling History.
+        const last = p2.versions[p2.versions.length - 1];
+        if (last && last.id === v0.id && last.model === 'DI theme' && Date.now() - last.at < 8000) {
+          const p3 = { ...p2, versions: [...p2.versions.slice(0, -1), item] };
+          setProject(p3);
+          setVIndex(p3.versions.length - 1);
+          saveProject(p3);
+          setAudit(null);
+        } else commitVersion(p2, item);
+        track({ kind: 'refine', job: proj.kind, ...designOf(p2.plan ?? plan) });
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') say((e as Error).message);
+      } finally {
+        if (themeCtrl.current === ctrl) setThemeBusy(false);
+      }
+    }, wait);
   };
 
   const stop = () => {
@@ -369,7 +419,9 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
           }
         }
       } else if (what.startsWith('tokens')) {
-        const t = tokensFrom(plan?.css ?? '');
+        const css = tokenCssOf(html, plan?.css ?? '');
+        const t = tokensFrom(css);
+        if (what === 'tokens-md' && plan) download('DESIGN.md', designMd(plan, css), 'text/markdown');
         if (what === 'tokens-css') download(`${name}-tokens.css`, t.css, 'text/css');
         if (what === 'tokens-json') download(`${name}-tokens.json`, t.json, 'application/json');
         if (what === 'tokens-tailwind') download(`${name}-tailwind.css`, t.tailwind, 'text/css');
@@ -448,6 +500,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                 <button role="menuitem" onClick={() => doExport('tokens-css')}>CSS variables</button>
                 <button role="menuitem" onClick={() => doExport('tokens-json')}>JSON (DTCG)</button>
                 <button role="menuitem" onClick={() => doExport('tokens-tailwind')}>Tailwind v4 theme</button>
+                <button role="menuitem" onClick={() => doExport('tokens-md')}>DESIGN.md (rules for any agent)</button>
               </div>
             )}
           </div>
@@ -512,6 +565,19 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
                   <span>Brand colour</span>
                   <input type="color" value={color} onChange={(e) => { setColor(e.target.value); setUseColor(true); }} aria-label="Brand colour" />
                 </label>
+              </div>
+
+              <div className="row">
+                <span className="tp-label">Colour</span>
+                <fieldset className="seg small">
+                  <legend className="sr-only">Colour fill</legend>
+                  {(['auto', 'solid', 'gradient'] as const).map((f) => (
+                    <label key={f} className={fill === f ? 'on' : ''} title={f === 'auto' ? 'DI picks solid or gradient for the direction' : undefined}>
+                      <input type="radio" name="fill" checked={fill === f} onChange={() => setFill(f)} />
+                      {f === 'auto' ? 'Auto' : f === 'solid' ? 'Solid' : 'Gradient'}
+                    </label>
+                  ))}
+                </fieldset>
               </div>
 
               <label className="toggle">
@@ -747,6 +813,10 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             <h2>Direction</h2>
             <p className="muted small">DI picks one of 13 design archetypes for your brief and solves its colours and type before writing a line.</p>
           </section>
+        )}
+
+        {plan && version?.content != null && (
+          <ThemePanel theme={themeOf(version)} concept={plan.concept} fonts={fonts} resolved={resolved} busy={themeBusy} onChange={applyTheme} onReset={() => applyTheme(null)} />
         )}
 
         <section className="insp">

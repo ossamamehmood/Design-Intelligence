@@ -9,6 +9,10 @@ import { COMPOSABLE, normalizeGraphic, normalizeLanding, normalizeSlides, parseJ
 import { fallbackGraphic, fallbackLanding, fallbackSlides } from './fallback';
 import { renderGraphic, renderSlides } from './graphic';
 import { renderLanding } from './landing';
+import { readTheme, themeCss, type ThemeStyle } from './theme';
+
+export { FONT_CHOICES } from '../engine/engine.mjs';
+export { resolveFill, type Fill, type Radius } from './theme';
 
 export { COMPOSABLE, contentSystemPrompt, contentUserPrompt, parseJsonLoose, type Content } from './content';
 
@@ -32,12 +36,17 @@ export function render(kind: string, plan: StudioPlan, concept: StudioConcept, c
       : kind === 'carousel' || kind === 'deck'
         ? renderSlides(kind, content as never, plan, concept)
         : renderGraphic(kind, content as never, plan, concept);
-  return injectTokens(html, concept);
+  // The theme layer (fill, radius) rides after the direction's tokens, so it wins without touching them.
+  const style = (content as { style?: unknown }).style;
+  return injectTokens(html, { ...concept, css: `${concept.css}\n${themeCss(concept, readTheme(style))}` });
 }
 
-export function compose(kind: string, plan: StudioPlan, concept: StudioConcept, brief: string, reply: string | Record<string, unknown> | null, base?: Content): { html: string; content: Content; parsed: boolean } {
+export function compose(kind: string, plan: StudioPlan, concept: StudioConcept, brief: string, reply: string | Record<string, unknown> | null, base?: Content, style?: Style | null): { html: string; content: Content; parsed: boolean } {
   const raw = typeof reply === 'string' ? parseJsonLoose(reply) : reply;
   const content = contentFor(kind, plan, brief, raw, base);
+  // The theme (fill, radius...) lives on the content so it survives refines; a refine without one keeps the last.
+  const st = style ?? readStyle((base as { style?: unknown } | undefined)?.style);
+  if (st) (content as { style?: unknown }).style = st;
   return { html: render(kind, plan, concept, content), content, parsed: !!raw };
 }
 
@@ -50,20 +59,28 @@ export function coverage(kind: string, raw: Record<string, unknown> | null): num
   return want.filter((k) => raw[k] != null).length / want.length;
 }
 
-/** A light/dark or accent change asked for in a refine. Stored in the content so later refines keep it. */
-export interface Style {
+/**
+ * A theme change: light/dark, accent, font pairing, fill (solid, gradient or auto) and corner radius. Asked for in a
+ * refine or set in the theme panel, and stored in the content so later refines keep it.
+ */
+export interface Style extends ThemeStyle {
   mode?: 'light' | 'dark';
   accent?: string;
+  font?: string;
 }
 
 export function readStyle(v: unknown): Style | null {
   if (!v || typeof v !== 'object') return null;
   const o = v as Record<string, unknown>;
-  const st: Style = {};
+  const st: Style = { ...readTheme(o) };
   if (o.mode === 'light' || o.mode === 'dark') st.mode = o.mode;
   if (typeof o.accent === 'string' && /^#[0-9a-f]{6}$/i.test(o.accent)) st.accent = o.accent;
-  return st.mode || st.accent ? st : null;
+  if (typeof o.font === 'string' && /^[a-z0-9-]{2,40}$/.test(o.font)) st.font = o.font;
+  return Object.keys(st).length ? st : null;
 }
+
+/** Whether a style changes the tokens themselves (a re-plan), not just the theme layer. */
+export const replans = (st: Style | null | undefined) => !!(st && (st.mode || st.accent || st.font));
 
 const FONT_LINES = /^\s*--(font-display|font-body|font-mono|heading-weight|heading-case):.*$/gm;
 
@@ -72,9 +89,9 @@ const FONT_LINES = /^\s*--(font-display|font-body|font-mono|heading-weight|headi
  * fonts, same accent hue unless they asked for a new one.
  */
 export function restyle(brief: string, concept: StudioConcept, index: number, style: Style, opts: { prefs?: PreferenceWeights; brandColor?: string } = {}): { plan: StudioPlan; concept: StudioConcept } {
-  const plan = planDesign(brief, { prefs: opts.prefs, mode: style.mode ?? concept.mode, brandColor: style.accent ?? opts.brandColor ?? concept.palette.accent });
+  const plan = planDesign(brief, { prefs: opts.prefs, mode: style.mode ?? concept.mode, brandColor: style.accent ?? opts.brandColor ?? concept.palette.accent, fontPairingId: style.font });
   let cc = plan.concepts.find((x) => x.archetypeId === concept.archetypeId) ?? plan.concepts[Math.min(index, plan.concepts.length - 1)];
-  if (cc.fontPairingId !== concept.fontPairingId) {
+  if (!style.font && cc.fontPairingId !== concept.fontPairingId) {
     const keep = new Map([...concept.css.matchAll(FONT_LINES)].map((m) => [m[1], m[0]]));
     cc = { ...cc, fontPairingId: concept.fontPairingId, fonts: concept.fonts, css: cc.css.replace(FONT_LINES, (line, name: string) => keep.get(name) ?? line) };
   }

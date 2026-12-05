@@ -42,4 +42,5 @@ export declare const SHADER_PRESETS: Array<{ id: ShaderId; name: string; tags: s
 export declare function shaderRuntimeJs(): string;
 export declare function shaderCanvasHtml(opts: { preset: ShaderId; colors: [string, string, string, string]; seed?: number; className?: string; speed?: number }): string;
 export declare function scrimAlphaFor(textHex: string, palette: string[], scrimHex: string, target?: number, grain?: number): number;
-export declare function planDesign(brief: string, opts?: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string }): StudioPlan;
+export declare function planDesign(brief: string, opts?: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string; fontPairingId?: string }): StudioPlan;
+export declare const FONT_CHOICES: Array<{ id: string; name: string; display: string; body: string; tags: string[] }>;

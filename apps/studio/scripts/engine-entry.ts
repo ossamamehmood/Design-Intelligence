@@ -7,6 +7,7 @@ import { analyzeBrief } from '../../../src/design/direction/brief.js';
 import { generateConcepts, type PreferenceWeights } from '../../../src/design/direction/concepts.js';
 import { buildDesignSystem, systemVariablesCss } from '../../../src/design/system.js';
 import { hexToOklch } from '../../../src/design/color/oklch.js';
+import { FONT_PAIRINGS } from '../../../src/design/typography/type-system.js';
 
 export interface StudioConcept {
   id: string;
@@ -44,10 +45,12 @@ export interface StudioPlan {
   concepts: StudioConcept[];
 }
 
-export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string } = {}): StudioPlan {
+export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string; fontPairingId?: string } = {}): StudioPlan {
   const spec = analyzeBrief(brief, opts.mode ? { mode: opts.mode } : {});
   if (opts.brandColor && /^#[0-9a-f]{6}$/i.test(opts.brandColor) && !spec.colorHints.hexes.includes(opts.brandColor)) spec.colorHints.hexes.unshift(opts.brandColor);
-  const concepts = generateConcepts(spec, opts.prefs).map((c): StudioConcept => {
+  const font = opts.fontPairingId && FONT_PAIRINGS.some((f) => f.id === opts.fontPairingId) ? opts.fontPairingId : undefined;
+  const concepts = generateConcepts(spec, opts.prefs).map((c0): StudioConcept => {
+    const c = font ? { ...c0, fontPairingId: font } : c0;
     const sys = buildDesignSystem(spec.brandName, c);
     const t = sys.theme;
     return {
@@ -89,6 +92,9 @@ export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mod
     concepts,
   };
 }
+
+/** The type pairings a person can pick in the Studio's theme panel. */
+export const FONT_CHOICES = FONT_PAIRINGS.map((f) => ({ id: f.id, name: f.name, display: f.display.family, body: f.body.family, tags: f.personality.slice(0, 3) }));
 
 // Live WebGL backgrounds (brand-palette shaders) and the scrim that proves text contrast over them.
 export { scrimAlphaFor, shaderCanvasHtml, shaderRuntimeJs, SHADER_CSS, SHADER_PRESETS, type ShaderId } from '../../../src/design/three/shaders.js';

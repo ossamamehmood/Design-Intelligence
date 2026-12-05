@@ -461,9 +461,17 @@ kbd {
 }
 .canvas-area {
   position: relative;
+  grid-row: 3;
   min-height: 0;
   padding: 20px;
   overflow: auto;
+}
+/* The stage is sized by the canvas, never by its own content: a box that shrank would scale the design to nothing. */
+.canvas-area > .pv {
+  position: absolute;
+  inset: 20px;
+  width: auto;
+  height: auto;
 }
 .pv {
   height: 100%;
@@ -1039,3 +1047,73 @@ kbd {
   gap: 6px;
 }
 .critic p { margin: 0; }
+
+/* Theme panel: Stitch-style instant controls */
+.theme-panel {
+  position: relative;
+}
+.theme-panel.busy::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: tp-scan 0.9s linear infinite;
+}
+@keyframes tp-scan {
+  from { background-position: -50% 0; }
+  to { background-position: 150% 0; }
+}
+.tp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tp-label {
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+.tp-note {
+  margin-top: -4px;
+}
+.tp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.tp-swatches small {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--faint);
+}
+.tp-preview {
+  display: block;
+  height: 10px;
+  border-radius: var(--r-pill);
+}
+.tp-select {
+  flex: 1;
+  min-width: 0;
+  max-width: 190px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.8rem;
+}
+.tiny {
+  font-size: 0.72rem;
+}
+.link-btn.tiny {
+  font-family: var(--font-sans, inherit);
+  letter-spacing: 0;
+  text-transform: none;
+}
