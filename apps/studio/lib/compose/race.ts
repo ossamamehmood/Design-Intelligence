@@ -29,12 +29,19 @@ export async function raceContent(
   kind: string,
   system: string,
   messages: ChatMessage[],
-  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number },
+  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number; firstTokenMs?: number; softMs?: number; softCov?: number; widenMs?: number; maxParallel?: number },
   hooks: RaceHooks = {}
 ): Promise<RaceResult> {
   const t0 = Date.now();
   const good = opts.good ?? 0.7;
-  const parallel = opts.parallel ?? 2;
+  const base = opts.parallel ?? 2;
+  // The race widens while nobody has won: one more model every widenMs, up to maxParallel.
+  const widenMs = opts.widenMs ?? 8000;
+  const maxParallel = Math.max(base, opts.maxParallel ?? 4);
+  // Past softMs, a partial answer that covers softCov of the sections is good enough: DI fills the rest.
+  const softMs = opts.softMs ?? Infinity;
+  const softCov = opts.softCov ?? 0.5;
+  let parallel = base;
   const all = new AbortController();
   const signal = AbortSignal.any([opts.signal, all.signal, AbortSignal.timeout(opts.deadlineMs)]);
   const queue = [...candidates];
@@ -48,6 +55,7 @@ export async function raceContent(
     const finish = (r: RaceResult) => {
       if (settled) return;
       settled = true;
+      clearInterval(tick);
       all.abort();
       resolve({ ...r, ms: Date.now() - t0, tried });
     };
@@ -96,7 +104,7 @@ export async function raceContent(
         markUsed(c);
         const info: StreamInfo = {};
         const call = AbortSignal.any([signal, AbortSignal.timeout(Math.max(5000, opts.deadlineMs - (Date.now() - t0)))]);
-        for await (const d of streamChat(c, system, messages, { signal: call, maxTokens: Math.min(opts.maxTokens, c.provider.maxOut ?? opts.maxTokens), temperature: 0.8, info, firstTokenMs: 25_000, stallMs: 20_000 })) text += d;
+        for await (const d of streamChat(c, system, messages, { signal: call, maxTokens: Math.min(opts.maxTokens, c.provider.maxOut ?? opts.maxTokens), temperature: 0.8, info, firstTokenMs: opts.firstTokenMs ?? 15_000, stallMs: 20_000 })) text += d;
         const raw = parseJsonLoose(text);
         const cov = coverage(kind, raw);
         if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
@@ -120,6 +128,16 @@ export async function raceContent(
       }
     };
 
+    const tick = setInterval(() => {
+      if (settled) return;
+      const el = Date.now() - t0;
+      if (el >= softMs && best.cov >= softCov) return finish(best);
+      const want = Math.min(maxParallel, base + Math.floor(el / widenMs));
+      if (want > parallel) {
+        parallel = want;
+        pump();
+      }
+    }, 500);
     pump();
   });
 }

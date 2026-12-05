@@ -145,10 +145,20 @@ export function bars(data: number[], labels: string[], w = 900, h = 420): string
     .join('')}</svg>`;
 }
 
+/** The page language from the script most of its letters use (Arabic, Hebrew, else English). */
+export function langOf(text: string): string {
+  const letters = (text.match(/\p{L}/gu) ?? []).length || 1;
+  const ar = (text.match(/[\u0600-\u06FF\u0750-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g) ?? []).length;
+  const he = (text.match(/[\u0590-\u05FF\uFB1D-\uFB4F]/g) ?? []).length;
+  if (ar / letters > 0.4) return /[\u067E\u0686\u0698\u06AF\u06CC]/.test(text) && /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/.test(text) ? 'ur' : /[\u067E\u0686\u0698\u06AF\u06CC]/.test(text) ? 'fa' : 'ar';
+  if (he / letters > 0.4) return 'he';
+  return 'en';
+}
+
 /** Shared document shell: tokens placeholder, base reset, the composer's CSS and the image loader. */
 export function doc(title: string, css: string, body: string, opts: { lang?: string; dir?: string } = {}): string {
   return `<!DOCTYPE html>
-<html lang="${opts.lang ?? 'en'}"${opts.dir === 'rtl' ? ' dir="rtl"' : ''}><head><!-- DI:TOKENS -->
+<html lang="${opts.lang ?? langOf(title + ' ' + body.replace(/<[^>]*>/g, ' '))}"${opts.dir === 'rtl' ? ' dir="rtl"' : ''}><head><!-- DI:TOKENS -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
 <style>${css}</style></head>
 <body>${body}

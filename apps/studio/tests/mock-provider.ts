@@ -147,6 +147,8 @@ export async function startMock(): Promise<MockServer> {
         return send(chunked(MESSY));
       case 'json-cut':
         return send(chunked(JSON.stringify(SOCIAL_JSON).slice(0, 150)), 'length');
+      case 'json-half':
+        return send(chunked(JSON.stringify({ headline: SOCIAL_JSON.headline, sub: SOCIAL_JSON.sub })));
       case 'json-dark':
         return send(chunked(JSON.stringify({ ...SOCIAL_JSON, headline: 'Guji, after dark', style: { mode: 'dark', accent: '#ff0000' } })));
       case 'prose':

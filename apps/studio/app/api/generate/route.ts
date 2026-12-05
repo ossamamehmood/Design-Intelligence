@@ -119,7 +119,7 @@ export async function POST(req: Request) {
     // Instant first paint: the full design from DI's own content, replaced as soon as a model's copy arrives.
     const base = refining ? body.content : undefined;
     if (!refining) send('draft', { html: draft(kind.id, plan, concept, body.brief) });
-    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500 }, {
+    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500, softMs: kind.id === 'landing' || kind.id === 'deck' ? 20_000 : 12_000 }, {
       start: (c, n) => {
         const house = c.keyId.startsWith('house:');
         send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: n, free: house });
