@@ -1,0 +1,61 @@
+# Checks on every pull request and push to main: type checks, tests, the layout audit's unit tests, the skill
+# security scan (prompt injection, permission bypass, pipe-to-shell, hidden Unicode...) and npm audit for every
+# project DI ships. Read-only: this workflow has no write access and no secrets.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Skill security scan
+        run: npm run audit:skills
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+
+  studio:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+
+  video:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency audit (lockfile only)
+        run: npm audit --audit-level=moderate --package-lock-only

@@ -5,6 +5,7 @@
  */
 import { candidatesForKey, providerById, rankModels, type Provider } from '@/lib/providers';
 import { listModels, ProviderError } from '@/lib/llm';
+import { providerUrlOk } from '@/lib/netGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -13,6 +14,7 @@ export async function POST(req: Request) {
   const { key = '', provider, baseUrl } = (await req.json().catch(() => ({}))) as { key?: string; provider?: string; baseUrl?: string };
   if (typeof key !== 'string' || key.length > 400) return Response.json({ ok: false, error: 'Invalid key' }, { status: 400 });
   if (provider === 'custom' && (!baseUrl || !/^https?:\/\//.test(baseUrl))) return Response.json({ ok: false, error: 'A custom provider needs a base URL like http://localhost:11434/v1' }, { status: 400 });
+  if (provider === 'custom' && !(await providerUrlOk(baseUrl))) return Response.json({ ok: false, error: 'This server only calls public addresses. To use a model on your own machine, run DI Studio locally (or set DI_ALLOW_PRIVATE_PROVIDERS=1 on your own server).' }, { status: 400 });
   const pool: Provider[] = provider ? [providerById(provider)].filter((p): p is Provider => Boolean(p)) : candidatesForKey(key);
   if (!pool.length) return Response.json({ ok: false, error: 'Unknown provider' }, { status: 400 });
 

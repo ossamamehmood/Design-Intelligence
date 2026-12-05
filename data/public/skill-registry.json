@@ -1935,9 +1935,9 @@
     "path": "@di/external-skills/zanwei-design-dna/design-dna/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 100
+    "quality": 95
   },
   {
     "name": "design-doctrine",
@@ -1994,13 +1994,10 @@
     "description": "Produce professional, verified design work with DESIGN INTELLIGENCE (DI) — brand identities, logos, websites/landing pages with motion, live WebGL shaders and real-time Three.js 3D heroes, dashboards, mobile app screens, design systems and tokens, social media sets, posters, pitch decks, HTML emails, MP4 motion graphics (logo stings, kinetic type, product reels, stories) and generative art — and audit/fix any web page for accessibility, motion, performance and visual quality in a real browser. Use when the user asks to design, brand, style, animate, mock up, make a deck/poster/social post/video, add 3D, build a design system, choose colors or fonts, or check a page's accessibility/contrast.",
     "path": "@di/skills/design-intelligence/SKILL.md",
     "category": "graphic_brand",
-    "securityStatus": "review_needed",
-    "securityFindings": [
-      "SKILL.md: Remote shell pipe (curl/wget | sh/bash)"
-    ],
+    "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 70
+    "quality": 85
   },
   {
     "name": "design-md",
@@ -3883,16 +3880,6 @@
     "quality": 85
   },
   {
-    "name": "logo-designer",
-    "description": "Design and iterate on logos using SVG. Use this skill when the user asks to\n\"create a logo\", \"design a logo\", \"make me a logo\", \"iterate on this logo\",\n\"logo for my project\", or discusses logo design, branding icons, or wordmarks.",
-    "path": "@di/external-skills/neonwatty-logo-designer-skill/logo-designer/SKILL.md",
-    "category": "graphic_brand",
-    "securityStatus": "clean",
-    "hasScripts": false,
-    "integrationStatus": "active",
-    "quality": 75
-  },
-  {
     "name": "loop-cover",
     "description": "Turn a newsletter or blog cover into a seamless looping GIF at 896 x 640, 180 frames at 20fps. Only the one element you name moves, the loop is rotated so frame 1 shows the finished picture, and the seam is measured, not eyeballed. Use when someone says \"animated cover\", \"make my cover move\", \"looping GIF cover\", \"newsletter cover GIF\", \"animate my thumbnail\" or wants a cover that moves in the inbox without looking busy.",
     "path": "@di/external-skills/charlie947-motion-graphics-skills/loop-cover/SKILL.md",
@@ -4208,9 +4195,9 @@
     "path": "@di/external-skills/ConardLi-garden-skills/motion-showreel/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 90
+    "quality": 85
   },
   {
     "name": "motion-system",
@@ -4828,9 +4815,9 @@
     "path": "@di/external-skills/NiazMorshed2007-reanimate/reanimate/SKILL.md",
     "category": "motion_3d",
     "securityStatus": "clean",
-    "hasScripts": true,
+    "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 78
+    "quality": 73
   },
   {
     "name": "rebranding",

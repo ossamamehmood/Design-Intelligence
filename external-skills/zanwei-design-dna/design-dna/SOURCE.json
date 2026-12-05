@@ -17,8 +17,7 @@
     "README.zh-TW.md",
     "SKILL.md",
     "references/generation-guide.md",
-    "references/schema.md",
-    "scripts/package.json"
+    "references/schema.md"
   ],
   "excluded": [
     {

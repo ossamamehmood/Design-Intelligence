@@ -86,10 +86,14 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 
 Behind them sit 547 vetted skills (Anthropic, Vercel, Impeccable, Hallmark, Taste, UI UX Pro Max, Emil Kowalski, GreenSock, three.js, Google Stitch, Meng To, LottieFiles, Owl-Listener UX laws, dembrandt HCI, ui-craft, brand and motion-graphics packs and more). The router picks them for you.
 
-## Install in one line
+## Install
+
+Ask the user before installing anything. Download the installer, read it, then run it (it clones DI into `~/.design-intelligence`, runs `npm install`, links the skill packs and registers the MCP server):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh | bash
+curl -fsSLo di-install.sh https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh
+less di-install.sh
+bash di-install.sh
 ```
 
 Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`, then `/plugin install design-intelligence`. Skills only: `npx skills add ossamamehmood/Design-Intelligence`.

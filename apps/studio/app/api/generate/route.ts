@@ -22,6 +22,7 @@ import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
 import { copyScore } from '@/lib/compose/judge';
+import { providerUrlOk } from '@/lib/netGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -75,6 +76,8 @@ export async function POST(req: Request) {
   }
   if (!body.brief || typeof body.brief !== 'string' || body.brief.length > 8000) return Response.json({ error: 'A brief of up to 8000 characters is required.' }, { status: 400 });
   if (!Array.isArray(body.keys)) body.keys = [];
+  // A visitor's custom endpoint is only called if it is a public address (see lib/netGuard).
+  body.keys = (await Promise.all(body.keys.map(async (k) => (k?.provider !== 'custom' || (await providerUrlOk(k.baseUrl)) ? k : null)))).filter((k): k is KeyConfig => Boolean(k));
   const hasOwnKeys = body.keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
   const useFree = body.useFree !== false;
   if (!hasOwnKeys && !useFree) return Response.json({ error: 'Add an AI key in Settings, or turn on DI free models.' }, { status: 400 });

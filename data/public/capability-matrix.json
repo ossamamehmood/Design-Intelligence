@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-28T14:31:34.537Z",
+  "generatedAt": "2026-12-05T19:20:38.875Z",
   "brain": {
-    "totalEntries": 1254,
+    "totalEntries": 659,
     "byDomain": {
-      "personal": 8,
+      "personal": 1,
       "previous_projects": 5,
       "global": 82,
-      "technical": 1145,
+      "technical": 570,
       "client": 0,
-      "project_specific": 14,
+      "project_specific": 1,
       "experimental": 0
     },
-    "graphEdges": 113
+    "graphEdges": 3
   },
   "research": {
     "sourcesEvaluated": 55,
@@ -19,9 +19,9 @@
     "blockedSources": 1
   },
   "skills": {
-    "totalLocalSkills": 1803,
-    "activeDesignSkills": 1034,
-    "securityFlaggedSkills": 12,
+    "totalLocalSkills": 644,
+    "activeDesignSkills": 568,
+    "securityFlaggedSkills": 0,
     "externalVettedSkills": 109
   },
   "capabilities": {
@@ -253,9 +253,9 @@
     ]
   },
   "figmaStatus": {
-    "discoveryMode": "rest_api",
-    "extractedFiles": 1,
-    "blocker": "Team Minimsam (/projects): 403 Missing projects:read scope | Team Ossama's Starter team (/projects): 403 Missing projects:read scope"
+    "discoveryMode": "mcp_only_blocked",
+    "extractedFiles": 0,
+    "blocker": "Account-wide file listing requires FIGMA_ACCESS_TOKEN in .env."
   },
   "humanInputStillNeeded": [
     "Figma token with `projects:read` scope if full non-library team file enumeration is desired.",

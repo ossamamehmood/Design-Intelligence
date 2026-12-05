@@ -4869,15 +4869,6 @@
     "category": "graphic_brand"
   },
   {
-    "id": "logo-designer",
-    "owner": "neonwatty",
-    "repo": "logo-designer-skill",
-    "branch": "main",
-    "skillPath": "skills/logo-designer/SKILL.md",
-    "license": "MIT",
-    "category": "graphic_brand"
-  },
-  {
     "id": "gridgeist",
     "owner": "ohmiler",
     "repo": "gridgeist",
