@@ -14,7 +14,7 @@ import { auditAntiSlop, BANNED_AI_PHRASES } from '../evaluation/anti-slop.js';
 import type { CreativeBrain, CritiqueResult } from '../pipeline/types.js';
 import { LLMClient, type LLMPart } from './llm.js';
 
-const INDUSTRIES = ['fintech', 'ai', 'devtools', 'logistics', 'saas', 'health', 'wellness', 'education', 'ecommerce', 'fashion', 'beauty', 'food', 'hospitality', 'travel', 'real-estate', 'architecture', 'legal', 'nonprofit', 'government', 'gaming', 'sport', 'music', 'media', 'agency', 'web3', 'automotive', 'kids', 'events', 'sustainability', 'general'];
+const INDUSTRIES = ['fintech', 'ai', 'devtools', 'logistics', 'saas', 'health', 'wellness', 'education', 'ecommerce', 'fashion', 'beauty', 'food', 'hospitality', 'travel', 'real-estate', 'architecture', 'legal', 'nonprofit', 'government', 'gaming', 'sport', 'music', 'media', 'agency', 'web3', 'automotive', 'kids', 'events', 'sustainability', 'craft', 'general'];
 const TONES = ['minimal', 'clean', 'bold', 'playful', 'fun', 'luxury', 'premium', 'elegant', 'refined', 'warm', 'friendly', 'approachable', 'technical', 'precise', 'futuristic', 'trustworthy', 'calm', 'serene', 'energetic', 'dynamic', 'editorial', 'storytelling', 'retro', 'vintage', 'brutalist', 'experimental', 'organic', 'crafted', 'artsy', 'avant-garde', 'accessible', 'inclusive', 'data'];
 
 const str = (v: unknown, max: number): string | undefined => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : undefined);
