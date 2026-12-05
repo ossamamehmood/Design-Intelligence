@@ -1,0 +1,125 @@
+/**
+ * DI Composer, part 6: getting the content JSON fast and without failures. Two models from different providers
+ * write it at the same time (hedged requests); the first usable answer wins and the others are cancelled. A model
+ * that fails is replaced straight away by the next one. If nothing usable arrives in time, the best partial answer
+ * (or DI's own content) is used, so a composed design never ends in an error.
+ */
+import { coolHouse, markUsed, waitFor } from '../freePool';
+import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '../llm';
+import type { Candidate } from '../providers';
+import { parseJsonLoose } from './content';
+import { coverage } from './index';
+
+export interface RaceResult {
+  raw: Record<string, unknown> | null;
+  cov: number;
+  winner?: Candidate;
+  ms: number;
+  tried: number;
+}
+
+export interface RaceHooks {
+  start?: (c: Candidate, n: number) => void;
+  fail?: (c: Candidate, err: ProviderError, ms: number) => void;
+  ok?: (c: Candidate, cov: number, ms: number) => void;
+}
+
+export async function raceContent(
+  candidates: Candidate[],
+  kind: string,
+  system: string,
+  messages: ChatMessage[],
+  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number },
+  hooks: RaceHooks = {}
+): Promise<RaceResult> {
+  const t0 = Date.now();
+  const good = opts.good ?? 0.7;
+  const parallel = opts.parallel ?? 2;
+  const all = new AbortController();
+  const signal = AbortSignal.any([opts.signal, all.signal, AbortSignal.timeout(opts.deadlineMs)]);
+  const queue = [...candidates];
+  const busyProviders = new Set<string>();
+  let active = 0;
+  let tried = 0;
+  let best: RaceResult = { raw: null, cov: 0, ms: 0, tried: 0 };
+
+  return new Promise<RaceResult>((resolve) => {
+    let settled = false;
+    const finish = (r: RaceResult) => {
+      if (settled) return;
+      settled = true;
+      all.abort();
+      resolve({ ...r, ms: Date.now() - t0, tried });
+    };
+    signal.addEventListener('abort', () => finish(best), { once: true });
+
+    const next = (): Candidate | undefined => {
+      const now = Date.now();
+      const left = opts.deadlineMs - (now - t0);
+      // Prefer a different provider from those already running, and one that is ready (or nearly) now.
+      const ok = (c: Candidate) => waitFor(c, now) <= Math.min(4000, left - 15_000);
+      const i = queue.findIndex((c) => ok(c) && !busyProviders.has(c.provider.id));
+      const j = i >= 0 ? i : queue.findIndex(ok);
+      return j >= 0 ? queue.splice(j, 1)[0] : undefined;
+    };
+
+    const pump = () => {
+      if (settled) return;
+      while (active < parallel) {
+        const c = next();
+        if (!c) break;
+        active++;
+        tried++;
+        busyProviders.add(c.provider.id);
+        void attempt(c).finally(() => {
+          active--;
+          busyProviders.delete(c.provider.id);
+          if (!settled) {
+            pump();
+            if (active === 0 && !queue.some((x) => waitFor(x) < opts.deadlineMs - (Date.now() - t0) - 15_000)) finish(best);
+          }
+        });
+      }
+      if (active === 0 && !settled) {
+        // Nothing ready now: try again shortly if something frees up before the deadline, otherwise stop.
+        const soonest = Math.min(...queue.map((c) => waitFor(c)), Infinity);
+        if (soonest < opts.deadlineMs - (Date.now() - t0) - 15_000) setTimeout(pump, soonest + 50);
+        else finish(best);
+      }
+    };
+
+    const attempt = async (c: Candidate) => {
+      const t = Date.now();
+      hooks.start?.(c, tried);
+      let text = '';
+      try {
+        markUsed(c);
+        const info: StreamInfo = {};
+        const call = AbortSignal.any([signal, AbortSignal.timeout(Math.max(5000, opts.deadlineMs - (Date.now() - t0)))]);
+        for await (const d of streamChat(c, system, messages, { signal: call, maxTokens: Math.min(opts.maxTokens, c.provider.maxOut ?? opts.maxTokens), temperature: 0.8, info, firstTokenMs: 25_000, stallMs: 20_000 })) text += d;
+        const raw = parseJsonLoose(text);
+        const cov = coverage(kind, raw);
+        if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
+        if (cov >= good) {
+          hooks.ok?.(c, cov, Date.now() - t);
+          finish(best);
+          return;
+        }
+        throw new ProviderError('model', raw ? `Incomplete content (${Math.round(cov * 100)}% of the sections).` : 'The model did not reply with JSON.');
+      } catch (e) {
+        if (settled) return;
+        // A cut-off reply may still hold most of the content.
+        if (text) {
+          const raw = parseJsonLoose(text);
+          const cov = coverage(kind, raw);
+          if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
+        }
+        const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
+        if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);
+        hooks.fail?.(c, err, Date.now() - t);
+      }
+    };
+
+    pump();
+  });
+}

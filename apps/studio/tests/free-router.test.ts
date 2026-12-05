@@ -25,7 +25,7 @@ after(async () => {
 async function run(models: string[], extra: Record<string, unknown> = {}) {
   const { POST } = await import('../app/api/generate/route');
   const keys = models.map((m, i) => ({ id: `k${i}`, provider: 'custom', baseUrl: mock.url, key: 'test', pinnedModel: m }));
-  const res = await POST(new Request('http://localhost/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ brief: 'Instagram post for Brewlab coffee', kind: 'social', keys, useFree: false, ...extra }) }));
+  const res = await POST(new Request('http://localhost/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ brief: 'Instagram post for Brewlab coffee', kind: 'social', keys, useFree: false, engine: 'freeform', ...extra }) }));
   const text = await res.text();
   const events = [...text.matchAll(/event: (\w+)\ndata: (.*)\n/g)].map((m) => ({ e: m[1], d: JSON.parse(m[2]) }));
   return { status: res.status, events, done: events.find((x) => x.e === 'done')?.d, rotations: events.filter((x) => x.e === 'rotate').map((x) => x.d) };

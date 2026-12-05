@@ -1,0 +1,163 @@
+/**
+ * DI Composer: models write a small content JSON and DI's section library designs it. These tests run the real
+ * /api/generate handler against the mock provider (JSON replies, messy replies, failures) and check the renderer
+ * on its own: every job renders a complete page from DI's content alone, so a composed design never fails.
+ * Run: npm test (in apps/studio). No network.
+ */
+import { after, before, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { SOCIAL_JSON, startMock, type MockServer } from './mock-provider';
+
+process.env.DI_LEARNING = 'off';
+process.env.DI_FREE_KEYLESS = 'off';
+process.env.DI_TEST_PIN = '1';
+process.env.DI_STALL_MS = '1500';
+process.env.DI_FIRST_TOKEN_MS = '3000';
+
+let mock: MockServer;
+before(async () => {
+  mock = await startMock();
+});
+after(async () => {
+  await mock.close();
+});
+
+type Ev = { e: string; d: any };
+async function run(models: string[], extra: Record<string, unknown> = {}) {
+  const { POST } = await import('../app/api/generate/route');
+  const keys = models.map((m, i) => ({ id: `c${i}`, provider: 'custom', baseUrl: mock.url, key: 'test', pinnedModel: m }));
+  const res = await POST(new Request('http://localhost/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ brief: 'Instagram post for Brewlab, a specialty coffee roaster in Lahore', kind: 'social', keys, useFree: false, ...extra }) }));
+  const text = await res.text();
+  const events: Ev[] = [...text.matchAll(/event: (\w+)\ndata: (.*)\n/g)].map((m) => ({ e: m[1], d: JSON.parse(m[2]) }));
+  return { status: res.status, events, done: events.find((x) => x.e === 'done')?.d, error: events.find((x) => x.e === 'error')?.d };
+}
+
+describe('composed generation', () => {
+  test('a draft arrives first, then the model content rendered by DI', async () => {
+    const r = await run(['json']);
+    const order = r.events.map((x) => x.e);
+    assert.ok(order.indexOf('draft') >= 0 && order.indexOf('draft') < order.indexOf('done'), `draft before done: ${order.join(',')}`);
+    assert.equal(r.done.composed, true);
+    assert.match(r.done.html, /Ethiopia <em class="hl">Guji<\/em> lands Friday/);
+    assert.ok(r.done.html.includes('id="di-tokens"'), 'design system injected');
+    assert.equal(r.done.content.headline, SOCIAL_JSON.headline);
+    assert.equal(r.done.coverage, 100);
+  });
+
+  test('messy JSON (fences, comments, smart quotes, trailing commas) still parses', async () => {
+    const r = await run(['json-messy']);
+    assert.equal(r.done.content.headline, 'Ethiopia Guji lands Friday');
+  });
+
+  test('a failing model is replaced by the next one', async () => {
+    const r = await run(['rate', 'quota', 'json'], { engine: 'compose' });
+    assert.ok(r.done, 'done');
+    assert.equal(r.done.content.cta, 'Pre-order now');
+    assert.ok(r.events.some((x) => x.e === 'rotate'), 'rotated');
+  });
+
+  test('a reply cut off mid-JSON is closed and used', async () => {
+    const r = await run(['json-cut']);
+    assert.ok(r.done, 'done');
+    assert.equal(r.done.content.eyebrow, SOCIAL_JSON.eyebrow);
+  });
+
+  test('when every model fails, DI still delivers a complete design (never an error)', async () => {
+    const r = await run(['rate', 'quota', 'prose', 'think']);
+    assert.equal(r.error, undefined, `no error event: ${JSON.stringify(r.error)}`);
+    assert.ok(r.done, 'done');
+    assert.equal(r.done.model, 'composer');
+    assert.match(r.done.html, /<\/html>/);
+    assert.ok(r.done.html.length > 3000);
+  });
+
+  test('a refine edits the content; a dark-mode switch is kept on later refines, a volunteered accent is not', async () => {
+    const first = await run(['json']);
+    const dark = await run(['json-dark'], { mode: 'refine', html: first.done.html, content: first.done.content, instruction: 'Switch to dark mode' });
+    assert.equal(dark.done.content.headline, 'Guji, after dark');
+    assert.deepEqual(dark.done.content.style, { mode: 'dark' });
+    assert.notEqual(dark.done.html.match(/--color-canvas:[^;]+/)?.[0], first.done.html.match(/--color-canvas:[^;]+/)?.[0], 'canvas colour changed');
+    const later = await run(['json'], { mode: 'refine', html: dark.done.html, content: dark.done.content, instruction: 'Tighten the copy' });
+    assert.deepEqual(later.done.content.style, { mode: 'dark' }, 'still dark');
+    assert.equal(later.done.html.match(/--color-canvas:[^;]+/)?.[0], dark.done.html.match(/--color-canvas:[^;]+/)?.[0]);
+  });
+
+  test('freeform jobs (and engine: freeform) still stream HTML', async () => {
+    const r = await run(['ok'], { engine: 'freeform' });
+    assert.notEqual(r.done.composed, true);
+    assert.ok(r.events.some((x) => x.e === 'delta'));
+  });
+});
+
+describe('composer units', () => {
+  test('parseJsonLoose repairs what free models send', async () => {
+    const { parseJsonLoose } = await import('../lib/compose/content');
+    assert.deepEqual(parseJsonLoose('Here you go:\n```json\n{"a": 1, "b": [1, 2,],}\n```'), { a: 1, b: [1, 2] });
+    assert.deepEqual(parseJsonLoose('{"a": "line one\nline two"}'), { a: 'line one\nline two' });
+    // A value cut off mid-sentence is dropped (DI's default fills it) rather than shown half-written.
+    assert.deepEqual(parseJsonLoose('{"a": "whole", "b": {"c": "cut off her'), { a: 'whole', b: {} });
+    assert.equal(parseJsonLoose('no json here'), null);
+  });
+
+  test('coverage counts the sections a reply filled', async () => {
+    const { coverage } = await import('../lib/compose/index');
+    assert.equal(coverage('social', { headline: 'x', sub: 'y', cta: 'z', eyebrow: 'w' }), 1);
+    assert.equal(coverage('landing', { hero: {}, features: {} }), 0.2);
+    assert.equal(coverage('deck', null), 0);
+  });
+
+  test('a short deck is not padded with stock slides that could contradict the brief', async () => {
+    const { normalizeSlides } = await import('../lib/compose/content');
+    const { fallbackSlides } = await import('../lib/compose/fallback');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const plan = planDesign('Pitch deck for Ledgerly, raising a 2M seed');
+    const fb = fallbackSlides(plan, 'Pitch deck for Ledgerly', 'deck');
+    const seven = Array.from({ length: 7 }, (_, i) => ({ kicker: `K${i}`, title: `Slide ${i}` }));
+    assert.equal(normalizeSlides({ slides: seven }, fb, 8).slides.length, 7);
+    assert.equal(normalizeSlides({ slides: seven.slice(0, 3) }, fb, 8).slides.length, 5);
+  });
+
+  test('slop words and emoji are cleaned from model copy', async () => {
+    const { normalizeGraphic } = await import('../lib/compose/content');
+    const { fallbackGraphic } = await import('../lib/compose/fallback');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const plan = planDesign('Instagram post for Brewlab coffee');
+    const g = normalizeGraphic({ headline: 'Unlock a seamless morning ☕', sub: 'x', cta: 'y', eyebrow: 'z' }, fallbackGraphic(plan, 'Brewlab coffee', 'social'));
+    assert.doesNotMatch(g.headline, /unlock|seamless|☕/i);
+  });
+
+  test('the brief gives the tagline: "Brewlab, a specialty coffee roaster" -> "A specialty coffee roaster."', async () => {
+    const { describe: describeBrand } = await import('../lib/compose/fallback');
+    assert.equal(describeBrand('Landing page for Brewlab, a specialty coffee roaster in Lahore. Beans.', 'Brewlab'), 'A specialty coffee roaster in Lahore.');
+    assert.equal(describeBrand('Make something nice', 'Brewlab'), '');
+  });
+
+  test('every job renders a complete, clean page from DI content alone, for several briefs and directions', async () => {
+    const { draft } = await import('../lib/compose/index');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const briefs = ['Landing page for Brewlab, a specialty coffee roaster in Lahore', 'Ledgerly, an AI bookkeeping app for freelancers', 'Northfold, an architecture studio in Oslo', 'مقهى في دبي'];
+    for (const brief of briefs)
+      for (const kind of ['landing', 'social', 'story', 'poster', 'carousel', 'deck']) {
+        const plan = planDesign(brief);
+        for (const c of plan.concepts) {
+          const html = draft(kind, plan, c, brief);
+          assert.match(html, /^<!DOCTYPE html>/i, `${kind} doctype`);
+          assert.ok(html.includes('id="di-tokens"'), `${kind} tokens`);
+          assert.doesNotMatch(html, /undefined|\[object Object\]|NaN|null<\//, `${kind}/${c.archetypeId} for "${brief}" has junk`);
+          if (kind === 'deck' || kind === 'carousel') assert.ok((html.match(/class="di-slide/g) ?? []).length >= 5, `${kind} slides`);
+          if (kind === 'landing') for (const s of ['hero', 'features', 'cta', 'footer']) assert.ok(html.includes(`data-di-section="${s}"`), `landing ${s}`);
+        }
+      }
+  });
+
+  test('restyle keeps the archetype and fonts while switching to dark', async () => {
+    const { restyle } = await import('../lib/compose/index');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const plan = planDesign('Ledgerly, an AI bookkeeping app for freelancers');
+    const c = plan.concepts[1];
+    const r = restyle('Ledgerly, an AI bookkeeping app for freelancers', c, 1, { mode: 'dark' });
+    assert.equal(r.concept.mode, 'dark');
+    assert.equal(r.concept.fonts.display, c.fonts.display);
+    assert.equal(r.concept.css.match(/--font-display:[^;]+/)?.[0], c.css.match(/--font-display:[^;]+/)?.[0]);
+  });
+});

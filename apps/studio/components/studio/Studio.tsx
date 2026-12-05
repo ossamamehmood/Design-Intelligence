@@ -20,7 +20,7 @@ interface KindInfo { id: string; label: string; width: number; height: number | 
 interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
 
 type Status = 'idle' | 'streaming' | 'done' | 'error';
-interface Variant { concept: number; status: Status; html: string; code: string; plan?: PlanInfo; model?: string; error?: string }
+interface Variant { concept: number; status: Status; html: string; code: string; plan?: PlanInfo; model?: string; error?: string; draft?: string; content?: unknown }
 
 const DEVICES = [
   { id: 'desktop', label: 'Desktop', w: 1440 },
@@ -64,6 +64,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
   const [variants, setVariants] = useState<Variant[]>([]);
   const [status, setStatus] = useState<Status>('idle');
   const [code, setCode] = useState('');
+  const [draft, setDraft] = useState('');
   const [plan, setPlan] = useState<PlanInfo | null>(null);
   const [modelLine, setModelLine] = useState('');
   const [log, setLog] = useState<string[]>([]);
@@ -139,6 +140,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     setLog([]);
     setCode('');
     setPlan(null);
+    setDraft('');
     setStatus('streaming');
     setView('preview');
     const count = explore ? 3 : 1;
@@ -159,6 +161,10 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
               if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);
               setLog((l) => [...l, `Direction ${'ABC'[i]}: ${m.providerName} · ${m.model}`].slice(-8));
             },
+            draft: (h) => {
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, draft: h } : v)));
+              if (i === 0) setDraft(h);
+            },
             delta: (t) => {
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: v.code + t } : v)));
               if (i === 0) setCode((c) => c + t);
@@ -172,11 +178,12 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
               }
             },
             done: (d) => {
-              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}` } : v)));
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}`, content: d.content } : v)));
               if (!firstDone) {
                 firstDone = true;
                 const pl = plans[i];
-                commitVersion({ ...base, concept: i, plan: pl }, { id: uid(), at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}` });
+                commitVersion({ ...base, concept: i, plan: pl }, { id: uid(), at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
+                setDraft('');
                 if (pl) setPlan(pl);
                 setStatus('done');
               }
@@ -206,7 +213,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
       saveProject(p2);
       return;
     }
-    commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model });
+    commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content });
   };
 
   const refine = async (text: string, issues: string[] = []) => {
@@ -221,7 +228,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
     const proj = project;
     track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
     await generate(
-      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree },
+      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree, content: version?.content },
       {
         model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
         delta: (t) => setCode((c) => c + t),
@@ -231,7 +238,7 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
           setLog((l) => [...l, `${r.provider}: ${r.kind}, ${r.keep ? 'next model finishes it' : 'switching'}`].slice(-8));
         },
         done: (d) => {
-          commitVersion(proj, { id: uid(), at: Date.now(), html: d.html, note: text || 'Fixed audit issues', model: `${d.provider} · ${d.model}` });
+          commitVersion(proj, { id: uid(), at: Date.now(), html: d.html, note: text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
         },
@@ -622,8 +629,8 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             {variants.map((v) => (
               <button key={v.concept} type="button" className={`variant ${project?.concept === v.concept && html === v.html ? 'on' : ''} ${v.status}`} onClick={() => pickVariant(v)} disabled={!v.html}>
                 <div className="variant-thumb">
-                  {v.html ? (
-                    <Preview html={v.html} width={kindInfo.width} height={kindInfo.height ?? 900} interactive={false} title={`Direction ${'ABC'[v.concept]} thumbnail`} />
+                  {v.html || v.draft ? (
+                    <Preview html={v.html || v.draft!} width={kindInfo.width} height={kindInfo.height ?? 900} interactive={false} title={`Direction ${'ABC'[v.concept]} thumbnail`} />
                   ) : (
                     <div className="variant-wait">
                       {v.status === 'error' ? <small>{v.error}</small> : <span className="spinner" aria-label="Designing" />}
@@ -645,6 +652,11 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
             <pre ref={codeRef} className="code mono">{status === 'streaming' ? code : html || '// The code of your design appears here.'}</pre>
           ) : html ? (
             <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} />
+          ) : streamingNoHtml && draft ? (
+            <>
+              <Preview key="draft" html={draft} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} />
+              <div className="refining mono"><span className="spinner" aria-hidden="true" /> Writing the copy for {plan?.brandName ?? 'your design'}…</div>
+            </>
           ) : streamingNoHtml ? (
             <div className="thinking">
               <div className="think-card">
