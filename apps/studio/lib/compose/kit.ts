@@ -99,7 +99,9 @@ const hash = (s: string) => {
 /** A generated photo for the prompt (keyless, per visitor IP). The design always has a designed backdrop under
  *  it, so a slow or refused image never leaves a hole. */
 export function photoUrl(prompt: string, w: number, h: number, concept: StudioConcept): string {
-  const style = `${prompt}. ${concept.mode === 'dark' ? 'Moody low-key lighting' : 'Soft natural light'}, ${concept.imagery}, professional photography, high detail, no text, no watermark, no logo`;
+  // Free image models draw objects, places and materials well and faces badly: keep people distant or out of frame.
+  // (The archetype's imagery note is not added: for some directions it asks for UI mockups, which ruins photos.)
+  const style = `${prompt}. ${concept.mode === 'dark' ? 'Moody low-key lighting' : 'Soft natural light'}, editorial photography, high detail, no close-up faces, no text, no watermark, no logo`;
   return `https://image.pollinations.ai/prompt/${encodeURIComponent(style.slice(0, 420))}?width=${w}&height=${h}&nologo=true&seed=${hash(prompt)}`;
 }
 

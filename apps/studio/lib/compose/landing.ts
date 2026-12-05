@@ -281,12 +281,23 @@ function visual(c: LandingContent, concept: StudioConcept, which: 'hero' | 'show
   if (c.visual === 'photo') {
     const prompt = which === 'hero' ? c.hero.imagePrompt : c.showcase.imagePrompt;
     const [w, h] = wide ? [1280, 800] : [880, 1100];
-    const s = c.hero.stats[0];
+    const s = freshStat(c, 1);
     const float = which === 'hero' && s && !wide ? `<div class="float"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>` : '';
     return photo(prompt, w, h, concept, which === 'hero' ? c.hero.headline : c.showcase.title, wide ? 'wide' : '', which === 'hero') + float;
   }
   const mark = initials(c.brand) || c.brand[0];
   return `<div class="typeart" aria-hidden="true"${wide ? ' style="aspect-ratio:16/9"' : ''}><span class="cap"><span>${esc(which === 'hero' ? c.hero.eyebrow : c.showcase.eyebrow)}</span><span>${esc(c.brand)}</span></span><span class="big">${esc(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark))}</span><span class="cap"><span>${esc(c.hero.stats[0]?.label ?? '')}</span><span>${esc(c.hero.stats[0]?.value ?? '')}</span></span></div>`;
+}
+
+/**
+ * A figure for a decorative slot (the photo badge, the big bento card) that the hero's stats row does not already
+ * show, so the same number never appears three times on one screen. `n` picks the first, second... unused one.
+ */
+function freshStat(c: LandingContent, n: number) {
+  const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9%]/g, '');
+  const shown = new Set(c.hero.stats.map((s) => norm(s.value)));
+  const fresh = c.stats.items.filter((s) => !shown.has(norm(s.value)));
+  return fresh[n - 1] ?? fresh[0] ?? (n === 1 ? undefined : c.stats.items[c.stats.items.length - 1]);
 }
 
 /** How wide the headline is, in characters, for the CSS that fits it to its column (see .hero-copy .h1). */
@@ -303,7 +314,7 @@ function fitStyle(headline: string, hero: string): string {
 function bentoArt(c: LandingContent): string {
   if (c.visual === 'ui' && c.ui?.series?.length)
     return `<div class="bento-art">${sparkArea(c.ui.series, 640, 150).replace(/var\(--color-accent\)/g, 'currentColor').replace(/var\(--color-border-subtle\)/g, 'color-mix(in oklch,currentColor 18%,transparent)').replace(/id="sg"/, 'id="sg2"').replace(/url\(#sg\)/, 'url(#sg2)')}</div>`;
-  const s = c.stats.items[0] ?? c.hero.stats[0];
+  const s = freshStat(c, 2);
   return s ? `<div class="bento-art"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>` : '';
 }
 

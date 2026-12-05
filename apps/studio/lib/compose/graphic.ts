@@ -131,6 +131,9 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .bars{width:100%;height:auto}
 .media{position:relative;height:100%;min-height:${deck ? 640 : 560}px;border-radius:${p.card === 'hard' ? '0' : '24px'};overflow:hidden}
 .media .ph{position:absolute;inset:0}
+.ring{position:absolute;right:-${Math.round(w * (deck ? 0.08 : 0.2))}px;top:${Math.round(h * (deck ? -0.18 : 0.06))}px;width:${Math.round(h * (deck ? 0.95 : 0.62))}px;aspect-ratio:1;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid color-mix(in oklch,currentColor 30%,transparent);pointer-events:none}
+.cols,.statement{position:relative;z-index:1}
+.ring::after{content:"";position:absolute;inset:18%;border-radius:50%;background:color-mix(in oklch,currentColor 8%,transparent)}
 .big-n{position:absolute;right:${pad}px;bottom:${pad - 30}px;font-family:var(--font-display);font-size:${deck ? 420 : 380}px;line-height:.8;opacity:.07;letter-spacing:-.05em;pointer-events:none}
 .ui{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border-subtle);border-radius:24px;box-shadow:var(--shadow-lg);padding:40px;display:grid;gap:20px}
 .ui .row{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding-bottom:18px;border-bottom:1px solid var(--color-border-subtle)}
@@ -171,8 +174,9 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
         mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
       }
       const big = !first && !last && !deck ? `<span class="big-n" aria-hidden="true">${i}</span>` : '';
+      const ring = (first || last) && !(first && c.visual === 'photo') ? '<div class="ring" aria-hidden="true"></div>' : '';
       const foot = deck ? `<div class="chrome"><span style="opacity:.6">${esc(c.handle)}</span><span style="opacity:.6">${esc(c.brand)}</span></div>` : `<div class="chrome"><span style="opacity:.7">${esc(c.handle)}</span><span style="display:flex;align-items:center;gap:10px;font-weight:600">${last ? 'Save this post' : 'Swipe'} ${icon('arrow', 0, 26)}</span></div>`;
-      return `<section class="di-slide ${tone}" data-di-section="slide-${i + 1}">${chrome(i)}${big}${mid}${foot}</section>`;
+      return `<section class="di-slide ${tone}" data-di-section="slide-${i + 1}">${ring}${chrome(i)}${big}${mid}${foot}</section>`;
     })
     .join('\n');
   return doc(`${c.brand} ${deck ? 'pitch deck' : 'carousel'}`, css, slides, { dir: plan.direction });
