@@ -1,0 +1,25 @@
+{
+  "fps": 30,
+  "bpm": 120,
+  "seconds": 42,
+  "vo": [
+    { "id": "hook", "at": 0.6 },
+    { "id": "tension", "at": 3.0 },
+    { "id": "reveal1", "at": 10.25 },
+    { "id": "reveal2", "at": 12.7 },
+    { "id": "reveal3", "at": 17.5 },
+    { "id": "proof1", "at": 22.9 },
+    { "id": "proof2", "at": 26.5 },
+    { "id": "sign", "at": 34.3 }
+  ],
+  "acts": [
+    { "id": "hook", "from": 0, "to": 3 },
+    { "id": "tension", "from": 3, "to": 10 },
+    { "id": "think", "from": 10, "to": 12.5 },
+    { "id": "direct", "from": 12.5, "to": 17.3 },
+    { "id": "check", "from": 17.3, "to": 22.5 },
+    { "id": "range", "from": 22.5, "to": 26.3 },
+    { "id": "anyai", "from": 26.3, "to": 34 },
+    { "id": "sign", "from": 34, "to": 42 }
+  ]
+}

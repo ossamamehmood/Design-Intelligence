@@ -1,0 +1,25 @@
+{
+  "name": "di-launch-film",
+  "private": true,
+  "type": "module",
+  "description": "DESIGN INTELLIGENCE launch film, built with Remotion. Voice by Kokoro TTS, music synthesised in audio/soundtrack.py.",
+  "scripts": {
+    "voice": "python3 ../skills/di-remotion-video/scripts/voiceover.py vo/script.json public/vo",
+    "audio": "python3 audio/soundtrack.py",
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

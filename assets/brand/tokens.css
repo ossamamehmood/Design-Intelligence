@@ -1,0 +1,16 @@
+:root{
+  --di-ink: #07080F;
+  --di-ink-2: #0E1119;
+  --di-ink-3: #1A1F2C;
+  --di-line: #262C3C;
+  --di-paper: #F5F7FB;
+  --di-mist: #A7B0C2;
+  --di-slate: #6E7891;
+  --di-aqua: #02FEDC;
+  --di-indigo: #5A5CFF;
+  --di-magenta: #F502FD;
+  --di-gradient: linear-gradient(110deg, #02FEDC 0%, #5A5CFF 50%, #F502FD 100%);
+  --di-font-display: 'Funnel Display', 'Geist', system-ui, sans-serif;
+  --di-font-body: 'Geist', system-ui, sans-serif;
+  --di-font-mono: 'Geist Mono', ui-monospace, monospace;
+}

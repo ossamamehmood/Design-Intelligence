@@ -1,0 +1,241 @@
+.b-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(150px, 18vw, 220px) 0 clamp(80px, 10vw, 140px);
+  text-align: center;
+  isolation: isolate;
+}
+.b-hero .field {
+  z-index: -1;
+}
+.b-hero-in {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+.b-hero h1 {
+  font-size: var(--step-5);
+  letter-spacing: -0.045em;
+  max-width: 14ch;
+}
+.b-mark {
+  filter: drop-shadow(0 0 60px rgba(90, 92, 255, 0.8));
+}
+.b-sec {
+  padding-block: clamp(70px, 9vw, 130px);
+  border-top: 1px solid var(--line);
+}
+.b-grid {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.b-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.b-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.b-grid li {
+  display: grid;
+  gap: 6px;
+}
+.b-grid b {
+  margin-top: 6px;
+}
+.b-grid span {
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+.b-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  transition: transform 0.4s var(--ease-out), border-color 0.3s;
+}
+.b-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+.b-tile img {
+  width: 46%;
+}
+.b-tile.wide {
+  aspect-ratio: 16 / 7;
+  padding: 0 10%;
+}
+.b-tile.wide img {
+  width: 100%;
+  max-height: 46%;
+  object-fit: contain;
+}
+.b-tile.ink {
+  background: radial-gradient(circle at 50% 40%, #121528, var(--ink));
+}
+.b-tile.paper {
+  background: var(--paper);
+}
+.b-tile.grad {
+  background: var(--grad);
+}
+.b-donts {
+  margin-top: 30px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 92, 122, 0.3);
+  background: rgba(255, 92, 122, 0.04);
+}
+.b-donts p {
+  color: var(--bad);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.b-donts ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--mute);
+  display: grid;
+  gap: 4px;
+}
+.b-gradient {
+  height: 140px;
+  border-radius: 20px;
+  background: var(--grad);
+  display: flex;
+  align-items: flex-end;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+.b-gradient span {
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+.b-colours {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-colours li {
+  display: grid;
+  gap: 4px;
+}
+.b-colours .sw {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  margin-bottom: 8px;
+}
+.b-colours .mono {
+  font-size: 0.78rem;
+  color: var(--mute);
+}
+.b-colours small {
+  color: var(--faint);
+}
+.b-type {
+  display: grid;
+  gap: 18px;
+}
+.b-type > div {
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+}
+.b-type .mono {
+  font-size: 0.75rem;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-4);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.t-body {
+  font-size: var(--step-1);
+  max-width: 60ch;
+  color: var(--paper-2);
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  color: var(--aqua);
+}
+.b-motif {
+  position: relative;
+  height: 420px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+}
+.b-motif svg {
+  position: relative;
+  filter: drop-shadow(0 0 40px rgba(90, 92, 255, 0.9));
+}
+.b-downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-downloads a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.b-downloads a:hover {
+  border-color: rgba(2, 254, 220, 0.5);
+  background: rgba(2, 254, 220, 0.05);
+}
+.b-downloads .mono {
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+.b-note {
+  margin-top: 22px;
+  color: var(--mute);
+}
+.b-note code {
+  font-family: var(--font-mono);
+  color: var(--aqua);
+}
+@media (max-width: 900px) {
+  .b-grid.four,
+  .b-colours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .b-grid.two,
+  .b-downloads {
+    grid-template-columns: 1fr;
+  }
+}
+.b-grid li,
+.b-tile {
+  min-width: 0;
+}
+.b-grid li {
+  grid-template-columns: minmax(0, 1fr);
+}

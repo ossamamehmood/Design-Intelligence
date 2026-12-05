@@ -1,0 +1,47 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "sampleRate": 24000,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Every brief deserves a designer.",
+      "seconds": 1.813
+    },
+    {
+      "id": "tension",
+      "text": "Most AI tools just start typing. Same template. Same gradient. Same page as everyone else.",
+      "seconds": 6.571
+    },
+    {
+      "id": "reveal1",
+      "text": "Design Intelligence starts thinking.",
+      "seconds": 1.856
+    },
+    {
+      "id": "reveal2",
+      "text": "It reads your brief, picks a direction, and solves the colour, the type, and the layout.",
+      "seconds": 4.288
+    },
+    {
+      "id": "reveal3",
+      "text": "Then it checks every page in a real browser, and fixes what breaks before you ever see it.",
+      "seconds": 4.907
+    },
+    {
+      "id": "proof1",
+      "text": "Websites. Brands. Decks. Posts. Even video.",
+      "seconds": 3.008
+    },
+    {
+      "id": "proof2",
+      "text": "Free models, no keys. And it works inside Claude, ChatGPT, Cursor, or any AI you already use.",
+      "seconds": 6.912
+    },
+    {
+      "id": "sign",
+      "text": "Design Intelligence. Brief in. Finished design out.",
+      "seconds": 3.221
+    }
+  ]
+}

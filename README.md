@@ -13,12 +13,15 @@
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-559%20bundled-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-642%20indexed-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-47%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
+  <a href="https://di-studio.vercel.app">Website</a> ·
+  <a href="#the-launch-film">Film</a> ·
   <a href="#di-studio-the-web-app">DI Studio</a> ·
+  <a href="#brand-pack">Brand</a> ·
   <a href="#type-one-thing">Type one thing</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#use-it-from-any-ai">Use it from any AI</a> ·
@@ -29,6 +32,11 @@
   <a href="SECURITY.md">Security</a>
 </p>
 
+<p align="center">
+  <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch the full 42 seconds with sound." width="100%" /></a>
+  <br /><sub>42 seconds, voiced and scored. Made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a> or grab the <a href="apps/studio/public/film/launch-film.mp4">MP4</a>.</sub>
+</p>
+
 ---
 
 ## Why DI
@@ -37,7 +45,7 @@
 - **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
 - **Type one thing.** Say what you want in plain words. DI works out the job, keeps every value you typed, picks the skills and runs the right tool.
 - **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
-- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. That includes 113 bundled in the repo: DI's 4 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
+- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 20 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
@@ -88,6 +96,36 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 - exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
 
 Keys stay in the user's browser and designs run in a sandbox that can't read them. Run it with `cd apps/studio && npm install && npm run dev`; deploy on Vercel with Root Directory `apps/studio`. See [apps/studio/README.md](apps/studio/README.md).
+
+## The launch film
+
+The film at the top was built the way the [`di-launch-film`](skills/di-launch-film) and [`di-remotion-video`](skills/di-remotion-video) skills teach, and the whole project lives in [`video/`](video):
+
+1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
+2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
+3. **Picture in React.** Eight scenes in [`video/src`](video/src) use the real brand, real DI output and real screenshots. `npm run render` writes a 1080p H.264 file.
+
+Any AI can do the same through DI's skill tools:
+
+```js
+di_load_skill({ name: "di-remotion-video" })
+di_run_skill_script({ name: "di-remotion-video", script: "voiceover.py" })
+```
+
+> Remotion is free for individuals and companies of up to 3 people. Larger companies need a [Remotion company licence](https://www.remotion.dev/license). The Kokoro voice model is Apache-2.0, and the soundtrack code is part of this repo under its own licence.
+
+## Brand pack
+
+Everything DI looks like is in [`assets/brand`](assets/brand) and on the live [brand page](https://di-studio.vercel.app/brand):
+
+| Asset | Files |
+|---|---|
+| The lens mark | `di-mark.svg`, `di-mark-glyph.svg`, `di-mark-white.svg`, `di-mark-ink.svg`, `favicon.svg`, app icons at 180, 192 and 512 px |
+| Wordmark and lockups | `di-wordmark-{dark,light,gradient}.svg`, `di-lockup-{dark,light}.svg`, `di-lockup-stacked-{dark,light}.svg` |
+| Colour and type tokens | `tokens.json`, `tokens.css` |
+| Social card | `og.png` (1200 x 630) |
+
+The palette is the banner's gradient, aqua `#02FEDC` to indigo `#5A5CFF` to magenta `#F502FD`, on Ink `#07080F` with Paper `#F5F7FB` for text. Headlines are set in Funnel Display, body in Geist and code in Geist Mono. The mark is a lens: a rounded tile, a ring and a pupil, drawn on a 128 grid. [`scripts/brand/build_brand.py`](scripts/brand/build_brand.py) regenerates every file.
 
 ## Type one thing
 
@@ -214,11 +252,11 @@ Inside any AI, ask naturally ("design a landing page for…", "audit this page",
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. 113 of them ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 20 packs and 109 vetted sources ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills), 14) | `design-intelligence`, `di-creative-director`, `di-motion-design`, `di-scroll-motion`, `di-layout-qa`, `di-web-3d`, `di-anti-slop-design` and 7 more | Written for DI; their rules are injected into prompts |
+| **DI packs** ([`skills/`](skills), 20) | `design-intelligence`, `di-creative-director`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design` and 10 more | Written for DI; their rules are injected into prompts |
 | **Vetted packs** ([`external-skills/`](external-skills), 109, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
@@ -429,6 +467,8 @@ src/
   core/        tool registry (single source of truth) · schema validation · runtime security
   interop/     MCP (dual-era, stdio + HTTP) · schema exporters · client configs
 skills/            DI's own skill packs
+video/             the launch film: Remotion scenes, voiceover script, soundtrack code
+assets/brand/      logo suite, lockups, tokens, icons, social card
 external-skills/   vetted third-party skills (SOURCE.json: commit, licence, exclusions)
 integrations/      generated tool schemas + client configs
 tests/             node:test suites (browser tests skip without Chromium)

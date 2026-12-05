@@ -68,9 +68,15 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-layout-qa` | buttons, text that fits its box, fitted type on fixed canvases, the geometry audit |
 | `di-ux-principles` | flows, states, forms, dashboards, mobile, heuristics |
 | `di-web-design` | websites and landing pages that convert |
+| `di-landing-pages` | one promise per page, hero patterns, a section library, launch checklists |
+| `di-vercel-grade-ui` | the quiet precision of developer tools: hairlines, states, keyboard paths, honest loading |
 | `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration |
 | `di-motion-design` | UI motion and motion graphics |
 | `di-scroll-motion` | scroll-driven reveals, kinetic headlines, tickers, motion personalities, still frames for export |
+| `di-react-motion-kit` | split-text reveals, spotlight cards, magnetic buttons, aurora and grid backgrounds, in React and CSS |
+| `di-react-animation` | Motion, GSAP and View Transitions in React: timing tokens, exits, layout, hydration-safe |
+| `di-launch-film` | launch films in five acts: voiceover timing, shot lists, sound, captions, deliverables |
+| `di-remotion-video` | films in code with Remotion, free Kokoro voiceover and a synthesised score (scripted) |
 | `di-web-3d` | WebGL shaders and Three.js |
 | `di-anti-slop-design` | measurable AI/template tells and their fixes |
 | `di-learning` | rating results so DI improves for everyone |
