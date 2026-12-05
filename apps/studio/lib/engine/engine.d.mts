@@ -36,4 +36,10 @@ export interface StudioPlan {
 }
 
 export interface PreferenceWeights { archetypes: Record<string, number>; fontPairings: Record<string, number>; hues: Array<{ hue: number; weight: number }> }
+export type ShaderId = 'mesh' | 'aurora' | 'flow' | 'dots' | 'topo' | 'grain' | 'waves';
+export declare const SHADER_CSS: string;
+export declare const SHADER_PRESETS: Array<{ id: ShaderId; name: string; tags: string[] }>;
+export declare function shaderRuntimeJs(): string;
+export declare function shaderCanvasHtml(opts: { preset: ShaderId; colors: [string, string, string, string]; seed?: number; className?: string; speed?: number }): string;
+export declare function scrimAlphaFor(textHex: string, palette: string[], scrimHex: string, target?: number, grain?: number): number;
 export declare function planDesign(brief: string, opts?: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string }): StudioPlan;
