@@ -209,6 +209,23 @@ describe('composer units', () => {
     assert.doesNotMatch(g.headline, /unlock|seamless|☕/i);
   });
 
+  test('a post never states a price, date or address the brief did not give', async () => {
+    const { normalizeGraphic, grounded } = await import('../lib/compose/content');
+    const { fallbackGraphic } = await import('../lib/compose/fallback');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const brief = 'Instagram post for Brewlab, a coffee roaster in Lahore, launching Yirgacheffe Konga';
+    const plan = planDesign(brief);
+    const details = ['Launch: 15 Oct 2025', 'Rs 850 per 250 g bag', '123 Main St, Lahore', 'Roasted in Lahore', 'brewlab.pk'];
+    const g = normalizeGraphic({ headline: 'New in from Ethiopia', details }, fallbackGraphic(plan, brief, 'social'), brief);
+    assert.deepEqual(g.details, ['Roasted in Lahore', 'brewlab.pk']);
+    // Figures the brief does give are kept, however they are written.
+    assert.ok(grounded('Rs 1850 for 250g', 'Rs 1,850 for a 250g bag'));
+    assert.ok(grounded('Sat 7:30pm', 'doors at 7:30pm'));
+    assert.ok(!grounded('Sat 8pm', 'doors at 7:30pm'));
+    // The fallback poster invents no date or venue.
+    assert.deepEqual(fallbackGraphic(plan, brief, 'poster').details.length, 1);
+  });
+
   test('the brief gives the tagline: "Brewlab, a specialty coffee roaster" -> "A specialty coffee roaster."', async () => {
     const { describe: describeBrand } = await import('../lib/compose/fallback');
     assert.equal(describeBrand('Landing page for Brewlab, a specialty coffee roaster in Lahore. Beans.', 'Brewlab'), 'A specialty coffee roaster in Lahore.');

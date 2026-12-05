@@ -154,7 +154,9 @@ export async function POST(req: Request) {
     if (asked?.accent2 && !/gradient/i.test(ask)) delete asked.accent2;
     const style = refining ? { ...readStyle((body.content as { style?: unknown } | undefined)?.style), ...asked } : readStyle(body.style);
     if (replans(style)) ({ plan: pl, concept: cc } = restyle(body.brief, concept, body.concept ?? 0, style!, { prefs: preferenceWeightsFrom(learned) as never, brandColor: body.brandColor }));
-    const out = compose(kind.id, pl, cc, body.brief, r.raw, base, style && Object.keys(style).length ? style : null);
+    // On a refine the user's instruction can add facts ("price is Rs 1,850"), so a post may state them too.
+    const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
+    const out = compose(kind.id, pl, cc, facts, r.raw, base, style && Object.keys(style).length ? style : null);
     const q = scoreDesign(out.html, kind.id);
     const w = r.winner;
     const house = !!w?.keyId.startsWith('house:');

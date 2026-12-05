@@ -61,7 +61,7 @@ export type Content = LandingContent | GraphicContent | SlidesContent;
 
 const ICONS = 'spark, leaf, cup, bolt, shield, chart, clock, globe, heart, star, users, lock, layers, compass, truck, check, gift, map, sun, camera, code, cloud, wallet, home, book, music';
 
-const VOICE = `Write like the brand's best copywriter: concrete, specific, true to the brief. Build it on a message ladder: the first screen makes one concrete promise, every later section adds proof (a number, a mechanism, a named result), and every button names what the reader gets ("Start your free week", never "Submit" or "Learn more"). Headlines use a proven shape: outcome plus time, a surprising number, calling out the reader, before and after, or the objection answered. Use real details from the brief (names, places, numbers, products) and invent plausible specifics where the brief is silent (prices, figures, testimonials with full names). Short headlines that state a benefit or a sharp idea, never adjectives strung together. Never use: unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer, lorem ipsum, [placeholders], emoji. Never name real companies as customers or partners; invent believable ones. Prices and figures use the currency of the place in the brief (Rs in Pakistan, € in Europe, and so on). Image prompts describe objects, places, materials, food, products, architecture or hands at work, never close-up faces or posed groups of people (generated faces look fake).`;
+const VOICE = `Write like the brand's best copywriter: concrete, specific, true to the brief. Build it on a message ladder: the first screen makes one concrete promise, every later section adds proof (a number, a mechanism, a named result), and every button names what the reader gets, in this business's own words (a café books a table, a shop gets the bag, software starts a trial; never "Submit" or "Learn more"). Headlines use a proven shape: outcome plus time, a surprising number, calling out the reader, before and after, or the objection answered. Use real details from the brief (names, places, numbers, products) exactly as given. On a landing page or a deck, which are mockups the owner will edit, you may invent plausible specifics where the brief is silent (plan prices, figures, testimonials with full names). On a post, story, poster or carousel, which people publish as they are, never invent a price, discount, date, time, street address or phone number: if the brief gives none, use true things from it instead (the city, the product, what is new). Never write a year or a date the brief did not give. Short headlines that state a benefit or a sharp idea, never adjectives strung together. Never use: unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer, lorem ipsum, [placeholders], emoji. Never name real companies as customers or partners; invent believable ones. Prices and figures use the currency of the place in the brief (Rs in Pakistan, € in Europe, and so on). Image prompts describe objects, places, materials, food, products, architecture or hands at work, never close-up faces or posed groups of people (generated faces look fake).`;
 
 const SCHEMAS: Record<string, string> = {
   landing: `{
@@ -92,7 +92,7 @@ const SCHEMAS: Record<string, string> = {
  "sub": "one supporting line, max 16 words",
  "cta": "2-4 words",
  "imagePrompt": "a specific photo description, subject + setting + light, no text in image",
- "details": [0-3 short facts like a date, a place, a price or a URL]
+ "details": [0-3 short facts taken from the brief: a date, place, price or website it gives, or a true detail like the city or the product. Never a figure the brief does not give]
 }`,
   poster: `{
  "visual": "photo" | "type",
@@ -103,7 +103,7 @@ const SCHEMAS: Record<string, string> = {
  "sub": "one line, max 14 words",
  "cta": "2-4 words",
  "imagePrompt": "a specific, striking photo description, no text in image",
- "details": [3 x short info lines: date and time, place, website or price]
+ "details": [1-3 short info lines taken from the brief: date and time, place, website or price as given. If the brief gives none, use the city, the venue type or the website, never an invented date or price]
 }`,
   carousel: `{
  "visual": "photo" | "type",
@@ -346,8 +346,21 @@ export function normalizeLanding(raw: Record<string, unknown> | null, fb: Landin
   return deepTidy(out);
 }
 
-export function normalizeGraphic(raw: Record<string, unknown> | null, fb: GraphicContent): GraphicContent {
+/** Numbers as written in a line ("Rs 1,850" -> 1850, "7:30pm" -> 7:30). */
+const numbersIn = (s: string) => (s.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, ''));
+
+/**
+ * True when every number in a line is one the brief (or the user's own edits) gave. A post is published as it is,
+ * so a price, date or address the model made up would read as fact: those lines are dropped, not shown.
+ */
+export function grounded(line: string, facts: string): boolean {
+  const have = new Set(numbersIn(facts));
+  return numbersIn(line).every((n) => have.has(n));
+}
+
+export function normalizeGraphic(raw: Record<string, unknown> | null, fb: GraphicContent, facts?: string): GraphicContent {
   const r = obj(raw);
+  const sources = facts === undefined ? null : `${facts} ${fb.details.join(' ')}`;
   const headline = str(r.headline, fb.headline, 70);
   return deepTidy({
     brand: fb.brand,
@@ -359,7 +372,7 @@ export function normalizeGraphic(raw: Record<string, unknown> | null, fb: Graphi
     sub: str(r.sub, fb.sub, 140),
     cta: str(r.cta, fb.cta, 28),
     imagePrompt: str(r.imagePrompt, fb.imagePrompt, 300),
-    details: arr(r.details, (x) => (typeof x === 'string' ? str(x, '', 48) : null), fb.details, 0, 3),
+    details: arr(r.details, (x) => (typeof x === 'string' && (sources === null || grounded(x, sources)) ? str(x, '', 48) : null), fb.details, 0, 3),
   });
 }
 

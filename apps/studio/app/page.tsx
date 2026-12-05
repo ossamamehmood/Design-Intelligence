@@ -4,6 +4,7 @@ import { KINDS } from '@/lib/prompt';
 import Film from '@/components/landing/Film';
 import HeroBrief from '@/components/landing/HeroBrief';
 import LiveCanvas from '@/components/landing/LiveCanvas';
+import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
@@ -210,11 +211,25 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------------------------------------------ theme */}
+        <section id="theme" className="sec theme-sec">
+          <div className="wrap">
+            <header className="sec-head split" data-reveal>
+              <div>
+                <Frame n="06">Theme</Frame>
+                <h2>Change the whole look in one click.</h2>
+              </div>
+              <p className="sub">Mode, colour, corners and type cascade across the entire design without rewriting a word. Leave them on Auto and DI picks what suits the direction, like a gradient for a tech brand and a solid accent for an editorial one.</p>
+            </header>
+            <div data-reveal style={{ ['--i' as string]: 1 }}><ThemeDemo /></div>
+          </div>
+        </section>
+
         {/* ------------------------------------------------------------------ formats */}
         <section id="make" className="sec make">
           <div className="wrap">
             <header className="sec-head" data-reveal>
-              <Frame n="06">Formats</Frame>
+              <Frame n="07">Formats</Frame>
               <h2>From a logo to a launch.</h2>
             </header>
             <div className="bento">
@@ -261,7 +276,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head split" data-reveal>
               <div>
-                <Frame n="07">Skills and MCP</Frame>
+                <Frame n="08">Skills and MCP</Frame>
                 <h2>The same brain, inside your agent.</h2>
               </div>
               <p className="sub">Everything DI knows lives in plain Markdown skills, with an MCP server and a REST API on top. Claude, ChatGPT, Cursor, Codex or a local model can search them, load them and run their scripts.</p>
@@ -291,7 +306,7 @@ export default function Home() {
         <section className="sec learn">
           <div className="wrap learn-in">
             <header data-reveal>
-              <Frame n="08">Learning</Frame>
+              <Frame n="09">Learning</Frame>
               <h2>Every rating makes the next design better.</h2>
               <p className="sub">DI notices what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains and puts the winners live. No briefs, names or keys are stored.</p>
             </header>
