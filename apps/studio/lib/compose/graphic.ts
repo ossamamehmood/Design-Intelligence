@@ -118,7 +118,7 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .chrome{display:flex;justify-content:space-between;align-items:center;font-size:${deck ? 24 : 22}px;position:relative;z-index:2}
 .dots{display:flex;gap:10px}.dots i{width:${deck ? 12 : 10}px;height:${deck ? 12 : 10}px;border-radius:50%;background:currentColor;opacity:.25}.dots i.on{opacity:1}
 .pg{font-family:var(--font-mono);opacity:.7}
-.t{font-size:${deck ? 92 : 96}px;line-height:1.02;letter-spacing:-.025em;max-width:${deck ? '20ch' : '14ch'}}
+.t{font-size:${deck ? 92 : 96}px;line-height:1.02;letter-spacing:-.025em;overflow-wrap:break-word}
 .t.xl{font-size:${deck ? 136 : 128}px;line-height:.95}
 .b{font-size:${deck ? 34 : 34}px;line-height:1.4;opacity:.8;max-width:${deck ? '46ch' : '26ch'};margin-top:${deck ? 36 : 32}px}
 .k{font-family:var(--font-mono);font-size:${deck ? 26 : 24}px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:28px;display:block}
@@ -134,10 +134,10 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .bars{width:100%;height:auto}
 .media{position:relative;height:100%;min-height:${deck ? 640 : 560}px;border-radius:${p.card === 'hard' ? '0' : '24px'};overflow:hidden}
 .media .ph{position:absolute;inset:0}
-.ring{position:absolute;right:-${Math.round(w * (deck ? 0.08 : 0.2))}px;top:${Math.round(h * (deck ? -0.18 : 0.06))}px;width:${Math.round(h * (deck ? 0.95 : 0.62))}px;aspect-ratio:1;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid color-mix(in oklch,currentColor 30%,transparent);pointer-events:none}
+.ring{position:absolute;right:-${Math.round(w * (deck ? 0.06 : 0.2))}px;top:-${Math.round(h * (deck ? 0.34 : 0.18))}px;width:${Math.round(h * (deck ? 0.72 : 0.52))}px;aspect-ratio:1;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid color-mix(in oklch,currentColor 30%,transparent);pointer-events:none}
 .cols,.statement{position:relative;z-index:1}
 .ring::after{content:"";position:absolute;inset:18%;border-radius:50%;background:color-mix(in oklch,currentColor 8%,transparent)}
-.big-n{position:absolute;right:${pad}px;bottom:${pad - 30}px;font-family:var(--font-display);font-size:${deck ? 420 : 380}px;line-height:.8;opacity:.07;letter-spacing:-.05em;pointer-events:none}
+.big-n{position:absolute;right:${pad}px;bottom:${pad + 70}px;font-family:var(--font-display);font-size:${deck ? 420 : 380}px;line-height:.8;opacity:.07;letter-spacing:-.05em;pointer-events:none}
 .ui{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border-subtle);border-radius:24px;box-shadow:var(--shadow-lg);padding:40px;display:grid;gap:20px}
 .ui .row{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding-bottom:18px;border-bottom:1px solid var(--color-border-subtle)}
 .ui .row b{font-variant-numeric:tabular-nums}
@@ -148,9 +148,18 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .cards li b{font-family:var(--font-mono);font-size:26px;color:var(--color-accent-text);letter-spacing:.06em}
 .di-slide.inv .cards li b,.di-slide.acc .cards li b{color:inherit;opacity:.7}
 .statement{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:1500px}
-.statement .t{font-size:118px;max-width:18ch;line-height:1}
+.statement .t{line-height:1}
 .statement .b{max-width:52ch}
 `;
+  // Titles are fitted to their column and a height budget, never a fixed size: uppercase directions set wider.
+  const caps = /--heading-case:\s*uppercase/.test(concept.css);
+  const tgw = caps ? 0.7 : p.scale > 1.1 ? 0.62 : 0.56;
+  const T = (text: string, where: 'col' | 'statement' | 'full' | 'photo', xl: boolean) => {
+    const width = where === 'col' ? 860 : where === 'statement' ? (deck ? 1500 : 912) : where === 'photo' ? 912 : deck ? 1500 : 912;
+    const height = where === 'photo' ? 300 : deck ? (xl ? 560 : 440) : xl ? 600 : 480;
+    const max = xl ? (deck ? 136 : 128) : where === 'statement' ? 118 : deck ? 92 : 96;
+    return ` style="font-size:${fitType(text, width, height, { gw: tgw, lh: xl ? 0.95 : 1.02, max, min: 44, maxLines: xl ? 5 : 4 })}px"`;
+  };
   const chrome = (i: number) => `<div class="chrome"><span class="mark" style="font-size:${deck ? 28 : 26}px"><i style="width:40px;height:40px;font-size:20px"><b>${initial(c.brand)}</b></i>${esc(c.brand)}</span>${deck ? `<span class="pg">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>` : `<span class="dots">${c.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</span>`}</div>`;
   // A stat stays on one line: the figure shrinks to its column instead of wrapping ("2 minutes").
   const statSize = (v: string, width: number) => fitType(v, width, 400, { gw: 0.62, lh: 0.9, max: deck ? 200 : 180, min: 64, maxLines: 1 });
@@ -163,20 +172,20 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
       let mid: string;
       if (first && c.visual === 'photo') {
         mid = deck
-          ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl">${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true, c.brand[0] ?? '')}</div></div>`
-          : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true, c.brand[0] ?? '')}</div></div><div><span class="k">${esc(s.kicker)}</span><h1 class="t">${esc(s.title)}</h1></div>`;
+          ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl"${T(s.title, 'col', true)}>${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true, c.brand[0] ?? '')}</div></div>`
+          : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true, c.brand[0] ?? '')}</div></div><div style="margin-bottom:40px"><span class="k">${esc(s.kicker)}</span><h1 class="t"${T(s.title, 'photo', false)}>${esc(s.title)}</h1></div>`;
       } else if (s.data?.length && deck) {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 870 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t"${T(s.title, 'col', false)}>${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 870 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
       } else if (s.stat && deck) {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="stat"><b style="font-size:${statSize(s.stat.value, deck ? 710 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t"${T(s.title, 'col', false)}>${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="stat"><b style="font-size:${statSize(s.stat.value, deck ? 710 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div></div>`;
       } else if (deck && /product/i.test(s.kicker) && c.visual !== 'type') {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="ui">${(s.bullets?.length ? s.bullets : ['Live status', 'Risks flagged', 'Decisions logged']).map((x, j) => `<div class="row"><span>${esc(x)}</span><b class="ok">${icon('check', j, 28)}</b></div>`).join('')}</div></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t"${T(s.title, 'col', false)}>${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="ui">${(s.bullets?.length ? s.bullets : ['Live status', 'Risks flagged', 'Decisions logged']).map((x, j) => `<div class="row"><span>${esc(x)}</span><b class="ok">${icon('check', j, 28)}</b></div>`).join('')}</div></div>`;
       } else if (deck && !first && s.bullets && s.bullets.length >= 2) {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p></div><ul class="cards">${s.bullets.map((x, j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t"${T(s.title, 'col', false)}>${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p></div><ul class="cards">${s.bullets.map((x, j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
       } else if (deck && !first && !s.stat) {
-        mid = `<div class="statement"><span class="k">${esc(s.kicker)}</span><h2 class="t${last ? ' xl' : ''}">${esc(s.title)}</h2><p class="b">${esc(s.body)}</p></div>`;
+        mid = `<div class="statement"><span class="k">${esc(s.kicker)}</span><h2 class="t${last ? ' xl' : ''}"${T(s.title, 'statement', last)}>${esc(s.title)}</h2><p class="b">${esc(s.body)}</p></div>`;
       } else {
-        mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 1500 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
+        mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}"${T(s.title, 'full', first || last)}>${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 1500 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
       }
       const big = !first && !last && !deck ? `<span class="big-n" aria-hidden="true">${i}</span>` : '';
       const ring = (first || last) && !(first && c.visual === 'photo') ? '<div class="ring" aria-hidden="true"></div>' : '';
