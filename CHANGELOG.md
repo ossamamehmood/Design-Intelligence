@@ -25,6 +25,13 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - Security sweep: SSRF guard for every visitor-supplied URL, a stricter skill scanner, Checks CI and Dependabot. Only `main` builds on Vercel, so previews no longer burn the daily deploy limit.
 - Brand v2 (lens mark, aqua to magenta), the landing page, the `/brand` page and a 47-second launch film made in code.
 
+### Site and repo polish
+- The launch film has one control now: a play/pause button that fades away while it plays. No captions, no native control bar, no badge, and the "Film · 0:47" measurement line above it is gone. The transcript stays below the film for anyone who can't play sound.
+- Fixed on the landing page: the "Design it" button sat lower than the brief text, the logo sat 4 px above the nav links, the "DI Studio" label covered the transaction card in the compare slider, phone mockups covered the "Websites and apps" text on phones, the MCP install tab was cut off on phones, and the tag line wrapped awkwardly at 390 px. In the Studio, "DI Studio" no longer breaks onto two lines on phones.
+- New README with a theme-aware banner (`scripts/brand/build_banner.py`), a gallery of real DI pages, and the reference material folded away.
+- Every open dependency update is in: TypeScript 7, React 19.3, the OpenAI and Anthropic SDKs, Node types and actions v7, each checked with lint, tests, a production build and a film render. Dependabot now sends one grouped PR per project instead of one per package.
+- CI's headless browser gets 30 s to start, which fixes a flaky MP4 test on busy runners.
+
 ### Skills
 - 661 vetted skills ship in the repo, including 13 new ones from Open Design (Apache-2.0): Swiss decks, brand kits, brand extraction, reference contracts, magazine articles, data reports, 3D device mockups, liquid heroes, redesign and style skills. Every one passed DI's security and prompt-injection scan.
 

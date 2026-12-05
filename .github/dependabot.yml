@@ -1,19 +1,35 @@
 # Dependabot watches the projects DI actually ships. Vendored skills in external-skills/ are text only (their
 # package manifests are stripped on import), so there is nothing there to update.
+#
+# Updates are grouped: one pull request per project per week (and one a month for GitHub Actions) instead of one
+# per package. It keeps the PR list short, keeps packages that must move together (react and react-dom) in step,
+# and saves Vercel's daily deploy allowance. Security fixes still arrive on their own as soon as they exist.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      core:
+        patterns: ['*']
   - package-ecosystem: npm
     directory: /apps/studio
     schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      studio:
+        patterns: ['*']
   - package-ecosystem: npm
     directory: /video
     schedule: { interval: weekly }
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      video:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ['*']

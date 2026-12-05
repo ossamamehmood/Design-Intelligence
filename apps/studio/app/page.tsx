@@ -98,7 +98,7 @@ export default function Home() {
           <div className="wrap">
             <div className="hero-copy">
               <p className="hero-tag mono rise" style={{ ['--i' as string]: 0 }}>
-                <span className="dot" aria-hidden="true" />Free models · No API keys · Works inside any AI
+                <span className="dot" aria-hidden="true" />Free models · No API keys<span className="tag-more"> · Works inside any AI</span>
               </p>
               <h1 className="hero-title">
                 <span className="line rise" style={{ ['--i' as string]: 1 }}>Brief in.<i className="cursor" aria-hidden="true" /></span>
@@ -111,7 +111,6 @@ export default function Home() {
             </div>
           </div>
           <div id="film" className="wrap hero-stage rise" style={{ ['--i' as string]: 5 }}>
-            <span className="redline redline-x mono" aria-hidden="true"><i />Film · 0:47<i /></span>
             <div className="sel-box"><Film /></div>
             <details className="transcript">
               <summary className="mono">Read the transcript</summary>

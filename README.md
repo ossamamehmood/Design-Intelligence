@@ -1,52 +1,90 @@
 <p align="center">
-  <img src="./assets/di-banner.svg" alt="DESIGN INTELLIGENCE — the autonomous design studio any AI can use" width="100%" />
+  <a href="https://di-studio.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/di-banner-light.svg" />
+      <img src="./assets/di-banner-dark.svg" alt="Design Intelligence. Brief in. Finished design out. Free models, no API keys, works inside any AI." width="100%" />
+    </picture>
+  </a>
+</p>
+
+<h3 align="center">An AI design studio that picks a direction, builds the design, then checks it in a real browser before you see it.</h3>
+
+<p align="center">
+  Landing pages, apps, brands, decks, social posts and video. It runs on free models with no API keys,<br />
+  on its own or inside Claude, ChatGPT, Cursor and any other AI.
 </p>
 
 <p align="center">
-  <b>Brief in. Finished, verified design out.</b><br />
-  Brand identities, websites with motion and real-time 3D, apps, design systems, social, print, decks and video:<br />
-  rendered in a real browser, audited, and fixed before you see them. It works with any AI, or none.
+  <a href="https://di-studio.vercel.app/studio"><b>Open the Studio</b></a> &nbsp;·&nbsp;
+  <a href="https://di-studio.vercel.app/#film">Watch the film</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Install</a> &nbsp;·&nbsp;
+  <a href="#use-it-from-any-ai">Use it from any AI</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">What's new</a>
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
-  <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
-  <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
+  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
+  <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-661%20vetted-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-171%20passing-0F766E?style=flat-square" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-28%20tools-1F2937?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-172%20passing-0F766E?style=flat-square" />
+  <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 
 <p align="center">
-  <a href="https://di-studio.vercel.app">Website</a> ·
-  <a href="#the-launch-film">Film</a> ·
-  <a href="#di-studio-the-web-app">DI Studio</a> ·
-  <a href="#brand-pack">Brand</a> ·
-  <a href="#type-one-thing">Type one thing</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#use-it-from-any-ai">Use it from any AI</a> ·
-  <a href="#skills-the-intelligence-layer">Skills</a> ·
-  <a href="#recipes">Recipes</a> ·
-  <a href="#tools">Tools</a> ·
-  <a href="#configuration">Configuration</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
-
-<p align="center">
-  <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch the full 47 seconds with sound." width="100%" /></a>
-  <br /><sub>47 seconds, voiced and scored. Made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a> or grab the <a href="apps/studio/public/film/launch-film.mp4">MP4</a>.</sub>
+  <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch all 47 seconds with sound." width="100%" /></a>
+  <br /><sub>47 seconds, voiced and scored, made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a>.</sub>
 </p>
 
 ---
 
+## What's new in 2.0
+
+- **Select and change any part.** Click a heading, card, photo or section in a finished design and say what should change. Only that part is redesigned, in seconds, and the rest of the page stays exactly as it was.
+- **Remove a background.** Pick any photo and cut the subject out with free BiRefNet models. No key needed.
+- **Export to PowerPoint.** Every page or slide becomes an editable slide that opens in PowerPoint, Keynote and Google Slides.
+- **13 new skills** from Open Design, all security-scanned. Full notes in the [changelog](CHANGELOG.md).
+
+## Made with DI
+
+Five briefs, five pages, one try each. These came straight out of DI on free models and haven't been touched. Click one to scroll the live page.
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/kiln.html"><img src="apps/studio/public/showcase/kiln.webp" alt="Kiln, a pottery studio in Lisbon: an editorial landing page with a serif headline and a warm studio photo" /></a><br /><b>Kiln</b> · pottery studio<br /><sub>Editorial warmth · 18.9 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/tidewell.html"><img src="apps/studio/public/showcase/tidewell.webp" alt="Tidewell, a cold-water swim club: a bold condensed headline over deep teal water" /></a><br /><b>Tidewell</b> · swim club<br /><sub>Bold kinetic · 23.5 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/orbit.html"><img src="apps/studio/public/showcase/orbit.webp" alt="Orbit, an AI analytics copilot: a dark product page with big stats" /></a><br /><b>Orbit</b> · analytics copilot<br /><sub>Dark tech · 29.9 s</sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/noma.html"><img src="apps/studio/public/showcase/noma.webp" alt="Noma Coffee Roasters: a specialty roaster's landing page" /></a><br /><b>Noma Coffee</b> · roaster<br /><sub>23.6 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/ledger.html"><img src="apps/studio/public/showcase/ledger.webp" alt="Ledger Lane, bookkeeping for freelancers: a calm, precise landing page" /></a><br /><b>Ledger Lane</b> · bookkeeping<br /><sub>30.3 s</sub></td>
+    <td width="33%" align="center"><a href="https://di-studio.vercel.app/studio"><b>Your brief here →</b></a><br /><sub>Free, no sign-up, no key.</sub></td>
+  </tr>
+</table>
+
 ## Why DI
 
-- **Finished files, not suggestions.** You get the logo suite, the website, the PDF guidelines, the MP4 and the token package, ready to use.
-- **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
-- **Type one thing.** Say what you want in plain words. DI works out the job, keeps every value you typed, picks the skills and runs the right tool.
-- **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
-- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 23 packs plus 661 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, Open Design, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
-- **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
+- **It decides before it types.** DI reads the brief, scores 13 design directions against it and commits to one, then solves colour, type and spacing before a model writes a line. That's why the pages above don't all look the same.
+- **It checks its own work.** Every page renders in a real browser at 390, 820 and 1440 px. Contrast, overflow, tap targets, broken scripts and template clichés get caught and fixed before you see them.
+- **Your words stay yours.** Brand name, colours, fonts, copy and constraints come first. Skills raise the craft around them, never over them.
+- **Free by default.** A pool of free models races on every job and the best answer wins. Add your own key any time for priority, but you never need one.
+- **Finished files.** Figma layers, PowerPoint, Photoshop and Illustrator scripts, PNG, PDF, SVG, HTML, React, MP4 and design tokens.
+- **Works inside your AI.** Claude, ChatGPT, Cursor, Codex, Gemini and others use DI's skills and tools over MCP, REST or function calling.
+
+## DI Studio
+
+[`apps/studio`](apps/studio) is the web app, live at **[di-studio.vercel.app/studio](https://di-studio.vercel.app/studio)**. Pick a format (landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story, pitch deck, brand identity, logo set, email, design system or motion piece), write a brief and press **Design it**.
+
+| | |
+|---|---|
+| **Agents, not templates** | A model writes each page from a DESIGN.md reference DI matches to the direction (155 vendored, see [`data/design-refs`](data/design-refs/NOTICE.md)), plus the skills for that format. You watch it build live. Say "like Linear" and it follows that look for your brand. |
+| **Free models, raced** | Two or three free models write at once on different providers. A judge ranks them and a busy model gets swapped mid-flight. Bring any key (Anthropic, OpenAI, Gemini, DeepSeek, Groq, OpenRouter and many more) and DI ranks and rotates it for you. |
+| **Self-checking** | After each design renders, DI audits it in the browser and sends the model back to fix text that collides or gets cut, crashing scripts, sideways scroll and facts the brief never gave. |
+| **Edit any part** | Refine by chat, quick actions or inline text editing. **Select & change** redesigns just the part you click. Photos come from free image models, with one-click background removal. |
+| **Theme in one click** | Light or dark, solid or gradient colour, corners and fonts swap under any design instantly, with no model call. |
+| **Export anywhere** | Figma (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PowerPoint, Photoshop and Illustrator scripts, PNG, JPEG, PDF, SVG, HTML, React and tokens (CSS, DTCG, Tailwind v4). |
+
+Keys stay in your browser, and designs run in a sandbox that can't read them. Run it locally with `cd apps/studio && npm install && npm run dev`, or deploy on Vercel with Root Directory `apps/studio`. More in [apps/studio/README.md](apps/studio/README.md).
 
 ## Quick start
 
@@ -68,7 +106,7 @@ Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`,
 git clone https://github.com/ossamamehmood/Design-Intelligence.git && cd Design-Intelligence
 npm install
 npx tsx src/cli.ts doctor        # checks browser, skills and the MCP server
-npx tsx src/cli.ts project "Pulse — an AI bookkeeping assistant for freelancers. Brand identity, landing page and pitch deck. Trustworthy, modern."
+npx tsx src/cli.ts project "Pulse, an AI bookkeeping assistant for freelancers. Brand identity, landing page and pitch deck. Trustworthy, modern."
 ```
 
 About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-ready board with three directions explored, every deliverable, QA scores, the skills that shaped the work, and next steps.
@@ -86,111 +124,6 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 | `screens/`, `review.html`, `manifest.json` | Screenshots, the review board, and a machine-readable record of everything, including QA and applied skills |
 
 </details>
-
-## DI Studio: the web app
-
-[`apps/studio`](apps/studio) is a Stitch / Figma AI style studio built on the same brain. Describe a landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story, pitch deck, brand identity, logo set, email, design system or motion piece, and DI Studio:
-
-- decides the direction and solves the tokens with DI's engine, then writes the design with **your best AI model** inside that system, guided by the skills DI's router picked for that format;
-- takes **any key, free or paid** (Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral, Groq, Cerebras, OpenRouter, Together, Fireworks, GitHub Models, Hugging Face, NVIDIA, SambaNova, Perplexity, or any OpenAI-compatible/local endpoint), detects the provider, ranks its models, and **rotates automatically** on rate limits, empty credit or outages;
-- **designs like an agent, not a template filler**: the model invents the layout for each brief, working from a DESIGN.md reference DI matches to the direction (155 of them, from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), [weft](https://github.com/Donald-Edinam/weft) and [awesome-claude-design](https://github.com/rohitg00/awesome-claude-design), including remixes that cross two looks on purpose, see [`data/design-refs`](data/design-refs/NOTICE.md)) plus the skills for the format. Say "like Linear" or "Stripe style" in the brief and it follows that look for your own brand. You watch the page build live in the preview as the model writes it;
-- **checks its own work**: once a design renders, DI audits it in the browser (text colliding or cut off, a crashing script, sideways scroll, dates or prices the brief never gave) and sends the model back to fix what broke, before you have to ask. A safety net makes sure nothing stays invisible if a model's script fails, and photos are generated from the model's own descriptions;
-- keeps the theme panel live on every design: light/dark, accent, gradient fill, corners and fonts swap DI's tokens under the model's page without another model call. If every free model is busy, DI's own composer still lays out the brief so a job never ends empty;
-- explores **3 directions in parallel**, then refines by chat, quick actions or inline text editing, with a live quality audit and one-click fixes;
-- **select and change one part**: click any heading, card, photo or section and say what should change. Only that element is redesigned (in seconds, on free models) and the rest of the page stays exactly as it was. Select a photo to **remove its background** with free BiRefNet Spaces;
-- exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), **PowerPoint** (editable slides that also open in Keynote and Google Slides), Photoshop and Illustrator scripts, PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
-
-Keys stay in the user's browser and designs run in a sandbox that can't read them. Run it with `cd apps/studio && npm install && npm run dev`; deploy on Vercel with Root Directory `apps/studio`. See [apps/studio/README.md](apps/studio/README.md).
-
-## The launch film
-
-The film at the top was built the way the [`di-launch-film`](skills/di-launch-film) and [`di-remotion-video`](skills/di-remotion-video) skills teach, and the whole project lives in [`video/`](video):
-
-1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
-2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
-3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas. A cold open of finished pages collapses into an empty canvas, a cursor opens into the DI mark, and a real brief is typed. Direction, grid and wireframe appear, then the real Kiln page renders and gets checked at 1440, 820 and 390 px. The theme flips to light for everything else DI makes, and the film closes back on the cursor. Every artboard is real DI output, and the film carries no dates, links or model names, so it stays accurate. `npm run render` writes a 1080p H.264 file.
-
-Any AI can do the same through DI's skill tools:
-
-```js
-di_load_skill({ name: "di-remotion-video" })
-di_run_skill_script({ name: "di-remotion-video", script: "voiceover.py" })
-```
-
-> Remotion is free for individuals and companies of up to 3 people. Larger companies need a [Remotion company licence](https://www.remotion.dev/license). The Kokoro voice model is Apache-2.0, and the soundtrack code is part of this repo under its own licence.
-
-## Brand pack
-
-Everything DI looks like is in [`assets/brand`](assets/brand) and on the live [brand page](https://di-studio.vercel.app/brand):
-
-| Asset | Files |
-|---|---|
-| The mark | `di-mark.svg` (app tile), `di-mark-glyph.svg`, `di-mark-glyph-light.svg`, `di-mark-white.svg`, `di-mark-ink.svg`, `favicon.svg`, app icons at 180, 192 and 512 px |
-| Wordmark and lockups | `di-wordmark-{dark,light}.svg`, `di-lockup-{dark,light}.svg`, `di-lockup-stacked-{dark,light}.svg` |
-| Colour and type tokens, light and dark | `tokens.json`, `tokens.css` |
-| Social card | `og.png` (1200 x 630) |
-
-The mark is a square and a half circle with a gap between them. The square is design, the half circle is intelligence, together they read as a D, and the gap is the I: the text cursor where every brief begins. The site and the Studio run in light and dark. Neutrals do most of the work, indigo (`#7577FF` dark, `#4446E8` light) means you can click it, aqua means a check passed and magenta marks measurements. The aqua to indigo to magenta gradient (`#02FEDC`, `#5A5CFF`, `#F502FD`) only ever fills the half circle and one signature moment per view. Type is Host Grotesk for display and body, Geist Mono for labels and code. [`scripts/brand/build_brand.py`](scripts/brand/build_brand.py) regenerates the SVGs and tokens, and [`scripts/brand/render_png.mjs`](scripts/brand/render_png.mjs) renders the icons and the social card.
-
-## Type one thing
-
-You don't need to know DI's tools. Say what you want, and DI handles the rest:
-1. Detects the job.
-2. Keeps every value you typed (colours, headlines, files, dark/light, motion level, 3D or shader hero).
-3. Picks the best skills for that job.
-4. Runs the right tool, and asks for anything essential that's missing (like which page to fix) instead of guessing.
-
-```bash
-npx tsx src/cli.ts "landing page for Northwind, a freight platform. teal, dark, 3D globe hero. headline: Every container, one clear view."
-npx tsx src/cli.ts "make site/pricing.html less generic"
-npx tsx src/cli.ts "a 9:16 launch story video, brand color #E11D48"
-npx tsx src/cli.ts "colour palette for a calm wellness app, sage"
-npx tsx src/cli.ts do "font pairing for an editorial food magazine" --dry-run   # show the plan only
-```
-
-| You say… | DI does | With skills such as |
-|---|---|---|
-| "landing page / brand identity / app / deck for …" | `di_design_project`: full project, audited | DI web-3D · Taste · frontend-design · copywriting |
-| "make page.html less generic / fix / polish" | `di_fix_design`: audit, then auto-fix | DI anti-slop · Impeccable · interface-review |
-| "audit / check … for WCAG" | `di_audit_design`: rendered QA | accessibility · web-quality-audit · Vercel guidelines |
-| "a story / reel / logo sting video" | `di_motion_video`: verified MP4 | DI motion · choreograph · better-motion |
-| "a 3D orb / globe scene" | `di_3d_scene`: page, still, MP4 loop | DI web-3D · threejs-shaders · threejs-fundamentals |
-| "palette / font pairing / tokens / logo" | `di_color_palette` · `di_type_system` · `di_design_tokens` · `di_logo_concepts` | better-colors · theme-factory · better-typography |
-| "a bouncy spring / smoother animations" | `di_spring_easing` · `di_motion_system` | DI motion · review-animations · better-motion |
-| "which skills for …" | `di_skill_plan` | the best skills, with key rules |
-
-In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On the first run above, DI kept the headline verbatim, the teal and the 3D globe, scored 99/100 in QA and finished in 18 seconds.
-
-## How it works
-
-```mermaid
-flowchart LR
-  A([Your request<br/>one line]) --> B[Understand<br/>job · values you typed · industry · tone]
-  B --> C[Skill plan<br/>best skills + precedence]
-  C --> D[3 directions<br/>13 archetypes]
-  D --> E[Verified system<br/>OKLCH colour · type · motion]
-  E --> F[Compose<br/>web · brand · print · video · 3D]
-  F --> G[Render & audit<br/>390 · 820 · 1440 px]
-  G -- issues --> H[Auto-fix]
-  H --> G
-  G --> I([Exports + review board])
-  I -. your rating .-> J[(Taste model)]
-  J -.-> D
-```
-
-The deterministic engine sets the quality floor. An optional LLM (any of 35 providers) raises the ceiling: it refines the strategy, art-directs and writes copy, and runs a vision critique whose patches are kept only if QA doesn't drop.
-
-## What it designs
-
-| Discipline | Deliverables |
-|---|---|
-| Brand & identity | Logo concepts, mark suite, lockups, a guidelines PDF, a business card, favicons and app icons |
-| Web & product | Landing pages, portfolios, e-commerce product pages, dark/light dashboards and mobile app screens, each with a per-brand motion language |
-| Motion & 3D for the web | Springs compiled to CSS `linear()`, scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic CTAs, parallax, View Transitions; 7 live WebGL shaders; 6 real-time Three.js scenes |
-| Design systems | An OKLCH colour system (light and dark, contrast-solved, CVD-checked), a fluid type scale, spacing, radius and motion tokens, a living style guide, and exports for 7 platforms |
-| Marketing & print | Social sets, an A3 poster PDF, a 16:9 deck PDF and a responsive HTML email |
-| Motion graphics & art | Verified H.264 MP4s with posters, brand loaders, a Lottie badge, and seeded generative art |
-| Quality | Rendered audits (WCAG, responsive, motion, performance, anti-slop) with auto-fix and an AI vision critique |
 
 ## Use it from any AI
 
@@ -254,6 +187,79 @@ npx tsx src/cli.ts llm providers   # anthropic, openai, google, deepseek, zai, q
 </details>
 
 Inside any AI, ask naturally ("design a landing page for…", "audit this page", "animate our onboarding"), or pass your words to `di_do`. DI's MCP instructions tell the model to keep your request intact and to start with the right skills.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A([Your request<br/>one line]) --> B[Understand<br/>job · values you typed · industry · tone]
+  B --> C[Skill plan<br/>best skills + precedence]
+  C --> D[3 directions<br/>13 archetypes]
+  D --> E[Verified system<br/>OKLCH colour · type · motion]
+  E --> F[Compose<br/>web · brand · print · video · 3D]
+  F --> G[Render & audit<br/>390 · 820 · 1440 px]
+  G -- issues --> H[Auto-fix]
+  H --> G
+  G --> I([Exports + review board])
+  I -. your rating .-> J[(Taste model)]
+  J -.-> D
+```
+
+The deterministic engine sets the quality floor. An optional LLM (any of 35 providers) raises the ceiling: it refines the strategy, art-directs and writes copy, and runs a vision critique whose patches are kept only if QA doesn't drop.
+
+## What it designs
+
+| Discipline | Deliverables |
+|---|---|
+| Brand & identity | Logo concepts, mark suite, lockups, a guidelines PDF, a business card, favicons and app icons |
+| Web & product | Landing pages, portfolios, e-commerce product pages, dark/light dashboards and mobile app screens, each with a per-brand motion language |
+| Motion & 3D for the web | Springs compiled to CSS `linear()`, scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic CTAs, parallax, View Transitions; 7 live WebGL shaders; 6 real-time Three.js scenes |
+| Design systems | An OKLCH colour system (light and dark, contrast-solved, CVD-checked), a fluid type scale, spacing, radius and motion tokens, a living style guide, and exports for 7 platforms |
+| Marketing & print | Social sets, an A3 poster PDF, a 16:9 deck PDF and a responsive HTML email |
+| Motion graphics & art | Verified H.264 MP4s with posters, brand loaders, a Lottie badge, and seeded generative art |
+| Quality | Rendered audits (WCAG, responsive, motion, performance, anti-slop) with auto-fix and an AI vision critique |
+
+## Free models, no keys
+
+DI never asks you for a key. Out of the box it uses:
+
+| Job | Free source |
+|---|---|
+| Writing pages | A keyless pool (Kilo Gateway, BlockRun, OVHcloud, Pollinations, ch.at and others) with task-aware routing, hedged requests and a learned ranking per format. `/api/free?roles=1` shows who does which job. |
+| Photos | Free Hugging Face image Spaces (Z-Image Turbo, FLUX.1 Schnell, SD 3.5 Turbo, SDXL Lightning, Qwen Image), from the server and then from the visitor's browser, without watermarks. |
+| Background removal | Free BiRefNet Spaces (MIT). |
+| Critique | A free vision model scores each design and suggests fixes. |
+
+A daily workflow measures every free model on real briefs, and a model that starts failing is rested on its own. Add your own key for priority whenever you like.
+
+## Type one thing
+
+You don't need to know DI's tools. Say what you want, and DI handles the rest:
+1. Detects the job.
+2. Keeps every value you typed (colours, headlines, files, dark/light, motion level, 3D or shader hero).
+3. Picks the best skills for that job.
+4. Runs the right tool, and asks for anything essential that's missing (like which page to fix) instead of guessing.
+
+```bash
+npx tsx src/cli.ts "landing page for Northwind, a freight platform. teal, dark, 3D globe hero. headline: Every container, one clear view."
+npx tsx src/cli.ts "make site/pricing.html less generic"
+npx tsx src/cli.ts "a 9:16 launch story video, brand color #E11D48"
+npx tsx src/cli.ts "colour palette for a calm wellness app, sage"
+npx tsx src/cli.ts do "font pairing for an editorial food magazine" --dry-run   # show the plan only
+```
+
+| You say… | DI does | With skills such as |
+|---|---|---|
+| "landing page / brand identity / app / deck for …" | `di_design_project`: full project, audited | DI web-3D · Taste · frontend-design · copywriting |
+| "make page.html less generic / fix / polish" | `di_fix_design`: audit, then auto-fix | DI anti-slop · Impeccable · interface-review |
+| "audit / check … for WCAG" | `di_audit_design`: rendered QA | accessibility · web-quality-audit · Vercel guidelines |
+| "a story / reel / logo sting video" | `di_motion_video`: verified MP4 | DI motion · choreograph · better-motion |
+| "a 3D orb / globe scene" | `di_3d_scene`: page, still, MP4 loop | DI web-3D · threejs-shaders · threejs-fundamentals |
+| "palette / font pairing / tokens / logo" | `di_color_palette` · `di_type_system` · `di_design_tokens` · `di_logo_concepts` | better-colors · theme-factory · better-typography |
+| "a bouncy spring / smoother animations" | `di_spring_easing` · `di_motion_system` | DI motion · review-animations · better-motion |
+| "which skills for …" | `di_skill_plan` | the best skills, with key rules |
+
+In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On the first run above, DI kept the headline verbatim, the teal and the 3D globe, scored 99/100 in QA and finished in 18 seconds.
 
 ## Skills: the intelligence layer
 
@@ -332,7 +338,7 @@ npx tsx src/cli.ts call di_design_project @brief.json
 
 ```json
 {
-  "brief": "Northwind — freight visibility for global shippers. Landing page. Precise, calm, premium.",
+  "brief": "Northwind: freight visibility for global shippers. Landing page. Precise, calm, premium.",
   "brand_color": "#0F766E",
   "hero_visual": "3d",
   "motion": "expressive",
@@ -348,7 +354,7 @@ Your headline, CTA and colour are used exactly as given. DI builds the system, t
 <summary><b>A brand identity</b></summary>
 
 ```bash
-npx tsx src/cli.ts project "Fieldnote — a slow-living magazine about craft and food. Brand identity and editorial website." --deliverables brand-identity,landing-page
+npx tsx src/cli.ts project "Fieldnote, a slow-living magazine about craft and food. Brand identity and editorial website." --deliverables brand-identity,landing-page
 ```
 
 </details>
@@ -369,7 +375,7 @@ The scores cover accessibility, responsive, visual (including `slop-*` tells), t
 <summary><b>Motion graphics for social, and a 3D scene for your own site</b></summary>
 
 ```bash
-npx tsx src/cli.ts call di_motion_video '{"brief":"Fieldnote — a slow-living magazine","template":"social-story"}'
+npx tsx src/cli.ts call di_motion_video '{"brief":"Fieldnote, a slow-living magazine","template":"social-story"}'
 npx tsx src/cli.ts call di_3d_scene '{"scene":"globe","brand_color":"#0F766E","mode":"dark","video":true}'
 ```
 
@@ -400,7 +406,7 @@ In an MCP client, run the **design_with_skills** prompt with your task, or **use
 | Performance | LCP, CLS, long tasks and gzip page weight against budgets |
 | Technical | Runtime and network errors, duplicate IDs, image dimensions |
 
-Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, photography needs an external image model, PDFs are RGB, and MP4s are silent.
+Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, the CLI needs an image model for photography (the Studio uses free Hugging Face models), PDFs are RGB, and the CLI's MP4s are silent.
 
 ## Tools
 
@@ -452,6 +458,36 @@ Copy `.env.example` to `.env`. Everything is optional.
 | `DI_ALLOWED_ORIGINS`, `DI_ALLOWED_ROOTS`, `DI_ALLOW_REMOTE_URLS` | Origins, folders and URLs agents may use |
 | `DI_EXPOSE_PRIVATE`, `DI_LLM_SHARE_PRIVATE` | Private-knowledge sharing (off by default) |
 
+## The launch film
+
+The launch film was built the way the [`di-launch-film`](skills/di-launch-film) and [`di-remotion-video`](skills/di-remotion-video) skills teach, and the whole project lives in [`video/`](video):
+
+1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
+2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
+3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas. A cold open of finished pages collapses into an empty canvas, a cursor opens into the DI mark, and a real brief is typed. Direction, grid and wireframe appear, then the real Kiln page renders and gets checked at 1440, 820 and 390 px. The theme flips to light for everything else DI makes, and the film closes back on the cursor. Every artboard is real DI output, and the film carries no dates, links or model names, so it stays accurate. `npm run render` writes a 1080p H.264 file.
+
+Any AI can do the same through DI's skill tools:
+
+```js
+di_load_skill({ name: "di-remotion-video" })
+di_run_skill_script({ name: "di-remotion-video", script: "voiceover.py" })
+```
+
+> Remotion is free for individuals and companies of up to 3 people. Larger companies need a [Remotion company licence](https://www.remotion.dev/license). The Kokoro voice model is Apache-2.0, and the soundtrack code is part of this repo under its own licence.
+
+## Brand pack
+
+Everything DI looks like is in [`assets/brand`](assets/brand) and on the live [brand page](https://di-studio.vercel.app/brand):
+
+| Asset | Files |
+|---|---|
+| The mark | `di-mark.svg` (app tile), `di-mark-glyph.svg`, `di-mark-glyph-light.svg`, `di-mark-white.svg`, `di-mark-ink.svg`, `favicon.svg`, app icons at 180, 192 and 512 px |
+| Wordmark and lockups | `di-wordmark-{dark,light}.svg`, `di-lockup-{dark,light}.svg`, `di-lockup-stacked-{dark,light}.svg` |
+| Colour and type tokens, light and dark | `tokens.json`, `tokens.css` |
+| Social card | `og.png` (1200 x 630) |
+
+The mark is a square and a half circle with a gap between them. The square is design, the half circle is intelligence, together they read as a D, and the gap is the I: the text cursor where every brief begins. The site and the Studio run in light and dark. Neutrals do most of the work, indigo (`#7577FF` dark, `#4446E8` light) means you can click it, aqua means a check passed and magenta marks measurements. The aqua to indigo to magenta gradient (`#02FEDC`, `#5A5CFF`, `#F502FD`) only ever fills the half circle and one signature moment per view. Type is Host Grotesk for display and body, Geist Mono for labels and code. [`scripts/brand/build_brand.py`](scripts/brand/build_brand.py) regenerates the SVGs and tokens, and [`scripts/brand/render_png.mjs`](scripts/brand/render_png.mjs) renders the icons and the social card.
+
 ## Security & privacy
 
 - **Local by default.** The server binds to `127.0.0.1` and refuses network binds without a token.
@@ -462,6 +498,9 @@ Copy `.env.example` to `.env`. Everything is optional.
 Details are in **[SECURITY.md](SECURITY.md)**.
 
 ## Project layout
+
+<details>
+<summary><b>Where everything lives</b></summary>
 
 ```text
 src/
@@ -480,11 +519,14 @@ integrations/      generated tool schemas + client configs
 tests/             node:test suites (browser tests skip without Chromium)
 ```
 
+</details>
+
 ## Development
 
 ```bash
 npm run lint        # tsc --noEmit
-npm test            # 58 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
+npm test            # 62 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
+cd apps/studio && npm test   # 110 Studio tests: routing, free models, region edits, cutouts, exports
 npm run build       # dist/
 npm run interop     # regenerate integrations/ after changing tools
 ```
@@ -499,14 +541,16 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 
 ## Credits & licences
 
-- **DESIGN INTELLIGENCE:** proprietary (private repository).
-- **Bundled third-party skills:** 109 skills, each keeping its own licence and attribution in its folder.
-  - Apache-2.0: Anthropic's skills, Impeccable (with NOTICE), Google Stitch, and UI UX Pro Max's `ui-styling`.
+- **Design Intelligence:** all rights reserved by the author. The repository is public to read and try; no open-source licence has been granted yet.
+- **Bundled third-party skills:** 661 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
+  - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
   - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
   - Uizze: MIT / Apache-2.0.
-- **Libraries:** three.js (MIT), esbuild (MIT), `@anthropic-ai/sdk` and `openai` (Apache-2.0).
-- **Fonts:** typefaces are SIL OFL pairings served by Google Fonts.
+- **Design references:** 155 DESIGN.md files from awesome-design-md, weft and awesome-claude-design (MIT), listed in [`data/design-refs/NOTICE.md`](data/design-refs/NOTICE.md).
+- **Models:** BiRefNet (MIT) for cut-outs; image and text models are called through their providers' free tiers under their own terms.
+- **Libraries:** three.js (MIT), esbuild (MIT), pptxgenjs (MIT), `@anthropic-ai/sdk` and `openai` (Apache-2.0).
+- **Fonts:** SIL OFL typefaces from Google Fonts.
 
 ## Documentation
 
-[AGENTS.md](AGENTS.md) · [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CAPABILITIES.md](CAPABILITIES.md) · [SECURITY.md](SECURITY.md) · [RESEARCH.md](RESEARCH.md) · [CHANGELOG.md](CHANGELOG.md)
+[AGENTS.md](AGENTS.md) · [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CAPABILITIES.md](CAPABILITIES.md) · [SECURITY.md](SECURITY.md) · [RESEARCH.md](RESEARCH.md) · [CHANGELOG.md](CHANGELOG.md) · [apps/studio/README.md](apps/studio/README.md)
