@@ -24,6 +24,7 @@ export interface LandingContent {
   proof: { label: string; names: string[] };
   features: { eyebrow: string; title: string; intro: string; items: Item[] };
   showcase: { eyebrow: string; title: string; body: string; bullets: string[]; imagePrompt: string };
+  gallery?: { eyebrow: string; title: string; items: Array<{ caption: string; imagePrompt: string }> };
   steps: { eyebrow: string; title: string; items: Item[] };
   stats: { title: string; items: Stat[] };
   testimonials: { title: string; items: Array<{ quote: string; name: string; role: string }> };
@@ -66,6 +67,7 @@ const SCHEMAS: Record<string, string> = {
  "proof": {"label": "e.g. Trusted by, As featured in", "names": [5 invented organisation names: client companies for B2B, press titles or local partners for consumer and local businesses; never competitors]},
  "features": {"eyebrow","title": "5-9 words","intro": "one sentence","items": [3-6 x {"title": "2-5 words","body": "one or two sentences, max 24 words","icon": one of ${ICONS}}]},
  "showcase": {"eyebrow","title","body": "2-3 sentences","bullets": [3 short lines],"imagePrompt": "a second, different photo description"},
+ "gallery": {"eyebrow","title": "4-8 words","items": [4 x {"caption": "2-5 words","imagePrompt": "a distinct photo: a detail, a place, a product or a moment, each different from the hero"}]},   // only when visual is photo
  "steps": {"eyebrow","title","items": [3 x {"title","body"}]},
  "stats": {"title": "one line","items": [4 x {"value","label"}]},
  "testimonials": {"title","items": [3 x {"quote": "1-2 sentences, specific","name": "full name","role": "role, organisation"}]},
@@ -255,6 +257,13 @@ const item = (x: unknown): Item | null => {
 };
 const visualOf = (v: unknown, fb: Visual): Visual => (v === 'photo' || v === 'ui' || v === 'type' ? v : fb);
 
+/** Photos for the gallery: the model's, or variations on the hero and showcase shots built from the features. */
+function galleryOf(g: Record<string, any>, fb: LandingContent): LandingContent['gallery'] {
+  const items = arr(g.items, (x) => { const o = obj(x); return o.imagePrompt ? { caption: str(o.caption, '', 40), imagePrompt: str(o.imagePrompt, '', 300) } : null; }, [], 3, 6);
+  if (items.length >= 3) return { eyebrow: str(g.eyebrow, fb.gallery?.eyebrow ?? 'In pictures', 40), title: str(g.title, fb.gallery?.title ?? fb.showcase.title, 90), items };
+  return fb.gallery;
+}
+
 export function normalizeLanding(raw: Record<string, unknown> | null, fb: LandingContent): LandingContent {
   const r = obj(raw);
   const h = obj(r.hero);
@@ -294,6 +303,7 @@ export function normalizeLanding(raw: Record<string, unknown> | null, fb: Landin
       : fb.ui,
     proof: { label: str(obj(r.proof).label, fb.proof.label, 40), names: arr(obj(r.proof).names, (x) => (typeof x === 'string' && x.trim().length <= 34 ? str(x, '', 34) : null), fb.proof.names, 3, 6) },
     features: { eyebrow: str(f.eyebrow, fb.features.eyebrow, 40), title: str(f.title, fb.features.title, 90), intro: str(f.intro, fb.features.intro, 200), items: arr(f.items, item, fb.features.items, 3, 6) },
+    gallery: galleryOf(obj(r.gallery), fb),
     showcase: { eyebrow: str(sc.eyebrow, fb.showcase.eyebrow, 40), title: str(sc.title, fb.showcase.title, 90), body: str(sc.body, fb.showcase.body, 360), bullets: arr(sc.bullets, (x) => (typeof x === 'string' ? str(x, '', 90) : null), fb.showcase.bullets, 2, 4), imagePrompt: str(sc.imagePrompt, fb.showcase.imagePrompt, 300) },
     steps: { eyebrow: str(st.eyebrow, fb.steps.eyebrow, 40), title: str(st.title, fb.steps.title, 90), items: arr(st.items, item, fb.steps.items, 3, 4) },
     stats: { title: str(ss.title, fb.stats.title, 120), items: arr(ss.items, stat, fb.stats.items, 3, 4) },

@@ -296,6 +296,7 @@ export function fallbackLanding(plan: StudioPlan, brief: string): LandingContent
     proof: { label: c.proofLabel, names: c.proof },
     features: { eyebrow: 'Why ' + b, title: c.featuresTitle, intro: `What you get when you choose ${b}.`, items: c.features.map(([icon, title, body]) => ({ icon, title, body })) },
     showcase: { eyebrow: 'Inside ' + b, title: c.showcase.title, body: c.showcase.body, bullets: c.showcase.bullets, imagePrompt: photoPrompt(plan, brief, c.showcase.shot) },
+    gallery: { eyebrow: 'In pictures', title: `A closer look at ${b}`, items: [c.showcase.shot, ...c.features.map(([, title]) => title)].slice(0, 4).map((t, i) => ({ caption: i === 0 ? c.showcase.title : t, imagePrompt: photoPrompt(plan, brief, i === 0 ? t : `${t.toLowerCase()}, detail`) })) },
     steps: { eyebrow: 'How it works', title: c.stepsTitle, items: c.steps.map(([title, body]) => ({ title, body })) },
     stats: { title: `${b} in numbers`, items: [...c.stats, ['4', 'cities']].slice(0, 4).map(([value, label]) => ({ value, label })) },
     testimonials: { title: 'What people say', items: c.quotes.map(([quote, name, role]) => ({ quote, name, role })) },
