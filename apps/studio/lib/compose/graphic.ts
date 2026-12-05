@@ -1,0 +1,174 @@
+/**
+ * DI Composer, part 5: fixed-canvas graphics. Social posts, stories and posters (one canvas), carousels and
+ * decks (stacked .di-slide canvases). Layouts follow the archetype: type-led compositions for announcements and
+ * numbers, photo-led ones with a proper scrim when an image sells it.
+ */
+import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
+import type { GraphicContent, SlidesContent } from './content';
+import { bars, doc, esc, icon, photo, profileOf, withHighlight, type Profile } from './kit';
+
+const BASE = (p: Profile, w: number, h: number) => `
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:${w}px;background:var(--color-canvas)}
+body{color:var(--color-text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;--scale:${p.scale}}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--heading-weight);text-transform:var(--heading-case);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+img,svg{display:block}
+.hl{font-style:${p.italic ? 'italic' : 'normal'};color:var(--color-accent-text)${p.eyebrow === 'tag' || p.card === 'hard' ? ';background:var(--color-accent);color:var(--color-on-accent);padding:0 .1em;font-style:normal' : ''}}
+.cv{position:relative;width:${w}px;height:${h}px;overflow:hidden;background:var(--color-canvas)}
+.eb{display:inline-flex;align-items:center;gap:14px;font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;${p.eyebrow === 'pill' ? 'background:var(--color-accent-subtle);color:var(--color-accent-text);padding:14px 26px;border-radius:999px;letter-spacing:.04em;text-transform:none;font-size:26px' : p.eyebrow === 'tag' ? 'background:var(--color-text);color:var(--color-canvas);padding:10px 18px;font-family:var(--font-mono)' : p.eyebrow === 'mono' ? 'font-family:var(--font-mono);color:var(--color-accent-text)' : 'color:var(--color-text-secondary)'}}
+${p.eyebrow === 'mono' ? '.eb::before{content:"";width:16px;height:16px;background:var(--color-accent)}' : p.eyebrow === 'caps' ? '.eb::before{content:"";width:48px;height:2px;background:currentColor}' : ''}
+.mark{display:flex;align-items:center;gap:14px;font-family:var(--font-display);font-weight:var(--heading-weight);font-size:30px}
+.mark i{width:48px;height:48px;display:grid;place-items:center;background:var(--color-accent);color:var(--color-on-accent);border-radius:${p.eyebrow === 'pill' ? '50%' : p.card === 'hard' ? '0' : '10px'};font-style:normal;font-size:24px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--color-accent);color:var(--color-on-accent);font-weight:600;font-size:28px;padding:22px 34px;border-radius:${p.eyebrow === 'pill' ? '999px' : 'var(--radius-md)'}${p.card === 'hard' ? ';border:3px solid var(--color-text);box-shadow:6px 6px 0 var(--color-text)' : ''}}
+.btn svg{width:28px;height:28px}
+.ph{margin:0;position:absolute;inset:0;overflow:hidden}
+.ph-art{position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 15%,color-mix(in oklch,var(--color-accent) 45%,var(--color-surface)),transparent 65%),radial-gradient(70% 60% at 85% 85%,color-mix(in oklch,var(--color-secondary) 40%,var(--color-surface)),transparent 60%),linear-gradient(160deg,var(--color-surface-sunken),var(--color-surface))}
+.ph-art::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,color-mix(in oklch,var(--color-text) 6%,transparent) 0 2px,transparent 2px 22px)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.ph img.in{opacity:1}
+.rule{height:${p.divider === 'thick' ? '4px' : '2px'};background:var(--color-text);opacity:${p.divider === 'thick' ? 1 : 0.85}}
+.num{font-variant-numeric:tabular-nums}
+`;
+
+const initial = (b: string) => esc(b[0] ?? 'D');
+
+/** Social post, story or poster. */
+export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan, concept: StudioConcept): string {
+  const p = profileOf(concept);
+  const [w, h] = kind === 'story' ? [1080, 1920] : kind === 'poster' ? [1240, 1754] : [1080, 1350];
+  const pad = kind === 'poster' ? 96 : kind === 'story' ? 96 : 84;
+  const safeTop = kind === 'story' ? 260 : pad;
+  const safeBottom = kind === 'story' ? 260 : pad;
+  const photoLed = c.visual === 'photo';
+  const words = c.headline.split(/\s+/).length;
+  const size = Math.round((kind === 'poster' ? (words <= 3 ? 200 : words <= 5 ? 160 : 128) : words <= 3 ? 172 : words <= 5 ? 136 : 112) * Math.min(1.15, p.scale));
+  const arrow = icon('arrow', 0, 28);
+  let css = BASE(p, w, h);
+  let inner: string;
+  if (photoLed) {
+    // Photo-led: the image owns the top, the type sits on a solid panel so it reads at thumbnail size.
+    const split = Math.round(h * (kind === 'story' ? 0.52 : 0.5));
+    css += `
+.top{position:absolute;left:0;right:0;top:0;height:${split}px}
+.panel{position:absolute;left:0;right:0;top:${split}px;bottom:0;background:${p.band === 'inverse' ? 'var(--color-text)' : p.band === 'accent' ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${p.band === 'inverse' ? 'var(--color-text-inverse)' : p.band === 'accent' ? 'var(--color-on-accent)' : 'var(--color-text)'};padding:${Math.round(pad * 0.9)}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;justify-content:space-between}
+.panel .hl{${p.band !== 'sunken' ? 'color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;background:none' : ''}}
+.head{font-size:${Math.round(size * 0.82)}px;line-height:.98;letter-spacing:-.02em}
+.sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;opacity:.82;max-width:28ch;margin-top:28px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.panel .btn{${p.band !== 'sunken' ? 'background:currentColor;' : ''}}
+.panel .btn span,.panel .btn svg{${p.band === 'inverse' ? 'color:var(--color-text)' : p.band === 'accent' ? 'color:var(--color-accent)' : ''}}
+.chip{position:absolute;left:${pad}px;top:${safeTop}px}
+.tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
+.details{display:flex;gap:36px;font-size:26px;opacity:.85}
+.mark{color:inherit}`;
+    inner = `<div class="top">${photo(c.imagePrompt, w, split, concept, c.headline, '', true)}<span class="eb chip" style="background:var(--color-canvas)">${esc(c.eyebrow)}</span></div>
+<div class="panel"><div><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
+<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
+  } else {
+    // Type-led: one huge hook, an accent device, and a quiet frame.
+    const accentBg = p.band === 'accent' || p.card === 'hard';
+    css += `
+.cv{background:${accentBg ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${accentBg ? 'var(--color-on-accent)' : 'var(--color-text)'};padding:${safeTop}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;justify-content:space-between}
+${accentBg ? '.cv .hl{color:inherit;background:var(--color-text);color:var(--color-canvas);padding:0 .08em;font-style:normal}.cv .eb{background:color-mix(in oklch,currentColor 16%,transparent);color:inherit}.cv .mark i{background:var(--color-text);color:var(--color-canvas)}.cv .btn{background:var(--color-text);color:var(--color-canvas)}' : ''}
+.frame{display:flex;justify-content:space-between;align-items:center}
+.head{font-size:${size}px;line-height:.94;letter-spacing:-.03em}
+.sub{font-size:${kind === 'poster' ? 38 : 34}px;line-height:1.35;opacity:.8;max-width:26ch;margin-top:40px}
+.device{position:absolute;right:-${Math.round(w * 0.16)}px;top:${Math.round(h * 0.08)}px;width:${Math.round(w * 0.62)}px;height:${Math.round(w * 0.62)}px;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid ${accentBg ? 'color-mix(in oklch,currentColor 35%,transparent)' : 'var(--color-accent)'};opacity:.9}
+.device::after{content:"";position:absolute;inset:18%;border-radius:50%;background:${accentBg ? 'color-mix(in oklch,currentColor 12%,transparent)' : 'var(--color-accent-subtle)'}}
+.details{display:grid;gap:10px;font-size:28px;border-top:2px solid currentColor;padding-top:28px;margin-bottom:40px}
+.details span:first-child{font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.handle{font-size:24px;opacity:.75;font-family:var(--font-mono)}`;
+    inner = `<div class="device" aria-hidden="true"></div>
+<div class="frame" style="position:relative"><span class="eb">${esc(c.eyebrow)}</span><span class="handle">${esc(c.handle)}</span></div>
+<div style="position:relative"><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
+<div style="position:relative">${c.details.length ? `<div class="details">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
+  }
+  return doc(`${c.brand}: ${c.headline}`, css, `<main class="cv" data-di-section="${kind}">${inner}</main>`, { dir: plan.direction });
+}
+
+/** Carousel (1080x1350 slides) or pitch deck (1920x1080 slides). */
+export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: StudioPlan, concept: StudioConcept): string {
+  const p = profileOf(concept);
+  const deck = kind === 'deck';
+  const [w, h] = deck ? [1920, 1080] : [1080, 1350];
+  const pad = deck ? 120 : 84;
+  const n = c.slides.length;
+  const css =
+    BASE(p, w, h) +
+    `
+.di-slide{position:relative;width:${w}px;height:${h}px;overflow:hidden;padding:${pad}px;display:flex;flex-direction:column;justify-content:space-between;background:var(--color-canvas);color:var(--color-text)}
+.di-slide.inv{background:var(--color-text);color:var(--color-text-inverse)}
+.di-slide.acc{background:var(--color-accent);color:var(--color-on-accent)}
+.di-slide.inv .hl,.di-slide.acc .hl{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;background:none}
+.di-slide.inv .eb,.di-slide.acc .eb{color:inherit;background:color-mix(in oklch,currentColor 14%,transparent)}
+.di-slide.inv .mark i,.di-slide.acc .mark i{background:currentColor}
+.di-slide.inv .mark i b{color:var(--color-text)}.di-slide.acc .mark i b{color:var(--color-accent)}
+.mark i b{font-weight:700}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:${deck ? 24 : 22}px;position:relative;z-index:2}
+.dots{display:flex;gap:10px}.dots i{width:${deck ? 12 : 10}px;height:${deck ? 12 : 10}px;border-radius:50%;background:currentColor;opacity:.25}.dots i.on{opacity:1}
+.pg{font-family:var(--font-mono);opacity:.7}
+.t{font-size:${deck ? 92 : 96}px;line-height:1.02;letter-spacing:-.025em;max-width:${deck ? '20ch' : '14ch'}}
+.t.xl{font-size:${deck ? 136 : 128}px;line-height:.95}
+.b{font-size:${deck ? 34 : 34}px;line-height:1.4;opacity:.8;max-width:${deck ? '46ch' : '26ch'};margin-top:${deck ? 36 : 32}px}
+.k{font-family:var(--font-mono);font-size:${deck ? 26 : 24}px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:28px;display:block}
+.di-slide.inv .k,.di-slide.acc .k{color:inherit;opacity:.8}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:96px;align-items:center;flex:1;padding-block:40px}
+.stat b{display:block;font-family:var(--font-display);font-size:${deck ? 200 : 180}px;line-height:.9;letter-spacing:-.04em;color:var(--color-accent-text);font-variant-numeric:tabular-nums}
+.di-slide.inv .stat b,.di-slide.acc .stat b{color:inherit}
+.stat span{font-size:30px;opacity:.75}
+.bl{display:grid;gap:22px;margin-top:40px;font-size:${deck ? 32 : 30}px;padding:0;list-style:none}
+.bl li{display:flex;gap:18px;align-items:flex-start}
+.bl svg{flex:none;width:34px;height:34px;color:var(--color-accent-text);margin-top:4px}
+.di-slide.inv .bl svg,.di-slide.acc .bl svg{color:inherit}
+.bars{width:100%;height:auto}
+.media{position:relative;height:100%;min-height:${deck ? 640 : 560}px;border-radius:${p.card === 'hard' ? '0' : '24px'};overflow:hidden}
+.media .ph{position:absolute;inset:0}
+.big-n{position:absolute;right:${pad}px;bottom:${pad - 30}px;font-family:var(--font-display);font-size:${deck ? 420 : 380}px;line-height:.8;opacity:.07;letter-spacing:-.05em;pointer-events:none}
+.ui{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border-subtle);border-radius:24px;box-shadow:var(--shadow-lg);padding:40px;display:grid;gap:20px}
+.ui .row{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding-bottom:18px;border-bottom:1px solid var(--color-border-subtle)}
+.ui .row b{font-variant-numeric:tabular-nums}
+.ui .row b.ok{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklch,var(--color-accent) 14%,transparent);color:var(--color-accent-text)}
+.ui .row b.ok svg{width:26px;height:26px}
+.cards{display:grid;gap:22px;padding:0;list-style:none;align-content:center}
+.cards li{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:baseline;padding:34px 40px;border-radius:${p.card === 'hard' ? '0' : '20px'};background:color-mix(in oklch,currentColor 5%,transparent);border:1px solid color-mix(in oklch,currentColor 10%,transparent);font-size:34px;line-height:1.3}
+.cards li b{font-family:var(--font-mono);font-size:26px;color:var(--color-accent-text);letter-spacing:.06em}
+.di-slide.inv .cards li b,.di-slide.acc .cards li b{color:inherit;opacity:.7}
+.statement{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:1500px}
+.statement .t{font-size:118px;max-width:18ch;line-height:1}
+.statement .b{max-width:52ch}
+`;
+  const chrome = (i: number) => `<div class="chrome"><span class="mark" style="font-size:${deck ? 28 : 26}px"><i style="width:40px;height:40px;font-size:20px"><b>${initial(c.brand)}</b></i>${esc(c.brand)}</span>${deck ? `<span class="pg">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>` : `<span class="dots">${c.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</span>`}</div>`;
+  const bullets = (b?: string[]) => (b?.length ? `<ul class="bl">${b.map((x) => `<li>${icon('check', 0, 34)}<span>${esc(x)}</span></li>`).join('')}</ul>` : '');
+  const slides = c.slides
+    .map((s, i) => {
+      const first = i === 0;
+      const last = i === n - 1;
+      const tone = first ? (c.visual === 'photo' ? '' : p.band === 'inverse' ? 'inv' : 'acc') : last ? (p.band === 'accent' ? 'inv' : 'acc') : i % 3 === 2 ? 'inv' : '';
+      let mid: string;
+      if (first && c.visual === 'photo') {
+        mid = deck
+          ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl">${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true)}</div></div>`
+          : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true)}</div></div><div><span class="k">${esc(s.kicker)}</span><h1 class="t">${esc(s.title)}</h1></div>`;
+      } else if (s.data?.length && deck) {
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
+      } else if (s.stat && deck) {
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="stat"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div></div>`;
+      } else if (deck && /product/i.test(s.kicker) && c.visual !== 'type') {
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="ui">${(s.bullets?.length ? s.bullets : ['Live status', 'Risks flagged', 'Decisions logged']).map((x, j) => `<div class="row"><span>${esc(x)}</span><b class="ok">${icon('check', j, 28)}</b></div>`).join('')}</div></div>`;
+      } else if (deck && !first && s.bullets && s.bullets.length >= 2) {
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p></div><ul class="cards">${s.bullets.map((x, j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+      } else if (deck && !first && !s.stat) {
+        mid = `<div class="statement"><span class="k">${esc(s.kicker)}</span><h2 class="t${last ? ' xl' : ''}">${esc(s.title)}</h2><p class="b">${esc(s.body)}</p></div>`;
+      } else {
+        mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
+      }
+      const big = !first && !last && !deck ? `<span class="big-n" aria-hidden="true">${i}</span>` : '';
+      const foot = deck ? `<div class="chrome"><span style="opacity:.6">${esc(c.handle)}</span><span style="opacity:.6">${esc(c.brand)}</span></div>` : `<div class="chrome"><span style="opacity:.7">${esc(c.handle)}</span><span style="display:flex;align-items:center;gap:10px;font-weight:600">${last ? 'Save this post' : 'Swipe'} ${icon('arrow', 0, 26)}</span></div>`;
+      return `<section class="di-slide ${tone}" data-di-section="slide-${i + 1}">${chrome(i)}${big}${mid}${foot}</section>`;
+    })
+    .join('\n');
+  return doc(`${c.brand} ${deck ? 'pitch deck' : 'carousel'}`, css, slides, { dir: plan.direction });
+}

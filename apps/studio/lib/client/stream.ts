@@ -18,14 +18,19 @@ export interface GenerateRequest {
   arm?: string;
   useFree?: boolean;
   prefer?: string;
+  /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
+  content?: unknown;
+  engine?: 'compose' | 'freeform';
 }
 
 export interface StreamHandlers {
   plan?: (p: PlanInfo) => void;
   model?: (m: { provider: string; providerName: string; model: string; attempt: number; keyId: string }) => void;
   delta?: (text: string) => void;
+  /** A complete design from DI's own content, sent before any model replies (instant first paint). */
+  draft?: (html: string) => void;
   rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
-  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number }) => void;
+  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean }) => void;
   error?: (message: string) => void;
 }
 
@@ -61,6 +66,7 @@ export async function generate(req: GenerateRequest, h: StreamHandlers, signal?:
         if (ev === 'plan') h.plan?.(d);
         else if (ev === 'model') h.model?.(d);
         else if (ev === 'delta') h.delta?.(d.t);
+        else if (ev === 'draft') h.draft?.(d.html);
         else if (ev === 'rotate') h.rotate?.(d);
         else if (ev === 'done') h.done?.(d);
         else if (ev === 'error') h.error?.(d.message);

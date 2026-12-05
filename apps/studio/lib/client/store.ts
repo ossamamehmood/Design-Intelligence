@@ -40,6 +40,8 @@ export interface Version {
   note: string;
   model?: string;
   score?: number;
+  /** Composed designs keep their content JSON so refines can edit words, not markup. */
+  content?: unknown;
 }
 export interface Project {
   id: string;

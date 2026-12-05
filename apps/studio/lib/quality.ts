@@ -74,18 +74,18 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text)) hit(7, 'Emoji used as icons.');
   const cliches = text.match(/\b(unlock|empower|seamless(ly)?|revolutioni[sz]e|next-gen(eration)?|supercharge|elevate your|cutting-edge|game-?changer|leverage)\b/gi) ?? [];
   if (cliches.length > 1) hit(Math.min(10, cliches.length * 3), `Clichéd copy: ${[...new Set(cliches.map((c) => c.toLowerCase()))].slice(0, 4).join(', ')}.`);
-  if ((html.match(/gradient\(/gi) ?? []).length > 8) hit(5, 'Gradient overuse.');
+  if ((html.replace(/<style id="di-tokens">[\s\S]*?<\/style>/, '').match(/gradient\(/gi) ?? []).length > 10) hit(5, 'Gradient overuse.');
   if ((html.match(/backdrop-filter/gi) ?? []).length > 4) hit(3, 'Glass overuse.');
 
   // Accessibility and self-containment.
   const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
   const noAlt = imgs.filter((i) => !/\balt=/i.test(i)).length;
   if (noAlt) hit(Math.min(8, noAlt * 2), `${noAlt} image(s) without alt text.`);
-  if (/<img\b[^>]*src=["']https?:/i.test(html)) hit(6, 'External images (they break offline and in exports).');
+  if (/<img\b[^>]*\ssrc=["']https?:/i.test(html)) hit(6, 'External images (they break offline and in exports).');
   if (/<script\b[^>]*src=/i.test(html)) hit(6, 'External scripts.');
   if (!/:focus(-visible)?/i.test(html) && /<(a|button)\b/i.test(html)) hit(4, 'No visible focus styles.');
   if (/@keyframes|animation:/i.test(html) && !/prefers-reduced-motion/i.test(html)) hit(4, 'Motion without a prefers-reduced-motion fallback.');
-  if (text.trim().length < 200 && kind !== 'logo') hit(20, 'Almost no real copy.');
+  if (text.trim().length < (['social', 'story', 'poster'].includes(kind) ? 60 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
 
   return { score: Math.max(0, Math.min(100, Math.round(score))), issues };
 }

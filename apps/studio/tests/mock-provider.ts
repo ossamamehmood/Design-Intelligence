@@ -10,6 +10,12 @@
  *   think     streams hidden reasoning and never any text
  *   mustthink rejects requests that switch reasoning off (400), works otherwise
  *   junk      a tiny, empty page
+ * Composer replies (content JSON instead of HTML):
+ *   json        clean JSON for a social post
+ *   json-messy  the same in a markdown fence, with a comment, smart quotes and trailing commas
+ *   json-cut    JSON cut off mid-way (the parser has to close it)
+ *   json-dark   a refine reply that switches to dark mode (and volunteers an accent nobody asked for)
+ *   prose       a friendly paragraph and no JSON at all
  */
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -36,6 +42,18 @@ p{color:var(--color-text-secondary);font-size:var(--text-lg);max-width:var(--mea
 <div><h2>Apricot</h2><p>Ripe stone fruit, soft acidity and a round body.</p></div>
 <div><h2>Honey</h2><p>A clean, sweet finish that lingers after every sip.</p></div></section>
 </main></body></html>`;
+
+export const SOCIAL_JSON = {
+  visual: 'type',
+  handle: '@brewlab',
+  eyebrow: 'New single origin',
+  headline: 'Ethiopia Guji lands Friday',
+  highlight: 'Guji',
+  sub: 'Floral, stone fruit and a honeyed finish, roasted light in Lahore.',
+  cta: 'Pre-order now',
+  imagePrompt: 'a bag of coffee on a counter',
+};
+const MESSY = '```json\n{\n  // the post\n  "visual": "type",\n  "eyebrow": "New single origin",\n  "headline": \u201cEthiopia Guji lands Friday\u201d,\n  "sub": "Floral, stone fruit and a honeyed finish.",\n  "cta": "Pre-order now",\n}\n```';
 
 const JUNK = `<!DOCTYPE html><html><head><title>x</title></head><body><p>hi</p>${'<div></div>'.repeat(60)}</body></html>`;
 
@@ -123,6 +141,16 @@ export async function startMock(): Promise<MockServer> {
         return send(chunked(DESIGN));
       case 'junk':
         return send([JUNK]);
+      case 'json':
+        return send(chunked(JSON.stringify(SOCIAL_JSON)));
+      case 'json-messy':
+        return send(chunked(MESSY));
+      case 'json-cut':
+        return send(chunked(JSON.stringify(SOCIAL_JSON).slice(0, 150)), 'length');
+      case 'json-dark':
+        return send(chunked(JSON.stringify({ ...SOCIAL_JSON, headline: 'Guji, after dark', style: { mode: 'dark', accent: '#ff0000' } })));
+      case 'prose':
+        return send(chunked('Sure! Here is a great idea for your post: lead with the origin and the date, then invite people to pre-order.'));
       case 'relay-finisher':
         // Finishes a relayed design: only ever asked to continue.
         return continuation ? send(chunked(big.slice(6000))) : send(chunked(big));

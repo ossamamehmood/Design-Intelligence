@@ -15,6 +15,8 @@ import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
 import { scoreDesign } from '@/lib/quality';
+import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, restyle, type Content } from '@/lib/compose';
+import { raceContent } from '@/lib/compose/race';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -37,6 +39,8 @@ interface Body {
   useFree?: boolean; // DI's built-in free model pool (default on)
   prefer?: string; // "provider:model" a visitor picked from the free models: tried first, the rest back it up
   only?: string; // "provider:model": test harness only (DI_TEST_PIN=1), no fallback
+  engine?: 'compose' | 'freeform'; // compose (default where available): models write content, DI's library designs it
+  content?: Content; // the current design's content, for refining a composed design
 }
 
 const MAX_ATTEMPTS = 10;
@@ -75,15 +79,27 @@ export async function POST(req: Request) {
     brandColor: body.brandColor,
   });
   const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
-  const system = buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text });
+  const refining = body.mode === 'refine' && !!(body.html || body.content);
+  // Composed jobs: the model writes a small content JSON and DI's section library designs it (fast, reliable).
+  const composing = canCompose(kind.id) && body.engine !== 'freeform' && (!refining || !!body.content);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text });
   const messages: ChatMessage[] = [
-    { role: 'user', content: body.mode === 'refine' && body.html ? refinePrompt(body.html, body.instruction ?? '', body.issues) : userPrompt(body.brief, { brandColor: body.brandColor }) },
+    {
+      role: 'user',
+      content: composing
+        ? refining
+          ? `${contentUserPrompt(body.brief)}\n\nCURRENT CONTENT (JSON):\n${JSON.stringify(body.content).slice(0, 30_000)}\n\nCHANGE REQUESTED: ${body.instruction || 'Make the copy sharper, more specific and more persuasive.'}${body.issues?.length ? `\nAlso address: ${body.issues.slice(0, 6).join(' ')}` : ''}\n\nReply with the complete updated JSON in the same shape. Keep everything the request does not touch. If the request is about colour or light/dark, also include "style": {"mode": "light" or "dark", "accent": "#RRGGBB"} with only the keys that change.`
+          : contentUserPrompt(body.brief)
+        : refining && body.html
+          ? refinePrompt(body.html, body.instruction ?? '', body.issues)
+          : userPrompt(body.brief, { brandColor: body.brandColor }),
+    },
   ];
 
   const started = Date.now();
   const promptChars = system.length + messages.reduce((n, m) => n + m.content.length, 0);
-  const mode = body.mode === 'refine' && body.html ? 'refine' : 'generate';
-  const task: Task = { kind: kind.id, mode, promptChars, expectChars: expectedChars(kind.id, mode, body.html?.length), budgetMs: BUDGET_MS };
+  const mode = refining ? 'refine' : 'generate';
+  const task: Task = { kind: kind.id, mode, promptChars, expectChars: composing ? CONTENT_CHARS[kind.id] ?? 3000 : expectedChars(kind.id, mode, body.html?.length), budgetMs: composing ? 60_000 : BUDGET_MS };
   const bonus = (p: string, m: string) => modelBonus(learned, `${p}:${m}`, kind.id);
   let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), bonus);
   const modelEvents: FeedbackEvent[] = [];
@@ -99,6 +115,57 @@ export async function POST(req: Request) {
   if (body.only && process.env.DI_TEST_PIN === '1') candidates = candidates.filter(pin(body.only));
   else if (body.prefer) candidates = [...candidates.filter(pin(body.prefer)), ...candidates.filter((c) => !pin(body.prefer)(c))];
 
+  async function composeFlow(send: (event: string, data: unknown) => void) {
+    // Instant first paint: the full design from DI's own content, replaced as soon as a model's copy arrives.
+    const base = refining ? body.content : undefined;
+    if (!refining) send('draft', { html: draft(kind.id, plan, concept, body.brief) });
+    const r = await raceContent(candidates, kind.id, system, messages, { signal: req.signal, deadlineMs: Math.min(70_000, BUDGET_MS - (Date.now() - started) - 10_000), parallel: 2, maxTokens: kind.id === 'landing' || kind.id === 'deck' ? 7000 : 2500 }, {
+      start: (c, n) => {
+        const house = c.keyId.startsWith('house:');
+        send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: n, free: house });
+      },
+      fail: (c, err, ms) => {
+        const house = c.keyId.startsWith('house:');
+        modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms, job: kind.id });
+        const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : 0;
+        send('rotate', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: house ? 0 : cooldownMs, partial: false, keep: true, free: house });
+      },
+      ok: (c, cov, ms) => modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms, job: kind.id, qa: Math.round(cov * 100) }),
+    });
+    // A colour or light/dark change re-plans the tokens; everything else is content. The style is stored in the
+    // content, so a later refine ("tighten the copy") keeps the dark mode the user asked for earlier.
+    let pl = plan;
+    let cc = concept;
+    // Models like to volunteer a new accent with a dark-mode switch: only take the keys the request is about.
+    const asked = readStyle(r.raw?.style);
+    const ask = `${body.instruction ?? ''}`;
+    if (asked?.mode && !/\b(dark|light|night|white|black|mode|theme|invert)\b/i.test(ask)) delete asked.mode;
+    if (asked?.accent && !/colou?r|accent|palette|brand|hue|tone|#[0-9a-f]{3}|\b(red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|gold|brown|warm|cool|vibrant|muted)\b/i.test(ask)) delete asked.accent;
+    const style = refining ? { ...readStyle((body.content as { style?: unknown } | undefined)?.style), ...asked } : null;
+    if (style && (style.mode || style.accent)) ({ plan: pl, concept: cc } = restyle(body.brief, concept, body.concept ?? 0, style, { prefs: preferenceWeightsFrom(learned) as never, brandColor: body.brandColor }));
+    const out = compose(kind.id, pl, cc, body.brief, r.raw, base);
+    if (style && (style.mode || style.accent)) (out.content as { style?: unknown }).style = style;
+    const q = scoreDesign(out.html, kind.id);
+    const w = r.winner;
+    const house = !!w?.keyId.startsWith('house:');
+    send('done', {
+      html: out.html,
+      content: out.content,
+      provider: w ? (house ? `DI free · ${w.provider.id}` : w.provider.id) : 'DI',
+      model: w ? w.model : refining ? 'no change (models busy)' : 'composer',
+      keyId: w ? (house ? 'house' : w.keyId) : 'house',
+      chars: out.html.length,
+      free: house || !w,
+      quality: q.score,
+      issues: q.issues.slice(0, 6),
+      coverage: Math.round(r.cov * 100),
+      seconds: Math.round((Date.now() - started) / 1000),
+      ms: r.ms,
+      tried: r.tried,
+      composed: true,
+    });
+  }
+
   const enc = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -111,6 +178,11 @@ export async function POST(req: Request) {
         css: concept.css,
         arm: strategy?.id ?? null,
       });
+      if (composing) {
+        await composeFlow(send);
+        controller.close();
+        return;
+      }
       const tried = new Set<string>();
       let attempts = 0;
       let carry = ''; // a good part-design from a model that failed mid-way: the next model finishes it
