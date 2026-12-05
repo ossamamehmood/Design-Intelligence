@@ -23,7 +23,7 @@ export interface GenerateRequest {
   prefer?: string;
   /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
   content?: unknown;
-  engine?: 'compose' | 'freeform';
+  engine?: 'agent' | 'compose' | 'freeform';
 }
 
 export interface StreamHandlers {
@@ -33,7 +33,7 @@ export interface StreamHandlers {
   /** A complete design from DI's own content, sent before any model replies (instant first paint). */
   draft?: (html: string) => void;
   rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
-  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean }) => void;
+  done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean } | null }) => void;
   error?: (message: string) => void;
 }
 

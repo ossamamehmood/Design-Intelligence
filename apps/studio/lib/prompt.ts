@@ -5,6 +5,8 @@
  */
 import brain from './brain.json';
 import type { StudioConcept, StudioPlan } from './engine/engine.mjs';
+import { referenceBlock, type RefCard } from './refs';
+import { IMAGE_LOADER, photoUrl } from './compose/kit';
 
 export interface Kind {
   id: string;
@@ -51,7 +53,7 @@ HOW YOU THINK (silently, before writing):
 
 SLOP YOU NEVER SHIP: centred-everything layouts; a purple/blue gradient hero with a floating mockup by default; glassmorphism everywhere; three identical icon cards in a row; emoji as icons; lorem ipsum or "[Your Company]"; stock clichés ("unlock", "empower", "seamless", "revolutionize", "next-gen", "elevate", "supercharge"); fake partner logos of real companies; random decorative blobs; more than two saturated hues; weak hierarchy (h1 under 2.5x body); every section the same density; text over busy backgrounds without a scrim; motion on everything.
 
-CRAFT YOU ALWAYS SHIP: a confident type scale with real leaps; optical alignment to one grid; generous, rhythmic spacing; varied section rhythm (dense, airy, visual, proof); one full-bleed or grid-breaking moment; real-looking content (specific names, numbers, plausible data) clearly fit for the brief; interactive states (hover, focus-visible, active) on every control; inline SVG icons from one family (1.5px stroke, round caps); illustrations, product UI, charts, patterns and imagery built with HTML/CSS/SVG (no external image URLs, no external scripts); tabular numerals in data; text-wrap: balance on headings.
+CRAFT YOU ALWAYS SHIP: a confident type scale with real leaps; optical alignment to one grid; generous, rhythmic spacing; varied section rhythm (dense, airy, visual, proof); one full-bleed or grid-breaking moment; real-looking content (specific names, numbers, plausible data) clearly fit for the brief; interactive states (hover, focus-visible, active) on every control; inline SVG icons from one family (1.5px stroke, round caps); illustrations, product UI, charts and patterns built with HTML/CSS/SVG, photos only through data-di-photo (no other external image URLs, no external scripts); tabular numerals in data; text-wrap: balance on headings.
 
 MOTION: purposeful and quiet. One signature moment, short reveals (8-24px, 400-700ms, staggered), springy easing from the tokens. Animate only transform, opacity, filter and clip-path. Content must be visible without JS. Respect prefers-reduced-motion. Anything looping over 5s needs a pause control.`;
 
@@ -63,7 +65,20 @@ const OUTPUT_RULES = (k: Kind) => `OUTPUT CONTRACT:
 - Inline all CSS in one <style> and any JS in one small <script> at the end of body. No external resources except the fonts DI injects.
 - THE JOB: ${k.contract}`;
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}): string {
+/**
+ * The agent's design brief beyond the charter: invent the layout for this job instead of reaching for a template,
+ * write true copy, and ask for photos by description (DI generates them).
+ */
+const AGENT_CRAFT = (k: Kind) => `DESIGN IT, DON'T TEMPLATE IT:
+- Invent the composition for THIS brief. Before writing, pick: one macrostructure (${k.height ? 'for a fixed canvas: type-as-image, split, full-bleed photo with scrim, framed card, collage, big number, grid of facts, diagonal or offset layers' : 'e.g. editorial long-read, product tour, bento, manifesto, catalogue, timeline, comparison, case-study, single-scroll story'}), one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
+- Avoid the default "hero, three cards, testimonials, CTA" order unless the brief needs exactly that. Vary section rhythm: dense, airy, visual, proof. Break the grid once on purpose.
+- Make the type do the work: a real display scale (the hero at least 3x body), tight tracking on big type, balanced line breaks, one accented word at most.
+- Draw what you need: icons, illustrations, product UI, charts, patterns and logos in inline SVG and CSS, consistent in stroke and corner.
+- Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea.
+- Copy: write it like the brand's best copywriter, from the brief's real details: one concrete promise, proof, and buttons named by what the reader gets. Never invent prices, dates, addresses or phone numbers on a post, story or poster; on a landing page or deck, placeholder figures are fine. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
+- Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.`;
+
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design']
@@ -81,6 +96,9 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
 - Imagery: ${concept.imagery}
 - Motion: ${concept.motion} · Density: ${concept.density} · Corners: ${concept.radius} · Mode: ${concept.mode}
 - Type: display "${concept.fonts.display}", body "${concept.fonts.body}". Palette: canvas ${concept.palette.canvas}, text ${concept.palette.text}, accent ${concept.palette.accent} (≈10% of surface, for actions and key moments), secondary ${concept.palette.secondary}.`,
+    '',
+    ref ? `${referenceBlock(ref.card, ref.named)}\n` : '',
+    AGENT_CRAFT(kind),
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,
@@ -140,4 +158,90 @@ export function stitch(prev: string, cont: string): string {
     }
   }
   return prev + c;
+}
+
+/**
+ * Turns the agent's <img data-di-photo="..."> requests into DI's generated photos: each gets its image URL (sized to
+ * how it is shown), a token-coloured backdrop while it loads, and DI's one-at-a-time loader. Nothing breaks without JS.
+ */
+const PHOTO_CSS = '<style id="di-photo">img[data-di-src]{background:linear-gradient(135deg,var(--color-accent-subtle,#ddd),var(--color-surface-sunken,#eee));color:transparent}img[data-di-src]:not([src]){content:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}</style>';
+
+export function withPhotos(html: string, concept: StudioConcept): string {
+  let n = 0;
+  const out = html.replace(/<img\b([^>]*?)\sdata-di-photo\s*=\s*("([^"]*)"|'([^']*)')([^>]*)>/gi, (_m, pre: string, _q: string, a: string, b: string, post: string) => {
+    const prompt = (a ?? b ?? '').trim();
+    if (/\sdata-di-src\s*=/.test(`${pre} ${post}`)) return _m;
+    if (!prompt) return `<img${pre}${post}>`;
+    const attrs = `${pre} ${post}`;
+    const num = (k: string, d: number) => Math.min(2048, Math.max(256, Number((attrs.match(new RegExp(`\\b${k}\\s*=\\s*["']?(\\d+)`, 'i')) ?? [])[1]) || d));
+    n++;
+    return `<img${pre} data-di-src="${photoUrl(prompt, num('width', 1200), num('height', 800), concept).replace(/"/g, '&quot;')}" data-di-photo="${prompt.replace(/"/g, '&quot;')}"${post}>`;
+  });
+  if (!n || out.includes('id="di-photo"')) return out;
+  const css = PHOTO_CSS;
+  const withCss = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, `${css}</head>`) : css + out;
+  return /<\/body>/i.test(withCss) ? withCss.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${IMAGE_LOADER}</body>`) : withCss + IMAGE_LOADER;
+}
+
+/**
+ * DI's safety net for model-written pages, first thing in <head>: it records script errors (the preview's audit
+ * reports them so the agent fixes them) and makes sure no content stays invisible because a reveal animation never
+ * ran: after a script error, when content scrolls into view but stays hidden, and before every capture or export.
+ * Menus, dialogs and fixed layers are left alone.
+ */
+export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErrors=[];function show(all){[].forEach.call(document.querySelectorAll('body *'),function(el){if(el.closest('[aria-hidden="true"],[hidden],dialog,[role=dialog],[role=menu],nav'))return;var cs=getComputedStyle(el);if(cs.opacity!=='0'||cs.visibility==='hidden'||cs.pointerEvents==='none'||cs.position==='fixed')return;if(!(el.textContent||'').trim()&&!el.querySelector('img,svg,video,canvas')&&!/^(IMG|SVG|VIDEO|CANVAS)$/i.test(el.tagName))return;if(!all){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return}el.style.setProperty('transition','opacity .5s ease, transform .5s ease');el.style.setProperty('opacity','1','important');if(/^matrix\\(1, 0, 0, 1,/.test(cs.transform))el.style.setProperty('transform','none','important')})}addEventListener('error',function(e){E.push(String(e.message||'Script error'));setTimeout(function(){show(true)},60)});var t=0;function later(ms,all){clearTimeout(t);t=setTimeout(function(){show(all)},ms)}addEventListener('load',function(){later(1600,document.documentElement.scrollHeight<=innerHeight+4)});addEventListener('scroll',function(){later(900,false)},{passive:true});addEventListener('message',function(e){var d=e.data;if(d&&d.__di&&(d.type==='capture'||d.type==='layers'||d.type==='reveal'))show(true)},true);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('DOMContentLoaded',function(){show(true)})})();</script>`;
+
+/** Everything DI adds to a model-written page: the safety net and generated photos. */
+export function finishAgentHtml(html: string, concept: StudioConcept): string {
+  const out = withPhotos(html, concept);
+  if (out.includes('data-di-safe')) return out;
+  return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
+}
+
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const FACT_PATTERNS = [
+  new RegExp(`\\b\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:st|nd|rd|th)?\\s+${MONTH}\\b(?:\\s+\\d{4})?`, 'gi'), // 12 March, 13–15 March 2026
+  new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:,?\\s+\\d{4})?\\b`, 'gi'), // December 12–14, 2025
+  /\b(?:19|20)\d{2}\b/g, // a year
+  /\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b/gi, // 7pm, 10:30 am
+  /(?:\$|€|£|¥|₹|rs\.?|pkr|usd|aed|eur|gbp)\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:pkr|usd|aed|eur|gbp|rupees|dollars)\b/gi, // prices
+  /\b\d{1,3}\s?%\s?off\b/gi, // discounts
+  /\+?\d[\d\s-]{8,}\d/g, // phone numbers
+];
+
+/**
+ * Dates, times, years, prices, discounts and phone numbers on a published piece (post, story, poster, carousel)
+ * that the brief never gave. A design that states them would publish a false fact, so the agent removes them.
+ */
+export function inventedFacts(html: string, facts: string): string[] {
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
+  const have = new Set((facts.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, '')));
+  const known = (s: string) => (s.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, '')).every((n) => have.has(n));
+  const found = new Set<string>();
+  for (const re of FACT_PATTERNS) for (const m of text.match(re) ?? []) if (!known(m)) found.add(m.trim());
+  return [...found].slice(0, 6);
+}
+
+/**
+ * The page as the model should see it for a refine: DI's own additions (tokens, safety net, photo loader, generated
+ * photo URLs) go back to their placeholders, so the model edits only its design and DI re-applies the current theme.
+ */
+export function forModel(html: string, keepPhotos = false): string {
+  const out = html
+    .replace(/(?:<link rel="preconnect"[^>]*>)*<link rel="stylesheet" href="[^"]*">\s*<style id="di-tokens">[\s\S]*?<\/style>/, '<!-- DI:TOKENS -->')
+    .replace(/<style id="di-tokens">[\s\S]*?<\/style>/, '<!-- DI:TOKENS -->')
+    .replace(/<script data-di-safe>[\s\S]*?<\/script>/g, '')
+    .replace(/<style id="di-photo">[\s\S]*?<\/style>/g, '')
+    .split(IMAGE_LOADER).join('');
+  return keepPhotos ? out : out.replace(/\sdata-di-src="[^"]*"/g, '');
+}
+
+/** Swaps the design system under a finished page (a theme change): same design, new tokens. */
+export function retheme(html: string, concept: StudioConcept): string {
+  // Photos keep their URLs (a colour change shouldn't regenerate them); the loader and safety net go back on.
+  const page = injectTokens(forModel(html, true), concept);
+  const loader = /data-di-src=/.test(page) ? IMAGE_LOADER : '';
+  const css = loader ? PHOTO_CSS : '';
+  const withLoader = loader ? page.replace(/<\/head>/i, `${css}</head>`).replace(/<\/body>(?![\s\S]*<\/body>)/i, `${loader}</body>`) : page;
+  return finishAgentHtml(withLoader, concept);
 }
