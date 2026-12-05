@@ -7,6 +7,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import KeysDialog from './KeysDialog';
 import ThemePanel, { type FontChoice, type ThemeState } from './ThemePanel';
 import Preview, { type AuditResult, type PreviewHandle } from './Preview';
+import LivePreview, { livePieces } from './LivePreview';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
@@ -76,6 +77,28 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [draft, setDraft] = useState('');
   const [plan, setPlan] = useState<PlanInfo | null>(null);
   const [modelLine, setModelLine] = useState('');
+  const [reference, setReference] = useState<{ kind: 'url' | 'md' | 'image'; value: string; name?: string } | null>(null);
+  // A reference file: a DESIGN.md is read as text; an image is scaled to fit the vision model (JPEG, at most 1400 px).
+  const attachReference = async (f: File) => {
+    if (f.type.startsWith('image/')) {
+      const url = URL.createObjectURL(f);
+      try {
+        const img = new Image();
+        await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+        const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+        setReference({ kind: 'image', value: c.toDataURL('image/jpeg', 0.82), name: f.name });
+      } catch {
+        say('That image could not be read.');
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    } else if (f.size < 200_000) setReference({ kind: 'md', value: await f.text(), name: f.name });
+    else say('That file is too large for a reference (200 KB at most).');
+  };
   const [log, setLog] = useState<string[]>([]);
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
@@ -95,6 +118,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [panel, setPanel] = useState<'brief' | 'history'>('brief');
   const abort = useRef<AbortController | null>(null);
   const pv = useRef<PreviewHandle>(null);
+  // The agent loop: after a design renders, DI audits it and sends the model back once to fix what broke.
+  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number> }>({ pending: new Map(), done: new Map() });
+  const refineRef = useRef<(text: string, issues?: string[], note?: string) => void>(() => {});
   const codeRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
@@ -159,7 +185,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill } },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, reference: reference ?? undefined },
           {
             plan: (p) => {
               plans[i] = p;
@@ -193,7 +219,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               if (!firstDone) {
                 firstDone = true;
                 const pl = plans[i];
-                commitVersion({ ...base, concept: i, plan: pl }, { id: uid(), at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
+                const vid = uid();
+                fixes.current.pending.set(vid, d.fix ?? []);
+                if (d.reference) setLog((l) => [...l, d.reference!.via ? `Designed in the style of your ${d.reference!.via}: ${d.reference!.name}` : `Designed from a DESIGN.md reference: ${d.reference!.name}`].slice(-8));
+                if (d.referenceNote) say(d.referenceNote);
+                commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
                 setDraft('');
                 if (pl) setPlan(pl);
                 setStatus('done');
@@ -227,7 +257,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content });
   };
 
-  const refine = async (text: string, issues: string[] = []) => {
+  const refine = async (text: string, issues: string[] = [], note?: string) => {
     if (!project || !html) return;
     if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
     abort.current?.abort();
@@ -249,7 +279,10 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           setLog((l) => [...l, `${r.provider}: ${r.kind}, ${r.keep ? 'next model finishes it' : 'switching'}`].slice(-8));
         },
         done: (d) => {
-          commitVersion(proj, { id: uid(), at: Date.now(), html: d.html, note: text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
+          const vid = uid();
+          // A fix pass gets one check of its own, never a second automatic fix.
+          if (note) fixes.current.done.set(vid, 1);
+          commitVersion(proj, { id: vid, at: Date.now(), html: d.html, note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
         },
@@ -262,10 +295,12 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     );
   };
 
+  refineRef.current = refine;
+
   // ------------------------------------------------------------------ theme panel: instant restyles, no model call
   const themeOf = (v?: Version): ThemeState => ((v?.content as { style?: ThemeState } | undefined)?.style ?? {});
   const applyTheme = (patch: Partial<ThemeState> | null) => {
-    if (!project || !version?.content) return say('Theme changes work on designs DI composed: landing pages, decks, carousels, posts, stories, posters.');
+    if (!project || !version?.content) return say('Theme changes work on designs made in this version of DI. Generate it again to restyle it.');
     const proj = project;
     const v0 = version;
     const next: Record<string, unknown> = patch ? { ...themeOf(v0), ...patch } : {};
@@ -279,7 +314,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       themeCtrl.current = ctrl;
       setThemeBusy(true);
       try {
-        const r = await fetch('/api/restyle', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify({ brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, content: v0.content, style: next }) });
+        const r = await fetch('/api/restyle', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify({ brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, content: v0.content, html: (v0.content as { agent?: boolean } | undefined)?.agent ? v0.html : undefined, style: next }) });
         const d = await r.json();
         if (!r.ok) throw new Error(d.error ?? `Restyle failed (${r.status})`);
         setResolved({ fill: d.fill, accent2: d.accent2 });
@@ -316,6 +351,18 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       try {
         const a = await pv.current?.audit();
         if (a) setAudit(a);
+        // Agent designs: broken layout (text colliding or cut off, a crashing script, sideways scroll) or facts
+        // the brief never gave go straight back to the model, once, before the user has to ask.
+        const cur = live.current.version;
+        if (a && cur && (cur.content as { agent?: boolean } | undefined)?.agent && !live.current.streaming && !fixes.current.done.has(cur.id)) {
+          fixes.current.done.set(cur.id, 1);
+          const broken = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow)$/.test(x.rule)).map((x) => x.msg);
+          const todo = [...(fixes.current.pending.get(cur.id) ?? []), ...broken];
+          if (todo.length) {
+            setLog((l) => [...l, `DI checked the render and is fixing ${todo.length} issue${todo.length > 1 ? 's' : ''}`].slice(-8));
+            refineRef.current('', todo, `DI fixed: ${todo.map((t) => t.split(/[:.(]/)[0].toLowerCase()).join(', ')}`);
+          }
+        }
       } catch {
         /* preview gone */
       }
@@ -538,6 +585,35 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 Try an example
               </button>
 
+              <div className="fld ref-fld">
+                <span>Reference <i className="muted">(optional)</i></span>
+                {reference?.kind === 'image' || reference?.kind === 'md' && reference.name ? (
+                  <div className="ref-chip">
+                    {reference.kind === 'image' ? <img src={reference.value} alt="" /> : <b className="mono">MD</b>}
+                    <span>{reference.name}</span>
+                    <button type="button" aria-label="Remove the reference" onClick={() => setReference(null)}>×</button>
+                  </div>
+                ) : (
+                  <div className="ref-row">
+                    <textarea
+                      rows={2}
+                      value={reference?.value ?? ''}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setReference(v.trim() ? { kind: /^\s*(---|#|name:)|\n.*\n/.test(v) ? 'md' : 'url', value: v } : null);
+                      }}
+                      placeholder="A website URL, or paste a DESIGN.md"
+                      aria-label="Reference: a website URL or a DESIGN.md"
+                    />
+                    <label className="btn btn-sm btn-ghost">
+                      Upload
+                      <input type="file" accept=".md,.markdown,.txt,image/png,image/jpeg,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void attachReference(f); e.target.value = ''; }} />
+                    </label>
+                  </div>
+                )}
+                <small className="muted">DI designs in that style for your brand. Images and DESIGN.md files from getdesign.md or awesome-design-md work.</small>
+              </div>
+
               <fieldset className="kinds-pick">
                 <legend>Format</legend>
                 <div>
@@ -747,6 +823,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         <div className="canvas-area">
           {view === 'code' ? (
             <pre ref={codeRef} className="code mono">{status === 'streaming' ? code : html || '// The code of your design appears here.'}</pre>
+          ) : status === 'streaming' && plan && livePieces(code) ? (
+            <>
+              <LivePreview code={code} plan={plan} width={width} height={kindInfo.height ?? null} />
+              <div className="refining mono"><span className="spinner" aria-hidden="true" /> {html ? 'Applying the change live…' : `Designing ${plan.brandName} live${modelLine ? ` · ${modelLine}` : ''}`}</div>
+            </>
           ) : html ? (
             <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} />
           ) : streamingNoHtml && draft ? (
@@ -785,7 +866,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               <p>Pick a format, write a brief (or try an example) and press Design it. It works free, right now. Add your own AI key any time for priority and premium models.</p>
             </div>
           )}
-          {status === 'streaming' && html && <div className="refining mono"><span className="spinner" aria-hidden="true" /> Updating…</div>}
+          {status === 'streaming' && html && !(plan && livePieces(code)) && <div className="refining mono"><span className="spinner" aria-hidden="true" /> Updating…</div>}
         </div>
       </main>
 

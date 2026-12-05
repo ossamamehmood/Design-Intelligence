@@ -1,0 +1,417 @@
+{
+ "claude": {
+  "name": "Claude",
+  "category": "AI & LLM Platforms",
+  "blurb": "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout"
+ },
+ "cohere": {
+  "name": "Cohere",
+  "category": "AI & LLM Platforms",
+  "blurb": "Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic"
+ },
+ "elevenlabs": {
+  "name": "ElevenLabs",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI voice platform. Dark cinematic UI, audio-waveform aesthetics"
+ },
+ "jobright": {
+  "name": "Jobright",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines"
+ },
+ "minimax": {
+  "name": "Minimax",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI model provider. Bold dark interface with neon accents"
+ },
+ "mistral.ai": {
+  "name": "Mistral AI",
+  "category": "AI & LLM Platforms",
+  "blurb": "Open-weight LLM provider. French-engineered minimalism, purple-toned"
+ },
+ "ollama": {
+  "name": "Ollama",
+  "category": "AI & LLM Platforms",
+  "blurb": "Run LLMs locally. Terminal-first, monochrome simplicity"
+ },
+ "opencode.ai": {
+  "name": "OpenCode AI",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI coding platform. Developer-centric dark theme"
+ },
+ "replicate": {
+  "name": "Replicate",
+  "category": "AI & LLM Platforms",
+  "blurb": "Run ML models via API. Clean white canvas, code-forward"
+ },
+ "runwayml": {
+  "name": "Runway",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI creative-tools platform with an editorial film-festival aesthetic \u2014 cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs."
+ },
+ "together.ai": {
+  "name": "Together AI",
+  "category": "AI & LLM Platforms",
+  "blurb": "Open-source AI infrastructure. Technical, blueprint-style design"
+ },
+ "voltagent": {
+  "name": "VoltAgent",
+  "category": "AI & LLM Platforms",
+  "blurb": "AI agent framework. Void-black canvas, emerald accent, terminal-native"
+ },
+ "x.ai": {
+  "name": "xAI",
+  "category": "AI & LLM Platforms",
+  "blurb": "Elon Musk's AI lab. Stark monochrome, futuristic minimalism"
+ },
+ "cursor": {
+  "name": "Cursor",
+  "category": "Developer Tools & IDEs",
+  "blurb": "AI-first code editor. Sleek dark interface, gradient accents"
+ },
+ "expo": {
+  "name": "Expo",
+  "category": "Developer Tools & IDEs",
+  "blurb": "React Native platform. Dark theme, tight letter-spacing, code-centric"
+ },
+ "lovable": {
+  "name": "Lovable",
+  "category": "Developer Tools & IDEs",
+  "blurb": "AI full-stack builder. Playful gradients, friendly dev aesthetic"
+ },
+ "raycast": {
+  "name": "Raycast",
+  "category": "Developer Tools & IDEs",
+  "blurb": "Productivity launcher. Sleek dark chrome, vibrant gradient accents"
+ },
+ "superhuman": {
+  "name": "Superhuman",
+  "category": "Developer Tools & IDEs",
+  "blurb": "Fast email client. Premium dark UI, keyboard-first, purple glow"
+ },
+ "vercel": {
+  "name": "Vercel",
+  "category": "Developer Tools & IDEs",
+  "blurb": "Frontend deployment platform. Black and white precision, Geist font"
+ },
+ "warp": {
+  "name": "Warp",
+  "category": "Developer Tools & IDEs",
+  "blurb": "Modern terminal. Dark IDE-like interface, block-based command UI"
+ },
+ "clickhouse": {
+  "name": "ClickHouse",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Fast analytics database. Yellow-accented, technical documentation style"
+ },
+ "composio": {
+  "name": "Composio",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Tool integration platform. Modern dark with colorful integration icons"
+ },
+ "hashicorp": {
+  "name": "HashiCorp",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Infrastructure automation. Enterprise-clean, black and white"
+ },
+ "mongodb": {
+  "name": "MongoDB",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Document database. Green leaf branding, developer documentation focus"
+ },
+ "oracle": {
+  "name": "Oracle",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark"
+ },
+ "posthog": {
+  "name": "PostHog",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Product analytics. Playful hedgehog branding, developer-friendly dark UI"
+ },
+ "sanity": {
+  "name": "Sanity",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Headless content platform with a dark-first editorial marketing surface \u2014 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA."
+ },
+ "sentry": {
+  "name": "Sentry",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Error monitoring. Dark dashboard, data-dense, pink-purple accent"
+ },
+ "supabase": {
+  "name": "Supabase",
+  "category": "Backend, Database & DevOps",
+  "blurb": "Open-source Firebase alternative. Dark emerald theme, code-first"
+ },
+ "cal": {
+  "name": "Cal.com",
+  "category": "Productivity & SaaS",
+  "blurb": "Open-source scheduling. Clean neutral UI, developer-oriented simplicity"
+ },
+ "intercom": {
+  "name": "Intercom",
+  "category": "Productivity & SaaS",
+  "blurb": "Customer messaging. Friendly blue palette, conversational UI patterns"
+ },
+ "linear.app": {
+  "name": "Linear",
+  "category": "Productivity & SaaS",
+  "blurb": "Project management for engineers. Ultra-minimal, precise, purple accent"
+ },
+ "mintlify": {
+  "name": "Mintlify",
+  "category": "Productivity & SaaS",
+  "blurb": "Documentation platform. Clean, green-accented, reading-optimized"
+ },
+ "notion": {
+  "name": "Notion",
+  "category": "Productivity & SaaS",
+  "blurb": "All-in-one workspace. Warm minimalism, serif headings, soft surfaces"
+ },
+ "resend": {
+  "name": "Resend",
+  "category": "Productivity & SaaS",
+  "blurb": "Email API for developers. Minimal dark theme, monospace accents"
+ },
+ "sap": {
+  "name": "SAP",
+  "category": "Productivity & SaaS",
+  "blurb": "Enterprise business software. White canvas, flat blue bands, application-frame chrome"
+ },
+ "zapier": {
+  "name": "Zapier",
+  "category": "Productivity & SaaS",
+  "blurb": "Automation platform. Warm orange, friendly illustration-driven"
+ },
+ "airtable": {
+  "name": "Airtable",
+  "category": "Design & Creative Tools",
+  "blurb": "Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic"
+ },
+ "clay": {
+  "name": "Clay",
+  "category": "Design & Creative Tools",
+  "blurb": "Creative agency. Organic shapes, soft gradients, art-directed layout"
+ },
+ "figma": {
+  "name": "Figma",
+  "category": "Design & Creative Tools",
+  "blurb": "Collaborative design tool. Vibrant multi-color, playful yet professional"
+ },
+ "framer": {
+  "name": "Framer",
+  "category": "Design & Creative Tools",
+  "blurb": "Website builder. Bold black and blue, motion-first, design-forward"
+ },
+ "miro": {
+  "name": "Miro",
+  "category": "Design & Creative Tools",
+  "blurb": "Visual collaboration. Bright yellow accent, infinite canvas aesthetic"
+ },
+ "webflow": {
+  "name": "Webflow",
+  "category": "Design & Creative Tools",
+  "blurb": "Visual web builder. Blue-accented, polished marketing site aesthetic"
+ },
+ "binance": {
+  "name": "Binance",
+  "category": "Fintech & Crypto",
+  "blurb": "Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency"
+ },
+ "coinbase": {
+  "name": "Coinbase",
+  "category": "Fintech & Crypto",
+  "blurb": "Crypto exchange. Clean blue identity, trust-focused, institutional feel"
+ },
+ "kraken": {
+  "name": "Kraken",
+  "category": "Fintech & Crypto",
+  "blurb": "Crypto trading platform. Purple-accented dark UI, data-dense dashboards"
+ },
+ "mastercard": {
+  "name": "Mastercard",
+  "category": "Fintech & Crypto",
+  "blurb": "Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth"
+ },
+ "mercury": {
+  "name": "Mercury",
+  "category": "Fintech & Crypto",
+  "blurb": "Startup banking platform. Ink-violet night world, indigo action pill, light custom sans"
+ },
+ "nerdwallet": {
+  "name": "NerdWallet",
+  "category": "Fintech & Crypto",
+  "blurb": "Personal finance comparison platform. Deep spruce green, mint washes, near-square corners"
+ },
+ "revolut": {
+  "name": "Revolut",
+  "category": "Fintech & Crypto",
+  "blurb": "Digital banking. Sleek dark interface, gradient cards, fintech precision"
+ },
+ "stripe": {
+  "name": "Stripe",
+  "category": "Fintech & Crypto",
+  "blurb": "Payment infrastructure. Signature purple gradients, weight-300 elegance"
+ },
+ "wise": {
+  "name": "Wise",
+  "category": "Fintech & Crypto",
+  "blurb": "International money transfer. Bright green accent, friendly and clear"
+ },
+ "airbnb": {
+  "name": "Airbnb",
+  "category": "E-commerce & Retail",
+  "blurb": "Travel marketplace. Warm coral accent, photography-driven, rounded UI"
+ },
+ "meta": {
+  "name": "Meta",
+  "category": "E-commerce & Retail",
+  "blurb": "Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs"
+ },
+ "mydealz": {
+  "name": "mydealz",
+  "category": "E-commerce & Retail",
+  "blurb": "German deals community. Dense white-card feed, hot and cold voting pill, brand green"
+ },
+ "nike": {
+  "name": "Nike",
+  "category": "E-commerce & Retail",
+  "blurb": "Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography"
+ },
+ "shopify": {
+  "name": "Shopify",
+  "category": "E-commerce & Retail",
+  "blurb": "E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type"
+ },
+ "starbucks": {
+  "name": "Starbucks",
+  "category": "E-commerce & Retail",
+  "blurb": "Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography"
+ },
+ "1win": {
+  "name": "1win",
+  "category": "Media & Consumer Tech",
+  "blurb": "Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails"
+ },
+ "aljazeera": {
+  "name": "Al Jazeera",
+  "category": "Media & Consumer Tech",
+  "blurb": "Global news network. Flat white paper, dense Roboto headlines, orange signature and live red"
+ },
+ "apple": {
+  "name": "Apple",
+  "category": "Media & Consumer Tech",
+  "blurb": "Consumer electronics. Premium white space, SF Pro, cinematic imagery"
+ },
+ "dji": {
+  "name": "DJI",
+  "category": "Media & Consumer Tech",
+  "blurb": "Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans"
+ },
+ "hp": {
+  "name": "HP",
+  "category": "Media & Consumer Tech",
+  "blurb": "PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations"
+ },
+ "ibm": {
+  "name": "IBM",
+  "category": "Media & Consumer Tech",
+  "blurb": "Enterprise technology. Carbon design system, structured blue palette"
+ },
+ "nvidia": {
+  "name": "NVIDIA",
+  "category": "Media & Consumer Tech",
+  "blurb": "GPU computing. Green-black energy, technical power aesthetic"
+ },
+ "oura": {
+  "name": "Oura",
+  "category": "Media & Consumer Tech",
+  "blurb": "Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents"
+ },
+ "pinterest": {
+  "name": "Pinterest",
+  "category": "Media & Consumer Tech",
+  "blurb": "Visual discovery platform. Red accent, masonry grid, image-first"
+ },
+ "playstation": {
+  "name": "PlayStation",
+  "category": "Media & Consumer Tech",
+  "blurb": "Gaming console retail. Three-surface channel layout, cyan hover-scale interaction"
+ },
+ "spacex": {
+  "name": "SpaceX",
+  "category": "Media & Consumer Tech",
+  "blurb": "Space technology. Stark black and white, full-bleed imagery, futuristic"
+ },
+ "spotify": {
+  "name": "Spotify",
+  "category": "Media & Consumer Tech",
+  "blurb": "Music streaming. Vibrant green on dark, bold type, album-art-driven"
+ },
+ "theverge": {
+  "name": "The Verge",
+  "category": "Media & Consumer Tech",
+  "blurb": "Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type"
+ },
+ "uber": {
+  "name": "Uber",
+  "category": "Media & Consumer Tech",
+  "blurb": "Mobility platform. Bold black and white, tight type, urban energy"
+ },
+ "vodafone": {
+  "name": "Vodafone",
+  "category": "Media & Consumer Tech",
+  "blurb": "Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands"
+ },
+ "wired": {
+  "name": "WIRED",
+  "category": "Media & Consumer Tech",
+  "blurb": "Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links"
+ },
+ "bmw": {
+  "name": "BMW",
+  "category": "Automotive",
+  "blurb": "Luxury automotive. Dark premium surfaces, precise German engineering aesthetic"
+ },
+ "bmw-m": {
+  "name": "BMW M",
+  "category": "Automotive",
+  "blurb": "Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout"
+ },
+ "bugatti": {
+  "name": "Bugatti",
+  "category": "Automotive",
+  "blurb": "Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type"
+ },
+ "ferrari": {
+  "name": "Ferrari",
+  "category": "Automotive",
+  "blurb": "Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness"
+ },
+ "lamborghini": {
+  "name": "Lamborghini",
+  "category": "Automotive",
+  "blurb": "Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk"
+ },
+ "renault": {
+  "name": "Renault",
+  "category": "Automotive",
+  "blurb": "French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons"
+ },
+ "tesla": {
+  "name": "Tesla",
+  "category": "Automotive",
+  "blurb": "Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans"
+ },
+ "dell-1996": {
+  "name": "Dell (1996)",
+  "category": "Retro Web \u00b7 DESIGN.md Nostalgia",
+  "blurb": "Catalog-era enterprise web. Literal black page frame, flat color-block \"ribbon cards\", chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos)."
+ },
+ "nintendo-2001": {
+  "name": "Nintendo.com (2001)",
+  "category": "Retro Web \u00b7 DESIGN.md Nostalgia",
+  "blurb": "Y2K \"console chrome\" web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble."
+ }
+}

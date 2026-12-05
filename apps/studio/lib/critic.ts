@@ -82,3 +82,29 @@ export async function critique(image: string, opts: { signal?: AbortSignal; brie
   }
   return null;
 }
+
+const DESCRIBE = `You are a senior designer. Describe the design in this image as a DESIGN.md another designer could rebuild its look from, for a different brand. Cover: palette (each colour as hex with its role), typography (font families or the closest Google Fonts, display and body sizes, weights, letter spacing, case), layout and grid, spacing density, corner radius, borders and shadows, signature components and how they look, imagery and illustration style, and the mood in three words. Plain text, under 350 words. Do not transcribe its text.`;
+
+/** A free vision model reads a reference image (a screenshot, a moodboard) into a DESIGN.md-style description. */
+export async function describeDesign(image: string, signal?: AbortSignal): Promise<{ text: string; model: string } | null> {
+  if (!/^data:image\/(png|jpe?g|webp);base64,/.test(image)) return null;
+  for (const j of JUDGES) {
+    const p = providerById(j.provider);
+    if (!p) continue;
+    try {
+      const res = await fetch(`${p.baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        signal: signal ?? AbortSignal.timeout(45_000),
+        body: JSON.stringify({ model: j.model, max_tokens: 900, temperature: 0.2, ...j.extra, messages: [{ role: 'user', content: [{ type: 'text', text: DESCRIBE }, { type: 'image_url', image_url: { url: image } }] }] }),
+      });
+      if (!res.ok) continue;
+      const body = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
+      const text = (body.choices?.[0]?.message?.content ?? '').trim();
+      if (text.length > 120) return { text: text.slice(0, 5000), model: `${j.provider}:${j.model}` };
+    } catch {
+      /* next model */
+    }
+  }
+  return null;
+}

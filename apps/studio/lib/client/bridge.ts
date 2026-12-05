@@ -17,11 +17,22 @@ function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(
 function mix(top,bot){var a=top.a;return{r:top.r*a+bot.r*(1-a),g:top.g*a+bot.g*(1-a),b:top.b*a+bot.b*(1-a),a:1}}
 function bgOf(el){var stack=[];var hasImage=false;for(var n=el;n&&n.nodeType===1;n=n.parentElement){var cs=getComputedStyle(n);if(cs.backgroundImage&&cs.backgroundImage!=='none'){hasImage=true}var c=cssColor(cs.backgroundColor);if(c&&c.a>0){stack.push(c);if(c.a>=1){break}}}var base={r:255,g:255,b:255,a:1};for(var i=stack.length-1;i>=0;i--){base=mix(stack[i],base)}return{c:base,img:hasImage&&stack.length===0}}
 function visible(el){var r=el.getBoundingClientRect();var cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&Number(cs.opacity)>0.05}
+function lines(el){var out=[];[].forEach.call(el.childNodes,function(n){if(n.nodeType!==3||n.textContent.trim().length<2)return;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(b){if(b.width>3&&b.height>3){var k=b.height*0.22;out.push({left:b.left,right:b.right,top:b.top+k,bottom:b.bottom-k,width:b.width,height:b.height-2*k})}})});return out}
+function quote(el){var t=(el.textContent||'').trim().replace(/\\s+/g,' ');return '"'+(t.length>40?t.slice(0,38)+'…':t)+'"'}
+function layout(add){
+ var els=[].slice.call(document.body.querySelectorAll('*')).filter(function(el){if(/^(SCRIPT|STYLE|SVG|svg|NOSCRIPT)$/.test(el.tagName)||el.closest('svg,[aria-hidden="true"],[data-di-ui]'))return false;return visible(el)});
+ var items=[];els.forEach(function(el){var ls=lines(el);if(ls.length)items.push({el:el,ls:ls})});
+ var W=document.documentElement.clientWidth;var de=getComputedStyle(document.documentElement),bs=getComputedStyle(document.body);var fixed=de.overflowY==='hidden'||bs.overflowY==='hidden'||de.overflow==='hidden'||bs.overflow==='hidden';var H=fixed?Math.min(innerHeight,document.body.getBoundingClientRect().bottom||innerHeight):Infinity;
+ var cut=[];items.forEach(function(it){if(it.ls.some(function(b){return b.right>W+2||b.left<-2||b.bottom>H+2}))cut.push(it.el)});
+ if(cut.length)add('serious','clipped','Text runs off the canvas and gets cut: '+cut.slice(0,3).map(quote).join(', ')+'. Make it fit: smaller size, fewer words, wrap, or a wider column.');
+ var hits=[];for(var i=0;i<items.length&&hits.length<4;i++){for(var j=i+1;j<items.length;j++){var a=items[i],b=items[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;var bad=a.ls.some(function(x){return b.ls.some(function(y){var w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);return w>4&&h>4&&w*h>0.2*Math.min(x.width*x.height,y.width*y.height)})});if(bad){hits.push(quote(a.el)+' and '+quote(b.el));break}}}
+ if(hits.length)add('serious','overlap','Text collides with other text: '+hits.slice(0,3).join('; ')+'. Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden).');
+}
 function audit(){
  var issues=[];var add=function(sev,rule,msg){issues.push({sev:sev,rule:rule,msg:msg})};
  var texts=[].slice.call(document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,li,span,label,td,th,small,strong,em,figcaption,blockquote,dt,dd'));
  var low=0,checked=0,worst=21,worstText='';
- texts.forEach(function(el){if(!visible(el))return;var own=[].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own)return;var cs=getComputedStyle(el);var fg=cssColor(cs.color);if(!fg)return;var bg=bgOf(el);if(bg.img)return;checked++;var r=ratio(mix(fg,bg.c),bg.c);var size=parseFloat(cs.fontSize);var large=size>=24||(size>=18.66&&Number(cs.fontWeight)>=700);var need=large?3:4.5;if(r<need){low++;if(r<worst){worst=r;worstText=el.textContent.trim().slice(0,40)}}});
+ texts.forEach(function(el){if(!visible(el))return;var own=[].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own)return;var cs=getComputedStyle(el);var fg=cssColor(cs.color);if(!fg||fg.a<0.15||parseFloat(cs.webkitTextStrokeWidth||'0')>0||/text/.test(cs.webkitBackgroundClip||cs.backgroundClip||''))return;var bg=bgOf(el);if(bg.img)return;checked++;var r=ratio(mix(fg,bg.c),bg.c);var size=parseFloat(cs.fontSize);var large=size>=24||(size>=18.66&&Number(cs.fontWeight)>=700);var need=large?3:4.5;if(r<need){low++;if(r<worst){worst=r;worstText=el.textContent.trim().slice(0,40)}}});
  if(low)add(low>3?'serious':'moderate','contrast',low+' text element'+(low>1?'s':'')+' below WCAG AA contrast (worst '+worst.toFixed(2)+':1 on "'+worstText+'"). Raise contrast using the token text colours.');
  var body=document.body.innerText||'';
  if(/lorem ipsum|dolor sit amet|\\[your [a-z ]+\\]|placeholder text/i.test(body))add('serious','placeholder','Placeholder copy found (lorem ipsum or [your ...]). Write specific copy.');
@@ -40,6 +51,8 @@ function audit(){
  var w=document.documentElement.clientWidth;if(document.documentElement.scrollWidth>w+2)add('serious','overflow','Horizontal overflow at '+w+'px wide. Fix elements wider than the viewport.');
  var sections=[].slice.call(document.querySelectorAll('[data-di-section],section'));if(sections.length>=6){var sigs=sections.map(function(s){var c=s.firstElementChild;var g=c?getComputedStyle(c):null;return g?(g.display+g.gridTemplateColumns.split(' ').length+getComputedStyle(s).textAlign):''});var uniq=sigs.filter(function(v,i,a){return a.indexOf(v)===i}).length;if(uniq<=2)add('moderate','monotonous-rhythm','Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).')}
  var anims=document.getAnimations?document.getAnimations().filter(function(a){var t=a.effect&&a.effect.getTiming&&a.effect.getTiming();return t&&t.iterations===Infinity}).length:0;if(anims>0&&!document.querySelector('[aria-label*=ause i],[aria-label*=Pause],[data-di-pause]'))add('minor','pause-control','Looping animation without a pause control (WCAG 2.2.2).');
+ var errs=window.__diErrors||[];if(errs.length)add('serious','js-error','The page script throws "'+String(errs[0]).slice(0,140)+'". Fix it so every interaction works (check each element exists before using it).');
+ layout(add);
  var w2={serious:14,moderate:7,minor:3};var score=Math.max(0,100-issues.reduce(function(s,i){return s+w2[i.sev]},0));
  post({type:'audit',score:score,issues:issues,checked:checked,height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth});
 }

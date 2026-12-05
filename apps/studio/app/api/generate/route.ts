@@ -13,7 +13,10 @@ import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
 import { allowFree, coolHouse, expectedChars, houseCandidates, markUsed, waitFor, type Task } from '@/lib/freePool';
 import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
-import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt } from '@/lib/prompt';
+import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts } from '@/lib/prompt';
+import { themeCss } from '@/lib/compose/theme';
+import { pickReference } from '@/lib/refs';
+import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
@@ -40,7 +43,8 @@ interface Body {
   useFree?: boolean; // DI's built-in free model pool (default on)
   prefer?: string; // "provider:model" a visitor picked from the free models: tried first, the rest back it up
   only?: string; // "provider:model": test harness only (DI_TEST_PIN=1), no fallback
-  engine?: 'compose' | 'freeform'; // compose (default where available): models write content, DI's library designs it
+  engine?: 'agent' | 'compose' | 'freeform';
+  reference?: UserReference; // the user's own reference: a website URL, a DESIGN.md or an image // agent (default): the model designs the page itself; compose: DI's section library renders model-written content
   content?: Content; // the current design's content, for refining a composed design
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
   style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
@@ -50,6 +54,7 @@ const MAX_ATTEMPTS = 10;
 const BUDGET_MS = 285_000; // inside Vercel's 300 s limit, with room to send the result
 const STALL_MS = Number(process.env.DI_STALL_MS ?? 45_000); // a model silent this long mid-reply is abandoned
 const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
+const PUBLISHED = new Set(['social', 'story', 'poster', 'carousel']);
 const MIN_QUALITY = 35; // below this a design counts as a failed attempt while time allows another
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -85,8 +90,15 @@ export async function POST(req: Request) {
   const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
   const refining = body.mode === 'refine' && !!(body.html || body.content);
   // Composed jobs: the model writes a small content JSON and DI's section library designs it (fast, reliable).
-  const composing = canCompose(kind.id) && body.engine !== 'freeform' && (!refining || !!body.content);
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text });
+  // The agent designs every page itself. DI's composer only renders older composed designs (a refine of one) or when
+  // asked for by name. An agent design carries { agent: true, style } as its content, so its theme survives refines.
+  const agentContent = !!(body.content as { agent?: unknown } | undefined)?.agent;
+  const composing = canCompose(kind.id) && (refining ? !!body.content && !agentContent : body.engine === 'compose');
+  // The agent designs from a DESIGN.md reference: the one the brief names, or one DI matches to this direction.
+  // The user's own reference (a site, a DESIGN.md, an image) wins over DI's library.
+  const mine = !composing && !refining && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
+  const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text }, mine ? { block: userReferenceBlock(mine) } : ref);
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -95,8 +107,8 @@ export async function POST(req: Request) {
           ? `${contentUserPrompt(body.brief)}\n\nCURRENT CONTENT (JSON):\n${JSON.stringify(body.content).slice(0, 30_000)}\n\nCHANGE REQUESTED: ${body.instruction || 'Make the copy sharper, more specific and more persuasive.'}${body.issues?.length ? `\nAlso address: ${body.issues.slice(0, 6).join(' ')}` : ''}\n\nReply with the complete updated JSON in the same shape. Keep everything the request does not touch. If the request is about colour, light/dark, a gradient or corner shape, also include "style": {"mode": "light" or "dark", "accent": "#RRGGBB", "fill": "solid" or "gradient", "accent2": "#RRGGBB" (gradient end), "radius": "sharp", "soft" or "round"} with only the keys that change.`
           : contentUserPrompt(body.brief)
         : refining && body.html
-          ? refinePrompt(body.html, body.instruction ?? '', body.issues)
-          : userPrompt(body.brief, { brandColor: body.brandColor }),
+          ? refinePrompt(forModel(body.html), body.instruction ?? '', body.issues)
+          : userPrompt(body.brief, { brandColor: body.brandColor, notes: PUBLISHED.has(kind.id) ? 'This piece gets published as it is: state only facts the brief gives. No date, time, year, price, discount, address or phone number unless the brief says it.' : '' }),
     },
   ];
 
@@ -272,7 +284,13 @@ export async function POST(req: Request) {
           if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`)))
             throw new ProviderError('model', `Low quality output (${q.score}/100): ${q.issues.slice(0, 2).join(' ')}`);
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
-          send('done', { html: injectTokens(html, concept), provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues: q.issues.slice(0, 6), seconds: Math.round((Date.now() - started) / 1000), calls, ttft: firstToken, ms: Date.now() - t0 });
+          // DI's tokens (with the theme the user picked) go under the design, then the safety net and photos.
+          const style = refining ? readStyle((body.content as { style?: unknown } | undefined)?.style) : readStyle(body.style);
+          const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
+          const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
+          const invented = PUBLISHED.has(kind.id) ? inventedFacts(html, facts) : [];
+          const issues = [...(invented.length ? [`States facts the brief never gave (${invented.join(', ')}). Remove them or replace them with true details from the brief.`] : []), ...q.issues].slice(0, 6);
+          send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls, ttft: firstToken, ms: Date.now() - t0 });
           controller.close();
           return;
         } catch (e) {
@@ -287,6 +305,13 @@ export async function POST(req: Request) {
           carry = relay ? text : '';
           send('rotate', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: house ? 0 : cooldownMs, partial: text.length > 0, keep: relay, free: house });
         }
+      }
+      // Every model failed: rather than leave the user with nothing, DI's composer lays out the brief (marked as such).
+      if (!refining && body.engine !== 'freeform' && canCompose(kind.id) && !req.signal.aborted) {
+        const out = compose(kind.id, plan, concept, body.brief, null, undefined, readStyle(body.style));
+        send('done', { html: out.html, content: out.content, provider: 'DI', model: 'composer (free models busy)', keyId: 'house', chars: out.html.length, free: true, quality: scoreDesign(out.html, kind.id).score, issues: [], seconds: Math.round((Date.now() - started) / 1000), composed: true });
+        controller.close();
+        return;
       }
       send('error', { message: tried.size ? `Tried ${tried.size} model${tried.size > 1 ? 's' : ''} and none finished. The free models may be busy: try again in a minute, or add your own key for priority.` : 'No model is available right now. Try again in a minute.' });
       controller.close();
