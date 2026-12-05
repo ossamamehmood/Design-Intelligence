@@ -16,6 +16,7 @@ import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
+import { designRank, judgeWords } from '@/lib/agentJudge';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
@@ -56,6 +57,8 @@ const STALL_MS = Number(process.env.DI_STALL_MS ?? 45_000); // a model silent th
 const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
 const PUBLISHED = new Set(['social', 'story', 'poster', 'carousel']);
 const MIN_QUALITY = 35; // below this a design counts as a failed attempt while time allows another
+const GOOD_QUALITY = 88; // a raced design this good ends the race at once
+const RACE_GRACE_MS = 20_000; // after the first finished design, how long a slower one may still beat it
 
 const sleep = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((r) => {
@@ -127,6 +130,15 @@ export async function POST(req: Request) {
   }
   // The visitor's own keys go first; DI's free pool backs them up (or carries the whole design when they have none).
   if (useFree) candidates = [...candidates, ...(await houseCandidates(bonus, task, body.offset ?? 0, body.only ?? body.prefer))];
+  // Agent jobs: DI's free pool leads with the models that design whole pages best (from DI's own runs); small
+  // models go last. Explore rotates the leaders so three directions don't all queue on one model.
+  if (!composing) {
+    const own = candidates.filter((c) => !c.keyId.startsWith('house:'));
+    const house = candidates.filter((c) => c.keyId.startsWith('house:')).map((c, i) => ({ c, i })).sort((a, b) => designRank(a.c.model) - designRank(b.c.model) || a.i - b.i).map((x) => x.c);
+    const k = Math.min(4, house.length);
+    const n = body.offset && k ? body.offset % k : 0;
+    candidates = [...own, ...house.slice(n, k), ...house.slice(0, n), ...house.slice(k)];
+  }
   const pin = (sig: string | undefined) => (c: Candidate) => `${c.provider.id}:${c.model}` === sig;
   if (body.only && process.env.DI_TEST_PIN === '1') candidates = candidates.filter(pin(body.only));
   else if (body.prefer) candidates = [...candidates.filter(pin(body.prefer)), ...candidates.filter((c) => !pin(body.prefer)(c))];
@@ -211,40 +223,47 @@ export async function POST(req: Request) {
       let attempts = 0;
       let carry = ''; // a good part-design from a model that failed mid-way: the next model finishes it
       const left = () => BUDGET_MS - (Date.now() - started);
-      // Candidates are re-checked each round: pacing waits and cooldowns change while earlier ones run.
-      while (attempts < MAX_ATTEMPTS && !req.signal.aborted) {
-        const now = Date.now();
-        const open = candidates.filter((c) => !tried.has(`${c.keyId}:${c.model}`) && !(c.provider.maxPrompt && promptChars > c.provider.maxPrompt));
-        if (!open.length || left() < 25_000) break;
-        // Take the best one that is ready now or within a few seconds; otherwise the one that frees up first.
-        const ready = open.find((c) => waitFor(c, now) <= 8_000) ?? [...open].sort((a, b) => waitFor(a, now) - waitFor(b, now))[0];
-        const c = ready;
-        const sig = `${c.keyId}:${c.model}`;
-        tried.add(sig);
-        attempts++;
+      // One design asked for (Best): two models from different providers race, the first to write streams live,
+      // and DI keeps the better design. Explore (three directions) and refines run one model at a time.
+      const lanes = body.best && !refining ? 2 : 1;
+      type Lane = { c: Candidate; sig: string; text: string; ctrl: AbortController };
+      const running = new Map<string, Lane>();
+      let leader: string | null = null;
+      let kept = false; // the client kept a failed lane's part-design (a relay): the next lane continues it
+      const results: Array<{ lane: Lane; html: string; q: ReturnType<typeof scoreDesign>; calls: number; ttft: number; ms: number }> = [];
+      let firstResultAt = 0;
+      const enough = () => results.some((r) => r.q.score >= GOOD_QUALITY) || (results.length > 0 && (running.size === 0 || Date.now() - firstResultAt > RACE_GRACE_MS));
+      // The visible stream follows one lane; when it fails, the next running lane takes over from what it has.
+      const lead = (sig: string | null) => {
+        leader = sig;
+        const l = sig ? running.get(sig) : null;
+        if (l?.text) send('delta', { t: l.text });
+      };
+
+      const attempt = async (lane: Lane) => {
+        const { c, sig } = lane;
         const house = c.keyId.startsWith('house:');
-        const wait = waitFor(c);
-        if (wait > left() - 30_000) continue;
-        if (wait > 0) await sleep(wait, req.signal);
-        send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: attempts, free: house, relay: carry.length > 0 });
-        let text = carry;
         const t0 = Date.now();
         let calls = 0;
         let firstToken = 0;
         const info: StreamInfo = {};
         try {
+          const wait = waitFor(c);
+          if (wait > left() - 30_000) throw new ProviderError('rate', 'Busy for longer than this design can wait.');
+          if (wait > 0) await sleep(wait, AbortSignal.any([req.signal, lane.ctrl.signal]));
           const cap = c.provider.maxOut ?? 16000;
           let maxTokens = kind.id === 'deck' || kind.id === 'landing' || kind.id === 'brand' || mode === 'refine' ? 20000 : 14000;
           const run = async (msgs: ChatMessage[]) => {
-            if (waitFor(c) > 0) await sleep(waitFor(c), req.signal);
+            if (waitFor(c) > 0) await sleep(waitFor(c), AbortSignal.any([req.signal, lane.ctrl.signal]));
             markUsed(c);
             calls++;
             // Hard deadline for every call: the request must answer inside the platform's time limit.
-            const signal = AbortSignal.any([req.signal, AbortSignal.timeout(Math.max(1000, left() - 5_000))]);
+            const signal = AbortSignal.any([req.signal, lane.ctrl.signal, AbortSignal.timeout(Math.max(1000, left() - 5_000))]);
             for await (const delta of streamChat(c, system, msgs, { signal, maxTokens, info, firstTokenMs: Math.min(FIRST_TOKEN_MS, left() - 10_000), stallMs: STALL_MS })) {
               if (!firstToken) firstToken = Date.now() - t0;
-              text += delta;
-              send('delta', { t: delta });
+              lane.text += delta;
+              if (leader === null) lead(sig);
+              else if (leader === sig) send('delta', { t: delta });
             }
           };
           const cont = (sofar: string) => [
@@ -253,16 +272,16 @@ export async function POST(req: Request) {
               content: `${messages[0].content.slice(0, 1500)}\n\nYou were writing the complete HTML document for this and your output was cut off. These are the last characters written so far:\n\n${sofar.slice(-3500)}\n\nContinue EXACTLY from the next character. Output only the remaining HTML, with no repetition, no markdown fences and no commentary, until </html>.`,
             },
           ];
-          if (carry) {
-            const before = text.length;
-            await run(cont(carry));
-            text = stitch(text.slice(0, before), text.slice(before));
+          if (lane.text) {
+            const before = lane.text.length;
+            await run(cont(lane.text));
+            lane.text = stitch(lane.text.slice(0, before), lane.text.slice(before));
           } else {
             try {
               await run(messages);
             } catch (e) {
               // Output limit too high for this model: retry once with a smaller budget (continuations finish the rest).
-              if (!(e instanceof ProviderError && e.kind === 'context') || text) throw e;
+              if (!(e instanceof ProviderError && e.kind === 'context') || lane.text) throw e;
               maxTokens = 4000;
               await run(messages);
             }
@@ -271,40 +290,104 @@ export async function POST(req: Request) {
           // times as its cap needs and the time budget allows.
           const perCall = Math.min(maxTokens, cap) * 3.2;
           const maxCont = Math.min(12, Math.ceil((task.expectChars * 1.4) / perCall) + 1);
-          for (let k = 0; k < maxCont && text.length > 300 && !/<\/html>\s*(```)?\s*$/i.test(text.trim()) && left() > 20_000; k++) {
-            const before = text.length;
-            await run(cont(text));
-            text = stitch(text.slice(0, before), text.slice(before));
-            if (text.length - before < 50) break;
+          for (let k = 0; k < maxCont && lane.text.length > 300 && !/<\/html>\s*(```)?\s*$/i.test(lane.text.trim()) && left() > 20_000; k++) {
+            const before = lane.text.length;
+            await run(cont(lane.text));
+            lane.text = stitch(lane.text.slice(0, before), lane.text.slice(before));
+            if (lane.text.length - before < 50) break;
           }
-          const html = extractHtml(text);
+          const html = extractHtml(lane.text);
           if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
           const q = scoreDesign(html, kind.id, task.expectChars);
+          const words = judgeWords(html, body.brief, plan.brandName);
+          q.score = Math.max(0, q.score - words.penalty);
+          q.issues = [...words.issues, ...q.issues];
           // A broken design is a failed attempt while there's time to get a better one from the next model.
           if (q.score < MIN_QUALITY && attempts < MAX_ATTEMPTS && left() > 90_000 && candidates.some((x) => !tried.has(`${x.keyId}:${x.model}`)))
             throw new ProviderError('model', `Low quality output (${q.score}/100): ${q.issues.slice(0, 2).join(' ')}`);
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
-          // DI's tokens (with the theme the user picked) go under the design, then the safety net and photos.
-          const style = refining ? readStyle((body.content as { style?: unknown } | undefined)?.style) : readStyle(body.style);
-          const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
-          const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
-          const invented = PUBLISHED.has(kind.id) ? inventedFacts(html, facts) : [];
-          const issues = [...(invented.length ? [`States facts the brief never gave (${invented.join(', ')}). Remove them or replace them with true details from the brief.`] : []), ...q.issues].slice(0, 6);
-          send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls, ttft: firstToken, ms: Date.now() - t0 });
-          controller.close();
-          return;
+          results.push({ lane, html, q, calls, ttft: firstToken, ms: Date.now() - t0 });
+          if (!firstResultAt) firstResultAt = Date.now();
         } catch (e) {
-          if ((e as Error).name === 'AbortError' && req.signal.aborted) break;
+          if ((e as Error).name === 'AbortError' && (req.signal.aborted || lane.ctrl.signal.aborted)) return;
           const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
           modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
           if (house) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
-          const partial = extractHtml(text);
-          const relay = !/^Low quality/.test(err.message) && text.length > 4000 && /<(!doctype|html)/i.test(text) && !/<\/html>/i.test(partial);
-          carry = relay ? text : '';
-          send('rotate', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: house ? 0 : cooldownMs, partial: text.length > 0, keep: relay, free: house });
+          const partial = extractHtml(lane.text);
+          const relay = !/^Low quality/.test(err.message) && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
+          if (relay && lane.text.length > carry.length) carry = lane.text;
+          const wasLeader = leader === sig;
+          kept = wasLeader && relay && running.size <= 1;
+          send('rotate', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, model: c.model, kind: err.kind, message: err.message.slice(0, 200), cooldownMs: house ? 0 : cooldownMs, partial: lane.text.length > 0, keep: kept, free: house });
+          running.delete(sig);
+          if (wasLeader && !kept) lead([...running.values()].find((l) => l.text)?.sig ?? null);
+          else if (wasLeader) leader = null;
+          return;
         }
+        running.delete(sig);
+        if (leader === sig) lead([...running.values()].find((l) => l.text)?.sig ?? null);
+      };
+
+      // Picks the next model: ready now (or soon), and on a provider no running lane is using.
+      const next = (): Lane | null => {
+        while (attempts < MAX_ATTEMPTS && !req.signal.aborted && left() >= 25_000) {
+          const now = Date.now();
+          const busy = new Set([...running.values()].map((l) => l.c.provider.id));
+          const open = candidates.filter((c) => !tried.has(`${c.keyId}:${c.model}`) && !(c.provider.maxPrompt && promptChars > c.provider.maxPrompt));
+          if (!open.length) return null;
+          const pool = open.filter((c) => !busy.has(c.provider.id));
+          const from = pool.length ? pool : open;
+          const c = from.find((x) => waitFor(x, now) <= 8_000) ?? [...from].sort((a, b) => waitFor(a, now) - waitFor(b, now))[0];
+          const sig = `${c.keyId}:${c.model}`;
+          tried.add(sig);
+          attempts++;
+          if (waitFor(c, now) > left() - 30_000) continue;
+          const house = c.keyId.startsWith('house:');
+          const lane: Lane = { c, sig, text: running.size === 0 && carry ? carry : '', ctrl: new AbortController() };
+          if (lane.text) carry = '';
+          send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: attempts, free: house, relay: lane.text.length > 0 });
+          return lane;
+        }
+        return null;
+      };
+
+      const inflight = new Set<Promise<void>>();
+      while (!req.signal.aborted && !enough()) {
+        while (running.size < lanes && results.length === 0) {
+          const lane = next();
+          if (!lane) break;
+          running.set(lane.sig, lane);
+          if (lane.text && leader === null) {
+            // A relay: the client still shows the part-design when it kept it, so only new text follows.
+            if (kept) leader = lane.sig;
+            else lead(lane.sig);
+            kept = false;
+          }
+          const p: Promise<void> = attempt(lane).finally(() => inflight.delete(p));
+          inflight.add(p);
+        }
+        if (!inflight.size) break;
+        // Wake when a lane ends, or when the grace for a slower, possibly better design runs out.
+        await Promise.race([...inflight, ...(firstResultAt ? [sleep(Math.max(0, RACE_GRACE_MS - (Date.now() - firstResultAt)) + 10)] : [])]);
+      }
+      for (const l of running.values()) l.ctrl.abort();
+
+      const best = results.sort((a, b) => b.q.score - a.q.score)[0];
+      if (best) {
+        const { lane, html, q } = best;
+        const c = lane.c;
+        const house = c.keyId.startsWith('house:');
+        // DI's tokens (with the theme the user picked) go under the design, then the safety net and photos.
+        const style = refining ? readStyle((body.content as { style?: unknown } | undefined)?.style) : readStyle(body.style);
+        const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
+        const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
+        const invented = PUBLISHED.has(kind.id) ? inventedFacts(html, facts) : [];
+        const issues = [...(invented.length ? [`States facts the brief never gave (${invented.join(', ')}). Remove them or replace them with true details from the brief.`] : []), ...q.issues].slice(0, 6);
+        send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined });
+        controller.close();
+        return;
       }
       // Every model failed: rather than leave the user with nothing, DI's composer lays out the brief (marked as such).
       if (!refining && body.engine !== 'freeform' && canCompose(kind.id) && !req.signal.aborted) {

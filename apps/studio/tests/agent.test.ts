@@ -42,6 +42,19 @@ describe('agent generation', () => {
     assert.ok(r.done.reference?.name, 'designed from a DESIGN.md reference');
   });
 
+  test('Best mode races two models: a stalled one does not hold the design up', async () => {
+    const t = Date.now();
+    const r = await run(['stall', 'html'], { best: true });
+    assert.ok(r.done, 'done');
+    assert.equal(r.done.model, 'html');
+    assert.equal(r.events.filter((x) => x.e === 'model').length, 2, 'both lanes started');
+    const firstModel = r.events.findIndex((x) => x.e === 'model');
+    const secondModel = r.events.findIndex((x, i) => x.e === 'model' && i > firstModel);
+    const firstDelta = r.events.findIndex((x) => x.e === 'delta');
+    assert.ok(secondModel < firstDelta, 'the second lane starts before anything streams');
+    assert.ok(Date.now() - t < 10_000, `took ${Date.now() - t} ms`);
+  });
+
   test('when every model fails, DI still delivers a composed design, marked as such', async () => {
     const r = await run(['rate', 'quota'], { kind: 'social' });
     assert.ok(r.done, 'done');
@@ -147,5 +160,23 @@ describe('user references', () => {
     assert.match(block, /THE USER'S REFERENCE/);
     assert.match(block, /Never copy its brand name/);
     assert.match(block, /Quiet, dark/);
+  });
+});
+
+describe('agent judging', () => {
+  test('whole-page designers lead the free pool; small models go last', async () => {
+    const { designRank } = await import('../lib/agentJudge');
+    const order = ['poolside/laguna-xs-2.1', 'some/unknown-model', 'baidu/ernie-5.5-flash-preview:free', 'gpt-oss-20b', 'nvidia/nemotron-3.5-super-vl:free'].sort((a, b) => designRank(a) - designRank(b));
+    assert.deepEqual(order, ['baidu/ernie-5.5-flash-preview:free', 'nvidia/nemotron-3.5-super-vl:free', 'some/unknown-model', 'poolside/laguna-xs-2.1', 'gpt-oss-20b']);
+  });
+
+  test('a misspelled brand or placeholder text costs a design the race', async () => {
+    const { judgeWords } = await import('../lib/agentJudge');
+    const brief = 'Poster for Harbour Lights, a music festival in Karachi';
+    assert.equal(judgeWords('<h1>Harbour Lights</h1><p>Karachi by the sea</p>', brief, 'Harbour Lights').penalty, 0);
+    assert.equal(judgeWords('<h1>HARBOUR<br>LIGHTS</h1>', brief, 'Harbour Lights').penalty, 0);
+    assert.equal(judgeWords('<h1>Haven Light</h1>', brief, 'Harbour Lights').penalty, 25);
+    assert.equal(judgeWords('<h1>Harbour Lights</h1><p>DATE | PLACE | DETAILS</p>', brief, 'Harbour Lights').penalty, 20);
+    assert.equal(judgeWords('<h1>Crumb &amp; Co</h1>', 'A post for Crumb & Co bakery', 'Crumb & Co').penalty, 0);
   });
 });
