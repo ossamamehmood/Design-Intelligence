@@ -83,6 +83,7 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 
 - decides the direction and solves the tokens with DI's engine, then writes the design with **your best AI model** inside that system, guided by the skills DI's router picked for that format;
 - takes **any key, free or paid** (Anthropic, OpenAI, Gemini, Grok, DeepSeek, Kimi, GLM, Qwen, Mistral, Groq, Cerebras, OpenRouter, Together, Fireworks, GitHub Models, Hugging Face, NVIDIA, SambaNova, Perplexity, or any OpenAI-compatible/local endpoint), detects the provider, ranks its models, and **rotates automatically** on rate limits, empty credit or outages;
+- for landing pages, social posts, stories, posters, carousels and pitch decks, uses the **DI Composer**: the model writes a small content JSON (headline, sections, pricing, slides) and DI lays it out with its own archetype-aware section library. A complete draft is on screen in under a tenth of a second, two free models race for the real copy (finished in about 2 to 10 seconds), and if every model fails DI still ships a full design, so a composed job never ends in an error. Refines edit the content, and dark mode or a new accent keeps the chosen fonts and direction;
 - explores **3 directions in parallel**, then refines by chat, quick actions or inline text editing, with a live quality audit and one-click fixes;
 - exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
 
