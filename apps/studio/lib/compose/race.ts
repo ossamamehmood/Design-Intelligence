@@ -29,7 +29,7 @@ export async function raceContent(
   kind: string,
   system: string,
   messages: ChatMessage[],
-  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number; firstTokenMs?: number; softMs?: number; softCov?: number; widenMs?: number; maxParallel?: number },
+  opts: { signal: AbortSignal; deadlineMs: number; parallel?: number; maxTokens: number; good?: number; firstTokenMs?: number; softMs?: number; softCov?: number; widenMs?: number; maxParallel?: number; graceMs?: number; full?: number },
   hooks: RaceHooks = {}
 ): Promise<RaceResult> {
   const t0 = Date.now();
@@ -41,6 +41,11 @@ export async function raceContent(
   // Past softMs, a partial answer that covers softCov of the sections is good enough: DI fills the rest.
   const softMs = opts.softMs ?? Infinity;
   const softCov = opts.softCov ?? 0.5;
+  // A fast answer that only just clears `good` leaves the rest to DI's generic copy. If another model is still
+  // writing, wait up to graceMs for it and keep whichever answer covers more; a complete one ends the wait at once.
+  const graceMs = opts.graceMs ?? 0;
+  const full = opts.full ?? 0.95;
+  let grace: ReturnType<typeof setTimeout> | undefined;
   let parallel = base;
   const all = new AbortController();
   const signal = AbortSignal.any([opts.signal, all.signal, AbortSignal.timeout(opts.deadlineMs)]);
@@ -56,6 +61,7 @@ export async function raceContent(
       if (settled) return;
       settled = true;
       clearInterval(tick);
+      clearTimeout(grace);
       all.abort();
       resolve({ ...r, ms: Date.now() - t0, tried });
     };
@@ -72,7 +78,7 @@ export async function raceContent(
     };
 
     const pump = () => {
-      if (settled) return;
+      if (settled || grace) return;
       while (active < parallel) {
         const c = next();
         if (!c) break;
@@ -83,6 +89,7 @@ export async function raceContent(
           active--;
           busyProviders.delete(c.provider.id);
           if (!settled) {
+            if (grace && active === 0) return finish(best);
             pump();
             if (active === 0 && !queue.some((x) => waitFor(x) < opts.deadlineMs - (Date.now() - t0) - 15_000)) finish(best);
           }
@@ -110,7 +117,9 @@ export async function raceContent(
         if (cov > best.cov) best = { raw, cov, winner: c, ms: 0, tried };
         if (cov >= good) {
           hooks.ok?.(c, cov, Date.now() - t);
-          finish(best);
+          const left = opts.deadlineMs - (Date.now() - t0) - 5000;
+          if (best.cov >= full || active <= 1 || graceMs <= 0 || left <= 0) return finish(best);
+          grace ??= setTimeout(() => finish(best), Math.min(graceMs, left));
           return;
         }
         throw new ProviderError('model', raw ? `Incomplete content (${Math.round(cov * 100)}% of the sections).` : 'The model did not reply with JSON.');
@@ -131,6 +140,7 @@ export async function raceContent(
     const tick = setInterval(() => {
       if (settled) return;
       const el = Date.now() - t0;
+      if (grace) return;
       if (el >= softMs && best.cov >= softCov) return finish(best);
       const want = Math.min(maxParallel, base + Math.floor(el / widenMs));
       if (want > parallel) {

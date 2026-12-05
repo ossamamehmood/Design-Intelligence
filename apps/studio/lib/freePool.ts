@@ -56,6 +56,7 @@ export interface Measured {
   thinks?: boolean; // reasoning cannot be switched off
   error?: string; // why it failed, when it did
   testedAt?: string;
+  kinds?: Record<string, { quality?: number; seconds?: number; error?: string }>; // per format, from the same test
 }
 export type Catalog = { updatedAt: string | null; models: Record<string, Measured> };
 let catalog: Catalog = measured as Catalog;
@@ -124,6 +125,7 @@ export interface Task {
   mode: 'generate' | 'refine';
   promptChars: number; // system + messages
   expectChars: number; // roughly how much HTML the reply will be
+  oneCall?: boolean; // the reply must fit one call (composer content JSON is never continued)
   budgetMs: number; // time left for the whole request
 }
 
@@ -152,10 +154,14 @@ export function estimateSeconds(p: Provider, model: string, task: Task): number 
 export function fitScore(p: Provider, model: string, task: Task, context?: number): number {
   const m = measuredFor(p.id, model);
   if (m && !m.ok) return -1; // failed its last real test: only tried after everything else
+  // It may pass short posts and fail long pages: judge it on this format when it was tested on it. A rate limit
+  // says nothing about the model, so it does not count against it.
+  const k = m?.kinds?.[task.kind];
+  if (k?.error && !/\b(rate|429)\b/i.test(k.error)) return -1;
   if (p.maxPrompt && task.promptChars > p.maxPrompt) return -1;
   const ctx = context ?? m?.context;
   if (ctx && (task.promptChars + task.expectChars) / 3.4 > ctx) return -1;
-  const quality = m?.quality ?? prior(p, model).quality;
+  const quality = k?.quality ?? m?.quality ?? prior(p, model).quality;
   const secs = estimateSeconds(p, model, task);
   const budget = task.budgetMs / 1000;
   // Finishing matters more than polish: a model that can't finish in time loses most of its quality.
@@ -165,7 +171,9 @@ export function fitScore(p: Provider, model: string, task: Task, context?: numbe
   // Every continuation call is another wait and another seam that can break: prefer models that write it in one go.
   const perCall = Math.min(m?.maxChars ?? Infinity, (p.maxOut ?? 16000) * 3.2);
   const seams = -3 * Math.max(0, Math.ceil(task.expectChars / perCall) - 2);
-  return quality + timeFit + speed + unmeasured + seams;
+  // A reply that has to fit one call and can't is cut short: keep the model as a backup, behind those that fit.
+  const short = task.oneCall && perCall < task.expectChars ? -30 : 0;
+  return quality + timeFit + speed + unmeasured + seams + short;
 }
 
 // Pacing and cooldowns, per server instance. Anonymous tiers are limited per IP, so DI spaces its own calls.

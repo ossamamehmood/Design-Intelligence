@@ -113,6 +113,31 @@ describe('content race', () => {
   });
 });
 
+describe('content race: grace for a better answer', () => {
+  const cands = async (models: string[]) => {
+    const { buildCandidates } = await import('../lib/providers');
+    return buildCandidates(models.map((m, i) => ({ id: `g${i}`, provider: 'custom', baseUrl: mock.url, key: 'test', pinnedModel: m })) as never);
+  };
+  const msgs = [{ role: 'user' as const, content: 'go' }];
+
+  test('a barely-good fast answer waits briefly for a complete one still being written', async () => {
+    const { raceContent } = await import('../lib/compose/race');
+    const t = Date.now();
+    const r = await raceContent(await cands(['json-3q', 'json-slow']), 'social', 'sys', msgs, { signal: new AbortController().signal, deadlineMs: 40_000, maxTokens: 2000, good: 0.7, graceMs: 3000 });
+    assert.equal(r.cov, 1, 'the complete answer won');
+    assert.equal(r.winner?.model, 'json-slow');
+    assert.ok(Date.now() - t < 3000, `took ${Date.now() - t} ms`);
+  });
+
+  test('the wait is capped: a silent rival does not hold up a usable answer', async () => {
+    const { raceContent } = await import('../lib/compose/race');
+    const t = Date.now();
+    const r = await raceContent(await cands(['json-3q', 'stall']), 'social', 'sys', msgs, { signal: new AbortController().signal, deadlineMs: 40_000, maxTokens: 2000, good: 0.7, graceMs: 500, widenMs: 60_000 });
+    assert.equal(r.cov, 0.75);
+    assert.ok(Date.now() - t < 2500, `took ${Date.now() - t} ms`);
+  });
+});
+
 describe('composer units', () => {
   test('parseJsonLoose repairs what free models send', async () => {
     const { parseJsonLoose } = await import('../lib/compose/content');

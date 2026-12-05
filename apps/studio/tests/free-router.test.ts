@@ -138,6 +138,32 @@ describe('choosing free models for the job', () => {
     assert.ok(fitScore(kilo, 'nvidia/nemotron-3.5-super-vl:free', long) > fitScore(pol, 'openai-fast', long));
   });
 
+  test('composer content that must fit one reply puts capped models behind those that fit', async () => {
+    const { fitScore } = await import('../lib/freePool');
+    const { providerById } = await import('../lib/providers');
+    const kilo = providerById('kilo')!;
+    const pol = providerById('pollinations-open')!;
+    // A deck's content JSON (about 6,500 characters); decks aren't measured per format, so only the cap decides.
+    const landing = { kind: 'deck', mode: 'generate' as const, promptChars: 6000, expectChars: 6500, budgetMs: 60_000, oneCall: true };
+    const social = { ...landing, kind: 'social', expectChars: 1100 };
+    // 1,500 tokens is about 4,800 characters: that does not fit.
+    assert.equal(fitScore(pol, 'openai-fast', { ...landing, oneCall: false }) - fitScore(pol, 'openai-fast', landing), 30);
+    assert.equal(fitScore(pol, 'openai-fast', { ...social, oneCall: false }), fitScore(pol, 'openai-fast', social), 'short formats unaffected');
+    assert.ok(fitScore(kilo, 'nvidia/nemotron-3.5-super-vl:free', landing) > fitScore(pol, 'openai-fast', landing) + 20);
+  });
+
+  test('a model that passed posts but failed landing pages is kept for posts only', async () => {
+    const { fitScore, useCatalog } = await import('../lib/freePool');
+    const base = (await import('../lib/free-models.json')).default as { models: Record<string, unknown> };
+    const { providerById } = await import('../lib/providers');
+    const ovh = providerById('ovh')!;
+    useCatalog({ updatedAt: '2099-01-01', models: { ...(base.models as Record<string, never>), 'ovh:test-27b': { ok: true, quality: 75, kinds: { social: { quality: 75, seconds: 6 }, landing: { error: 'no content from the model (DI fallback used): model: The model gave no reply for too long.' } } }, 'ovh:busy-27b': { ok: true, quality: 75, kinds: { social: { quality: 75 }, landing: { error: 'rate: 429: slow down' } } } } as never });
+    const task = { kind: 'landing', mode: 'generate' as const, promptChars: 6000, expectChars: 9000, budgetMs: 60_000, oneCall: true };
+    assert.equal(fitScore(ovh, 'test-27b', task), -1);
+    assert.ok(fitScore(ovh, 'test-27b', { ...task, kind: 'social', expectChars: 1100 }) > 0);
+    assert.ok(fitScore(ovh, 'busy-27b', task) > 0, 'a rate limit is not held against the model');
+  });
+
   test('refines skip models whose context cannot hold the design', async () => {
     const { fitScore } = await import('../lib/freePool');
     const { providerById } = await import('../lib/providers');
