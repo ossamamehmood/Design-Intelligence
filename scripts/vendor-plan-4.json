@@ -1,0 +1,4 @@
+[
+  { "owner": "alchaincyf", "repo": "huashu-design", "license": "MIT", "include": ["."],
+    "diEquivalents": ["DI's agent engine and Studio render the HTML; DI's own exporters replace huashu's PPTX, video and audio scripts"] }
+]

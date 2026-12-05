@@ -90,6 +90,13 @@ describe('references', () => {
     assert.equal(r?.named, true);
     assert.match(referenceBlock(r!.card, true), /never use .*name/);
   });
+
+  test('looks and remixes from awesome-claude-design can be asked for by name', async () => {
+    const { namedReference } = await import('../lib/refs');
+    assert.equal(namedReference('Notes app landing page, inspired by Granola')?.id, 'awesome-claude-design/granola');
+    assert.equal(namedReference('Fintech pitch site, Stripe x A24 vibe')?.id, 'awesome-claude-design/stripe-x-a24');
+    assert.equal(namedReference('A landing page for my tea shop, styled like Stripe')?.id, 'stripe');
+  });
 });
 
 describe('agent output', () => {

@@ -62,19 +62,19 @@ CONDENSED = re.compile(r'condensed|compressed|narrow|bebas|oswald|anton|trade go
 # How the reference library maps to DI's 13 directions (curated: each direction gets references with the same
 # temperament). The matcher uses it, with the brief's industry, to pick a reference for each direction.
 DIRECTION_REFS = {
-    'swiss-precision': ['stripe', 'vercel', 'wise', 'ibm', 'mercury', 'cal', 'resend', 'weft/enterprise-saas'],
-    'editorial-warmth': ['claude', 'anthropic', 'wired', 'theverge', 'ghost', 'notion', 'weft/media-editorial', 'medium'],
-    'dark-tech-luxe': ['linear.app', 'raycast', 'cursor', 'warp', 'x.ai', 'supabase', 'runwayml', 'elevenlabs', 'nvidia', 'weft/developer-tools'],
+    'swiss-precision': ['stripe', 'awesome-claude-design/mercury-x-linear', 'vercel', 'wise', 'ibm', 'mercury', 'cal', 'resend', 'weft/enterprise-saas'],
+    'editorial-warmth': ['claude', 'awesome-claude-design/tavus', 'awesome-claude-design/granola-x-criterion', 'anthropic', 'wired', 'theverge', 'ghost', 'notion', 'weft/media-editorial', 'medium'],
+    'dark-tech-luxe': ['linear.app', 'raycast', 'cursor', 'warp', 'x.ai', 'supabase', 'runwayml', 'elevenlabs', 'nvidia', 'weft/developer-tools', 'awesome-claude-design/warp-x-sentry', 'awesome-claude-design/ollama-x-elevenlabs'],
     'neo-brutalist': ['figma', 'gumroad', 'miro', 'dribbble', 'weft/creative-agency', 'v0'],
     'quiet-luxury': ['ysl', 'bugatti', 'apple', 'ferrari', 'lamborghini', 'oura', 'bmw'],
     'soft-organic': ['airbnb', 'starbucks', 'weft/health-wellness', 'headspace', 'oura', 'todoist', 'weft/african-mobile-first'],
-    'playful-pop': ['figma', 'spotify', 'pinterest', 'miro', 'duolingo', 'gamma', 'lovable', 'nintendo-2001'],
-    'nordic-calm': ['notion', 'apple', 'cal', 'superhuman', 'weft/e-commerce-minimal', 'arc', 'loom'],
-    'data-dense-pro': ['weft/fintech-dashboard', 'posthog', 'clickhouse', 'sentry', 'mixpanel', 'datadog', 'retool', 'kraken'],
+    'playful-pop': ['figma', 'awesome-claude-design/canva', 'awesome-claude-design/notion-x-duolingo', 'awesome-claude-design/toss', 'spotify', 'pinterest', 'miro', 'duolingo', 'gamma', 'lovable', 'nintendo-2001'],
+    'nordic-calm': ['notion', 'apple', 'cal', 'superhuman', 'awesome-claude-design/granola', 'weft/e-commerce-minimal', 'arc', 'loom'],
+    'data-dense-pro': ['weft/fintech-dashboard', 'posthog', 'clickhouse', 'sentry', 'mixpanel', 'awesome-claude-design/datadog', 'retool', 'kraken'],
     'bold-sport': ['nike', 'playstation', 'bmw-m', 'lamborghini', 'spacex', 'tesla'],
     'civic-accessible': ['weft/african-mobile-first', 'wise', 'ibm', 'gitbook', 'mintlify', 'weft/enterprise-saas'],
     'retro-modern': ['dell-1996', 'nintendo-2001', 'mydealz', 'figma', 'gumroad', 'spotify'],
-    'gallery-avant': ['weft/creative-agency', 'framer', 'runwayml', 'midjourney', 'webflow', 'apple'],
+    'gallery-avant': ['weft/creative-agency', 'awesome-claude-design/stripe-x-a24', 'awesome-claude-design/vercel-x-pitchfork', 'framer', 'runwayml', 'midjourney', 'webflow', 'apple'],
 }
 
 CATEGORY_WORDS = [
@@ -284,9 +284,15 @@ def build_card(slug, source, text, meta):
         category = next((c for c, p in CATEGORY_WORDS if re.search(p, hay)), 'Productivity & SaaS')
     if source == 'weft':
         category = 'Principles'
+    if source == 'awesome-claude-design':
+        # The H1 reads "Stripe × A24 — Fintech Pitch With Personality": the part before the dash is the name.
+        h1 = re.search(r'^#\s+(.+)$', text, re.M)
+        name = re.split(r'\s+[—-]\s+', h1.group(1))[0].strip() if h1 else name
+        if '-x-' in slug:
+            name += ' (remix)'
     return {
         'id': slug if source == 'awesome-design-md' else f'{source}/{slug}',
-        'name': name if source == 'awesome-design-md' else f'{slug.replace("-", " ").title()} (principles)',
+        'name': f'{slug.replace("-", " ").title()} (principles)' if source == 'weft' else name,
         'source': source,
         'category': category,
         'blurb': meta.get('blurb') or desc[:140],
@@ -301,7 +307,7 @@ def build_card(slug, source, text, meta):
 def main():
     cards = []
     idx = json.load(open(os.path.join(SRC, 'awesome-design-md', 'index.json')))
-    for source in ('awesome-design-md', 'weft'):
+    for source in ('awesome-design-md', 'weft', 'awesome-claude-design'):
         d = os.path.join(SRC, source)
         for f in sorted(os.listdir(d)):
             if not f.endswith('.md') or f in ('NOTICE.md',):

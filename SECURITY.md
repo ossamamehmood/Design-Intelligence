@@ -62,20 +62,20 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 | Tier | Source | What DI does |
 |---|---|---|
 | DI packs | `skills/` in this repository | Written for DI, reviewed with the code |
-| Vetted packs | `external-skills/` (109 skills, listed in `catalog.json`) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
+| Vetted packs | `external-skills/` (648 skills from 71 repos, listed in `catalog.json`) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
 | Local library | `~/.agents/skills`, `DI_SKILLS_DIR` | Security-scanned on indexing; never trusted automatically |
 
 ### Vendoring policy (enforced by `tests/skills.test.ts`)
 
 - `external-skills/catalog.json` and the vendored folders must match exactly. Nothing uncatalogued ships, and nothing catalogued goes missing.
 - Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries, fonts or images, and no single file over 500 KB. Package manifests, lockfiles, tsconfig files and CI configs are stripped too: without the code beside them they only pull in dependency alerts.
-- Skills that fail review are blocked by name in `scripts/vendor-skills.ts` so they are never imported again. Removed so far: `neonwatty/logo-designer-skill`, which told agents to spawn sub-agents with permissions bypassed.
+- Skills that fail review are blocked by name in `scripts/vendor-skills.ts` so they are never imported again. Removed so far: `neonwatty/logo-designer-skill`, which told agents to spawn sub-agents with permissions bypassed. Files stripped by hand after reading are listed in that skill's `SOURCE.json` (for example huashu-design's plugin-loader config, which ran JavaScript through a YAML tag).
 - Every vendored skill has a `SOURCE.json` with the repo, commit, licence, every excluded path with the reason, and the DI tool that replaces it. For example, Impeccable's launcher downloads and runs a native binary, so it isn't vendored.
 - Updating a pack means downloading it into a fresh folder, reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
 
 ### Scanning and loading
 
-- **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell, plus DI's prompt-safety rules (`src/security/skill-scan.ts`): instructions to override rules or hide things from the user, credential paths, exfiltration and drop sites, destructive commands, permission bypass, and hidden Unicode (zero-width and bidi controls). `npm run audit:skills` runs the same scan over every vendored skill, DI pack and DESIGN.md reference; CI fails on any high finding. A line judged safe after reading goes in the scanner's `REVIEWED` list with the reason.
+- **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell, plus DI's prompt-safety rules (`src/security/skill-scan.ts`): instructions to override rules or hide things from the user, credential paths, exfiltration and drop sites, destructive commands, permission bypass, and hidden Unicode (zero-width and bidi controls), and YAML tags that some loaders turn into running code (`!!js`, `!!python/object`). `npm run audit:skills` runs the same scan over every vendored skill, DI pack and DESIGN.md reference; CI fails on any high finding. A line judged safe after reading goes in the scanner's `REVIEWED` list with the reason.
 - **Flagged skills:** they can't be loaded through the tool or MCP layer. They're never planned, listed as MCP resources or autocompleted. Search results still show them, marked "review", so you know they exist.
 - **Provenance on load:** loading a vendored skill returns its provenance, so an agent knows what was excluded and what to use instead.
 

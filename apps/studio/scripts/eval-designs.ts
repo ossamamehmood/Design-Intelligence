@@ -40,7 +40,7 @@ export const EVAL_SET: Array<{ id: string; kind: string; brief: string }> = [
   { id: 'landing-brand', kind: 'landing', brief: 'Landing page for Oreum, a small-batch Korean skincare brand built on fermented rice. Calm, premium, tactile.' },
 ];
 
-type Result = { id: string; kind: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; error?: string };
+type Result = { id: string; kind: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; issues?: string[]; error?: string };
 
 async function generate(brief: string, kind: string): Promise<{ html?: string; done?: Record<string, unknown>; seconds: number; error?: string }> {
   const t = Date.now();
@@ -50,9 +50,10 @@ async function generate(brief: string, kind: string): Promise<{ html?: string; d
     body: JSON.stringify({ brief, kind, keys: [], useFree: true, best: true }),
     signal: AbortSignal.timeout(300_000),
   }).catch((e: Error) => e);
+  if (res instanceof Error) return { seconds: Math.round((Date.now() - t) / 1000), error: res.message };
+  // The route streams: the headers come back at once, so time the whole body, not the fetch.
+  const text = await res.text().catch(() => '');
   const seconds = Math.round((Date.now() - t) / 1000);
-  if (res instanceof Error) return { seconds, error: res.message };
-  const text = await res.text();
   const ev = [...text.matchAll(/event: (\w+)\ndata: (.*)\n/g)].map((m) => ({ e: m[1], d: JSON.parse(m[2]) }));
   const done = ev.find((x) => x.e === 'done')?.d;
   if (!done?.html) return { seconds, error: ev.find((x) => x.e === 'error')?.d?.message ?? 'no design' };
@@ -78,7 +79,7 @@ async function main() {
       const c = !NO_CRITIC && a.jpeg ? await critique(a.jpeg, { brief: b.brief }).catch(() => null) : null;
       const server = Number(g.done?.quality ?? 0);
       const score = Math.round(0.25 * server + 0.25 * Math.max(0, a.score) + 0.5 * (c ? c.overall * 10 : (server + Math.max(0, a.score)) / 2));
-      const r: Result = { id: b.id, kind: b.kind, run, ok: true, seconds: g.seconds, model: `${g.done?.provider}:${g.done?.model}`, server, audit: a.score, critic: c?.overall, score, worst: c?.worst };
+      const r: Result = { id: b.id, kind: b.kind, run, ok: true, seconds: g.seconds, model: `${g.done?.provider}:${g.done?.model}`, server, audit: a.score, critic: c?.overall, score, worst: c?.worst, issues: a.issues.slice(0, 6) };
       results.push(r);
       console.log(`  ok   ${b.id.padEnd(15)} run ${run}  score ${String(score).padStart(3)}  (server ${server}, audit ${a.score}, critic ${c?.overall ?? '-'}/10)  ${g.seconds}s  ${r.model}${c?.worst ? `  · ${c.worst.slice(0, 80)}` : ''}`);
     }

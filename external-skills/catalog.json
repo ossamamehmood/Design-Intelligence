@@ -5821,5 +5821,14 @@
     "skillPath": "skills/68-ai-ui-generation/SKILL.md",
     "license": "MIT",
     "category": "motion_3d"
+  },
+  {
+    "id": "huashu-design",
+    "owner": "alchaincyf",
+    "repo": "huashu-design",
+    "branch": "master",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
   }
 ]

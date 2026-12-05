@@ -3250,6 +3250,16 @@
     "quality": 95
   },
   {
+    "name": "huashu-design",
+    "description": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。",
+    "path": "@di/external-skills/alchaincyf-huashu-design/huashu-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "hue",
     "description": "Meta-skill that generates new design language skills. Works on Claude Code and Codex. Use when the user says 'create a design skill', 'generate design language', 'new design system skill', 'design skill inspired by X', 'design skill from this screenshot', '/hue', or 'use hue'. Also triggers for 'remix my design skill' or 'make my skill more X'.",
     "path": "@di/external-skills/dominikmartn-hue/hue/SKILL.md",

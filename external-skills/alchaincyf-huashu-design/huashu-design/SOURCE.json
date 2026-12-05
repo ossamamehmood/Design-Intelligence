@@ -1,0 +1,122 @@
+{
+  "source": "https://github.com/alchaincyf/huashu-design/tree/40db3790f842e0cba5898127e7f5b18c558b31aa/",
+  "repo": "https://github.com/alchaincyf/huashu-design",
+  "branch": "master",
+  "commit": "40db3790f842e0cba5898127e7f5b18c558b31aa",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-05T19:38:28.016Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only. Read by hand on 2026-12-05: the skill text is Chinese and its workflow calls upstream Python scripts DI does not ship; DI uses its direction, typography, critique and anti-default-aesthetic guidance.",
+  "files": [
+    "LICENSE",
+    "README.en.md",
+    "README.md",
+    "SECURITY.md",
+    "SKILL.md",
+    "assets/director-notes-samples/launch-film-30s-sample.md",
+    "assets/showcases/INDEX.md",
+    "assets/style-specimens/xhs/_kit/README.md",
+    "assets/style-specimens/xhs/_kit/stickers/LICENSE.md",
+    "references/about-author.md",
+    "references/ai-video-review.md",
+    "references/animation-best-practices.md",
+    "references/animation-pitfalls.md",
+    "references/animations.md",
+    "references/app-paradigms.md",
+    "references/app-prototype.md",
+    "references/apple-gallery-showcase.md",
+    "references/audio-design-rules.md",
+    "references/brand-asset-protocol.md",
+    "references/camera-language.md",
+    "references/cinematic-patterns.md",
+    "references/content-guidelines.md",
+    "references/critique-guide.md",
+    "references/design-context.md",
+    "references/design-styles.md",
+    "references/directions.md",
+    "references/editable-pptx.md",
+    "references/evolution.md",
+    "references/experience.md",
+    "references/gsap-recipes.md",
+    "references/hero-animation-case-study.md",
+    "references/hyperframes-backend.md",
+    "references/launch-film-director-notes.md",
+    "references/materials.md",
+    "references/modules/appstore.md",
+    "references/modules/deck.md",
+    "references/modules/infographic.md",
+    "references/modules/miniprogram.md",
+    "references/modules/motion.md",
+    "references/modules/web.md",
+    "references/modules/xiaohongshu.md",
+    "references/multi-perspective-parallel-case-study.md",
+    "references/polish-loop.md",
+    "references/pptx-from-rendered-html.md",
+    "references/react-setup.md",
+    "references/scene-templates.md",
+    "references/sfx-library.md",
+    "references/slide-decks.md",
+    "references/steady-track.md",
+    "references/storyboard-basics.md",
+    "references/tweaks-system.md",
+    "references/typography.md",
+    "references/ui-demo-animation.md",
+    "references/verification.md",
+    "references/video-export.md",
+    "references/voiceover-pipeline.md",
+    "references/workflow.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.example",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 345,
+      "kb": 46395,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.json",
+      "files": 2,
+      "kb": 11,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 64,
+      "kb": 447,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "cordis.patch.yml",
+      "files": 1,
+      "kb": 1,
+      "reason": "Plugin-loader config with a YAML js tag that runs JavaScript when loaded. Executable, so not vendored."
+    },
+    {
+      "path": "test-prompts.json",
+      "files": 1,
+      "kb": 12,
+      "reason": "Upstream eval prompts for its own scripts; not instructions."
+    },
+    {
+      "path": "demos/",
+      "files": 23,
+      "kb": 640,
+      "reason": "Demo projects and narration scripts; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI's agent engine and Studio render the HTML; DI's own exporters replace huashu's PPTX, video and audio scripts"
+  ]
+}
