@@ -68,6 +68,8 @@ const MOOD_TABLE: Array<{ re: RegExp; hue: number; chroma: number; tag: string; 
   { re: /\b(ai|saas|software|developer|devtools?|data|cloud|cyber|quantum|api|platform|analytics|tech)\b/, hue: 275, chroma: 0.18, tag: 'technology', alt: [235, 190] },
   { re: /\b(health|medical|clinic|care|wellness|pharma|dental|therapy|hospital)\b/, hue: 190, chroma: 0.11, tag: 'care', alt: [160, 245] },
   { re: /\b(eco|nature|sustainab\w*|organic|garden|agri\w*|climate|forest|plant\w*|green)\b/, hue: 148, chroma: 0.13, tag: 'nature', alt: [95, 40] },
+  // Crafts read as their material: clay, wood, leather, wool. Warm earth, not tech blue.
+  { re: /\b(pottery|potter|ceramic\w*|clay|kiln|woodwork\w*|carpent\w*|leather\w*|weav\w*|knit\w*|textile\w*|crafts?|handmade|artisan\w*)\b/, hue: 38, chroma: 0.12, tag: 'craft', alt: [60, 150] },
   { re: /\b(food|restaurant|cafe|coffee|bakery|kitchen|bistro|pizza|recipe|chef)\b/, hue: 42, chroma: 0.15, tag: 'appetite', alt: [25, 140] },
   // Water first: a swimming club or a surf school reads as sea and sky, not as gym orange.
   { re: /\b(swim\w*|surf\w*|ocean|sea|seaside|coast\w*|beach\w*|marine|harbou?r|lake|river|sailing|diving|kayak\w*|cold[- ]water|aquatic)\b/, hue: 218, chroma: 0.13, tag: 'water', alt: [190, 35] },

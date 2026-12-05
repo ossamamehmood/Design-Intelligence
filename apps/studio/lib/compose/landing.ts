@@ -131,8 +131,8 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .ph-art{position:absolute;inset:0;background:linear-gradient(155deg,color-mix(in oklch,var(--color-accent) 12%,var(--color-surface-sunken)),var(--color-surface-sunken) 55%,color-mix(in oklch,var(--color-text) 6%,var(--color-surface-sunken)))}
 .ph img{position:absolute;inset:0 0 auto 0;width:100%;height:112%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-standard)}
 .ph img.in{opacity:1}
-.float{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,40px);background:var(--color-surface);color:var(--color-text);padding:var(--space-4) var(--space-5);border-radius:var(--card-r);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);max-width:260px;${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:4px 4px 0 var(--color-text)' : ''}}
-.float b{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;font-variant-numeric:tabular-nums}
+.float{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,40px);background:var(--color-surface);color:var(--color-text);padding:var(--space-4) var(--space-5);border-radius:var(--card-r);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:var(--space-3);max-width:min(340px,92%);${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:4px 4px 0 var(--color-text)' : ''}}
+.float b{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .float span{font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.3}
 .app{background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden;text-align:left;font-size:var(--text-sm);${p.card === 'hard' ? 'border:2px solid var(--color-text);box-shadow:8px 8px 0 var(--color-text);border-radius:var(--radius-md)' : p.card === 'glow' ? 'box-shadow:0 0 0 1px color-mix(in oklch,var(--color-accent) 30%,transparent),0 30px 80px -20px color-mix(in oklch,var(--color-accent) 35%,transparent)' : ''}}
 .app-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--color-border-subtle);background:var(--color-surface-sunken)}
@@ -520,7 +520,7 @@ const RHYTHM: Record<string, keyof typeof ORDERS> = {
 export const partsFor = (archetypeId: string): Part[] => ORDERS[RHYTHM[archetypeId] ?? 'base'];
 
 /** Businesses people visit or experience: a full-bleed photo hero sells them better than a boxed image. */
-const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport)$/;
+const EXPERIENTIAL = /^(food|hospitality|travel|events|beauty|fashion|wellness|real-estate|architecture|sport|craft)$/;
 
 export function renderLanding(c: LandingContent, plan: StudioPlan, concept: StudioConcept): string {
   // The art direction (written with the copy) may re-pick the feature layout and the hero for this brief.

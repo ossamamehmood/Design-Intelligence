@@ -70,6 +70,7 @@ const DEFAULT_TONE: Record<string, string[]> = {
   legal: ['trustworthy', 'professional'], nonprofit: ['warm', 'caring'], government: ['accessible', 'clear'], gaming: ['bold', 'energetic'],
   sport: ['bold', 'energetic'], music: ['bold', 'experimental'], media: ['editorial', 'bold'], agency: ['creative', 'bold'],
   automotive: ['bold', 'premium'], kids: ['playful', 'friendly'], events: ['bold', 'energetic'], sustainability: ['natural', 'warm'],
+  craft: ['warm', 'crafted'],
 };
 
 const SPORT_RE = /\b(sport|sports|athlet\w*|football|soccer|basketball|running|gym|fitness|marathon|swim\w*|surf\w*|climb\w*|boulder\w*|cycl(ing|ists?)|bik(e|es|ing)|tennis|padel|golf|rowing|paddle\w*|kayak\w*|ski(ing)?|snowboard\w*|boxing|martial arts|jiu[- ]?jitsu|crossfit|triathlon|cold[- ]water|dive|diving|sailing)\b/;
@@ -98,6 +99,7 @@ const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
   { key: 'sport', re: SPORT_RE },
   { key: 'music', re: /\b(music|band|album|concert|festival|label|dj|podcast|jazz|blues|live music|night ?club|music venue|gig venue)\b/ },
   { key: 'media', re: /\b(media|news|magazine|journal|publication|publishing|newsletter)\b/ },
+  { key: 'craft', re: /\b(pottery|potter|ceramic\w*|clay|kiln|woodwork\w*|carpent\w*|leather ?work\w*|weav\w*|knit\w*|textile\w*|crafts?|handmade|artisan\w*)\b/ },
   { key: 'agency', re: /\b(agency|studio|consultancy|creative studio|design studio)\b/ },
   { key: 'web3', re: /\b(crypto|web3|blockchain|defi|nft|token)\b/ },
   { key: 'automotive', re: /\b(automotive|car|cars|ev|electric vehicle|mobility)\b/ },
