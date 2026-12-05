@@ -1130,3 +1130,74 @@ kbd {
 .ref-chip button { border: 0; background: none; color: var(--mute); font-size: 1.1rem; line-height: 1; padding: 4px 6px; cursor: pointer; border-radius: 6px; }
 .ref-chip button:hover { color: var(--text, inherit); background: var(--line); }
 .ref-fld small { font-size: 0.72rem; line-height: 1.4; }
+
+/* Select and regenerate */
+.pick-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 30;
+  width: min(640px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  font-size: 0.8rem;
+}
+.pick-bar p {
+  margin: 0;
+  color: var(--faint);
+}
+.pick-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+.pick-head .dim {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pick-row {
+  display: flex;
+  gap: 8px;
+}
+.pick-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-2, transparent);
+  color: inherit;
+  font: inherit;
+}
+.pick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pick-chips button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.pick-chips button:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+.pick-chips button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

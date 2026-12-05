@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-5A5CFF?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-1F2937?style=flat-square" />
   <img alt="tools" src="https://img.shields.io/badge/tools-28-1F2937?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-642%20indexed-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-58%20passing-0F766E?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-661%20vetted-1F2937?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-171%20passing-0F766E?style=flat-square" />
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@
 - **Verified, not vibes.** Every page is rendered at 390, 820 and 1440 px. It's audited for accessibility (WCAG 2.2), layout, motion, performance and template clichés, then auto-fixed. You get the scores.
 - **Type one thing.** Say what you want in plain words. DI works out the job, keeps every value you typed, picks the skills and runs the right tool.
 - **Your command stays intact.** Your brand name, colours, fonts, copy and constraints come first. DI's defaults and skills raise the craft around them, never over them.
-- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 23 packs plus 109 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
+- **Smart skills.** A router picks the best of 1,803 indexed skills for each request. Bundled in the repo: DI's 23 packs plus 661 vetted skills from Anthropic, Impeccable, Hallmark, Taste, UI UX Pro Max, Uizze, Emil Kowalski, Vercel, Google Stitch, Open Design, GreenSock, three.js, Addy Osmani and others. Their guidance steers the work, and DI's own checks enforce it.
 - **Any AI, or none.** Use it from Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and others, over MCP, REST/OpenAPI or function calling. With no model at all, the deterministic engine still delivers.
 
 ## Quick start
@@ -97,7 +97,8 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 - **checks its own work**: once a design renders, DI audits it in the browser (text colliding or cut off, a crashing script, sideways scroll, dates or prices the brief never gave) and sends the model back to fix what broke, before you have to ask. A safety net makes sure nothing stays invisible if a model's script fails, and photos are generated from the model's own descriptions;
 - keeps the theme panel live on every design: light/dark, accent, gradient fill, corners and fonts swap DI's tokens under the model's page without another model call. If every free model is busy, DI's own composer still lays out the brief so a job never ends empty;
 - explores **3 directions in parallel**, then refines by chat, quick actions or inline text editing, with a live quality audit and one-click fixes;
-- exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
+- **select and change one part**: click any heading, card, photo or section and say what should change. Only that element is redesigned (in seconds, on free models) and the rest of the page stays exactly as it was. Select a photo to **remove its background** with free BiRefNet Spaces;
+- exports to **Figma** (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), **PowerPoint** (editable slides that also open in Keynote and Google Slides), Photoshop and Illustrator scripts, PNG/JPEG, PDF, SVG, HTML, **React**, and tokens (CSS, DTCG, Tailwind v4).
 
 Keys stay in the user's browser and designs run in a sandbox that can't read them. Run it with `cd apps/studio && npm install && npm run dev`; deploy on Vercel with Root Directory `apps/studio`. See [apps/studio/README.md](apps/studio/README.md).
 
@@ -256,16 +257,16 @@ Inside any AI, ask naturally ("design a landing page for…", "audit this page",
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 23 packs and 109 vetted sources ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 23 packs and 661 vetted skills ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
 | **DI packs** ([`skills/`](skills), 23) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design` and 10 more | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 109, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **Vetted packs** ([`external-skills/`](external-skills), 661, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 <details>
-<summary><b>The 109 vetted skills, by source</b></summary>
+<summary><b>The vetted skills, by source (highlights)</b></summary>
 
 | Source | Skills | Licence |
 |---|---|---|
@@ -281,6 +282,7 @@ DI connects 1,803 skills to its pipeline and makes every one usable from any AI.
 | Google Stitch | `design-md`, `taste-design`, `enhance-prompt`, `generate-design`, `code-to-design`, `shadcn-ui`, `react-components`, `react-vite-dashboard`, `extract-design-md`, `manage-design-system` | Apache-2.0 |
 | GreenSock | 8 GSAP skills (core, timeline, ScrollTrigger, plugins, performance, React, frameworks, utils) | MIT |
 | jakubkrehel | 14: `better-ui`, `-typography`, `-colors`, `-motion`, `-accessibility`, `-layout`, `-writing`, `-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine` | MIT |
+| Open Design (nexu-io) | `deck-swiss-international`, `brandkit`, `brand-extract`, `reference-design-contract`, `article-magazine`, `data-report`, `mockup-device-3d`, `frame-liquid-bg-hero`, `redesign-skill`, `soft-skill`, `brutalist-skill`, `imagegen-frontend-web`, `review-animations` | Apache-2.0 (Taste-family and `review-animations`: MIT, licences kept) |
 | Corey Haines: conversion | `copywriting`, `copy-editing`, `cro`, `onboarding`, `paywalls`, `popups`, `pricing`, `signup`, `marketing-psychology`, `ad-creative`, `site-architecture`, `social` | MIT |
 
 </details>

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "DESIGN INTELLIGENCE (DI) API",
-    "version": "0.5.0",
+    "version": "2.0.0",
     "description": "Autonomous design studio: briefs in; brand identities, websites, apps, design systems, social, print, motion out — rendered, accessibility-audited and auto-fixed. Files are downloadable from /files/{taskId}/{path}."
   },
   "servers": [
@@ -1913,7 +1913,7 @@
       "post": {
         "operationId": "di_record_feedback",
         "summary": "Teach DI your taste",
-        "description": "Rate a produced project 1–5 with an optional note. DI updates its preference memory (archetype, typeface pairing, hue) so future concepts lean toward what worked and away from what didn't.",
+        "description": "Rate a produced project 1–5 with optional tags and a note. DI updates its preference memory (archetype, typeface pairing, hue) so future concepts lean toward what worked. It also returns `share_url`: a prefilled GitHub issue with only anonymous data (job, skills, scores, tags) that the user can subm",
         "x-openai-isConsequential": true,
         "requestBody": {
           "required": true,
@@ -1934,6 +1934,32 @@
                   "note": {
                     "type": "string",
                     "maxLength": 1000
+                  },
+                  "tags": {
+                    "type": "array",
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "great-type",
+                        "great-color",
+                        "great-layout",
+                        "great-motion",
+                        "on-brand",
+                        "too-generic",
+                        "weak-type",
+                        "bad-color",
+                        "cramped",
+                        "too-empty",
+                        "repetitive",
+                        "too-much-motion",
+                        "broken-mobile",
+                        "low-contrast",
+                        "ignored-brief",
+                        "bad-copy"
+                      ]
+                    },
+                    "description": "What worked or failed, e.g. great-type, too-generic, cramped, broken-mobile."
                   }
                 },
                 "required": [

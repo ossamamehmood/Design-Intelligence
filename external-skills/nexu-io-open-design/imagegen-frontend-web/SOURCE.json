@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/nexu-io/open-design/tree/de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf/skills/imagegen-frontend-web",
+  "repo": "https://github.com/nexu-io/open-design",
+  "branch": "main",
+  "commit": "de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf",
+  "path": "skills/imagegen-frontend-web",
+  "license": "Apache-2.0",
+  "importedAt": "2026-12-05T23:16:53.166Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "di_design_project (decks, brand, landing)",
+    "di_audit_design"
+  ]
+}

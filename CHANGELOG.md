@@ -1,6 +1,32 @@
 # Changelog
 
-## Unreleased
+## 2.0.0
+
+DI Studio grows from a template filler into an agent studio that runs on free models end to end.
+
+### Edit any part, cut out any photo, export to PowerPoint
+- **Select & change.** Click any heading, card, photo or section in the preview (*Wider* takes the block around it) and say what should change. Only that element goes to the models through `/api/region`, with the page's own CSS as context; two free models race and the first good answer is spliced back in place. A change lands in seconds and nothing else on the page moves.
+- **Background removal.** Select a photo and press *Remove background*: free BiRefNet Spaces (MIT) cut out the subject, on the server with `HF_TOKEN` first (`/api/cutout`), then from the visitor's browser with no key. Cut-outs live in the design as small transparent WebP files and are kept out of model prompts on every later edit (`lib/assets.ts`).
+- **PowerPoint export.** Every page or slide becomes an editable slide built from DI's exact layers (shapes, corners, strokes, shadows, photos, icons, text boxes with the same line breaks). Opens in PowerPoint, Keynote and Google Slides.
+
+### Agents that design, not templates
+- The model writes the whole page from a DESIGN.md reference (155 vendored, from awesome-design-md, weft and awesome-claude-design, remixes included), with a live streaming preview and a safety net for crashing scripts.
+- Render audit and auto-fix loop: text that collides or gets cut, broken scripts, sideways scroll and facts the brief never gave go back to the model once, and the fix is kept only if it scores better. A free vision model critiques the result.
+- Best mode races two free models on different providers; a judge ranks whole-page designers and penalises misspelled brands and placeholder text. A reference field takes a website URL, a DESIGN.md or an image.
+- Theme panel (Auto/Solid/Gradient colour, corners, fonts, light/dark) swaps tokens under any design instantly, with no model call.
+
+### Free models, free photos
+- A keyless free pool (Kilo, BlockRun, OVHcloud, Pollinations, ch.at and more) with task-aware routing, hedged requests, a learned ranking per format, and a daily measurement workflow. Every model is in a registry, and `/api/free?roles=1` shows who does which job.
+- A gateway that lists a paid model among its free ones (Kilo's `recursive/flint-v1.1` answers 401 "paid model") now rests only that model. Before, one such refusal could bench every free model on that provider for a day.
+- Watermark-free photos from free Hugging Face Spaces (Z-Image Turbo, FLUX.1 Schnell, SD 3.5 Turbo, SDXL Lightning, Qwen Image): on the server with `HF_TOKEN`, anonymously, then from the visitor's browser, before falling back to keyless Pollinations.
+
+### Learning, security, brand
+- Self-learning works end to end: anonymous events land on the `di-learning` branch and `DI evolve` retrains every 2 hours.
+- Security sweep: SSRF guard for every visitor-supplied URL, a stricter skill scanner, Checks CI and Dependabot. Only `main` builds on Vercel, so previews no longer burn the daily deploy limit.
+- Brand v2 (lens mark, aqua to magenta), the landing page, the `/brand` page and a 47-second launch film made in code.
+
+### Skills
+- 661 vetted skills ship in the repo, including 13 new ones from Open Design (Apache-2.0): Swiss decks, brand kits, brand extraction, reference contracts, magazine articles, data reports, 3D device mockups, liquid heroes, redesign and style skills. Every one passed DI's security and prompt-injection scan.
 
 ### Exports that open as real layers in Figma, Photoshop and Illustrator
 - New layer reader (`apps/studio/public/vendor/di-layers.js`): every colour normalised to RGB (themes use `oklch` and `color-mix`, which design apps could not read, so Figma got empty fills), text split into the rows the browser drew with exact baselines, `::before`/`::after` content (step numbers, quote marks, markers) turned into real layers, photos cropped like `object-fit` and embedded with their corners, gradients and textures rasterised, closed `<details>` left out, every slide of a deck.

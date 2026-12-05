@@ -94,6 +94,12 @@ Optional free keys add more sources ahead of the Spaces:
 
 `HF_TOKEN` also adds Hugging Face text and vision models, which spend its small monthly credits.
 
+**Select and change one part.** Press *Select & change*, click any heading, card, photo or whole section in the preview (*Wider* takes the block around it), and say what should change. Only that element goes to the models, with the page's own CSS, through `/api/region`: two free models write it at once and the first good answer is spliced back in place, so the rest of the page stays byte for byte the same and a change lands in seconds instead of a full rewrite. A photo whose description the model keeps keeps its picture; a new description gets a new one.
+
+**Remove a photo's background.** Select a photo and press *Remove background*. Free BiRefNet Spaces on Hugging Face (MIT) cut out the subject, first on the server with `HF_TOKEN` (`/api/cutout`, 6 a minute per visitor), then from the visitor's own browser with no key. The cut-out is stored in the design as a small transparent WebP and kept out of model prompts (`lib/assets.ts` swaps it for a short token and puts it back after every refine).
+
+**PowerPoint export.** *Export → PowerPoint (.pptx)* builds each page (each slide of a deck or carousel) from DI's exact layers: shapes with fills, corners, strokes and shadows, photos, icons, and editable text boxes in the design's fonts with the same line breaks. It opens in PowerPoint, Keynote and Google Slides.
+
 **Which model does which job.** `/api/free?roles=1` shows the models on each job right now, best first: design (per format), refine, vision (the critic and reference images) and photo, plus every free tier the site hasn't switched on yet with where to get its key. Keys never appear in it. Adding a model is one entry; see [Adding models](#adding-models).
 
 Check the pool any time: `/api/free?kind=landing` shows how DI ranks free models for a job, `/api/free?all=1` lists every free model (never keys), `/api/free?probe=1` pings every key, and `/api/free?probe=design` runs a real design through the pool and reports which model delivered. Respect each provider's terms for free tiers. For evolved strategies, add the repo secret `DI_EVOLVE_API_KEY` (any Anthropic or OpenAI-compatible key; optional `DI_EVOLVE_BASE_URL`, `DI_EVOLVE_MODEL`) in GitHub, not Vercel. `/api/generate` streams for up to 300 seconds (`maxDuration`), which Vercel supports with Fluid compute.
@@ -105,6 +111,7 @@ Everything is a registry, so a new free model or provider is one entry, and DI r
 - **A text provider** (OpenAI-compatible, Anthropic or Gemini wire): one entry in `lib/providers.ts` with its `baseUrl`, `defaults`, `maxOut` and the `env` variables for its key. Set `keyless: true` and a `freeOnly` filter if it answers without a key. Its free models are then discovered live from its catalogue, measured by the daily workflow and ranked per format.
 - **A vision model**: one line in `VISION` in `lib/vision.ts`. Free models in keyless catalogues that accept images join on their own.
 - **A free image Space**: its name in `SPACES` in `lib/images/gradio.ts` (or `DI_IMAGE_SPACES`). DI reads the Space's API and fills the prompt, seed and size in by name.
+- **A background-removal Space**: its name and endpoint in `CUTOUT_SPACES` in `lib/images/gradio.ts`. The picture goes into its image input as a data URL; the last file it returns is the cut-out.
 - **An image source**: a file in `lib/images/sources/` that exports an `ImageSource` (`id`, the `env` it needs, `free`, `keyUrl`, and `run()`, which returns the picture or throws `Busy` when out of quota), plus one line in `SOURCES` in `lib/images/index.ts`. Paid services such as Higgsfield fit the same shape if you ever want one; DI only ships free ones.
 
 ## Tests

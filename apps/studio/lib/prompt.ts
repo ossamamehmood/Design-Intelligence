@@ -135,7 +135,7 @@ export function userPrompt(brief: string, extras: { brandColor?: string; notes?:
 
 export function refinePrompt(html: string, instruction: string, issues: string[] = []): string {
   return [
-    'Here is the current design (full HTML). Keep everything that works; change only what the instruction and issues require. Keep the <!-- DI:TOKENS --> placeholder (or the injected token block) intact.',
+    'Here is the current design (full HTML). Keep everything that works; change only what the instruction and issues require. Keep the <!-- DI:TOKENS --> placeholder (or the injected token block) intact. An image whose src is di-asset:N is the user\'s own picture: keep that src exactly.',
     '',
     html.length > 120_000 ? html.slice(0, 120_000) : html,
     '',
@@ -184,7 +184,7 @@ export function stitch(prev: string, cont: string): string {
  * Turns the agent's <img data-di-photo="..."> requests into DI's generated photos: each gets its image URL (sized to
  * how it is shown), a token-coloured backdrop while it loads, and DI's one-at-a-time loader. Nothing breaks without JS.
  */
-const PHOTO_CSS = '<style id="di-photo">img[data-di-src]{background:linear-gradient(135deg,var(--color-accent-subtle,#ddd),var(--color-surface-sunken,#eee));color:transparent}img[data-di-src]:not([src]){content:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}</style>';
+export const PHOTO_CSS = '<style id="di-photo">img[data-di-src]{background:linear-gradient(135deg,var(--color-accent-subtle,#ddd),var(--color-surface-sunken,#eee));color:transparent}img[data-di-src]:not([src]){content:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}</style>';
 
 export function withPhotos(html: string, concept: StudioConcept): string {
   let n = 0;

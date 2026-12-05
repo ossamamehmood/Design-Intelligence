@@ -338,7 +338,11 @@ export class BrowserSession {
     if (process.platform === 'linux' && process.getuid?.() === 0) args.unshift('--no-sandbox');
     const proc = spawn(exe, args, { stdio: 'ignore' });
     const session = new BrowserSession(proc, port, userDataDir, exe);
-    for (let i = 0; i < 60; i++) {
+    let exited = false;
+    proc.once('exit', () => (exited = true));
+    // A cold start on a busy machine (CI runners running tests in parallel) can take well over 10 s.
+    const deadline = Date.now() + Number(process.env.DI_BROWSER_START_MS ?? 30_000);
+    while (Date.now() < deadline && !exited) {
       try {
         const res = await fetch(`http://127.0.0.1:${port}/json/version`);
         if (res.ok) return session;

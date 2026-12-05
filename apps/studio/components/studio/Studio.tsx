@@ -6,14 +6,19 @@ import { Logo } from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import KeysDialog from './KeysDialog';
 import ThemePanel, { type FontChoice, type ThemeState } from './ThemePanel';
-import Preview, { type AuditResult, type PreviewHandle } from './Preview';
+import Preview, { type AuditResult, type Picked, type PreviewHandle } from './Preview';
 import LivePreview, { livePieces } from './LivePreview';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
+import { regenerate, replaceImage } from '@/lib/client/region';
+import { restoreAssets, stashAssets } from '@/lib/assets';
+import { removeBackground } from '@/lib/client/cutout';
+import { loadImage } from '@/lib/client/images';
 import { coolDown, loadCooldown, loadKeys, loadProjects, loadSettings, saveKeys, saveProject, saveSettings, uid, type PlanInfo, type Project, type Version } from '@/lib/client/store';
 import { dataUrlToBlob, designMd, download, htmlToReact, slug, tokenCssOf, tokensFrom } from '@/lib/client/export';
 import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
+import { layersToPptx } from '@/lib/client/pptx';
 import { TAGS } from '@/lib/client/feedback';
 import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
@@ -106,6 +111,13 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [autoCritic, setAutoCritic] = useState(true);
   const [critiques, setCritiques] = useState<Record<string, Critique | 'busy' | 'off'>>({});
   const [editing, setEditing] = useState(false);
+  // Select and regenerate: pick one element in the preview, say what should change, only that part is redone.
+  const [picking, setPicking] = useState(false);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const [regionAsk, setRegionAsk] = useState('');
+  const [regionBusy, setRegionBusy] = useState<'' | 'edit' | 'cutout'>('');
+  const pickingRef = useRef(false);
+  pickingRef.current = picking;
   const [instruction, setInstruction] = useState('');
   const [exportOpen, setExportOpen] = useState(false);
   const [busyExport, setBusyExport] = useState('');
@@ -272,8 +284,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
     const proj = project;
     track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    const lean = stashAssets(html);
     await generate(
-      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree, content: version?.content },
+      { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html: lean.html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree, content: version?.content },
       {
         model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
         delta: (t) => setCode((c) => c + t),
@@ -288,7 +301,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           if (note) fixes.current.done.set(vid, 1);
           if (before) fixes.current.before.set(vid, { id: before.id, score: before.score });
           if (before?.critic != null) fixes.current.critic.set(vid, { id: before.id, overall: before.critic });
-          commitVersion(proj, { id: vid, at: Date.now(), html: d.html, note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
+          commitVersion(proj, { id: vid, at: Date.now(), html: restoreAssets(d.html, lean.assets), note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
         },
@@ -357,6 +370,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
 
   const onReady = useCallback(() => {
+    if (pickingRef.current) pv.current?.setPicking(true);
     setTimeout(async () => {
       let auditScore = 0;
       try {
@@ -423,6 +437,64 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     }, 400);
   }, []);
 
+
+  // ------------------------------------------------------------------ select and regenerate
+  const onPicked = useCallback((p: Picked) => setPicked(p), []);
+  // A new version (or another design) moves elements: the old selection no longer points anywhere.
+  useEffect(() => setPicked(null), [html]);
+  const togglePicking = (on: boolean) => {
+    setPicking(on);
+    setPicked(null);
+    pv.current?.setPicking(on);
+    if (on && editing) {
+      setEditing(false);
+      pv.current?.setEditing(false);
+    }
+  };
+  const pickedLabel = (p: Picked) => {
+    const names: Record<string, string> = { h1: 'Main heading', h2: 'Heading', h3: 'Heading', h4: 'Heading', p: 'Paragraph', img: 'Photo', button: 'Button', a: 'Link', section: 'Section', header: 'Header', footer: 'Footer', nav: 'Navigation', li: 'List item', ul: 'List', ol: 'List', figure: 'Figure', blockquote: 'Quote', svg: 'Graphic', form: 'Form', table: 'Table', article: 'Card', aside: 'Panel' };
+    return names[p.tag] ?? 'Block';
+  };
+  const applyRegion = async (text: string) => {
+    const p = picked;
+    if (!project || !html || !p || !text.trim()) return;
+    if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    const proj = project;
+    setRegionBusy('edit');
+    setLog((l) => [...l, `Changing the ${pickedLabel(p).toLowerCase()}: ${text}`].slice(-8));
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    const r = await regenerate(html, p, { brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), useFree: loadSettings().useFree, instruction: text.trim() }, ctrl.signal);
+    setRegionBusy('');
+    if ('error' in r) return say(r.error);
+    const vid = uid();
+    fixes.current.done.set(vid, 1); // a small, asked-for change: no automatic full-page fix pass after it
+    commitVersion(proj, { id: vid, at: Date.now(), html: r.html, note: `${pickedLabel(p)}: ${text.trim()}`.slice(0, 120), model: r.model, content: version?.content });
+    setRegionAsk('');
+  };
+  const cutoutPicked = async () => {
+    const p = picked;
+    if (!project || !html || !p?.img) return;
+    const proj = project;
+    setRegionBusy('cutout');
+    const blob = p.img.src ? await loadImage(p.img.src, 0) : null;
+    if (!blob) {
+      setRegionBusy('');
+      return say('That photo has not loaded yet. Wait for it, then try again.');
+    }
+    const r = await removeBackground(blob);
+    setRegionBusy('');
+    if ('error' in r) return say(r.error);
+    const next = replaceImage(html, p, r.url);
+    if (!next) return say('That photo moved. Select it again.');
+    const vid = uid();
+    fixes.current.done.set(vid, 1);
+    commitVersion(proj, { id: vid, at: Date.now(), html: next, note: 'Removed a photo background', model: 'DI free · BiRefNet', content: version?.content });
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+  };
+
   const onEdited = useCallback(
     (h: string) => {
       setProject((p) => {
@@ -485,10 +557,13 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           });
         }
         say('Copied. In Figma, press Cmd/Ctrl+V: frames, text and images arrive as editable layers.');
-      } else if (['svg', 'figma-json', 'photoshop', 'illustrator', 'copy-photoshop', 'copy-illustrator'].includes(what)) {
+      } else if (['svg', 'figma-json', 'photoshop', 'illustrator', 'copy-photoshop', 'copy-illustrator', 'pptx'].includes(what)) {
         const doc = await pv.current!.layers(isSlides ? { selector: '.di-slide' } : {});
         const title = plan?.brandName ?? project?.title ?? name;
-        if (what === 'svg') download(`${name}.svg`, layersToSvg(doc), 'image/svg+xml');
+        if (what === 'pptx') {
+          download(`${name}.pptx`, await layersToPptx(doc, title));
+          say(`Downloaded. Opens in PowerPoint, Keynote and Google Slides with every text box editable${isSlides ? ', one slide per page' : ''}.`);
+        } else if (what === 'svg') download(`${name}.svg`, layersToSvg(doc), 'image/svg+xml');
         else if (what === 'figma-json') download(`${name}.di-figma.json`, layersToFigmaJson(doc, title), 'application/json');
         else {
           const ps = what.endsWith('photoshop');
@@ -571,6 +646,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('illustrator')}>Illustrator script (.jsx)</button>
                 <button role="menuitem" onClick={() => doExport('copy-photoshop')}>Copy Photoshop script</button>
                 <button role="menuitem" onClick={() => doExport('copy-illustrator')}>Copy Illustrator script</button>
+                <p className="menu-h">Slides</p>
+                <button role="menuitem" onClick={() => doExport('pptx')}>PowerPoint (.pptx){isSlides ? ', every slide' : ''}</button>
                 <p className="menu-h">Image & print</p>
                 <button role="menuitem" onClick={() => doExport('png')}>PNG {isSlides ? '(every slide)' : '@2x'}</button>
                 <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
@@ -832,10 +909,22 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 const on = !editing;
                 setEditing(on);
                 pv.current?.setEditing(on);
+                if (on && picking) togglePicking(false);
               }}
               aria-pressed={editing}
             >
               {editing ? 'Done editing' : 'Edit text'}
+            </button>
+          )}
+          {html && (
+            <button
+              type="button"
+              className={`btn btn-sm ${picking ? 'btn-signal' : 'btn-ghost'}`}
+              onClick={() => togglePicking(!picking)}
+              aria-pressed={picking}
+              title="Click any part of the design, then say what should change. Only that part is redesigned."
+            >
+              {picking ? 'Done selecting' : 'Select & change'}
             </button>
           )}
         </div>
@@ -872,7 +961,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               <div className="refining mono"><span className="spinner" aria-hidden="true" /> {html ? 'Applying the change live…' : `Designing ${plan.brandName} live${modelLine ? ` · ${modelLine}` : ''}`}</div>
             </>
           ) : html ? (
-            <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} />
+            <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} onPicked={onPicked} />
           ) : streamingNoHtml && draft ? (
             <>
               <Preview key="draft" html={draft} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} />
@@ -910,6 +999,54 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
             </div>
           )}
           {status === 'streaming' && html && !(plan && livePieces(code)) && <div className="refining mono"><span className="spinner" aria-hidden="true" /> Updating…</div>}
+          {picking && html && view === 'preview' && status !== 'streaming' && (
+            <div className="pick-bar" role="region" aria-label="Change the selected part">
+              {!picked ? (
+                <p className="mono small">Click any part of the design: a heading, a card, a photo or a whole section.</p>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void applyRegion(regionAsk);
+                  }}
+                >
+                  <div className="pick-head">
+                    <b>{pickedLabel(picked)}</b>
+                    {picked.text && <span className="dim">“{picked.text.slice(0, 60)}{picked.text.length > 60 ? '…' : ''}”</span>}
+                    {picked.canWiden && (
+                      <button type="button" className="btn btn-sm btn-ghost" onClick={() => pv.current?.pickUp()} disabled={!!regionBusy} title="Select the block around it">
+                        Wider
+                      </button>
+                    )}
+                  </div>
+                  <div className="pick-row">
+                    <input
+                      value={regionAsk}
+                      onChange={(e) => setRegionAsk(e.target.value)}
+                      placeholder={picked.tag === 'img' ? 'e.g. a wider shot at golden hour' : 'e.g. make it bolder, two columns, sharper copy'}
+                      aria-label="What should change here"
+                      disabled={!!regionBusy}
+                      autoFocus
+                    />
+                    <button type="submit" className="btn btn-sm btn-signal" disabled={!!regionBusy || !regionAsk.trim()}>
+                      {regionBusy === 'edit' ? <span className="spinner" aria-label="Changing" /> : 'Change'}
+                    </button>
+                  </div>
+                  <div className="pick-chips">
+                    {(picked.img ? ['A different photo', 'Closer crop'] : ['Make it bolder', 'Sharper copy', 'New layout', 'More space']).map((q) => (
+                      <button key={q} type="button" onClick={() => void applyRegion(q)} disabled={!!regionBusy}>{q}</button>
+                    ))}
+                    {picked.img && picked.img.src && (
+                      <button type="button" onClick={() => void cutoutPicked()} disabled={!!regionBusy}>
+                        {regionBusy === 'cutout' ? 'Removing background…' : 'Remove background'}
+                      </button>
+                    )}
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
+
         </div>
       </main>
 
