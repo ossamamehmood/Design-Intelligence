@@ -26,6 +26,29 @@ export function judgeWords(html: string, brief: string, brand: string | undefine
     penalty += 20;
     issues.push('Placeholder text left in the design. Write the real words from the brief.');
   }
+  const echoed = toneEcho(text, brief);
+  if (echoed) {
+    penalty += 12;
+    issues.push(`The brief's style words ("${echoed}") are printed as copy. They describe the look; write real copy instead.`);
+  }
   return { penalty, issues };
+}
+
+/** Words a brief uses to describe the look, not the product. */
+const TONE = new Set('clear moody warm playful energetic calm premium tactile loud graphic intelligent editorial minimal minimalist bold clean confident corporate elegant luxurious luxury fun friendly modern sleek edgy quirky vibrant cozy cosy professional serious retro futuristic risograph refined understated punchy gritty dreamy soft dark light airy organic earthy rustic polished techy trustworthy approachable sophisticated whimsical cheeky vintage brutalist feel vibe look little bit slightly very not but and a'.split(' '));
+const FILLER = new Set(['feel', 'vibe', 'look', 'little', 'bit', 'slightly', 'very', 'not', 'but', 'and', 'a']);
+
+/** A tone note from the brief ("Moody, warm, a little playful.") printed in the design, or undefined. */
+export function toneEcho(text: string, brief: string): string | undefined {
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const page = ` ${norm(text)} `;
+  for (const sentence of brief.split(/[.!?\n]+/)) {
+    const words = norm(sentence).split(' ').filter(Boolean);
+    const tone = words.filter((w) => TONE.has(w) && !FILLER.has(w));
+    if (tone.length < 2 || words.some((w) => !TONE.has(w))) continue;
+    const phrase = words.join(' ');
+    if (page.includes(` ${phrase} `)) return sentence.trim();
+  }
+  return undefined;
 }
 
