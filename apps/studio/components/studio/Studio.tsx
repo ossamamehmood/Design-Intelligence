@@ -119,8 +119,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const abort = useRef<AbortController | null>(null);
   const pv = useRef<PreviewHandle>(null);
   // The agent loop: after a design renders, DI audits it and sends the model back once to fix what broke.
-  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number> }>({ pending: new Map(), done: new Map() });
-  const refineRef = useRef<(text: string, issues?: string[], note?: string) => void>(() => {});
+  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number>; before: Map<string, { id: string; score: number }> }>({ pending: new Map(), done: new Map(), before: new Map() });
+  const refineRef = useRef<(text: string, issues?: string[], note?: string, before?: { id: string; score: number }) => void>(() => {});
+  const backTo = useRef<(id: string) => void>(() => {});
   const codeRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
@@ -257,7 +258,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content });
   };
 
-  const refine = async (text: string, issues: string[] = [], note?: string) => {
+  const refine = async (text: string, issues: string[] = [], note?: string, before?: { id: string; score: number }) => {
     if (!project || !html) return;
     if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
     abort.current?.abort();
@@ -282,6 +283,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           const vid = uid();
           // A fix pass gets one check of its own, never a second automatic fix.
           if (note) fixes.current.done.set(vid, 1);
+          if (before) fixes.current.before.set(vid, before);
           commitVersion(proj, { id: vid, at: Date.now(), html: d.html, note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
@@ -296,6 +298,10 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
 
   refineRef.current = refine;
+  backTo.current = (id: string) => {
+    const i = project?.versions.findIndex((v) => v.id === id) ?? -1;
+    if (i >= 0) setVIndex(i);
+  };
 
   // ------------------------------------------------------------------ theme panel: instant restyles, no model call
   const themeOf = (v?: Version): ThemeState => ((v?.content as { style?: ThemeState } | undefined)?.style ?? {});
@@ -354,13 +360,22 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         // Agent designs: broken layout (text colliding or cut off, a crashing script, sideways scroll) or facts
         // the brief never gave go straight back to the model, once, before the user has to ask.
         const cur = live.current.version;
+        const was = cur ? fixes.current.before.get(cur.id) : undefined;
+        if (a && cur && was) {
+          fixes.current.before.delete(cur.id);
+          if (a.score < was.score) {
+            setLog((l) => [...l, `The fix scored ${a.score}, below the original's ${was.score}: kept the original`].slice(-8));
+            backTo.current(was.id);
+            return;
+          }
+        }
         if (a && cur && (cur.content as { agent?: boolean } | undefined)?.agent && !live.current.streaming && !fixes.current.done.has(cur.id)) {
           fixes.current.done.set(cur.id, 1);
           const broken = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow)$/.test(x.rule)).map((x) => x.msg);
           const todo = [...(fixes.current.pending.get(cur.id) ?? []), ...broken];
           if (todo.length) {
             setLog((l) => [...l, `DI checked the render and is fixing ${todo.length} issue${todo.length > 1 ? 's' : ''}`].slice(-8));
-            refineRef.current('', todo, `DI fixed: ${todo.map((t) => t.split(/[:.(]/)[0].toLowerCase()).join(', ')}`);
+            refineRef.current('', todo, `DI fixed: ${todo.map((t) => t.split(/[:.(]/)[0].toLowerCase()).join(', ')}`, { id: cur.id, score: a.score });
           }
         }
       } catch {
