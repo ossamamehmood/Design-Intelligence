@@ -21,7 +21,12 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const geom = fs.readFileSync(path.join(here, 'layout-geom.js'), 'utf8');
 const b = await chromium.launch();
 let bad = 0;
-for (const f of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) for (const w of [1440, 1024, 768, 390]) {
+const widthsFor = (f) => {
+  if (!f.startsWith('g')) return [1440, 1024, 768, 390];
+  const m = /html,body\{margin:0;width:(\d+)px/.exec(fs.readFileSync(path.join(out, f), 'utf8'));
+  return [m ? +m[1] : 1080];
+};
+for (const f of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) for (const w of widthsFor(f)) {
   const p = await b.newPage({ viewport: { width: w, height: 900 } });
   await p.route(/^https?:/, (r) => r.abort());
   await p.goto('file://' + path.join(out, f));

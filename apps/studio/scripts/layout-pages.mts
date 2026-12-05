@@ -14,4 +14,11 @@ for (const brief of briefs) {
     fs.writeFileSync(`${out}/s${n++}-${c.archetypeId}.html`, compose('landing', plan, c, brief, stress).html);
   }
 }
-console.log(`${n * 2} pages in ${out}`);
+// Graphics: every fixed-canvas format for a few briefs, in each direction (named g*, audited at their own width).
+let g = 0;
+const gBriefs = ['Brewlab, a specialty coffee roaster in Lahore, launching an Ethiopian single origin', 'Ledgerly, an AI bookkeeping app for freelancers, new invoicing feature', 'Harbour Lights, a three-day music festival in Karachi'];
+for (const brief of gBriefs) {
+  const plan = planDesign(brief);
+  for (const c of plan.concepts) for (const kind of ['social', 'story', 'poster', 'carousel', 'deck']) fs.writeFileSync(`${out}/g${g++}-${kind}-${c.archetypeId}.html`, compose(kind, plan, c, brief, null).html);
+}
+console.log(`${n * 2} pages and ${g} graphics in ${out}`);
