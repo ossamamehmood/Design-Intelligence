@@ -99,7 +99,9 @@ const hash = (s: string) => {
 /** A generated photo for the prompt (keyless, per visitor IP). The design always has a designed backdrop under
  *  it, so a slow or refused image never leaves a hole. */
 export function photoUrl(prompt: string, w: number, h: number, concept: StudioConcept): string {
-  const style = `${prompt}. ${concept.mode === 'dark' ? 'Moody low-key lighting' : 'Soft natural light'}, ${concept.imagery}, professional photography, high detail, no text, no watermark, no logo`;
+  // Free image models draw objects, places and materials well and faces badly: keep people distant or out of frame.
+  // (The archetype's imagery note is not added: for some directions it asks for UI mockups, which ruins photos.)
+  const style = `${prompt}. ${concept.mode === 'dark' ? 'Moody low-key lighting' : 'Soft natural light'}, editorial photography, high detail, no close-up faces, no text, no watermark, no logo`;
   return `https://image.pollinations.ai/prompt/${encodeURIComponent(style.slice(0, 420))}?width=${w}&height=${h}&nologo=true&seed=${hash(prompt)}`;
 }
 
@@ -111,7 +113,12 @@ export function photo(prompt: string, w: number, h: number, concept: StudioConce
  *  45 s per visitor and answers "busy" with an error status whose body is a placeholder picture (which an <img>
  *  would happily show), so the loader fetches each image itself, keeps it only on a 200 image reply, and waits as
  *  long as Retry-After asks before trying again. The designed backdrop shows until then; nothing breaks without JS. */
-export const IMAGE_LOADER = `<script>(function(){var q=[].slice.call(document.querySelectorAll('img[data-di-src]'));function next(){var im=q.shift();if(!im)return;load(im,0)}function load(im,n){fetch(im.getAttribute('data-di-src')).then(function(r){var ct=r.headers.get('content-type')||'';if(r.status===200&&ct.indexOf('image')===0)return r.blob().then(function(b){im.onload=function(){im.classList.add('in')};im.src=URL.createObjectURL(b);next()});var ra=+(r.headers.get('retry-after')||0);retry(im,n,Math.max(ra*1000,r.status===503?12000:46000))}).catch(function(){retry(im,n,20000)})}function retry(im,n,ms){if(n>=6)return next();setTimeout(function(){load(im,n+1)},ms+Math.random()*4000)}next()})();</script>`;
+/**
+ * Loads photos without ever showing a rate-limit placeholder: only a 200 image response is used. Inside DI Studio
+ * the page asks its host, which runs one shared, prioritised queue for every preview (so thumbnails do not compete
+ * with the main design for the free image quota); opened on its own, the page queues and retries by itself.
+ */
+export const IMAGE_LOADER = `<script>(function(){var all=[].slice.call(document.querySelectorAll('img[data-di-src]'));if(!all.length)return;var shown=function(im,b){im.onload=function(){im.classList.add('in')};im.src=URL.createObjectURL(b)};var acked=false,wait={};function own(){var q=all.filter(function(im){return !im.src});function next(){var im=q.shift();if(im)load(im,0)}function load(im,n){fetch(im.getAttribute('data-di-src')).then(function(r){var ct=r.headers.get('content-type')||'';if(r.status===200&&ct.indexOf('image')===0)return r.blob().then(function(b){shown(im,b);next()});if(r.status===403||r.status===400)return next();var ra=+(r.headers.get('retry-after')||0);retry(im,n,Math.max(ra*1000,r.status===503?12000:46000))}).catch(function(){retry(im,n,20000)})}function retry(im,n,ms){if(n>=6)return next();setTimeout(function(){load(im,n+1)},ms+Math.random()*4000)}next()}if(window.parent!==window){addEventListener('message',function(e){var d=e.data;if(!d||!d.__di)return;if(d.type==='img-ack')acked=true;if(d.type==='img'&&d.blob){(wait[d.url]||[]).forEach(function(im){shown(im,d.blob)});delete wait[d.url]}});all.forEach(function(im){var u=im.getAttribute('data-di-src');(wait[u]=wait[u]||[]).push(im);parent.postMessage({__di:1,type:'img',url:u},'*')});setTimeout(function(){if(!acked)own()},1500)}else own()})();</script>`;
 
 /** A small, honest data line for UI mockups: area chart from a series. */
 export function sparkArea(series: number[], w = 520, h = 160): string {
@@ -146,4 +153,29 @@ export function doc(title: string, css: string, body: string, opts: { lang?: str
 <style>${css}</style></head>
 <body>${body}
 ${IMAGE_LOADER}</body></html>`;
+}
+
+/**
+ * The largest font size (px) at which `text` fits a box: greedy word wrap with an average glyph width of `gw` em,
+ * so the longest word never clips and the lines fit the height. For fixed canvases (posts, stories, posters).
+ */
+export function fitType(text: string, width: number, height: number, opts: { gw?: number; lh?: number; max: number; min?: number; maxLines?: number }): number {
+  const gw = opts.gw ?? 0.56;
+  const lh = opts.lh ?? 1;
+  const words = text.trim().split(/\s+/).map((w) => [...w].length);
+  for (let size = opts.max; size > (opts.min ?? 40); size -= 4) {
+    const perLine = width / (size * gw);
+    if (Math.max(...words) > perLine) continue;
+    let lines = 1;
+    let used = 0;
+    for (const n of words) {
+      const need = used ? used + 1 + n : n;
+      if (need > perLine) {
+        lines++;
+        used = n;
+      } else used = need;
+    }
+    if (lines * size * lh <= height && lines <= (opts.maxLines ?? 5)) return size;
+  }
+  return opts.min ?? 40;
 }

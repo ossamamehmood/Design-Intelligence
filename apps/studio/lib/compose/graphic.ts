@@ -5,7 +5,7 @@
  */
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import type { GraphicContent, SlidesContent } from './content';
-import { bars, doc, esc, icon, photo, profileOf, withHighlight, type Profile } from './kit';
+import { bars, doc, esc, fitType, icon, photo, profileOf, withHighlight, type Profile } from './kit';
 
 const BASE = (p: Profile, w: number, h: number) => `
 *,*::before,*::after{box-sizing:border-box}
@@ -42,32 +42,37 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
   const safeTop = kind === 'story' ? 260 : pad;
   const safeBottom = kind === 'story' ? 260 : pad;
   const photoLed = c.visual === 'photo';
-  const words = c.headline.split(/\s+/).length;
-  const size = Math.round((kind === 'poster' ? (words <= 3 ? 200 : words <= 5 ? 160 : 128) : words <= 3 ? 172 : words <= 5 ? 136 : 112) * Math.min(1.15, p.scale));
+  const gw = p.scale > 1.1 ? 0.66 : 0.58; // bold display archetypes set wider type
+  const max = Math.round((kind === 'poster' ? 220 : 180) * Math.min(1.15, p.scale));
   const arrow = icon('arrow', 0, 28);
   let css = BASE(p, w, h);
   let inner: string;
   if (photoLed) {
     // Photo-led: the image owns the top, the type sits on a solid panel so it reads at thumbnail size.
-    const split = Math.round(h * (kind === 'story' ? 0.52 : 0.5));
+    const split = Math.round(h * (kind === 'story' ? 0.5 : kind === 'poster' ? 0.48 : 0.5));
+    // Room for the headline: the panel minus its padding, the sub, the details and the footer.
+    const room = h - split - Math.round(pad * 0.9) - safeBottom - 90 - 130 - (c.details.length ? 80 : 0);
+    const size = fitType(c.headline, w - pad * 2, room, { gw, lh: 0.98, max, min: 56, maxLines: 4 });
     css += `
 .top{position:absolute;left:0;right:0;top:0;height:${split}px}
 .panel{position:absolute;left:0;right:0;top:${split}px;bottom:0;background:${p.band === 'inverse' ? 'var(--color-text)' : p.band === 'accent' ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${p.band === 'inverse' ? 'var(--color-text-inverse)' : p.band === 'accent' ? 'var(--color-on-accent)' : 'var(--color-text)'};padding:${Math.round(pad * 0.9)}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;justify-content:space-between}
 .panel .hl{${p.band !== 'sunken' ? 'color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;background:none' : ''}}
-.head{font-size:${Math.round(size * 0.82)}px;line-height:.98;letter-spacing:-.02em}
+.head{font-size:${size}px;line-height:.98;letter-spacing:-.02em}
 .sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;opacity:.82;max-width:28ch;margin-top:28px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .panel .btn{${p.band !== 'sunken' ? 'background:currentColor;' : ''}}
 .panel .btn span,.panel .btn svg{${p.band === 'inverse' ? 'color:var(--color-text)' : p.band === 'accent' ? 'color:var(--color-accent)' : ''}}
 .chip{position:absolute;left:${pad}px;top:${safeTop}px}
 .tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
-.details{display:flex;gap:36px;font-size:26px;opacity:.85}
+.details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
 .mark{color:inherit}`;
     inner = `<div class="top">${photo(c.imagePrompt, w, split, concept, c.headline, '', true)}<span class="eb chip" style="background:var(--color-canvas)">${esc(c.eyebrow)}</span></div>
 <div class="panel"><div><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
 <div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   } else {
     // Type-led: one huge hook, an accent device, and a quiet frame.
+    const room = h - safeTop - safeBottom - 80 - 200 - 110 - (c.details.length ? 180 : 0);
+    const size = fitType(c.headline, w - pad * 2, room, { gw, lh: 0.94, max: Math.round(max * 1.1), min: 64, maxLines: 5 });
     const accentBg = p.band === 'accent' || p.card === 'hard';
     css += `
 .cv{background:${accentBg ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${accentBg ? 'var(--color-on-accent)' : 'var(--color-text)'};padding:${safeTop}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;justify-content:space-between}
@@ -126,6 +131,9 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .bars{width:100%;height:auto}
 .media{position:relative;height:100%;min-height:${deck ? 640 : 560}px;border-radius:${p.card === 'hard' ? '0' : '24px'};overflow:hidden}
 .media .ph{position:absolute;inset:0}
+.ring{position:absolute;right:-${Math.round(w * (deck ? 0.08 : 0.2))}px;top:${Math.round(h * (deck ? -0.18 : 0.06))}px;width:${Math.round(h * (deck ? 0.95 : 0.62))}px;aspect-ratio:1;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid color-mix(in oklch,currentColor 30%,transparent);pointer-events:none}
+.cols,.statement{position:relative;z-index:1}
+.ring::after{content:"";position:absolute;inset:18%;border-radius:50%;background:color-mix(in oklch,currentColor 8%,transparent)}
 .big-n{position:absolute;right:${pad}px;bottom:${pad - 30}px;font-family:var(--font-display);font-size:${deck ? 420 : 380}px;line-height:.8;opacity:.07;letter-spacing:-.05em;pointer-events:none}
 .ui{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border-subtle);border-radius:24px;box-shadow:var(--shadow-lg);padding:40px;display:grid;gap:20px}
 .ui .row{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding-bottom:18px;border-bottom:1px solid var(--color-border-subtle)}
@@ -166,8 +174,9 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
         mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
       }
       const big = !first && !last && !deck ? `<span class="big-n" aria-hidden="true">${i}</span>` : '';
+      const ring = (first || last) && !(first && c.visual === 'photo') ? '<div class="ring" aria-hidden="true"></div>' : '';
       const foot = deck ? `<div class="chrome"><span style="opacity:.6">${esc(c.handle)}</span><span style="opacity:.6">${esc(c.brand)}</span></div>` : `<div class="chrome"><span style="opacity:.7">${esc(c.handle)}</span><span style="display:flex;align-items:center;gap:10px;font-weight:600">${last ? 'Save this post' : 'Swipe'} ${icon('arrow', 0, 26)}</span></div>`;
-      return `<section class="di-slide ${tone}" data-di-section="slide-${i + 1}">${chrome(i)}${big}${mid}${foot}</section>`;
+      return `<section class="di-slide ${tone}" data-di-section="slide-${i + 1}">${ring}${chrome(i)}${big}${mid}${foot}</section>`;
     })
     .join('\n');
   return doc(`${c.brand} ${deck ? 'pitch deck' : 'carousel'}`, css, slides, { dir: plan.direction });

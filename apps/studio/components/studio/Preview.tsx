@@ -1,6 +1,7 @@
 'use client';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { withBridge } from '@/lib/client/bridge';
+import { loadImage } from '@/lib/client/images';
 import type { Layer } from '@/lib/client/export';
 
 export interface AuditResult {
@@ -56,12 +57,18 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
         setContentH(m.height);
         onReady?.(m);
       } else if (m.type === 'edited') onEdited?.(m.html);
+      else if (m.type === 'img' && typeof m.url === 'string') {
+        // DI's image loader inside the page asks here, so all previews share one prioritised queue.
+        const win = e.source as Window;
+        win.postMessage({ __di: 1, type: 'img-ack' }, '*');
+        void loadImage(m.url, interactive ? 0 : 1).then((blob) => blob && win.postMessage({ __di: 1, type: 'img', url: m.url, blob }, '*'));
+      }
       else if (m.type === 'audit') pending.current.get('audit')?.(m);
       else if (m.id && pending.current.has(m.id)) pending.current.get(m.id)!(m);
     };
     addEventListener('message', onMsg);
     return () => removeEventListener('message', onMsg);
-  }, [onReady, onEdited]);
+  }, [onReady, onEdited, interactive]);
 
   const ask = useCallback(<T,>(msg: Record<string, unknown>, key?: string, timeout = 45_000) => {
     return new Promise<T>((resolve, reject) => {

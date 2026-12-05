@@ -161,7 +161,9 @@ export default function Studio({ kinds, providers }: { kinds: KindInfo[]; provid
               if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);
               setLog((l) => [...l, `Direction ${'ABC'[i]}: ${m.providerName} · ${m.model}`].slice(-8));
             },
-            draft: (h) => {
+            draft: (raw) => {
+              // The draft's photos would be replaced seconds later: don't spend the free image quota on them.
+              const h = raw.replace(/data-di-src=/g, 'data-di-later=');
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, draft: h } : v)));
               if (i === 0) setDraft(h);
             },

@@ -55,7 +55,7 @@ export type Content = LandingContent | GraphicContent | SlidesContent;
 
 const ICONS = 'spark, leaf, cup, bolt, shield, chart, clock, globe, heart, star, users, lock, layers, compass, truck, check, gift, map, sun, camera, code, cloud, wallet, home, book, music';
 
-const VOICE = `Write like the brand's best copywriter: concrete, specific, true to the brief. Use real details from the brief (names, places, numbers, products) and invent plausible specifics where the brief is silent (prices, figures, testimonials with full names). Short headlines that state a benefit or a sharp idea, never adjectives strung together. Never use: unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer, lorem ipsum, [placeholders], emoji. Never name real companies as customers or partners; invent believable ones. Prices and figures use the currency of the place in the brief (Rs in Pakistan, € in Europe, and so on).`;
+const VOICE = `Write like the brand's best copywriter: concrete, specific, true to the brief. Use real details from the brief (names, places, numbers, products) and invent plausible specifics where the brief is silent (prices, figures, testimonials with full names). Short headlines that state a benefit or a sharp idea, never adjectives strung together. Never use: unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer, lorem ipsum, [placeholders], emoji. Never name real companies as customers or partners; invent believable ones. Prices and figures use the currency of the place in the brief (Rs in Pakistan, € in Europe, and so on). Image prompts describe objects, places, materials, food, products, architecture or hands at work, never close-up faces or posed groups of people (generated faces look fake).`;
 
 const SCHEMAS: Record<string, string> = {
   landing: `{
@@ -63,7 +63,7 @@ const SCHEMAS: Record<string, string> = {
  "nav": [4 short labels], "navCta": "2-3 words",
  "hero": {"eyebrow": "2-5 words", "headline": "6-10 words", "highlight": "1-3 words copied exactly from the headline to accent", "sub": "one or two sentences, max 28 words", "cta": "2-4 words", "cta2": "2-4 words", "stats": [3 x {"value": "short figure like 48h or 4.9/5", "label": "2-4 words"}], "imagePrompt": "a specific photo description for the hero, subject + setting + light + mood, no text in image"},
  "ui": {"title": "screen title", "metric": {"label","value","delta": "+12.4%"}, "series": [12 numbers trending], "rows": [4 x {"name","value","status": "one word"}]},   // only when visual is ui
- "proof": {"label": "e.g. Trusted by", "names": [5 invented organisation names]},
+ "proof": {"label": "e.g. Trusted by, As featured in", "names": [5 invented organisation names: client companies for B2B, press titles or local partners for consumer and local businesses; never competitors]},
  "features": {"eyebrow","title": "5-9 words","intro": "one sentence","items": [3-6 x {"title": "2-5 words","body": "one or two sentences, max 24 words","icon": one of ${ICONS}}]},
  "showcase": {"eyebrow","title","body": "2-3 sentences","bullets": [3 short lines],"imagePrompt": "a second, different photo description"},
  "steps": {"eyebrow","title","items": [3 x {"title","body"}]},
