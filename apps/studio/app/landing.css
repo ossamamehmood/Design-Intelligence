@@ -2282,3 +2282,299 @@ h2 {
     display: none;
   }
 }
+
+/* ============================================================================================ theme demo */
+.td {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.td-panel {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+}
+.td-row {
+  display: grid;
+  gap: 8px;
+}
+.td-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.td-seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--ink-3);
+}
+.td-seg button,
+.td-chips button {
+  flex: 1;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.td-seg button:hover,
+.td-chips button:hover {
+  color: var(--paper);
+}
+.td-seg button.on {
+  background: var(--ink-4);
+  color: var(--paper);
+}
+.td-seg button:focus-visible,
+.td-chips button:focus-visible,
+.td-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.td-chips {
+  display: grid;
+  gap: 6px;
+}
+.td-chips button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+.td-chips button.on {
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+  color: var(--paper);
+}
+.td-chips i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+.td-note {
+  margin: -6px 0 0;
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+.td-note b {
+  color: var(--paper);
+  font-weight: 600;
+}
+.td-open {
+  justify-self: start;
+  color: var(--accent);
+  font-weight: 560;
+  text-decoration: none;
+}
+.td-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The design that follows the controls. Every value comes from the --td-* variables the panel sets. */
+.td-stage {
+  border-radius: 14px;
+}
+.td-site {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--td-canvas);
+  color: var(--td-text);
+  font-family: var(--td-body);
+  box-shadow: var(--shadow);
+  transition: background-color 0.35s, color 0.35s;
+}
+.td-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid var(--td-border);
+  font-size: 0.85rem;
+  transition: border-color 0.35s;
+}
+.td-nav b {
+  font-family: var(--td-display);
+  font-weight: var(--td-weight);
+  font-size: 1rem;
+}
+.td-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: min(var(--td-btn-r), 8px);
+  background: var(--td-fill);
+  color: var(--td-on);
+  font-family: var(--td-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  transition: border-radius 0.3s;
+}
+.td-links {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  color: var(--td-muted);
+}
+.td-links i {
+  font-style: normal;
+}
+.td-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--td-btn-r);
+  background: var(--td-fill);
+  color: var(--td-on);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: border-radius 0.3s;
+}
+.td-btn.td-sm {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 0.78rem;
+}
+.td-btn.td-ghost {
+  background: transparent;
+  color: var(--td-text);
+  box-shadow: inset 0 0 0 1px var(--td-border);
+}
+.td-hero {
+  padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 28px) clamp(20px, 3vw, 32px);
+}
+.td-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--td-muted);
+}
+.td-hero h3 {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--td-display);
+  font-weight: var(--td-weight);
+  font-size: clamp(1.9rem, 4.2vw, 3.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.td-sub {
+  max-width: 44ch;
+  margin: 14px 0 22px;
+  color: var(--td-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.td-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.td-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 clamp(16px, 3vw, 28px) clamp(20px, 3vw, 28px);
+}
+.td-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--td-card-r);
+  border: 1px solid var(--td-border);
+  background: var(--td-surface);
+  transition: border-radius 0.3s, background-color 0.35s, border-color 0.35s;
+}
+.td-card b {
+  font-size: 0.92rem;
+}
+.td-card small {
+  color: var(--td-muted);
+  font-size: 0.76rem;
+}
+.td-ic {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 10px;
+  border-radius: min(var(--td-btn-r), 7px);
+  background: color-mix(in oklch, var(--td-accent) 22%, transparent);
+}
+.td-card.td-hot {
+  border-color: transparent;
+  background: var(--td-fill);
+  color: var(--td-on);
+}
+.td-card.td-hot small {
+  color: color-mix(in oklch, var(--td-on) 82%, transparent);
+}
+.td-card.td-hot .td-ic {
+  background: color-mix(in oklch, var(--td-on) 28%, transparent);
+}
+@media (max-width: 900px) {
+  .td {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .td-stage {
+    order: -1;
+  }
+}
+@media (max-width: 560px) {
+  /* A compact preview stays pinned under the nav while the controls scroll past, so every tap shows its change. */
+  .td-stage {
+    position: sticky;
+    top: 74px;
+    z-index: 3;
+  }
+  .td-links,
+  .td-nav .td-btn,
+  .td-sub,
+  .td-btn.td-ghost {
+    display: none;
+  }
+  .td-hero {
+    padding: 20px 16px 14px;
+  }
+  .td-hero h3 {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+  .td-btn {
+    min-height: 36px;
+  }
+  .td-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 16px;
+  }
+  .td-card {
+    padding: 12px;
+  }
+  .td-card:nth-child(3) {
+    display: none;
+  }
+  .td-ic {
+    margin-bottom: 4px;
+  }
+}

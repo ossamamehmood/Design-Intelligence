@@ -330,7 +330,8 @@ export function fallbackGraphic(plan: StudioPlan, brief: string, kind: string): 
     sub: describe(brief, b) || (s.length > 20 && s.length < 110 && !s.toLowerCase().startsWith(b.toLowerCase()) ? s : `From ${b}. Details at the link in bio.`),
     cta: kind === 'poster' ? (g === 'event' ? 'Get tickets' : 'Book your place') : g === 'product' || g === 'software' || g === 'event' ? c.social.cta : 'Link in bio',
     imagePrompt: photoPrompt(plan, brief),
-    details: kind === 'poster' ? ['Saturday 14 March, 7pm', 'The Old Mill', siteOf(b)] : [],
+    // Only what DI knows to be true: a made-up date or venue on a poster would read as fact.
+    details: kind === 'poster' ? [siteOf(b)] : [],
   };
 }
 

@@ -25,7 +25,7 @@ Every piece answers three things, in this order:
 
 1. **Promise.** What changes for the reader. One sentence, concrete.
 2. **Proof.** Why they should believe it: a number, a name, a mechanism, a guarantee.
-3. **Action.** One clear next step, named by what they get ("Start your free week"), not by what they do ("Submit").
+3. **Action.** One clear next step, named by what they get in this business's words ("Book a table", "Get the starter kit"), not by what they do ("Submit").
 
 If you can't write the promise in under ten words, the design will be vague too. Fix the words first.
 
@@ -66,7 +66,12 @@ If you can't write the promise in under ten words, the design will be vague too.
 
 The design needs believable specifics. You may invent plausible, low-stakes details that fit the brief: product feature names, step names, a city for a local business, a sensible opening time, a realistic stat label. Keep them modest and generic enough to replace.
 
-Never invent: awards, certifications, press logos, named real customers, prices, legal claims, medical or financial outcomes, or review scores presented as real. If proof is missing, use a benefit or a mechanism instead.
+Mockups and published pieces differ:
+
+- **Landing pages and decks** are mockups the owner edits before launch. Plan prices, figures and testimonial names may be plausible placeholders, in the currency of the place in the brief.
+- **Posts, stories, posters, carousels and ads** are often published as they are. Never invent a price, discount, date, time, year, street address or phone number on them. If the brief gives none, use true things from it instead: the city, the product, what is new, the website.
+
+Never invent anywhere: awards, certifications, press logos, named real customers, legal claims, medical or financial outcomes, or review scores presented as real. If proof is missing, use a benefit or a mechanism instead.
 
 ## 8. Banned words and patterns
 

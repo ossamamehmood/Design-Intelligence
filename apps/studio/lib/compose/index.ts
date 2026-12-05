@@ -26,7 +26,8 @@ export function contentFor(kind: string, plan: StudioPlan, brief: string, raw: R
   // On a refine, anything the model leaves out keeps the current design's content.
   if (kind === 'landing') return normalizeLanding(raw, (base as never) ?? fallbackLanding(plan, brief));
   if (kind === 'carousel' || kind === 'deck') return normalizeSlides(raw, (base as never) ?? fallbackSlides(plan, brief, kind), kind === 'deck' ? 8 : 5);
-  return normalizeGraphic(raw, (base as never) ?? fallbackGraphic(plan, brief, kind));
+  // Facts a post may state: the brief and, on a refine, the current design's own lines (the user may have typed them).
+  return normalizeGraphic(raw, (base as never) ?? fallbackGraphic(plan, brief, kind), brief);
 }
 
 export function render(kind: string, plan: StudioPlan, concept: StudioConcept, content: Content): string {
