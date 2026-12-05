@@ -221,7 +221,15 @@ function closeUp(s: string): string {
 
 // ------------------------------------------------------------------------------------------------ normalising
 
-const str = (v: unknown, fb: string, max = 400) => (typeof v === 'string' && v.trim() ? v.trim().replace(/\s+/g, ' ').slice(0, max) : fb);
+/** Clip to `max` characters at a word boundary, never mid-word, and without a dangling "and", "of" or comma. */
+export function clip(t: string, max: number): string {
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max + 1);
+  const at = cut.lastIndexOf(' ');
+  if (at < max * 0.5) return t.slice(0, max).trim();
+  return cut.slice(0, at).replace(/[\s,;:\u2013\u2014-]+$/, '').replace(/\s+(?:and|or|of|the|a|an|to|for|with|in|on|at|by|&)$/i, '').trim();
+}
+const str = (v: unknown, fb: string, max = 400) => (typeof v === 'string' && v.trim() ? clip(v.trim().replace(/\s+/g, ' '), max) : fb);
 const arr = <T>(v: unknown, map: (x: unknown, i: number) => T | null, fb: T[], min = 1, max = 8): T[] => {
   const out = Array.isArray(v) ? (v.map(map).filter(Boolean) as T[]).slice(0, max) : [];
   return out.length >= min ? out : fb;
@@ -239,7 +247,7 @@ function deepTidy<T>(v: T): T {
 
 const stat = (x: unknown): Stat | null => {
   const o = obj(x);
-  return o.value && o.label ? { value: str(o.value, '', 16), label: str(o.label, '', 40) } : null;
+  return o.value && o.label ? { value: str(o.value, '', 16), label: str(o.label, '', 48) } : null;
 };
 const item = (x: unknown): Item | null => {
   const o = obj(x);
@@ -284,7 +292,7 @@ export function normalizeLanding(raw: Record<string, unknown> | null, fb: Landin
           rows: arr(ui.rows, (x) => { const o = obj(x); return o.name ? { name: str(o.name, '', 32), value: str(o.value, '', 16), status: str(o.status, '', 14) } : null; }, fb.ui?.rows ?? [], 2, 5),
         }
       : fb.ui,
-    proof: { label: str(obj(r.proof).label, fb.proof.label, 40), names: arr(obj(r.proof).names, (x) => (typeof x === 'string' ? str(x, '', 28) : null), fb.proof.names, 3, 6) },
+    proof: { label: str(obj(r.proof).label, fb.proof.label, 40), names: arr(obj(r.proof).names, (x) => (typeof x === 'string' && x.trim().length <= 34 ? str(x, '', 34) : null), fb.proof.names, 3, 6) },
     features: { eyebrow: str(f.eyebrow, fb.features.eyebrow, 40), title: str(f.title, fb.features.title, 90), intro: str(f.intro, fb.features.intro, 200), items: arr(f.items, item, fb.features.items, 3, 6) },
     showcase: { eyebrow: str(sc.eyebrow, fb.showcase.eyebrow, 40), title: str(sc.title, fb.showcase.title, 90), body: str(sc.body, fb.showcase.body, 360), bullets: arr(sc.bullets, (x) => (typeof x === 'string' ? str(x, '', 90) : null), fb.showcase.bullets, 2, 4), imagePrompt: str(sc.imagePrompt, fb.showcase.imagePrompt, 300) },
     steps: { eyebrow: str(st.eyebrow, fb.steps.eyebrow, 40), title: str(st.title, fb.steps.title, 90), items: arr(st.items, item, fb.steps.items, 3, 4) },

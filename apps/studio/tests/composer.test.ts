@@ -89,6 +89,30 @@ describe('composed generation', () => {
   });
 });
 
+describe('content race', () => {
+  const cands = async (models: string[]) => {
+    const { buildCandidates } = await import('../lib/providers');
+    return buildCandidates(models.map((m, i) => ({ id: `r${i}`, provider: 'custom', baseUrl: mock.url, key: 'test', pinnedModel: m })) as never);
+  };
+  const msgs = [{ role: 'user' as const, content: 'go' }];
+
+  test('the race widens when the first models hang, so a good one still wins fast', async () => {
+    const { raceContent } = await import('../lib/compose/race');
+    const t = Date.now();
+    const r = await raceContent(await cands(['stall', 'stall', 'json']), 'social', 'sys', msgs, { signal: new AbortController().signal, deadlineMs: 40_000, maxTokens: 2000, widenMs: 300 });
+    assert.equal(r.cov, 1);
+    assert.ok(Date.now() - t < 5000, `took ${Date.now() - t} ms`);
+  });
+
+  test('past the soft deadline a half answer is used instead of waiting on a silent model', async () => {
+    const { raceContent } = await import('../lib/compose/race');
+    const t = Date.now();
+    const r = await raceContent(await cands(['json-half', 'stall']), 'social', 'sys', msgs, { signal: new AbortController().signal, deadlineMs: 40_000, maxTokens: 2000, softMs: 600, widenMs: 60_000 });
+    assert.equal(r.cov, 0.5);
+    assert.ok(Date.now() - t < 5000, `took ${Date.now() - t} ms`);
+  });
+});
+
 describe('composer units', () => {
   test('parseJsonLoose repairs what free models send', async () => {
     const { parseJsonLoose } = await import('../lib/compose/content');
@@ -115,6 +139,18 @@ describe('composer units', () => {
     const seven = Array.from({ length: 7 }, (_, i) => ({ kicker: `K${i}`, title: `Slide ${i}` }));
     assert.equal(normalizeSlides({ slides: seven }, fb, 8).slides.length, 7);
     assert.equal(normalizeSlides({ slides: seven.slice(0, 3) }, fb, 8).slides.length, 5);
+  });
+
+  test('long copy is clipped at a word, and overlong proof names are dropped rather than cut', async () => {
+    const { clip, normalizeLanding } = await import('../lib/compose/content');
+    const { fallbackLanding } = await import('../lib/compose/fallback');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    assert.equal(clip('average review time per standard contract', 36), 'average review time per standard');
+    assert.equal(clip('of missed clauses are part of the', 32), 'of missed clauses are part');
+    const plan = planDesign('Clearwater, a nonprofit for clean water in Sindh');
+    const names = ['Indus Community Trust', 'Sindh Rural Support Foundation Network International', 'Karachi Water Fund', 'Thar Education Network'];
+    const l = normalizeLanding({ proof: { label: 'Supported by', names } }, fallbackLanding(plan, 'Clearwater'));
+    assert.deepEqual(l.proof.names, ['Indus Community Trust', 'Karachi Water Fund', 'Thar Education Network']);
   });
 
   test('slop words and emoji are cleaned from model copy', async () => {

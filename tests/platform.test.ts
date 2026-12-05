@@ -86,6 +86,19 @@ test('brief understanding: industry, audience, deliverables and constraints', ()
   assert.equal(new Set(concepts.map((x) => x.archetypeId)).size, 3);
 });
 
+test('brief understanding: what the business is, not a stray word ("nail bar", "clean water", "photography studio")', () => {
+  const cases: Array<[string, string]> = [
+    ['Instagram story for Lumen Nail Bar in Karachi', 'beauty'],
+    ['Fieldnote, a meeting notes app for sales teams', 'saas'],
+    ['Wedding photography studio in Lahore called Mehndi & Co', 'events'],
+    ['Cocktail bar in Soho', 'food'],
+    ['Design studio in Berlin', 'agency'],
+    ['Wedding cake bakery', 'food'],
+  ];
+  for (const [b, want] of cases) assert.equal(analyzeBrief(b).industry, want, b);
+  assert.ok(!analyzeBrief('Clearwater, a nonprofit bringing clean water to villages').tone.includes('minimal'));
+});
+
 test('brief understanding: right-to-left comes from the script or an explicit ask, not a cuisine or culture', () => {
   for (const b of ['Saffron Table, a Persian restaurant in Toronto', 'Arabic coffee house in London', 'Urdu poetry night poster', 'Landing page for مقهى الشام, a cafe'])
     assert.equal(analyzeBrief(b).direction, 'ltr', b);

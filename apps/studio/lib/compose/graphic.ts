@@ -65,8 +65,8 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .chip{position:absolute;left:${pad}px;top:${safeTop}px}
 .tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
 .details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
-.mark{color:inherit}`;
-    inner = `<div class="top">${photo(c.imagePrompt, w, split, concept, c.headline, '', true)}<span class="eb chip" style="background:var(--color-canvas)">${esc(c.eyebrow)}</span></div>
+.mark{color:inherit}${p.band === 'accent' ? '.panel .mark i{background:currentColor;color:var(--color-accent)}' : ''}`;
+    inner = `<div class="top">${photo(c.imagePrompt, w, split, concept, c.headline, '', true)}<span class="eb chip" style="background:var(--color-canvas)${p.eyebrow === 'tag' ? ';color:var(--color-text)' : ''}">${esc(c.eyebrow)}</span></div>
 <div class="panel"><div><h1 class="head">${withHighlight(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
 <div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   } else {
@@ -109,7 +109,7 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .di-slide.acc{background:var(--color-accent);color:var(--color-on-accent)}
 .di-slide.inv .hl,.di-slide.acc .hl{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;background:none}
 .di-slide.inv .eb,.di-slide.acc .eb{color:inherit;background:color-mix(in oklch,currentColor 14%,transparent)}
-.di-slide.inv .mark i,.di-slide.acc .mark i{background:currentColor}
+.di-slide.inv .mark i,.di-slide.acc .mark i{color:inherit;background:currentColor}
 .di-slide.inv .mark i b{color:var(--color-text)}.di-slide.acc .mark i b{color:var(--color-accent)}
 .mark i b{font-weight:700}
 .chrome{display:flex;justify-content:space-between;align-items:center;font-size:${deck ? 24 : 22}px;position:relative;z-index:2}
@@ -121,7 +121,7 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .k{font-family:var(--font-mono);font-size:${deck ? 26 : 24}px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:28px;display:block}
 .di-slide.inv .k,.di-slide.acc .k{color:inherit;opacity:.8}
 .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:96px;align-items:center;flex:1;padding-block:40px}
-.stat b{display:block;font-family:var(--font-display);font-size:${deck ? 200 : 180}px;line-height:.9;letter-spacing:-.04em;color:var(--color-accent-text);font-variant-numeric:tabular-nums}
+.stat b{display:block;white-space:nowrap;font-family:var(--font-display);font-size:${deck ? 200 : 180}px;line-height:.9;letter-spacing:-.04em;color:var(--color-accent-text);font-variant-numeric:tabular-nums}
 .di-slide.inv .stat b,.di-slide.acc .stat b{color:inherit}
 .stat span{font-size:30px;opacity:.75}
 .bl{display:grid;gap:22px;margin-top:40px;font-size:${deck ? 32 : 30}px;padding:0;list-style:none}
@@ -149,6 +149,8 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
 .statement .b{max-width:52ch}
 `;
   const chrome = (i: number) => `<div class="chrome"><span class="mark" style="font-size:${deck ? 28 : 26}px"><i style="width:40px;height:40px;font-size:20px"><b>${initial(c.brand)}</b></i>${esc(c.brand)}</span>${deck ? `<span class="pg">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>` : `<span class="dots">${c.slides.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</span>`}</div>`;
+  // A stat stays on one line: the figure shrinks to its column instead of wrapping ("2 minutes").
+  const statSize = (v: string, width: number) => fitType(v, width, 400, { gw: 0.62, lh: 0.9, max: deck ? 200 : 180, min: 64, maxLines: 1 });
   const bullets = (b?: string[]) => (b?.length ? `<ul class="bl">${b.map((x) => `<li>${icon('check', 0, 34)}<span>${esc(x)}</span></li>`).join('')}</ul>` : '');
   const slides = c.slides
     .map((s, i) => {
@@ -161,9 +163,9 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
           ? `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h1 class="t xl">${esc(s.title)}</h1><p class="b">${esc(s.body)}</p></div><div class="media">${photo(c.imagePrompt, 880, 840, concept, s.title, '', true)}</div></div>`
           : `<div style="position:relative;flex:1;margin:40px -${pad}px;"><div class="media" style="position:absolute;inset:0;border-radius:0">${photo(c.imagePrompt, w, 700, concept, s.title, '', true)}</div></div><div><span class="k">${esc(s.kicker)}</span><h1 class="t">${esc(s.title)}</h1></div>`;
       } else if (s.data?.length && deck) {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 870 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div><div>${bars(s.data, s.labels ?? [])}</div></div>`;
       } else if (s.stat && deck) {
-        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="stat"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div></div>`;
+        mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="stat"><b style="font-size:${statSize(s.stat.value, deck ? 710 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div></div>`;
       } else if (deck && /product/i.test(s.kicker) && c.visual !== 'type') {
         mid = `<div class="cols"><div><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}</div><div class="ui">${(s.bullets?.length ? s.bullets : ['Live status', 'Risks flagged', 'Decisions logged']).map((x, j) => `<div class="row"><span>${esc(x)}</span><b class="ok">${icon('check', j, 28)}</b></div>`).join('')}</div></div>`;
       } else if (deck && !first && s.bullets && s.bullets.length >= 2) {
@@ -171,7 +173,7 @@ export function renderSlides(kind: 'carousel' | 'deck', c: SlidesContent, plan: 
       } else if (deck && !first && !s.stat) {
         mid = `<div class="statement"><span class="k">${esc(s.kicker)}</span><h2 class="t${last ? ' xl' : ''}">${esc(s.title)}</h2><p class="b">${esc(s.body)}</p></div>`;
       } else {
-        mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
+        mid = `<div style="position:relative;z-index:1"><span class="k">${esc(s.kicker)}</span><h${first ? 1 : 2} class="t${first || last ? ' xl' : ''}">${esc(s.title)}</h${first ? 1 : 2}><p class="b">${esc(s.body)}</p>${bullets(s.bullets)}${s.stat ? `<div class="stat" style="margin-top:48px"><b style="font-size:${statSize(s.stat.value, deck ? 1500 : 910)}px">${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>` : ''}</div>`;
       }
       const big = !first && !last && !deck ? `<span class="big-n" aria-hidden="true">${i}</span>` : '';
       const ring = (first || last) && !(first && c.visual === 'photo') ? '<div class="ring" aria-hidden="true"></div>' : '';

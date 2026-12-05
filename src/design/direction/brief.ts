@@ -77,13 +77,13 @@ const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
   { key: 'ai', re: /\b(ai|artificial intelligence|machine learning|ml|llm|copilot|agentic)\b/ },
   { key: 'devtools', re: /\b(developers?|devtools?|api|sdk|cli|ci\/cd|ci|deploy\w*|open source|infrastructure|devops)\b/ },
   { key: 'logistics', re: /\b(logistics|dispatch|fleet|shipping|freight|supply chain|warehouse|delivery operations|courier)\b/ },
-  { key: 'saas', re: /\b(saas|software|platform|b2b|workspace|productivity|startup)\b/ },
+  { key: 'saas', re: /\b(saas|software|platform|b2b|workspace|productivity|startup|crm|(?:notes?|note-taking|meeting|scheduling|project management|task|team|time[- ]tracking|invoicing|hiring|analytics) (?:app|tool)|for (?:sales|product|support|marketing|remote|engineering) teams)\b/ },
   { key: 'health', re: /\b(health|medical|clinic|hospital|patient|doctor|dental|pharma|therapy|telehealth)\b/ },
   { key: 'wellness', re: /\b(wellness|yoga|meditation|mindful\w*|spa|retreat|sleep|fitness coach)\b/ },
   { key: 'education', re: /\b(education|school|university|course|learning|academy|students?|tutor\w*)\b/ },
   { key: 'ecommerce', re: /\b(shop|store|e-?commerce|retail|marketplace|dtc|d2c)\b/ },
   { key: 'fashion', re: /\b(fashion|apparel|clothing|streetwear|couture|garment)\b/ },
-  { key: 'beauty', re: /\b(beauty|cosmetic\w*|skincare|makeup|salon|fragrance|perfume)\b/ },
+  { key: 'beauty', re: /\b(beauty|cosmetic\w*|skincare|makeup|salon|fragrance|perfume|nails?|manicure|pedicure|lash(es)?|brows?|barber\w*|hair ?(?:dresser|stylist|studio|care)|hairdress\w*)\b/ },
   { key: 'food', re: /\b(food|restaurant|cafe|coffee|bakery|bistro|kitchen|chef|recipe|bar|brewery|catering)\b/ },
   { key: 'hospitality', re: /\b(hotel|resort|hospitality|bnb|guesthouse|villa)\b/ },
   { key: 'travel', re: /\b(travel|tourism|airline|trip|voyage|tour|booking)\b/ },
@@ -105,7 +105,7 @@ const INDUSTRY_PATTERNS: Array<{ key: string; re: RegExp }> = [
 ];
 
 const TONE_LEXICON: Array<{ tags: string[]; re: RegExp }> = [
-  { tags: ['minimal', 'clean'], re: /\b(minimal\w*|clean|simple|uncluttered|stripped[- ]back)\b/ },
+  { tags: ['minimal', 'clean'], re: /\b(minimal\w*|clean(?!\s+(?:water|energy|air|power|beauty|eating|label|tech|fuel|cooking))|simple|uncluttered|stripped[- ]back)\b/ },
   { tags: ['bold'], re: /\b(bold|loud|striking|punchy|daring|statement)\b/ },
   { tags: ['playful', 'fun'], re: /\b(playful|fun|whimsical|quirky|cheerful|silly)\b/ },
   { tags: ['luxury', 'premium'], re: /\b(luxury|luxurious|premium|high-end|upscale|exclusive)\b/ },
@@ -195,6 +195,8 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
   // head of the description ("Fieldnote — a slow-living magazine about…" / "Fieldnote is a quarterly journal…").
   const head = (lower.match(/(?:—|–|-|:|\bis)\s+(?:an?|the|our)\s+([^.,;]{0,60})/)?.[1] ?? lower.slice(0, 80)).split(/\b(?:about|for|on|covering|that|which|with)\b/)[0];
   if (/\b(magazine|journal|publication|newsletter|podcast|zine|blog|newspaper|publisher)\b/.test(head)) industry = 'media';
+  // A wedding photographer's "studio" is not an agency.
+  if ((industry === 'agency' || industry === 'general') && /\b(wedding|bridal|elopement)/.test(lower)) industry = 'events';
 
   const tone: string[] = [];
   for (const t of TONE_LEXICON) if (t.re.test(lower)) for (const tag of t.tags) if (!tone.includes(tag)) tone.push(tag);
