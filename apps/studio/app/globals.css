@@ -1,48 +1,93 @@
 /* DI Studio brand system. One accent (signal), paper on ink, a grotesk with character, a serif for emphasis. */
-:root {
-  /* Brand: ink canvas, one gradient family (aqua, indigo, magenta), aqua as the working accent. See assets/brand. */
+:root,
+[data-theme='dark'] {
+  /* Surfaces and text. Names are semantic: --ink is the canvas, --paper is the foreground, in both themes. */
   --ink: #07080f;
-  --ink-2: #0e1119;
-  --ink-3: #1a1f2c;
-  --ink-4: #262c3c;
-  --line: rgba(167, 176, 194, 0.13);
-  --line-strong: rgba(167, 176, 194, 0.26);
-  --paper: #f5f7fb;
-  --paper-2: #d7dce8;
-  --mute: #a7b0c2;
-  --faint: #6e7891;
+  --ink-2: #0d0f17;
+  --ink-3: #151925;
+  --ink-4: #222838;
+  --line: rgba(160, 170, 195, 0.12);
+  --line-strong: rgba(160, 170, 195, 0.24);
+  --paper: #f2f4f8;
+  --paper-2: #d3d8e4;
+  --mute: #a3abbd;
+  --faint: #737b90;
+  --dot: rgba(160, 170, 195, 0.16);
+  --veil: rgba(7, 8, 15, 0.72);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+
+  /* Brand. The gradient is a signature, not a fill: the mark and a few hero moments only. */
   --aqua: #02fedc;
   --indigo: #5a5cff;
   --magenta: #f502fd;
-  --grad: linear-gradient(100deg, #02fedc 0%, #5a5cff 50%, #f502fd 100%);
-  --signal: #02fedc;
-  --signal-hover: #6dffec;
-  --signal-ink: #03211d;
-  --signal-soft: rgba(2, 254, 220, 0.1);
+  --grad: linear-gradient(100deg, #02fedc 0%, #5a5cff 52%, #f502fd 100%);
+  --accent: #7577ff;
+  --accent-strong: #5a5cff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(117, 119, 255, 0.14);
+  --measure: #f24df7;
+  --verified: #2bf5d8;
+
+  /* Kept for the Studio: --signal is the working accent. */
+  --signal: #7577ff;
+  --signal-hover: #9192ff;
+  --signal-ink: #ffffff;
+  --signal-soft: rgba(117, 119, 255, 0.14);
   --ok: #3ee6a8;
   --warn: #f5c451;
   --bad: #ff5c7a;
-
-  --font-display: 'Funnel Display', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Funnel Display', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --ink: #f7f8fa;
+  --ink-2: #ffffff;
+  --ink-3: #eef0f4;
+  --ink-4: #dfe3ea;
+  --line: rgba(11, 13, 20, 0.09);
+  --line-strong: rgba(11, 13, 20, 0.17);
+  --paper: #0b0d14;
+  --paper-2: #2a3040;
+  --mute: #4a5266;
+  --faint: #6a7287;
+  --dot: rgba(11, 13, 20, 0.13);
+  --veil: rgba(247, 248, 250, 0.78);
+  --shadow: 0 30px 70px -34px rgba(20, 24, 40, 0.35);
+  --accent: #4446e8;
+  --accent-strong: #4446e8;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(68, 70, 232, 0.1);
+  --measure: #b000b8;
+  --verified: #00806d;
+  --signal: #4446e8;
+  --signal-hover: #3537d4;
+  --signal-ink: #ffffff;
+  --signal-soft: rgba(68, 70, 232, 0.1);
+  --ok: #0f8a5f;
+  --warn: #a86a00;
+  --bad: #d12f4e;
+  color-scheme: light;
+}
+:root {
+  --font-display: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Host Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
-  --step-3: clamp(2rem, 1.6rem + 2vw, 3.2rem);
-  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
-  --step-5: clamp(3.2rem, 1.6rem + 7.6vw, 8.6rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.8vw, 1.9rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 4.6rem);
+  --step-5: clamp(3rem, 1.6rem + 6.4vw, 7.4rem);
 
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 22px;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
   --r-pill: 999px;
-  --container: 1320px;
+  --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
-  --section: clamp(72px, 9vw, 128px);
+  --section: clamp(72px, 8.5vw, 120px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
 }
@@ -91,9 +136,9 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-wrap: balance;
 }
 p {
@@ -138,7 +183,7 @@ p {
   font-family: var(--font-mono);
 }
 
-/* Buttons */
+/* Buttons. Primary is the accent; the ghost button is a hairline. */
 .btn {
   --bg: var(--paper);
   --fg: var(--ink);
@@ -146,34 +191,41 @@ p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 46px;
+  padding: 0 20px;
   border-radius: var(--r-pill);
   border: 1px solid transparent;
   background: var(--bg);
   color: var(--fg);
   font-weight: 550;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.5s var(--ease-spring), background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: transform 0.5s var(--ease-spring), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.3s;
   white-space: nowrap;
 }
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .btn:active {
   transform: translateY(0) scale(0.98);
   transition-duration: 0.1s;
 }
-.btn-signal {
+.btn-signal,
+.btn-primary {
+  --bg: var(--accent-strong);
+  --fg: var(--accent-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 30px -12px var(--accent-strong);
+}
+.btn-signal:hover,
+.btn-primary:hover {
+  --bg: var(--signal-hover);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 16px 40px -12px var(--accent-strong);
+}
+.btn-ink {
   --bg: var(--paper);
   --fg: var(--ink);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 10px 40px -10px rgba(90, 92, 255, 0.75), 0 0 0 4px rgba(2, 254, 220, 0.0);
-}
-.btn-signal:hover {
-  --bg: #ffffff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset, 0 14px 50px -8px rgba(90, 92, 255, 0.95), 0 0 0 4px rgba(2, 254, 220, 0.18);
 }
 .btn-ghost {
   --bg: transparent;
@@ -198,6 +250,40 @@ p {
   height: 18px;
 }
 
+/* Round icon buttons, including the theme toggle (used by the site and the Studio). */
+.icon-btn,
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.icon-btn:hover,
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--accent-soft);
+}
+.icon-btn svg,
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle svg {
+  transition: transform 0.6s var(--ease-spring);
+}
+[data-theme='light'] .theme-toggle svg {
+  transform: rotate(180deg);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -213,15 +299,15 @@ p {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--grad);
-  box-shadow: 0 0 10px rgba(2, 254, 220, 0.7);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* Reveal on scroll: visible by default, enhanced only when JS runs. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(8px);
+  transform: translateY(18px);
+  filter: blur(6px);
   transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-out), filter 0.9s var(--ease-out);
   transition-delay: calc(var(--i, 0) * 70ms);
 }

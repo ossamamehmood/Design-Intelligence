@@ -18,18 +18,28 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-export const viewport: Viewport = { themeColor: '#07080F', colorScheme: 'dark' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#07080F' },
+    { media: '(prefers-color-scheme: light)', color: '#F7F8FA' },
+  ],
+  colorScheme: 'dark light',
+};
+
+// Runs before paint so the page never flashes the wrong theme.
+const THEME = `try{var t=localStorage.getItem('di-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&family=Geist+Mono:wght@400;500&display=swap"
         />
       </head>
       <body>{children}</body>

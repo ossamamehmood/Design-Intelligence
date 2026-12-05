@@ -1,16 +1,34 @@
-:root{
-  --di-ink: #07080F;
-  --di-ink-2: #0E1119;
-  --di-ink-3: #1A1F2C;
-  --di-line: #262C3C;
-  --di-paper: #F5F7FB;
-  --di-mist: #A7B0C2;
-  --di-slate: #6E7891;
+:root,
+[data-theme='dark'] {
+  --di-canvas: #07080F;
+  --di-surface: #0D0F17;
+  --di-well: #151925;
+  --di-raised: #222838;
+  --di-text: #F2F4F8;
+  --di-muted: #A3ABBD;
+  --di-faint: #737B90;
+  --di-accent: #7577FF;
+  --di-verified: #2BF5D8;
+  --di-measure: #F24DF7;
+}
+[data-theme='light'] {
+  --di-canvas: #F7F8FA;
+  --di-surface: #FFFFFF;
+  --di-well: #EEF0F4;
+  --di-raised: #DFE3EA;
+  --di-text: #0B0D14;
+  --di-muted: #4A5266;
+  --di-faint: #6A7287;
+  --di-accent: #4446E8;
+  --di-verified: #00806D;
+  --di-measure: #B000B8;
+}
+:root {
   --di-aqua: #02FEDC;
   --di-indigo: #5A5CFF;
   --di-magenta: #F502FD;
-  --di-gradient: linear-gradient(110deg, #02FEDC 0%, #5A5CFF 50%, #F502FD 100%);
-  --di-font-display: 'Funnel Display', 'Geist', system-ui, sans-serif;
-  --di-font-body: 'Geist', system-ui, sans-serif;
+  --di-gradient: linear-gradient(135deg, #02FEDC 0%, #5A5CFF 50%, #F502FD 100%);
+  --di-font-display: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --di-font-body: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
   --di-font-mono: 'Geist Mono', ui-monospace, monospace;
 }

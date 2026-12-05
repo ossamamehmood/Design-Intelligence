@@ -120,12 +120,12 @@ Everything DI looks like is in [`assets/brand`](assets/brand) and on the live [b
 
 | Asset | Files |
 |---|---|
-| The lens mark | `di-mark.svg`, `di-mark-glyph.svg`, `di-mark-white.svg`, `di-mark-ink.svg`, `favicon.svg`, app icons at 180, 192 and 512 px |
-| Wordmark and lockups | `di-wordmark-{dark,light,gradient}.svg`, `di-lockup-{dark,light}.svg`, `di-lockup-stacked-{dark,light}.svg` |
-| Colour and type tokens | `tokens.json`, `tokens.css` |
+| The mark | `di-mark.svg` (app tile), `di-mark-glyph.svg`, `di-mark-glyph-light.svg`, `di-mark-white.svg`, `di-mark-ink.svg`, `favicon.svg`, app icons at 180, 192 and 512 px |
+| Wordmark and lockups | `di-wordmark-{dark,light}.svg`, `di-lockup-{dark,light}.svg`, `di-lockup-stacked-{dark,light}.svg` |
+| Colour and type tokens, light and dark | `tokens.json`, `tokens.css` |
 | Social card | `og.png` (1200 x 630) |
 
-The palette is the banner's gradient, aqua `#02FEDC` to indigo `#5A5CFF` to magenta `#F502FD`, on Ink `#07080F` with Paper `#F5F7FB` for text. Headlines are set in Funnel Display, body in Geist and code in Geist Mono. The mark is a lens: a rounded tile, a ring and a pupil, drawn on a 128 grid. [`scripts/brand/build_brand.py`](scripts/brand/build_brand.py) regenerates every file.
+The mark is a square and a half circle with a gap between them. The square is design, the half circle is intelligence, together they read as a D, and the gap is the I: the text cursor where every brief begins. The site and the Studio run in light and dark. Neutrals do most of the work, indigo (`#7577FF` dark, `#4446E8` light) means you can click it, aqua means a check passed and magenta marks measurements. The aqua to indigo to magenta gradient (`#02FEDC`, `#5A5CFF`, `#F502FD`) only ever fills the half circle and one signature moment per view. Type is Host Grotesk for display and body, Geist Mono for labels and code. [`scripts/brand/build_brand.py`](scripts/brand/build_brand.py) regenerates the SVGs and tokens, and [`scripts/brand/render_png.mjs`](scripts/brand/render_png.mjs) renders the icons and the social card.
 
 ## Type one thing
 

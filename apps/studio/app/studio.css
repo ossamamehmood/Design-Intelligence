@@ -164,7 +164,7 @@
   border-radius: var(--r-md);
   background: var(--ink-2);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--shadow);
 }
 .menu button {
   display: block;
@@ -446,7 +446,7 @@ kbd {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
   min-width: 0;
-  background: radial-gradient(circle at 1px 1px, rgba(237, 233, 225, 0.07) 1px, transparent 0) 0 0 / 22px 22px, #0e0e10;
+  background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 22px 22px, var(--ink-3);
 }
 .canvas-bar {
   display: flex;
@@ -848,7 +848,7 @@ kbd {
   border: 1px solid var(--line-strong);
   background: var(--ink-2);
   color: var(--paper);
-  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--shadow);
 }
 .dlg::backdrop {
   background: rgba(5, 5, 6, 0.7);
@@ -968,7 +968,7 @@ kbd {
   background: var(--paper);
   color: var(--ink);
   font-size: 0.86rem;
-  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--shadow);
   animation: toast-in 0.5s var(--ease-spring);
 }
 @keyframes toast-in {
