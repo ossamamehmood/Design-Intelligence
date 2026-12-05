@@ -5,8 +5,8 @@
   "lines": [
     {
       "id": "hook",
-      "text": "Every design starts with a blinking cursor.",
-      "seconds": 2.368
+      "text": "Every design starts as a blank canvas.",
+      "seconds": 2.24
     },
     {
       "id": "tension",
@@ -30,13 +30,13 @@
     },
     {
       "id": "range",
-      "text": "Websites, brands, decks and posts. On free models, with no keys.",
-      "seconds": 4.117
+      "text": "Websites, brands, decks and posts. Every one designed, not templated.",
+      "seconds": 4.288
     },
     {
       "id": "anyai",
-      "text": "Right inside Claude, ChatGPT, Cursor, or the AI you already use.",
-      "seconds": 4.864
+      "text": "And it works inside the AI tools you already use.",
+      "seconds": 2.88
     },
     {
       "id": "sign",

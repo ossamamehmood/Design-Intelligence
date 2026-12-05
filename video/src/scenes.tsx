@@ -11,21 +11,49 @@ const D = DARK;
 const L = LIGHT;
 
 // ===================================================================================================== 1. HOOK
-/** An empty canvas and one blinking cursor. */
+const COLD = [
+  { src: 'shots/kiln-desktop.jpg', name: 'Kiln', kind: 'Website' },
+  { src: 'shots/tidewell-desktop.jpg', name: 'Tidewell', kind: 'Website' },
+  { src: 'shots/orbit-desktop.jpg', name: 'Orbit', kind: 'Website' },
+];
+const CW = 1440, CH = 810;
+
+/** Cold open: three finished pages cut on the beat, then everything collapses back into one empty canvas. */
 export const Hook: React.FC = () => {
   const frame = useCurrentFrame();
-  const push = interpolate(frame, [0, s(4)], [1, 1.07], clamp);
-  const rulers = prog(frame, 0.2, 1.4, INOUT);
-  const cap = prog(frame, 1.2, 0.8);
-  const leave = prog(frame, 3.55, 0.45, IN);
+  const t = T(frame);
+  const idx = Math.min(COLD.length - 1, CUE.cold.filter((c) => t >= c).length - 1);
+  const at = CUE.cold[idx];
+  const settle = prog(frame, at, 0.45);
+  const collapse = prog(frame, CUE.blank - 0.18, 0.22, IN);
+  const flash = interpolate(frame, [s(at), s(at + 0.18)], [0.18, 0], clamp) + (t >= CUE.blank ? interpolate(frame, [s(CUE.blank), s(CUE.blank + 0.3)], [0.22, 0], clamp) : 0);
+  const blank = t >= CUE.blank;
+  const rulers = prog(frame, CUE.blank + 0.1, 1.1, INOUT);
+  const cap = prog(frame, 2.3, 0.7);
+  const leave = prog(frame, 3.6, 0.4, IN);
+  const push = interpolate(frame, [s(CUE.blank), s(4)], [1, 1.06], clamp);
+  const c = COLD[idx];
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push * (1 - leave * 0.06)})` }}><Dots th={D} /></div>
-      <div style={{ opacity: 1 - leave }}><Rulers th={D} p={rulers} /></div>
-      <div style={{ position: 'absolute', left: 960 - 7, top: 540 - 90, width: 14, height: 180, borderRadius: 4, background: `linear-gradient(180deg, ${BRAND.aqua}, ${BRAND.indigo} 55%, ${BRAND.magenta})`, opacity: blink(frame, 0.3) * interpolate(frame, [0, 8], [0, 1], clamp), boxShadow: `0 0 60px rgba(90,92,255,.5)`, transform: `scale(${push})` }} />
+      <div style={{ position: 'absolute', inset: 0, transform: `scale(${push * (1 - leave * 0.05)})` }}><Dots th={D} /></div>
+      {!blank && (
+        <div style={{ position: 'absolute', left: (1920 - CW) / 2, top: (1080 - CH) / 2 + 20, width: CW, height: CH, transform: `scale(${(1.05 - settle * 0.05) * (1 - collapse)})`, opacity: 1 - collapse * 0.6, transformOrigin: '50% 50%' }}>
+          <div style={{ position: 'absolute', top: -40, left: 0, right: 0, display: 'flex', justifyContent: 'space-between' }}>
+            <FrameLabel th={D} n={String(idx + 1).padStart(2, '0')} size={17}>{c.name}</FrameLabel>
+            <span style={{ font: `500 17px ${F.mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: D.measure }}>{c.kind} · 1440</span>
+          </div>
+          <Shot th={D} src={c.src} w={CW} h={CH} radius={4} />
+          <Sel th={D} x={0} y={0} w={CW} h={CH} />
+        </div>
+      )}
+      {blank && <div style={{ opacity: 1 - leave }}><Rulers th={D} p={rulers} /></div>}
+      {blank && (
+        <div style={{ position: 'absolute', left: 960 - 7, top: 540 - 90, width: 14, height: 180, borderRadius: 4, background: `linear-gradient(180deg, ${BRAND.aqua}, ${BRAND.indigo} 55%, ${BRAND.magenta})`, opacity: blink(frame, CUE.blank + 0.5), boxShadow: '0 0 60px rgba(90,92,255,.5)', transform: `scale(${push})` }} />
+      )}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', opacity: cap * (1 - leave) }}>
         <FrameLabel th={D} n="00" size={17}>untitled · 1440 × 900</FrameLabel>
       </div>
+      <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: flash, pointerEvents: 'none' }} />
     </AbsoluteFill>
   );
 };
@@ -149,7 +177,8 @@ export const Canvas: React.FC = () => {
   const scan = interpolate(t, [CUE.scan, CUE.scan + 1.2], [0, 1], clamp);
   const cur = wireOn && wireIdx >= 0 && wireIdx < KILN_FRAMES.length ? KILN_FRAMES[wireIdx] : null;
   const ratio = contrast(KILN.palette[3], KILN.palette[0]);
-  const clock = Math.min(18.9, Math.max(0, ((t - 14) / 13) * 18.9));
+  const done = t >= CUE.checks[2] + 0.2;
+  const status = done ? 'Checked' : t >= CUE.render ? 'Building' : 'Thinking';
 
   const rows: [string, React.ReactNode, number][] = [
     ['Direction', 'Editorial warmth', CUE.rows[0]],
@@ -171,12 +200,14 @@ export const Canvas: React.FC = () => {
         <div style={{ position: 'absolute', left: WX, top: WY, width: WW, height: WH, borderRadius: 20, background: D.surface, boxShadow: `0 0 0 1px ${D.lineStrong}, ${D.shadow}`, overflow: 'hidden' }}>
           <div style={{ height: TOP, display: 'flex', alignItems: 'center', gap: 20, padding: '0 22px', borderBottom: `1px solid ${D.line}` }}>
             <div style={{ display: 'flex', gap: 8 }}>{[0, 1, 2].map((i) => <i key={i} style={{ width: 12, height: 12, borderRadius: 6, background: D.raised }} />)}</div>
-            <span style={{ font: `500 16px ${F.mono}`, color: D.muted }}>kiln.studio</span>
+            <span style={{ font: `500 16px ${F.mono}`, letterSpacing: '0.04em', color: D.muted, whiteSpace: 'nowrap' }}>Kiln / Home</span>
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 12, height: 42, padding: '0 14px 0 8px', borderRadius: 11, border: `1px solid ${D.line}`, background: D.canvas, overflow: 'hidden' }}>
               <span style={{ padding: '4px 9px', borderRadius: 6, background: D.accentSoft, color: D.accent, font: `500 13px ${F.mono}`, letterSpacing: '0.06em' }}>BRIEF</span>
               <Typed text={KILN.brief} from={CUE.typeStart} to={CUE.typeEnd} caret={D.accent} style={{ font: `400 19px ${F.sans}`, color: '#D3D8E4', whiteSpace: 'nowrap' }} />
             </div>
-            <span style={{ font: `500 18px ${F.mono}`, color: t > 27 ? D.verified : D.muted, minWidth: 70, textAlign: 'right' }}>{clock.toFixed(1)} s</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, minWidth: 128, justifyContent: 'center', padding: '7px 14px', borderRadius: 99, background: done ? 'rgba(43,245,216,.12)' : D.accentSoft, color: done ? D.verified : D.accent, font: `500 15px ${F.mono}`, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              <i style={{ width: 8, height: 8, borderRadius: 4, background: 'currentColor', opacity: done ? 1 : 0.35 + 0.65 * blink(frame, 14) }} />{status}
+            </span>
           </div>
           <div style={{ position: 'absolute', left: 0, top: TOP, width: STAGE_W, height: STAGE_H, background: `radial-gradient(circle at 1px 1px, ${D.dot} 1px, transparent 0) 0 0 / 22px 22px, ${D.well}` }} />
           {/* inspector */}
@@ -248,33 +279,33 @@ export const Canvas: React.FC = () => {
 // ===================================================================================================== 6. RANGE (light)
 const BOARDS: { src: string; x: number; y: number; w: number; h: number; label: string; meta: string }[] = [
   // top row, bottoms aligned at y = -140
-  { src: 'shots/g10-social.jpg', x: -1040, y: -680, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/g15-social.jpg', x: -512, y: -680, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/kiln-desktop.jpg', x: 0, y: -740, w: 960, h: 600, label: 'Kiln', meta: '18.9 s' },
-  { src: 'shots/g20-social.jpg', x: 1040, y: -680, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/g35-social.jpg', x: 1568, y: -680, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/g4-deck.jpg', x: 2080, y: -680, w: 960, h: 540, label: 'Pitch deck', meta: '1920 × 1080' },
-  // the four other showcase sites
-  { src: 'shots/ledger-desktop.jpg', x: -1040, y: 0, w: 960, h: 600, label: 'Ledger Lane', meta: '30.3 s' },
-  { src: 'shots/tidewell-desktop.jpg', x: 0, y: 0, w: 960, h: 600, label: 'Tidewell', meta: '23.5 s' },
-  { src: 'shots/orbit-desktop.jpg', x: 1040, y: 0, w: 960, h: 600, label: 'Orbit', meta: '29.9 s' },
-  { src: 'shots/noma-desktop.jpg', x: 2080, y: 0, w: 960, h: 600, label: 'Noma Coffee', meta: '23.6 s' },
+  { src: 'shots/post-ledgerly-light.jpg', x: -1040, y: -680, w: 432, h: 540, label: 'Ledgerly', meta: 'Post · 4:5' },
+  { src: 'shots/post-brewlab-green.jpg', x: -512, y: -680, w: 432, h: 540, label: 'Brewlab', meta: 'Post · 4:5' },
+  { src: 'shots/kiln-desktop.jpg', x: 0, y: -740, w: 960, h: 600, label: 'Kiln', meta: 'Website' },
+  { src: 'shots/post-harbour-teal.jpg', x: 1040, y: -680, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
+  { src: 'shots/post-harbour-lineup.jpg', x: 1568, y: -680, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
+  { src: 'shots/deck-brewlab-problem.jpg', x: 2080, y: -680, w: 960, h: 540, label: 'Brewlab', meta: 'Deck · 16:9' },
+  // the four other showcase sites, cropped above their in-page app mock-ups
+  { src: 'shots/ledger-desktop.jpg', x: -1040, y: 0, w: 960, h: 525, label: 'Ledger Lane', meta: 'Website' },
+  { src: 'shots/tidewell-desktop.jpg', x: 0, y: 0, w: 960, h: 525, label: 'Tidewell', meta: 'Website' },
+  { src: 'shots/orbit-desktop.jpg', x: 1040, y: 0, w: 960, h: 525, label: 'Orbit', meta: 'Website' },
+  { src: 'shots/noma-desktop.jpg', x: 2080, y: 0, w: 960, h: 525, label: 'Noma Coffee', meta: 'Website' },
   // bottom row
-  { src: 'shots/g14-deck.jpg', x: -1040, y: 700, w: 960, h: 540, label: 'Pitch deck', meta: '1920 × 1080' },
-  { src: 'shots/g19-deck.jpg', x: 0, y: 700, w: 960, h: 540, label: 'Pitch deck', meta: '1920 × 1080' },
-  { src: 'shots/g0-social.jpg', x: 1040, y: 700, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/g5-social.jpg', x: 1568, y: 700, w: 432, h: 540, label: 'Post', meta: '1080 × 1350' },
-  { src: 'shots/g24-deck.jpg', x: 2080, y: 700, w: 960, h: 540, label: 'Pitch deck', meta: '1920 × 1080' },
+  { src: 'shots/deck-brewlab-title.jpg', x: -1040, y: 625, w: 960, h: 540, label: 'Brewlab', meta: 'Deck · 16:9' },
+  { src: 'shots/deck-ledgerly-title.jpg', x: 0, y: 625, w: 960, h: 540, label: 'Ledgerly', meta: 'Deck · 16:9' },
+  { src: 'shots/post-brewlab-cream.jpg', x: 1040, y: 625, w: 432, h: 540, label: 'Brewlab', meta: 'Post · 4:5' },
+  { src: 'shots/post-harbour-dark.jpg', x: 1568, y: 625, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
+  { src: 'shots/deck-harbour-title.jpg', x: 2080, y: 625, w: 960, h: 540, label: 'Harbour Lights', meta: 'Deck · 16:9' },
 ];
 
 /** The theme flips to light; the camera pulls out over everything DI made. */
 export const Range: React.FC = () => {
   const frame = useCurrentFrame();
   const t = T(frame);
-  const zoom = interpolate(t, [CUE.flipLight, 30.2, 33.8], [1.05, 0.7, 0.4], { ...clamp, easing: INOUT });
-  const cx = interpolate(t, [CUE.flipLight, 33.8], [480, 1000], { ...clamp, easing: INOUT });
-  const cy = interpolate(t, [CUE.flipLight, 33.8], [300, 270], { ...clamp, easing: INOUT });
-  const pill = prog(frame, 30.9, 0.5);
+  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.05, 0.7, 0.4, 0.385], { ...clamp, easing: INOUT });
+  const cx = interpolate(t, [CUE.flipLight, 32.6], [480, 1000], { ...clamp, easing: INOUT });
+  const cy = interpolate(t, [CUE.flipLight, 32.6], [262, 212], { ...clamp, easing: INOUT });
+  const pill = prog(frame, 32.5, 0.5);
   return (
     <AbsoluteFill style={{ background: L.canvas }}>
       <Dots th={L} scale={zoom} x={960 - cx * zoom} y={540 - cy * zoom} fade={false} />
@@ -295,7 +326,7 @@ export const Range: React.FC = () => {
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 40, textAlign: 'center', opacity: pill, transform: `translateY(${(1 - pill) * 16}px)` }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 16, padding: '18px 30px', borderRadius: 99, background: L.surface, boxShadow: `0 0 0 1px ${L.lineStrong}, ${L.shadow}`, font: `500 30px ${F.sans}`, letterSpacing: '-0.02em', color: L.text }}>
           <i style={{ width: 14, height: 14, borderRadius: 7, background: L.verified, boxShadow: '0 0 0 6px rgba(0,128,109,.15)' }} />
-          Free models · No API keys
+          Designed, not templated
         </span>
       </div>
     </AbsoluteFill>
@@ -303,41 +334,64 @@ export const Range: React.FC = () => {
 };
 
 // ===================================================================================================== 7. ANY AI (light)
-const CLIENTS = ['Claude', 'ChatGPT', 'Cursor', 'Codex', 'Gemini CLI', 'VS Code', 'Copilot', 'Windsurf', 'Zed', 'Ollama'];
-const TERM: [string, number, number, string][] = [
-  ['$ npx skills add ossamamehmood/Design-Intelligence', 34.0, 34.9, '#F2F4F8'],
-  ['✓ 20 DI skill packs and the MCP server are ready', 35.05, 35.15, '#2BF5D8'],
-  ['> Design a landing page for Kiln, a pottery studio in Lisbon', 35.4, 36.4, '#F2F4F8'],
-  ['  di_search_skills → di-landing-pages, di-typography', 36.6, 36.7, '#9192FF'],
-  ['  direction Editorial warmth · type Fraunces + Inter', 37.0, 37.1, '#A3ABBD'],
-  ['✓ kiln.html · 18.9 s · 0 layout issues', 37.5, 37.6, '#2BF5D8'],
-];
+const PLACES = ['Chat apps', 'Code editors', 'Terminals', 'Agents'];
+const STEPS: [string, string, number][] = [['Direction', 'Editorial warmth', 36.5], ['Type', 'Fraunces + Inter', 36.85], ['Checked at', '390 · 820 · 1440', 37.2]];
 
+/** DI working inside a generic AI assistant: a brief goes in, decisions and a finished page come back. */
 export const AnyAI: React.FC = () => {
   const frame = useCurrentFrame();
-  const enter = prog(frame, 33.85, 0.6);
-  const leave = prog(frame, 39.2, 0.3, IN);
+  const enter = prog(frame, 33.95, 0.6);
+  const leave = prog(frame, 39.15, 0.35, IN);
+  const reply = prog(frame, 36.05, 0.4);
+  const card = prog(frame, 37.55, 0.6);
+  const X = 300, Y = 236, W = 1320, H = 530;
   return (
     <AbsoluteFill style={{ background: L.canvas }}>
       <Dots th={L} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 96, textAlign: 'center', opacity: 1 - leave }}>
         <div style={{ font: `600 76px ${F.sans}`, letterSpacing: '-0.05em', color: L.text }}><Words text="Inside the AI you already use." at={34.25} stagger={0.08} /></div>
       </div>
-      <div style={{ position: 'absolute', left: 300, top: 260, width: 1320, height: 440, borderRadius: 18, background: '#0B0D14', boxShadow: `0 0 0 1px ${L.lineStrong}, ${L.shadow}`, opacity: enter * (1 - leave), transform: `translateY(${(1 - enter) * 40}px)`, overflow: 'hidden' }}>
-        <div style={{ height: 46, display: 'flex', alignItems: 'center', gap: 8, padding: '0 18px', borderBottom: '1px solid rgba(160,170,195,.14)' }}>
-          {[0, 1, 2].map((i) => <i key={i} style={{ width: 11, height: 11, borderRadius: 6, background: '#2A3040' }} />)}
-          <span style={{ margin: '0 auto', font: `500 14px ${F.mono}`, color: '#737B90' }}>any agent · terminal</span>
+      <div style={{ position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 20, background: L.surface, boxShadow: `0 0 0 1px ${L.lineStrong}, ${L.shadow}`, opacity: enter * (1 - leave), transform: `translateY(${(1 - enter) * 40}px)`, overflow: 'hidden' }}>
+        <div style={{ height: 52, display: 'flex', alignItems: 'center', gap: 8, padding: '0 20px', borderBottom: `1px solid ${L.line}` }}>
+          {[0, 1, 2].map((i) => <i key={i} style={{ width: 11, height: 11, borderRadius: 6, background: L.raised }} />)}
+          <span style={{ margin: '0 auto', font: `500 15px ${F.mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: L.faint }}>Your AI assistant</span>
+          <span style={{ width: 49 }} />
         </div>
-        <div style={{ padding: '28px 34px', display: 'grid', gap: 16 }}>
-          {TERM.map(([line, a, b, col]) => (frame >= s(a) ? <div key={line} style={{ font: `400 25px ${F.mono}`, color: col, whiteSpace: 'pre' }}><Typed text={line} from={a} to={b} /></div> : null))}
+        <div style={{ padding: '30px 40px', display: 'grid', gap: 26 }}>
+          {/* the brief */}
+          <div style={{ justifySelf: 'end', maxWidth: 820, padding: '16px 22px', borderRadius: '18px 18px 4px 18px', background: L.accentSoft, color: L.text, font: `400 25px ${F.sans}`, letterSpacing: '-0.01em', opacity: prog(frame, 34.45, 0.3) }}>
+            <Typed text="Design a landing page for Kiln, a pottery studio in Lisbon." from={34.6} to={35.75} caret={frame < s(36.0) ? L.accent : undefined} />
+          </div>
+          {/* the answer */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 36, alignItems: 'start', opacity: reply, transform: `translateY(${(1 - reply) * 14}px)` }}>
+            <div style={{ display: 'grid', gap: 18 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Mark size={38} square={L.text} />
+                <span style={{ font: `600 22px ${F.sans}`, letterSpacing: '-0.02em', color: L.text }}>Design Intelligence</span>
+              </div>
+              {STEPS.map(([k, v, at]) => {
+                const p = prog(frame, at, 0.35);
+                return (
+                  <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 14, opacity: p, transform: `translateX(${(1 - p) * 10}px)`, font: `400 23px ${F.sans}`, color: L.muted }}>
+                    <span style={{ width: 26, height: 26, borderRadius: 13, display: 'grid', placeItems: 'center', background: 'rgba(0,128,109,.12)' }}>
+                      <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke={L.verified} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </span>
+                    {k}<b style={{ font: `500 21px ${F.mono}`, color: L.text, fontWeight: 500 }}>{v}</b>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ position: 'relative', height: 325, opacity: card, transform: `translateY(${(1 - card) * 24}px) scale(${0.97 + card * 0.03})` }}>
+              <Shot th={L} src="shots/kiln-desktop.jpg" w={520} h={325} radius={10} />
+              <div style={{ position: 'absolute', left: 12, bottom: 12, padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,.92)', boxShadow: `0 0 0 1px ${L.line}`, font: `500 14px ${F.mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: L.text }}>Kiln · Home</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 120, right: 120, top: 770, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, opacity: 1 - leave }}>
-        {CLIENTS.map((c, i) => {
-          const p = prog(frame, CUE.clients + i * 0.09, 0.45);
-          return (
-            <span key={c} style={{ padding: '14px 26px', borderRadius: 99, background: L.surface, boxShadow: `0 0 0 1px ${L.lineStrong}`, font: `500 30px ${F.sans}`, letterSpacing: '-0.02em', color: L.text, opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>{c}</span>
-          );
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 846, display: 'flex', justifyContent: 'center', gap: 18, opacity: 1 - leave }}>
+        {PLACES.map((c, i) => {
+          const p = prog(frame, CUE.clients + 1.3 + i * 0.12, 0.45);
+          return <span key={c} style={{ padding: '14px 28px', borderRadius: 99, background: L.surface, boxShadow: `0 0 0 1px ${L.lineStrong}`, font: `500 28px ${F.sans}`, letterSpacing: '-0.02em', color: L.text, opacity: p, transform: `translateY(${(1 - p) * 20}px)` }}>{c}</span>;
         })}
       </div>
     </AbsoluteFill>
@@ -347,28 +401,31 @@ export const AnyAI: React.FC = () => {
 // ===================================================================================================== 8. SIGN
 export const Sign: React.FC = () => {
   const frame = useCurrentFrame();
-  const open = useSpring(CUE.lockup + 0.1, { damping: 16, stiffness: 110 });
-  const word = prog(frame, CUE.lockup + 0.45, 0.8);
+  const opened = useSpring(CUE.lockup + 0.1, { damping: 16, stiffness: 110 });
+  // The bookend: the tagline leaves, the wordmark folds away, and the mark closes back into the cursor it opened from.
+  const tagOut = prog(frame, CUE.close, 0.45, IN);
+  const fold = prog(frame, CUE.close + 0.25, 0.65, INOUT);
+  const travel = prog(frame, CUE.close + 0.35, 0.85, INOUT);
+  const shut = prog(frame, CUE.close + 1.0, 0.5, INOUT);
+  const open = opened * (1 - shut);
+  const word = prog(frame, CUE.lockup + 0.45, 0.8) * (1 - fold);
   const tag = prog(frame, CUE.tagline, 0.8);
-  const url = prog(frame, 43.6, 0.7);
+  const tag2 = prog(frame, CUE.tagline + 0.45, 0.8);
+  const M = 168;
+  const scale = 1 + travel * 0.75;
+  const top = 296 + travel * (540 - M / 2 - 296);
+  const cursorBlink = frame >= s(CUE.close + 1.5) ? blink(frame, CUE.close + 1.5) : 1;
   return (
     <AbsoluteFill style={{ background: D.canvas }}>
       <Dots th={D} />
-      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 40%, rgba(90,92,255,${0.22 * open}), transparent 42%)` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 }}>
-        <Mark size={168} open={open} cursor={1 - open} />
+      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% ${45 + travel * 5}%, rgba(90,92,255,${0.22 * Math.max(open, 0.35)}), transparent 42%)` }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 * (1 - fold) }}>
+        <Mark size={M} open={open} cursor={(1 - open) * cursorBlink} style={{ transform: `translateX(${-travel * (11 / 128) * M * scale}px) scale(${scale})` }} />
         <div style={{ font: `600 108px ${F.sans}`, letterSpacing: '-0.05em', color: D.text, opacity: word, transform: `translateX(${(1 - word) * -24}px)`, filter: `blur(${(1 - word) * 8}px)`, width: word * 1040, overflow: 'hidden', whiteSpace: 'nowrap' }}>Design Intelligence</div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 520, textAlign: 'center', font: `600 104px ${F.sans}`, letterSpacing: '-0.055em', lineHeight: 1.02 }}>
-        <div style={{ color: D.text, opacity: tag, transform: `translateY(${(1 - tag) * 22}px)`, filter: `blur(${(1 - tag) * 8}px)` }}>
-          Brief in.<span style={{ display: 'inline-block', width: 10, height: 88, marginLeft: 12, verticalAlign: -6, borderRadius: 3, background: `linear-gradient(180deg, ${BRAND.aqua}, ${BRAND.indigo} 55%, ${BRAND.magenta})`, opacity: blink(frame, CUE.tagline + 0.8) }} />
-        </div>
-        <div style={{ color: D.muted, opacity: prog(frame, CUE.tagline + 0.45, 0.8), transform: `translateY(${(1 - prog(frame, CUE.tagline + 0.45, 0.8)) * 22}px)` }}>Finished design out.</div>
-      </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 880, textAlign: 'center', opacity: url }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, padding: '14px 26px', borderRadius: 99, boxShadow: `0 0 0 1px ${D.lineStrong}`, background: D.surface, font: `500 28px ${F.mono}`, color: D.text }}>
-          <i style={{ width: 11, height: 11, borderRadius: 6, background: D.verified }} />di-studio.vercel.app
-        </span>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 566, textAlign: 'center', font: `600 104px ${F.sans}`, letterSpacing: '-0.055em', lineHeight: 1.02, opacity: 1 - tagOut, filter: `blur(${tagOut * 8}px)` }}>
+        <div style={{ color: D.text, opacity: tag, transform: `translateY(${(1 - tag) * 22}px)`, filter: `blur(${(1 - tag) * 8}px)` }}>Brief in.</div>
+        <div style={{ color: D.muted, opacity: tag2, transform: `translateY(${(1 - tag2) * 22}px)`, filter: `blur(${(1 - tag2) * 8}px)` }}>Finished design out.</div>
       </div>
     </AbsoluteFill>
   );

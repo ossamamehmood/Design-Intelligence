@@ -181,7 +181,15 @@ for b in range(bars):
     t0 = b * BAR
     notes, root, arp = PROG[b % 4]
     if t0 < 10:  # hook and tension: dark, filtered, closing in, a clock ticking under it
-        pad(notes, t0, BAR, 360 + 80 * b, gain=0.17, attack=1.0 if b == 0 else 0.5)
+        if b == 0:  # cold open: three finished pages hit on the beat, then silence and an empty canvas
+            for i, at in enumerate(C['cold']):
+                kick(at, 0.62); clap(at, 0.1); bass(root + (0, 3, 5)[i], at, 0.42, 0.3)
+                pad([62 + (0, 3, 5)[i], 69 + (0, 3, 5)[i], 74 + (0, 3, 5)[i]], at, 0.32, 2600, gain=0.12, attack=0.005, release=0.25)
+            pad(notes, C['blank'], BAR - C['blank'], 360, gain=0.17, attack=0.6)
+            for k in range(1, 4):
+                if t0 + k * BEAT >= C['blank'] + 0.4: pluck(81, t0 + k * BEAT, gain=0.026, pan=-0.3, decay=14)
+            continue
+        pad(notes, t0, BAR, 360 + 80 * b, gain=0.17, attack=0.5)
         for k in range(4):
             pluck(81, t0 + k * BEAT, gain=0.026 + 0.004 * b, pan=-0.3, decay=14)
         if b >= 2:
@@ -217,6 +225,7 @@ for i in range(15):  # the identical pages pop in
     tick(C['slopGrid'] + order * 0.1, 0.05, pan=-0.6 + 0.08 * order, f=900 + 30 * order)
 for at in (7.05, 7.95, 8.95):  # same template, same gradient, same guess
     tick(at, 0.1, f=520)
+whoosh(C['blank'] + 0.05, 0.35, 0.12)
 riser(7.4, 2.6, 0.13); whoosh(C['collapse'] + 0.4, 0.5, 0.1)
 impact(C['mark'], 0.55); bell([74, 77, 81, 86], C['mark'], 0.08, 0.9)
 whoosh(13.9, 0.5, 0.08)
@@ -235,21 +244,25 @@ riser(26.4, 1.6, 0.08)
 whoosh(C['flipLight'] + 0.3, 0.8, 0.16); impact(C['flipLight'], 0.25)
 for i in range(5):
     tick(C['boards'] + i * 0.12, 0.035, f=1700 + 90 * i)
-for a0, a1 in ((34.0, 34.9), (35.4, 36.4)):  # the terminal
-    for at in np.arange(a0, a1, 0.045):
-        tick(at + rng.uniform(-0.01, 0.01), 0.025, pan=0.1, f=rng.uniform(3800, 4600))
-for at in (35.05, 36.6, 37.0, 37.5):
-    tick(at, 0.05, pan=0.2, f=2900)
-for i in range(10):  # the clients arrive
-    tick(C['clients'] + i * 0.09, 0.04, pan=-0.5 + 0.1 * i, f=1500 + 70 * i)
+for at in np.arange(34.6, 35.75, 0.05):  # the brief, typed into an assistant
+    tick(at + rng.uniform(-0.01, 0.01), 0.025, pan=0.1, f=rng.uniform(3800, 4600))
+for at in (36.05, 36.5, 36.85, 37.2):  # DI answers, step by step
+    tick(at, 0.05, pan=-0.2, f=2900)
+whoosh(37.75, 0.5, 0.08, pan=0.3)
+for i in range(4):  # where it works
+    tick(C['clients'] + 1.3 + i * 0.12, 0.04, pan=-0.4 + 0.25 * i, f=1500 + 120 * i)
 riser(37.6, FLIP_DARK - 37.6, 0.12)
 impact(FLIP_DARK, 0.6); whoosh(FLIP_DARK + 0.3, 0.8, 0.14)
 bell([77, 81, 84, 88], C['lockup'] + 0.1, 0.08, 0.7)
+whoosh(C['close'] + 0.6, 0.9, 0.07)  # the lockup folds away
+bell([84, 89], C['close'] + 1.0, 0.06, 1.4)  # and closes back into the cursor
+for k in range(3):
+    tick(C['close'] + 1.5 + k * BEAT * 2, 0.03, f=2200)
 
 music = reverb(music, 1.8, 0.22)
 sfx = reverb(sfx, 2.4, 0.28)
 fade = np.ones(N); fade[-int(3.0 * SR):] = np.linspace(1, 0, int(3.0 * SR)) ** 1.5
-fade[: int(0.3 * SR)] = np.linspace(0, 1, int(0.3 * SR))
+fade[: int(0.01 * SR)] = np.linspace(0, 1, int(0.01 * SR))
 
 # --------------------------------------------------------------------------------------------- voice and ducking
 vo = np.zeros(N); key = np.zeros(N)
