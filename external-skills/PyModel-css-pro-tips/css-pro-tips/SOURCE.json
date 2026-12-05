@@ -8,7 +8,6 @@
   "importedAt": "2026-12-04T19:17:20.326Z",
   "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
   "files": [
-    ".github/workflows/validate.yml",
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
@@ -31,8 +30,6 @@
     "content/policies.yml",
     "docs/evidence-index.md",
     "docs/review-2026-09-04.md",
-    "package-lock.json",
-    "package.json",
     "references/accessibility-preferences.md",
     "references/architecture.md",
     "references/color-theming.md",

@@ -10,9 +10,7 @@
   "files": [
     "LICENSE",
     "README.md",
-    "SKILL.md",
-    "package-lock.json",
-    "package.json"
+    "SKILL.md"
   ],
   "excluded": [
     {

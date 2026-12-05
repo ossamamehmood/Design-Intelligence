@@ -50,6 +50,7 @@ DI runs on your machine, renders untrusted-looking content in a real browser, ta
 - **MCP over HTTP.** It rejects foreign `Origin` headers (403) unless they're listed in `DI_ALLOWED_ORIGINS`, and checks that the protocol, method and name headers match the body. It doesn't mint or trust session IDs.
 - **Files.** Remote callers can reach only DI's output folder, and paths are resolved through `realpath` so symlinks can't escape. Local callers may also use the DI folder, a working directory inside your home folder, and `DI_ALLOWED_ROOTS`.
 - **Remote URLs.** Audits are limited to localhost unless `DI_ALLOW_REMOTE_URLS=1`.
+- **DI Studio outbound requests.** A reference URL or a custom model endpoint that a visitor types is fetched only if every DNS answer is a public address, and every redirect hop is checked again (`apps/studio/lib/netGuard.ts`). Cloud metadata, loopback, private and link-local ranges are refused, so the server can't be used for SSRF. Self-hosters who want Ollama or LM Studio on their own machine set `DI_ALLOW_PRIVATE_PROVIDERS=1`.
 - **Requests and served files.** Request bodies are capped at 2 MB. Served deliverables carry `nosniff` and a restrictive CSP.
 
 ## Skills
@@ -67,13 +68,14 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 ### Vendoring policy (enforced by `tests/skills.test.ts`)
 
 - `external-skills/catalog.json` and the vendored folders must match exactly. Nothing uncatalogued ships, and nothing catalogued goes missing.
-- Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries, fonts or images, and no single file over 500 KB.
+- Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries, fonts or images, and no single file over 500 KB. Package manifests, lockfiles, tsconfig files and CI configs are stripped too: without the code beside them they only pull in dependency alerts.
+- Skills that fail review are blocked by name in `scripts/vendor-skills.ts` so they are never imported again. Removed so far: `neonwatty/logo-designer-skill`, which told agents to spawn sub-agents with permissions bypassed.
 - Every vendored skill has a `SOURCE.json` with the repo, commit, licence, every excluded path with the reason, and the DI tool that replaces it. For example, Impeccable's launcher downloads and runs a native binary, so it isn't vendored.
 - Updating a pack means downloading it into a fresh folder, reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
 
 ### Scanning and loading
 
-- **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell.
+- **Scanning:** every indexed skill is scanned for remote shell pipes, `Invoke-Expression`, dynamic eval and base64-to-shell, plus DI's prompt-safety rules (`src/security/skill-scan.ts`): instructions to override rules or hide things from the user, credential paths, exfiltration and drop sites, destructive commands, permission bypass, and hidden Unicode (zero-width and bidi controls). `npm run audit:skills` runs the same scan over every vendored skill, DI pack and DESIGN.md reference; CI fails on any high finding. A line judged safe after reading goes in the scanner's `REVIEWED` list with the reason.
 - **Flagged skills:** they can't be loaded through the tool or MCP layer. They're never planned, listed as MCP resources or autocompleted. Search results still show them, marked "review", so you know they exist.
 - **Provenance on load:** loading a vendored skill returns its provenance, so an agent knows what was excluded and what to use instead.
 
@@ -121,6 +123,8 @@ Vision-model CSS suggestions are kept only when all of these hold:
 - **Pinned dependencies:** `@anthropic-ai/sdk`, `openai`, `three` and `esbuild` are pinned to exact versions. Model SDKs are loaded lazily, only when you enable a provider.
 - **No ffmpeg, Puppeteer or Playwright.** The browser engine is a small CDP client in this repo.
 - **Vendored third-party skills:** they're pinned to commits and contain no executable code (see [Skills](#skills)).
+- **Audits in CI:** the `Checks` workflow runs type checks, tests, the skill scan and `npm audit` for the core, the Studio and the video project on every pull request, with read-only permissions and no secrets. Dependabot watches only those three projects. The video project overrides Remotion's pinned `ws` to a patched release.
+- **Installer:** `scripts/install.sh` only clones the repo, runs `npm install`, links skill folders and registers the MCP server. Agents are told to download it and show it to the user before running it, never to pipe it into a shell.
 
 ## Reporting
 

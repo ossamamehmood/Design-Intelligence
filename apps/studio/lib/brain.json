@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-05",
- "skillCount": 671,
+ "skillCount": 670,
  "topics": {
   "landing": {
    "skills": [
@@ -657,16 +657,6 @@
      ]
     },
     {
-     "name": "logo-designer",
-     "trust": "vetted",
-     "rules": [
-      "User says \"just make something\": Use sensible defaults (icon only, minimal, surprise me) and go straight to Phase 2.",
-      "viewBox sizing — Always use viewBox=\"0 0 W H\" without fixed width/height attributes. Use 512x512 for icons, 1024x512 for wordmarks/combination marks.",
-      "Self-contained — No external fonts, images, or <use> references to other files. Everything inline.",
-      "Text handling — Use widely available system fonts (Arial, Helvetica, Georgia, etc.) or convert text to <path> elements."
-     ]
-    },
-    {
      "name": "brand-identity",
      "trust": "vetted",
      "rules": [
@@ -694,9 +684,19 @@
      "name": "sp-brand-kit",
      "trust": "vetted",
      "rules": []
+    },
+    {
+     "name": "brand-guidelines",
+     "trust": "vetted",
+     "rules": [
+      "Accessibility requirements (contrast ratios for digital use)",
+      "[ ] Never use the logo smaller than [X]px",
+      "[ ] Never use colors outside the approved palette",
+      "[ ] Never use fonts outside the brand system"
+     ]
     }
    ],
-   "guidance": "Start from a well-made typeface, then customise 1-3 letters. Never set a logo in a default system font untouched.\nKern by eye at large size, then check small. Even colour (texture) across the word matters more than equal gaps.\nCheck licence: the font must allow logo use (SIL OFL fonts do).\nIdentify, don't explain — one signpost, not a catalogue of services.\nSimple, but not plain — reduce until the idea is clear, then make one detail ownable.\nRelevant, not literal — evoke the attitude; don't draw the product. Fresh forms of familiar signs work.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nUser says \"just make something\": Use sensible defaults (icon only, minimal, surprise me) and go straight to Phase 2.\nviewBox sizing — Always use viewBox=\"0 0 W H\" without fixed width/height attributes. Use 512x512 for icons, 1024x512 for wordmarks/combination marks.\nSelf-contained — No external fonts, images, or <use> references to other files. Everything inline.\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline"
+   "guidance": "Start from a well-made typeface, then customise 1-3 letters. Never set a logo in a default system font untouched.\nKern by eye at large size, then check small. Even colour (texture) across the word matters more than equal gaps.\nCheck licence: the font must allow logo use (SIL OFL fonts do).\nIdentify, don't explain — one signpost, not a catalogue of services.\nSimple, but not plain — reduce until the idea is clear, then make one detail ownable.\nRelevant, not literal — evoke the attitude; don't draw the product. Fresh forms of familiar signs work.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nAccessibility requirements (contrast ratios for digital use)\n[ ] Never use the logo smaller than [X]px\n[ ] Never use colors outside the approved palette"
   },
   "email": {
    "skills": [

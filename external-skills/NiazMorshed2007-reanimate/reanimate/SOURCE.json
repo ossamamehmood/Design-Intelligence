@@ -14,8 +14,7 @@
     "references/capture.md",
     "references/implementation.md",
     "references/verify.md",
-    "references/webgl.md",
-    "scripts/package.json"
+    "references/webgl.md"
   ],
   "excluded": [
     {

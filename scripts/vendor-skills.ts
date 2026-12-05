@@ -8,6 +8,7 @@
  * DI's security scan plus extra prompt-injection checks, and appends a catalog entry. A skill with
  * any finding is skipped and reported, never vendored. Re-running is idempotent.
  */
+import { scanText } from '../src/security/skill-scan.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -28,7 +29,12 @@ interface PlanRepo {
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const EXT = path.join(ROOT, 'external-skills');
 const CATALOG = path.join(EXT, 'catalog.json');
+/** Skills removed after review; never import them again. */
+const BLOCKED: Record<string, string> = {
+  'neonwatty/logo-designer-skill': 'Tells the agent to spawn sub-agents with mode "bypassPermissions" (removed 2026-12-05).',
+};
 const TEXT_EXT = /\.(md|mdx|txt|json|ya?ml|csv|toml)$/i;
+const BUILD_FILE = /(^|\/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|tsconfig[\w.-]*\.json|\.github\/.*)$/i;
 const LICENCE = /^(LICEN[CS]E|NOTICE|COPYING)(\.(md|txt))?$/i;
 const MAX_FILE = 200 * 1024;
 const MAX_SKILL = 1500 * 1024;
@@ -86,6 +92,8 @@ function main() {
   const report = { added: [] as string[], skipped: [] as string[], unchanged: 0 };
 
   for (const spec of plan) {
+    const blocked = BLOCKED[`${spec.owner}/${spec.repo}`];
+    if (blocked) { report.skipped.push(`${spec.owner}/${spec.repo}: blocked. ${blocked}`); continue; }
     const repoDir = path.join(clones, `${spec.owner}-${spec.repo}`);
     const commit = execFileSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     const branch = execFileSync('git', ['-C', repoDir, 'rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -114,6 +122,8 @@ function main() {
         if (nested.some((n) => r.startsWith(n + '/'))) continue;
         const size = fs.statSync(f).size;
         const top = r.includes('/') ? r.split('/')[0] + '/' : '*' + (path.extname(r) || '.noext');
+        // Build and CI files are text, but without the code beside them they only drag in dependency alerts.
+        if (BUILD_FILE.test(r)) { skip(top, size, 'Package manifest, lockfile or CI config for tooling DI does not ship; see upstream.'); continue; }
         if (!(TEXT_EXT.test(r) || LICENCE.test(path.basename(r)))) {
           skip(top, size, /\.(sh|py|js|mjs|cjs|ts|tsx|rb|ps1|bat)$/i.test(r) ? 'Executable tooling. DI never ships or runs third-party code; see upstream.' : 'Non-text asset (images, demos, fonts, media); see upstream.');
           continue;
@@ -121,6 +131,7 @@ function main() {
         if (size > MAX_FILE || total + size > MAX_SKILL) { skip(top, size, 'Over the size budget for vendored text; see upstream.'); continue; }
         const text = fs.readFileSync(f, 'utf8');
         for (const p of INJECTION) if (p.re.test(text)) findings.push(`${r}: ${p.label}`);
+        for (const f of scanText(r, text)) if (f.level === 'high') findings.push(`${r}:${f.line}: ${f.rule}`);
         files.push(r); total += size;
       }
       const audit = auditSkillSecurity(srcDir, skillMd);

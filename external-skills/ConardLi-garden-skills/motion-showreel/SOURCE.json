@@ -12,7 +12,6 @@
     "README.md",
     "README.zh-CN.md",
     "SKILL.md",
-    "assets/starter/package.json",
     "manifest.json",
     "references/brief-template.md",
     "references/craft.md",
@@ -69,9 +68,7 @@
     "references/styles/terminal-ascii.md",
     "references/styles/tilt-shift-miniature.md",
     "references/styles/ukiyo-e.md",
-    "references/styles/whiteboard-explainer.md",
-    "scripts/package-lock.json",
-    "scripts/package.json"
+    "references/styles/whiteboard-explainer.md"
   ],
   "excluded": [
     {

@@ -20,7 +20,9 @@
     "discover:skills": "tsx src/cli.ts skills sync",
     "discover:figma": "tsx src/cli.ts figma sync",
     "evolve": "tsx scripts/evolve.ts",
-    "vendor:skills": "tsx scripts/vendor-skills.ts"
+    "vendor:skills": "tsx scripts/vendor-skills.ts",
+    "audit:skills": "tsx src/security/skill-scan.ts",
+    "audit:security": "tsx src/security/skill-scan.ts && npm audit --audit-level=moderate && npm --prefix apps/studio audit --audit-level=moderate && npm --prefix video audit --audit-level=moderate"
   },
   "engines": {
     "node": ">=22.12.0"

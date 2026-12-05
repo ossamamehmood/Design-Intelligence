@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { DIConfig } from '../config.js';
 import type { KnowledgeStore } from '../knowledge/store.js';
 import type { SkillRecord } from '../types.js';
+import { scanText } from '../security/skill-scan.js';
 
 /**
  * Reads a top-level scalar from YAML frontmatter: plain, single/double-quoted, and block scalars
@@ -93,6 +94,8 @@ export function auditSkillSecurity(skillDir: string, skillMdContent: string): {
         findings.push(`${label}: ${p.label}`);
       }
     }
+    // The stricter prompt-safety rules (override, concealment, credentials, exfiltration, permission bypass, hidden Unicode).
+    for (const f of scanText(label, text)) if (f.level === 'high') findings.push(`${label}:${f.line}: ${f.rule}`);
   };
 
   checkText('SKILL.md', skillMdContent);

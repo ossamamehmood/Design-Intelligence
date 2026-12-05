@@ -56,6 +56,8 @@
 curl -fsSL https://raw.githubusercontent.com/ossamamehmood/Design-Intelligence/main/scripts/install.sh | bash
 ```
 
+Prefer to read a script before it runs? `curl -fsSLo di-install.sh <same URL>`, open it, then `bash di-install.sh`. It only clones the repo, runs `npm install`, links skill folders and registers the MCP server.
+
 Claude Code plugin: `/plugin marketplace add ossamamehmood/Design-Intelligence`, then `/plugin install design-intelligence`. Skills only, for any agent: `npx skills add ossamamehmood/Design-Intelligence`.
 
 **Or by hand:**

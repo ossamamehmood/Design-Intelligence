@@ -6,6 +6,7 @@
  * its colours, fonts, radius and heading structure from the HTML and up to three stylesheets. Nothing is stored.
  */
 import { describeDesign } from './critic';
+import { guardedFetch } from './netGuard';
 
 export interface UserReference {
   kind: 'url' | 'md' | 'image';
@@ -34,10 +35,9 @@ export function safeUrl(raw: string): URL | null {
 }
 
 async function get(url: URL, limit: number, signal: AbortSignal): Promise<string> {
-  const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,text/css,*/*;q=0.5' }, redirect: 'follow', signal });
+  // Every hop, redirects included, must resolve to a public address (no cloud metadata, no private network).
+  const res = await guardedFetch(url, { headers: { 'user-agent': UA, accept: 'text/html,text/css,*/*;q=0.5' }, signal }, { httpsOnly: true });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-  // A redirect may not lead to a private host either.
-  if (res.url && !safeUrl(res.url)) throw new Error('redirected to a private address');
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let out = '';
