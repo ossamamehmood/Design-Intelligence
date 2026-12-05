@@ -20,7 +20,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:4px}
 .wrap{width:min(100% - 2*var(--gutter),var(--container-max));margin-inline:auto}
 section{padding-block:var(--section-y)}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--color-surface);padding:8px 12px}
+.skip{position:absolute;inset-inline-start:16px;top:16px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;z-index:99;background:var(--color-surface);padding:8px 12px}
 /* type */
 .h1{font-size:calc(var(--text-6xl) * var(--scale));line-height:var(--leading-6xl);letter-spacing:var(--tracking-6xl)}
 .h2{font-size:var(--text-4xl);line-height:var(--leading-4xl);letter-spacing:var(--tracking-4xl)}
@@ -77,8 +77,12 @@ ${p.texture === 'grid' ? '.hero::before{content:"";position:absolute;inset:0;bac
 .hero.centered .visual,.hero.product-shot .visual{width:100%;max-width:1080px;margin-top:var(--space-6)}
 .hero.editorial .hero-grid,.hero.bold-type .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end}
 .hero.editorial .h1,.hero.bold-type .h1{font-size:calc(var(--text-6xl) * var(--scale) * 1.06)}
-.hero-copy .h1{max-width:16ch}
 .hero.bold-type .h1{text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+/* The headline fits its column: the longest word never clips and long headlines stay within a few lines. */
+.hero-copy{container-type:inline-size;width:100%}
+.hero .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale));font-size:max(2rem,min(var(--h1-base),calc(100cqi / (var(--fit,12) * var(--gw,.56)))));overflow-wrap:break-word}
+.hero.editorial .hero-copy .h1,.hero.bold-type .hero-copy .h1{--h1-base:calc(var(--text-6xl) * var(--scale) * 1.06)}
+.hero.split .hero-copy .h1,.hero.editorial .hero-copy .h1{max-width:18ch}
 .stats{display:flex;gap:0;margin-top:var(--space-10);border-top:1px solid var(--color-border-subtle)}
 .stats>div{padding:var(--space-5) var(--space-6) 0 0;margin-right:var(--space-6);min-width:0}
 .stats>div+div{padding-left:var(--space-6);border-left:1px solid var(--color-border-subtle)}
@@ -285,6 +289,16 @@ function visual(c: LandingContent, concept: StudioConcept, which: 'hero' | 'show
   return `<div class="typeart" aria-hidden="true"${wide ? ' style="aspect-ratio:16/9"' : ''}><span class="cap"><span>${esc(which === 'hero' ? c.hero.eyebrow : c.showcase.eyebrow)}</span><span>${esc(c.brand)}</span></span><span class="big">${esc(which === 'hero' ? mark : (c.stats.items[0]?.value ?? mark))}</span><span class="cap"><span>${esc(c.hero.stats[0]?.label ?? '')}</span><span>${esc(c.hero.stats[0]?.value ?? '')}</span></span></div>`;
 }
 
+/** How wide the headline is, in characters, for the CSS that fits it to its column (see .hero-copy .h1). */
+function fitStyle(headline: string, hero: string): string {
+  const words = headline.trim().split(/\s+/);
+  const longest = Math.max(...words.map((w) => [...w].length), 4);
+  const lines = hero === 'centered' || hero === 'product-shot' ? 2.6 : 3;
+  const fit = Math.max(longest * 1.05, ([...headline].length * 1.2) / lines);
+  // Average glyph width in em: wide uppercase for bold type, serif display faces for editorial.
+  return `--fit:${fit.toFixed(1)};--gw:${hero === 'bold-type' ? 0.72 : hero === 'editorial' ? 0.6 : 0.56}`;
+}
+
 /** Fills the big bento card: a live-looking chart for software, otherwise the headline figure. */
 function bentoArt(c: LandingContent): string {
   if (c.visual === 'ui' && c.ui?.series?.length)
@@ -319,7 +333,7 @@ export function renderLanding(c: LandingContent, plan: StudioPlan, concept: Stud
   const body = `<a class="skip" href="#main">Skip to content</a>
 <header class="top" data-di-section="header"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(c.brand)} home"><span class="mark" aria-hidden="true">${esc(c.brand[0] ?? 'D')}</span>${esc(c.brand)}</a><nav class="nav" aria-label="Main">${c.nav.map((n, i) => `<a href="#${ids[i]}">${esc(n)}</a>`).join('')}</nav><a class="btn btn-p" href="#cta">${esc(c.navCta)}</a></div></header>
 <main id="main">
-<section class="hero ${heroKind}" id="top" data-di-section="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats">${c.hero.stats.map((s) => `<div><b${s.value.length > 7 ? ' class="long"' : ''}>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div></div><div class="visual">${visual(c, concept, 'hero', p, stacked)}</div></div></section>
+<section class="hero ${heroKind}" id="top" data-di-section="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eb">${esc(c.hero.eyebrow)}</span><h1 class="h1" style="${fitStyle(c.hero.headline, heroKind)}">${withHighlight(c.hero.headline, c.hero.highlight)}</h1><p class="lead">${esc(c.hero.sub)}</p><div class="actions"><a class="btn btn-p" href="#cta">${esc(c.hero.cta)}${arrow}</a>${c.hero.cta2 ? `<a class="btn btn-s" href="#showcase">${esc(c.hero.cta2)}</a>` : ''}</div><div class="stats">${c.hero.stats.map((s) => `<div><b${s.value.length > 7 ? ' class="long"' : ''}>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div></div><div class="visual">${visual(c, concept, 'hero', p, stacked)}</div></div></section>
 <section class="proof" aria-label="${esc(c.proof.label)}" data-di-section="logos"><div class="wrap"><small>${esc(c.proof.label)}</small><ul>${c.proof.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></section>
 <section id="features" data-di-section="features"><div class="wrap">${features(c, p)}</div></section>
 <section id="showcase" class="alt" data-di-section="showcase"><div class="wrap show${c.visual === 'ui' ? ' flip' : ''}"><div class="visual">${visual(c, concept, 'show', p, c.visual === 'ui')}</div><div class="show-copy"><span class="eb">${esc(c.showcase.eyebrow)}</span><h2 class="h2">${esc(c.showcase.title)}</h2><p class="lead">${esc(c.showcase.body)}</p><ul class="ticks">${c.showcase.bullets.map((b) => `<li>${icon('check', 0, 22)}<span>${esc(b)}</span></li>`).join('')}</ul></div></div></section>

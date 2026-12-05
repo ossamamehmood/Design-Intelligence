@@ -134,10 +134,16 @@ function titleCase(s: string): string {
 function extractBrandName(text: string): string | undefined {
   const quoted = text.match(/["“”'‘’]([^"“”'‘’]{2,40})["“”'‘’]/);
   if (quoted) return quoted[1].trim();
-  const called = text.match(/\b(?:called|named|brand(?:ed)? as|for)\s+([A-Z][\w&'.-]*(?:\s+[A-Z][\w&'.-]*){0,3})/);
+  // A name is capitalised words, which may be joined by "&", "and", "of" and the like ("Loom & Thread", "House of Kin").
+  const word = "[A-Z][\\w&'-]*(?:\\.\\w+)*"; // dots only inside a name ("Ledger.io"), never the sentence's full stop
+  const join = `(?:\\s+(?:&|and|of|de|du|la|le|the|von|van)\\s+${word}|\\s+${word})`;
+  const called = text.match(new RegExp(`\\b(?:called|named|brand(?:ed)? as|for)\\s+(${word}${join}{0,3})`));
   if (called) return called[1].trim();
-  const leading = text.match(/^([A-Z][\w&'.-]+(?:\s+[A-Z][\w&'.-]+){0,2})\s*(?:[:—–-]|is\b|,)/);
+  const leading = text.match(new RegExp(`^(${word}${join}{0,3})\\s*(?:[:—–-]|is\\b|,)`));
   if (leading) return leading[1].trim();
+  // Scripts without capitals (Arabic, Chinese, Hindi...): a short opening name before a comma or colon.
+  const uncased = text.match(/^([^\s,:،—–-][^,:،—–\n]{0,28}?)\s*[,:،—–]/u);
+  if (uncased && !/[A-Za-z]/.test(uncased[1]) && uncased[1].trim().split(/\s+/).length <= 3) return uncased[1].trim();
   return undefined;
 }
 
@@ -217,7 +223,7 @@ export function analyzeBrief(raw: string, overrides: Partial<DesignSpec> = {}): 
 
   const spec: DesignSpec = {
     raw: text,
-    brandName: titleCase(brandName).replace(/\bAnd\b/g, 'and'),
+    brandName: titleCase(brandName).replace(/(?<=\s)(And|Of|The|De|Du|La|Le|Von|Van)(?=\s)/g, (w) => w.toLowerCase()),
     nameGenerated: !overrides.brandName && !extracted,
     summary: text.length > 220 ? `${text.slice(0, 217)}…` : text,
     industry,

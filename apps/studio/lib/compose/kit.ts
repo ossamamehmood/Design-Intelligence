@@ -152,3 +152,28 @@ export function doc(title: string, css: string, body: string, opts: { lang?: str
 <body>${body}
 ${IMAGE_LOADER}</body></html>`;
 }
+
+/**
+ * The largest font size (px) at which `text` fits a box: greedy word wrap with an average glyph width of `gw` em,
+ * so the longest word never clips and the lines fit the height. For fixed canvases (posts, stories, posters).
+ */
+export function fitType(text: string, width: number, height: number, opts: { gw?: number; lh?: number; max: number; min?: number; maxLines?: number }): number {
+  const gw = opts.gw ?? 0.56;
+  const lh = opts.lh ?? 1;
+  const words = text.trim().split(/\s+/).map((w) => [...w].length);
+  for (let size = opts.max; size > (opts.min ?? 40); size -= 4) {
+    const perLine = width / (size * gw);
+    if (Math.max(...words) > perLine) continue;
+    let lines = 1;
+    let used = 0;
+    for (const n of words) {
+      const need = used ? used + 1 + n : n;
+      if (need > perLine) {
+        lines++;
+        used = n;
+      } else used = need;
+    }
+    if (lines * size * lh <= height && lines <= (opts.maxLines ?? 5)) return size;
+  }
+  return opts.min ?? 40;
+}
