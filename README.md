@@ -24,12 +24,12 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.7.0" src="https://img.shields.io/badge/version-2.7.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-237%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-252%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 
@@ -40,18 +40,20 @@
 
 ---
 
-## What's new in 2.6
+## What's new in 2.7
 
-- **Four new formats.** Video thumbnails (1280x720, checked for how they read at feed size), link previews (1200x630), podcast and album covers (exported at 3000x3000) and ad sets: one campaign in five sizes, each re-composed for its shape. Stories now cover Reels and Shorts too.
-- **Quick sizes in one click.** Export any design as a link preview or as the five ad sizes, drawn in under a second by DI's card renderer. Any website can also point its link preview at [`/api/card`](https://di-studio.vercel.app/api/card?title=Designed%20with%20DI&brand=DI&site=di-studio.vercel.app).
-- **Names what makes a design look AI-made.** DI now checks every design for 17 tells (purple gradients, emoji icons, glows, hype words, pills on everything and more), costs points for each one, and has the critic name the ones it sees. The fix loop then works through them in a designer's order, spacing first and motion last, one pass at a time, and keeps a pass only if the design scores higher.
-- **98 more vetted skills**, now 864: a redline review, 3D for the web, motion craft, isometric scenes, Lottie, Instagram and more, all scanned and renamed. Three were refused by the security scan.
-- **Install DI in one click.** A desktop bundle (`npm run mcpb`) for the local server and a `server.json` for the MCP registry.
-- **Featured work in one place.** The landing page gallery joins the work wall: 33 pieces, 8 formats, one set of filters, and any piece opens full size with its brief.
+- **30 styles in 6 families.** Name one in your brief ("bento", "art deco", "Y2K, chrome, acid colours") or pick it in the Studio, and DI starts from the right direction with that style's type, corners, texture and rules, plus the mistakes that make it look fake.
+- **Type that isn't Inter by default.** 17 new pairings (41 in all) and a catalogue of all 58 font families, tagged by classification and mood and measured for width and x-height. Inter is capped at a fifth of the pairings and is never a headline face.
+- **Your brand in one step.** Paste your website, or upload your DESIGN.md, tokens or CSS, and DI saves a brand kit (colours, fonts, radius, logo and a full colour scheme) to design with.
+- **Fix accessibility now.** One click raises every failing text colour to WCAG AA against its real background and adds language, alt text, button names and focus rings. No model call.
+- **One focal point.** The render check now flags competing headlines, flat hierarchy and too many type sizes.
+- **Fonts inside.** A new HTML export with the fonts embedded, so the file works offline.
+- **di-bench**, 30 fixed briefs across 12 formats and every style family. A release has to hold up against the last one on the same briefs. BENCH_README
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **2.6:** thumbnails, link previews, covers and ad sets, quick sizes in one click, 17 named AI tells that DI checks and fixes in a designer's order, 864 vetted skills, a desktop bundle and one work wall on the landing page.
 - **2.5:** a 3D gallery of DI's work on the landing page, 32 pieces on the Work wall, and headings that no longer lose the tails of their g's.
 - **2.4:** one skill library in DI's own words (five collections), unsafe skill lines repaired instead of dropped, Terms and Privacy pages, and full search and social metadata.
 - **2.3:** stays up when free models fail (circuit breakers, a second round, automatic retries, [`/api/health`](https://di-studio.vercel.app/api/health)), learns from its best work, and every one of the 54 exports is tested in a real browser on every change.
@@ -99,6 +101,7 @@ Five briefs, five pages, one try each. These came straight out of DI on free mod
 | **Free models, raced** | Two or three free models write at once on different providers. A judge ranks them and a busy model gets swapped mid-flight. Bring any key (Anthropic, OpenAI, Gemini, DeepSeek, Groq, OpenRouter and many more) and DI ranks and rotates it for you. |
 | **Self-checking** | After each design renders, DI audits it in the browser and sends the model back to fix text that collides or gets cut, crashing scripts, sideways scroll and facts the brief never gave. |
 | **Edit any part** | Refine by chat, quick actions or inline text editing. **Select & change** redesigns just the part you click. Photos come from free image models, with one-click background removal. |
+| **Styles and brand kits** | 30 named styles in 6 families, picked from your brief or the style picker. Import your brand from your website or files once and design in it every time. |
 | **Theme in one click** | Light or dark, solid or gradient colour, corners and fonts swap under any design instantly, with no model call. |
 | **Export anywhere** | Figma (native layers, plus the plugin in [`apps/figma-plugin`](apps/figma-plugin)), PowerPoint, Photoshop and Illustrator scripts, PNG, JPEG, PDF, SVG, HTML, React and tokens (CSS, DTCG, Tailwind v4). |
 
@@ -421,7 +424,7 @@ In an MCP client, run the **design_with_skills** prompt with your task, or **use
 |---|---|
 | Accessibility | Computed WCAG contrast (including proven contrast over animated backgrounds), 2.5.8 target sizes, names, headings, landmarks, labels, keyboard focus, pause controls (2.2.2), reduced motion |
 | Responsive | Horizontal overflow and grid blowouts at 390, 820 and 1440 px |
-| Visual | Type-scale and spacing consistency, plus anti-slop tells: gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon styles, placeholder copy |
+| Visual | One focal point per screen, type levels, a headline set in a default sans, type-scale and spacing consistency, plus anti-slop tells: gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon styles, placeholder copy |
 | Motion | Layout-thrashing animation, `transition: all`, endless motion without a pause control |
 | Performance | LCP, CLS, long tasks and gzip page weight against budgets |
 | Technical | Runtime and network errors, duplicate IDs, image dimensions |

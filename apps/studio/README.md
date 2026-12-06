@@ -7,7 +7,8 @@ The web studio for Design Intelligence: describe anything, get a finished, on-br
 - **DI's brain on the server:** the deterministic engine (brief → 3 directions → contrast-solved tokens) and the skills DI's router picked for each format are compiled into `lib/engine/engine.mjs` and `lib/brain.json`. The model writes the design inside DI's system; it doesn't invent one.
 - **Any key:** paste a key and DI detects the provider, verifies it, discovers its models and ranks them for design work. With several keys it writes with the strongest and rotates on rate limits, empty credit, bad keys or outages, inside one request. 19 providers plus any OpenAI-compatible or local endpoint (Ollama, LM Studio).
 - **Explore 3 directions** in parallel, spread across your keys, then refine by chat, quick actions or inline text editing.
-- **Quality audit** in the preview: contrast, hierarchy, overflow, placeholder copy, clichés, emoji icons, gradient/glass overuse, monotonous rhythm, missing alt text and pause controls. One click sends the issues back for a fix.
+- **30 styles in 6 families**, routed from the brief or picked in the studio (`lib/styles.ts`), and **brand kits** read from a website or the brand's own DESIGN.md, tokens or CSS (`/api/brand-kit`), kept in the browser.
+- **Quality audit** in the preview: one focal point, type levels, the Inter budget, contrast, hierarchy, overflow, placeholder copy, clichés, emoji icons, gradient/glass overuse, monotonous rhythm, missing alt text and pause controls. One click sends the issues back for a fix.
 - **Exports:** Figma (native SVG paste, or the DI Figma plugin in `apps/figma-plugin`), PNG/JPEG (every slide), PDF (page per slide), SVG, HTML, React (`.tsx`), tokens (CSS, DTCG JSON, Tailwind v4).
 - **Self-learning:** the Studio records anonymous picks, exports, refines, ratings and model outcomes (`/api/learn`), the `DI evolve` workflow retrains and evolves every 2 hours, and the Studio reads the new model and prompt strategies live from the `di-learning` branch (no redeploy). Users can switch it off in the studio.
 
@@ -117,4 +118,6 @@ Everything is a registry, so a new free model or provider is one entry, and DI r
 ## Tests
 
 - `npm test`: the real `/api/generate` route against a local mock provider that fails on demand (rate limits, quota, silence, cut-off replies, dropped connections, think-only models, junk output). No network.
+- `npm run bench -- --base http://localhost:3100 --against http://localhost:3200`: di-bench, 30 fixed briefs across 12 formats and 6 style families, run on two builds side by side with real fonts loaded. `--save-baseline` stores a release's scores; the gate fails a drop of more than 8 points in any format or 4 overall.
+- `npm run fonts`: rebuilds `lib/fonts.json` from the type pairings (Google's design MCP for classification and mood, Chromium for width and x-height).
 - `npm run test:models -- --kinds social,landing [--providers kilo,ovh] [--shots dir]`: live tests of every free model on real designs. Needs the Studio running with `DI_TEST_PIN=1` (default base `http://localhost:3100`).

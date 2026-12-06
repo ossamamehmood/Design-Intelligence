@@ -15,6 +15,7 @@ import { Lockup, Logo } from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import './landing.css';
+import { FAMILIES, STYLES } from '@/lib/styles';
 
 const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
 
@@ -25,7 +26,7 @@ const SPEC: Array<[string, number, string]> = [
   ['Design references', refs.cards.length, 'real design systems to learn from'],
   ['Free models', liveModels, 'tested daily, raced on every design'],
   ['Formats', KINDS.length, 'from landing pages to decks and posters'],
-  ['Directions', Object.keys(refs.directions).length, 'scored against every brief'],
+  ['Styles', STYLES.length, `in ${FAMILIES.length} families, named in a brief or picked`],
   ['Keys needed', 0, 'free by default, or bring your own'],
 ];
 

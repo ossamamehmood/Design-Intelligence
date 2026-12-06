@@ -1,6 +1,6 @@
 {
   "name": "di-studio",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "private": true,
   "license": "MIT",
   "description": "DI Studio: describe anything, get a finished, on-brand design. Bring any AI key.",
@@ -15,7 +15,9 @@
     "test:exports": "tsx scripts/export-e2e.ts",
     "test:models": "tsx scripts/test-free-models.ts",
     "layout": "node scripts/layout-audit.mjs",
-    "eval": "tsx scripts/eval-designs.ts"
+    "eval": "tsx scripts/eval-designs.ts",
+    "bench": "tsx scripts/di-bench.ts",
+    "fonts": "tsx scripts/build-fonts.ts"
   },
   "engines": {
     "node": ">=20.9.0"
