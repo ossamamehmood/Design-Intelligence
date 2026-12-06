@@ -28,7 +28,9 @@ Designs that move, and motion you can take anywhere: a video, a HyperFrames proj
 - Qwen's newest open image model joins the free picture Spaces.
 
 ### Measured
-MEASURED
+- **Motion critic, 6 fresh designs from the free models** (social post, poster, thumbnail, story, link preview), every stage scored by the same critic. As generated, only 3 of 6 moved at all. The first "Animate this" instruction averaged 91.8 with 1 of 6 clean and one headline sliced by a wipe. The shipped instruction plus one Fix motion pass averages 99.3 with 5 of 6 clean and nothing cut off or hidden.
+- **Exports:** all 61 checks in the end-to-end export test pass in a real browser, including a 4.5 s H.264 video encoded from the design's timeline.
+- **The AI video watch:** on a clean video it passed 3 of 3 runs. It missed a headline cut off at the frame edge, which is why DI's own word-by-word check runs first and gates every video.
 
 ## 2.7.0
 

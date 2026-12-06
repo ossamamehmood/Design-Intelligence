@@ -29,7 +29,7 @@
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-252%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-276%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 
@@ -47,7 +47,7 @@
 - **Motion exports.** A video (.mp4) encoded in your browser from the design's own timeline, a HyperFrames project you can edit and render, a Lottie (.json and .lottie), and for logos a full kit: icons from 16 to 1024 px, favicon, SVG and an animated logo.
 - **Checked before you get it.** Every video is measured by DI word by word before it is saved, then a free video model watches it for broken frames and flicker.
 - **Icons from a sentence**, as SVG or Lottie, on free open models. Also in MCP as `make_icon`, next to the new `animate_design`.
-MEASURED_README
+- **Measured:** on six fresh designs, Animate this plus one Fix motion scores 99.3 on DI's motion critic with nothing cut off, up from 91.8 for the first version of the instruction.
 
 <details>
 <summary><b>Earlier releases</b></summary>
