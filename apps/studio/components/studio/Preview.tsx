@@ -29,6 +29,26 @@ export interface PreviewHandle {
   setPicking(on: boolean): void;
   pickUp(): void;
   count(selector: string): number;
+  /** The motion critic: checks the animation at several moments, not just the end. */
+  motion(frame?: MotionFrame): Promise<MotionScan>;
+  motionInfo(frame?: MotionFrame): Promise<{ span: number; frame: MotionFrame; count: number }>;
+  /** The design held still at t seconds, drawn at width x height. */
+  motionFrame(t: number, width: number, height: number, frame?: MotionFrame): Promise<ImageBitmap>;
+  motionEnd(): Promise<void>;
+}
+
+export interface MotionFrame {
+  w: number;
+  h: number;
+}
+export interface MotionScan {
+  span: number;
+  count: number;
+  loops: number;
+  reduced: boolean;
+  score: number;
+  frame: MotionFrame;
+  issues: Array<{ sev: 'serious' | 'moderate' | 'minor'; rule: string; msg: string }>;
 }
 
 interface Props {
@@ -113,6 +133,10 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
     setPicking: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'pick', on }, '*'),
     pickUp: () => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'pick-up' }, '*'),
     count: (selector) => (selector === '.di-slide' ? slides.current : 0),
+    motion: (f) => ask<MotionScan>({ type: 'motion', frame: f }, undefined, 30_000),
+    motionInfo: (f) => ask({ type: 'motion-info', frame: f }, undefined, 15_000),
+    motionFrame: (t, width, height, f) => ask<{ bitmap: ImageBitmap }>({ type: 'motion-frame', t, width, height, frame: f }, undefined, 30_000).then((r) => r.bitmap),
+    motionEnd: () => ask({ type: 'motion-end' }, undefined, 5_000).then(() => undefined),
   }), [ask]);
 
   useEffect(() => {

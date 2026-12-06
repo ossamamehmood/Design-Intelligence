@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.8.0
+
+Designs that move, and motion you can take anywhere: a video, a HyperFrames project, a Lottie or a full logo kit. Every one is checked before you get it.
+
+### Motion
+- **Animate this.** One click in the Quality panel adds motion to a finished design without touching the layout, words or colours. The headline arrives first, the rest follows in reading order, everything settles by 2.5 s, and people who turn motion off see the finished design.
+- **A motion critic.** DI holds the design's own animations still at any moment and checks it the way a motion designer would: text cut off at the frame edge or by its box once things settle, entrances that end invisible, text passing over text mid-move, too many things moving at once, layout properties animated, a first screen that takes too long to arrive, loops with no pause, and no reduced-motion version. Its score and findings sit in the Quality panel, with **Fix motion** one click away. Serious findings are fixed automatically on new designs.
+- **Fix motion** sends the critic's findings back as plain instructions and saves the result as a new version.
+
+### Motion exports
+- **Video (.mp4).** Encoded in your browser frame by frame from the design's own timeline, so the video plays exactly what the page plays: H.264, up to 1920 px, the motion plus a held last frame. Before it is saved, DI's own check measures every word at every moment. Then a free video model watches a small copy for broken frames, flicker and overlaps as a second opinion.
+- **HyperFrames project (.zip).** The design as an editable HyperFrames composition on a paused timeline, with its fonts and photos in assets/, ready for `npm run dev` or `npm run render`.
+- **Lottie (.json and .lottie).** The design's layers as a Lottie that builds itself in: shapes and icons stay vectors, everything else comes in as crisp pictures. Plays in lottie-web, After Effects and dotLottie players.
+- **Logo and icon kit (.zip)** for logos: icons from 16 to 1024 px, apple-touch-icon, favicon.ico, the SVG, a 2x PNG, the animated logo as Lottie and dotLottie, and a web manifest.
+
+### Icons
+- **Make an icon from a sentence**, as a clean SVG or a small Lottie, on free open models: OmniSVG and OmniLottie when their free Spaces are up, a free text model otherwise, with strokes that draw themselves on. Anything a model writes is cleaned first: no scripts, handlers or outside links.
+
+### MCP
+- Two new tools: `animate_design` adds motion to a design DI made, and `make_icon` draws one icon as SVG or Lottie.
+
+### Fixes
+- The SVG cleaner now removes a foreign block even when it holds a self-closing tag (it used to leave the closing tag behind).
+- A brand kit read from a website no longer keeps `&amp;` in the logo's address.
+- NVIDIA's defaults for people who bring their own key are its current models, not retired ones.
+- Qwen's newest open image model joins the free picture Spaces.
+
+### Measured
+- **Motion critic, 6 fresh designs from the free models** (social post, poster, thumbnail, story, link preview), every stage scored by the same critic. As generated, only 3 of 6 moved at all. The first "Animate this" instruction averaged 91.8 with 1 of 6 clean and one headline sliced by a wipe. The shipped instruction plus one Fix motion pass averages 99.3 with 5 of 6 clean and nothing cut off or hidden.
+- **Exports:** all 61 checks in the end-to-end export test pass in a real browser, including a 4.5 s H.264 video encoded from the design's timeline.
+- **The AI video watch:** on a clean video it passed 3 of 3 runs. It missed a headline cut off at the frame edge, which is why DI's own word-by-word check runs first and gates every video.
+
 ## 2.7.0
 
 Styles you can name, type that isn't Inter by default, your own brand in one step, and a benchmark every release now has to beat.

@@ -20,6 +20,7 @@ export const SPACES: Space[] = [
   { id: 'black-forest-labs/FLUX.1-schnell' }, // Apache 2.0 weights, 4 steps
   { id: 'stabilityai/stable-diffusion-3.5-large-turbo' }, // Stability community licence (free under $1M revenue)
   { id: 'ByteDance/SDXL-Lightning' }, // OpenRAIL++
+  { id: 'Qwen/Qwen-Image-2512' }, // Apache 2.0; Qwen's newest image model
   { id: 'Qwen/Qwen-Image' }, // Apache 2.0; slower, kept as a backup
 ];
 
@@ -39,7 +40,7 @@ export class SpaceBusy extends Error {
   }
 }
 
-type Param = { parameter_name?: string; label?: string; parameter_default?: unknown; type?: { type?: string; enum?: string[] }; component?: string };
+export type Param = { parameter_name?: string; label?: string; parameter_default?: unknown; type?: { type?: string; enum?: string[] }; component?: string };
 type Plan = { base: string; api: string; params: Param[] };
 const plans = new Map<string, { at: number; plan: Plan | null }>();
 
@@ -127,10 +128,21 @@ const QUOTA = /quota|zerogpu|exceeded|gpu limit|sign in|log in/i;
  * Throws SpaceBusy when the caller is out of free GPU time or the queue is full; returns null on any other miss.
  */
 export async function paint(space: Space, ask: Ask, opts: { token?: string; signal?: AbortSignal } = {}): Promise<Response | null> {
+  const out = await callSpace(space, (params) => fillInputs(params, ask), opts);
+  if (!out) return null;
+  const file = firstFileUrl(out);
+  return file ? fetchSpaceFile(space, file, opts, /^image\//) : null;
+}
+
+/**
+ * Calls a Space's endpoint (space.api, or the first one with a prompt) with inputs made from its schema and returns
+ * the answer's data. Throws SpaceBusy when the caller is out of free GPU time or the queue is full.
+ */
+export async function callSpace(space: Space, fill: (params: Param[]) => unknown[], opts: { token?: string; signal?: AbortSignal } = {}): Promise<unknown[] | null> {
   const p = await plan(space, opts.signal);
   if (!p) return null;
   const auth: Record<string, string> = opts.token ? { authorization: `Bearer ${opts.token}` } : {};
-  const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data: fillInputs(p.params, ask) }), signal: opts.signal });
+  const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data: fill(p.params) }), signal: opts.signal });
   if (start.status === 429) throw new SpaceBusy(`${space.id} 429`, false);
   if (!start.ok) return null;
   const { event_id } = (await start.json()) as { event_id?: string };
@@ -144,11 +156,19 @@ export async function paint(space: Space, ask: Ask, opts: { token?: string; sign
     if (/queue|too many|busy/i.test(text)) throw new SpaceBusy(`${space.id} busy`, false);
     return null;
   }
-  const file = firstFileUrl(JSON.parse(done[1]));
-  const origin = spaceOrigin(space.id);
-  if (!file || !file.startsWith(`${origin}/`)) return null; // only ever fetch from the Space itself
-  const img = await fetch(file, { headers: auth, signal: opts.signal });
-  return img.ok && (img.headers.get('content-type') ?? '').startsWith('image/') ? img : null;
+  try {
+    const data = JSON.parse(done[1]);
+    return Array.isArray(data) ? data : [data];
+  } catch {
+    return null;
+  }
+}
+
+/** Fetches a file a Space produced, only from the Space itself, and only of the expected type. */
+export async function fetchSpaceFile(space: Space, url: string, opts: { token?: string; signal?: AbortSignal }, type: RegExp): Promise<Response | null> {
+  if (!url.startsWith(`${spaceOrigin(space.id)}/`)) return null;
+  const r = await fetch(url, { headers: opts.token ? { authorization: `Bearer ${opts.token}` } : {}, signal: opts.signal });
+  return r.ok && type.test(r.headers.get('content-type') ?? '') ? r : null;
 }
 
 /** For tests. */

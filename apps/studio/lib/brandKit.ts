@@ -117,7 +117,7 @@ export function kitFromPage(url: URL, html: string, css: string): BrandKit | nul
   for (const re of LOGO) {
     const m = html.match(re)?.[1];
     if (m && !/^data:/.test(m)) {
-      try { logo = new URL(m, url).toString(); break; } catch { /* next */ }
+      try { logo = new URL(m.replace(/&amp;/g, '&').replace(/&#38;/g, '&'), url).toString(); break; } catch { /* next */ }
     }
   }
   const title = (html.match(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)/i)?.[1] ?? html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? url.hostname).split(/[|·–—-]/)[0].trim().slice(0, 60);

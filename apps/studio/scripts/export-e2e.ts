@@ -90,6 +90,17 @@ function tsxParses(code: string) {
   return /export default function/.test(code);
 }
 
+/** Duration and codec of an MP4: reads mvhd and looks for an avc1 sample entry. */
+function mp4Info(b: Buffer): { seconds: number } | null {
+  if (b.subarray(4, 8).toString('latin1') !== 'ftyp' || b.indexOf('avc1', 0, 'latin1') < 0) return null;
+  const m = b.indexOf('mvhd', 0, 'latin1');
+  if (m < 0) return null;
+  const v = b[m + 4];
+  const scale = v === 1 ? b.readUInt32BE(m + 24) : b.readUInt32BE(m + 16);
+  const dur = v === 1 ? Number(b.readBigUInt64BE(m + 28)) : b.readUInt32BE(m + 20);
+  return scale ? { seconds: dur / scale } : null;
+}
+
 // ------------------------------------------------------------------------------------------ the browser
 
 type Row = { design: string; export: string; ok: boolean; note: string };
@@ -252,6 +263,38 @@ async function testDesign(page: Page, p: Awaited<ReturnType<typeof projects>>[nu
     const [f] = await downloads(page, /DESIGN\.md/, 1);
     if (f.length < 300 || !/^#/m.test(f.toString('utf8'))) throw new Error('empty');
     return `${Math.round(f.length / 1024)} KB`;
+  });
+
+  // Motion: video only where the design moves (headless Chromium has WebCodecs H.264 on localhost).
+  const moves = /@keyframes|animation\s*:/.test(p.versions[0].html);
+  if (moves && !slides) {
+    await check(d, 'Video (.mp4)', async () => {
+      const [f] = await downloads(page, /^Video/, 1, 180_000);
+      const box = mp4Info(f);
+      if (!box) throw new Error('not an MP4 with an H.264 track');
+      if (box.seconds < 3 || box.seconds > 12.5) throw new Error(`${box.seconds} s long`);
+      return `${Math.round(f.length / 1024)} KB, ${box.seconds.toFixed(1)} s, H.264`;
+    });
+  }
+  await check(d, 'HyperFrames', async () => {
+    const [f] = await downloads(page, /HyperFrames/, 1);
+    const zip = await JSZip.loadAsync(f);
+    const index = await zip.file('index.html')?.async('string');
+    if (!index || !/data-composition-id="main"/.test(index) || !/window\.__timelines/.test(index)) throw new Error('no timed root in index.html');
+    for (const need of ['hyperframes.json', 'meta.json', 'package.json']) if (!zip.file(need)) throw new Error(`no ${need}`);
+    return `${Object.keys(zip.files).length} files`;
+  });
+  await check(d, 'Lottie', async () => {
+    const files = await downloads(page, /^Lottie/, 2);
+    const json = files.find((b) => b[0] === 0x7b);
+    const dot = files.find((b) => b[0] === 0x50 && b[1] === 0x4b);
+    if (!json || !dot) throw new Error('expected a .json and a .lottie');
+    const anim = JSON.parse(json.toString('utf8'));
+    if (!anim.layers?.length || !anim.fr || !anim.op) throw new Error('not a Lottie');
+    const zip = await JSZip.loadAsync(dot);
+    const man = JSON.parse((await zip.file('manifest.json')?.async('string')) ?? '{}');
+    if (man.version !== '2' || !zip.file(`a/${man.animations?.[0]?.id}.json`)) throw new Error('bad dotLottie');
+    return `${anim.layers.length} layers, ${(anim.op / anim.fr).toFixed(1)} s`;
   });
 }
 

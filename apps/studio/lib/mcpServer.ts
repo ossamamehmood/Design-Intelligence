@@ -10,6 +10,8 @@ import { allowFree } from './freePool';
 import { sourceId } from './learnStore';
 import { getText, LIBRARY_SIZE, lintSkill, rawSkillUrl, searchLibrary, type SkillReport } from './skillBuilder';
 import { runSkillBuild } from './skillRun';
+import { makeIcon } from './icon';
+import { ANIMATE } from './motionPrompt';
 
 export interface Rpc {
   jsonrpc?: string;
@@ -27,6 +29,8 @@ export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand
 - Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story or Shorts cover, video thumbnail, link preview image, podcast or album cover, ad set in five sizes, poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave.
 - It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, PowerPoint) or change parts of it by clicking.
 - Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
+- Use "animate_design" to add motion to a design DI made (CSS animations that export to video, HyperFrames or Lottie in DI Studio).
+- Use "make_icon" for one icon as SVG, or a small Lottie animation, from a sentence.
 - Use "design_rules" to read DI's design rules for a format when you design something yourself.
 - Skills: "find_skills" searches DI's library of security-scanned design skills, "check_skill" checks a SKILL.md (authoring rules plus DI's security scan), and "build_skill" writes a new skill or improves one, learning from scanned open-source skills.
 - DI states only the facts the brief gives (no made-up prices, offers, reviews or stats). A design takes 20 seconds to about 3 minutes.`;
@@ -70,6 +74,37 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { title: 'Change a design', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'animate_design',
+    title: 'Animate a design',
+    description: "Add purposeful motion to a design DI made: the hero arrives first, the rest follows in reading order and everything settles by 2.5 s, with a reduced-motion fallback. Keeps layout, words and colours. Returns the animated HTML; open it in DI Studio to export a video (.mp4), a HyperFrames project or a Lottie.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        html: { type: 'string', description: 'The full HTML of the design to animate.', maxLength: 400000 },
+        format: { type: 'string', enum: FORMAT_IDS, description: 'The format of the design. Default: landing.' },
+      },
+      required: ['html'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Animate a design', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'make_icon',
+    title: 'Make an icon',
+    description: 'One icon from a sentence, on free open models: a clean SVG (24 px line style unless asked for solid), or a small Lottie animation of it. Returns the SVG or Lottie JSON.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        prompt: { type: 'string', description: 'What the icon shows, like "a paper plane" or "a shield with a check".', maxLength: 300 },
+        format: { type: 'string', enum: ['svg', 'lottie'], description: 'svg (default) or lottie for an animated icon.' },
+        color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$', description: 'Optional colour as #RRGGBB.' },
+      },
+      required: ['prompt'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Make an icon', readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'list_formats',
@@ -200,6 +235,23 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
       const e = err as Error & { report?: SkillReport };
       return { isError: true, content: [text(`${e.message}${e.report ? `\n\n${skillSummary(e.report)}` : ''}`)] };
     }
+  }
+  if (name === 'make_icon') {
+    const prompt = typeof args.prompt === 'string' ? args.prompt.trim().slice(0, 300) : '';
+    if (prompt.length < 2) return { isError: true, content: [text('Describe the icon in a few words.')] };
+    if (!allowFree(sourceId(req))) return { isError: true, content: [text(`Today's free runs are used up. Try again tomorrow: ${SITE}/studio`)] };
+    const format = args.format === 'lottie' ? 'lottie' : 'svg';
+    const color = typeof args.color === 'string' && /^#[0-9a-f]{6}$/i.test(args.color) ? args.color : null;
+    const r = await makeIcon(prompt, format, color, AbortSignal.any([req.signal, AbortSignal.timeout(110_000)]));
+    if (!r) return { isError: true, content: [text('The icon models are busy. Try again in a minute.')] };
+    const body = r.lottie ? JSON.stringify(r.lottie) : r.svg!;
+    const what = r.lottie ? 'Lottie animation (save as .json)' : 'SVG icon (save as .svg)';
+    return { content: [text(`${r.note ? `${r.note} ` : ''}Made a ${what} with ${r.source}.`), text(body)], structuredContent: { format: r.lottie ? 'lottie' : 'svg', source: r.source } };
+  }
+  if (name === 'animate_design') {
+    if (typeof args.html !== 'string' || !args.html) return { isError: true, content: [text('Pass the design HTML to animate.')] };
+    args = { html: args.html, format: args.format, instruction: ANIMATE, brief: 'Animate this design.' };
+    name = 'refine_design';
   }
   if (name !== 'design' && name !== 'refine_design') throw new RpcError(-32602, `Unknown tool: ${name}`);
   const a: DesignArgs =

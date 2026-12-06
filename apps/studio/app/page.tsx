@@ -16,6 +16,7 @@ import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import './landing.css';
 import { FAMILIES, STYLES } from '@/lib/styles';
+import { EXPORTS, MOTION_EXPORTS } from '@/lib/exportList';
 
 const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
 
@@ -27,6 +28,8 @@ const SPEC: Array<[string, number, string]> = [
   ['Free models', liveModels, 'tested daily, raced on every design'],
   ['Formats', KINDS.length, 'from landing pages to decks and posters'],
   ['Styles', STYLES.length, `in ${FAMILIES.length} families, named in a brief or picked`],
+  ['Exports', EXPORTS.length, 'Figma, Photoshop, PowerPoint, PDF, code, tokens and more'],
+  ['Motion exports', MOTION_EXPORTS.length, 'video, HyperFrames, Lottie and a logo kit, each checked'],
   ['Keys needed', 0, 'free by default, or bring your own'],
 ];
 

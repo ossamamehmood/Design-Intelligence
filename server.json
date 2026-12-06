@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://di-studio.vercel.app/connect",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "remotes": [
     {
       "type": "streamable-http",
