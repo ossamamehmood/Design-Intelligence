@@ -19,6 +19,9 @@ Reels and promos from any design: 15 to 30 seconds, vertical or wide, with music
 - **Loudness:** integrated loudness measured with the broadcast method (ITU-R BS.1770, gated), plus peaks.
 - DI fixes the timing itself, shortening long lines only where the sentence naturally breaks, so it never writes new words. The page's "Skip to content" link is no longer mistaken for the call to action.
 
+### Fixes
+- Voice and music now try again anonymously when the site's own free GPU time is spent for the day, the same way photos do.
+
 ### MCP
 - New `plan_reel` tool: a checked reel storyboard (scenes, timings, voice lines, music mood) from any design's HTML. The MP4 with music and voice is made in the Studio.
 - New `POST /api/reel` (storyboard) and `POST /api/reel/audio` (one voice line or music bed).
