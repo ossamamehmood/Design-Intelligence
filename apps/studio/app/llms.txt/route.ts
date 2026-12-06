@@ -15,12 +15,17 @@ export function GET() {
 - OpenAPI: ${SITE}/api/openapi.json
 - Setup for Claude, ChatGPT, Cursor, VS Code, Gemini CLI and more: ${SITE}/connect
 - Studio (edit visually, export to Figma, PNG, PDF, PowerPoint): ${SITE}/studio
-- Skill builder (write, improve and check Agent Skills; every reference is security-scanned first): ${SITE}/skills
+- Skill builder (write, improve and check Agent Skills; every reference is security-scanned, and unsafe lines are repaired): ${SITE}/skills
 - Check a skill over HTTP: POST ${SITE}/api/skills/check  with JSON {"skill": "<SKILL.md>"} or {"url": "<GitHub link>"}
 
 ## Formats
 
 ${FORMATS.map((f) => `- ${f.id}: ${f.label} (${f.width}${f.height ? `x${f.height}` : ' wide, responsive'})`).join('\n')}
+
+## Policies
+
+- Terms of Service: ${SITE}/terms
+- Privacy Policy: ${SITE}/privacy (anonymous design data is used to improve DI's designs, skills and agents; briefs are not stored)
 
 ## Source
 

@@ -33,6 +33,7 @@ await build({
   // DI's skill security rules (pure TS), so the skill builder scans exactly like the CLI scan and the skill lock.
   fs.writeFileSync(path.join(app, 'lib/engine/skillLint.ts'), '// Copied from src/security/skill-lint.ts by scripts/build-brain.mjs. Do not edit here.\n' + fs.readFileSync(path.join(root, 'src/security/skill-lint.ts'), 'utf8').replace("'./scan-rules.js'", "'./scanRules'"));
   fs.writeFileSync(path.join(app, 'lib/engine/scanRules.ts'), '// Copied from src/security/scan-rules.ts by scripts/build-brain.mjs. Do not edit here.\n' + fs.readFileSync(path.join(root, 'src/security/scan-rules.ts'), 'utf8'));
+  fs.writeFileSync(path.join(app, 'lib/engine/skillRepair.ts'), '// Copied from src/security/skill-repair.ts by scripts/build-brain.mjs. Do not edit here.\n' + fs.readFileSync(path.join(root, 'src/security/skill-repair.ts'), 'utf8').replace("'./scan-rules.js'", "'./scanRules'"));
 }
 console.log('engine → lib/engine/engine.mjs', Math.round(fs.statSync(path.join(app, 'lib/engine/engine.mjs')).size / 1024), 'KB');
 
@@ -42,7 +43,19 @@ const brain = JSON.parse(out);
 console.log('brain → lib/brain.json', Object.keys(brain.topics).length, 'topics,', brain.skillCount, 'skills,', Math.round(out.length / 1024), 'KB');
 
 // The skill library index for the skill builder: every skill folder that passed the scan (skills.lock.json), with its
-// name, one-line description, licence and where it came from. Only locked skills are listed.
+// DI name, one-line description and licence. Only locked skills are listed. `h` is a short hash of the repository a
+// library skill first came from, so a GitHub search can skip skills DI already has without naming anyone.
+const repoHash = (url) => {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (const ch of url.toLowerCase().replace(/\/$/, '')) {
+    const c = ch.codePointAt(0);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+};
 {
   const lock = JSON.parse(fs.readFileSync(path.join(root, 'skills.lock.json'), 'utf8'));
   const field = (fm, key) => {
@@ -67,7 +80,7 @@ console.log('brain → lib/brain.json', Object.keys(brain.topics).length, 'topic
       d: desc.length > 240 ? desc.slice(0, 237).replace(/\s+\S*$/, '') + '...' : desc,
       p: folder,
       lic: src?.license ?? 'MIT',
-      src: src?.repo ?? 'https://github.com/ossamamehmood/Design-Intelligence',
+      ...(src?.repo ? { h: repoHash(src.repo) } : {}),
       lines: md.split('\n').length,
     };
   });

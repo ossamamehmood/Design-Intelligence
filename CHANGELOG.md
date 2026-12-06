@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.4.0
+
+DI's skill library speaks DI's language, unsafe skill lines get repaired instead of thrown away, and the site now has proper Terms, a Privacy Policy and search basics.
+
+### One skill library, in DI's own words
+- **Five collections.** All 766 library skills moved from per-source folders into `skill-library/interface`, `motion`, `brand`, `quality` and `engineering`, each under a clear, descriptive DI name (`src/ingestion/library-names.ts`). The Studio, MCP tools, search results and the knowledge base show only DI names.
+- **Sixteen skills taken out** that only worked with one paid service or account, plus one that duplicated DI's own copy rules.
+- **DI's own packs reference the library by DI name.** `di-vercel-grade-ui` is now `di-precision-ui`.
+- **THIRD-PARTY-NOTICES.md** keeps the notices the MIT and Apache-2.0 licences require, generated from the catalog by `npm run notices` and checked in CI.
+
+### Scan, then repair
+- **`src/security/skill-repair.ts`** fixes flagged lines instead of dropping a useful skill: it strips hidden Unicode and code-running YAML tags, turns "don't tell the user" into "tell the user", replaces pipe-to-shell installs with "install it from its official package manager", and removes rule overrides and permission bypasses. Then it scans again; anything still unsafe is refused.
+- **Used everywhere a skill comes in:** `scripts/vendor-skills.ts`, `npm run skills:lock -- --repair`, and the skill builder, which now repairs a reference you paste or link and tells you how many lines it fixed.
+
+### Terms, privacy and the site
+- **[Terms of Service](https://di-studio.vercel.app/terms) and [Privacy Policy](https://di-studio.vercel.app/privacy),** in plain language. They list every field of anonymous design data DI keeps, what it never keeps, every service that receives data, and how DI uses the data to improve its designs, skills and agents.
+- **Linked everywhere:** a new site footer on every page (product, developer and legal links), the Studio sidebar, the keys dialog and `llms.txt`.
+- **SEO:** `sitemap.xml`, `robots.txt`, a title template, canonical links on every page, Open Graph and Twitter cards, Organization, WebSite and SoftwareApplication structured data, and a fuller web app manifest.
+- **README rewritten** around the library collections, with every link in one place.
+
 ## 2.3.0
 
 DI stays up when free models fail, learns from its best work on its own, and every export is tested in a real browser on every change.
@@ -141,7 +161,7 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - Brand v2 (lens mark, aqua to magenta), the landing page, the `/brand` page and a 47-second launch film made in code.
 
 ### 74 new skills and two new DI packs
-- 74 more vetted skills from 22 open-source packs (MIT and Apache-2.0), bringing the bundled library to 735: Cathryn Lavery's diagram design, eight SlideSpeak slide systems, an academic deck guide, Practical Typography rules, anti-slop and taste packs (antislop, unslop-anything, antialgorithm, design-taste, ui-taste, awwwards and jury), motion and film (cinetic, bang-motion, kinetic typography, huashu-motion, huashu-art-motion), icon sets, image-comp prompts and 34 Rampstack design and UX skills (forms, onboarding, booking, brand strategy, IA, usability testing). Each one passed DI's security scan; four that failed it were left out (a remote install piped into PowerShell, two that point at keychains or credential folders, and one false alarm kept out anyway).
+- 74 more vetted skills (MIT and Apache-2.0), bringing the bundled library to 735: diagram design, eight slide systems, an academic deck guide, body-text typography rules, anti-slop and taste skills, award-level site craft and judging, motion and film, icon sets, image-comp prompts and 34 design and UX skills (forms, onboarding, booking, brand strategy, IA, usability testing). Each one passed DI's security scan; four that failed it were left out (a remote install piped into PowerShell, two that point at keychains or credential folders, and one false alarm kept out anyway).
 - Two new DI packs: `di-slides` (decks by kind: pitch, consulting, academic, sales, training) and `di-diagrams` (architecture, flows, timelines and infographics in clean SVG).
 - Six DI packs upgraded with what those skills do best: `di-anti-slop-design` (tells the audit can't see yet, and a final "remove one accessory" pass), `di-typography` (body text first, and type in motion), `di-graphic-design` (icon sets), `di-motion-design` (films, promos and openers), `di-ux-principles` (multi-step forms, onboarding and booking) and `di-landing-pages` (poster-worthy frames, and judging a page like an awards jury).
 - DI Studio now adds DI's own pack for each format to the prompt: a deck gets `di-slides`, a landing page `di-landing-pages`, a post or story `di-ad-creative`, an app screen `di-ux-principles`, and so on.
@@ -160,7 +180,7 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - CI's headless browser gets 30 s to start, which fixes a flaky MP4 test on busy runners.
 
 ### Skills
-- 661 vetted skills ship in the repo, including 13 new ones from Open Design (Apache-2.0): Swiss decks, brand kits, brand extraction, reference contracts, magazine articles, data reports, 3D device mockups, liquid heroes, redesign and style skills. Every one passed DI's security and prompt-injection scan.
+- 661 vetted skills ship in the repo, including 13 new ones (Apache-2.0): Swiss decks, brand kits, brand extraction, reference contracts, magazine articles, data reports, 3D device mockups, liquid heroes, redesign and style skills. Every one passed DI's security and prompt-injection scan.
 
 ### Exports that open as real layers in Figma, Photoshop and Illustrator
 - New layer reader (`apps/studio/public/vendor/di-layers.js`): every colour normalised to RGB (themes use `oklch` and `color-mix`, which design apps could not read, so Figma got empty fills), text split into the rows the browser drew with exact baselines, `::before`/`::after` content (step numbers, quote marks, markers) turned into real layers, photos cropped like `object-fit` and embedded with their corners, gradients and textures rasterised, closed `<details>` left out, every slide of a deck.
@@ -228,19 +248,19 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 
 ### More skills: 109 vetted, bundled in the repo
 - **64 new skills**, each reviewed for injection, secret access, network and exec instructions, then vendored text-only and commit-pinned:
-  - three.js (13, CloudAI-X)
-  - Addy Osmani's web-quality skills (6)
-  - UI UX Pro Max (7, including its style/colour/UX data)
-  - Anthropic `canvas-design`, `algorithmic-art`, `theme-factory`, `webapp-testing`
-  - Vercel view transitions, composition patterns, React and React Native best practices, writing guidelines
-  - Google Stitch (8 more)
-  - GreenSock `gsap-frameworks` and `gsap-utils`
-  - jakubkrehel (7 more: `better-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine`)
-  - Corey Haines' conversion and UX-copy skills (12)
+  - three.js (13)
+  - web quality: accessibility, performance, Core Web Vitals, SEO (6)
+  - UI/UX intelligence data: styles, colour and UX guidelines (7)
+  - canvas design, generative art, theme building and web app testing
+  - view transitions, composition patterns, React and React Native best practices
+  - design-system and DESIGN.md tooling (8 more)
+  - GSAP frameworks and utilities
+  - interface craft (7 more)
+  - conversion and UX-copy skills (12)
 - **Upgraded:** the 7 `better-*` skills and 6 GSAP skills now include their full reference folders.
 - **Excluded:** scripts, fonts, images and data catalogues over 500 KB, each recorded with its reason in `SOURCE.json`. Remotion's skills were not vendored because they have no open licence.
 - **`external-skills/catalog.json`** is the single source of truth for vetted skills. Tests check that the catalog and folders match in both directions.
-- **UI UX Pro Max data:** DI's importer now reads the vetted, vendored copy first, so it works in any clone.
+- **UI/UX intelligence data:** DI's importer now reads the vetted, vendored copy first, so it works in any clone.
 - **Registry:** 1,803 skills (4 DI, 109 vetted, 1,690 local), with 1,076 fully indexed.
   - The frontmatter parser now handles plain multi-line YAML descriptions.
   - The category classifier knows typography, layout, onboarding, pricing, conversion, Core Web Vitals and component states.
@@ -273,14 +293,13 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 
 ### Skills
 - **Vendored 29 more third-party design skills** into `external-skills/`, each reviewed before inclusion and pinned to an upstream commit:
-  - Anthropic `frontend-design` (Apache-2.0)
-  - Impeccable (Apache-2.0, with NOTICE)
-  - Hallmark (MIT)
-  - Uizze: `anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui` (MIT / Apache-2.0)
-  - Emil Kowalski's 20 design-engineering and animation skills (MIT)
-  - Vercel `web-design-guidelines` (MIT)
-  - Taste Skill, updated to 2.5.1 with its references and library
-- **Text-only vendoring.** Only instructions, references, data and licences are copied in. About 43 MB of executable tooling and demo assets stays out, including Impeccable's launcher, which downloads and runs a native binary. Each `SOURCE.json` lists what was excluded, why, and the DI tool that replaces it.
+  - frontend design and interface polish (Apache-2.0)
+  - designed-not-generated layout rules (MIT)
+  - UI examples, image-to-UI and anti-slop UI skills (MIT / Apache-2.0)
+  - 20 design-engineering and animation skills (MIT)
+  - web design guidelines (MIT)
+  - frontend taste, with its references and library
+- **Text-only vendoring.** Only instructions, references, data and licences are copied in. About 43 MB of executable tooling and demo assets stays out, including a launcher that downloads and runs a native binary. Each `SOURCE.json` lists what was excluded, why, and the DI tool that replaces it.
 - **Vendored skills are first-class.** `external-skills/` is now indexed by `di_search_skills` and `di_load_skill`. Loading a vendored skill returns its provenance: licence, commit, exclusions and DI equivalents.
 - **Fixes:**
   - The frontmatter parser now reads YAML block scalars (`>-`, `|`) and quoted strings, so long descriptions are no longer indexed as ">-".
@@ -385,14 +404,14 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - Added Permanent Research & Source Intelligence Engine (`src/research/source-registry.ts`) tracking 44+ vetted design, motion, 3D, token, accessibility, and QA projects with SHA-256 incremental change detection.
 - Added Global Brand & Design Systems Intelligence Database (`src/research/brand-systems.ts`) covering Apple HIG, Material Design 3, Fluent 2, IBM Carbon, Shopify Polaris, Stripe, Linear, Vercel Geist, Airbnb, Atlassian, Figma, Notion, GOV.UK, GitHub Primer, Raycast, and Spotify.
 - Added Honest Capability Matrix & Readiness Dashboard (`src/capabilities/capability-matrix.ts`) + `di matrix` CLI + `/api/matrix` Studio UI.
-- Added `google-labs-code/stitch-skills` (`extract-design-md`, `manage-design-system`) to external vetted MIT/Apache-2.0 imports.
+- Added `extract-design-md` and `manage-design-system` to the vetted MIT/Apache-2.0 skills.
 - Upgraded `SkillDiscoveryEngine` to inspect `references/`, `resources/`, `examples/`, and `templates/` directories.
-- Built `motion-engine.ts` (Emil Kowalski / GSAP easing & Bodymovin Lottie JSON generation), upgraded `multi-discipline.ts` across all 13 workflows (Brand Identity, SaaS Workspace, Motion, Social, UX Audit & Remediation, Generative Canvas 2D, Reference Design), and added `autonomous-runner.ts` self-healing quality loop.
+- Built `motion-engine.ts` (spring and GSAP-style easing, Lottie JSON generation), upgraded `multi-discipline.ts` across all 13 workflows (Brand Identity, SaaS Workspace, Motion, Social, UX Audit & Remediation, Generative Canvas 2D, Reference Design), and added `autonomous-runner.ts` self-healing quality loop.
 - Upgraded `browser-renderer.ts` to capture both Desktop (`1280x800`) and Mobile (`390x844`) live `msedge.exe` screenshots and DOM checks.
 - Created DI visual identity (`assets/di-logo.svg`, `assets/di-banner.svg`) and comprehensive documentation (`README.md`, `ARCHITECTURE.md`, `CAPABILITIES.md`).
 
 ## 0.2.0 — 2026-11-28
-- Unified 835 active local skills + 14 MIT external skills + UI/UX Pro Max CSVs + Knowledge Graph edges + Anti-AI-Slop detector + Figma deep ingestion.
+- Unified 835 active local skills + 14 MIT library skills + UI/UX design data CSVs + Knowledge Graph edges + Anti-AI-Slop detector + Figma deep ingestion.
 
 ## 0.1.0 — 2026-11-28
 - Initial DESIGN INTELLIGENCE (DI) platform, SQLite dual-partition knowledge engine, 25 specialists, production, and WCAG 2.2 evaluation.

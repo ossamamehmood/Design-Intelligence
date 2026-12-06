@@ -1,0 +1,59 @@
+{
+  "source": "https://github.com/oil-oil/oil-ui/tree/2bd22bc6ea1b677fbf335c394ac4363bcdb8caf2/skills/oil-motion-effect",
+  "repo": "https://github.com/oil-oil/oil-ui",
+  "branch": "main",
+  "commit": "2bd22bc6ea1b677fbf335c394ac4363bcdb8caf2",
+  "path": "skills/oil-motion-effect",
+  "license": "MIT",
+  "importedAt": "2026-12-04T16:53:49.980Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/check.md",
+    "references/coverage.md",
+    "references/feel.md",
+    "references/kit.md",
+    "references/patterns-ai.md",
+    "references/patterns-ambient.md",
+    "references/patterns-card.md",
+    "references/patterns-data.md",
+    "references/patterns-delight.md",
+    "references/patterns-entrance.md",
+    "references/patterns-feedback.md",
+    "references/patterns-form.md",
+    "references/patterns-game.md",
+    "references/patterns-gesture.md",
+    "references/patterns-media.md",
+    "references/patterns-navigation.md",
+    "references/patterns-one-take.md",
+    "references/patterns-page.md",
+    "references/patterns-scroll-story.md",
+    "references/patterns-scroll.md",
+    "references/patterns-text.md",
+    "references/patterns-transition.md",
+    "references/patterns.md",
+    "references/principles.md",
+    "references/stacks.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 2,
+      "kb": 23,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 89,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "README*.md",
+      "files": 1,
+      "reason": "Project READMEs written for people, not instructions for the agent."
+    }
+  ],
+  "diEquivalents": []
+}

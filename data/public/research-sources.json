@@ -84,7 +84,7 @@
     "extractedKnowledgeSummary": "Integrated DESIGN.md specification format and top brand design system profiles.",
     "implementedFeatures": [
       "src/research/brand-systems.ts",
-      "src/ingestion/external-skills.ts"
+      "src/ingestion/skill-library.ts"
     ],
     "testResults": "Verified via DI Brain ingestion",
     "integrationStatus": "production_ready",
@@ -92,8 +92,8 @@
       "Markdown specs require native token & HTML execution layer"
     ],
     "attribution": "VoltAgent/awesome-design-md (MIT)",
-    "lastReviewedAt": "2026-11-28T00:08:42.448Z",
-    "contentHash": "3bbd296bab2fba34"
+    "lastReviewedAt": "2026-12-06T08:50:33.004Z",
+    "contentHash": "418417ec5ab67994"
   },
   {
     "id": "src-stitch-skills",
@@ -116,7 +116,7 @@
     ],
     "extractedKnowledgeSummary": "Adopted DESIGN.md extraction and design-system governance workflows.",
     "implementedFeatures": [
-      "src/ingestion/external-skills.ts"
+      "src/ingestion/skill-library.ts"
     ],
     "testResults": "Imported & security audited",
     "integrationStatus": "integrated",
@@ -124,8 +124,8 @@
       "Live Stitch screen generation requires Stitch MCP project auth"
     ],
     "attribution": "google-labs-code/stitch-skills (Apache-2.0)",
-    "lastReviewedAt": "2026-11-28T00:08:42.448Z",
-    "contentHash": "5016f91418809b91"
+    "lastReviewedAt": "2026-12-06T08:50:33.004Z",
+    "contentHash": "295fbaff4a8a025d"
   },
   {
     "id": "src-impeccable",
@@ -177,7 +177,7 @@
     ],
     "extractedKnowledgeSummary": "Downloaded, audited, and integrated all 7 polish skills into DI Brain.",
     "implementedFeatures": [
-      "external-skills/jakubkrehel-skills/"
+      "skill-library/interface/better-interface/"
     ],
     "testResults": "Security audited & retrieved by orchestrator",
     "integrationStatus": "production_ready",
@@ -185,8 +185,8 @@
       "Instructional guidelines executed via DI producers"
     ],
     "attribution": "jakubkrehel/skills (MIT)",
-    "lastReviewedAt": "2026-11-28T00:08:42.448Z",
-    "contentHash": "94eedd010090aba2"
+    "lastReviewedAt": "2026-12-06T08:50:33.004Z",
+    "contentHash": "b509d51162d4991d"
   },
   {
     "id": "src-taste-skill",
@@ -206,7 +206,7 @@
     ],
     "extractedKnowledgeSummary": "Downloaded and integrated into DI Brain for non-generic visual direction.",
     "implementedFeatures": [
-      "external-skills/Leonxlnx-taste-skill/"
+      "skill-library/interface/frontend-taste/"
     ],
     "testResults": "Security audited & indexed",
     "integrationStatus": "production_ready",
@@ -214,8 +214,8 @@
       "Requires execution engine (provided by DI)"
     ],
     "attribution": "Leonxlnx/taste-skill (MIT)",
-    "lastReviewedAt": "2026-11-28T00:08:42.448Z",
-    "contentHash": "8d8517f3d5b3d6a2"
+    "lastReviewedAt": "2026-12-06T08:50:33.004Z",
+    "contentHash": "0137403b40c4318d"
   },
   {
     "id": "src-vercel-agent-skills",
@@ -416,7 +416,7 @@
     ],
     "extractedKnowledgeSummary": "Imported 6 official MIT GSAP skills directly into DI Brain.",
     "implementedFeatures": [
-      "external-skills/greensock-gsap-skills/"
+      "skill-library/motion/gsap-core/"
     ],
     "testResults": "Security audited & retrieved by DI Brain",
     "integrationStatus": "production_ready",
@@ -424,8 +424,8 @@
       "Skill specifications"
     ],
     "attribution": "greensock/gsap-skills (MIT)",
-    "lastReviewedAt": "2026-11-28T00:08:42.448Z",
-    "contentHash": "fe083b7f860bf77f"
+    "lastReviewedAt": "2026-12-06T08:50:33.004Z",
+    "contentHash": "fe1fd137676dfa64"
   },
   {
     "id": "src-motion",

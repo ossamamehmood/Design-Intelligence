@@ -66,4 +66,4 @@ Remove one accessory. Find the weakest decorative effect on the page and cut it.
 
 ## Sources
 
-Section 4 and 5 distil ideas from these vetted packs in `external-skills/`: miqdadbadjuber/anti-slop, erkamyaman/unslop-anything, mankidev/antialgorithm, h3nryprod01/design-taste, rob1-alt/ui-taste and juliobsz/skills (all MIT).
+Sections 4 and 5 pair with the `anti-slop-rules`, `unslop-ui`, `beyond-the-obvious`, `design-taste-rules`, `ui-taste-rules` and `site-jury-score` skills in the DI library.

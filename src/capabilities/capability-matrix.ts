@@ -196,7 +196,7 @@ export function buildHonestDashboard(params: {
   const srcList = sources.loadSources();
   const skillList = skills.loadRegistry();
   const tracker = figma.loadTracker();
-  const extManifestPath = path.join(config.publicDataDir, 'external-skills-manifest.json');
+  const extManifestPath = path.join(config.publicDataDir, 'skill-library-manifest.json');
   const extList = fs.existsSync(extManifestPath)
     ? (JSON.parse(fs.readFileSync(extManifestPath, 'utf8')) as Array<{ status: string }>)
     : [];

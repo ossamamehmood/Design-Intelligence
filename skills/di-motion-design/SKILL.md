@@ -69,4 +69,4 @@ Templates: `logo-sting` (1920×1080), `kinetic-type` (1080×1350), `product-reel
 - **Check frames, not vibes.** Look at the start, the key beats and the last frame before rendering the full video.
 - **Facts stay true.** No invented customer logos, testimonials or numbers presented as real.
 
-Sources: ideas from Leonxlnx/cinetic, bangtutorial/bang-motion and iart-ai/kinetic-typography-skills (MIT), vendored in `external-skills/`.
+Pairs with the `code-motion-films`, `cinematic-browser-motion` and `kinetic-typography` skills in the DI library.

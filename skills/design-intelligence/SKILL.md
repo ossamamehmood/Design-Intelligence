@@ -69,7 +69,7 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-ux-principles` | flows, states, forms, dashboards, mobile, heuristics |
 | `di-web-design` | websites and landing pages that convert |
 | `di-landing-pages` | one promise per page, hero patterns, a section library, launch checklists |
-| `di-vercel-grade-ui` | the quiet precision of developer tools: hairlines, states, keyboard paths, honest loading |
+| `di-precision-ui` | the quiet precision of developer tools: hairlines, states, keyboard paths, honest loading |
 | `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration, icon sets |
 | `di-slides` | decks by kind (pitch, consulting, academic, sales, training): one claim per slide, real charts, sourced numbers |
 | `di-diagrams` | architecture, flows, timelines and infographics in clean inline SVG, one focal point |
@@ -86,7 +86,7 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-anti-slop-design` | measurable AI/template tells and their fixes |
 | `di-learning` | rating results so DI improves for everyone |
 
-Behind them sit 547 vetted skills (Anthropic, Vercel, Impeccable, Hallmark, Taste, UI UX Pro Max, Emil Kowalski, GreenSock, three.js, Google Stitch, Meng To, LottieFiles, Owl-Listener UX laws, dembrandt HCI, ui-craft, brand and motion-graphics packs and more). The router picks them for you.
+Behind them sits the DI skill library: hundreds of vetted skills for interface, brand, motion, quality and engineering work, each one security-scanned. The router picks them for you.
 
 ## Install
 

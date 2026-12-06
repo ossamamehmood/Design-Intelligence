@@ -1,0 +1,5364 @@
+[
+  {
+    "id": "accessibility",
+    "source": "skill-library/quality/accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility/SKILL.md"
+  },
+  {
+    "id": "best-practices",
+    "source": "skill-library/engineering/best-practices",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/best-practices/SKILL.md"
+  },
+  {
+    "id": "core-web-vitals",
+    "source": "skill-library/quality/core-web-vitals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/core-web-vitals/SKILL.md"
+  },
+  {
+    "id": "performance",
+    "source": "skill-library/quality/performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/performance/SKILL.md"
+  },
+  {
+    "id": "seo",
+    "source": "skill-library/engineering/seo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/seo/SKILL.md"
+  },
+  {
+    "id": "web-quality-audit",
+    "source": "skill-library/quality/web-quality-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/web-quality-audit/SKILL.md"
+  },
+  {
+    "id": "algorithmic-art",
+    "source": "skill-library/brand/algorithmic-art",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/algorithmic-art/SKILL.md"
+  },
+  {
+    "id": "canvas-design",
+    "source": "skill-library/brand/canvas-design",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/canvas-design/SKILL.md"
+  },
+  {
+    "id": "frontend-design",
+    "source": "skill-library/interface/frontend-design",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/frontend-design/SKILL.md"
+  },
+  {
+    "id": "theme-factory",
+    "source": "skill-library/brand/theme-factory",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/theme-factory/SKILL.md"
+  },
+  {
+    "id": "webapp-testing",
+    "source": "skill-library/quality/webapp-testing",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/quality/webapp-testing/SKILL.md"
+  },
+  {
+    "id": "threejs-animation",
+    "source": "skill-library/motion/threejs-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-animation/SKILL.md"
+  },
+  {
+    "id": "threejs-asset-pipeline",
+    "source": "skill-library/motion/threejs-asset-pipeline",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-asset-pipeline/SKILL.md"
+  },
+  {
+    "id": "threejs-fundamentals",
+    "source": "skill-library/motion/threejs-fundamentals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-fundamentals/SKILL.md"
+  },
+  {
+    "id": "threejs-geometry",
+    "source": "skill-library/motion/threejs-geometry",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-geometry/SKILL.md"
+  },
+  {
+    "id": "threejs-interaction",
+    "source": "skill-library/motion/threejs-interaction",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-interaction/SKILL.md"
+  },
+  {
+    "id": "threejs-lighting",
+    "source": "skill-library/motion/threejs-lighting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-lighting/SKILL.md"
+  },
+  {
+    "id": "threejs-loaders",
+    "source": "skill-library/motion/threejs-loaders",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-loaders/SKILL.md"
+  },
+  {
+    "id": "threejs-materials",
+    "source": "skill-library/motion/threejs-materials",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-materials/SKILL.md"
+  },
+  {
+    "id": "threejs-performance",
+    "source": "skill-library/motion/threejs-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-performance/SKILL.md"
+  },
+  {
+    "id": "threejs-postprocessing",
+    "source": "skill-library/motion/threejs-postprocessing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-postprocessing/SKILL.md"
+  },
+  {
+    "id": "threejs-react-three-fiber",
+    "source": "skill-library/motion/threejs-react-three-fiber",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-react-three-fiber/SKILL.md"
+  },
+  {
+    "id": "threejs-shaders",
+    "source": "skill-library/motion/threejs-shaders",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-shaders/SKILL.md"
+  },
+  {
+    "id": "threejs-textures",
+    "source": "skill-library/motion/threejs-textures",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-textures/SKILL.md"
+  },
+  {
+    "id": "ad-creative",
+    "source": "skill-library/interface/ad-creative",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ad-creative/SKILL.md"
+  },
+  {
+    "id": "copy-editing",
+    "source": "skill-library/interface/copy-editing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/copy-editing/SKILL.md"
+  },
+  {
+    "id": "copywriting",
+    "source": "skill-library/interface/copywriting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/copywriting/SKILL.md"
+  },
+  {
+    "id": "cro",
+    "source": "skill-library/interface/cro",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/cro/SKILL.md"
+  },
+  {
+    "id": "marketing-psychology",
+    "source": "skill-library/interface/marketing-psychology",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/marketing-psychology/SKILL.md"
+  },
+  {
+    "id": "onboarding",
+    "source": "skill-library/interface/onboarding",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/onboarding/SKILL.md"
+  },
+  {
+    "id": "paywalls",
+    "source": "skill-library/interface/paywalls",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/paywalls/SKILL.md"
+  },
+  {
+    "id": "popups",
+    "source": "skill-library/interface/popups",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/popups/SKILL.md"
+  },
+  {
+    "id": "pricing",
+    "source": "skill-library/interface/pricing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pricing/SKILL.md"
+  },
+  {
+    "id": "signup",
+    "source": "skill-library/interface/signup",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/signup/SKILL.md"
+  },
+  {
+    "id": "site-architecture",
+    "source": "skill-library/interface/site-architecture",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/site-architecture/SKILL.md"
+  },
+  {
+    "id": "social",
+    "source": "skill-library/interface/social",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/social/SKILL.md"
+  },
+  {
+    "id": "animate",
+    "source": "skill-library/motion/animate",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animate/SKILL.md"
+  },
+  {
+    "id": "animate-expo",
+    "source": "skill-library/motion/animate-expo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animate-expo/SKILL.md"
+  },
+  {
+    "id": "animation-performance",
+    "source": "skill-library/motion/animation-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-performance/SKILL.md"
+  },
+  {
+    "id": "animation-vocabulary",
+    "source": "skill-library/motion/animation-vocabulary",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-vocabulary/SKILL.md"
+  },
+  {
+    "id": "apple-design",
+    "source": "skill-library/motion/apple-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/apple-design/SKILL.md"
+  },
+  {
+    "id": "design-engineering-router",
+    "source": "skill-library/interface/design-engineering-router",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-engineering-router/SKILL.md"
+  },
+  {
+    "id": "toast-notifications",
+    "source": "skill-library/interface/toast-notifications",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/toast-notifications/SKILL.md"
+  },
+  {
+    "id": "break-ui",
+    "source": "skill-library/quality/break-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/break-ui/SKILL.md"
+  },
+  {
+    "id": "choreograph",
+    "source": "skill-library/motion/choreograph",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/choreograph/SKILL.md"
+  },
+  {
+    "id": "design-engineering-polish",
+    "source": "skill-library/interface/design-engineering-polish",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-engineering-polish/SKILL.md"
+  },
+  {
+    "id": "find-animation-opportunities",
+    "source": "skill-library/motion/find-animation-opportunities",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/find-animation-opportunities/SKILL.md"
+  },
+  {
+    "id": "gestures",
+    "source": "skill-library/motion/gestures",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gestures/SKILL.md"
+  },
+  {
+    "id": "improve-animations",
+    "source": "skill-library/motion/improve-animations",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/improve-animations/SKILL.md"
+  },
+  {
+    "id": "taste-from-corrections",
+    "source": "skill-library/interface/taste-from-corrections",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/taste-from-corrections/SKILL.md"
+  },
+  {
+    "id": "mobile-native",
+    "source": "skill-library/interface/mobile-native",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/mobile-native/SKILL.md"
+  },
+  {
+    "id": "pick-ui-library",
+    "source": "skill-library/interface/pick-ui-library",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pick-ui-library/SKILL.md"
+  },
+  {
+    "id": "prototype",
+    "source": "skill-library/interface/prototype",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/prototype/SKILL.md"
+  },
+  {
+    "id": "remove-animations",
+    "source": "skill-library/motion/remove-animations",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/remove-animations/SKILL.md"
+  },
+  {
+    "id": "review-animations",
+    "source": "skill-library/motion/review-animations",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/review-animations/SKILL.md"
+  },
+  {
+    "id": "write-swift",
+    "source": "skill-library/interface/write-swift",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/write-swift/SKILL.md"
+  },
+  {
+    "id": "extract-design-md",
+    "source": "skill-library/interface/extract-design-md",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/extract-design-md/SKILL.md"
+  },
+  {
+    "id": "shadcn-ui",
+    "source": "skill-library/engineering/shadcn-ui",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/shadcn-ui/SKILL.md"
+  },
+  {
+    "id": "gsap-core",
+    "source": "skill-library/motion/gsap-core",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-core/SKILL.md"
+  },
+  {
+    "id": "gsap-frameworks",
+    "source": "skill-library/motion/gsap-frameworks",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-frameworks/SKILL.md"
+  },
+  {
+    "id": "gsap-performance",
+    "source": "skill-library/motion/gsap-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-performance/SKILL.md"
+  },
+  {
+    "id": "gsap-plugins",
+    "source": "skill-library/motion/gsap-plugins",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-plugins/SKILL.md"
+  },
+  {
+    "id": "gsap-react",
+    "source": "skill-library/motion/gsap-react",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-react/SKILL.md"
+  },
+  {
+    "id": "gsap-scrolltrigger",
+    "source": "skill-library/motion/gsap-scrolltrigger",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-scrolltrigger/SKILL.md"
+  },
+  {
+    "id": "gsap-timeline",
+    "source": "skill-library/motion/gsap-timeline",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-timeline/SKILL.md"
+  },
+  {
+    "id": "gsap-utils",
+    "source": "skill-library/motion/gsap-utils",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-utils/SKILL.md"
+  },
+  {
+    "id": "better-accessibility",
+    "source": "skill-library/quality/better-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/better-accessibility/SKILL.md"
+  },
+  {
+    "id": "better-colors",
+    "source": "skill-library/brand/better-colors",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/better-colors/SKILL.md"
+  },
+  {
+    "id": "better-interface",
+    "source": "skill-library/interface/better-interface",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/better-interface/SKILL.md"
+  },
+  {
+    "id": "better-layout",
+    "source": "skill-library/interface/better-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/better-layout/SKILL.md"
+  },
+  {
+    "id": "better-motion",
+    "source": "skill-library/motion/better-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/better-motion/SKILL.md"
+  },
+  {
+    "id": "better-typography",
+    "source": "skill-library/brand/better-typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/better-typography/SKILL.md"
+  },
+  {
+    "id": "better-ui",
+    "source": "skill-library/interface/better-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/better-ui/SKILL.md"
+  },
+  {
+    "id": "better-writing",
+    "source": "skill-library/brand/better-writing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/better-writing/SKILL.md"
+  },
+  {
+    "id": "component-stress-test",
+    "source": "skill-library/quality/component-stress-test",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/component-stress-test/SKILL.md"
+  },
+  {
+    "id": "build-design",
+    "source": "skill-library/interface/build-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/build-design/SKILL.md"
+  },
+  {
+    "id": "explain-interface",
+    "source": "skill-library/interface/explain-interface",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/explain-interface/SKILL.md"
+  },
+  {
+    "id": "interface-review",
+    "source": "skill-library/quality/interface-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/interface-review/SKILL.md"
+  },
+  {
+    "id": "state-machine",
+    "source": "skill-library/interface/state-machine",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/state-machine/SKILL.md"
+  },
+  {
+    "id": "component-variants",
+    "source": "skill-library/interface/component-variants",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/component-variants/SKILL.md"
+  },
+  {
+    "id": "frontend-taste",
+    "source": "skill-library/interface/frontend-taste",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/frontend-taste/SKILL.md"
+  },
+  {
+    "id": "banner-design",
+    "source": "skill-library/brand/banner-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/banner-design/SKILL.md"
+  },
+  {
+    "id": "brand",
+    "source": "skill-library/brand/brand",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand/SKILL.md"
+  },
+  {
+    "id": "design",
+    "source": "skill-library/interface/design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design/SKILL.md"
+  },
+  {
+    "id": "design-system",
+    "source": "skill-library/interface/design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-system/SKILL.md"
+  },
+  {
+    "id": "slides",
+    "source": "skill-library/interface/slides",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/slides/SKILL.md"
+  },
+  {
+    "id": "ui-styling",
+    "source": "skill-library/interface/ui-styling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-styling/SKILL.md"
+  },
+  {
+    "id": "ui-ux-intelligence",
+    "source": "skill-library/interface/ui-ux-intelligence",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-ux-intelligence/SKILL.md"
+  },
+  {
+    "id": "designed-not-generated",
+    "source": "skill-library/interface/designed-not-generated",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/designed-not-generated/SKILL.md"
+  },
+  {
+    "id": "interface-polish",
+    "source": "skill-library/interface/interface-polish",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/interface-polish/SKILL.md"
+  },
+  {
+    "id": "composition-patterns",
+    "source": "skill-library/engineering/composition-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/composition-patterns/SKILL.md"
+  },
+  {
+    "id": "react-best-practices",
+    "source": "skill-library/engineering/react-best-practices",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/react-best-practices/SKILL.md"
+  },
+  {
+    "id": "react-native",
+    "source": "skill-library/engineering/react-native",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/react-native/SKILL.md"
+  },
+  {
+    "id": "react-view-transitions",
+    "source": "skill-library/motion/react-view-transitions",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/react-view-transitions/SKILL.md"
+  },
+  {
+    "id": "web-design-guidelines",
+    "source": "skill-library/quality/web-design-guidelines",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/web-design-guidelines/SKILL.md"
+  },
+  {
+    "id": "illustration-bold-pop",
+    "source": "skill-library/brand/illustration-bold-pop",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-bold-pop/SKILL.md"
+  },
+  {
+    "id": "illustration-flat",
+    "source": "skill-library/brand/illustration-flat",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-flat/SKILL.md"
+  },
+  {
+    "id": "illustration-flat-with-black",
+    "source": "skill-library/brand/illustration-flat-with-black",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-flat-with-black/SKILL.md"
+  },
+  {
+    "id": "illustration-framed-panel",
+    "source": "skill-library/interface/illustration-framed-panel",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/illustration-framed-panel/SKILL.md"
+  },
+  {
+    "id": "illustration-grainy-gouache",
+    "source": "skill-library/brand/illustration-grainy-gouache",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-grainy-gouache/SKILL.md"
+  },
+  {
+    "id": "illustration-halftone-line",
+    "source": "skill-library/brand/illustration-halftone-line",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-halftone-line/SKILL.md"
+  },
+  {
+    "id": "illustration-ink-sketch",
+    "source": "skill-library/brand/illustration-ink-sketch",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-ink-sketch/SKILL.md"
+  },
+  {
+    "id": "illustration-isometric-mono",
+    "source": "skill-library/interface/illustration-isometric-mono",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/illustration-isometric-mono/SKILL.md"
+  },
+  {
+    "id": "illustration-line-interior",
+    "source": "skill-library/brand/illustration-line-interior",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-line-interior/SKILL.md"
+  },
+  {
+    "id": "illustration-one-line",
+    "source": "skill-library/brand/illustration-one-line",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-one-line/SKILL.md"
+  },
+  {
+    "id": "illustration-outlined-cartoon",
+    "source": "skill-library/brand/illustration-outlined-cartoon",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-outlined-cartoon/SKILL.md"
+  },
+  {
+    "id": "illustration-teal-spot",
+    "source": "skill-library/brand/illustration-teal-spot",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-teal-spot/SKILL.md"
+  },
+  {
+    "id": "illustration-two-colour-brush",
+    "source": "skill-library/brand/illustration-two-colour-brush",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-two-colour-brush/SKILL.md"
+  },
+  {
+    "id": "illustration-vintage-emblem",
+    "source": "skill-library/brand/illustration-vintage-emblem",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-vintage-emblem/SKILL.md"
+  },
+  {
+    "id": "audit-ai-design-slop",
+    "source": "skill-library/interface/audit-ai-design-slop",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/audit-ai-design-slop/SKILL.md"
+  },
+  {
+    "id": "design-first-ui-prompting",
+    "source": "skill-library/interface/design-first-ui-prompting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-first-ui-prompting/SKILL.md"
+  },
+  {
+    "id": "moss-glass-controls",
+    "source": "skill-library/interface/moss-glass-controls",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/moss-glass-controls/SKILL.md"
+  },
+  {
+    "id": "no-ai-design-slop",
+    "source": "skill-library/interface/no-ai-design-slop",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/no-ai-design-slop/SKILL.md"
+  },
+  {
+    "id": "refract-liquid-glass",
+    "source": "skill-library/motion/refract-liquid-glass",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/refract-liquid-glass/SKILL.md"
+  },
+  {
+    "id": "segmented-field-menu",
+    "source": "skill-library/interface/segmented-field-menu",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/segmented-field-menu/SKILL.md"
+  },
+  {
+    "id": "shade-glass-button-press",
+    "source": "skill-library/motion/shade-glass-button-press",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/shade-glass-button-press/SKILL.md"
+  },
+  {
+    "id": "add-mouse-driven-orbit",
+    "source": "skill-library/motion/add-mouse-driven-orbit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/add-mouse-driven-orbit/SKILL.md"
+  },
+  {
+    "id": "add-shader-cursor-trail",
+    "source": "skill-library/motion/add-shader-cursor-trail",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/add-shader-cursor-trail/SKILL.md"
+  },
+  {
+    "id": "agency-grid-layout-minimal",
+    "source": "skill-library/interface/agency-grid-layout-minimal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/agency-grid-layout-minimal/SKILL.md"
+  },
+  {
+    "id": "ambient-section-particles",
+    "source": "skill-library/motion/ambient-section-particles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/ambient-section-particles/SKILL.md"
+  },
+  {
+    "id": "animate-ink-landscapes",
+    "source": "skill-library/motion/animate-ink-landscapes",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animate-ink-landscapes/SKILL.md"
+  },
+  {
+    "id": "animation-on-scroll",
+    "source": "skill-library/motion/animation-on-scroll",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-on-scroll/SKILL.md"
+  },
+  {
+    "id": "animation-systems",
+    "source": "skill-library/motion/animation-systems",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-systems/SKILL.md"
+  },
+  {
+    "id": "atmosphere-background",
+    "source": "skill-library/motion/atmosphere-background",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/atmosphere-background/SKILL.md"
+  },
+  {
+    "id": "background-grid-webgl",
+    "source": "skill-library/interface/background-grid-webgl",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/background-grid-webgl/SKILL.md"
+  },
+  {
+    "id": "beam-glow-states",
+    "source": "skill-library/motion/beam-glow-states",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/beam-glow-states/SKILL.md"
+  },
+  {
+    "id": "beautiful-shadows",
+    "source": "skill-library/engineering/beautiful-shadows",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/beautiful-shadows/SKILL.md"
+  },
+  {
+    "id": "blue-cloudy-clean-modern",
+    "source": "skill-library/interface/blue-cloudy-clean-modern",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/blue-cloudy-clean-modern/SKILL.md"
+  },
+  {
+    "id": "blue-laser-clean-glass-layout",
+    "source": "skill-library/interface/blue-laser-clean-glass-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/blue-laser-clean-glass-layout/SKILL.md"
+  },
+  {
+    "id": "book-serif-index",
+    "source": "skill-library/interface/book-serif-index",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/book-serif-index/SKILL.md"
+  },
+  {
+    "id": "bright-green-tech-system-webgl",
+    "source": "skill-library/motion/bright-green-tech-system-webgl",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/bright-green-tech-system-webgl/SKILL.md"
+  },
+  {
+    "id": "build-awwwards-quality-sites",
+    "source": "skill-library/motion/build-awwwards-quality-sites",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/build-awwwards-quality-sites/SKILL.md"
+  },
+  {
+    "id": "build-interactive-particle-trail",
+    "source": "skill-library/motion/build-interactive-particle-trail",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/build-interactive-particle-trail/SKILL.md"
+  },
+  {
+    "id": "build-threejs-scroll-worlds",
+    "source": "skill-library/motion/build-threejs-scroll-worlds",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/build-threejs-scroll-worlds/SKILL.md"
+  },
+  {
+    "id": "build-wireframe-scan-reveal",
+    "source": "skill-library/motion/build-wireframe-scan-reveal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/build-wireframe-scan-reveal/SKILL.md"
+  },
+  {
+    "id": "cinematic-gsap-lenis-motion-system",
+    "source": "skill-library/motion/cinematic-gsap-lenis-motion-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/cinematic-gsap-lenis-motion-system/SKILL.md"
+  },
+  {
+    "id": "cinematic-scroll-storytelling",
+    "source": "skill-library/motion/cinematic-scroll-storytelling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/cinematic-scroll-storytelling/SKILL.md"
+  },
+  {
+    "id": "clean-minimal-beige-light-mode",
+    "source": "skill-library/interface/clean-minimal-beige-light-mode",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/clean-minimal-beige-light-mode/SKILL.md"
+  },
+  {
+    "id": "interactive-globe",
+    "source": "skill-library/motion/interactive-globe",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/interactive-globe/SKILL.md"
+  },
+  {
+    "id": "company-logos",
+    "source": "skill-library/brand/company-logos",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/company-logos/SKILL.md"
+  },
+  {
+    "id": "compose-a-woodland-landing-page",
+    "source": "skill-library/interface/compose-a-woodland-landing-page",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/compose-a-woodland-landing-page/SKILL.md"
+  },
+  {
+    "id": "container-lines",
+    "source": "skill-library/interface/container-lines",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/container-lines/SKILL.md"
+  },
+  {
+    "id": "corner-diagonals",
+    "source": "skill-library/interface/corner-diagonals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/corner-diagonals/SKILL.md"
+  },
+  {
+    "id": "corner-lasers",
+    "source": "skill-library/motion/corner-lasers",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/corner-lasers/SKILL.md"
+  },
+  {
+    "id": "create-photo-grid-ripples",
+    "source": "skill-library/interface/create-photo-grid-ripples",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/create-photo-grid-ripples/SKILL.md"
+  },
+  {
+    "id": "css-alpha-masking",
+    "source": "skill-library/interface/css-alpha-masking",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/css-alpha-masking/SKILL.md"
+  },
+  {
+    "id": "css-border-gradient",
+    "source": "skill-library/interface/css-border-gradient",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/css-border-gradient/SKILL.md"
+  },
+  {
+    "id": "dark-blue-contrasting-clean",
+    "source": "skill-library/quality/dark-blue-contrasting-clean",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/dark-blue-contrasting-clean/SKILL.md"
+  },
+  {
+    "id": "dark-glass-clean-layout",
+    "source": "skill-library/interface/dark-glass-clean-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/dark-glass-clean-layout/SKILL.md"
+  },
+  {
+    "id": "design-neoclassical-pages",
+    "source": "skill-library/interface/design-neoclassical-pages",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-neoclassical-pages/SKILL.md"
+  },
+  {
+    "id": "dither-ascii-ink-hover",
+    "source": "skill-library/motion/dither-ascii-ink-hover",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/dither-ascii-ink-hover/SKILL.md"
+  },
+  {
+    "id": "dither-background",
+    "source": "skill-library/interface/dither-background",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/dither-background/SKILL.md"
+  },
+  {
+    "id": "dither-laser-dark-mode",
+    "source": "skill-library/interface/dither-laser-dark-mode",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/dither-laser-dark-mode/SKILL.md"
+  },
+  {
+    "id": "documentary-brutalist-agency",
+    "source": "skill-library/motion/documentary-brutalist-agency",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/documentary-brutalist-agency/SKILL.md"
+  },
+  {
+    "id": "editorial-portfolio-chapters",
+    "source": "skill-library/motion/editorial-portfolio-chapters",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/editorial-portfolio-chapters/SKILL.md"
+  },
+  {
+    "id": "editorial-service-booking",
+    "source": "skill-library/motion/editorial-service-booking",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/editorial-service-booking/SKILL.md"
+  },
+  {
+    "id": "editorial-tech",
+    "source": "skill-library/interface/editorial-tech",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/editorial-tech/SKILL.md"
+  },
+  {
+    "id": "falling-leaves",
+    "source": "skill-library/motion/falling-leaves",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/falling-leaves/SKILL.md"
+  },
+  {
+    "id": "fire-paper-loader",
+    "source": "skill-library/motion/fire-paper-loader",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/fire-paper-loader/SKILL.md"
+  },
+  {
+    "id": "framed-grid-layout",
+    "source": "skill-library/interface/framed-grid-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/framed-grid-layout/SKILL.md"
+  },
+  {
+    "id": "framed-tech-dark-border-gradient",
+    "source": "skill-library/interface/framed-tech-dark-border-gradient",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/framed-tech-dark-border-gradient/SKILL.md"
+  },
+  {
+    "id": "funky-purple-container-tech",
+    "source": "skill-library/interface/funky-purple-container-tech",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/funky-purple-container-tech/SKILL.md"
+  },
+  {
+    "id": "generate-ledger-logo-register",
+    "source": "skill-library/brand/generate-ledger-logo-register",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/generate-ledger-logo-register/SKILL.md"
+  },
+  {
+    "id": "glass-dark-mode-clock",
+    "source": "skill-library/interface/glass-dark-mode-clock",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/glass-dark-mode-clock/SKILL.md"
+  },
+  {
+    "id": "glass-dark-ui",
+    "source": "skill-library/interface/glass-dark-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/glass-dark-ui/SKILL.md"
+  },
+  {
+    "id": "globe-gl",
+    "source": "skill-library/motion/globe-gl",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/globe-gl/SKILL.md"
+  },
+  {
+    "id": "globe-particles",
+    "source": "skill-library/motion/globe-particles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/globe-particles/SKILL.md"
+  },
+  {
+    "id": "gooey-blob-system",
+    "source": "skill-library/motion/gooey-blob-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gooey-blob-system/SKILL.md"
+  },
+  {
+    "id": "gradient-border-flashlight",
+    "source": "skill-library/motion/gradient-border-flashlight",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gradient-border-flashlight/SKILL.md"
+  },
+  {
+    "id": "gsap",
+    "source": "skill-library/motion/gsap",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap/SKILL.md"
+  },
+  {
+    "id": "gsap-scrolltrigger-storytelling",
+    "source": "skill-library/motion/gsap-scrolltrigger-storytelling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-scrolltrigger-storytelling/SKILL.md"
+  },
+  {
+    "id": "high-contrast-skeuomorphic-clean",
+    "source": "skill-library/quality/high-contrast-skeuomorphic-clean",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/high-contrast-skeuomorphic-clean/SKILL.md"
+  },
+  {
+    "id": "horizontal-scroll-scenes",
+    "source": "skill-library/motion/horizontal-scroll-scenes",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/horizontal-scroll-scenes/SKILL.md"
+  },
+  {
+    "id": "html-demo",
+    "source": "skill-library/motion/html-demo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/html-demo/SKILL.md"
+  },
+  {
+    "id": "image-first-grid-layout",
+    "source": "skill-library/interface/image-first-grid-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/image-first-grid-layout/SKILL.md"
+  },
+  {
+    "id": "image-to-code",
+    "source": "skill-library/interface/image-to-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/image-to-code/SKILL.md"
+  },
+  {
+    "id": "landing-page",
+    "source": "skill-library/interface/landing-page",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/landing-page/SKILL.md"
+  },
+  {
+    "id": "light-mode-paper-technical",
+    "source": "skill-library/interface/light-mode-paper-technical",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/light-mode-paper-technical/SKILL.md"
+  },
+  {
+    "id": "light-threejs-backgrounds",
+    "source": "skill-library/motion/light-threejs-backgrounds",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/light-threejs-backgrounds/SKILL.md"
+  },
+  {
+    "id": "liquid-metal-border",
+    "source": "skill-library/motion/liquid-metal-border",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/liquid-metal-border/SKILL.md"
+  },
+  {
+    "id": "marquee-loop",
+    "source": "skill-library/motion/marquee-loop",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/marquee-loop/SKILL.md"
+  },
+  {
+    "id": "masked-reveal",
+    "source": "skill-library/motion/masked-reveal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/masked-reveal/SKILL.md"
+  },
+  {
+    "id": "matterjs",
+    "source": "skill-library/interface/matterjs",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/matterjs/SKILL.md"
+  },
+  {
+    "id": "mesh-gradient-dark-blue-clean",
+    "source": "skill-library/motion/mesh-gradient-dark-blue-clean",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/mesh-gradient-dark-blue-clean/SKILL.md"
+  },
+  {
+    "id": "neoclassical-ledger-ui",
+    "source": "skill-library/interface/neoclassical-ledger-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/neoclassical-ledger-ui/SKILL.md"
+  },
+  {
+    "id": "nested-container-clean-agency",
+    "source": "skill-library/interface/nested-container-clean-agency",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/nested-container-clean-agency/SKILL.md"
+  },
+  {
+    "id": "nested-container-frames",
+    "source": "skill-library/interface/nested-container-frames",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/nested-container-frames/SKILL.md"
+  },
+  {
+    "id": "number-details",
+    "source": "skill-library/interface/number-details",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/number-details/SKILL.md"
+  },
+  {
+    "id": "operational-enterprise-ai",
+    "source": "skill-library/quality/operational-enterprise-ai",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/operational-enterprise-ai/SKILL.md"
+  },
+  {
+    "id": "orange-clean-paper-saas",
+    "source": "skill-library/interface/orange-clean-paper-saas",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/orange-clean-paper-saas/SKILL.md"
+  },
+  {
+    "id": "paint-ink-on-scroll",
+    "source": "skill-library/motion/paint-ink-on-scroll",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/paint-ink-on-scroll/SKILL.md"
+  },
+  {
+    "id": "painted-product-showcase",
+    "source": "skill-library/interface/painted-product-showcase",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/painted-product-showcase/SKILL.md"
+  },
+  {
+    "id": "paper-cinder-transition",
+    "source": "skill-library/motion/paper-cinder-transition",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/paper-cinder-transition/SKILL.md"
+  },
+  {
+    "id": "pointer-trail-emitter",
+    "source": "skill-library/motion/pointer-trail-emitter",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/pointer-trail-emitter/SKILL.md"
+  },
+  {
+    "id": "pollen-pointer-trail",
+    "source": "skill-library/interface/pollen-pointer-trail",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pollen-pointer-trail/SKILL.md"
+  },
+  {
+    "id": "pricing-page",
+    "source": "skill-library/interface/pricing-page",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pricing-page/SKILL.md"
+  },
+  {
+    "id": "product-proof-saas",
+    "source": "skill-library/motion/product-proof-saas",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/product-proof-saas/SKILL.md"
+  },
+  {
+    "id": "progressive-blur",
+    "source": "skill-library/interface/progressive-blur",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/progressive-blur/SKILL.md"
+  },
+  {
+    "id": "relight-windblown-portraits",
+    "source": "skill-library/motion/relight-windblown-portraits",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/relight-windblown-portraits/SKILL.md"
+  },
+  {
+    "id": "reveal-hover-effect",
+    "source": "skill-library/motion/reveal-hover-effect",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/reveal-hover-effect/SKILL.md"
+  },
+  {
+    "id": "reveal-ink-on-hover",
+    "source": "skill-library/motion/reveal-ink-on-hover",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/reveal-ink-on-hover/SKILL.md"
+  },
+  {
+    "id": "scroll-mesh-survey",
+    "source": "skill-library/motion/scroll-mesh-survey",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-mesh-survey/SKILL.md"
+  },
+  {
+    "id": "scroll-progress-timeline",
+    "source": "skill-library/motion/scroll-progress-timeline",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-progress-timeline/SKILL.md"
+  },
+  {
+    "id": "scroll-scrubbed-object-handoff",
+    "source": "skill-library/motion/scroll-scrubbed-object-handoff",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-scrubbed-object-handoff/SKILL.md"
+  },
+  {
+    "id": "scroll-scrubbed-visual-sequence",
+    "source": "skill-library/motion/scroll-scrubbed-visual-sequence",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-scrubbed-visual-sequence/SKILL.md"
+  },
+  {
+    "id": "scroll-scrubbed-word-reveal",
+    "source": "skill-library/motion/scroll-scrubbed-word-reveal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-scrubbed-word-reveal/SKILL.md"
+  },
+  {
+    "id": "scroll-world-storytelling",
+    "source": "skill-library/motion/scroll-world-storytelling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-world-storytelling/SKILL.md"
+  },
+  {
+    "id": "shaders-cursor-ripples",
+    "source": "skill-library/motion/shaders-cursor-ripples",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/shaders-cursor-ripples/SKILL.md"
+  },
+  {
+    "id": "skeuomorphic-ui",
+    "source": "skill-library/interface/skeuomorphic-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/skeuomorphic-ui/SKILL.md"
+  },
+  {
+    "id": "solar-duotone-bold",
+    "source": "skill-library/interface/solar-duotone-bold",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/solar-duotone-bold/SKILL.md"
+  },
+  {
+    "id": "split-layout-technical",
+    "source": "skill-library/interface/split-layout-technical",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/split-layout-technical/SKILL.md"
+  },
+  {
+    "id": "staggered-word-reveal",
+    "source": "skill-library/motion/staggered-word-reveal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/staggered-word-reveal/SKILL.md"
+  },
+  {
+    "id": "sylva-field-guide-layout",
+    "source": "skill-library/interface/sylva-field-guide-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/sylva-field-guide-layout/SKILL.md"
+  },
+  {
+    "id": "tailwindcss",
+    "source": "skill-library/interface/tailwindcss",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/tailwindcss/SKILL.md"
+  },
+  {
+    "id": "tech-green-dark-mode-modern",
+    "source": "skill-library/interface/tech-green-dark-mode-modern",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/tech-green-dark-mode-modern/SKILL.md"
+  },
+  {
+    "id": "technical-wireframe-info-layout",
+    "source": "skill-library/interface/technical-wireframe-info-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/technical-wireframe-info-layout/SKILL.md"
+  },
+  {
+    "id": "thinking-orbs",
+    "source": "skill-library/motion/thinking-orbs",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/thinking-orbs/SKILL.md"
+  },
+  {
+    "id": "threejs",
+    "source": "skill-library/motion/threejs",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs/SKILL.md"
+  },
+  {
+    "id": "threejs-landscape",
+    "source": "skill-library/motion/threejs-landscape",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-landscape/SKILL.md"
+  },
+  {
+    "id": "threejs-towers",
+    "source": "skill-library/motion/threejs-towers",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-towers/SKILL.md"
+  },
+  {
+    "id": "threejs-weather",
+    "source": "skill-library/motion/threejs-weather",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-weather/SKILL.md"
+  },
+  {
+    "id": "embedded-interactive-scenes",
+    "source": "skill-library/motion/embedded-interactive-scenes",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/embedded-interactive-scenes/SKILL.md"
+  },
+  {
+    "id": "vantajs",
+    "source": "skill-library/motion/vantajs",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/vantajs/SKILL.md"
+  },
+  {
+    "id": "webgl-3d-object",
+    "source": "skill-library/motion/webgl-3d-object",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/webgl-3d-object/SKILL.md"
+  },
+  {
+    "id": "webgl-landing-steering",
+    "source": "skill-library/motion/webgl-landing-steering",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/webgl-landing-steering/SKILL.md"
+  },
+  {
+    "id": "webgl-laser",
+    "source": "skill-library/motion/webgl-laser",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/webgl-laser/SKILL.md"
+  },
+  {
+    "id": "beautiful-article",
+    "source": "skill-library/engineering/beautiful-article",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/beautiful-article/SKILL.md"
+  },
+  {
+    "id": "motion-showreel",
+    "source": "skill-library/brand/motion-showreel",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/motion-showreel/SKILL.md"
+  },
+  {
+    "id": "web-design-engineer",
+    "source": "skill-library/brand/web-design-engineer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/web-design-engineer/SKILL.md"
+  },
+  {
+    "id": "web-video-presentation",
+    "source": "skill-library/motion/web-video-presentation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/web-video-presentation/SKILL.md"
+  },
+  {
+    "id": "brand-architecture",
+    "source": "skill-library/brand/brand-architecture",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-architecture/SKILL.md"
+  },
+  {
+    "id": "brand-audit",
+    "source": "skill-library/brand/brand-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-audit/SKILL.md"
+  },
+  {
+    "id": "brand-context",
+    "source": "skill-library/brand/brand-context",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-context/SKILL.md"
+  },
+  {
+    "id": "brand-guidelines",
+    "source": "skill-library/brand/brand-guidelines",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-guidelines/SKILL.md"
+  },
+  {
+    "id": "brand-identity",
+    "source": "skill-library/brand/brand-identity",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-identity/SKILL.md"
+  },
+  {
+    "id": "brand-manifesto",
+    "source": "skill-library/brand/brand-manifesto",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-manifesto/SKILL.md"
+  },
+  {
+    "id": "brand-messaging",
+    "source": "skill-library/brand/brand-messaging",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-messaging/SKILL.md"
+  },
+  {
+    "id": "brand-naming",
+    "source": "skill-library/brand/brand-naming",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-naming/SKILL.md"
+  },
+  {
+    "id": "brand-packaging",
+    "source": "skill-library/brand/brand-packaging",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-packaging/SKILL.md"
+  },
+  {
+    "id": "brand-positioning",
+    "source": "skill-library/brand/brand-positioning",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-positioning/SKILL.md"
+  },
+  {
+    "id": "brand-story",
+    "source": "skill-library/brand/brand-story",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-story/SKILL.md"
+  },
+  {
+    "id": "brand-strategy",
+    "source": "skill-library/brand/brand-strategy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-strategy/SKILL.md"
+  },
+  {
+    "id": "brand-voice",
+    "source": "skill-library/brand/brand-voice",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-voice/SKILL.md"
+  },
+  {
+    "id": "competitor-branding",
+    "source": "skill-library/brand/competitor-branding",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/competitor-branding/SKILL.md"
+  },
+  {
+    "id": "personal-brand",
+    "source": "skill-library/brand/personal-brand",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/personal-brand/SKILL.md"
+  },
+  {
+    "id": "rebranding",
+    "source": "skill-library/brand/rebranding",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/rebranding/SKILL.md"
+  },
+  {
+    "id": "target-audience",
+    "source": "skill-library/brand/target-audience",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/target-audience/SKILL.md"
+  },
+  {
+    "id": "animated-chart",
+    "source": "skill-library/motion/animated-chart",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animated-chart/SKILL.md"
+  },
+  {
+    "id": "apple-launch-film",
+    "source": "skill-library/interface/apple-launch-film",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/apple-launch-film/SKILL.md"
+  },
+  {
+    "id": "brand-intake",
+    "source": "skill-library/motion/brand-intake",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/brand-intake/SKILL.md"
+  },
+  {
+    "id": "launch-video",
+    "source": "skill-library/brand/launch-video",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/launch-video/SKILL.md"
+  },
+  {
+    "id": "loop-cover",
+    "source": "skill-library/motion/loop-cover",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/loop-cover/SKILL.md"
+  },
+  {
+    "id": "milestone-reveal",
+    "source": "skill-library/brand/milestone-reveal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/milestone-reveal/SKILL.md"
+  },
+  {
+    "id": "motion-brief-writer",
+    "source": "skill-library/brand/motion-brief-writer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/motion-brief-writer/SKILL.md"
+  },
+  {
+    "id": "motion-effects",
+    "source": "skill-library/motion/motion-effects",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-effects/SKILL.md"
+  },
+  {
+    "id": "motion-prompt-writer",
+    "source": "skill-library/brand/motion-prompt-writer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/motion-prompt-writer/SKILL.md"
+  },
+  {
+    "id": "newsletter-promo",
+    "source": "skill-library/brand/newsletter-promo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/newsletter-promo/SKILL.md"
+  },
+  {
+    "id": "reel-export",
+    "source": "skill-library/motion/reel-export",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/reel-export/SKILL.md"
+  },
+  {
+    "id": "reference-to-motion",
+    "source": "skill-library/motion/reference-to-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/reference-to-motion/SKILL.md"
+  },
+  {
+    "id": "title-sequence-3d",
+    "source": "skill-library/brand/title-sequence-3d",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/title-sequence-3d/SKILL.md"
+  },
+  {
+    "id": "vox-explainer",
+    "source": "skill-library/brand/vox-explainer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/vox-explainer/SKILL.md"
+  },
+  {
+    "id": "a11y-audit",
+    "source": "skill-library/quality/a11y-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/a11y-audit/SKILL.md"
+  },
+  {
+    "id": "apply-aesthetic",
+    "source": "skill-library/quality/apply-aesthetic",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/apply-aesthetic/SKILL.md"
+  },
+  {
+    "id": "brandkit",
+    "source": "skill-library/interface/brandkit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/brandkit/SKILL.md"
+  },
+  {
+    "id": "critique",
+    "source": "skill-library/interface/critique",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique/SKILL.md"
+  },
+  {
+    "id": "data-dashboard",
+    "source": "skill-library/interface/data-dashboard",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/data-dashboard/SKILL.md"
+  },
+  {
+    "id": "design-code",
+    "source": "skill-library/quality/design-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-code/SKILL.md"
+  },
+  {
+    "id": "design-component",
+    "source": "skill-library/interface/design-component",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-component/SKILL.md"
+  },
+  {
+    "id": "design-doctrine",
+    "source": "skill-library/interface/design-doctrine",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-doctrine/SKILL.md"
+  },
+  {
+    "id": "design-qa",
+    "source": "skill-library/quality/design-qa",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-qa/SKILL.md"
+  },
+  {
+    "id": "design-review",
+    "source": "skill-library/interface/design-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-review/SKILL.md"
+  },
+  {
+    "id": "design-screen",
+    "source": "skill-library/interface/design-screen",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-screen/SKILL.md"
+  },
+  {
+    "id": "design-tokens",
+    "source": "skill-library/interface/design-tokens",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-tokens/SKILL.md"
+  },
+  {
+    "id": "figma-integration",
+    "source": "skill-library/engineering/figma-integration",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/figma-integration/SKILL.md"
+  },
+  {
+    "id": "image-to-token-code",
+    "source": "skill-library/interface/image-to-token-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/image-to-token-code/SKILL.md"
+  },
+  {
+    "id": "migrate-design-system",
+    "source": "skill-library/interface/migrate-design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/migrate-design-system/SKILL.md"
+  },
+  {
+    "id": "fidelity-ladder-prototype",
+    "source": "skill-library/interface/fidelity-ladder-prototype",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/fidelity-ladder-prototype/SKILL.md"
+  },
+  {
+    "id": "redesign",
+    "source": "skill-library/quality/redesign",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/redesign/SKILL.md"
+  },
+  {
+    "id": "token-build",
+    "source": "skill-library/interface/token-build",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/token-build/SKILL.md"
+  },
+  {
+    "id": "ux-writing",
+    "source": "skill-library/interface/ux-writing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-writing/SKILL.md"
+  },
+  {
+    "id": "brand-identity-kit",
+    "source": "skill-library/brand/brand-identity-kit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-identity-kit/SKILL.md"
+  },
+  {
+    "id": "interface-motion-effects",
+    "source": "skill-library/motion/interface-motion-effects",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/interface-motion-effects/SKILL.md"
+  },
+  {
+    "id": "interface-design",
+    "source": "skill-library/interface/interface-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/interface-design/SKILL.md"
+  },
+  {
+    "id": "motion-design",
+    "source": "skill-library/motion/motion-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-design/SKILL.md"
+  },
+  {
+    "id": "logo-design",
+    "source": "skill-library/brand/logo-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/logo-design/SKILL.md"
+  },
+  {
+    "id": "material-design-3-ui",
+    "source": "skill-library/quality/material-design-3-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/material-design-3-ui/SKILL.md"
+  },
+  {
+    "id": "refactoring-ui",
+    "source": "skill-library/interface/refactoring-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/refactoring-ui/SKILL.md"
+  },
+  {
+    "id": "extract-design-system",
+    "source": "skill-library/engineering/extract-design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/extract-design-system/SKILL.md"
+  },
+  {
+    "id": "design-dna",
+    "source": "skill-library/motion/design-dna",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-dna/SKILL.md"
+  },
+  {
+    "id": "motion-reference",
+    "source": "skill-library/motion/motion-reference",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-reference/SKILL.md"
+  },
+  {
+    "id": "clone-from-reference",
+    "source": "skill-library/motion/clone-from-reference",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/clone-from-reference/SKILL.md"
+  },
+  {
+    "id": "design-critique",
+    "source": "skill-library/interface/design-critique",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-critique/SKILL.md"
+  },
+  {
+    "id": "design-debt-audit",
+    "source": "skill-library/quality/design-debt-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-debt-audit/SKILL.md"
+  },
+  {
+    "id": "design-impact-reporting",
+    "source": "skill-library/interface/design-impact-reporting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-impact-reporting/SKILL.md"
+  },
+  {
+    "id": "design-qa-checklist",
+    "source": "skill-library/quality/design-qa-checklist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-qa-checklist/SKILL.md"
+  },
+  {
+    "id": "design-review-process",
+    "source": "skill-library/quality/design-review-process",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-review-process/SKILL.md"
+  },
+  {
+    "id": "design-sprint-plan",
+    "source": "skill-library/interface/design-sprint-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-sprint-plan/SKILL.md"
+  },
+  {
+    "id": "handoff-spec",
+    "source": "skill-library/motion/handoff-spec",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/handoff-spec/SKILL.md"
+  },
+  {
+    "id": "team-workflow",
+    "source": "skill-library/quality/team-workflow",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/team-workflow/SKILL.md"
+  },
+  {
+    "id": "affinity-diagram",
+    "source": "skill-library/interface/affinity-diagram",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/affinity-diagram/SKILL.md"
+  },
+  {
+    "id": "behavioural-analytics",
+    "source": "skill-library/interface/behavioural-analytics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/behavioural-analytics/SKILL.md"
+  },
+  {
+    "id": "card-sort-analysis",
+    "source": "skill-library/interface/card-sort-analysis",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/card-sort-analysis/SKILL.md"
+  },
+  {
+    "id": "diary-study-plan",
+    "source": "skill-library/interface/diary-study-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/diary-study-plan/SKILL.md"
+  },
+  {
+    "id": "empathy-map",
+    "source": "skill-library/interface/empathy-map",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/empathy-map/SKILL.md"
+  },
+  {
+    "id": "interview-script",
+    "source": "skill-library/interface/interview-script",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/interview-script/SKILL.md"
+  },
+  {
+    "id": "jobs-to-be-done",
+    "source": "skill-library/interface/jobs-to-be-done",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/jobs-to-be-done/SKILL.md"
+  },
+  {
+    "id": "journey-map",
+    "source": "skill-library/interface/journey-map",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/journey-map/SKILL.md"
+  },
+  {
+    "id": "qual-quant-triangulation",
+    "source": "skill-library/interface/qual-quant-triangulation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/qual-quant-triangulation/SKILL.md"
+  },
+  {
+    "id": "research-repository",
+    "source": "skill-library/interface/research-repository",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/research-repository/SKILL.md"
+  },
+  {
+    "id": "summarize-interview",
+    "source": "skill-library/interface/summarize-interview",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/summarize-interview/SKILL.md"
+  },
+  {
+    "id": "survey-design",
+    "source": "skill-library/interface/survey-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/survey-design/SKILL.md"
+  },
+  {
+    "id": "usability-test-plan",
+    "source": "skill-library/interface/usability-test-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/usability-test-plan/SKILL.md"
+  },
+  {
+    "id": "user-persona",
+    "source": "skill-library/interface/user-persona",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/user-persona/SKILL.md"
+  },
+  {
+    "id": "accessibility-audit",
+    "source": "skill-library/quality/accessibility-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-audit/SKILL.md"
+  },
+  {
+    "id": "component-spec",
+    "source": "skill-library/engineering/component-spec",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/component-spec/SKILL.md"
+  },
+  {
+    "id": "design-system-governance",
+    "source": "skill-library/quality/design-system-governance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-system-governance/SKILL.md"
+  },
+  {
+    "id": "design-token",
+    "source": "skill-library/brand/design-token",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/design-token/SKILL.md"
+  },
+  {
+    "id": "documentation-template",
+    "source": "skill-library/engineering/documentation-template",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/documentation-template/SKILL.md"
+  },
+  {
+    "id": "icon-system",
+    "source": "skill-library/brand/icon-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/icon-system/SKILL.md"
+  },
+  {
+    "id": "localization-design",
+    "source": "skill-library/interface/localization-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/localization-design/SKILL.md"
+  },
+  {
+    "id": "motion-system",
+    "source": "skill-library/motion/motion-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-system/SKILL.md"
+  },
+  {
+    "id": "naming-convention",
+    "source": "skill-library/brand/naming-convention",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/naming-convention/SKILL.md"
+  },
+  {
+    "id": "pattern-library",
+    "source": "skill-library/interface/pattern-library",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pattern-library/SKILL.md"
+  },
+  {
+    "id": "theming-system",
+    "source": "skill-library/brand/theming-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/theming-system/SKILL.md"
+  },
+  {
+    "id": "case-study",
+    "source": "skill-library/interface/case-study",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/case-study/SKILL.md"
+  },
+  {
+    "id": "design-rationale",
+    "source": "skill-library/interface/design-rationale",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-rationale/SKILL.md"
+  },
+  {
+    "id": "design-system-adoption",
+    "source": "skill-library/engineering/design-system-adoption",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/design-system-adoption/SKILL.md"
+  },
+  {
+    "id": "design-token-audit",
+    "source": "skill-library/quality/design-token-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-token-audit/SKILL.md"
+  },
+  {
+    "id": "presentation-deck",
+    "source": "skill-library/interface/presentation-deck",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/presentation-deck/SKILL.md"
+  },
+  {
+    "id": "ux-writing-guide",
+    "source": "skill-library/interface/ux-writing-guide",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-writing-guide/SKILL.md"
+  },
+  {
+    "id": "animation-principles",
+    "source": "skill-library/motion/animation-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-principles/SKILL.md"
+  },
+  {
+    "id": "conversational-ux",
+    "source": "skill-library/interface/conversational-ux",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/conversational-ux/SKILL.md"
+  },
+  {
+    "id": "doherty-threshold",
+    "source": "skill-library/motion/doherty-threshold",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/doherty-threshold/SKILL.md"
+  },
+  {
+    "id": "error-handling-ux",
+    "source": "skill-library/interface/error-handling-ux",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/error-handling-ux/SKILL.md"
+  },
+  {
+    "id": "feedback-patterns",
+    "source": "skill-library/interface/feedback-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/feedback-patterns/SKILL.md"
+  },
+  {
+    "id": "fitts-law",
+    "source": "skill-library/interface/fitts-law",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/fitts-law/SKILL.md"
+  },
+  {
+    "id": "form-design",
+    "source": "skill-library/interface/form-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/form-design/SKILL.md"
+  },
+  {
+    "id": "gesture-patterns",
+    "source": "skill-library/motion/gesture-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gesture-patterns/SKILL.md"
+  },
+  {
+    "id": "hicks-law",
+    "source": "skill-library/interface/hicks-law",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/hicks-law/SKILL.md"
+  },
+  {
+    "id": "interfaces-that-feel",
+    "source": "skill-library/motion/interfaces-that-feel",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/interfaces-that-feel/SKILL.md"
+  },
+  {
+    "id": "jakobs-law",
+    "source": "skill-library/interface/jakobs-law",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/jakobs-law/SKILL.md"
+  },
+  {
+    "id": "loading-states",
+    "source": "skill-library/motion/loading-states",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/loading-states/SKILL.md"
+  },
+  {
+    "id": "micro-interaction-spec",
+    "source": "skill-library/motion/micro-interaction-spec",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/micro-interaction-spec/SKILL.md"
+  },
+  {
+    "id": "millers-law",
+    "source": "skill-library/interface/millers-law",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/millers-law/SKILL.md"
+  },
+  {
+    "id": "navigation-patterns",
+    "source": "skill-library/interface/navigation-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/navigation-patterns/SKILL.md"
+  },
+  {
+    "id": "onboarding-design",
+    "source": "skill-library/interface/onboarding-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/onboarding-design/SKILL.md"
+  },
+  {
+    "id": "peak-end-rule",
+    "source": "skill-library/interface/peak-end-rule",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/peak-end-rule/SKILL.md"
+  },
+  {
+    "id": "search-ux",
+    "source": "skill-library/interface/search-ux",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/search-ux/SKILL.md"
+  },
+  {
+    "id": "serial-position-effect",
+    "source": "skill-library/interface/serial-position-effect",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/serial-position-effect/SKILL.md"
+  },
+  {
+    "id": "ui-state-machine",
+    "source": "skill-library/interface/ui-state-machine",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-state-machine/SKILL.md"
+  },
+  {
+    "id": "teslers-law",
+    "source": "skill-library/interface/teslers-law",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/teslers-law/SKILL.md"
+  },
+  {
+    "id": "zeigarnik-effect",
+    "source": "skill-library/interface/zeigarnik-effect",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/zeigarnik-effect/SKILL.md"
+  },
+  {
+    "id": "a-b-test-design",
+    "source": "skill-library/interface/a-b-test-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/a-b-test-design/SKILL.md"
+  },
+  {
+    "id": "accessibility-test-plan",
+    "source": "skill-library/quality/accessibility-test-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-test-plan/SKILL.md"
+  },
+  {
+    "id": "click-test-plan",
+    "source": "skill-library/interface/click-test-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/click-test-plan/SKILL.md"
+  },
+  {
+    "id": "concept-selection",
+    "source": "skill-library/interface/concept-selection",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/concept-selection/SKILL.md"
+  },
+  {
+    "id": "heuristic-evaluation",
+    "source": "skill-library/interface/heuristic-evaluation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/heuristic-evaluation/SKILL.md"
+  },
+  {
+    "id": "parallel-concepts",
+    "source": "skill-library/interface/parallel-concepts",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/parallel-concepts/SKILL.md"
+  },
+  {
+    "id": "prototype-strategy",
+    "source": "skill-library/motion/prototype-strategy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/prototype-strategy/SKILL.md"
+  },
+  {
+    "id": "test-scenario",
+    "source": "skill-library/interface/test-scenario",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/test-scenario/SKILL.md"
+  },
+  {
+    "id": "user-flow-diagram",
+    "source": "skill-library/interface/user-flow-diagram",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/user-flow-diagram/SKILL.md"
+  },
+  {
+    "id": "wireframe-spec",
+    "source": "skill-library/interface/wireframe-spec",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/wireframe-spec/SKILL.md"
+  },
+  {
+    "id": "aesthetic-usability",
+    "source": "skill-library/interface/aesthetic-usability",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/aesthetic-usability/SKILL.md"
+  },
+  {
+    "id": "color-system",
+    "source": "skill-library/quality/color-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/color-system/SKILL.md"
+  },
+  {
+    "id": "dark-mode-design",
+    "source": "skill-library/quality/dark-mode-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/dark-mode-design/SKILL.md"
+  },
+  {
+    "id": "data-visualization",
+    "source": "skill-library/quality/data-visualization",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/data-visualization/SKILL.md"
+  },
+  {
+    "id": "illustration-style",
+    "source": "skill-library/brand/illustration-style",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/illustration-style/SKILL.md"
+  },
+  {
+    "id": "law-of-closure",
+    "source": "skill-library/interface/law-of-closure",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/law-of-closure/SKILL.md"
+  },
+  {
+    "id": "law-of-common-region",
+    "source": "skill-library/interface/law-of-common-region",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/law-of-common-region/SKILL.md"
+  },
+  {
+    "id": "law-of-continuity",
+    "source": "skill-library/interface/law-of-continuity",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/law-of-continuity/SKILL.md"
+  },
+  {
+    "id": "law-of-figure-ground",
+    "source": "skill-library/quality/law-of-figure-ground",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/law-of-figure-ground/SKILL.md"
+  },
+  {
+    "id": "law-of-proximity",
+    "source": "skill-library/interface/law-of-proximity",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/law-of-proximity/SKILL.md"
+  },
+  {
+    "id": "law-of-similarity",
+    "source": "skill-library/interface/law-of-similarity",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/law-of-similarity/SKILL.md"
+  },
+  {
+    "id": "layout-grid",
+    "source": "skill-library/interface/layout-grid",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/layout-grid/SKILL.md"
+  },
+  {
+    "id": "platform-conventions",
+    "source": "skill-library/interface/platform-conventions",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/platform-conventions/SKILL.md"
+  },
+  {
+    "id": "readable-measure",
+    "source": "skill-library/interface/readable-measure",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/readable-measure/SKILL.md"
+  },
+  {
+    "id": "responsive-design",
+    "source": "skill-library/interface/responsive-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/responsive-design/SKILL.md"
+  },
+  {
+    "id": "spacing-system",
+    "source": "skill-library/interface/spacing-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/spacing-system/SKILL.md"
+  },
+  {
+    "id": "typography-scale",
+    "source": "skill-library/interface/typography-scale",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/typography-scale/SKILL.md"
+  },
+  {
+    "id": "visual-hierarchy",
+    "source": "skill-library/interface/visual-hierarchy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/visual-hierarchy/SKILL.md"
+  },
+  {
+    "id": "von-restorff-effect",
+    "source": "skill-library/quality/von-restorff-effect",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/von-restorff-effect/SKILL.md"
+  },
+  {
+    "id": "competitive-analysis",
+    "source": "skill-library/interface/competitive-analysis",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/competitive-analysis/SKILL.md"
+  },
+  {
+    "id": "content-strategy",
+    "source": "skill-library/brand/content-strategy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/content-strategy/SKILL.md"
+  },
+  {
+    "id": "design-brief",
+    "source": "skill-library/interface/design-brief",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-brief/SKILL.md"
+  },
+  {
+    "id": "design-principles",
+    "source": "skill-library/interface/design-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-principles/SKILL.md"
+  },
+  {
+    "id": "experience-map",
+    "source": "skill-library/interface/experience-map",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/experience-map/SKILL.md"
+  },
+  {
+    "id": "information-architecture",
+    "source": "skill-library/interface/information-architecture",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/information-architecture/SKILL.md"
+  },
+  {
+    "id": "metrics-definition",
+    "source": "skill-library/interface/metrics-definition",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/metrics-definition/SKILL.md"
+  },
+  {
+    "id": "north-star-vision",
+    "source": "skill-library/interface/north-star-vision",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/north-star-vision/SKILL.md"
+  },
+  {
+    "id": "opportunity-framework",
+    "source": "skill-library/interface/opportunity-framework",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/opportunity-framework/SKILL.md"
+  },
+  {
+    "id": "service-blueprint",
+    "source": "skill-library/interface/service-blueprint",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/service-blueprint/SKILL.md"
+  },
+  {
+    "id": "critique-affordance",
+    "source": "skill-library/interface/critique-affordance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique-affordance/SKILL.md"
+  },
+  {
+    "id": "critique-brand-consistency",
+    "source": "skill-library/brand/critique-brand-consistency",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/critique-brand-consistency/SKILL.md"
+  },
+  {
+    "id": "critique-color",
+    "source": "skill-library/quality/critique-color",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/critique-color/SKILL.md"
+  },
+  {
+    "id": "critique-composition",
+    "source": "skill-library/interface/critique-composition",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique-composition/SKILL.md"
+  },
+  {
+    "id": "critique-information-density",
+    "source": "skill-library/interface/critique-information-density",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique-information-density/SKILL.md"
+  },
+  {
+    "id": "critique-typography",
+    "source": "skill-library/interface/critique-typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique-typography/SKILL.md"
+  },
+  {
+    "id": "critique-visual-hierarchy",
+    "source": "skill-library/interface/critique-visual-hierarchy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/critique-visual-hierarchy/SKILL.md"
+  },
+  {
+    "id": "algorithmic-color-palette",
+    "source": "skill-library/brand/algorithmic-color-palette",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/algorithmic-color-palette/SKILL.md"
+  },
+  {
+    "id": "app-shell",
+    "source": "skill-library/brand/app-shell",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/app-shell/SKILL.md"
+  },
+  {
+    "id": "authentic-product-representation",
+    "source": "skill-library/interface/authentic-product-representation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/authentic-product-representation/SKILL.md"
+  },
+  {
+    "id": "brand-visual-language",
+    "source": "skill-library/brand/brand-visual-language",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-visual-language/SKILL.md"
+  },
+  {
+    "id": "button-states",
+    "source": "skill-library/quality/button-states",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/button-states/SKILL.md"
+  },
+  {
+    "id": "color-mode-and-theme",
+    "source": "skill-library/brand/color-mode-and-theme",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/color-mode-and-theme/SKILL.md"
+  },
+  {
+    "id": "component-family-consistency",
+    "source": "skill-library/engineering/component-family-consistency",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/component-family-consistency/SKILL.md"
+  },
+  {
+    "id": "coordinated-data-views",
+    "source": "skill-library/interface/coordinated-data-views",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/coordinated-data-views/SKILL.md"
+  },
+  {
+    "id": "data-display-and-selection",
+    "source": "skill-library/interface/data-display-and-selection",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/data-display-and-selection/SKILL.md"
+  },
+  {
+    "id": "domain-expert-configuration",
+    "source": "skill-library/interface/domain-expert-configuration",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/domain-expert-configuration/SKILL.md"
+  },
+  {
+    "id": "elevation-and-depth",
+    "source": "skill-library/interface/elevation-and-depth",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/elevation-and-depth/SKILL.md"
+  },
+  {
+    "id": "extract-design",
+    "source": "skill-library/brand/extract-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/extract-design/SKILL.md"
+  },
+  {
+    "id": "form-design-patterns",
+    "source": "skill-library/interface/form-design-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/form-design-patterns/SKILL.md"
+  },
+  {
+    "id": "generate-ui-from-brand",
+    "source": "skill-library/brand/generate-ui-from-brand",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/generate-ui-from-brand/SKILL.md"
+  },
+  {
+    "id": "gestalt-ui-organisation",
+    "source": "skill-library/interface/gestalt-ui-organisation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/gestalt-ui-organisation/SKILL.md"
+  },
+  {
+    "id": "global-toolbar-controls",
+    "source": "skill-library/interface/global-toolbar-controls",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/global-toolbar-controls/SKILL.md"
+  },
+  {
+    "id": "information-architecture-ui",
+    "source": "skill-library/interface/information-architecture-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/information-architecture-ui/SKILL.md"
+  },
+  {
+    "id": "layout-paradigms-and-consistency",
+    "source": "skill-library/interface/layout-paradigms-and-consistency",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/layout-paradigms-and-consistency/SKILL.md"
+  },
+  {
+    "id": "loading-states-and-perceived-performance",
+    "source": "skill-library/motion/loading-states-and-perceived-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/loading-states-and-perceived-performance/SKILL.md"
+  },
+  {
+    "id": "marketing-vs-product-system",
+    "source": "skill-library/interface/marketing-vs-product-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/marketing-vs-product-system/SKILL.md"
+  },
+  {
+    "id": "micro-interactions",
+    "source": "skill-library/motion/micro-interactions",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/micro-interactions/SKILL.md"
+  },
+  {
+    "id": "modal-and-overlay-patterns",
+    "source": "skill-library/interface/modal-and-overlay-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/modal-and-overlay-patterns/SKILL.md"
+  },
+  {
+    "id": "modular-scale-typography",
+    "source": "skill-library/interface/modular-scale-typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/modular-scale-typography/SKILL.md"
+  },
+  {
+    "id": "motion-and-storytelling",
+    "source": "skill-library/motion/motion-and-storytelling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-and-storytelling/SKILL.md"
+  },
+  {
+    "id": "nielsen-usability-heuristics",
+    "source": "skill-library/interface/nielsen-usability-heuristics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/nielsen-usability-heuristics/SKILL.md"
+  },
+  {
+    "id": "notifications-and-recovery",
+    "source": "skill-library/interface/notifications-and-recovery",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/notifications-and-recovery/SKILL.md"
+  },
+  {
+    "id": "operational-expert-tool-ui",
+    "source": "skill-library/interface/operational-expert-tool-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/operational-expert-tool-ui/SKILL.md"
+  },
+  {
+    "id": "performance-and-web-vitals",
+    "source": "skill-library/interface/performance-and-web-vitals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/performance-and-web-vitals/SKILL.md"
+  },
+  {
+    "id": "real-world-metaphors",
+    "source": "skill-library/interface/real-world-metaphors",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/real-world-metaphors/SKILL.md"
+  },
+  {
+    "id": "repeated-component-alignment",
+    "source": "skill-library/interface/repeated-component-alignment",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/repeated-component-alignment/SKILL.md"
+  },
+  {
+    "id": "responsive-paradigms",
+    "source": "skill-library/interface/responsive-paradigms",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/responsive-paradigms/SKILL.md"
+  },
+  {
+    "id": "scroll-areas",
+    "source": "skill-library/interface/scroll-areas",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/scroll-areas/SKILL.md"
+  },
+  {
+    "id": "semantic-html-and-seo",
+    "source": "skill-library/quality/semantic-html-and-seo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/semantic-html-and-seo/SKILL.md"
+  },
+  {
+    "id": "sizing-units",
+    "source": "skill-library/interface/sizing-units",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/sizing-units/SKILL.md"
+  },
+  {
+    "id": "status-colors-and-errors",
+    "source": "skill-library/interface/status-colors-and-errors",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/status-colors-and-errors/SKILL.md"
+  },
+  {
+    "id": "sticky-and-fixed-elements",
+    "source": "skill-library/interface/sticky-and-fixed-elements",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/sticky-and-fixed-elements/SKILL.md"
+  },
+  {
+    "id": "surface-separation",
+    "source": "skill-library/quality/surface-separation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/surface-separation/SKILL.md"
+  },
+  {
+    "id": "tab-navigation",
+    "source": "skill-library/interface/tab-navigation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/tab-navigation/SKILL.md"
+  },
+  {
+    "id": "ui-context-and-scope",
+    "source": "skill-library/interface/ui-context-and-scope",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-context-and-scope/SKILL.md"
+  },
+  {
+    "id": "ui-density",
+    "source": "skill-library/interface/ui-density",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-density/SKILL.md"
+  },
+  {
+    "id": "user-flows-and-guided-paths",
+    "source": "skill-library/interface/user-flows-and-guided-paths",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/user-flows-and-guided-paths/SKILL.md"
+  },
+  {
+    "id": "visual-emphasis-and-hierarchy",
+    "source": "skill-library/interface/visual-emphasis-and-hierarchy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/visual-emphasis-and-hierarchy/SKILL.md"
+  },
+  {
+    "id": "wcag-accessibility",
+    "source": "skill-library/quality/wcag-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/wcag-accessibility/SKILL.md"
+  },
+  {
+    "id": "adapt",
+    "source": "skill-library/interface/adapt",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/adapt/SKILL.md"
+  },
+  {
+    "id": "animate-interface",
+    "source": "skill-library/motion/animate-interface",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animate-interface/SKILL.md"
+  },
+  {
+    "id": "audit",
+    "source": "skill-library/quality/audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/audit/SKILL.md"
+  },
+  {
+    "id": "bolder",
+    "source": "skill-library/interface/bolder",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/bolder/SKILL.md"
+  },
+  {
+    "id": "brief",
+    "source": "skill-library/interface/brief",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/brief/SKILL.md"
+  },
+  {
+    "id": "clarify",
+    "source": "skill-library/interface/clarify",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/clarify/SKILL.md"
+  },
+  {
+    "id": "colorize",
+    "source": "skill-library/interface/colorize",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/colorize/SKILL.md"
+  },
+  {
+    "id": "surface-build-pipeline",
+    "source": "skill-library/interface/surface-build-pipeline",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/surface-build-pipeline/SKILL.md"
+  },
+  {
+    "id": "design-critique-pass",
+    "source": "skill-library/interface/design-critique-pass",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-critique-pass/SKILL.md"
+  },
+  {
+    "id": "delight",
+    "source": "skill-library/interface/delight",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/delight/SKILL.md"
+  },
+  {
+    "id": "distill",
+    "source": "skill-library/interface/distill",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/distill/SKILL.md"
+  },
+  {
+    "id": "extract",
+    "source": "skill-library/interface/extract",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/extract/SKILL.md"
+  },
+  {
+    "id": "finalize",
+    "source": "skill-library/interface/finalize",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/finalize/SKILL.md"
+  },
+  {
+    "id": "harden",
+    "source": "skill-library/interface/harden",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/harden/SKILL.md"
+  },
+  {
+    "id": "heuristic",
+    "source": "skill-library/interface/heuristic",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/heuristic/SKILL.md"
+  },
+  {
+    "id": "polish",
+    "source": "skill-library/interface/polish",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/polish/SKILL.md"
+  },
+  {
+    "id": "quieter",
+    "source": "skill-library/interface/quieter",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/quieter/SKILL.md"
+  },
+  {
+    "id": "redesign-pass",
+    "source": "skill-library/brand/redesign-pass",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/redesign-pass/SKILL.md"
+  },
+  {
+    "id": "spec-driven-design",
+    "source": "skill-library/interface/spec-driven-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/spec-driven-design/SKILL.md"
+  },
+  {
+    "id": "shape",
+    "source": "skill-library/interface/shape",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/shape/SKILL.md"
+  },
+  {
+    "id": "tokens",
+    "source": "skill-library/quality/tokens",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/tokens/SKILL.md"
+  },
+  {
+    "id": "typeset",
+    "source": "skill-library/interface/typeset",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/typeset/SKILL.md"
+  },
+  {
+    "id": "unhappy-states-first",
+    "source": "skill-library/interface/unhappy-states-first",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/unhappy-states-first/SKILL.md"
+  },
+  {
+    "id": "ui-craft-system",
+    "source": "skill-library/interface/ui-craft-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-craft-system/SKILL.md"
+  },
+  {
+    "id": "ui-craft-dense-dashboard",
+    "source": "skill-library/interface/ui-craft-dense-dashboard",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-craft-dense-dashboard/SKILL.md"
+  },
+  {
+    "id": "ui-craft-editorial",
+    "source": "skill-library/interface/ui-craft-editorial",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-craft-editorial/SKILL.md"
+  },
+  {
+    "id": "ui-craft-minimal",
+    "source": "skill-library/interface/ui-craft-minimal",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-craft-minimal/SKILL.md"
+  },
+  {
+    "id": "canvas-generative",
+    "source": "skill-library/motion/canvas-generative",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/canvas-generative/SKILL.md"
+  },
+  {
+    "id": "compose-motion",
+    "source": "skill-library/motion/compose-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/compose-motion/SKILL.md"
+  },
+  {
+    "id": "compose-multiplatform",
+    "source": "skill-library/motion/compose-multiplatform",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/compose-multiplatform/SKILL.md"
+  },
+  {
+    "id": "css-native",
+    "source": "skill-library/motion/css-native",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/css-native/SKILL.md"
+  },
+  {
+    "id": "design-audit",
+    "source": "skill-library/motion/design-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-audit/SKILL.md"
+  },
+  {
+    "id": "desktop-principles",
+    "source": "skill-library/motion/desktop-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/desktop-principles/SKILL.md"
+  },
+  {
+    "id": "framer-motion",
+    "source": "skill-library/motion/framer-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/framer-motion/SKILL.md"
+  },
+  {
+    "id": "gsap-motion-recipes",
+    "source": "skill-library/motion/gsap-motion-recipes",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/gsap-motion-recipes/SKILL.md"
+  },
+  {
+    "id": "mobile-principles",
+    "source": "skill-library/motion/mobile-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/mobile-principles/SKILL.md"
+  },
+  {
+    "id": "motion-principles",
+    "source": "skill-library/motion/motion-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-principles/SKILL.md"
+  },
+  {
+    "id": "swiftui-graphics",
+    "source": "skill-library/motion/swiftui-graphics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/swiftui-graphics/SKILL.md"
+  },
+  {
+    "id": "swiftui-motion",
+    "source": "skill-library/motion/swiftui-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/swiftui-motion/SKILL.md"
+  },
+  {
+    "id": "ai-tells",
+    "source": "skill-library/quality/ai-tells",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/ai-tells/SKILL.md"
+  },
+  {
+    "id": "threejs-r3f",
+    "source": "skill-library/motion/threejs-r3f",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/threejs-r3f/SKILL.md"
+  },
+  {
+    "id": "interaction-thesis",
+    "source": "skill-library/motion/interaction-thesis",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/interaction-thesis/SKILL.md"
+  },
+  {
+    "id": "visual-universe",
+    "source": "skill-library/motion/visual-universe",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/visual-universe/SKILL.md"
+  },
+  {
+    "id": "extract-design-from-url",
+    "source": "skill-library/engineering/extract-design-from-url",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/extract-design-from-url/SKILL.md"
+  },
+  {
+    "id": "extracted-token-styling",
+    "source": "skill-library/interface/extracted-token-styling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/extracted-token-styling/SKILL.md"
+  },
+  {
+    "id": "ab-test-design",
+    "source": "skill-library/quality/ab-test-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/ab-test-design/SKILL.md"
+  },
+  {
+    "id": "accessibility-audit-product",
+    "source": "skill-library/quality/accessibility-audit-product",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-audit-product/SKILL.md"
+  },
+  {
+    "id": "adoption-plan",
+    "source": "skill-library/interface/adoption-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/adoption-plan/SKILL.md"
+  },
+  {
+    "id": "design-system-adoption-metrics",
+    "source": "skill-library/engineering/design-system-adoption-metrics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/design-system-adoption-metrics/SKILL.md"
+  },
+  {
+    "id": "design-system-extract",
+    "source": "skill-library/engineering/design-system-extract",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/design-system-extract/SKILL.md"
+  },
+  {
+    "id": "experiment-readout",
+    "source": "skill-library/interface/experiment-readout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/experiment-readout/SKILL.md"
+  },
+  {
+    "id": "feature-brief",
+    "source": "skill-library/interface/feature-brief",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/feature-brief/SKILL.md"
+  },
+  {
+    "id": "flow-test",
+    "source": "skill-library/interface/flow-test",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/flow-test/SKILL.md"
+  },
+  {
+    "id": "happy-path-audit",
+    "source": "skill-library/interface/happy-path-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/happy-path-audit/SKILL.md"
+  },
+  {
+    "id": "instrument-feature",
+    "source": "skill-library/brand/instrument-feature",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/instrument-feature/SKILL.md"
+  },
+  {
+    "id": "launch-review",
+    "source": "skill-library/quality/launch-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/launch-review/SKILL.md"
+  },
+  {
+    "id": "unhappy-paths",
+    "source": "skill-library/interface/unhappy-paths",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/unhappy-paths/SKILL.md"
+  },
+  {
+    "id": "usability-test-synthesis",
+    "source": "skill-library/interface/usability-test-synthesis",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/usability-test-synthesis/SKILL.md"
+  },
+  {
+    "id": "user-interviews",
+    "source": "skill-library/interface/user-interviews",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/user-interviews/SKILL.md"
+  },
+  {
+    "id": "ux-review",
+    "source": "skill-library/interface/ux-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-review/SKILL.md"
+  },
+  {
+    "id": "design-brief-writer",
+    "source": "skill-library/interface/design-brief-writer",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-brief-writer/SKILL.md"
+  },
+  {
+    "id": "design-flow",
+    "source": "skill-library/motion/design-flow",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-flow/SKILL.md"
+  },
+  {
+    "id": "design-review-structured",
+    "source": "skill-library/interface/design-review-structured",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-review-structured/SKILL.md"
+  },
+  {
+    "id": "design-tokens-builder",
+    "source": "skill-library/motion/design-tokens-builder",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-tokens-builder/SKILL.md"
+  },
+  {
+    "id": "frontend-design-distinctive",
+    "source": "skill-library/interface/frontend-design-distinctive",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/frontend-design-distinctive/SKILL.md"
+  },
+  {
+    "id": "information-architecture-plan",
+    "source": "skill-library/interface/information-architecture-plan",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/information-architecture-plan/SKILL.md"
+  },
+  {
+    "id": "ui-ux-fundamentals",
+    "source": "skill-library/quality/ui-ux-fundamentals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/ui-ux-fundamentals/SKILL.md"
+  },
+  {
+    "id": "design-lesson-capture",
+    "source": "skill-library/brand/design-lesson-capture",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/design-lesson-capture/SKILL.md"
+  },
+  {
+    "id": "project-style-preservation",
+    "source": "skill-library/quality/project-style-preservation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/project-style-preservation/SKILL.md"
+  },
+  {
+    "id": "native-app-screens",
+    "source": "skill-library/interface/native-app-screens",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/native-app-screens/SKILL.md"
+  },
+  {
+    "id": "design-system-to-figma",
+    "source": "skill-library/interface/design-system-to-figma",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-system-to-figma/SKILL.md"
+  },
+  {
+    "id": "frontend-ui-standards",
+    "source": "skill-library/interface/frontend-ui-standards",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/frontend-ui-standards/SKILL.md"
+  },
+  {
+    "id": "variate",
+    "source": "skill-library/brand/variate",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/variate/SKILL.md"
+  },
+  {
+    "id": "cinematic-web-experiences",
+    "source": "skill-library/motion/cinematic-web-experiences",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/cinematic-web-experiences/SKILL.md"
+  },
+  {
+    "id": "ui-design-brain",
+    "source": "skill-library/interface/ui-design-brain",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-design-brain/SKILL.md"
+  },
+  {
+    "id": "concept-illustration",
+    "source": "skill-library/brand/concept-illustration",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/concept-illustration/SKILL.md"
+  },
+  {
+    "id": "apple-hig-design",
+    "source": "skill-library/interface/apple-hig-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/apple-hig-design/SKILL.md"
+  },
+  {
+    "id": "design-language-generator",
+    "source": "skill-library/brand/design-language-generator",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/design-language-generator/SKILL.md"
+  },
+  {
+    "id": "design-motion-principles",
+    "source": "skill-library/motion/design-motion-principles",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-motion-principles/SKILL.md"
+  },
+  {
+    "id": "animate-text",
+    "source": "skill-library/motion/animate-text",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animate-text/SKILL.md"
+  },
+  {
+    "id": "structural-grid",
+    "source": "skill-library/interface/structural-grid",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/structural-grid/SKILL.md"
+  },
+  {
+    "id": "ux-audit",
+    "source": "skill-library/interface/ux-audit",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-audit/SKILL.md"
+  },
+  {
+    "id": "scroll-craft",
+    "source": "skill-library/brand/scroll-craft",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/scroll-craft/SKILL.md"
+  },
+  {
+    "id": "structural-web-layout",
+    "source": "skill-library/brand/structural-web-layout",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/structural-web-layout/SKILL.md"
+  },
+  {
+    "id": "mono-color",
+    "source": "skill-library/brand/mono-color",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/mono-color/SKILL.md"
+  },
+  {
+    "id": "swiss-design",
+    "source": "skill-library/interface/swiss-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/swiss-design/SKILL.md"
+  },
+  {
+    "id": "away-mode-improvements",
+    "source": "skill-library/interface/away-mode-improvements",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/away-mode-improvements/SKILL.md"
+  },
+  {
+    "id": "workflow-upskill",
+    "source": "skill-library/interface/workflow-upskill",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/workflow-upskill/SKILL.md"
+  },
+  {
+    "id": "a11y-core",
+    "source": "skill-library/quality/a11y-core",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/a11y-core/SKILL.md"
+  },
+  {
+    "id": "alt-text-headings",
+    "source": "skill-library/quality/alt-text-headings",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/alt-text-headings/SKILL.md"
+  },
+  {
+    "id": "aria-specialist",
+    "source": "skill-library/quality/aria-specialist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/aria-specialist/SKILL.md"
+  },
+  {
+    "id": "cognitive-accessibility",
+    "source": "skill-library/quality/cognitive-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/cognitive-accessibility/SKILL.md"
+  },
+  {
+    "id": "contrast-master",
+    "source": "skill-library/quality/contrast-master",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/contrast-master/SKILL.md"
+  },
+  {
+    "id": "data-visualization-accessibility",
+    "source": "skill-library/quality/data-visualization-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/data-visualization-accessibility/SKILL.md"
+  },
+  {
+    "id": "design-system-auditor",
+    "source": "skill-library/quality/design-system-auditor",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-system-auditor/SKILL.md"
+  },
+  {
+    "id": "email-accessibility",
+    "source": "skill-library/quality/email-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/email-accessibility/SKILL.md"
+  },
+  {
+    "id": "forms-specialist",
+    "source": "skill-library/quality/forms-specialist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/forms-specialist/SKILL.md"
+  },
+  {
+    "id": "i18n-accessibility",
+    "source": "skill-library/quality/i18n-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/i18n-accessibility/SKILL.md"
+  },
+  {
+    "id": "kb-accessibility-rules",
+    "source": "skill-library/quality/kb-accessibility-rules",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-accessibility-rules/SKILL.md"
+  },
+  {
+    "id": "kb-cognitive-accessibility",
+    "source": "skill-library/quality/kb-cognitive-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-cognitive-accessibility/SKILL.md"
+  },
+  {
+    "id": "kb-data-visualization-accessibility",
+    "source": "skill-library/quality/kb-data-visualization-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-data-visualization-accessibility/SKILL.md"
+  },
+  {
+    "id": "kb-design-system",
+    "source": "skill-library/quality/kb-design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-design-system/SKILL.md"
+  },
+  {
+    "id": "kb-email-accessibility",
+    "source": "skill-library/quality/kb-email-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-email-accessibility/SKILL.md"
+  },
+  {
+    "id": "kb-mobile-accessibility",
+    "source": "skill-library/quality/kb-mobile-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-mobile-accessibility/SKILL.md"
+  },
+  {
+    "id": "kb-web-severity-scoring",
+    "source": "skill-library/quality/kb-web-severity-scoring",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/kb-web-severity-scoring/SKILL.md"
+  },
+  {
+    "id": "keyboard-navigator",
+    "source": "skill-library/interface/keyboard-navigator",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/keyboard-navigator/SKILL.md"
+  },
+  {
+    "id": "live-region-controller",
+    "source": "skill-library/interface/live-region-controller",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/live-region-controller/SKILL.md"
+  },
+  {
+    "id": "media-accessibility",
+    "source": "skill-library/quality/media-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/media-accessibility/SKILL.md"
+  },
+  {
+    "id": "mobile-accessibility",
+    "source": "skill-library/quality/mobile-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/mobile-accessibility/SKILL.md"
+  },
+  {
+    "id": "modal-specialist",
+    "source": "skill-library/quality/modal-specialist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/modal-specialist/SKILL.md"
+  },
+  {
+    "id": "performance-accessibility",
+    "source": "skill-library/quality/performance-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/performance-accessibility/SKILL.md"
+  },
+  {
+    "id": "tables-data-specialist",
+    "source": "skill-library/interface/tables-data-specialist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/tables-data-specialist/SKILL.md"
+  },
+  {
+    "id": "text-quality-reviewer",
+    "source": "skill-library/quality/text-quality-reviewer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/text-quality-reviewer/SKILL.md"
+  },
+  {
+    "id": "wcag-aaa",
+    "source": "skill-library/quality/wcag-aaa",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/wcag-aaa/SKILL.md"
+  },
+  {
+    "id": "wcag-guide",
+    "source": "skill-library/quality/wcag-guide",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/wcag-guide/SKILL.md"
+  },
+  {
+    "id": "web-component-specialist",
+    "source": "skill-library/quality/web-component-specialist",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/web-component-specialist/SKILL.md"
+  },
+  {
+    "id": "accessibility-statement",
+    "source": "skill-library/quality/accessibility-statement",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-statement/SKILL.md"
+  },
+  {
+    "id": "accessibility-testing",
+    "source": "skill-library/quality/accessibility-testing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-testing/SKILL.md"
+  },
+  {
+    "id": "cognitive-walkthrough",
+    "source": "skill-library/interface/cognitive-walkthrough",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/cognitive-walkthrough/SKILL.md"
+  },
+  {
+    "id": "ui-performance",
+    "source": "skill-library/interface/ui-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-performance/SKILL.md"
+  },
+  {
+    "id": "brand-consistency-review",
+    "source": "skill-library/quality/brand-consistency-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/brand-consistency-review/SKILL.md"
+  },
+  {
+    "id": "interface-feel-metrics",
+    "source": "skill-library/quality/interface-feel-metrics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/interface-feel-metrics/SKILL.md"
+  },
+  {
+    "id": "final-qa-rubric",
+    "source": "skill-library/quality/final-qa-rubric",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/final-qa-rubric/SKILL.md"
+  },
+  {
+    "id": "copy-humanize",
+    "source": "skill-library/brand/copy-humanize",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/copy-humanize/SKILL.md"
+  },
+  {
+    "id": "design-restraint",
+    "source": "skill-library/quality/design-restraint",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-restraint/SKILL.md"
+  },
+  {
+    "id": "template-pattern-audit",
+    "source": "skill-library/interface/template-pattern-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/template-pattern-audit/SKILL.md"
+  },
+  {
+    "id": "taste-profile",
+    "source": "skill-library/motion/taste-profile",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/taste-profile/SKILL.md"
+  },
+  {
+    "id": "accessibility-audit-guide",
+    "source": "skill-library/quality/accessibility-audit-guide",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-audit-guide/SKILL.md"
+  },
+  {
+    "id": "design-critique-framework",
+    "source": "skill-library/interface/design-critique-framework",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-critique-framework/SKILL.md"
+  },
+  {
+    "id": "design-elevation",
+    "source": "skill-library/engineering/design-elevation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/design-elevation/SKILL.md"
+  },
+  {
+    "id": "design-ops",
+    "source": "skill-library/quality/design-ops",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-ops/SKILL.md"
+  },
+  {
+    "id": "design-systems",
+    "source": "skill-library/quality/design-systems",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/design-systems/SKILL.md"
+  },
+  {
+    "id": "interaction-design",
+    "source": "skill-library/interface/interaction-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/interaction-design/SKILL.md"
+  },
+  {
+    "id": "journey-mapping",
+    "source": "skill-library/interface/journey-mapping",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/journey-mapping/SKILL.md"
+  },
+  {
+    "id": "ux-research",
+    "source": "skill-library/interface/ux-research",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-research/SKILL.md"
+  },
+  {
+    "id": "ux-strategy",
+    "source": "skill-library/interface/ux-strategy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-strategy/SKILL.md"
+  },
+  {
+    "id": "ux-writing-voice",
+    "source": "skill-library/interface/ux-writing-voice",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-writing-voice/SKILL.md"
+  },
+  {
+    "id": "heuristic-evaluation-ai",
+    "source": "skill-library/interface/heuristic-evaluation-ai",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/heuristic-evaluation-ai/SKILL.md"
+  },
+  {
+    "id": "output-quality-rubrics",
+    "source": "skill-library/interface/output-quality-rubrics",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/output-quality-rubrics/SKILL.md"
+  },
+  {
+    "id": "user-satisfaction-signals",
+    "source": "skill-library/interface/user-satisfaction-signals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/user-satisfaction-signals/SKILL.md"
+  },
+  {
+    "id": "context-window-design",
+    "source": "skill-library/interface/context-window-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/context-window-design/SKILL.md"
+  },
+  {
+    "id": "conversation-patterns",
+    "source": "skill-library/interface/conversation-patterns",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/conversation-patterns/SKILL.md"
+  },
+  {
+    "id": "feedback-loops",
+    "source": "skill-library/interface/feedback-loops",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/feedback-loops/SKILL.md"
+  },
+  {
+    "id": "frustration-detection",
+    "source": "skill-library/interface/frustration-detection",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/frustration-detection/SKILL.md"
+  },
+  {
+    "id": "generative-ui",
+    "source": "skill-library/interface/generative-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/generative-ui/SKILL.md"
+  },
+  {
+    "id": "mixed-initiative-flow",
+    "source": "skill-library/interface/mixed-initiative-flow",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/mixed-initiative-flow/SKILL.md"
+  },
+  {
+    "id": "multimodal-orchestration",
+    "source": "skill-library/brand/multimodal-orchestration",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/multimodal-orchestration/SKILL.md"
+  },
+  {
+    "id": "progressive-disclosure",
+    "source": "skill-library/interface/progressive-disclosure",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/progressive-disclosure/SKILL.md"
+  },
+  {
+    "id": "prototype-brand-kit",
+    "source": "skill-library/brand/prototype-brand-kit",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/prototype-brand-kit/SKILL.md"
+  },
+  {
+    "id": "prototype-canvas",
+    "source": "skill-library/interface/prototype-canvas",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/prototype-canvas/SKILL.md"
+  },
+  {
+    "id": "product-definition",
+    "source": "skill-library/interface/product-definition",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/product-definition/SKILL.md"
+  },
+  {
+    "id": "ui-mock-artboard",
+    "source": "skill-library/interface/ui-mock-artboard",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-mock-artboard/SKILL.md"
+  },
+  {
+    "id": "prototype-to-figma",
+    "source": "skill-library/engineering/prototype-to-figma",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/prototype-to-figma/SKILL.md"
+  },
+  {
+    "id": "ux-discovery-interviewer",
+    "source": "skill-library/interface/ux-discovery-interviewer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-discovery-interviewer/SKILL.md"
+  },
+  {
+    "id": "dashboard-design",
+    "source": "skill-library/interface/dashboard-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/dashboard-design/SKILL.md"
+  },
+  {
+    "id": "css-pro-tips",
+    "source": "skill-library/motion/css-pro-tips",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/css-pro-tips/SKILL.md"
+  },
+  {
+    "id": "email-html-mjml",
+    "source": "skill-library/interface/email-html-mjml",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/email-html-mjml/SKILL.md"
+  },
+  {
+    "id": "a11y-playwright-testing",
+    "source": "skill-library/quality/a11y-playwright-testing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/a11y-playwright-testing/SKILL.md"
+  },
+  {
+    "id": "playwright-regression-testing",
+    "source": "skill-library/interface/playwright-regression-testing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/playwright-regression-testing/SKILL.md"
+  },
+  {
+    "id": "html",
+    "source": "skill-library/motion/html",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/html/SKILL.md"
+  },
+  {
+    "id": "css",
+    "source": "skill-library/motion/css",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/css/SKILL.md"
+  },
+  {
+    "id": "responsive-design-system",
+    "source": "skill-library/motion/responsive-design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/responsive-design-system/SKILL.md"
+  },
+  {
+    "id": "ui-ux-design",
+    "source": "skill-library/interface/ui-ux-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-ux-design/SKILL.md"
+  },
+  {
+    "id": "design-systems-engineering",
+    "source": "skill-library/motion/design-systems-engineering",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-systems-engineering/SKILL.md"
+  },
+  {
+    "id": "component-engineering",
+    "source": "skill-library/motion/component-engineering",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/component-engineering/SKILL.md"
+  },
+  {
+    "id": "accessibility-engineering",
+    "source": "skill-library/motion/accessibility-engineering",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/accessibility-engineering/SKILL.md"
+  },
+  {
+    "id": "forms-validation",
+    "source": "skill-library/motion/forms-validation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/forms-validation/SKILL.md"
+  },
+  {
+    "id": "frontend-performance",
+    "source": "skill-library/motion/frontend-performance",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/frontend-performance/SKILL.md"
+  },
+  {
+    "id": "image-optimization",
+    "source": "skill-library/motion/image-optimization",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/image-optimization/SKILL.md"
+  },
+  {
+    "id": "animation-fundamentals",
+    "source": "skill-library/motion/animation-fundamentals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-fundamentals/SKILL.md"
+  },
+  {
+    "id": "scroll-storytelling",
+    "source": "skill-library/motion/scroll-storytelling",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/scroll-storytelling/SKILL.md"
+  },
+  {
+    "id": "svg-animation",
+    "source": "skill-library/motion/svg-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/svg-animation/SKILL.md"
+  },
+  {
+    "id": "text-animation",
+    "source": "skill-library/motion/text-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/text-animation/SKILL.md"
+  },
+  {
+    "id": "micro-interactions-build",
+    "source": "skill-library/motion/micro-interactions-build",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/micro-interactions-build/SKILL.md"
+  },
+  {
+    "id": "page-transitions",
+    "source": "skill-library/motion/page-transitions",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/page-transitions/SKILL.md"
+  },
+  {
+    "id": "loading-experiences",
+    "source": "skill-library/motion/loading-experiences",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/loading-experiences/SKILL.md"
+  },
+  {
+    "id": "responsive-animation",
+    "source": "skill-library/motion/responsive-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/responsive-animation/SKILL.md"
+  },
+  {
+    "id": "motion-accessibility",
+    "source": "skill-library/motion/motion-accessibility",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-accessibility/SKILL.md"
+  },
+  {
+    "id": "animation-performance-engineering",
+    "source": "skill-library/motion/animation-performance-engineering",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/animation-performance-engineering/SKILL.md"
+  },
+  {
+    "id": "touch-interactions",
+    "source": "skill-library/motion/touch-interactions",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/touch-interactions/SKILL.md"
+  },
+  {
+    "id": "visual-regression",
+    "source": "skill-library/motion/visual-regression",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/visual-regression/SKILL.md"
+  },
+  {
+    "id": "frontend-testing",
+    "source": "skill-library/motion/frontend-testing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/frontend-testing/SKILL.md"
+  },
+  {
+    "id": "web-vitals",
+    "source": "skill-library/motion/web-vitals",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/web-vitals/SKILL.md"
+  },
+  {
+    "id": "component-documentation",
+    "source": "skill-library/motion/component-documentation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/component-documentation/SKILL.md"
+  },
+  {
+    "id": "frontend-code-review",
+    "source": "skill-library/motion/frontend-code-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/frontend-code-review/SKILL.md"
+  },
+  {
+    "id": "design-to-code",
+    "source": "skill-library/motion/design-to-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-to-code/SKILL.md"
+  },
+  {
+    "id": "screenshot-to-code",
+    "source": "skill-library/motion/screenshot-to-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/screenshot-to-code/SKILL.md"
+  },
+  {
+    "id": "figma-to-code",
+    "source": "skill-library/motion/figma-to-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/figma-to-code/SKILL.md"
+  },
+  {
+    "id": "ai-ui-generation",
+    "source": "skill-library/motion/ai-ui-generation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/ai-ui-generation/SKILL.md"
+  },
+  {
+    "id": "hifi-prototype-studio",
+    "source": "skill-library/brand/hifi-prototype-studio",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/hifi-prototype-studio/SKILL.md"
+  },
+  {
+    "id": "article-magazine",
+    "source": "skill-library/interface/article-magazine",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/article-magazine/SKILL.md"
+  },
+  {
+    "id": "brand-extract",
+    "source": "skill-library/brand/brand-extract",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-extract/SKILL.md"
+  },
+  {
+    "id": "brand-kit-boards",
+    "source": "skill-library/brand/brand-kit-boards",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-kit-boards/SKILL.md"
+  },
+  {
+    "id": "industrial-brutalist-ui",
+    "source": "skill-library/interface/industrial-brutalist-ui",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/industrial-brutalist-ui/SKILL.md"
+  },
+  {
+    "id": "data-report",
+    "source": "skill-library/interface/data-report",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/data-report/SKILL.md"
+  },
+  {
+    "id": "deck-swiss-international",
+    "source": "skill-library/interface/deck-swiss-international",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/deck-swiss-international/SKILL.md"
+  },
+  {
+    "id": "frame-liquid-bg-hero",
+    "source": "skill-library/motion/frame-liquid-bg-hero",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/frame-liquid-bg-hero/SKILL.md"
+  },
+  {
+    "id": "imagegen-frontend-web",
+    "source": "skill-library/brand/imagegen-frontend-web",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/imagegen-frontend-web/SKILL.md"
+  },
+  {
+    "id": "mockup-device-3d",
+    "source": "skill-library/motion/mockup-device-3d",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/mockup-device-3d/SKILL.md"
+  },
+  {
+    "id": "premium-redesign",
+    "source": "skill-library/interface/premium-redesign",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/premium-redesign/SKILL.md"
+  },
+  {
+    "id": "reference-design-contract",
+    "source": "skill-library/brand/reference-design-contract",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/reference-design-contract/SKILL.md"
+  },
+  {
+    "id": "motion-craft-review",
+    "source": "skill-library/motion/motion-craft-review",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-craft-review/SKILL.md"
+  },
+  {
+    "id": "high-end-visual-design",
+    "source": "skill-library/motion/high-end-visual-design",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/motion/high-end-visual-design/SKILL.md"
+  },
+  {
+    "id": "diagram-design",
+    "source": "skill-library/motion/diagram-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/diagram-design/SKILL.md"
+  },
+  {
+    "id": "figma-designer",
+    "source": "skill-library/interface/figma-designer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/figma-designer/SKILL.md"
+  },
+  {
+    "id": "landing-page-design",
+    "source": "skill-library/interface/landing-page-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/landing-page-design/SKILL.md"
+  },
+  {
+    "id": "anti-slop-rules",
+    "source": "skill-library/brand/anti-slop-rules",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/anti-slop-rules/SKILL.md"
+  },
+  {
+    "id": "antislop-code",
+    "source": "skill-library/engineering/antislop-code",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/antislop-code/SKILL.md"
+  },
+  {
+    "id": "antislop-copywriting",
+    "source": "skill-library/brand/antislop-copywriting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/antislop-copywriting/SKILL.md"
+  },
+  {
+    "id": "antislop-human",
+    "source": "skill-library/quality/antislop-human",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/antislop-human/SKILL.md"
+  },
+  {
+    "id": "antislop-layoutmobile",
+    "source": "skill-library/interface/antislop-layoutmobile",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/antislop-layoutmobile/SKILL.md"
+  },
+  {
+    "id": "antislop-pixel",
+    "source": "skill-library/interface/antislop-pixel",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/antislop-pixel/SKILL.md"
+  },
+  {
+    "id": "antislop-ui",
+    "source": "skill-library/interface/antislop-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/antislop-ui/SKILL.md"
+  },
+  {
+    "id": "unslop-ui",
+    "source": "skill-library/brand/unslop-ui",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/unslop-ui/SKILL.md"
+  },
+  {
+    "id": "beyond-the-obvious",
+    "source": "skill-library/brand/beyond-the-obvious",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/beyond-the-obvious/SKILL.md"
+  },
+  {
+    "id": "award-caliber-sites",
+    "source": "skill-library/motion/award-caliber-sites",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/award-caliber-sites/SKILL.md"
+  },
+  {
+    "id": "site-jury-score",
+    "source": "skill-library/quality/site-jury-score",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/site-jury-score/SKILL.md"
+  },
+  {
+    "id": "accessibility-audit-comprehensive",
+    "source": "skill-library/quality/accessibility-audit-comprehensive",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/accessibility-audit-comprehensive/SKILL.md"
+  },
+  {
+    "id": "ads-creative-development",
+    "source": "skill-library/brand/ads-creative-development",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/ads-creative-development/SKILL.md"
+  },
+  {
+    "id": "art-direction",
+    "source": "skill-library/brand/art-direction",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/art-direction/SKILL.md"
+  },
+  {
+    "id": "brand-archetype-system",
+    "source": "skill-library/brand/brand-archetype-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-archetype-system/SKILL.md"
+  },
+  {
+    "id": "brand-discovery",
+    "source": "skill-library/brand/brand-discovery",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-discovery/SKILL.md"
+  },
+  {
+    "id": "brand-ideation",
+    "source": "skill-library/brand/brand-ideation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-ideation/SKILL.md"
+  },
+  {
+    "id": "brand-identity-system",
+    "source": "skill-library/brand/brand-identity-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-identity-system/SKILL.md"
+  },
+  {
+    "id": "brand-style-guide",
+    "source": "skill-library/brand/brand-style-guide",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-style-guide/SKILL.md"
+  },
+  {
+    "id": "brand-voice-guide",
+    "source": "skill-library/brand/brand-voice-guide",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-voice-guide/SKILL.md"
+  },
+  {
+    "id": "calculator-design",
+    "source": "skill-library/brand/calculator-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/calculator-design/SKILL.md"
+  },
+  {
+    "id": "chatbot-flow-design",
+    "source": "skill-library/brand/chatbot-flow-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/chatbot-flow-design/SKILL.md"
+  },
+  {
+    "id": "comparison-tool-design",
+    "source": "skill-library/brand/comparison-tool-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/comparison-tool-design/SKILL.md"
+  },
+  {
+    "id": "creative-brief",
+    "source": "skill-library/brand/creative-brief",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/creative-brief/SKILL.md"
+  },
+  {
+    "id": "creative-direction",
+    "source": "skill-library/brand/creative-direction",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/creative-direction/SKILL.md"
+  },
+  {
+    "id": "cro-optimization",
+    "source": "skill-library/quality/cro-optimization",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/cro-optimization/SKILL.md"
+  },
+  {
+    "id": "design-standards",
+    "source": "skill-library/brand/design-standards",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/design-standards/SKILL.md"
+  },
+  {
+    "id": "design-system-audit",
+    "source": "skill-library/brand/design-system-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/design-system-audit/SKILL.md"
+  },
+  {
+    "id": "form-strategy",
+    "source": "skill-library/quality/form-strategy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/form-strategy/SKILL.md"
+  },
+  {
+    "id": "frontend-component-build",
+    "source": "skill-library/engineering/frontend-component-build",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/frontend-component-build/SKILL.md"
+  },
+  {
+    "id": "funnel-flow-architecture",
+    "source": "skill-library/brand/funnel-flow-architecture",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/funnel-flow-architecture/SKILL.md"
+  },
+  {
+    "id": "information-architecture-sitemap",
+    "source": "skill-library/interface/information-architecture-sitemap",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/information-architecture-sitemap/SKILL.md"
+  },
+  {
+    "id": "interactive-product-tour",
+    "source": "skill-library/interface/interactive-product-tour",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/interactive-product-tour/SKILL.md"
+  },
+  {
+    "id": "journey-mapping-customer",
+    "source": "skill-library/interface/journey-mapping-customer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/journey-mapping-customer/SKILL.md"
+  },
+  {
+    "id": "landing-page-copy",
+    "source": "skill-library/brand/landing-page-copy",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/landing-page-copy/SKILL.md"
+  },
+  {
+    "id": "lead-magnet-design",
+    "source": "skill-library/motion/lead-magnet-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/lead-magnet-design/SKILL.md"
+  },
+  {
+    "id": "logo-design-studio",
+    "source": "skill-library/brand/logo-design-studio",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/logo-design-studio/SKILL.md"
+  },
+  {
+    "id": "multi-step-form-design",
+    "source": "skill-library/quality/multi-step-form-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/multi-step-form-design/SKILL.md"
+  },
+  {
+    "id": "onboarding-wizard-design",
+    "source": "skill-library/quality/onboarding-wizard-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/onboarding-wizard-design/SKILL.md"
+  },
+  {
+    "id": "product-configurator-design",
+    "source": "skill-library/interface/product-configurator-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/product-configurator-design/SKILL.md"
+  },
+  {
+    "id": "quiz-and-assessment-design",
+    "source": "skill-library/brand/quiz-and-assessment-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/quiz-and-assessment-design/SKILL.md"
+  },
+  {
+    "id": "scheduler-and-booking-design",
+    "source": "skill-library/interface/scheduler-and-booking-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/scheduler-and-booking-design/SKILL.md"
+  },
+  {
+    "id": "upgrade-flow-design",
+    "source": "skill-library/interface/upgrade-flow-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/upgrade-flow-design/SKILL.md"
+  },
+  {
+    "id": "usability-testing",
+    "source": "skill-library/interface/usability-testing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/usability-testing/SKILL.md"
+  },
+  {
+    "id": "ux-research-plan",
+    "source": "skill-library/interface/ux-research-plan",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ux-research-plan/SKILL.md"
+  },
+  {
+    "id": "cinematic-browser-motion",
+    "source": "skill-library/motion/cinematic-browser-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/cinematic-browser-motion/SKILL.md"
+  },
+  {
+    "id": "kinetic-typography",
+    "source": "skill-library/motion/kinetic-typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/kinetic-typography/SKILL.md"
+  },
+  {
+    "id": "code-motion-films",
+    "source": "skill-library/motion/code-motion-films",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/code-motion-films/SKILL.md"
+  },
+  {
+    "id": "art-animation-recipes",
+    "source": "skill-library/quality/art-animation-recipes",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/art-animation-recipes/SKILL.md"
+  },
+  {
+    "id": "motion-graphics-director",
+    "source": "skill-library/motion/motion-graphics-director",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/motion-graphics-director/SKILL.md"
+  },
+  {
+    "id": "generate-icons",
+    "source": "skill-library/brand/generate-icons",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/generate-icons/SKILL.md"
+  },
+  {
+    "id": "app-ui-ux-best-practices",
+    "source": "skill-library/brand/app-ui-ux-best-practices",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/app-ui-ux-best-practices/SKILL.md"
+  },
+  {
+    "id": "pixel-paper-editorial",
+    "source": "skill-library/interface/pixel-paper-editorial",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pixel-paper-editorial/SKILL.md"
+  },
+  {
+    "id": "design-taste-rules",
+    "source": "skill-library/motion/design-taste-rules",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/design-taste-rules/SKILL.md"
+  },
+  {
+    "id": "ui-taste-rules",
+    "source": "skill-library/interface/ui-taste-rules",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-taste-rules/SKILL.md"
+  },
+  {
+    "id": "typography",
+    "source": "skill-library/quality/typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/typography/SKILL.md"
+  },
+  {
+    "id": "academic",
+    "source": "skill-library/brand/academic",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/academic/SKILL.md"
+  },
+  {
+    "id": "consulting",
+    "source": "skill-library/brand/consulting",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/consulting/SKILL.md"
+  },
+  {
+    "id": "heritage-craft-deck",
+    "source": "skill-library/brand/heritage-craft-deck",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/heritage-craft-deck/SKILL.md"
+  },
+  {
+    "id": "automotive-strategy-deck",
+    "source": "skill-library/interface/automotive-strategy-deck",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/automotive-strategy-deck/SKILL.md"
+  },
+  {
+    "id": "management-deck",
+    "source": "skill-library/interface/management-deck",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/management-deck/SKILL.md"
+  },
+  {
+    "id": "pitch",
+    "source": "skill-library/interface/pitch",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/pitch/SKILL.md"
+  },
+  {
+    "id": "product-marketing",
+    "source": "skill-library/brand/product-marketing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/product-marketing/SKILL.md"
+  },
+  {
+    "id": "training",
+    "source": "skill-library/brand/training",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/training/SKILL.md"
+  },
+  {
+    "id": "premium-web-effects",
+    "source": "skill-library/motion/premium-web-effects",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/premium-web-effects/SKILL.md"
+  },
+  {
+    "id": "beautify-github-readme",
+    "source": "skill-library/motion/beautify-github-readme",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/beautify-github-readme/SKILL.md"
+  },
+  {
+    "id": "academic-pptx",
+    "source": "skill-library/quality/academic-pptx",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/academic-pptx/SKILL.md"
+  },
+  {
+    "id": "brand-kit-imagery",
+    "source": "skill-library/brand/brand-kit-imagery",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-kit-imagery/SKILL.md"
+  },
+  {
+    "id": "image-to-code-premium",
+    "source": "skill-library/interface/image-to-code-premium",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/image-to-code-premium/SKILL.md"
+  },
+  {
+    "id": "imagegen-frontend-mobile",
+    "source": "skill-library/interface/imagegen-frontend-mobile",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/imagegen-frontend-mobile/SKILL.md"
+  },
+  {
+    "id": "imagegen-frontend-web-premium",
+    "source": "skill-library/brand/imagegen-frontend-web-premium",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/imagegen-frontend-web-premium/SKILL.md"
+  },
+  {
+    "id": "product-design",
+    "source": "skill-library/interface/product-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/product-design/SKILL.md"
+  },
+  {
+    "id": "typography-audit",
+    "source": "skill-library/quality/typography-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/typography-audit/SKILL.md"
+  },
+  {
+    "id": "ui-animation",
+    "source": "skill-library/motion/ui-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/ui-animation/SKILL.md"
+  },
+  {
+    "id": "ui-verification",
+    "source": "skill-library/interface/ui-verification",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-verification/SKILL.md"
+  },
+  {
+    "id": "component-audit",
+    "source": "skill-library/engineering/component-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/component-audit/SKILL.md"
+  },
+  {
+    "id": "drift-detection",
+    "source": "skill-library/engineering/drift-detection",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/drift-detection/SKILL.md"
+  },
+  {
+    "id": "token-audit",
+    "source": "skill-library/quality/token-audit",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/token-audit/SKILL.md"
+  },
+  {
+    "id": "accessible-animation",
+    "source": "skill-library/motion/accessible-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/accessible-animation/SKILL.md"
+  },
+  {
+    "id": "micro-interaction",
+    "source": "skill-library/motion/micro-interaction",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/micro-interaction/SKILL.md"
+  },
+  {
+    "id": "page-transition-animation",
+    "source": "skill-library/motion/page-transition-animation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/page-transition-animation/SKILL.md"
+  },
+  {
+    "id": "svg-animation-web",
+    "source": "skill-library/motion/svg-animation-web",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/svg-animation-web/SKILL.md"
+  },
+  {
+    "id": "particle-system",
+    "source": "skill-library/motion/particle-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/particle-system/SKILL.md"
+  },
+  {
+    "id": "shader-glsl",
+    "source": "skill-library/motion/shader-glsl",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/shader-glsl/SKILL.md"
+  },
+  {
+    "id": "dataviz-color",
+    "source": "skill-library/brand/dataviz-color",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/dataviz-color/SKILL.md"
+  },
+  {
+    "id": "dataviz-critique",
+    "source": "skill-library/interface/dataviz-critique",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/dataviz-critique/SKILL.md"
+  },
+  {
+    "id": "email-design",
+    "source": "skill-library/brand/email-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/email-design/SKILL.md"
+  },
+  {
+    "id": "email-design-review",
+    "source": "skill-library/brand/email-design-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/email-design-review/SKILL.md"
+  },
+  {
+    "id": "character-motion",
+    "source": "skill-library/motion/character-motion",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/character-motion/SKILL.md"
+  },
+  {
+    "id": "generative-art",
+    "source": "skill-library/motion/generative-art",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/generative-art/SKILL.md"
+  },
+  {
+    "id": "mobile-ui-craft",
+    "source": "skill-library/interface/mobile-ui-craft",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/mobile-ui-craft/SKILL.md"
+  },
+  {
+    "id": "art-direction-studio",
+    "source": "skill-library/brand/art-direction-studio",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/art-direction-studio/SKILL.md"
+  },
+  {
+    "id": "brand-strategy-coach",
+    "source": "skill-library/brand/brand-strategy-coach",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/brand-strategy-coach/SKILL.md"
+  },
+  {
+    "id": "collateral-design",
+    "source": "skill-library/brand/collateral-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/collateral-design/SKILL.md"
+  },
+  {
+    "id": "build-design-system",
+    "source": "skill-library/engineering/build-design-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/build-design-system/SKILL.md"
+  },
+  {
+    "id": "make-font",
+    "source": "skill-library/interface/make-font",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/make-font/SKILL.md"
+  },
+  {
+    "id": "make-logo",
+    "source": "skill-library/brand/make-logo",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/make-logo/SKILL.md"
+  },
+  {
+    "id": "token-mapping",
+    "source": "skill-library/engineering/token-mapping",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/engineering/token-mapping/SKILL.md"
+  },
+  {
+    "id": "ui-review",
+    "source": "skill-library/interface/ui-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-review/SKILL.md"
+  },
+  {
+    "id": "design-everyday-things",
+    "source": "skill-library/interface/design-everyday-things",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/design-everyday-things/SKILL.md"
+  },
+  {
+    "id": "ruthless-simplicity-review",
+    "source": "skill-library/interface/ruthless-simplicity-review",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ruthless-simplicity-review/SKILL.md"
+  },
+  {
+    "id": "top-design",
+    "source": "skill-library/motion/top-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/top-design/SKILL.md"
+  },
+  {
+    "id": "web-typography",
+    "source": "skill-library/interface/web-typography",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/web-typography/SKILL.md"
+  },
+  {
+    "id": "alignment",
+    "source": "skill-library/interface/alignment",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/alignment/SKILL.md"
+  },
+  {
+    "id": "color",
+    "source": "skill-library/quality/color",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/color/SKILL.md"
+  },
+  {
+    "id": "icons",
+    "source": "skill-library/interface/icons",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/icons/SKILL.md"
+  },
+  {
+    "id": "restraint",
+    "source": "skill-library/motion/restraint",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/restraint/SKILL.md"
+  },
+  {
+    "id": "swiss-poster",
+    "source": "skill-library/brand/swiss-poster",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/swiss-poster/SKILL.md"
+  },
+  {
+    "id": "poster-style-transfer",
+    "source": "skill-library/brand/poster-style-transfer",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/poster-style-transfer/SKILL.md"
+  },
+  {
+    "id": "information-design",
+    "source": "skill-library/motion/information-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/information-design/SKILL.md"
+  },
+  {
+    "id": "metaphorical-translation",
+    "source": "skill-library/interface/metaphorical-translation",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/metaphorical-translation/SKILL.md"
+  },
+  {
+    "id": "infographic-images",
+    "source": "skill-library/motion/infographic-images",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/motion/infographic-images/SKILL.md"
+  },
+  {
+    "id": "map-design",
+    "source": "skill-library/brand/map-design",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/map-design/SKILL.md"
+  },
+  {
+    "id": "iconic-logo-method",
+    "source": "skill-library/brand/iconic-logo-method",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/iconic-logo-method/SKILL.md"
+  },
+  {
+    "id": "print-publication-design",
+    "source": "skill-library/brand/print-publication-design",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/brand/print-publication-design/SKILL.md"
+  },
+  {
+    "id": "ui-refinement",
+    "source": "skill-library/interface/ui-refinement",
+    "license": "Apache-2.0",
+    "status": "integrated",
+    "localPath": "skill-library/interface/ui-refinement/SKILL.md"
+  },
+  {
+    "id": "spacing",
+    "source": "skill-library/interface/spacing",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/interface/spacing/SKILL.md"
+  },
+  {
+    "id": "cross-media-visual-system",
+    "source": "skill-library/brand/cross-media-visual-system",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/brand/cross-media-visual-system/SKILL.md"
+  },
+  {
+    "id": "carousel-explainers",
+    "source": "skill-library/quality/carousel-explainers",
+    "license": "MIT",
+    "status": "integrated",
+    "localPath": "skill-library/quality/carousel-explainers/SKILL.md"
+  }
+]

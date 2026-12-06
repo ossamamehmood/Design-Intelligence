@@ -18,7 +18,7 @@ Layout is rhythm. Repeat enough to be learnable, vary enough to stay alive.
 
 ## Macrostructures (pick one per page, on purpose)
 
-Bento grid, long editorial document, marquee hero + proof, stat-led, workbench (app-like), manifesto, split-screen sticky, horizontal chapters, image-first gallery. Vetted references: `hallmark` macrostructures, MengTo `agency-grid-layout-minimal`, `framed-grid-layout`, `split-layout-technical`.
+Bento grid, long editorial document, marquee hero + proof, stat-led, workbench (app-like), manifesto, split-screen sticky, horizontal chapters, image-first gallery. Library references: `designed-not-generated` macrostructures, `agency-grid-layout-minimal`, `framed-grid-layout`, `split-layout-technical`.
 
 ## Section rhythm
 

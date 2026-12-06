@@ -1,21 +1,35 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
-const DESCRIPTION = 'Brief in, finished design out. Design Intelligence picks a direction, solves colour, type and layout, checks every page in a real browser and fixes what breaks. Websites, brands, decks, posts and video. Free models, no keys, works inside any AI.';
+const DESCRIPTION = 'Brief in, finished design out. Design Intelligence picks a direction, solves colour, type and layout, checks every page in a real browser and fixes what breaks. Websites, apps, brands, decks, posts and motion. Free models, no sign-up, works inside any AI.';
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://di-studio.vercel.app';
+const TITLE = 'Design Intelligence: AI design studio. Brief in, finished design out.';
 
 export const metadata: Metadata = {
-  title: 'Design Intelligence | Brief in. Finished design out.',
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: '%s | Design Intelligence' },
   description: DESCRIPTION,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://di-studio.vercel.app'),
+  applicationName: 'Design Intelligence',
+  keywords: ['AI design', 'AI website builder', 'AI landing page generator', 'AI logo and brand identity', 'AI presentation design', 'social media post design', 'design system generator', 'MCP server', 'free AI design tool', 'Design Intelligence', 'DI Studio'],
+  authors: [{ name: 'Design Intelligence' }],
+  creator: 'Design Intelligence',
+  publisher: 'Design Intelligence',
+  category: 'design',
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   openGraph: {
-    title: 'Design Intelligence | Brief in. Finished design out.',
+    title: TITLE,
     description: DESCRIPTION,
     type: 'website',
+    url: '/',
+    siteName: 'Design Intelligence',
+    locale: 'en_US',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Design Intelligence: brief in, finished design out' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og.png'] },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {

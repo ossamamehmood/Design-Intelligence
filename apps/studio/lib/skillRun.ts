@@ -9,6 +9,7 @@ import { houseCandidates, type Task } from './freePool';
 import { buildCandidates, type KeyConfig } from './providers';
 import { raceContent } from './compose/race';
 import { rankForDesign, recordRun } from './modelRank';
+import { repairText } from './engine/skillRepair';
 import { draftMessages, fixMessages, getText, lintSkill, loadRef, rawSkillUrl, readSkillReply, searchGitHub, searchLibrary, SKILL_SYSTEM, type SkillRef, type SkillReport } from './skillBuilder';
 
 export interface BuildArgs {
@@ -26,6 +27,8 @@ export interface BuildResult {
   report: SkillReport;
   before?: SkillReport; // the skill that was improved, as it was
   refs: Array<Omit<SkillRef, 'text' | 'raw'> & { used: boolean }>;
+  /** Unsafe lines DI rewrote or took out of the skill to improve, or of the draft. */
+  repaired?: number;
   model: string;
   seconds: number;
 }
@@ -56,9 +59,17 @@ export async function runSkillBuild(args: BuildArgs, signal: AbortSignal, progre
     if (!text) throw new BuildError("Couldn't fetch a SKILL.md from that link. Check it's public, or paste the file instead.", 404);
     existing = text.slice(0, MAX_SKILL);
   }
+  let repaired = 0;
   if (existing) {
     before = lintSkill(existing);
-    if (!before.safe) throw new BuildError("DI's security scan flagged this skill, so no model will read it. Remove the flagged lines first.", 422, before);
+    if (!before.safe) {
+      // Keep the good parts: rewrite or take out the flagged lines, scan again, and only go on if it is clean.
+      const fix = repairText('SKILL.md', existing);
+      if (!fix.clean) throw new BuildError("DI's security scan flagged this skill and couldn't repair it, so no model will read it. Remove the flagged lines first.", 422, before);
+      progress(`Repaired ${fix.repairs.length} unsafe line${fix.repairs.length === 1 ? '' : 's'} before reading the skill`);
+      existing = fix.text;
+      repaired += fix.repairs.length;
+    }
   } else if (goal.length < 8) throw new BuildError('Say what the skill should teach, in a sentence or two.');
 
   // References: DI's own scanned library first, then GitHub, then any links the caller gave.
@@ -115,13 +126,20 @@ export async function runSkillBuild(args: BuildArgs, signal: AbortSignal, progre
       }
     }
   }
-  if (!report.safe) throw new BuildError("The draft didn't pass DI's security scan, so it was dropped. Try again.", 502, report);
+  if (!report.safe) {
+    const fix = repairText('SKILL.md', md);
+    if (!fix.clean) throw new BuildError("The draft didn't pass DI's security scan and couldn't be repaired, so it was dropped. Try again.", 502, report);
+    md = fix.text;
+    report = lintSkill(md);
+    repaired += fix.repairs.length;
+  }
 
   return {
     skill: md,
     report,
     ...(before ? { before } : {}),
     refs: refs.map(({ text, raw: _raw, ...rest }) => ({ ...rest, used: !!text })),
+    ...(repaired ? { repaired } : {}),
     model: winner ? (winner.keyId.startsWith('house:') ? `DI free · ${winner.model}` : winner.model) : 'DI',
     seconds: Math.round((Date.now() - t0) / 1000),
   };
