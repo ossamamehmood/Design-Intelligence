@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aggregate, chooseStrategy, feedbackIssueUrl, learnedSkillWeight, modelBonus, parseIssueEvents, sanitizeEvent, globalPreferenceWeights, validStrategyText } from '../src/learning/collective.js';
+import { aggregate, blueprintOf, blueprintText, chooseStrategy, pickExemplar, feedbackIssueUrl, learnedSkillWeight, modelBonus, parseIssueEvents, sanitizeEvent, globalPreferenceWeights, validStrategyText } from '../src/learning/collective.js';
 
 test('feedback events are validated and anonymised', () => {
   assert.equal(sanitizeEvent({ rating: 7 }), null);
@@ -120,4 +120,89 @@ test('people\'s ratings and exports move a model\'s quality, beyond what the aut
   assert.ok(loved.quality! > 85, `loved ${loved.quality}`);
   assert.ok(meh.quality! < 60, `meh ${meh.quality}`);
   assert.ok(modelBonus(m, 'kilo:loved', 'social') > modelBonus(m, 'kilo:meh', 'social'));
+});
+
+// ------------------------------------------------------------------------------------------ the design memory
+
+const did = (n: number) => n.toString(16).padStart(12, '0');
+const exemplar = (n: number, qa: number, extra: Record<string, unknown> = {}) => ({ kind: 'exemplar', source: 'server', did: did(n), job: 'landing', qa, archetype: `arch-${n % 3}`, bp: { s: ['header', 'hero', ['features', 'pricing', 'steps', 'stats', 'faq'][n % 5], 'footer'], f: ['grid', 'motion'] }, ...extra });
+
+test('design memory: only server-made, strong, unflagged designs are remembered, as structure only', () => {
+  assert.equal(sanitizeEvent({ ...exemplar(1, 95), source: 'studio' }), null, 'a browser cannot write a memory');
+  const ev = sanitizeEvent({ ...exemplar(1, 95), bp: { s: ['hero', 'Buy Acme soap now!', 'footer'], f: ['grid', 'evil-feature'] } })!;
+  assert.deepEqual(ev.bp, { s: ['hero', 'footer'], f: ['grid'] }, 'nothing outside the fixed vocabulary survives');
+  const m = aggregate([
+    exemplar(1, 95),
+    exemplar(2, 70), // below the bar
+    exemplar(3, 92),
+    { kind: 'critic', source: 'server', vq: 4, did: did(3) }, // the critic called it weak
+    exemplar(4, 90),
+    { kind: 'export', source: 'studio', did: did(4), format: 'png' },
+    { kind: 'export', source: 'studio', did: did(4), format: 'figma' },
+  ]);
+  const ids = m.exemplars!.landing.map((x) => x.id);
+  assert.deepEqual(ids.sort(), [did(1), did(4)].sort());
+  assert.ok(m.exemplars!.landing.find((x) => x.id === did(4))!.exports === 2, 'exports count toward a memory');
+  for (const x of m.exemplars!.landing) assert.doesNotMatch(JSON.stringify(x), /Acme|soap/i);
+});
+
+test('design memory is elitist: a weaker run can never replace what is remembered', () => {
+  const first = aggregate([exemplar(1, 99), exemplar(3, 97), exemplar(5, 96)]);
+  // Later events hold only weaker designs (say the old files were archived): the strong ones stay.
+  const second = aggregate([exemplar(7, 86), exemplar(9, 87)], new Date(), first);
+  const ids = second.exemplars!.landing.map((x) => x.id);
+  for (const k of [1, 3, 5]) assert.ok(ids.includes(did(k)), `kept ${k}`);
+  assert.equal(second.exemplars!.landing[0].id, did(1), 'best first');
+});
+
+test('a blueprint that makes designs worse is retired for good; one that helps is used more', () => {
+  const base = [exemplar(1, 96), exemplar(2, 94)];
+  const used = (bpid: string, qa: number) => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'landing', qa, bpid, arm: 'baseline' });
+  const hurt = [...base, ...Array.from({ length: 8 }, () => used(did(1), 60)), ...Array.from({ length: 25 }, () => used('off', 88)), ...Array.from({ length: 25 }, () => used(did(2), 91))];
+  const m = aggregate(hurt);
+  const ids = m.exemplars!.landing.map((x) => x.id);
+  assert.ok(!ids.includes(did(1)), 'the harmful blueprint is gone');
+  assert.ok(m.retired!.includes(did(1)));
+  assert.ok(ids.includes(did(2)));
+  // And it never comes back, even if its old exemplar event is seen again.
+  assert.ok(!aggregate(hurt, new Date(), m).exemplars!.landing.some((x) => x.id === did(1)));
+  // Designs with a blueprint scored better than designs without: the memory is used 80% of the time.
+  const helps = aggregate([...base, ...Array.from({ length: 25 }, () => used(did(2), 92)), ...Array.from({ length: 25 }, () => used('off', 72))]);
+  assert.equal(helps.blueprint!.p, 0.8);
+  const hurts = aggregate([...base, ...Array.from({ length: 25 }, () => used(did(2), 65)), ...Array.from({ length: 25 }, () => used('off', 90))]);
+  assert.equal(hurts.blueprint!.p, 0.2, 'never 0: the test keeps running so the memory can earn its place back');
+});
+
+test('every scored design teaches the strategy bandit, without anyone rating anything', () => {
+  const runs = [...Array.from({ length: 10 }, () => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'landing', qa: 93, arm: 'typographic-hero' })), ...Array.from({ length: 10 }, () => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'landing', qa: 50, arm: 'baseline' }))];
+  const m = aggregate(runs);
+  assert.ok(m.arms['*']['typographic-hero'].mean > 0.85);
+  assert.ok(m.arms['*'].baseline.mean < 0.15);
+});
+
+test('when satisfaction drops, DI rolls back to the last good strategy statistics, not to nothing', () => {
+  const now = new Date('2026-12-20T00:00:00Z');
+  const day = (d: number) => new Date(now.getTime() - d * 86_400_000).toISOString();
+  const good = Array.from({ length: 40 }, (_, i) => ({ kind: 'rating', rating: 5, arm: 'a', ts: day(10), sid: `aaaa${String(i).padStart(4, '0')}` }));
+  const worse = Array.from({ length: 40 }, (_, i) => ({ kind: 'rating', rating: 1, arm: 'a', ts: day(2), sid: `bbbb${String(i).padStart(4, '0')}` }));
+  const lastGood = aggregate(good, new Date('2026-12-12T00:00:00Z'));
+  const h = aggregate([...good, ...worse, exemplar(9, 99)], now, lastGood);
+  assert.equal(h.health.status, 'degraded');
+  assert.deepEqual(h.arms, lastGood.arms);
+  assert.ok(!h.exemplars?.landing, 'no new memories while quality is down');
+});
+
+test('blueprints: structure from a page, prompt text, and picking', () => {
+  const html = `<style>.hero{display:grid;grid-template-columns:1fr 1fr;} h1{font-size:clamp(40px,8vw,120px)} @keyframes r{}</style><header><nav>Acme</nav></header><section class="hero"><h1>Soap for Jane Doe</h1></section><section><h2>Pricing</h2></section><section><h2>Questions</h2></section><footer>©</footer>`;
+  const bp = blueprintOf(html);
+  assert.deepEqual(bp.s, ['header', 'hero', 'pricing', 'faq', 'footer']);
+  assert.ok(bp.f.includes('grid') && bp.f.includes('clamp-type') && bp.f.includes('motion') && bp.f.includes('split-hero'));
+  assert.doesNotMatch(JSON.stringify(bp), /Acme|Jane|Soap/);
+  const m = aggregate([sanitizeEvent({ ...exemplar(1, 95), bp })!, exemplar(2, 93)]);
+  const text = blueprintText(m.exemplars!.landing[0]);
+  assert.match(text, /header with nav → hero → pricing → FAQ → footer/);
+  assert.match(text, /write all content fresh/);
+  assert.equal(pickExemplar(m, 'landing', undefined, () => 0.99), null, 'used only as often as earned');
+  assert.ok(pickExemplar(m, 'landing', 'arch-2', () => 0.1));
+  assert.equal(pickExemplar(m, 'poster', undefined, () => 0.1), null);
 });

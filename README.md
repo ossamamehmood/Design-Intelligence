@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-783%20vetted-1F2937?style=flat-square" />
@@ -38,6 +38,12 @@
 </p>
 
 ---
+
+## What's new in 2.3
+
+- **Stays up when free models fail.** Circuit breakers rest a failing provider, models that hit a passing problem get a second round, and the Studio quietly starts again on backup models before it ever shows an error. An hourly check makes a real design and opens an issue if DI can't. See [`/api/health`](https://di-studio.vercel.app/api/health).
+- **Learns from its best work.** Designs that score high on DI's checks and the visual critic become blueprints (structure only, never the words) for new designs. The memory only keeps the best, tests itself against designs made without it, and drops anything that makes designs worse.
+- **Every export tested in a real browser.** All 54 exports pass on a production build, in CI on every change. This also caught and fixed photos not loading in new designs since 2.1. Full notes in the [changelog](CHANGELOG.md).
 
 ## What's new in 2.2
 

@@ -11,7 +11,7 @@ import type { JsonSchema } from '../core/schema.js';
 import { TOOLS, toolsFor, type DITool } from '../core/tools.js';
 import type { Caller } from '../core/runtime.js';
 
-export const DI_VERSION = '2.2.0';
+export const DI_VERSION = '2.3.0';
 
 export function toOpenAITools(tools: DITool[] = TOOLS) {
   return tools.map((t) => ({ type: 'function' as const, function: { name: t.name, description: t.description, parameters: t.inputSchema } }));

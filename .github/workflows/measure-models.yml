@@ -1,13 +1,14 @@
-# DI measure free models: once a day, every keyless free model designs a social post and a landing page through
-# the real Studio route. Each design is rendered, audited, and judged by DI's free visual critic. The results
-# (quality, speed, output size, which models are broken) go to `data/public/free-models.json` on the `di-learning`
+# DI measure free models: twice a day, and whenever the hourly uptime check finds DI can't design, every keyless
+# free model designs a social post and a landing page through the real Studio route. Each design is rendered,
+# audited, and judged by DI's free visual critic. The results (quality, speed, output size, which models are
+# broken) go to `data/public/free-models.json` on the `di-learning`
 # branch. DI Studio reads that file every 10 minutes and ranks the free pool by it, so a model that gets better,
 # worse or disappears is picked up without a deploy. `main` is never touched.
 name: DI measure free models
 
 on:
   schedule:
-    - cron: '41 3 * * *'
+    - cron: '41 3,15 * * *'
   workflow_dispatch: {}
 
 permissions:

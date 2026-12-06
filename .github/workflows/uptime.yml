@@ -1,0 +1,79 @@
+# DI uptime: every hour, check that DI Studio can design. Two probes against production: the health check, which
+# asks a few free models on different providers for a one-word reply, and one real design (a small social post)
+# through the public API. If DI can't design, this opens an issue labelled `uptime` and starts the free-model
+# measurement, so the ranking moves off broken models within the hour. When DI is back, the issue is closed.
+name: DI uptime
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency:
+  group: di-uptime
+  cancel-in-progress: false
+
+env:
+  SITE: https://di-studio.vercel.app
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Health check
+        id: health
+        run: |
+          code=$(curl -s -o health.json -w '%{http_code}' --max-time 60 "$SITE/api/health?deep=1" || echo 000)
+          status=$(jq -r '.status // "unreachable"' health.json 2>/dev/null || echo unreachable)
+          echo "code=$code status=$status"
+          cat health.json || true
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Real design
+        id: design
+        run: |
+          body='{"brief":"Social post for Fernhill Bakery: sourdough baked every morning, open from 7am on Mill Lane.","format":"social"}'
+          code=$(curl -s -o design.json -w '%{http_code}' --max-time 290 -X POST -H 'content-type: application/json' -d "$body" "$SITE/api/v1/design" || echo 000)
+          size=$(jq -r '.html | length' design.json 2>/dev/null || echo 0)
+          model=$(jq -r '.model // .error // "none"' design.json 2>/dev/null || echo none)
+          echo "code=$code size=$size model=$model"
+          ok=false
+          if [ "$code" = "200" ] && [ "${size:-0}" -gt 1000 ]; then ok=true; fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "model=$model" >> "$GITHUB_OUTPUT"
+
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEALTH: ${{ steps.health.outputs.status }}
+          DESIGN_OK: ${{ steps.design.outputs.ok }}
+          MODEL: ${{ steps.design.outputs.model }}
+        run: |
+          repo="${{ github.repository }}"
+          open=$(gh api "repos/$repo/issues?labels=uptime&state=open&per_page=1" -q '.[0].number // empty')
+          if [ "$DESIGN_OK" = "true" ] && [ "$HEALTH" != "down" ] && [ "$HEALTH" != "unreachable" ]; then
+            echo "DI is up (health: $HEALTH, design by: $MODEL)."
+            if [ -n "$open" ]; then
+              gh api -X POST "repos/$repo/issues/$open/comments" -f body="Back up: the hourly check designed a post (health: $HEALTH, model: $MODEL). Closing."
+              gh api -X PATCH "repos/$repo/issues/$open" -f state=closed
+            fi
+            if [ "$HEALTH" = "degraded" ]; then
+              echo "Some providers are resting; the next measurement will re-rank them."
+            fi
+            exit 0
+          fi
+          msg="The hourly check could not get a design from DI (health: $HEALTH, design: ${MODEL:-none}). The free-model measurement has been started so the ranking moves off broken models. Run: ${{ github.server_url }}/$repo/actions/runs/${{ github.run_id }}"
+          if [ -n "$open" ]; then
+            gh api -X POST "repos/$repo/issues/$open/comments" -f body="Still failing. $msg"
+          else
+            gh api -X POST "repos/$repo/labels" -f name=uptime -f color=d73a4a -f description="DI Studio uptime" >/dev/null 2>&1 || true
+            gh api -X POST "repos/$repo/issues" -f title="DI Studio can't design right now" -f body="$msg" -f 'labels[]=uptime'
+          fi
+          gh api -X POST "repos/$repo/actions/workflows/measure-models.yml/dispatches" -f ref=main || true
+          exit 1

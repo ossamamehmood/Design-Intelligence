@@ -176,7 +176,38 @@ export function markUsed(c: Candidate) {
 export function waitFor(c: Candidate, now = Date.now()): number {
   const g = c.provider.gapMs ? (lastUse.get(gapKey(c)) ?? 0) + c.provider.gapMs - now : 0;
   const cool = Math.max(cooldown.get(c.keyId) ?? 0, cooldown.get(`${c.keyId}|${c.model}`) ?? 0) - now;
-  return Math.max(0, g, cool);
+  const open = c.keyId.startsWith('house:') ? (breakers.get(c.provider.id)?.openUntil ?? 0) - now : 0;
+  return Math.max(0, g, cool, open);
+}
+
+// Circuit breakers, one per free provider. A provider that is down fails every model on it, so after a few
+// outage-type failures in a row (server errors, network errors) the whole provider rests and the race moves to the
+// others at once. Each new trip rests it longer (30 s, 1, 2, 4 minutes, up to 10). After a rest the next call is a
+// probe: if it fails the breaker trips again straight away; the first success closes it and forgets the trips.
+type Breaker = { fails: number; trips: number; openUntil: number; at: number };
+const breakers = new Map<string, Breaker>();
+const TRIP_AT = 3;
+const OUTAGE = new Set(['server', 'network']);
+export function reportFail(c: Candidate, kind: string, now = Date.now()) {
+  if (!c.keyId.startsWith('house:') || !OUTAGE.has(kind)) return;
+  const b = breakers.get(c.provider.id) ?? { fails: 0, trips: 0, openUntil: 0, at: 0 };
+  if (now - b.at > 180_000 && !b.trips) b.fails = 0; // old blips are forgotten
+  b.fails++;
+  b.at = now;
+  const probe = b.trips > 0 && now >= b.openUntil;
+  if (b.fails >= TRIP_AT || probe) {
+    b.trips++;
+    b.openUntil = now + Math.min(600_000, 30_000 * 2 ** (b.trips - 1));
+    b.fails = 0;
+  }
+  breakers.set(c.provider.id, b);
+}
+export function reportOk(c: Candidate) {
+  if (c.keyId.startsWith('house:')) breakers.delete(c.provider.id);
+}
+/** Providers resting right now, for the health check. */
+export function breakerStates(now = Date.now()) {
+  return [...breakers.entries()].filter(([, b]) => b.trips > 0).map(([provider, b]) => ({ provider, trips: b.trips, restingFor: Math.max(0, Math.round((b.openUntil - now) / 1000)) }));
 }
 // Calls running right now, per (key, model). When the best model is already busy with several visitors, the next
 // visitor starts on the next best one instead of queueing behind them: the pool spreads load in quality order.
