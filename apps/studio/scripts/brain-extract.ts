@@ -44,7 +44,7 @@ for (const dir of fs.readdirSync(path.join(process.cwd(), 'skills'))) {
 }
 
 const model = loadLearnedModel(path.join(process.cwd(), 'data/public/learned.json'));
-const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'external-skills/catalog.json'), 'utf8')) as unknown[];
+const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'skill-library/catalog.json'), 'utf8')) as unknown[];
 process.stdout.write(
   JSON.stringify({
     version: 1,

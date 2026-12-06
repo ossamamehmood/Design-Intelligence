@@ -1,21 +1,25 @@
 /**
  * The skill lock: a skill is part of DI only once DI's security scan has passed it.
  *
- * `skills.lock.json` (repo root) holds a SHA-256 of every skill folder in `skills/` and `external-skills/`. A folder
+ * `skills.lock.json` (repo root) holds a SHA-256 of every skill folder in `skills/` and `skill-library/`. A folder
  * gets its line only through `lockSkills()`, which scans every text file first and refuses any folder with a high
  * finding. `checkSkillLock()` (run by `npm run audit:skills` in CI) fails on a skill folder that was added by hand,
  * or edited after its scan, until it is scanned again with `npm run skills:lock`.
  *
  *   npx tsx src/security/skill-lock.ts            check (exit 1 on unlocked, changed or missing skills)
  *   npx tsx src/security/skill-lock.ts --update   scan new or changed skills and lock the clean ones
+ *   npx tsx src/security/skill-lock.ts --update --repair
+ *                                                 also repair flagged skills (src/security/skill-repair.ts) and lock
+ *                                                 the ones that come out clean
  */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanText, type Finding } from './skill-scan.js';
+import { repairText, type Repair } from './skill-repair.js';
 
 export const LOCK_FILE = 'skills.lock.json';
-const ROOTS = ['skills', 'external-skills'];
+const ROOTS = ['skills', 'skill-library'];
 const TEXT = /\.(md|mdx|txt|json|ya?ml|csv|toml|html?|css|svg|sha256)$/i;
 /** DI's own skills may carry helper scripts (they run only with the owner's approval); they are scanned as text. */
 const OWN_SCRIPT = /\.(py|sh|js|mjs|ts)$/i;
@@ -117,18 +121,45 @@ export interface LockResult {
   locked: string[];
   refused: Array<{ folder: string; findings: Finding[] }>;
   removed: string[];
+  repaired: Array<{ folder: string; repairs: Repair[] }>;
 }
 
-/** Scans new or changed skills (or just `only`) and locks the ones with no high finding. Never locks a failing one. */
-export function lockSkills(root: string, only?: string[]): LockResult {
+/** Repairs every flagged text file of a skill in place. True when the whole folder then scans clean. */
+function repairSkill(root: string, folder: string, findings: Finding[], all: string[]): Repair[] | null {
+  if (findings.some((f) => f.rule === 'not-text')) return null;
+  const repairs: Repair[] = [];
+  const updates = new Map<string, string>();
+  for (const file of new Set(findings.map((f) => f.file))) {
+    const fix = repairText(file, fs.readFileSync(path.join(root, file), 'utf8'));
+    if (!fix.clean) return null;
+    updates.set(file, fix.text);
+    repairs.push(...fix.repairs);
+  }
+  for (const [file, text] of updates) fs.writeFileSync(path.join(root, file), text);
+  if (scanSkill(root, folder, all).some((x) => x.level === 'high')) return null;
+  return repairs;
+}
+
+/**
+ * Scans new or changed skills (or just `only`) and locks the ones with no high finding. Never locks a failing one.
+ * With `repair`, a flagged skill is repaired first and locked only if it then scans clean.
+ */
+export function lockSkills(root: string, only?: string[], opts: { repair?: boolean } = {}): LockResult {
   const lock = readLock(root);
   const all = skillFolders(root);
-  const res: LockResult = { locked: [], refused: [], removed: [] };
+  const res: LockResult = { locked: [], refused: [], removed: [], repaired: [] };
   const todo = (only ?? all).filter((f) => all.includes(f));
   for (const f of todo) {
     const hash = hashSkill(root, f, all);
     if (lock.skills[f] === hash) continue;
     const high = scanSkill(root, f, all).filter((x) => x.level === 'high');
+    const repairs = high.length && opts.repair ? repairSkill(root, f, high, all) : null;
+    if (repairs) {
+      res.repaired.push({ folder: f, repairs });
+      lock.skills[f] = hashSkill(root, f, all);
+      res.locked.push(f);
+      continue;
+    }
     if (high.length) {
       res.refused.push({ folder: f, findings: high });
       delete lock.skills[f];
@@ -145,9 +176,10 @@ export function lockSkills(root: string, only?: string[]): LockResult {
 if (process.argv[1] && /skill-lock\.(ts|js)$/.test(process.argv[1])) {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
   if (process.argv.includes('--update')) {
-    const r = lockSkills(root);
+    const r = lockSkills(root, undefined, { repair: process.argv.includes('--repair') });
+    for (const x of r.repaired) for (const f of x.repairs) console.log(`REPAIRED ${x.folder}  ${f.rule}  ${f.file}:${f.line}  ${f.action}`);
     for (const x of r.refused) for (const f of x.findings) console.log(`REFUSED ${x.folder}  ${f.rule}  ${f.file}:${f.line}  ${f.text}`);
-    console.log(`Locked ${r.locked.length} skill(s), refused ${r.refused.length}, dropped ${r.removed.length} that no longer exist.`);
+    console.log(`Locked ${r.locked.length} skill(s) (${r.repaired.length} repaired), refused ${r.refused.length}, dropped ${r.removed.length} that no longer exist.`);
     process.exit(r.refused.length ? 1 : 0);
   }
   const c = checkSkillLock(root);

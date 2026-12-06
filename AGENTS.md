@@ -69,12 +69,12 @@ DI is an autonomous design studio exposed as 29 tools. Connect it one of three w
 - Rules:
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
   - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
-  - Third-party skills go in `external-skills/<owner>-<repo>/<id>/` (use `scripts/vendor-skills.ts` with a plan file; it scans, copies text only and writes SOURCE.json + catalog entries):
-    - Only MIT or Apache content, reviewed first.
+  - Library skills go in `skill-library/<collection>/<name>/`, where the collection is `interface`, `motion`, `brand`, `quality` or `engineering` and the name is DI's own (`src/ingestion/library-names.ts`). Use `scripts/vendor-skills.ts` with a plan file; it scans every file, repairs unsafe lines (`src/security/skill-repair.ts`), rescans, copies text only and writes SOURCE.json + catalog entries:
+    - Only MIT or Apache content, reviewed first. Keep each skill's licence file and `SOURCE.json`; the licences require them. User-facing text uses DI names only.
     - Text only: instructions, references, data and licences. Never executables or large assets.
-    - Each skill needs a `SOURCE.json` (repo, commit, licence, `excluded` with reasons, `diEquivalents`).
-    - Add one entry to `external-skills/catalog.json` (the vetted list). `tests/skills.test.ts` checks that the catalog and folders match, plus licences, size and the no-executables rule.
-    - Every skill folder (`skills/` and `external-skills/`) must be in `skills.lock.json`, which only `npm run skills:lock` writes, and only after DI's security scan finds nothing high. Adding or editing a skill by hand fails `npm run audit:skills` and CI until it is scanned again. Never edit the lock by hand.
+    - Each skill needs a `SOURCE.json` (provenance, commit, licence, `excluded` with reasons, `repaired`, `diEquivalents`).
+    - Add one entry to `skill-library/catalog.json` (the vetted list). `tests/skills.test.ts` checks that the catalog and folders match, plus licences, size and the no-executables rule.
+    - Every skill folder (`skills/` and `skill-library/`) must be in `skills.lock.json`, which only `npm run skills:lock` writes, and only after DI's security scan finds nothing high (`npm run skills:lock -- --repair` repairs flagged lines first). Adding or editing a skill by hand fails `npm run audit:skills` and CI until it is scanned again. Never edit the lock by hand.
   - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
   - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
   - Motion rules:

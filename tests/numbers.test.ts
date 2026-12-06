@@ -24,14 +24,20 @@ test('tool counts in the docs and on the website match the registry', () => {
 });
 
 test('skill counts in the README and plugin files match the vetted catalog', () => {
-  const vetted = JSON.parse(read('external-skills/catalog.json')).length;
+  const vetted = JSON.parse(read('skill-library/catalog.json')).length;
   const readme = read('README.md');
   assert.match(readme, new RegExp(`skills-${vetted}%20vetted`), 'README badge');
   assert.match(readme, new RegExp(`25 packs and ${vetted} vetted skills`));
-  assert.match(readme, new RegExp(`Bundled third-party skills:\\*\\* ${vetted} vetted`));
+  assert.match(readme, new RegExp(`DI skill library:\\*\\* ${vetted} vetted`));
   assert.match(read('.claude-plugin/plugin.json'), new RegExp(`plus ${vetted} vetted`));
   assert.match(read('.claude-plugin/marketplace.json'), new RegExp(`plus ${vetted} vetted`));
   const lock = JSON.parse(read('skills.lock.json'));
   const brain = JSON.parse(read('apps/studio/lib/brain.json'));
   assert.equal(brain.skillCount, Object.keys(lock.skills).length, 'run npm run brain in apps/studio');
+});
+
+test('THIRD-PARTY-NOTICES.md lists every library skill (run npm run notices)', async () => {
+  const { buildNotices } = await import('../scripts/third-party-notices.js');
+  const catalog = JSON.parse(read('skill-library/catalog.json'));
+  assert.equal(read('THIRD-PARTY-NOTICES.md'), buildNotices(catalog));
 });

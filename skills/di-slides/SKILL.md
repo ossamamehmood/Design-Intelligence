@@ -44,4 +44,4 @@ A slide is read in three seconds while someone talks over it. Design for that.
 4. Count the colours on each slide: neutrals plus one signal.
 5. Every number has a source or a "sample" label.
 
-Sources: distilled from SlideSpeak/slide-design-skill and Gabberflast/academic-pptx-skill (MIT), vendored in `external-skills/`, plus DI's own deck format.
+Pairs with the deck styles in the DI library (`pitch`, `consulting`, `academic-pptx` and more) and DI's own deck format.

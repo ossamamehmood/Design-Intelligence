@@ -6,7 +6,11 @@ import { PROVIDERS } from '@/lib/providers';
 import { FONT_CHOICES } from '@/lib/engine/engine.mjs';
 import '../studio.css';
 
-export const metadata: Metadata = { title: 'Studio | DI Studio' };
+export const metadata: Metadata = {
+  title: 'Studio',
+  description: 'Describe what you need and DI designs it: landing pages, app screens, dashboards, brands, logos, decks, posts, posters, email and motion. Free, no sign-up.',
+  alternates: { canonical: '/studio' },
+};
 
 export default function StudioPage() {
   const kinds = KINDS.map((k) => ({ id: k.id, label: k.label, width: k.width, height: k.height ?? null, responsive: k.responsive }));

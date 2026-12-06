@@ -2,9 +2,12 @@
  * DI's skill builder: check a SKILL.md against the skill-authoring rules and DI's security scan, find reference skills
  * (DI's own scanned library first, then MIT or Apache-2.0 skills on GitHub), and draft or improve a skill with free
  * models. Every piece of outside text is scanned before any model reads it, and every draft is scanned before it is
- * shown. A reference with a high finding is never passed on; a draft with one is dropped.
+ * shown. Text with a high finding is repaired (lib/engine/skillRepair.ts): the unsafe line is rewritten into a safe
+ * instruction or taken out, and the text is scanned again. Only clean text is used; anything that can't be made
+ * clean is left out.
  */
 import { scanText } from './engine/scanRules';
+import { repairText } from './engine/skillRepair';
 import { lintSkill } from './skillLint';
 import type { SkillReport } from './skillLint';
 
@@ -16,8 +19,21 @@ export interface IndexedSkill {
   d: string; // description, trimmed
   p: string; // folder in the DI repo
   lic: string;
-  src: string; // where it came from (upstream repo, or DI's own)
+  h?: string; // short hash of the repository a library skill first came from (see scripts/build-brain.mjs)
   lines: number;
+}
+
+/** Same hash as scripts/build-brain.mjs, so a repository can be matched without its name being in the index. */
+export function repoHash(url: string): string {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (const ch of url.toLowerCase().replace(/\/$/, '')) {
+    const c = ch.codePointAt(0)!;
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
 }
 const INDEX = (indexJson as { skills: IndexedSkill[] }).skills;
 export const LIBRARY_SIZE = INDEX.length;
@@ -36,6 +52,7 @@ export interface SkillRef {
   stars?: number;
   text?: string; // fetched, scanned, trimmed
   blocked?: string; // why it was not used
+  repaired?: number; // unsafe lines DI fixed before using it
 }
 
 const STOP = new Set('a an and the for with that this from into your you our are was were will can how what when who why use using make build create skill skills agent design designs designer about like want need help good best great more some any all each per of to in on at by or as is it be do lay out one two three get set put way thing things own new very also just than then them they its has have should would could every'.split(' '));
@@ -144,9 +161,17 @@ export function rawSkillUrl(link: string): string | null {
 export async function loadRef(ref: SkillRef, f: Fetch = fetch, maxChars = 5000): Promise<SkillRef> {
   const t = await getText(ref.raw, f);
   if (!t) return { ...ref, blocked: 'Could not be fetched.' };
+  let text = t;
+  let repaired = 0;
   const high = scanText(ref.raw, t).filter((x) => x.level === 'high');
-  if (high.length) return { ...ref, blocked: `DI's security scan flagged it (${[...new Set(high.map((x) => x.rule))].join(', ')}), so no model reads it.` };
-  return { ...ref, text: t.length > maxChars ? t.slice(0, maxChars).replace(/\n[^\n]*$/, '') + '\n[... trimmed]' : t };
+  if (high.length) {
+    // A good skill with a bad line: fix the line, scan again, and use it only if it comes out clean.
+    const fix = repairText(ref.raw, t);
+    if (!fix.clean) return { ...ref, blocked: `DI's security scan flagged it (${[...new Set(high.map((x) => x.rule))].join(', ')}) and it couldn't be repaired, so no model reads it.` };
+    text = fix.text;
+    repaired = fix.repairs.length;
+  }
+  return { ...ref, ...(repaired ? { repaired } : {}), text: text.length > maxChars ? text.slice(0, maxChars).replace(/\n[^\n]*$/, '') + '\n[... trimmed]' : text };
 }
 
 interface GhRepo { full_name: string; html_url: string; default_branch: string; stargazers_count: number; archived?: boolean; license?: { spdx_id?: string } | null; description?: string | null }
@@ -160,7 +185,7 @@ export async function searchGitHub(goal: string, n = 3, f: Fetch = fetch, token 
   const kw = topicWords(goal).slice(0, 3);
   if (!kw.length) return [];
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
-  const known = new Set(INDEX.map((s) => s.src.toLowerCase().replace(/\/$/, '')));
+  const known = new Set(INDEX.map((s) => s.h).filter(Boolean));
   const out: SkillRef[] = [];
   const repoCache = new Map<string, GhRepo | null>();
   const repoInfo = async (full: string) => {
@@ -170,7 +195,7 @@ export async function searchGitHub(goal: string, n = 3, f: Fetch = fetch, token 
     }
     return repoCache.get(full) ?? null;
   };
-  const keep = (r: GhRepo | null) => !!r && !r.archived && OPEN_LICENCES.has(r.license?.spdx_id ?? '') && !known.has(r.html_url.toLowerCase());
+  const keep = (r: GhRepo | null) => !!r && !r.archived && OPEN_LICENCES.has(r.license?.spdx_id ?? '') && !known.has(repoHash(r.html_url));
 
   if (token) {
     const t = await getText(`https://api.github.com/search/code?q=${encodeURIComponent(`${kw.join(' ')} filename:SKILL.md`)}&per_page=20`, f, 8000, headers);

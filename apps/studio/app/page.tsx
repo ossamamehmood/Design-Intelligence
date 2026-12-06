@@ -10,6 +10,7 @@ import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
+import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import './landing.css';
 
@@ -18,13 +19,35 @@ const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
 // The numbers on the strip come from the data the Studio runs on, so they stay true after every update.
 const liveModels = Object.values(freeModels.models as Record<string, { ok?: boolean }>).filter((m) => m.ok).length;
 const SPEC: Array<[string, number, string]> = [
-  ['Skills', brain.skillCount, 'design playbooks, each one security-scanned'],
+  ['Skills', brain.skillCount, 'design playbooks, scanned and made safe before use'],
   ['Design references', refs.cards.length, 'real design systems to learn from'],
   ['Free models', liveModels, 'tested daily, raced on every design'],
   ['Formats', KINDS.length, 'from landing pages to decks and posters'],
   ['Directions', Object.keys(refs.directions).length, 'scored against every brief'],
   ['Keys needed', 0, 'free by default, or bring your own'],
 ];
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://di-studio.vercel.app';
+
+// Structured data for search engines: who makes DI, the site, and the app itself (free).
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Design Intelligence', alternateName: 'DI', url: SITE, logo: `${SITE}/icon-512.png`, sameAs: [REPO] },
+    { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Design Intelligence', url: SITE, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en' },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'DI Studio',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Web',
+      url: `${SITE}/studio`,
+      description: 'An AI design studio: write a brief and get a finished website, app screen, brand identity, deck, social post or motion piece, checked in a real browser. Free models, no sign-up.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${SITE}/#org` },
+      featureList: [`${brain.skillCount} security-scanned design skills`, `${KINDS.length} formats`, 'Export to Figma, React, HTML, PNG, PDF, SVG and PowerPoint', 'Remote MCP server and HTTP API'],
+    },
+  ],
+};
 
 const CLIENTS = ['Claude Code', 'Claude Desktop', 'ChatGPT', 'Cursor', 'Codex', 'Gemini CLI', 'VS Code', 'GitHub Copilot', 'Windsurf', 'Zed', 'Cline', 'Ollama', 'LM Studio'].map((name) => ({ name }));
 const FREE = ['DeepSeek', 'Qwen', 'Kimi', 'GLM', 'Llama', 'Mistral', 'Nemotron', 'MiniMax', 'ERNIE', 'Gemma'].map((name) => ({ name, free: true }));
@@ -45,7 +68,7 @@ const SKILLS = [
   { n: 'di-landing-pages', d: 'One promise per page, hero patterns, a section library, conversion and launch checklists.', fresh: true },
   { n: 'di-react-motion-kit', d: 'Split-text reveals, spotlight cards, magnetic buttons, aurora and grid backgrounds, in React and CSS.', fresh: true },
   { n: 'di-react-animation', d: 'Motion, GSAP and View Transitions in React: timing tokens, exits, layout, hydration-safe.', fresh: true },
-  { n: 'di-vercel-grade-ui', d: 'The quiet precision of developer tools: hairlines, states, keyboard paths, honest loading.', fresh: true },
+  { n: 'di-precision-ui', d: 'The quiet precision of developer tools: hairlines, states, keyboard paths, honest loading.', fresh: true },
   { n: 'di-launch-film', d: 'Five-act launch films: voiceover timing, shot lists, sound, captions and deliverables.', fresh: true },
   { n: 'di-remotion-video', d: 'Films in code with Remotion, free Kokoro voiceover and a synthesised score. Ships our own film.', fresh: true },
   { n: 'di-web-design', d: 'Layout, rhythm and hierarchy for sites that feel designed, not assembled.' },
@@ -81,6 +104,7 @@ function Frame({ n, children }: { n: string; children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
       <RevealInit />
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
@@ -304,7 +328,7 @@ export default function Home() {
                 <span className="c">{'→ 92/100, passes the security scan'}</span>
               </code></pre>
             </div>
-            <p className="build-note" data-reveal>Want a skill of your own? The <Link href="/skills">skill builder</Link> writes or improves one on free models, learning from scanned open-source skills, and checks it before you get it.</p>
+            <p className="build-note" data-reveal>Want a skill of your own? The <Link href="/skills">skill builder</Link> writes or improves one on free models, learns from references it scans first, and checks the result before you get it.</p>
             <ul className="skill-grid">
               {SKILLS.map((s, i) => (
                 <li key={s.n} className="sel-hover" data-reveal style={{ ['--i' as string]: i % 4 }}>
@@ -322,7 +346,7 @@ export default function Home() {
             <header data-reveal>
               <Frame n="09">Learning</Frame>
               <h2>Every rating makes the next design better.</h2>
-              <p className="sub">DI notices what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains and puts the winners live. No briefs, names or keys are stored.</p>
+              <p className="sub">DI notices what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains and puts the winners live. No briefs, names or keys are stored. <Link href="/privacy#improve">How DI uses data</Link>.</p>
             </header>
             <ol className="loop" data-reveal style={{ ['--i' as string]: 1 }}>
               {[['Observe', 'Picks, exports, ratings, model results'], ['Retrain', 'Every 2 hours, bounded and spam-resistant'], ['Evolve', 'New strategies compete; winners get traffic'], ['Improve', 'Live for everyone, no deploy needed']].map(([t, d], i) => (
@@ -346,20 +370,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <Lockup size={22} />
-          <p className="mono">Design Intelligence by Ossama Mehmood. Showcase pages are unedited DI output; their copy and numbers are samples.</p>
-          <ul>
-            <li><Link href="/studio">Studio</Link></li>
-            <li><Link href="/connect">Use DI anywhere</Link></li>
-            <li><Link href="/skills">Skill builder</Link></li>
-            <li><Link href="/brand">Brand</Link></li>
-            <li><a href="#film">Film</a></li>
-            <li><a href={REPO}>GitHub</a></li>
-          </ul>
-        </div>
-      </footer>
+      <SiteFooter note="Showcase pages are unedited DI output; their copy and numbers are samples." />
     </>
   );
 }

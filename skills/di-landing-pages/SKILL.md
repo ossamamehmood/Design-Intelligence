@@ -97,4 +97,4 @@ Order below is a good default; reorder by what the reader doubts most.
 
 Score your own page the way an awards jury would: design, usability, creativity and content, each starting at 6 out of 10. Every point above 6 has to be earned by something you can point at in a screenshot. Feedback is specific ("at 390 px the headline wraps to five lines; drop it to 14vw"), never vague ("the type needs work"). If you made the page in this conversation, say the score isn't independent.
 
-Sources: sections 5 and 9 draw on juliobsz/skills (`awwwards`, `jury`) and Nyx-abu/awwwards-ui-skill (MIT), vendored in `external-skills/`.
+Sections 5 and 9 build on the `award-caliber-sites`, `site-jury-score` and `premium-web-effects` skills in the DI library.

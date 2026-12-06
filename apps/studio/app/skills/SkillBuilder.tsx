@@ -4,7 +4,7 @@ import { lintSkill, type SkillReport } from '@/lib/skillLint';
 import { playFail, playReady, playStep, unlockSound } from '@/lib/client/sound';
 
 type Mode = 'new' | 'improve' | 'check';
-interface Ref { name: string; description: string; source: 'di' | 'github'; url: string; license: string; stars?: number; blocked?: string; used: boolean }
+interface Ref { name: string; description: string; source: 'di' | 'github'; url: string; license: string; stars?: number; blocked?: string; repaired?: number; used: boolean }
 interface Done { skill: string; report: SkillReport; before?: SkillReport; refs: Ref[]; model: string; seconds: number }
 
 const EXAMPLES = [
@@ -330,6 +330,7 @@ function Refs({ refs }: { refs: Ref[] }) {
             <a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>
             <span className="mono">{x.source === 'di' ? 'DI library' : 'GitHub'} · {x.license}{x.stars ? ` · ★ ${x.stars}` : ''}</span>
             {x.blocked && <p>{x.blocked}</p>}
+            {!!x.repaired && <p>DI repaired {x.repaired} unsafe line{x.repaired === 1 ? '' : 's'} before using it.</p>}
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Lockup } from '@/components/Logo';
+import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import { SITE } from '@/lib/remote';
 import { LIBRARY_SIZE } from '@/lib/skillBuilder';
@@ -9,8 +10,9 @@ import '../landing.css';
 import './connect.css';
 
 export const metadata: Metadata = {
-  title: 'Use DI anywhere | Design Intelligence',
+  title: 'Use DI in any AI app',
   description: 'Add Design Intelligence to Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf or any MCP app by URL. No key needed.',
+  alternates: { canonical: '/connect' },
 };
 
 const MCP = `${SITE}/api/mcp`;
@@ -118,17 +120,7 @@ export default function Connect() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <Lockup size={22} />
-          <p className="mono">Design Intelligence. Free designs run on shared free models with a daily limit.</p>
-          <ul>
-            <li><Link href="/studio">Studio</Link></li>
-            <li><Link href="/brand">Brand</Link></li>
-            <li><a href="https://github.com/ossamamehmood/Design-Intelligence">GitHub</a></li>
-          </ul>
-        </div>
-      </footer>
+      <SiteFooter note="Free designs run on shared free models with a daily limit." />
     </>
   );
 }

@@ -63,4 +63,4 @@ Squint: three clear levels only. Read the page in 5 seconds: does the order of r
 
 ## Sources
 
-The body text, paragraph, heading and emphasis rules follow danium/practicaltypography (MIT), a working summary of Butterick's Practical Typography. Type in motion draws on iart-ai/kinetic-typography-skills (MIT). Both are vendored in `external-skills/`.
+The body text, paragraph, heading and emphasis rules pair with the `typography` and `kinetic-typography` skills in the DI library.

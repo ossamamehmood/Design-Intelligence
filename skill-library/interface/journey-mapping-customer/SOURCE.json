@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/journey-mapping",
+  "repo": "https://github.com/rampstackco/claude-skills",
+  "branch": "main",
+  "commit": "9d281db6e7a5c4a0084ba89c91633a07f5f7e42b",
+  "path": "skills/journey-mapping",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.664Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/journey-map-template.md"
+  ],
+  "excluded": [
+    {
+      "path": "README*.md",
+      "files": 1,
+      "reason": "Project READMEs written for people, not instructions for the agent."
+    }
+  ],
+  "diEquivalents": []
+}

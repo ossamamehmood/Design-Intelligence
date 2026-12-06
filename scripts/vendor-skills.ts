@@ -1,14 +1,19 @@
 /**
- * Vendor vetted third-party skills from local shallow clones into external-skills/.
+ * Bring skills into DI's library (skill-library/<collection>/<DI name>/) from local shallow clones.
  *
  *   npx tsx scripts/vendor-skills.ts <clonesDir> scripts/vendor-plan.json [--dry-run]
  *
  * For each repo in the plan it reads the commit and licence from the clone, copies only text
  * (instructions, references, data, licences), records everything it left out with a reason, runs
- * DI's security scan plus extra prompt-injection checks, and appends a catalog entry. A skill with
- * any finding is skipped and reported, never vendored. Re-running is idempotent.
+ * DI's security scan plus extra prompt-injection checks, and appends a catalog entry. Each skill
+ * gets a DI name (src/ingestion/library-names.ts). A file the scan flags is repaired
+ * (src/security/skill-repair.ts): the unsafe line is rewritten into a safe instruction or taken
+ * out, and the file is scanned again. A skill only comes in when every file is clean; the repairs
+ * are listed in its SOURCE.json. Re-running is idempotent.
  */
 import { scanText } from '../src/security/skill-scan.js';
+import { repairText, type Repair } from '../src/security/skill-repair.js';
+import { COLLECTIONS, libraryName } from '../src/ingestion/library-names.js';
 import { lockSkills } from '../src/security/skill-lock.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +35,7 @@ interface PlanRepo {
 }
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const EXT = path.join(ROOT, 'external-skills');
+const EXT = path.join(ROOT, 'skill-library');
 const CATALOG = path.join(EXT, 'catalog.json');
 /** Skills removed after review; never import them again. */
 const BLOCKED: Record<string, string> = {
@@ -93,7 +98,7 @@ function main() {
   const plan = JSON.parse(fs.readFileSync(planFile, 'utf8')) as PlanRepo[];
   const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8')) as Array<Record<string, string>>;
   const usedIds = new Set(catalog.map((c) => c.id));
-  const report = { added: [] as string[], skipped: [] as string[], unchanged: 0 };
+  const report = { added: [] as string[], repaired: [] as string[], skipped: [] as string[], unchanged: 0 };
 
   for (const spec of plan) {
     const blocked = BLOCKED[`${spec.owner}/${spec.repo}`];
@@ -107,11 +112,11 @@ function main() {
       const folderName = rel === '.' ? spec.repo : path.basename(rel);
       const existing = catalog.find((c) => c.owner === spec.owner && c.repo === spec.repo && c.skillPath === path.posix.join(rel, 'SKILL.md').replace(/^\.\//, ''));
       if (existing) { report.unchanged++; continue; }
-      let id = (spec.idPrefix ? `${spec.idPrefix}-` : '') + folderName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-      if (usedIds.has(id)) id = `${spec.owner.toLowerCase().replace(/[^a-z0-9]+/g, '')}-${id}`;
-      if (usedIds.has(id)) { report.skipped.push(`${spec.owner}/${spec.repo}/${rel}: id collision`); continue; }
-
       const skillMd = fs.readFileSync(path.join(srcDir, 'SKILL.md'), 'utf8');
+      const rawId = (spec.idPrefix ? `${spec.idPrefix}-` : '') + folderName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+      const id = libraryName({ id: rawId, owner: spec.owner, description: skillMd.match(/^description:\s*(.*)$/m)?.[1] }, usedIds);
+      const repaired = new Map<string, string>();
+      const repairs: Repair[] = [];
       const files: string[] = [];
       const excluded = new Map<string, { files: number; kb: number; reason: string }>();
       const skip = (key: string, size: number, reason: string) => {
@@ -133,22 +138,38 @@ function main() {
           continue;
         }
         if (size > MAX_FILE || total + size > MAX_SKILL) { skip(top, size, 'Over the size budget for vendored text; see upstream.'); continue; }
-        const text = fs.readFileSync(f, 'utf8');
-        for (const p of INJECTION) if (p.re.test(text)) findings.push(`${r}: ${p.label}`);
-        for (const f of scanText(r, text)) if (f.level === 'high') findings.push(`${r}:${f.line}: ${f.rule}`);
+        let text = fs.readFileSync(f, 'utf8');
+        const flagged = (t: string) => [...INJECTION.filter((p) => p.re.test(t)).map((p) => `${r}: ${p.label}`), ...scanText(r, t).filter((x) => x.level === 'high').map((x) => `${r}:${x.line}: ${x.rule}`)];
+        if (flagged(text).length) {
+          // Good skill, bad line: fix the line and scan again. Only a clean result comes in.
+          const fix = repairText(r, text);
+          if (fix.clean && !flagged(fix.text).length) {
+            text = fix.text;
+            repaired.set(r, text);
+            repairs.push(...fix.repairs);
+          } else findings.push(...flagged(fix.text));
+        }
         files.push(r); total += size;
       }
-      const audit = auditSkillSecurity(srcDir, skillMd);
+      const audit = auditSkillSecurity(srcDir, repaired.get('SKILL.md') ?? skillMd);
       findings.push(...audit.findings.filter((x) => !x.startsWith('scripts/')));
       if (findings.length) { report.skipped.push(`${spec.owner}/${spec.repo}/${rel}: ${findings.join('; ')}`); continue; }
 
       usedIds.add(id);
-      const dest = path.join(EXT, `${spec.owner}-${spec.repo}`, id);
+      const category = categorize(skillMd);
+      const dir = `${COLLECTIONS[category]}/${id}`;
+      const dest = path.join(EXT, dir);
       if (!dry) {
         for (const r of files) {
           fs.mkdirSync(path.dirname(path.join(dest, r)), { recursive: true });
-          fs.copyFileSync(path.join(srcDir, r), path.join(dest, r));
+          const fixed = repaired.get(r);
+          if (fixed !== undefined) fs.writeFileSync(path.join(dest, r), fixed);
+          else fs.copyFileSync(path.join(srcDir, r), path.join(dest, r));
         }
+        // The skill goes by its DI name.
+        const md = path.join(dest, 'SKILL.md');
+        const text = fs.readFileSync(md, 'utf8');
+        fs.writeFileSync(md, text.startsWith('---') ? text.replace(/^name:.*$/m, `name: ${id}`) : `---\nname: ${id}\n---\n\n${text}`);
         if (!files.some((r) => LICENCE.test(path.basename(r))) && rootLicence) {
           fs.copyFileSync(path.join(repoDir, rootLicence), path.join(dest, 'LICENSE'));
           files.push('LICENSE');
@@ -158,23 +179,27 @@ function main() {
           repo: `https://github.com/${spec.owner}/${spec.repo}`,
           branch, commit, path: rel, license: spec.license,
           importedAt: new Date().toISOString(),
-          reviewed: 'Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.',
+          reviewed: repairs.length
+            ? `Scanned by scripts/vendor-skills.ts. ${repairs.length} unsafe line(s) repaired (see repaired), then scanned again with zero findings; text only.`
+            : 'Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.',
+          ...(repairs.length ? { repaired: repairs.map(({ file, line, rule, action }) => ({ file, line, rule, action })) } : {}),
           files: files.sort(),
           excluded: [...excluded.entries()].map(([p, e]) => ({ path: p, ...e })),
           diEquivalents: spec.diEquivalents ?? [],
         }, null, 2) + '\n');
       }
-      catalog.push({ id, owner: spec.owner, repo: spec.repo, branch, skillPath: path.posix.join(rel === '.' ? '' : rel, 'SKILL.md'), license: spec.license, category: categorize(skillMd) });
-      report.added.push(`${spec.owner}-${spec.repo}/${id}`);
+      catalog.push({ id, owner: spec.owner, repo: spec.repo, branch, skillPath: path.posix.join(rel === '.' ? '' : rel, 'SKILL.md'), license: spec.license, category, dir });
+      report.added.push(dir);
+      if (repairs.length) report.repaired.push(`${dir}: ${repairs.map((x) => `${x.file}:${x.line} ${x.rule} (${x.action})`).join('; ')}`);
     }
   }
   if (!dry) fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n');
   // Lock what was added: the lock scans every file again and refuses (and leaves unlocked) anything with a high finding.
   if (!dry && report.added.length) {
-    const lock = lockSkills(ROOT, report.added.map((a) => `external-skills/${a}`));
+    const lock = lockSkills(ROOT, report.added.map((a) => `skill-library/${a}`));
     for (const r of lock.refused) report.skipped.push(`${r.folder}: lock refused (${r.findings.map((f) => f.rule).join(', ')})`);
   }
-  console.log(JSON.stringify({ added: report.added.length, unchanged: report.unchanged, skipped: report.skipped }, null, 2));
+  console.log(JSON.stringify({ added: report.added.length, repaired: report.repaired, unchanged: report.unchanged, skipped: report.skipped }, null, 2));
 }
 
 main();

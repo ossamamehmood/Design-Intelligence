@@ -58,7 +58,7 @@ One metaphor per concept across the whole set, front-facing, with the same amoun
 
 ## Illustration systems
 
-Pick one style and document it: line weight, palette, perspective, level of detail, character proportions. Vetted references: MengTo `illustration-*` styles. Never mix 3D clay, flat and line art in one brand.
+Pick one style and document it: line weight, palette, perspective, level of detail, character proportions. Library references: the `illustration-*` style skills. Never mix 3D clay, flat and line art in one brand.
 
 ## Print
 

@@ -1,15 +1,40 @@
 {
   "name": "Design Intelligence",
   "short_name": "DI Studio",
-  "description": "Brief in. Finished design out. An AI creative director that works on free models.",
+  "description": "Brief in. Finished design out. An AI design studio for websites, apps, brands, decks, posts and motion, on free models.",
+  "id": "/studio",
   "start_url": "/studio",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#07080F",
   "theme_color": "#07080F",
+  "lang": "en",
+  "categories": [
+    "design",
+    "productivity",
+    "graphics"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

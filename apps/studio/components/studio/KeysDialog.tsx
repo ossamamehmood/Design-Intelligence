@@ -97,7 +97,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
         />
         <span>
           <b>Use DI free models</b>
-          <small>Built in, no key and no sign-up. DI picks the best free model for each job (Kilo Gateway, OVHcloud, Pollinations, LLM7 and more), switches when one is busy or slow, and a model that stops mid-design hands its work to the next. Your own keys, if you add any, go first and the free pool backs them up.</small>
+          <small>Built in, no key and no sign-up. DI picks the best free model for each job (Kilo Gateway, OVHcloud, Pollinations, Hugging Face and more), switches when one is busy or slow, and a model that stops mid-design hands its work to the next. Your own keys, if you add any, go first and the free pool backs them up.</small>
         </span>
       </label>
 
@@ -177,7 +177,8 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
         </div>
       )}
       <p className="key-privacy mono">
-        Keys are saved only in this browser. They travel with each design request to DI&apos;s stateless API, which forwards them to the provider and never stores or logs them.
+        Keys are saved only in this browser. They travel with each design request to DI&apos;s stateless API, which forwards them to the provider and never stores or logs them.{' '}
+        <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a>
       </p>
     </dialog>
   );

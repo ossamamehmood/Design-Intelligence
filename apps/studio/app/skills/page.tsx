@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Lockup } from '@/components/Logo';
+import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import { LIBRARY_SIZE } from '@/lib/skillBuilder';
 import SkillBuilder from './SkillBuilder';
@@ -9,8 +10,9 @@ import '../connect/connect.css';
 import './skills.css';
 
 export const metadata: Metadata = {
-  title: 'Skill builder | Design Intelligence',
+  title: 'Skill builder',
   description: 'Write, improve and check Agent Skills (SKILL.md) on free models. DI learns from security-scanned open-source skills and checks every draft before you get it.',
+  alternates: { canonical: '/skills' },
 };
 
 const STEPS: Array<[string, string]> = [
@@ -76,17 +78,7 @@ export default function Skills() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <Lockup size={22} />
-          <p className="mono">Design Intelligence. Skills are built on shared free models with a daily limit.</p>
-          <ul>
-            <li><Link href="/studio">Studio</Link></li>
-            <li><Link href="/connect">Connect</Link></li>
-            <li><a href="https://github.com/ossamamehmood/Design-Intelligence">GitHub</a></li>
-          </ul>
-        </div>
-      </footer>
+      <SiteFooter note="Skills are built on shared free models with a daily limit." />
     </>
   );
 }

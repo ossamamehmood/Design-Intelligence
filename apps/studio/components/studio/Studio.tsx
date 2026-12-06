@@ -994,6 +994,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
             )}
           </div>
         )}
+        <p className="st-legal">
+          By using DI you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+        </p>
       </aside>
 
       <main className="st-canvas" aria-label="Canvas">

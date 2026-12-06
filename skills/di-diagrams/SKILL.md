@@ -40,4 +40,4 @@ A diagram earns its place when it shows a relationship faster than a sentence co
 
 Keep the content (nodes, relationships, groups, direction) and redraw it in the design system. Don't copy the source's coordinates, colours or fonts.
 
-Sources: distilled from cathrynlavery/diagram-design (MIT), vendored in `external-skills/`.
+Pairs with the `diagram-design` skill in the DI library.

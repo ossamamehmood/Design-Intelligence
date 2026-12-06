@@ -1,7 +1,7 @@
 /**
  * Skill Router — picks the right skills for a design task and turns them into usable guidance.
  *
- * Every indexed skill (DI's own packs, the vetted third-party packs in external-skills/, and the skills on this
+ * Every indexed skill (DI's own packs, the vetted third-party packs in skill-library/, and the skills on this
  * machine) is a candidate. For a task the router:
  *  1. derives the design topics it touches (from deliverables, constraints and the words of the request);
  *  2. searches the library per topic and ranks skills by relevance × quality × trust (DI > vetted > local),
@@ -88,8 +88,8 @@ export const TOPICS: Topic[] = [
 ];
 
 const NAME_HINT: Record<string, RegExp> = {
-  'ui-craft': /(frontend|ui|interface|design-?eng|taste|impeccable|hallmark)/i,
-  'anti-slop': /(slop|taste|impeccable|hallmark)/i,
+  'ui-craft': /(frontend|ui|interface|design-?eng|taste|polish|designed-not-generated)/i,
+  'anti-slop': /(slop|taste|designed-not-generated|beyond-the-obvious)/i,
   motion: /(motion|anim|gsap|choreograph|spring|gesture|transition)/i,
   '3d': /(three|3d|webgl|shader)/i,
   accessibility: /(access|a11y|wcag|guidelines|web-quality|vitals)/i,
@@ -122,7 +122,7 @@ export function skillTrust(rt: DIRuntime, rec: SkillRecord): SkillTrust {
 function trustOf(rt: DIRuntime, rec: SkillRecord): SkillTrust {
   const p = path.resolve(rec.path);
   if (p.startsWith(path.join(rt.config.rootDir, 'skills') + path.sep)) return 'di';
-  if (p.startsWith(path.join(rt.config.rootDir, 'external-skills') + path.sep)) return 'vetted';
+  if (p.startsWith(path.join(rt.config.rootDir, 'skill-library') + path.sep)) return 'vetted';
   return 'local';
 }
 

@@ -92,7 +92,7 @@ export const SPECIALIST_AGENTS: SpecialistAgent[] = [
     mission: 'Design crisp interface compositions, component states, forms, dashboards, and responsive grids.',
     inputs: ['UserFlows', 'DesignTokens'],
     outputs: ['InterfaceLayouts', 'ComponentSpecs'],
-    preferredSkills: ['ui-ux-pro-max', 'baseline-ui', 'shadcn', 'minimalist-ui'],
+    preferredSkills: ['ui-ux-intelligence', 'baseline-ui', 'shadcn', 'minimalist-ui'],
     tools: ['production.scaffold', 'figma.read'],
   },
   {

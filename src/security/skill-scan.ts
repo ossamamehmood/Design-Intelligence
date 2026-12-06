@@ -15,7 +15,7 @@ import { scanText, type Finding } from './scan-rules.js';
 
 export { scanText, RULES, type Finding } from './scan-rules.js';
 
-const ROOTS = ['external-skills', 'skills', 'data/design-refs'];
+const ROOTS = ['skill-library', 'skills', 'data/design-refs'];
 const TEXT = /\.(md|mdx|txt|json|ya?ml|csv|toml)$/i;
 
 function walk(dir: string, out: string[] = []): string[] {

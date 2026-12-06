@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
+  "repo": "https://github.com/vercel-labs/agent-skills",
+  "branch": "main",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "path": "skills/composition-patterns",
+  "license": "MIT (stated in the upstream README; the repository has no LICENSE file)",
+  "importedAt": "2026-11-28T14:30:26.996Z",
+  "reviewed": "Manually reviewed for prompt-injection, secret access, network and exec instructions before vendoring.",
+  "files": [
+    "AGENTS.md",
+    "SKILL.md",
+    "metadata.json",
+    "rules/_sections.md",
+    "rules/_template.md",
+    "rules/architecture-avoid-boolean-props.md",
+    "rules/architecture-compound-components.md",
+    "rules/patterns-children-over-render-props.md",
+    "rules/patterns-explicit-variants.md",
+    "rules/react19-no-forwardref.md",
+    "rules/state-context-interface.md",
+    "rules/state-decouple-implementation.md",
+    "rules/state-lift-state.md"
+  ],
+  "excluded": [
+    {
+      "path": "README*.md",
+      "files": 1,
+      "reason": "Project READMEs written for people, not instructions for the agent."
+    }
+  ]
+}

@@ -16,19 +16,20 @@
 
 <p align="center">
   <a href="https://di-studio.vercel.app/studio"><b>Open the Studio</b></a> &nbsp;·&nbsp;
-  <a href="https://di-studio.vercel.app/#film">Watch the film</a> &nbsp;·&nbsp;
+  <a href="https://di-studio.vercel.app/connect">Use it in any AI</a> &nbsp;·&nbsp;
+  <a href="https://di-studio.vercel.app/skills">Skill builder</a> &nbsp;·&nbsp;
+  <a href="https://di-studio.vercel.app/api/openapi.json">API</a> &nbsp;·&nbsp;
   <a href="#quick-start">Install</a> &nbsp;·&nbsp;
-  <a href="#use-it-from-any-ai">Use it from any AI</a> &nbsp;·&nbsp;
-  <a href="CHANGELOG.md">What's new</a>
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <img alt="version 2.3.0" src="https://img.shields.io/badge/version-2.3.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.4.0" src="https://img.shields.io/badge/version-2.4.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-783%20vetted-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-766%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-172%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-221%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 
@@ -39,32 +40,24 @@
 
 ---
 
-## What's new in 2.3
+## What's new in 2.4
 
-- **Stays up when free models fail.** Circuit breakers rest a failing provider, models that hit a passing problem get a second round, and the Studio quietly starts again on backup models before it ever shows an error. An hourly check makes a real design and opens an issue if DI can't. See [`/api/health`](https://di-studio.vercel.app/api/health).
-- **Learns from its best work.** Designs that score high on DI's checks and the visual critic become blueprints (structure only, never the words) for new designs. The memory only keeps the best, tests itself against designs made without it, and drops anything that makes designs worse.
-- **Every export tested in a real browser.** All 54 exports pass on a production build, in CI on every change. This also caught and fixed photos not loading in new designs since 2.1. Full notes in the [changelog](CHANGELOG.md).
+- **One skill library, in DI's own words.** All 766 library skills now live in five collections (interface, motion, brand, quality and engineering) under clear, descriptive names. Sixteen skills that only worked with one paid service were taken out.
+- **Unsafe lines get fixed, not just flagged.** Every skill is scanned before it's added. When a useful skill has a few risky lines (hidden characters, "don't tell the user", piping a download into a shell), DI rewrites those lines, scans again, and only then lets it in. The skill builder does the same for anything you paste or link.
+- **Terms of Service and a Privacy Policy.** Plain-language [Terms](https://di-studio.vercel.app/terms) and [Privacy](https://di-studio.vercel.app/privacy) pages, linked from every page and the Studio. They spell out exactly what DI collects (anonymous design data, never your brief) and how it uses that data to improve its designs, skills and agents.
+- **Built to be found.** A sitemap, robots rules, canonical links, structured data and full social cards on every page. Full notes in the [changelog](CHANGELOG.md).
 
-## What's new in 2.2
+<details>
+<summary><b>Earlier releases</b></summary>
 
-- **A skill builder.** Describe a job and DI writes the SKILL.md, or hand it one to improve. It learns from DI's library and from open-source skills on GitHub, and every reference is security-scanned before a model reads it. Open [`/skills`](https://di-studio.vercel.app/skills), or call `build_skill` from any MCP app.
-- **No unscanned skills.** Every skill folder has a hash in `skills.lock.json`, written only after DI's security scan passes it. CI fails on anything added or edited without a scan.
-- **25 new skills** (783 bundled), including logo method, Swiss posters, print layout, infographics, maps and colour.
-- **Invented web addresses are caught,** and the website numbers now come from the real data. Full notes in the [changelog](CHANGELOG.md).
+- **2.3:** stays up when free models fail (circuit breakers, a second round, automatic retries, [`/api/health`](https://di-studio.vercel.app/api/health)), learns from its best work, and every one of the 54 exports is tested in a real browser on every change.
+- **2.2:** the [skill builder](https://di-studio.vercel.app/skills), a lock file so no skill ships unscanned, and caught invented web addresses.
+- **2.1:** the [remote MCP server](https://di-studio.vercel.app/connect) for any AI app with nothing to install, a build screen instead of code, and harder self-checks.
+- **2.0:** select and change any part of a design, one-click background removal, and PowerPoint export.
 
-## What's new in 2.1
+Everything is in the [changelog](CHANGELOG.md).
 
-- **Use DI from any AI, nothing to install.** Add `https://di-studio.vercel.app/api/mcp` as a connector in Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf or Codex and ask for a design. No key. Setup for each app is on [/connect](https://di-studio.vercel.app/connect).
-- **A build screen, not code.** Watch the direction, palette and layout take shape, and hear a chime when it's ready.
-- **Harder self-checks.** Best mode keeps the runner-up model's design when the critic likes it more, weak designs get two critic rounds, and posters or posts with a big empty area are recomposed.
-- **23 new skills** (758 bundled). Full notes in the [changelog](CHANGELOG.md).
-
-## What's new in 2.0
-
-- **Select and change any part.** Click a heading, card, photo or section in a finished design and say what should change. Only that part is redesigned, in seconds, and the rest of the page stays exactly as it was.
-- **Remove a background.** Pick any photo and cut the subject out with free BiRefNet models. No key needed.
-- **Export to PowerPoint.** Every page or slide becomes an editable slide that opens in PowerPoint, Keynote and Google Slides.
-- **13 new skills** from Open Design, all security-scanned. Full notes in the [changelog](CHANGELOG.md).
+</details>
 
 ## Made with DI
 
@@ -285,9 +278,9 @@ npx tsx src/cli.ts do "font pairing for an editorial food magazine" --dry-run   
 
 | You say… | DI does | With skills such as |
 |---|---|---|
-| "landing page / brand identity / app / deck for …" | `di_design_project`: full project, audited | DI web-3D · Taste · frontend-design · copywriting |
-| "make page.html less generic / fix / polish" | `di_fix_design`: audit, then auto-fix | DI anti-slop · Impeccable · interface-review |
-| "audit / check … for WCAG" | `di_audit_design`: rendered QA | accessibility · web-quality-audit · Vercel guidelines |
+| "landing page / brand identity / app / deck for …" | `di_design_project`: full project, audited | DI web-3D · frontend-taste · frontend-design · copywriting |
+| "make page.html less generic / fix / polish" | `di_fix_design`: audit, then auto-fix | DI anti-slop · interface-polish · interface-review |
+| "audit / check … for WCAG" | `di_audit_design`: rendered QA | accessibility · web-quality-audit · web-design-guidelines |
 | "a story / reel / logo sting video" | `di_motion_video`: verified MP4 | DI motion · choreograph · better-motion |
 | "a 3D orb / globe scene" | `di_3d_scene`: page, still, MP4 loop | DI web-3D · threejs-shaders · threejs-fundamentals |
 | "palette / font pairing / tokens / logo" | `di_color_palette` · `di_type_system` · `di_design_tokens` · `di_logo_concepts` | better-colors · theme-factory · better-typography |
@@ -298,40 +291,23 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 783 vetted skills ship inside the repo, so a fresh clone has them all.
+DI's 25 packs and 766 vetted skills ship inside the repo, so a fresh clone has them all, and DI can use the skills already on your machine too. Every one is usable from any AI.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 783, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-precision-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
+| **DI skill library** ([`skill-library/`](skill-library), 766, listed in [`catalog.json`](skill-library/catalog.json)) | Five collections, below | Scanned, repaired where needed, reviewed, commit-pinned, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
-<details>
-<summary><b>The vetted skills, by source (highlights)</b></summary>
-
-| Source | Skills | Licence |
+| Collection | Skills | What's in it |
 |---|---|---|
-| Anthropic | `frontend-design`, `canvas-design`, `algorithmic-art`, `theme-factory`, `webapp-testing` | Apache-2.0 |
-| Impeccable (Paul Bakaus) | `impeccable` + 50 reference guides | Apache-2.0 |
-| Hallmark · Taste Skill | `hallmark`, `design-taste-frontend` | MIT |
-| UI UX Pro Max | `ui-ux-pro-max` (style/colour/UX data), `design`, `design-system`, `ui-styling`, `brand`, `slides`, `banner-design` | MIT (`ui-styling`: Apache-2.0) |
-| Uizze | `anti-ui-slop`, `ui-design`, `image-to-ui`, `ui-radar`, `uizze-ui` | MIT / Apache-2.0 |
-| Emil Kowalski | 20 design-engineering and animation skills (`emil-design-eng`, `animate`, `choreograph`, `review-animations`, `gestures`, …) | MIT |
-| three.js (CloudAI-X) | 13: fundamentals, geometry, materials, lighting, textures, shaders, post-processing, animation, interaction, loaders, asset pipeline, performance, React Three Fiber | MIT |
-| Addy Osmani: web quality | `accessibility`, `performance`, `core-web-vitals`, `best-practices`, `seo`, `web-quality-audit` | MIT |
-| Vercel | `web-design-guidelines`, `react-view-transitions`, `composition-patterns`, `react-best-practices`, `react-native-skills`, `writing-guidelines` | MIT |
-| Google Stitch | `design-md`, `taste-design`, `enhance-prompt`, `generate-design`, `code-to-design`, `shadcn-ui`, `react-components`, `react-vite-dashboard`, `extract-design-md`, `manage-design-system` | Apache-2.0 |
-| GreenSock | 8 GSAP skills (core, timeline, ScrollTrigger, plugins, performance, React, frameworks, utils) | MIT |
-| jakubkrehel | 14: `better-ui`, `-typography`, `-colors`, `-motion`, `-accessibility`, `-layout`, `-writing`, `-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine` | MIT |
-| Open Design (nexu-io) | `deck-swiss-international`, `brandkit`, `brand-extract`, `reference-design-contract`, `article-magazine`, `data-report`, `mockup-device-3d`, `frame-liquid-bg-hero`, `redesign-skill`, `soft-skill`, `brutalist-skill`, `imagegen-frontend-web`, `review-animations` | Apache-2.0 (Taste-family and `review-animations`: MIT, licences kept) |
-| Diagrams, slides and type | `diagram-design` (Cathryn Lavery), 8 slide systems (SlideSpeak), `academic-pptx`, `typography` (Practical Typography rules) | MIT |
-| Taste and anti-slop | `antislop` (7 skills), `unslop-anything`, `antialgorithm`, `design-taste`, `ui-taste`, `awwwards` + `jury` (juliobsz), `awwwards-ui-design` | MIT |
-| Motion and film | `cinetic`, `bang-motion`, `kinetic-typography`, `huashu-motion`, `huashu-art-motion` | MIT |
-| Website lifecycle (Rampstack) | 34 design and UX skills: forms, onboarding, booking, calculators, configurators, brand strategy, art direction, design systems, IA, usability testing | MIT |
-| Craft, audits and motion (2026 picks) | `typography-audit`, `ui-verification`, `ui-animation`, `product-design` (mblode); `drift-detection`, `component-audit`, `token-audit` (design-system-ops); web and WebGL animation, shaders and particles (iart-ai); `art-direction`, `collateral-design`, `brand-strategy` (zstvns); data-viz, email design, generative art, `ui-craft` | MIT |
-| Corey Haines: conversion | `copywriting`, `copy-editing`, `cro`, `onboarding`, `paywalls`, `popups`, `pricing`, `signup`, `marketing-psychology`, `ad-creative`, `site-architecture`, `social` | MIT |
+| [`interface`](skill-library/interface) | 322 | UI craft, layout, UX research and flows, forms, onboarding, dashboards, design systems, image-to-UI, interface polish and review |
+| [`motion`](skill-library/motion) | 200 | Animation and choreography, GSAP, scroll and kinetic type, three.js and WebGL, shaders, motion films and award-level site craft |
+| [`brand`](skill-library/brand) | 125 | Brand strategy and identity, art direction, logos, colour, decks, posters, editorial and generative art |
+| [`quality`](skill-library/quality) | 94 | Accessibility, Core Web Vitals, performance, design QA, typography audits and site judging |
+| [`engineering`](skill-library/engineering) | 25 | React and React Native patterns, view transitions, SEO and best practices |
 
-</details>
+**Safe by construction.** Every file is scanned before it's added (`src/security/skill-scan.ts`). If a good skill has a few unsafe lines, DI repairs them (`src/security/skill-repair.ts`), scans again and records the repair in the skill's `SOURCE.json`. Anything that can't be made clean stays out. Every folder is then hashed into `skills.lock.json`, and CI fails on any skill added or edited without a scan.
 
 **How routing works.** For each request, DI:
 1. Pins the topics for the job (a palette job gets colour specialists, a 3D job three.js and shader skills), and adds any topics your words mention: UI craft, anti-slop, motion, 3D, accessibility, typography, colour, brand, mobile, data, review, copy, or image-to-UI.
@@ -428,10 +404,10 @@ npx tsx src/cli.ts call di_3d_scene '{"scene":"globe","brand_color":"#0F766E","m
 
 ```bash
 npx tsx src/cli.ts skills plan "Make our pricing page feel premium and less generic, with tasteful hover motion"
-# → di-anti-slop-design, di-motion-design, emil-design-eng, animate, each with key rules and the DI check that enforces it
+# → di-anti-slop-design, di-motion-design, design-engineering-polish, animate, each with key rules and the DI check that enforces it
 ```
 
-In an MCP client, run the **design_with_skills** prompt with your task, or **use_skill** with a skill such as `impeccable`.
+In an MCP client, run the **design_with_skills** prompt with your task, or **use_skill** with a skill such as `interface-polish`.
 
 </details>
 
@@ -533,9 +509,10 @@ The mark is a square and a half circle with a gap between them. The square is de
 - **Local by default.** The server binds to `127.0.0.1` and refuses network binds without a token.
 - **No uninvited models.** LLMs are opt-in, and secrets and home paths are redacted from anything sent to them.
 - **Your data stays home.** Private knowledge never leaves over HTTP, and remote callers can only reach the output folder.
-- **Skills are guidance, not code.** Vetted packs ship text only. Third-party scripts run only after you approve them, in a sandbox without API keys. Rules from unreviewed local skills are never injected into prompts.
+- **Skills are guidance, not code.** The skill library ships text only, scanned and repaired before it's added. Skill scripts run only after you approve them, in a sandbox without API keys. Rules from unreviewed local skills are never injected into prompts.
+- **The hosted Studio.** Designs, history and keys stay in your browser. DI keeps anonymous design data (never your brief, words, name or IP) and uses it to improve its designs, skills and agents. The [Privacy Policy](https://di-studio.vercel.app/privacy) lists every field, and the [Terms of Service](https://di-studio.vercel.app/terms) cover use of the hosted service.
 
-Details are in **[SECURITY.md](SECURITY.md)**.
+Details are in **[SECURITY.md](SECURITY.md)**. Report a vulnerability through a [private advisory](https://github.com/ossamamehmood/Design-Intelligence/security/advisories/new).
 
 ## Project layout
 
@@ -554,7 +531,7 @@ src/
 skills/            DI's own skill packs
 video/             the launch film: Remotion scenes, voiceover script, soundtrack code
 assets/brand/      logo suite, lockups, tokens, icons, social card
-external-skills/   vetted third-party skills (SOURCE.json: commit, licence, exclusions)
+skill-library/     the DI skill library: interface · motion · brand · quality · engineering
 integrations/      generated tool schemas + client configs
 tests/             node:test suites (browser tests skip without Chromium)
 ```
@@ -565,32 +542,32 @@ tests/             node:test suites (browser tests skip without Chromium)
 
 ```bash
 npm run lint        # tsc --noEmit
-npm test            # 62 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
-cd apps/studio && npm test   # 110 Studio tests: routing, free models, region edits, cutouts, exports
+npm test            # 79 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
+cd apps/studio && npm test   # 142 Studio tests: routing, free models, region edits, cutouts, skills, exports
 npm run build       # dist/
 npm run interop     # regenerate integrations/ after changing tools
 ```
 
 - **Add a capability:** add it as a tool in `src/core/tools.ts`. MCP, REST, OpenAPI, the CLI and the agent pick it up automatically.
-- **Add a third-party skill:**
-  - MIT or Apache only, reviewed first, text only.
-  - Put it in `external-skills/<owner>-<repo>/<id>/` with a `SOURCE.json`.
-  - Add one entry to `external-skills/catalog.json`. `tests/skills.test.ts` checks that the catalog and folders match, plus licences and the no-executables rule.
+- **Add a library skill:**
+  - MIT or Apache only, text only, reviewed first.
+  - Run `scripts/vendor-skills.ts` with a plan file. It gives the skill a DI name, puts it in `skill-library/<collection>/<name>/`, scans every file, repairs unsafe lines, scans again, and writes `SOURCE.json` and the `catalog.json` entry.
+  - `npm run skills:lock` locks it (add `-- --repair` to fix flagged lines in skills you edited). `tests/skills.test.ts` checks the catalog, folders, licences and the no-executables rule.
 
 See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 
-## Credits & licences
+## Licence
 
-- **Design Intelligence:** [MIT](LICENSE), © 2026 Ossama Mehmood. Use it, change it and ship it, commercial work included.
-- **Bundled third-party skills:** 783 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
-  - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
-  - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
-  - Uizze: MIT / Apache-2.0.
-- **Design references:** 155 DESIGN.md files from awesome-design-md, weft and awesome-claude-design (MIT), listed in [`data/design-refs/NOTICE.md`](data/design-refs/NOTICE.md).
-- **Models:** BiRefNet (MIT) for cut-outs; image and text models are called through their providers' free tiers under their own terms.
-- **Libraries:** three.js (MIT), esbuild (MIT), pptxgenjs (MIT), `@anthropic-ai/sdk` and `openai` (Apache-2.0).
-- **Fonts:** SIL OFL typefaces from Google Fonts.
+- **Design Intelligence** is released under the [MIT licence](LICENSE). Use it, change it and ship it, commercial work included.
+- **DI skill library:** 766 vetted skills, all under MIT or Apache-2.0. Each skill folder keeps its licence file and a `SOURCE.json`, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds the notices those licences require.
+- **Design references:** 155 DESIGN.md references under MIT, listed in [`data/design-refs/NOTICE.md`](data/design-refs/NOTICE.md).
+- **The hosted service** at di-studio.vercel.app is covered by the [Terms of Service](https://di-studio.vercel.app/terms) and the [Privacy Policy](https://di-studio.vercel.app/privacy).
 
 ## Documentation
 
-[AGENTS.md](AGENTS.md) · [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CAPABILITIES.md](CAPABILITIES.md) · [SECURITY.md](SECURITY.md) · [RESEARCH.md](RESEARCH.md) · [CHANGELOG.md](CHANGELOG.md) · [apps/studio/README.md](apps/studio/README.md)
+| | |
+|---|---|
+| Use DI | [Studio](https://di-studio.vercel.app/studio) · [Connect any AI](https://di-studio.vercel.app/connect) · [Skill builder](https://di-studio.vercel.app/skills) · [Brand](https://di-studio.vercel.app/brand) · [Status](https://di-studio.vercel.app/api/health) |
+| Build with DI | [AGENTS.md](AGENTS.md) · [Integrations](docs/INTEGRATIONS.md) · [Architecture](ARCHITECTURE.md) · [Capabilities and limits](CAPABILITIES.md) · [OpenAPI](https://di-studio.vercel.app/api/openapi.json) · [llms.txt](https://di-studio.vercel.app/llms.txt) · [Studio README](apps/studio/README.md) |
+| Policies | [Terms of Service](https://di-studio.vercel.app/terms) · [Privacy Policy](https://di-studio.vercel.app/privacy) · [Security](SECURITY.md) · [Licence](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) |
+| History | [Changelog](CHANGELOG.md) |

@@ -2241,6 +2241,58 @@ h2 {
 .foot a:hover {
   color: var(--paper);
 }
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  align-items: start;
+}
+.foot-brand {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.foot-brand p {
+  max-width: 34ch;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--mute);
+}
+.foot-brand .foot-note {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.foot h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.foot-grid ul {
+  flex-direction: column;
+  gap: 10px;
+}
+.foot-base {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.foot-base p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+@media (max-width: 760px) {
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cursor,

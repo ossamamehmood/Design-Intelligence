@@ -6,7 +6,7 @@ import { seedGlobalKnowledge } from '../knowledge/seed-global.js';
 import { seedPersonalAndProjectKnowledge } from '../knowledge/seed-personal.js';
 import type { FigmaConnector } from '../connectors/figma-connector.js';
 import type { SkillDiscoveryEngine } from '../ingestion/skill-discovery.js';
-import { importExternalSkills } from '../ingestion/external-skills.js';
+import { importExternalSkills } from '../ingestion/skill-library.js';
 import { importUupmCsvIntelligence } from '../ingestion/uupm-importer.js';
 import { SourceIntelligenceEngine } from '../research/source-registry.js';
 import { seedBrandSystemsKnowledge } from '../research/brand-systems.js';

@@ -60,4 +60,4 @@ Bottom navigation for 3-5 primary destinations, thumb zone for primary actions, 
 
 Visibility of status, match with the real world, user control and undo, consistency, error prevention, recognition over recall, flexibility (shortcuts), minimalism, clear error recovery, help where needed. Report issues as: severity, where, why it hurts, the fix.
 
-Sources: the multi-step form, onboarding and booking section draws on rampstackco/claude-skills (MIT), vendored in `external-skills/`.
+The multi-step form, onboarding and booking section pairs with `multi-step-form-design`, `onboarding-wizard-design` and `scheduler-and-booking-design` in the DI library.

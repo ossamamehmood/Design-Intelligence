@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
+import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
 import '../landing.css';
 import './brand.css';
 
 export const metadata: Metadata = {
-  title: 'Brand | Design Intelligence',
+  title: 'Brand',
   description: 'The Design Intelligence brand: the mark, lockups, colour for light and dark, type, the canvas motif and downloads.',
+  alternates: { canonical: '/brand' },
 };
 
 const MARKS = [
@@ -247,13 +249,7 @@ export default function Brand() {
           </div>
         </section>
       </main>
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <Lockup size={22} />
-          <p className="mono">Design Intelligence brand guidelines.</p>
-          <ul><li><Link href="/">Home</Link></li><li><Link href="/studio">Studio</Link></li></ul>
-        </div>
-      </footer>
+      <SiteFooter note="Brand guidelines for Design Intelligence." />
     </>
   );
 }

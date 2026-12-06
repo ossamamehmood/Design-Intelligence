@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/interactive-product-tour",
+  "repo": "https://github.com/rampstackco/claude-skills",
+  "branch": "main",
+  "commit": "9d281db6e7a5c4a0084ba89c91633a07f5f7e42b",
+  "path": "skills/interactive-product-tour",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.661Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/common-tour-failures.md",
+    "references/completion-tracking-and-re-trigger.md",
+    "references/contextual-placement-patterns.md",
+    "references/dismissal-and-non-intrusion-patterns.md",
+    "references/power-user-vs-new-user-patterns.md",
+    "references/tour-anti-patterns.md",
+    "references/tour-architecture-patterns.md",
+    "references/tour-decision-criteria.md",
+    "references/trigger-logic-patterns.md"
+  ],
+  "excluded": [
+    {
+      "path": "README*.md",
+      "files": 1,
+      "reason": "Project READMEs written for people, not instructions for the agent."
+    }
+  ],
+  "diEquivalents": []
+}

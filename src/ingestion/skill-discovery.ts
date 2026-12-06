@@ -212,7 +212,7 @@ export class SkillDiscoveryEngine {
   private findSkillFilesRecursive(rootDir: string, maxDepth = 6): string[] {
     const found: string[] = [];
     if (!fs.existsSync(rootDir)) return found;
-    const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'output', 'design-intelligence', 'external-skills', '__pycache__']);
+    const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'output', 'design-intelligence', 'skill-library', '__pycache__']);
 
     const walk = (dir: string, depth: number) => {
       if (depth > maxDepth) return;
@@ -250,9 +250,9 @@ export class SkillDiscoveryEngine {
     const seenNames = new Set<string>();
     const defaultRoot = path.join(process.env.USERPROFILE || process.env.HOME || '', '.agents', 'skills');
     // DI's own skill packs ship with the repo and come first, then the vetted third-party skills vendored in
-    // external-skills/ (licences + provenance in each SOURCE.json); both win name collisions with copies elsewhere.
+    // skill-library/ (licences + provenance in each SOURCE.json); both win name collisions with copies elsewhere.
     const repoSkills = path.join(this.config.rootDir, 'skills');
-    const vendored = path.join(this.config.rootDir, 'external-skills');
+    const vendored = path.join(this.config.rootDir, 'skill-library');
     const roots = [
       ...(fs.existsSync(repoSkills) ? [repoSkills] : []),
       ...(fs.existsSync(vendored) ? [vendored] : []),
@@ -335,7 +335,7 @@ export class SkillDiscoveryEngine {
     if (fs.existsSync(this.registryPath)) {
       return (JSON.parse(fs.readFileSync(this.registryPath, 'utf8')) as SkillRecord[]).map((r) => {
         // Older registries stored repo skills home-relative; re-anchor any path that points into a DI checkout.
-        const legacy = r.path.match(/[/\\](skills|external-skills)[/\\].+$/);
+        const legacy = r.path.match(/[/\\](skills|skill-library)[/\\].+$/);
         const resolved = fromPortablePath(r.path, this.config.rootDir);
         if (!fs.existsSync(resolved) && legacy && /design-intelligence/i.test(r.path)) {
           const candidate = path.join(this.config.rootDir, legacy[0].slice(1));

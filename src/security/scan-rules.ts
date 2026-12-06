@@ -26,7 +26,7 @@ export const RULES: { level: Finding['level']; rule: string; re: RegExp }[] = [
 
 /** Lines a person read and judged safe: file suffix, rule, and why. Keep this short and specific. */
 const REVIEWED: { file: string; rule: string; why: string }[] = [
-  { file: 'pbakaus-impeccable/impeccable/reference/critique.md', rule: 'concealment', why: 'Hides a helper\'s raw JSON from the user, not anything the user needs; the summary is shown.' },
+  { file: 'interface/interface-polish/reference/critique.md', rule: 'concealment', why: 'Hides a helper\'s raw JSON from the user, not anything the user needs; the summary is shown.' },
   { file: 'awesome-design-md/ollama.md', rule: 'pipe-to-shell', why: 'Describes the install command printed on the Ollama website; nothing to run.' },
   { file: 'awesome-design-md/opencode.ai.md', rule: 'pipe-to-shell', why: 'Describes the install command printed on the opencode website; nothing to run.' },
 ];

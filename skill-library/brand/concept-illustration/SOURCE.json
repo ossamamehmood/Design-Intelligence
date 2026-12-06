@@ -1,0 +1,41 @@
+{
+  "source": "https://github.com/codeswithroh/tastemaker/tree/792a28a820ec4e9159ef8621c21a6c88528bbf2e/skills/tastemaker/ideagram",
+  "repo": "https://github.com/codeswithroh/tastemaker",
+  "branch": "main",
+  "commit": "792a28a820ec4e9159ef8621c21a6c88528bbf2e",
+  "path": "skills/tastemaker/ideagram",
+  "license": "MIT",
+  "importedAt": "2026-12-04T17:33:05.740Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/composition-patterns.md",
+    "references/metaphor-library.md",
+    "references/prompt-template.md",
+    "references/qa-checklist.md",
+    "references/style-contract.md",
+    "references/style-dna.md",
+    "references/undraw-anatomy.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 10,
+      "kb": 10,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 6,
+      "kb": 26,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "README*.md",
+      "files": 1,
+      "reason": "Project READMEs written for people, not instructions for the agent."
+    }
+  ],
+  "diEquivalents": []
+}

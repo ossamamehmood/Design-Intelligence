@@ -64,16 +64,17 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 | Tier | Source | What DI does |
 |---|---|---|
 | DI packs | `skills/` in this repository | Written for DI, reviewed with the code |
-| Vetted packs | `external-skills/` (648 skills from 71 repos, listed in `catalog.json`) | Reviewed by hand before inclusion; MIT/Apache only; pinned to an upstream commit; text only |
+| DI skill library | `skill-library/` (766 skills in five collections, listed in `catalog.json`) | Scanned, repaired where needed and reviewed before inclusion; MIT/Apache only; pinned to a commit; text only |
 | Local library | `~/.agents/skills`, `DI_SKILLS_DIR` | Security-scanned on indexing; never trusted automatically |
 
 ### Vendoring policy (enforced by `tests/skills.test.ts`)
 
-- `external-skills/catalog.json` and the vendored folders must match exactly. Nothing uncatalogued ships, and nothing catalogued goes missing.
+- `skill-library/catalog.json` and the vendored folders must match exactly. Nothing uncatalogued ships, and nothing catalogued goes missing.
 - Only instructions, references, data and licence/NOTICE files are vendored. No scripts, binaries, fonts or images, and no single file over 500 KB. Package manifests, lockfiles, tsconfig files and CI configs are stripped too: without the code beside them they only pull in dependency alerts.
-- Skills that fail review are blocked by name in `scripts/vendor-skills.ts` so they are never imported again. Removed so far: `neonwatty/logo-designer-skill`, which told agents to spawn sub-agents with permissions bypassed. Files stripped by hand after reading are listed in that skill's `SOURCE.json` (for example huashu-design's plugin-loader config, which ran JavaScript through a YAML tag).
-- Every vendored skill has a `SOURCE.json` with the repo, commit, licence, every excluded path with the reason, and the DI tool that replaces it. For example, Impeccable's launcher downloads and runs a native binary, so it isn't vendored.
-- Updating a pack means downloading it into a fresh folder, reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
+- **Scan, then repair.** Every file is scanned before it is added (`src/security/skill-scan.ts`). When a skill is useful but a few lines are unsafe, DI rewrites them instead of dropping the skill (`src/security/skill-repair.ts`): hidden Unicode and code-running YAML tags are stripped, "don't tell the user" becomes "tell the user", pipe-to-shell installs become "install it from its official package manager", rule overrides and permission bypasses are removed, then the file is scanned again. A skill that still isn't clean after repair is refused. Repairs are recorded in the skill's `SOURCE.json`.
+- Skills that can't be made safe are blocked by name in `scripts/vendor-skills.ts` so they are never imported again, and skills that only work with one paid service are left out.
+- Every library skill has a `SOURCE.json` with its provenance, commit, licence, every excluded path with the reason, any repairs, and the DI tool that replaces anything excluded. Launchers that download and run native binaries are never included.
+- Updating a skill means downloading it into a fresh folder, scanning and reviewing it again (injection phrases, secret access, network and exec instructions), and re-vendoring it.
 
 ### Scanning and loading
 

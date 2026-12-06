@@ -307,7 +307,7 @@ Precedence:\n${PRECEDENCE.join('\n')}`,
     title: 'Use a skill',
     description: 'Apply any skill from DI\'s library to a task. The skill\'s full instructions are attached.',
     arguments: [
-      { name: 'skill', description: 'Skill name (e.g. impeccable, anti-ui-slop, frontend-design, emil-design-eng, di-motion-design)', required: true },
+      { name: 'skill', description: 'Skill name (e.g. interface-polish, frontend-design, design-engineering-polish, di-motion-design)', required: true },
       { name: 'task', description: 'What to do with it', required: true },
     ],
     render: (a) => `Use the "${a.skill}" skill (attached below) for this task: ${a.task}

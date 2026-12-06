@@ -1,4 +1,4 @@
-# Dependabot watches the projects DI actually ships. Vendored skills in external-skills/ are text only (their
+# Dependabot watches the projects DI actually ships. Vendored skills in skill-library/ are text only (their
 # package manifests are stripped on import), so there is nothing there to update.
 #
 # Updates are grouped: one pull request per project per week (and one a month for GitHub Actions) instead of one
