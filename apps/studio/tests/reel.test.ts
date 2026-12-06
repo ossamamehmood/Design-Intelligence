@@ -107,3 +107,36 @@ test('stock promo phrasing is flagged, filler voice lines are dropped, long line
   assert.ok(!checkReel(f).issues.some((i) => i.rule === 'reel-cliche'));
   assert.equal(designFacts('<h1>Kite</h1><a href="#main">Skip to content</a><a>Order a drop</a>').cta, 'Order a drop');
 });
+
+test('voice and music Spaces get their inputs by name: the text, the length, a fixed seed, no lyrics, their own voice sample', async () => {
+  const { audioInputs } = await import('../lib/reelServer');
+  const ask = { text: 'Six people per class.', seconds: 12, seed: 42 };
+  // Chatterbox's generate_tts_audio, as its app declares it.
+  const tts = audioInputs(
+    [
+      { parameter_name: 'text_input', type: { type: 'string' }, parameter_default: 'Now let us make...' },
+      { parameter_name: 'audio_prompt_path_input', parameter_default: { path: 'female.flac' } },
+      { parameter_name: 'exaggeration_input', parameter_default: 0.5 },
+      { parameter_name: 'temperature_input', parameter_default: 0.8 },
+      { parameter_name: 'seed_num_input', parameter_default: 0 },
+      { parameter_name: 'cfgw_input', parameter_default: 0.5 },
+      { parameter_name: 'vad_trim_input', type: { type: 'boolean' }, parameter_default: false },
+    ],
+    ask
+  );
+  assert.deepEqual(tts, ['Six people per class.', { path: 'female.flac' }, 0.5, 0.8, 42, 0.5, false]);
+  // ACE-Step's text-to-music, first inputs.
+  const music = audioInputs(
+    [
+      { parameter_name: 'audio_duration', parameter_default: -1 },
+      { parameter_name: 'prompt', type: { type: 'string' }, parameter_default: 'funk, pop' },
+      { parameter_name: 'lyrics', type: { type: 'string' }, parameter_default: '[verse]' },
+      { parameter_name: 'infer_step', parameter_default: 60 },
+      { parameter_name: 'manual_seeds', type: { type: 'string' }, parameter_default: null },
+      { parameter_name: 'guidance_interval_decay', parameter_default: 0 },
+      { parameter_name: 'audio2audio_enable', type: { type: 'boolean' }, parameter_default: false },
+    ],
+    { text: 'warm lo-fi, instrumental', seconds: 22, seed: 7 }
+  );
+  assert.deepEqual(music, [22, 'warm lo-fi, instrumental', '[instrumental]', 30, '7', 0, false]);
+});

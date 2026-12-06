@@ -106,14 +106,16 @@ export async function makeAudio(kind: 'voice' | 'music', ask: AudioAsk, signal: 
       try {
         const out = await callSpace(space, (params) => audioInputs(params, ask), { token: t, signal, trace: note });
         const file = out ? firstFileUrl(out) : undefined;
+        // No file: often the token's free GPU time is spent for the day ("error, data: null"), so the next try
+        // goes anonymously, on the server's own allowance.
         if (!file) {
-          note(`${space.id}: no audio file`);
-          break;
+          note(`${space.id}${t ? ' (token)' : ''}: no audio file`);
+          continue;
         }
         const r = await fetchSpaceFile(space, file, { token: t, signal }, /^audio\/|octet-stream/);
         if (!r) {
           note(`${space.id}: the audio file could not be fetched`);
-          break;
+          continue;
         }
         return { bytes: await r.arrayBuffer(), type: r.headers.get('content-type') ?? 'audio/wav', source: space.id.split('/')[1] };
       } catch (e) {
