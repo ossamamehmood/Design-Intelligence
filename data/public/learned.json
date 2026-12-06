@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05",
-  "events": 0,
+  "updatedAt": "2026-12-06",
+  "events": 16,
   "prior": {
     "mean": 3.5,
     "strength": 8
@@ -11,7 +11,39 @@
   "fontPairings": {},
   "hues": [],
   "jobs": {},
-  "models": {},
+  "models": {
+    "kilo:baidu/ernie-5.5-flash-preview:free": {
+      "n": 16,
+      "ok": 16,
+      "rate": 1,
+      "reliability": 0.952,
+      "p50ms": 20559,
+      "fails": {},
+      "jobs": {
+        "poster": {
+          "n": 3,
+          "quality": 97
+        },
+        "story": {
+          "n": 1,
+          "quality": 100
+        },
+        "landing": {
+          "n": 7,
+          "quality": 100
+        },
+        "social": {
+          "n": 3,
+          "quality": 97.333
+        },
+        "carousel": {
+          "n": 1,
+          "quality": 100
+        }
+      },
+      "quality": 98.867
+    }
+  },
   "arms": {},
   "tags": {},
   "lessons": [],
