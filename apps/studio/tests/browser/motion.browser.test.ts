@@ -55,6 +55,12 @@ test('a logo ticker and text at the fold of a scrolling page are not cut-offs', 
   assert.ok(!r.issues.some((i: any) => i.rule === 'motion-cutoff'), JSON.stringify(r.issues));
 });
 
+test('an ambient pulse that repeats a few times is not a slow entrance', async () => {
+  const r = await scan(doc(`@keyframes in{from{opacity:0}} @keyframes pulse{50%{transform:scale(1.05)}} h1{animation:in .6s both} .dot{width:20px;height:20px;background:#f0f;animation:pulse 3s 1s 3} ${REDUCED}`, '<h1>Hello</h1><div class="dot"></div>'));
+  assert.ok(!r.issues.some((i: any) => i.rule === 'motion-slow'), JSON.stringify(r.issues));
+  assert.ok(r.span > 9, 'the video still plays the pulse');
+});
+
 test('a still design scores 100 with nothing to do', async () => {
   const r = await scan(doc('', '<h1>Still</h1>'));
   assert.equal(r.count, 0);

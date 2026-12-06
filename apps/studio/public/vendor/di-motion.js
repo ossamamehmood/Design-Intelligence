@@ -30,6 +30,7 @@
       x.s = x.s == null ? 0 : (x.s - t0) / 1000;
       var tm = x.a.effect ? x.a.effect.getComputedTiming() : {};
       x.loop = tm.iterations === Infinity;
+      x.amb = x.loop || Number(tm.iterations) > 1; // a repeating drift or pulse, not an entrance
       x.iter = (Number(tm.duration) || 0) / 1000;
       x.end = x.s + (x.loop ? (Number(tm.delay) || 0) / 1000 + x.iter : (Number(tm.endTime) || 0) / 1000);
       x.a.pause();
@@ -181,7 +182,7 @@
     samples.forEach(function (p) {
       var t = S * p;
       seek(t);
-      var moving = l.filter(function (x) { return t >= x.s && t <= x.end && !x.loop; }).length;
+      var moving = l.filter(function (x) { return t >= x.s && t <= x.end && !x.amb; }).length;
       if (moving > busiest) busiest = moving;
       var c = collisions(f);
       if (c.length > endPairs) { streak++; if (streak > worst) { worst = streak; shown = c[0]; } } else streak = 0;
@@ -193,7 +194,7 @@
     if (loops && !hasPause()) add('minor', 'motion-pause', 'A loop runs longer than 5 seconds with no pause button. Add one.');
     var firstScreen = l.filter(function (x) {
       var el = x.a.effect && x.a.effect.target;
-      return el && el.nodeType === 1 && !x.loop && el.getBoundingClientRect().top + scrollY < f.h;
+      return el && el.nodeType === 1 && !x.amb && el.getBoundingClientRect().top + scrollY < f.h;
     });
     var lastIn = 0;
     firstScreen.forEach(function (x) { if (x.end > lastIn) lastIn = x.end; });
