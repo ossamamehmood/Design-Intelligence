@@ -1,0 +1,36 @@
+# huatu-skill
+
+> Agent Skill (SKILL.md) for Codex and other agents: turns articles and research into Xiaohongshu/RedNote carousel PNGs (1080x1350) or self-contained ELI5 HTML visual explainers, with local Playwright rendering and fail-closed QA. 画图 Skill：把长文和研究做成小红书图文轮播与一页式视觉解释器。
+
+## Modes
+
+- Carousel: editable JSON spec -> HTML preview -> PNG slides + QA. The final product is the PNG.
+- ELI5 Visual Explainer: 3-7 scenes, one self-contained responsive HTML (inline CSS/SVG only). The final product is the HTML.
+- `--check-only` is a structural pre-check for both modes, not a delivery.
+
+## Key commands
+
+```bash
+python3 scripts/render_carousel.py examples/mixed-carousel.json --output-dir rendered --no-history
+python3 scripts/check_delivery.py examples/mixed-carousel.json --output-dir rendered --qa-summary qa-summary.md
+python3 scripts/check_explainer.py explainer.html --output-dir explainer-qa
+```
+
+## Requirements
+
+- Python 3 standard library for the scripts.
+- Playwright and Chromium for rendering PNGs and browser QA (`python3 -m pip install -r requirements.txt`, `python3 -m playwright install chromium`).
+
+## Does not
+
+- Log in, upload, schedule or auto-publish to Xiaohongshu; publishing is a manual step.
+- Accept remote image URLs; images must be local files.
+
+## Docs
+
+- [README](https://github.com/ythx-101/huatu-skill/blob/main/README.md)
+- [SKILL.md](https://github.com/ythx-101/huatu-skill/blob/main/SKILL.md)
+- [Spec format](https://github.com/ythx-101/huatu-skill/blob/main/references/spec-format.md)
+- [ELI5 HTML mode](https://github.com/ythx-101/huatu-skill/blob/main/references/eli5-html-mode.md)
+- [Delivery standard](https://github.com/ythx-101/huatu-skill/blob/main/references/delivery-standard.md)
+- [Changelog](https://github.com/ythx-101/huatu-skill/blob/main/CHANGELOG.md)

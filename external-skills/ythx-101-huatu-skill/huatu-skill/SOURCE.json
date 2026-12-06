@@ -1,0 +1,79 @@
+{
+  "source": "https://github.com/ythx-101/huatu-skill/tree/04d35b243557b305171b5199de833e0b5a2acda2/",
+  "repo": "https://github.com/ythx-101/huatu-skill",
+  "branch": "main",
+  "commit": "04d35b243557b305171b5199de833e0b5a2acda2",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.617Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "assets/diagrams/README.md",
+    "assets/starter-carousel.json",
+    "examples/mixed-carousel.json",
+    "examples/mixed-diagram-carousel.json",
+    "llms.txt",
+    "references/content-blueprints.md",
+    "references/delivery-standard.md",
+    "references/design-contract.md",
+    "references/diagram-system.md",
+    "references/eli5-html-mode.md",
+    "references/image-led-design.md",
+    "references/kami-design.md",
+    "references/layout-system.md",
+    "references/model-interpretation.md",
+    "references/spec-format.md",
+    "references/visual-qa-rubric.md",
+    "requirements.txt"
+  ],
+  "excluded": [
+    {
+      "path": ".github/",
+      "files": 1,
+      "kb": 1,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "*.noext",
+      "files": 2,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 8,
+      "kb": 60,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 4,
+      "kb": 578,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 3,
+      "kb": 39,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 98,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "tests/",
+      "files": 4,
+      "kb": 44,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

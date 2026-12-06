@@ -1,0 +1,2 @@
+# 仅渲染 PNG 与浏览器 QA 需要；--check-only 不需要
+playwright

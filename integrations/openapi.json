@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "DESIGN INTELLIGENCE (DI) API",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "description": "Autonomous design studio: briefs in; brand identities, websites, apps, design systems, social, print, motion out — rendered, accessibility-audited and auto-fixed. Files are downloadable from /files/{taskId}/{path}."
   },
   "servers": [
@@ -1826,6 +1826,61 @@
                 "required": [
                   "name",
                   "path"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tool result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token"
+          }
+        }
+      }
+    },
+    "/api/tools/di_check_skill": {
+      "post": {
+        "operationId": "di_check_skill",
+        "summary": "Check a skill",
+        "description": "Check a SKILL.md before you use, share or add it: the Agent Skills authoring rules (name, description that says when to use it, sections, steps, examples, what to avoid, a final checklist, under 500 lines, nothing dated) plus DI's security scan (prompt injection, concealment, hidden Unicode, piped s",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "skill": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200000,
+                    "description": "The full SKILL.md text."
+                  }
+                },
+                "required": [
+                  "skill"
                 ],
                 "additionalProperties": false
               }

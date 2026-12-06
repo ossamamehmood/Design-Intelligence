@@ -5,6 +5,10 @@
  */
 import pkg from '../package.json';
 import { FORMATS, designRules, runDesign, SITE, type DesignArgs } from './remote';
+import { allowFree } from './freePool';
+import { sourceId } from './learnStore';
+import { getText, LIBRARY_SIZE, lintSkill, rawSkillUrl, searchLibrary, type SkillReport } from './skillBuilder';
+import { runSkillBuild } from './skillRun';
 
 export interface Rpc {
   jsonrpc?: string;
@@ -23,6 +27,7 @@ export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand
 - It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, PowerPoint) or change parts of it by clicking.
 - Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
 - Use "design_rules" to read DI's design rules for a format when you design something yourself.
+- Skills: "find_skills" searches DI's library of security-scanned design skills, "check_skill" checks a SKILL.md (authoring rules plus DI's security scan), and "build_skill" writes a new skill or improves one, learning from scanned open-source skills.
 - DI states only the facts the brief gives (no made-up prices, offers, reviews or stats). A design takes 20 seconds to about 3 minutes.`;
 
 const FORMAT_IDS = FORMATS.map((f) => f.id);
@@ -82,6 +87,51 @@ const TOOLS = [
     },
     annotations: { title: 'Read DI design rules', readOnlyHint: true, openWorldHint: false },
   },
+  {
+    name: 'find_skills',
+    title: 'Find design skills',
+    description: `Search DI's library of ${LIBRARY_SIZE} design skills (Agent Skills, SKILL.md), every one scanned by DI's security check. Returns names, descriptions, licences and raw SKILL.md links an agent can read.`,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'What the skill should help with, e.g. "poster layout", "dark mode colour", "logo design".', maxLength: 300 },
+        limit: { type: 'integer', minimum: 1, maximum: 20, description: 'How many to return. Default 8.' },
+      },
+      required: ['query'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Find design skills', readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'check_skill',
+    title: 'Check a skill',
+    description: "Check a SKILL.md against the Agent Skills authoring rules (name, description, structure, examples, checklist, length) and DI's security scan (prompt injection, hidden text, remote code, credentials, exfiltration). Pass the file or a GitHub link. Returns a 0-100 score and how to fix each problem.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        skill: { type: 'string', description: 'The full SKILL.md text.', maxLength: 200000 },
+        url: { type: 'string', description: 'Or a GitHub link to a SKILL.md, its folder or its repository.', maxLength: 500 },
+      },
+      additionalProperties: false,
+    },
+    annotations: { title: 'Check a skill', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'build_skill',
+    title: 'Build or improve a skill',
+    description: "Write a new Agent Skill (SKILL.md) from a goal, or improve an existing one, on free models. DI learns from its own scanned skill library and from MIT or Apache-2.0 skills on GitHub; every reference is security-scanned before a model reads it, and the draft is checked and scanned before it is returned. Takes 30 seconds to 2 minutes.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        goal: { type: 'string', description: 'What the skill should teach an agent to do, in plain words.', maxLength: 2000 },
+        skill: { type: 'string', description: 'Optional: a SKILL.md to improve.', maxLength: 60000 },
+        url: { type: 'string', description: 'Optional: a GitHub link to a skill to improve.', maxLength: 500 },
+        references: { type: 'array', items: { type: 'string', maxLength: 500 }, maxItems: 3, description: 'Optional GitHub links to skills to learn from.' },
+      },
+      additionalProperties: false,
+    },
+    annotations: { title: 'Build or improve a skill', readOnlyHint: true, openWorldHint: true },
+  },
 ];
 
 const PROMPTS = [
@@ -105,6 +155,39 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
     return { content: [text(FORMATS.map((f) => `- ${f.id}: ${f.label}, ${f.width}${f.height ? `x${f.height}` : ' wide, responsive'}. ${f.what}`).join('\n'))], structuredContent: { formats: FORMATS } };
   }
   if (name === 'design_rules') return { content: [text(designRules(typeof args.format === 'string' ? args.format : undefined))] };
+  if (name === 'find_skills') {
+    const limit = Math.min(20, Math.max(1, Number(args.limit) || 8));
+    const found = searchLibrary(String(args.query ?? ''), limit);
+    if (!found.length) return { content: [text('No skill in the library matches that. Try other words, or use build_skill to write one.')], structuredContent: { skills: [] } };
+    return { content: [text(found.map((r) => `- ${r.name} (${r.license}): ${r.description}\n  ${r.raw}`).join('\n'))], structuredContent: { skills: found } };
+  }
+  if (name === 'check_skill') {
+    let md = typeof args.skill === 'string' ? args.skill : '';
+    if (!md && typeof args.url === 'string') {
+      const raw = rawSkillUrl(args.url);
+      md = raw ? ((await getText(raw, fetch, 10_000)) ?? '') : '';
+      if (!md) return { isError: true, content: [text("Couldn't fetch a SKILL.md from that link. Pass the file text instead.")] };
+    }
+    if (!md.trim()) return { isError: true, content: [text('Pass the SKILL.md text or a GitHub link to it.')] };
+    const r = lintSkill(md);
+    return { content: [text(skillSummary(r))], structuredContent: { ...r } };
+  }
+  if (name === 'build_skill') {
+    if (!allowFree(sourceId(req))) return { isError: true, content: [text(`Today's free runs are used up. Try again tomorrow, or use the builder in DI Studio with your own key: ${SITE}/skills`)] };
+    try {
+      const r = await runSkillBuild({ goal: args.goal as string | undefined, skill: args.skill as string | undefined, url: args.url as string | undefined, references: Array.isArray(args.references) ? (args.references as string[]) : [] }, req.signal, progress);
+      const used = r.refs.filter((x) => x.used);
+      const summary = [
+        `${r.before ? `Improved the skill from ${r.before.score} to ${r.report.score}/100` : `Wrote the skill "${r.report.name}", ${r.report.score}/100 on DI's checks`} with ${r.model} in ${r.seconds} s. It passed DI's security scan.`,
+        used.length ? `Learned from: ${used.map((x) => `${x.name} (${x.license}, ${x.url})`).join('; ')}.` : 'No reference skills were used.',
+        `Save it as ${r.report.name || 'my-skill'}/SKILL.md in your skills folder.`,
+      ].join('\n');
+      return { content: [text(summary), text(r.skill)], structuredContent: { name: r.report.name, score: r.report.score, before: r.before?.score ?? null, model: r.model, seconds: r.seconds, references: r.refs, checks: r.report.checks } };
+    } catch (err) {
+      const e = err as Error & { report?: SkillReport };
+      return { isError: true, content: [text(`${e.message}${e.report ? `\n\n${skillSummary(e.report)}` : ''}`)] };
+    }
+  }
   if (name !== 'design' && name !== 'refine_design') throw new RpcError(-32602, `Unknown tool: ${name}`);
   const a: DesignArgs =
     name === 'design'
@@ -123,6 +206,15 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
   } catch (err) {
     return { isError: true, content: [text(`${(err as Error).message} You can also design it in DI Studio: ${SITE}/studio`)] };
   }
+}
+
+function skillSummary(r: SkillReport): string {
+  const bad = r.checks.filter((c) => !c.ok);
+  const high = r.findings.filter((f) => f.level === 'high');
+  return [
+    `${r.name || 'Unnamed skill'}: ${r.score}/100. ${r.safe ? "Passes DI's security scan." : `FAILS DI's security scan: ${high.map((f) => `line ${f.line} (${f.rule})`).join(', ')}.`}`,
+    bad.length ? `To fix:\n${bad.map((c) => `- ${c.label}${c.level === 'must' ? ' (required)' : ''}: ${c.fix}`).join('\n')}` : 'Every check passes.',
+  ].join('\n');
 }
 
 /** Answers one JSON-RPC message (null for notifications). `notify` sends progress while a tool runs. */

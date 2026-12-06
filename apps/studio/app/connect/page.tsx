@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Lockup } from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import { SITE } from '@/lib/remote';
+import { LIBRARY_SIZE } from '@/lib/skillBuilder';
 import Copy from './Copy';
 import '../landing.css';
 import './connect.css';
@@ -31,6 +32,9 @@ const TOOLS = [
   ['refine_design', 'Changes a DI design: pass its HTML and the change in plain words.'],
   ['design_rules', "DI's rules for a format, for when the assistant designs something itself."],
   ['list_formats', 'Every format with its canvas size and what it must contain.'],
+  ['find_skills', `Searches DI's library of ${LIBRARY_SIZE} security-scanned design skills and returns links an agent can read.`],
+  ['check_skill', "Scores a SKILL.md against the Agent Skills rules and runs DI's security scan on it, with a fix for every problem."],
+  ['build_skill', 'Writes a new skill or improves one, learning from scanned open-source skills. Same as the skill builder.'],
 ];
 
 export default function Connect() {
@@ -45,6 +49,7 @@ export default function Connect() {
               <li><a href="#apps">AI apps</a></li>
               <li><a href="#tools">Tools</a></li>
               <li><a href="#http">HTTP API</a></li>
+              <li><Link href="/skills">Skill builder</Link></li>
             </ul>
           </nav>
           <div className="nav-cta">
@@ -97,7 +102,7 @@ export default function Connect() {
                 </div>
               ))}
             </dl>
-            <p className="c-note">Want all 28 tools, including brand systems, video export and the design audit? Run DI locally from the <a href="https://github.com/ossamamehmood/Design-Intelligence">GitHub repo</a> with <code className="mono">npx tsx src/mcp.ts</code>.</p>
+            <p className="c-note">Want all 29 tools, including brand systems, video export and the design audit? Run DI locally from the <a href="https://github.com/ossamamehmood/Design-Intelligence">GitHub repo</a> with <code className="mono">npx tsx src/mcp.ts</code>.</p>
           </div>
         </section>
 

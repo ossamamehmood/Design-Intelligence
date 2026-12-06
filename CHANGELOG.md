@@ -1,5 +1,63 @@
 # Changelog
 
+## 2.2.0
+
+A skill builder, a security gate every skill has to pass, 25 new skills, and website numbers that come from the real data.
+
+### Skill builder
+- **`/skills` in the Studio.** Describe a job and DI writes the SKILL.md, or paste one (or a GitHub link) and DI improves it. It runs on the free models and usually takes 10 to 40 seconds.
+- **Learns from real skills.** It searches DI's own library first, then GitHub. With a token it uses code search for SKILL.md files; without one it searches the `agent-skills` and `claude-skills` topics. Only MIT and Apache-2.0 repos are used, and the page shows a link and licence for each reference.
+- **Scanned before any model reads it.** Every reference goes through DI's security scan first. A flagged one is dropped and you're told why. The draft is scanned again before you see it.
+- **Checked against the Agent Skills rules.** Name, a description that says when to use the skill, sections, numbered steps, examples, what to avoid, a final checklist, under 500 lines, nothing dated, no hedging. You get a 0-100 score and a fix for every failed check. When a draft falls short, DI sends it back once with the exact fixes.
+- **Check a skill instantly,** with no model involved. Edit the result on the page and the checks update as you type.
+- **Everywhere else too:**
+  - On the hosted MCP server: `find_skills`, `check_skill` and `build_skill`.
+  - Over plain HTTP: `POST /api/skills/check`.
+  - As a core tool: `di_check_skill`, which brings DI to 29 tools.
+- In live runs:
+  - A new poster-layout skill scored 100/100 in 10 seconds.
+  - An existing skill went from 75 to 100 in 34 seconds.
+
+### Every skill passes the scan before it's added
+- **`skills.lock.json`** holds a SHA-256 for every skill folder.
+  - A folder gets its line only after DI's security scan finds nothing high in it.
+  - A skill added by hand, or edited after its scan, fails CI until it is scanned again with `npm run skills:lock`.
+- **`scripts/vendor-skills.ts`** locks the skills it imports and refuses any that fail.
+- **One copy of the scanner.** The scan rules and the skill checker now live in pure modules (`src/security/scan-rules.ts`, `src/security/skill-lint.ts`), copied into the Studio by the brain build, so the CLI, the lock and the Studio scan the same way. A test fails if the copies drift.
+- **Fewer false alarms,** both checked by hand:
+  - "Never tell the user to edit a file" (telling the agent to do the work itself) no longer counts as concealment.
+  - "Post ... design tokens" no longer counts as sending secrets.
+
+### 25 new skills (783 bundled, 808 in all)
+- From 14 MIT and Apache-2.0 repos, every one scanned, locked and read by hand:
+  - **Logos and marks:** a logo method with measured references and a logo method from Rob Janoff's book.
+  - **Typography and type tools:** fitting an open font to measured proportions, web typography with a 10-point check, and spacing rhythm.
+  - **Design systems:** extracting a design system from a shipped app, and token audits.
+  - **Reviews and craft:** screenshot-led UI review, Awwwards-level craft, a simplicity review, and Norman's affordances.
+  - **Colour, alignment, icons and restraint:** prefixed `raphaelsalaja-`.
+  - **Posters:** a Swiss poster system and poster style transfer.
+  - **Data and maps:** editorial data design, data as physical metaphors, infographics, and choropleth and poster maps.
+  - **Print:** magazines, brochures and posters.
+  - **Art direction and carousels:** evidence-led art direction, and Xiaohongshu carousels.
+- Rejected (details in the PR):
+  - Repos whose scripts send API keys to third-party gateways, or that ship opaque zips.
+  - A CLAUDE.md that tells agents to commit as the repo author.
+  - Licences other than MIT or Apache-2.0.
+
+### Website numbers that stay true
+- The landing page strip now reads from the data the Studio runs on:
+  - 808 skills
+  - 155 design references
+  - 21 free models that passed the latest daily test
+  - 14 formats
+  - 13 directions
+  - 0 keys
+- README, docs, plugin files and AGENTS.md agree on 29 tools, 28 OpenAPI operations and 783 vetted skills. A new test fails CI if any of them drift from the registry or the catalog.
+
+### Better designs
+- **Invented web addresses and social handles are caught.** A poster that adds "blueroom.co.uk" or "@blueroommcr" when the brief gave neither is now flagged like an invented price or date. A page on the brief's own site is fine.
+- **Race order:** Nemotron 3.5 Super VL, a vision model, no longer starts every race. It won on speed with plainer layouts than ERNIE 5.5 or DeepSeek V4 in production.
+
 ## 2.1.0
 
 DI now works from any AI app, shows you something worth watching while it designs, and checks its own work harder.

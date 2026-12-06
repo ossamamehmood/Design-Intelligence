@@ -43,6 +43,7 @@ import { exposePrivateToAgents, redactDeep } from '../ai/privacy.js';
 import { loadSkill, readSkillResource, runSkillScript, searchSkills, skillsDoctor } from '../skills/runtime.js';
 import { planSkills, PRECEDENCE, type SkillPlan } from '../skills/router.js';
 import type { AppliedSkill } from '../pipeline/types.js';
+import { lintSkill } from '../security/skill-lint.js';
 
 function toAppliedPlan(p: SkillPlan): { topics: string[]; guidance: string; skills: AppliedSkill[] } {
   return { topics: p.topics, guidance: p.guidance, skills: p.skills.map((s) => ({ name: s.name, trust: s.trust, topics: s.topics, why: s.why, enforcedBy: s.enforcedBy, rules: s.rules, load: s.load })) };
@@ -812,6 +813,22 @@ export const TOOLS: DITool[] = [
     handler: async (input, ctx) => {
       const r = readSkillResource(ctx.rt, String(input.name), String(input.path));
       return { summary: `${r.path} (${r.content.length} chars${r.truncated ? ', truncated' : ''})`, data: redactDeep(r) };
+    },
+  },
+  {
+    name: 'di_check_skill',
+    title: 'Check a skill',
+    category: 'skills',
+    description: "Check a SKILL.md before you use, share or add it: the Agent Skills authoring rules (name, description that says when to use it, sections, steps, examples, what to avoid, a final checklist, under 500 lines, nothing dated) plus DI's security scan (prompt injection, concealment, hidden Unicode, piped shell commands, credential paths, exfiltration, destructive commands). Returns a 0-100 score, every failed check with its fix, and the scan findings.",
+    inputSchema: { type: 'object', properties: { skill: { type: 'string', minLength: 1, maxLength: 200000, description: 'The full SKILL.md text.' } }, required: ['skill'], additionalProperties: false },
+    annotations: RO,
+    handler: async (input) => {
+      const r = lintSkill(String(input.skill));
+      const bad = r.checks.filter((c) => !c.ok);
+      return {
+        summary: `${r.name || 'Unnamed skill'}: ${r.score}/100, ${r.safe ? "passes DI's security scan" : `FAILS DI's security scan (${r.findings.filter((f) => f.level === 'high').map((f) => `line ${f.line} ${f.rule}`).join(', ')})`}. ${bad.length ? `To fix: ${bad.map((c) => c.label.toLowerCase()).join('; ')}.` : 'Every check passes.'}`,
+        data: r,
+      };
     },
   },
   {

@@ -948,6 +948,22 @@
         }
       },
       {
+        "name": "di_check_skill",
+        "description": "Check a SKILL.md before you use, share or add it: the Agent Skills authoring rules (name, description that says when to use it, sections, steps, examples, what to avoid, a final checklist, under 500 lines, nothing dated) plus DI's security scan (prompt injection, concealment, hidden Unicode, piped shell commands, credential paths, exfiltration, destructive commands). Returns a 0-100 score, every failed check with its fix, and the scan findings.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string",
+              "description": "The full SKILL.md text."
+            }
+          },
+          "required": [
+            "skill"
+          ]
+        }
+      },
+      {
         "name": "di_run_skill_script",
         "description": "Run a script from a skill's scripts/ folder in a sandboxed child process (temp working dir, no API keys or tokens in its environment, 60 s timeout). Only works for skills the owner approved locally with `di skills approve <name>`.",
         "parameters": {

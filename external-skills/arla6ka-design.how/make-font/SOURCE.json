@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-font",
+  "repo": "https://github.com/arla6ka/design.how",
+  "branch": "main",
+  "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+  "path": "skills/make-font",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.189Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/checks.md",
+    "references/fitting.md",
+    "references/font-book.md",
+    "references/foundation.md",
+    "references/licensing.md",
+    "references/measuring.md",
+    "references/spacing.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 12,
+      "kb": 176,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

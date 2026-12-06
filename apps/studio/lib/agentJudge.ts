@@ -2,7 +2,9 @@
 
 // Free models that design whole pages well, best first (DI's own agent runs); anything small goes last.
 // Re-measured 2026-12-05: Particle 1 joins the top tier; Nemotron Ultra is good but takes over a minute, so it waits.
-const DESIGNERS = [/ernie-5\.5/i, /nemotron-3\.5-super/i, /particle-1/i, /deepseek-v4/i, /nemotron-3-ultra/i, /kimi-k2/i, /glm-(5|4\.6)/i, /qwen3\.[68]-27b/i, /openrouter\/free/i, /gpt-oss-120b/i, /openai-fast/i];
+// 2026-12-06: Nemotron 3.5 Super VL is a vision model that won races on speed with plainer layouts than ERNIE or
+// DeepSeek V4 in production, so it no longer starts every race.
+const DESIGNERS = [/ernie-5\.5/i, /deepseek-v4/i, /particle-1/i, /nemotron-3\.5-super/i, /nemotron-3-ultra/i, /kimi-k2/i, /glm-(5|4\.6)/i, /qwen3\.[68]-27b/i, /openrouter\/free/i, /gpt-oss-120b/i, /openai-fast/i];
 const SMALL = /\b(xs|mini|nano|lightning|tiny|small|flash-lite)\b|[^\d.](1|2|3|4|7|8|9|12|14|20|26|30)b\b/i;
 export const designRank = (model: string) => {
   const i = DESIGNERS.findIndex((r) => r.test(model));

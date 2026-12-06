@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import brain from '@/lib/brain.json';
 import { KINDS } from '@/lib/prompt';
+import refs from '@/lib/refs.json';
+import freeModels from '@/lib/free-models.json';
 import Film from '@/components/landing/Film';
 import HeroBrief from '@/components/landing/HeroBrief';
 import LiveCanvas from '@/components/landing/LiveCanvas';
@@ -12,6 +14,17 @@ import ThemeToggle from '@/components/ThemeToggle';
 import './landing.css';
 
 const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
+
+// The numbers on the strip come from the data the Studio runs on, so they stay true after every update.
+const liveModels = Object.values(freeModels.models as Record<string, { ok?: boolean }>).filter((m) => m.ok).length;
+const SPEC: Array<[string, number, string]> = [
+  ['Skills', brain.skillCount, 'design playbooks, each one security-scanned'],
+  ['Design references', refs.cards.length, 'real design systems to learn from'],
+  ['Free models', liveModels, 'tested daily, raced on every design'],
+  ['Formats', KINDS.length, 'from landing pages to decks and posters'],
+  ['Directions', Object.keys(refs.directions).length, 'scored against every brief'],
+  ['Keys needed', 0, 'free by default, or bring your own'],
+];
 
 const CLIENTS = ['Claude Code', 'Claude Desktop', 'ChatGPT', 'Cursor', 'Codex', 'Gemini CLI', 'VS Code', 'GitHub Copilot', 'Windsurf', 'Zed', 'Cline', 'Ollama', 'LM Studio'].map((name) => ({ name }));
 const FREE = ['DeepSeek', 'Qwen', 'Kimi', 'GLM', 'Llama', 'Mistral', 'Nemotron', 'MiniMax', 'ERNIE', 'Gemma'].map((name) => ({ name, free: true }));
@@ -141,10 +154,9 @@ export default function Home() {
         <section className="spec" aria-label="Design Intelligence in numbers">
           <div className="wrap">
             <dl className="spec-row">
-              <div><dt className="mono">Skills</dt><dd>{brain.skillCount}</dd><small>design playbooks, routed per job</small></div>
-              <div><dt className="mono">Directions</dt><dd>13</dd><small>scored against every brief</small></div>
-              <div><dt className="mono">Widths checked</dt><dd>3</dd><small>390, 820 and 1440 px, every page</small></div>
-              <div><dt className="mono">Keys needed</dt><dd>0</dd><small>free models by default</small></div>
+              {SPEC.map(([k, v, d]) => (
+                <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd><small>{d}</small></div>
+              ))}
             </dl>
           </div>
           <div className="spec-band">
@@ -288,9 +300,11 @@ export default function Home() {
                 <span className="f">di_search_skills</span>{'({ query: "landing page hero motion" })\n'}
                 <span className="c">{'→ di-landing-pages, di-react-motion-kit'}</span>{'\n\n'}
                 <span className="f">di_load_skill</span>{'({ name: "di-landing-pages" })\n'}
-                <span className="f">di_run_skill_script</span>{'({ name: "di-remotion-video",\n  script: "voiceover.py" })'}
+                <span className="f">di_check_skill</span>{'({ skill: "---\\nname: my-skill..." })\n'}
+                <span className="c">{'→ 92/100, passes the security scan'}</span>
               </code></pre>
             </div>
+            <p className="build-note" data-reveal>Want a skill of your own? The <Link href="/skills">skill builder</Link> writes or improves one on free models, learning from scanned open-source skills, and checks it before you get it.</p>
             <ul className="skill-grid">
               {SKILLS.map((s, i) => (
                 <li key={s.n} className="sel-hover" data-reveal style={{ ['--i' as string]: i % 4 }}>
@@ -339,6 +353,7 @@ export default function Home() {
           <ul>
             <li><Link href="/studio">Studio</Link></li>
             <li><Link href="/connect">Use DI anywhere</Link></li>
+            <li><Link href="/skills">Skill builder</Link></li>
             <li><Link href="/brand">Brand</Link></li>
             <li><a href="#film">Film</a></li>
             <li><a href={REPO}>GitHub</a></li>

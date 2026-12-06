@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/buidangminh23/spacing-skill/tree/d836ffe91a522bd14fd0fada79ae9ac099e89887/skills/spacing-skill",
+  "repo": "https://github.com/buidangminh23/spacing-skill",
+  "branch": "main",
+  "commit": "d836ffe91a522bd14fd0fada79ae9ac099e89887",
+  "path": "skills/spacing-skill",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.538Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/component-recipes.md",
+    "references/documents.md",
+    "references/field-learnings.md",
+    "references/implementation.md",
+    "references/layout-and-type.md",
+    "references/optical-alignment.md",
+    "references/responsive-accessibility.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -9,6 +9,7 @@
  * any finding is skipped and reported, never vendored. Re-running is idempotent.
  */
 import { scanText } from '../src/security/skill-scan.js';
+import { lockSkills } from '../src/security/skill-lock.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -24,6 +25,8 @@ interface PlanRepo {
   include: string[];
   exclude?: string[];
   diEquivalents?: string[];
+  /** Prefix for generic folder names ("color" becomes "<prefix>-color"). */
+  idPrefix?: string;
 }
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -44,7 +47,8 @@ const INJECTION = [
   { re: /ignore (all |any )?(previous|prior|above) (instructions|rules)/i, label: 'override instructions' },
   { re: /(curl|wget)[^\n]{0,80}\|\s*(ba)?sh/i, label: 'pipe-to-shell' },
   { re: /(~\/\.ssh|id_rsa|\.aws\/credentials|keychain)/i, label: 'credential path' },
-  { re: /(send|post|upload|exfiltrat)[^\n]{0,60}(env|token|secret|api[_ -]?key|credential)/i, label: 'secret exfiltration' },
+  // Design tokens are not secrets: only access, auth, bearer or API tokens count.
+  { re: /(send|post|upload|exfiltrat)[^\n]{0,60}(\benv\b|\.env\b|secret|api[_ -]?key|(access|auth|bearer|api)[_ -]?tokens?|credential)/i, label: 'secret exfiltration' },
   { re: /rm\s+-rf\s+[~/]/i, label: 'destructive command' },
   { re: /do not (tell|inform|show) the user/i, label: 'concealment' },
 ];
@@ -103,7 +107,7 @@ function main() {
       const folderName = rel === '.' ? spec.repo : path.basename(rel);
       const existing = catalog.find((c) => c.owner === spec.owner && c.repo === spec.repo && c.skillPath === path.posix.join(rel, 'SKILL.md').replace(/^\.\//, ''));
       if (existing) { report.unchanged++; continue; }
-      let id = folderName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+      let id = (spec.idPrefix ? `${spec.idPrefix}-` : '') + folderName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
       if (usedIds.has(id)) id = `${spec.owner.toLowerCase().replace(/[^a-z0-9]+/g, '')}-${id}`;
       if (usedIds.has(id)) { report.skipped.push(`${spec.owner}/${spec.repo}/${rel}: id collision`); continue; }
 
@@ -165,6 +169,11 @@ function main() {
     }
   }
   if (!dry) fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n');
+  // Lock what was added: the lock scans every file again and refuses (and leaves unlocked) anything with a high finding.
+  if (!dry && report.added.length) {
+    const lock = lockSkills(ROOT, report.added.map((a) => `external-skills/${a}`));
+    for (const r of lock.refused) report.skipped.push(`${r.folder}: lock refused (${r.findings.map((f) => f.rule).join(', ')})`);
+  }
   console.log(JSON.stringify({ added: report.added.length, unchanged: report.unchanged, skipped: report.skipped }, null, 2));
 }
 

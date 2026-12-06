@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-06",
- "skillCount": 783,
+ "skillCount": 808,
  "topics": {
   "landing": {
    "skills": [
@@ -429,6 +429,15 @@
      ]
     },
     {
+     "name": "design",
+     "trust": "vetted",
+     "rules": [
+      "Safe zones: critical content in central 70-80%",
+      "One CTA per banner, bottom-right, min 44px height",
+      "Max 2 fonts, min 16px body, ≥32px headline"
+     ]
+    },
+    {
      "name": "di-ad-creative",
      "trust": "di",
      "rules": [
@@ -436,15 +445,6 @@
       "Big type. The hook is the image: 2 to 5 words at 12-20% of canvas height, one accent word. Use when the message is the product (software, services, offers).",
       "Proof card. A real number or review in giant type, the brand small, the CTA clear. Use for retargeting and B2B.",
       "Before / after split. Two halves, one change. Labels on each half. Use for tools, fitness, cleaning, edits."
-     ]
-    },
-    {
-     "name": "design",
-     "trust": "vetted",
-     "rules": [
-      "Safe zones: critical content in central 70-80%",
-      "One CTA per banner, bottom-right, min 44px height",
-      "Max 2 fonts, min 16px body, ≥32px headline"
      ]
     },
     {
@@ -473,7 +473,7 @@
      ]
     }
    ],
-   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nSafe zones: critical content in central 70-80% of canvas\nCTA: one per banner, bottom-right, min 44px height, action verb\nTypography: max 2 fonts, min 16px body, ≥32px headline\nEm dashes in posts. Use a period or a line break.\nGet transcript — use Whisper, Descript, or your podcast host's transcription\nCheck what's connected. Ask the user what they schedule with.\nProduct hero. Product huge, cropped boldly, headline in the clear space, CTA bottom. Use when the product is visual.\nBig type. The hook is the image: 2 to 5 words at 12-20% of canvas height, one accent word. Use when the message is the product (software, services, offers).\nProof card. A real number or review in giant type, the brand small, the CTA clear. Use for retargeting and B2B.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nAccessibility requirements (contrast ratios for digital use)"
+   "guidance": "One focal point, one message, one action. If you need two, make two pieces.\nUse tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape.\nSafe zones: critical content in central 70-80% of canvas\nCTA: one per banner, bottom-right, min 44px height, action verb\nTypography: max 2 fonts, min 16px body, ≥32px headline\nEm dashes in posts. Use a period or a line break.\nGet transcript — use Whisper, Descript, or your podcast host's transcription\nCheck what's connected. Ask the user what they schedule with.\nSafe zones: critical content in central 70-80%\nOne CTA per banner, bottom-right, min 44px height\nMax 2 fonts, min 16px body, ≥32px headline\nProduct hero. Product huge, cropped boldly, headline in the clear space, CTA bottom. Use when the product is visual.\nBig type. The hook is the image: 2 to 5 words at 12-20% of canvas height, one accent word. Use when the message is the product (software, services, offers).\nProof card. A real number or review in giant type, the brand small, the CTA clear. Use for retargeting and B2B.\nAvoid — anything that must not appear in the identity?\nUse case — where will the identity live? (digital, print, packaging, signage)\n2 sentences on what this means in practice for this brand's visual decisions\nAccessibility requirements (contrast ratios for digital use)"
   },
   "deck": {
    "skills": [

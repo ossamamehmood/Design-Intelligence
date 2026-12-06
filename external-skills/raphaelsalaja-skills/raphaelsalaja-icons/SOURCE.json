@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/icons",
+  "repo": "https://github.com/raphaelsalaja/skills",
+  "branch": "main",
+  "commit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+  "path": "skills/icons",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.280Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [
+    {
+      "path": "*.html",
+      "files": 1,
+      "kb": 144,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1232,6 +1232,33 @@
     }
   },
   {
+    "name": "di_check_skill",
+    "title": "Check a skill",
+    "description": "Check a SKILL.md before you use, share or add it: the Agent Skills authoring rules (name, description that says when to use it, sections, steps, examples, what to avoid, a final checklist, under 500 lines, nothing dated) plus DI's security scan (prompt injection, concealment, hidden Unicode, piped shell commands, credential paths, exfiltration, destructive commands). Returns a 0-100 score, every failed check with its fix, and the scan findings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "skill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200000,
+          "description": "The full SKILL.md text."
+        }
+      },
+      "required": [
+        "skill"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Check a skill",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "di_run_skill_script",
     "title": "Run an approved skill script",
     "description": "Run a script from a skill's scripts/ folder in a sandboxed child process (temp working dir, no API keys or tokens in its environment, 60 s timeout). Only works for skills the owner approved locally with `di skills approve <name>`.",

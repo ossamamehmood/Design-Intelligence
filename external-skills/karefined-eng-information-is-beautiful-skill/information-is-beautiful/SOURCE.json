@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/karefined-eng/information-is-beautiful-skill/tree/414817340bc0626a52a1fda272394060cab3f611/skills/information-is-beautiful",
+  "repo": "https://github.com/karefined-eng/information-is-beautiful-skill",
+  "branch": "main",
+  "commit": "414817340bc0626a52a1fda272394060cab3f611",
+  "path": "skills/information-is-beautiful",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.328Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/chart-matcher.md",
+    "references/creative-moves.md",
+    "references/emotional-intent.md",
+    "references/palettes.md",
+    "references/quality-checklist.md",
+    "references/sources.md",
+    "references/ted-law-mapping.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

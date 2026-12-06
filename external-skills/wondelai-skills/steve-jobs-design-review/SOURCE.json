@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/wondelai/skills/tree/436074a61568d7805e94607bdedec4a73784a6da/steve-jobs-design-review",
+  "repo": "https://github.com/wondelai/skills",
+  "branch": "main",
+  "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+  "path": "steve-jobs-design-review",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.238Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/case-studies.md",
+    "references/demo-culture.md",
+    "references/end-to-end-experience.md",
+    "references/review-protocol.md",
+    "references/simplicity-and-focus.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

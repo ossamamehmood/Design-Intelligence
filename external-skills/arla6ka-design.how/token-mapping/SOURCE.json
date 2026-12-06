@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/token-mapping",
+  "repo": "https://github.com/arla6ka/design.how",
+  "branch": "main",
+  "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+  "path": "skills/token-mapping",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.200Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/mapping-rules.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

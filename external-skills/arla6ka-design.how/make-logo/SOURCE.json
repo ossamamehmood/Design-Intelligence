@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-logo",
+  "repo": "https://github.com/arla6ka/design.how",
+  "branch": "main",
+  "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+  "path": "skills/make-logo",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.199Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/building.md",
+    "references/distance.md",
+    "references/logo-book.md",
+    "references/measuring.md",
+    "references/sources.md",
+    "scripts/calibration.json"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 13,
+      "kb": 99,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

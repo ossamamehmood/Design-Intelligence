@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/build-design-system",
+  "repo": "https://github.com/arla6ka/design.how",
+  "branch": "main",
+  "commit": "1ce5304466db2ba47a7a7524603e86df77c702bd",
+  "path": "skills/build-design-system",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.168Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/components.md",
+    "references/glossary.md",
+    "references/taste.md",
+    "references/tokens.md",
+    "references/traps.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 6,
+      "kb": 249,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}
