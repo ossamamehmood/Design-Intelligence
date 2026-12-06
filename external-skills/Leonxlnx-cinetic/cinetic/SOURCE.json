@@ -1,0 +1,61 @@
+{
+  "source": "https://github.com/Leonxlnx/cinetic/tree/95252313ff821e8c450455e13bdf013acb557369/skills/cinetic",
+  "repo": "https://github.com/Leonxlnx/cinetic",
+  "branch": "main",
+  "commit": "95252313ff821e8c450455e13bdf013acb557369",
+  "path": "skills/cinetic",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.933Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "kit/public/logos/CREDITS.md",
+    "kit/public/logos/logos.json",
+    "kit/scripts/footage-recipes.json",
+    "kit/scripts/logo-brands.json",
+    "kit/scripts/music-shortlist.json",
+    "kit/scripts/sfx-catalogue.json",
+    "kit/src/films/README.md",
+    "kit/src/films/forge/BEATS.md",
+    "references/INDEX.md",
+    "references/assets.md",
+    "references/film-grammar.md",
+    "references/formats.md",
+    "references/kit.md",
+    "references/library-camera.md",
+    "references/library-designs.md",
+    "references/library-fx.md",
+    "references/library-grounds.md",
+    "references/library-hosts.md",
+    "references/library-objects.md",
+    "references/library-turns.md",
+    "references/library-type.md",
+    "references/library-ui.md",
+    "references/library.md",
+    "references/motion/camera.md",
+    "references/motion/cards-ui.md",
+    "references/motion/effects.md",
+    "references/motion/entrances.md",
+    "references/motion/exits.md",
+    "references/motion/imagery.md",
+    "references/motion/text.md",
+    "references/motion/turns.md",
+    "references/rendering.md",
+    "references/sound-design.md",
+    "references/taste.md",
+    "references/type.md",
+    "references/worlds.md"
+  ],
+  "excluded": [
+    {
+      "path": "kit/",
+      "files": 334,
+      "kb": 2772,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+}

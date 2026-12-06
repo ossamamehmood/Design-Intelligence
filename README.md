@@ -26,7 +26,7 @@
   <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-661%20vetted-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-735%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-28%20tools-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-172%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
@@ -264,12 +264,12 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 23 packs and 661 vetted skills ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 735 vetted skills ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
-| **DI packs** ([`skills/`](skills), 23) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design` and 10 more | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 661, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
+| **Vetted packs** ([`external-skills/`](external-skills), 735, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 <details>
@@ -290,6 +290,10 @@ DI connects 1,803 skills to its pipeline and makes every one usable from any AI.
 | GreenSock | 8 GSAP skills (core, timeline, ScrollTrigger, plugins, performance, React, frameworks, utils) | MIT |
 | jakubkrehel | 14: `better-ui`, `-typography`, `-colors`, `-motion`, `-accessibility`, `-layout`, `-writing`, `-interface`, `interface-review`, `explain-interface`, `build-design`, `variant`, `break`, `state-machine` | MIT |
 | Open Design (nexu-io) | `deck-swiss-international`, `brandkit`, `brand-extract`, `reference-design-contract`, `article-magazine`, `data-report`, `mockup-device-3d`, `frame-liquid-bg-hero`, `redesign-skill`, `soft-skill`, `brutalist-skill`, `imagegen-frontend-web`, `review-animations` | Apache-2.0 (Taste-family and `review-animations`: MIT, licences kept) |
+| Diagrams, slides and type | `diagram-design` (Cathryn Lavery), 8 slide systems (SlideSpeak), `academic-pptx`, `typography` (Practical Typography rules) | MIT |
+| Taste and anti-slop | `antislop` (7 skills), `unslop-anything`, `antialgorithm`, `design-taste`, `ui-taste`, `awwwards` + `jury` (juliobsz), `awwwards-ui-design` | MIT |
+| Motion and film | `cinetic`, `bang-motion`, `kinetic-typography`, `huashu-motion`, `huashu-art-motion` | MIT |
+| Website lifecycle (Rampstack) | 34 design and UX skills: forms, onboarding, booking, calculators, configurators, brand strategy, art direction, design systems, IA, usability testing | MIT |
 | Corey Haines: conversion | `copywriting`, `copy-editing`, `cro`, `onboarding`, `paywalls`, `popups`, `pricing`, `signup`, `marketing-psychology`, `ad-creative`, `site-architecture`, `social` | MIT |
 
 </details>
@@ -543,7 +547,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 ## Credits & licences
 
 - **Design Intelligence:** [MIT](LICENSE), © 2026 Ossama Mehmood. Use it, change it and ship it, commercial work included.
-- **Bundled third-party skills:** 661 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
+- **Bundled third-party skills:** 735 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
   - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
   - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
   - Uizze: MIT / Apache-2.0.

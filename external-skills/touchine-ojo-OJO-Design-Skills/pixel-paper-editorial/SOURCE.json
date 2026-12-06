@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/touchine-ojo/OJO-Design-Skills/tree/3ef911afdc605395a9d74b39eacd0298b70960f9/skills/pixel-paper-editorial",
+  "repo": "https://github.com/touchine-ojo/OJO-Design-Skills",
+  "branch": "main",
+  "commit": "3ef911afdc605395a9d74b39eacd0298b70960f9",
+  "path": "skills/pixel-paper-editorial",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.085Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/collage-hero.md",
+    "references/design-system.md",
+    "references/web-design.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 9,
+      "kb": 11159,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

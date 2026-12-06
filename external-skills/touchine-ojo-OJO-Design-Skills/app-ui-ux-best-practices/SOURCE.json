@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/touchine-ojo/OJO-Design-Skills/tree/3ef911afdc605395a9d74b39eacd0298b70960f9/skills/app-ui-ux-best-practices",
+  "repo": "https://github.com/touchine-ojo/OJO-Design-Skills",
+  "branch": "main",
+  "commit": "3ef911afdc605395a9d74b39eacd0298b70960f9",
+  "path": "skills/app-ui-ux-best-practices",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.080Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/anti-patterns.md",
+    "references/component-libraries.md",
+    "references/component-recipe.md",
+    "references/design-audit.md",
+    "references/hero-enrichment.md",
+    "references/icon-guidelines.md",
+    "references/material-metaphor.md",
+    "references/motion-system.md",
+    "references/visual-tokens.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

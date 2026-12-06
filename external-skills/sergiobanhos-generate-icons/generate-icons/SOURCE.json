@@ -1,0 +1,84 @@
+{
+  "source": "https://github.com/sergiobanhos/generate-icons/tree/e407e6d28d8a6f4c4a81f31da6c7bc18380e7712/",
+  "repo": "https://github.com/sergiobanhos/generate-icons",
+  "branch": "main",
+  "commit": "e407e6d28d8a6f4c4a81f31da6c7bc18380e7712",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.056Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "assets/style-starters/app-icon-glossy.json",
+    "assets/style-starters/duotone-filled.json",
+    "assets/style-starters/flat-color.json",
+    "assets/style-starters/hand-drawn.json",
+    "assets/style-starters/outline.json",
+    "assets/style-starters/pixel.json",
+    "assets/style-starters/soft-3d-gradient.json",
+    "assets/style-starters/solid.json",
+    "examples/README.md",
+    "examples/duotone-filled/icon-style.json",
+    "examples/duotone-filled/icons.json",
+    "examples/duotone-filled/react/README.md",
+    "examples/duotone-filled/react/manifest.json",
+    "examples/outline/icon-style.json",
+    "examples/outline/icons.json",
+    "examples/outline/react/README.md",
+    "examples/outline/react/manifest.json",
+    "references/accessibility.md",
+    "references/combining-styles.md",
+    "references/drawing-guide.md",
+    "references/integration.md",
+    "references/interview.md",
+    "references/licensing.md",
+    "references/source-format.md",
+    "references/style-detection.md",
+    "references/styles/app-icon-glossy.md",
+    "references/styles/duotone-filled.md",
+    "references/styles/flat-color.md",
+    "references/styles/hand-drawn.md",
+    "references/styles/outline.md",
+    "references/styles/pixel.md",
+    "references/styles/soft-3d-gradient.md",
+    "references/styles/solid.md",
+    "references/third-party-marks.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 1,
+      "kb": 93,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 4,
+      "kb": 2417,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 60,
+      "kb": 193,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 6,
+      "kb": 116,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+}

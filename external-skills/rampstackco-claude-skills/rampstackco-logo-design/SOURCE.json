@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/logo-design",
+  "repo": "https://github.com/rampstackco/claude-skills",
+  "branch": "main",
+  "commit": "9d281db6e7a5c4a0084ba89c91633a07f5f7e42b",
+  "path": "skills/logo-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.685Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/application-contexts.md",
+    "references/architectures-explained.md",
+    "references/category-conventions.md",
+    "references/client-package.md",
+    "references/example-variant-spec.md",
+    "references/symbol-approaches.md",
+    "references/typographic-registers.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -1,0 +1,53 @@
+{
+  "source": "https://github.com/h3nryprod01/design-taste/tree/3218793173ba67d88840296a45b0aec189d0a224/",
+  "repo": "https://github.com/h3nryprod01/design-taste",
+  "branch": "main",
+  "commit": "3218793173ba67d88840296a45b0aec189d0a224",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.105Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".claude-plugin/plugin.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSES/Apache-2.0.txt",
+    "NOTICE",
+    "README.md",
+    "SKILL.md",
+    "reference/anti-slop.md",
+    "reference/core-rules.md",
+    "reference/design-systems.md",
+    "reference/interaction-states.md",
+    "reference/motion.md",
+    "reference/pre-flight.md",
+    "scripts/upstream-snapshot.txt"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 2,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 7,
+      "kb": 528,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 6,
+      "kb": 57,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 4,
+      "kb": 1012,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

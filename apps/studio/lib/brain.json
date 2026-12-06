@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-06",
- "skillCount": 684,
+ "skillCount": 760,
  "topics": {
   "landing": {
    "skills": [
@@ -29,8 +29,8 @@
      "name": "di-landing-pages",
      "trust": "di",
      "rules": [
-      "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
-      "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
+      "Every paused frame should look like a poster. Motion amplifies a composition; it never rescues one.",
+      "Fixed UI (nav, corner labels, a sound toggle) never collides with content. Over imagery, use a scrim or mix-blend-mode: difference.",
       "Specific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).",
       "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
      ]
@@ -85,16 +85,15 @@
      ]
     }
    ],
-   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nComparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.\nUse cases / audiences: tabs or cards per role, each with a specific scenario.\nSpecific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
+   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nEvery paused frame should look like a poster. Motion amplifies a composition; it never rescues one.\nFixed UI (nav, corner labels, a sound toggle) never collides with content. Over imagery, use a scrim or mix-blend-mode: difference.\nSpecific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
   },
   "app": {
    "skills": [
     {
-     "name": "ui-radar",
-     "trust": "vetted",
+     "name": "di-ux-principles",
+     "trust": "di",
      "rules": [
-      "Keep zero to three strong references. One can be enough.",
-      "any brand-specific element that must not be copied."
+      "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."
      ]
     },
     {
@@ -118,10 +117,21 @@
      ]
     },
     {
-     "name": "di-ux-principles",
-     "trust": "di",
+     "name": "nielsen-usability-heuristics",
+     "trust": "vetted",
      "rules": [
-      "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."
+      "Never leave a user wondering whether an action was registered",
+      "Use terminology the target audience uses, not what the engineering team uses",
+      "Use the same label for the same action across the entire product",
+      "Do not rename standard web patterns (e.g. calling a \"breadcrumb\" a \"path trail\")"
+     ]
+    },
+    {
+     "name": "ui-radar",
+     "trust": "vetted",
+     "rules": [
+      "Keep zero to three strong references. One can be enough.",
+      "any brand-specific element that must not be copied."
      ]
     },
     {
@@ -145,16 +155,6 @@
      ]
     },
     {
-     "name": "web-design-engineer",
-     "trust": "vetted",
-     "rules": [
-      "Prefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch",
-      "Use text-wrap: pretty for better line breaking",
-      "Use @container queries for component-level responsiveness",
-      "❌ Using emoji as icon substitutes (\"I don't have an icon library, so I'll use 🚀 ⚡ ✨ as fillers\")"
-     ]
-    },
-    {
      "name": "frontend-ui-standards",
      "trust": "vetted",
      "rules": [
@@ -165,7 +165,7 @@
      ]
     }
    ],
-   "guidance": "Keep zero to three strong references. One can be enough.\nany brand-specific element that must not be copied.\nCheck against all rules in the guidelines\nGet the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha\nReview the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nJakob: use conventions users already know (logo top-left goes home, cart top-right).\nSpacing is structure. Use an 8 px grid. Tighter gaps group related elements; generous gaps let hero content breathe.\nModal inside modal — use a page or drawer for complex flows\nDisabled submit with no explanation — always indicate what's missing\nDo not silently mix Material 2 rules into Material 3.\nStart from the user’s task, content, hierarchy, and platform before styling.\nUse semantic design tokens instead of scattered one-off values.\nPrefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch\nUse text-wrap: pretty for better line breaking\nUse @container queries for component-level responsiveness"
+   "guidance": "Jakob: use conventions users already know (logo top-left goes home, cart top-right).\nCheck against all rules in the guidelines\nGet the latest commit SHA: gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha\nReview the changes, then update the Source URL and SHA-256 above (shasum -a 256 references/command.md)\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nNever leave a user wondering whether an action was registered\nUse terminology the target audience uses, not what the engineering team uses\nUse the same label for the same action across the entire product\nKeep zero to three strong references. One can be enough.\nany brand-specific element that must not be copied.\nSpacing is structure. Use an 8 px grid. Tighter gaps group related elements; generous gaps let hero content breathe.\nModal inside modal — use a page or drawer for complex flows\nDisabled submit with no explanation — always indicate what's missing\nDo not silently mix Material 2 rules into Material 3.\nStart from the user’s task, content, hierarchy, and platform before styling.\nUse semantic design tokens instead of scattered one-off values."
   },
   "dashboard": {
    "skills": [
@@ -585,9 +585,12 @@
      ]
     },
     {
-     "name": "sp-brand-kit",
-     "trust": "vetted",
-     "rules": []
+     "name": "di-graphic-design",
+     "trust": "di",
+     "rules": [
+      "One focal point, one message, one action. If you need two, make two pieces.",
+      "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
+     ]
     },
     {
      "name": "brand",
@@ -595,12 +598,9 @@
      "rules": []
     },
     {
-     "name": "di-graphic-design",
-     "trust": "di",
-     "rules": [
-      "One focal point, one message, one action. If you need two, make two pieces.",
-      "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
-     ]
+     "name": "sp-brand-kit",
+     "trust": "vetted",
+     "rules": []
     },
     {
      "name": "logo-design",
@@ -771,13 +771,13 @@
      ]
     },
     {
-     "name": "web-design-engineer",
+     "name": "taste-design",
      "trust": "vetted",
      "rules": [
-      "Prefer brand colors for palette; when more colors are needed, derive harmonious variants using oklch() — never invent new hues from scratch",
-      "Use text-wrap: pretty for better line breaking",
-      "Use @container queries for component-level responsiveness",
-      "❌ Using emoji as icon substitutes (\"I don't have an icon library, so I'll use 🚀 ⚡ ✨ as fillers\")"
+      "Use absolute neutral bases (Zinc/Slate) with high-contrast singular accents",
+      "Never use pure black (#000000) — use Off-Black, Zinc-950, or Charcoal",
+      "Dashboard Constraint: Use Sans-Serif pairings exclusively (Geist + Geist Mono or Satoshi + JetBrains Mono)",
+      "High-Density Override: When density exceeds 7, all numbers must use Monospace"
      ]
     }
    ],
@@ -872,9 +872,9 @@
      "trust": "di",
      "rules": [
       "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.",
-      "Content is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.",
-      "prefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.",
-      "Count-ups keep the final value in the DOM and skip values like \"24/7\"."
+      "Count-ups keep the final value in the DOM and skip values like \"24/7\".",
+      "Frame 0 is never empty and already moving. No static title card to open.",
+      "The biggest word names the benefit or the product, never the problem or the input."
      ]
     },
     {
@@ -942,7 +942,7 @@
      ]
     }
    ],
-   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nContent is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.\nprefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.\nKinetic type: words rise 0.55 em out of a 14 px blur with 50-120 ms stagger. One gradient or accent word per line. Max six words per card, held at least 1.2 s.\nReal UI, framed. Screenshots of real output in Browser and Phone frames, scrolling slowly, with annotation boxes (mono labels) that appear on beats.\nTransitions: dive into the carrier (scale 5x with blur), whip (translateX 260 px + 10 px blur in 0.3 s), or slide-up cut with blur for beat montages. Pick two kinds and repeat them.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nQuick: faster is almost always better in UI\nDon't animate for the sake of it\nKeep animations under 400ms for responsive feel"
+   "guidance": "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.\nCount-ups keep the final value in the DOM and skip values like \"24/7\".\nFrame 0 is never empty and already moving. No static title card to open.\nKinetic type: words rise 0.55 em out of a 14 px blur with 50-120 ms stagger. One gradient or accent word per line. Max six words per card, held at least 1.2 s.\nReal UI, framed. Screenshots of real output in Browser and Phone frames, scrolling slowly, with annotation boxes (mono labels) that appear on beats.\nTransitions: dive into the carrier (scale 5x with blur), whip (translateX 260 px + 10 px blur in 0.3 s), or slide-up cut with blur for beat montages. Pick two kinds and repeat them.\nSound is not optional. A silent explainer feels unfinished. Write a score in code: a low bed, a hit on each new shot, a lift on the last line.\nCards and images, not lines. A single bar or line moving across the screen reads as static. Every shot uses cards, real images or objects that move in depth.\nLogos fill their card and come from the real files. A logo floating small in a big box looks wrong.\nA phone recording is often HEVC and full range. Uploaded as is, it can come out washed out or re-encoded badly. Always export a fresh H.264, limited-range file, including after any edit.\nfaststart matters. Without -movflags +faststart the file cannot start playing until it has fully loaded.\nKeep the hook to two lines. Mine were short enough to read in a second: \"This Mac launch\" / \"is 100% code\".\nCoordination: elements in the same semantic group use the same duration and easing\nPreserve: keep animations that convey essential state information (loading spinners, progress)\nExample: \"Quick — UI motion is never slow; we respect users' time\"\nQuick: faster is almost always better in UI\nDon't animate for the sake of it\nKeep animations under 400ms for responsive feel"
   }
  },
  "packs": {
@@ -978,13 +978,19 @@
    "Would a designer screenshot this for inspiration? If not, what single change gets it there? Make that change.",
    "Remove test: delete one element. If nothing is lost, keep it deleted."
   ],
+  "di-diagrams": [
+   "Try the table first. If a three-column table says the same thing, use the table.",
+   "Lines run straight or with right-angle bends, never crossing if a re-order avoids it. Arrows only where direction matters.",
+   "Consistent nodes. One shape, one corner radius, one stroke width. A short type tag and a name, with an optional mono sub-label. Opaque fills, so lines never show through boxes.",
+   "Read direction: left to right or top to bottom, never both at once."
+  ],
   "di-graphic-design": [
    "One focal point, one message, one action. If you need two, make two pieces.",
    "Use tension: off-centre subject, a crop that breaks the frame, scale contrast, negative space as a shape."
   ],
   "di-landing-pages": [
-   "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
-   "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
+   "Every paused frame should look like a poster. Motion amplifies a composition; it never rescues one.",
+   "Fixed UI (nav, corner labels, a sound toggle) never collides with content. Over imagery, use a scrim or mix-blend-mode: difference.",
    "Specific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).",
    "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
   ],
@@ -1017,9 +1023,9 @@
   ],
   "di-motion-design": [
    "Animate only compositor properties: transform, opacity, filter, clip-path. Never width/height/top/left/margin/padding, and never transition: all.",
-   "Content is visible without JavaScript. Reveals hide content only under a .js class the runtime sets.",
-   "prefers-reduced-motion: reduce removes movement. Shaders and 3D render one still frame, count-ups show their final value, and marquees wrap and stop.",
-   "Count-ups keep the final value in the DOM and skip values like \"24/7\"."
+   "Count-ups keep the final value in the DOM and skip values like \"24/7\".",
+   "Frame 0 is never empty and already moving. No static title card to open.",
+   "The biggest word names the benefit or the product, never the problem or the input."
   ],
   "di-react-animation": [
    "Animate scale on layout elements carefully: children distort. Use layout=\"position\" for text-heavy elements.",
@@ -1045,11 +1051,15 @@
    "Never animate width, height, top, left, margin or padding on scroll. Use transform, opacity, clip-path and filter only.",
    "Never scroll-jack (no wheel listeners, no forced snap on long pages, no pinned sections longer than one screen)."
   ],
+  "di-slides": [
+   "Real charts. Bar axes start at zero, label the data directly instead of a legend, show the comparison that makes the point (vs last year, vs target), and cut gridlines to the minimum.",
+   "Facts are sourced. Every number has a source line, or is marked as an estimate. Never invent traction, market size or customer logos; a chart without the real numbers is labelled as sample data."
+  ],
   "di-typography": [
-   "Pick the display face for voice (what it says), the text face for reading (how long it holds attention).",
-   "Pairing rule: contrast in one axis (serif vs sans, or width, or weight), agreement in others (x-height, era, mood). Never two display faces.",
-   "Overuse penalty: don't reach for Inter, Roboto, Poppins, Montserrat or Open Sans for a flagship brand unless asked.",
-   "Fluid sizes with clamp(min, preferred vw, max); body never under 16 px on the web."
+   "Pick the unit by length: characters for a word or two, words for a line, lines for a paragraph. Per-character reveals on long copy feel busy.",
+   "Stagger lines 60-100 ms apart, words 40-70 ms, characters 20-40 ms, and keep the whole reveal near 800 ms.",
+   "Enter with a strong ease-out (for example cubic-bezier(0.16, 1, 0.3, 1)). A blur-in (12 px to 0 with opacity) reads as a focus pull; keep it short.",
+   "Check the start, middle and end frames: no clipped descenders, masks that fully hide the baseline, no flash of fallback font, and line breaks that match the final layout."
   ],
   "di-ux-principles": [
    "Jakob: use conventions users already know (logo top-left goes home, cart top-right)."

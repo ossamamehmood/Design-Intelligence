@@ -70,7 +70,9 @@ For any open-ended or ambitious request, load `di-creative-director` first: it r
 | `di-web-design` | websites and landing pages that convert |
 | `di-landing-pages` | one promise per page, hero patterns, a section library, launch checklists |
 | `di-vercel-grade-ui` | the quiet precision of developer tools: hairlines, states, keyboard paths, honest loading |
-| `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration |
+| `di-graphic-design` | posters, social, ads, thumbnails, decks, print, illustration, icon sets |
+| `di-slides` | decks by kind (pitch, consulting, academic, sales, training): one claim per slide, real charts, sourced numbers |
+| `di-diagrams` | architecture, flows, timelines and infographics in clean inline SVG, one focal point |
 | `di-ad-creative` | paid ads that stop the scroll: hooks, offers, placements, safe zones, variant matrices |
 | `di-logo-design` | logos from brief to SVG: types, concepts, geometry, wordmarks, lockups, size tests |
 | `di-copywriting` | the words when the brief has none: voice, promise, proof, action, headlines, microcopy |

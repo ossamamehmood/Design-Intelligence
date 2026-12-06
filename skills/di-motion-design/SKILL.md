@@ -55,3 +55,18 @@ Templates: `logo-sting` (1920×1080), `kinetic-type` (1080×1350), `product-reel
 2. Is there one hero moment per screen, with everything else quieter?
 3. Do repeated interactions feel instant (under 200 ms) and physically consistent (same spring family)?
 4. Run `di_audit_design` and confirm that motion and performance score 100 and `pause-control` is absent.
+
+## 6. Films, promos and openers
+
+- **Frame 0 is never empty** and already moving. No static title card to open.
+- **One subject per shot**, one thing to read. Interface appears one component at a time, large enough to read on a phone.
+- **No dead holds.** A result stays on screen until it can be read, with a little idle life (a drift, a breathing light), then turns into the next object. No cross-fades through an empty frame.
+- **The biggest word names the benefit or the product**, never the problem or the input.
+- **The background is never one flat colour.** Two layers at least (a base plus light, grain or a soft shape), from the palette, and it keeps moving.
+- **Build the poster frame first.** One frame worth keeping as the thumbnail, planned before the rest.
+- **Vertical and square cuts are re-laid out, never cropped.** Stack the composition, wrap type to two or three words a line, move the camera vertically.
+- **Deterministic rendering.** No `Date.now()` or `Math.random()` in the render path, and changing numbers use tabular figures with a fixed width so the layout doesn't jitter.
+- **Check frames, not vibes.** Look at the start, the key beats and the last frame before rendering the full video.
+- **Facts stay true.** No invented customer logos, testimonials or numbers presented as real.
+
+Sources: ideas from Leonxlnx/cinetic, bangtutorial/bang-motion and iart-ai/kinetic-typography-skills (MIT), vendored in `external-skills/`.

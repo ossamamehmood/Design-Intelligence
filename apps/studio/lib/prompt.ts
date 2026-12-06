@@ -109,10 +109,28 @@ const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; sa
 - Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.
 - Bold never breaks the basics, and DI checks each one in a real browser: text at 4.5:1 against what is actually behind it (small grey labels and text on accent fills fail first); buttons, links and nav items at least 44px tall; no element wider than ${k.height ? 'the canvas' : 'the viewport'}; every word fits its box at its size; reading text left-aligned.`;
 
+/** DI's own pack for each kind of job, on top of the three every design gets. */
+const KIND_PACKS: Record<string, string[]> = {
+  landing: ['di-landing-pages'],
+  deck: ['di-slides'],
+  carousel: ['di-ad-creative'],
+  social: ['di-ad-creative'],
+  story: ['di-ad-creative'],
+  poster: ['di-typography'],
+  brand: ['di-brand-identity'],
+  logo: ['di-logo-design'],
+  motion: ['di-motion-design'],
+  app: ['di-ux-principles'],
+  dashboard: ['di-ux-principles'],
+  mobile: ['di-ux-principles'],
+  system: ['di-typography'],
+  email: ['di-copywriting'],
+};
+
 export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
-  const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design']
+  const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design', ...(KIND_PACKS[kind.id] ?? [])]
     .flatMap((p) => (packs[p] ?? []).slice(0, 4));
   const lessons = (learned.lessons ?? (brain.lessons as Array<{ rule: string }>)).map((l) => `- ${l.rule}`).slice(0, 6);
   return [

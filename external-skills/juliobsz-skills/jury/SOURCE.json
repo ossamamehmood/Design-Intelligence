@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/juliobsz/skills/tree/65131d38dc5206b7cac77464fe98b40137d1a5fc/jury",
+  "repo": "https://github.com/juliobsz/skills",
+  "branch": "main",
+  "commit": "65131d38dc5206b7cac77464fe98b40137d1a5fc",
+  "path": "jury",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.555Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/calibration.md",
+    "references/quality-bar.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 58,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

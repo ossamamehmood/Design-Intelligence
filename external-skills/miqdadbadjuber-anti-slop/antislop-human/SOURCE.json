@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/miqdadbadjuber/anti-slop/tree/80ff9f6b59470c45bc1766d00e32c941449c97b8/skills/antislop-human",
+  "repo": "https://github.com/miqdadbadjuber/anti-slop",
+  "branch": "main",
+  "commit": "80ff9f6b59470c45bc1766d00e32c941449c97b8",
+  "path": "skills/antislop-human",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.458Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/A11Y-PATTERNS.md",
+    "references/WCAG.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.py",
+      "files": 2,
+      "kb": 11,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

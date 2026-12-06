@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/miqdadbadjuber/anti-slop/tree/80ff9f6b59470c45bc1766d00e32c941449c97b8/skills/antislop-pixel",
+  "repo": "https://github.com/miqdadbadjuber/anti-slop",
+  "branch": "main",
+  "commit": "80ff9f6b59470c45bc1766d00e32c941449c97b8",
+  "path": "skills/antislop-pixel",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.469Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "requirements.txt"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 10,
+      "kb": 127,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

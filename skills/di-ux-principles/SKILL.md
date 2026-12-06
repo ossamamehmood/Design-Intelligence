@@ -33,6 +33,17 @@ Default, hover, focus-visible, active, disabled, loading, empty, error, success,
 
 Single column, labels above fields, inline validation after blur, specific error text ("Use 8+ characters", not "Invalid"), keep user input on error, correct input types (`email`, `tel`, `inputmode="numeric"`), autofill attributes, group related fields, mark optional (not required) fields.
 
+## Multi-step forms, onboarding and booking
+
+- **Branch early.** Ask the use case or role first and skip steps that don't apply. People quit over fields that weren't for them.
+- **Honest progress.** If the number of steps depends on answers, say so ("about 3 more steps") instead of a progress bar that jumps.
+- **On submit with errors**, don't send. Move focus to the first error and scroll to it. Messages say how to fix it ("Phone number needs an area code").
+- **Save and resume** only helps if people trust it: say where it's saved and how to come back.
+- **Skipping setup** is allowed unless it truly can't be: say what they'll miss ("Without this, reports stay empty. Skip anyway?") and offer a way back in the product.
+- **Spam:** a hidden honeypot field costs real users nothing. Avoid puzzles unless abuse is real.
+- **After submit:** an inline success message for short forms, and a confirmation email for sign-ups, bookings and purchases.
+- **Booking:** ask the one question that prepares the call. If someone doesn't show, follow up a limited number of times, then stop.
+
 ## Feedback and trust
 
 Optimistic UI for reversible actions, undo instead of "Are you sure?", toasts for background results, confirmation only for destructive or costly actions, show system status always.
@@ -48,3 +59,5 @@ Bottom navigation for 3-5 primary destinations, thumb zone for primary actions, 
 ## Heuristic review (Nielsen, fast pass)
 
 Visibility of status, match with the real world, user control and undo, consistency, error prevention, recognition over recall, flexibility (shortcuts), minimalism, clear error recovery, help where needed. Report issues as: severity, where, why it hurts, the fix.
+
+Sources: the multi-step form, onboarding and booking section draws on rampstackco/claude-skills (MIT), vendored in `external-skills/`.

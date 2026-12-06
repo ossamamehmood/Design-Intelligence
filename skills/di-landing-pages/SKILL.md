@@ -64,6 +64,11 @@ Order below is a good default; reorder by what the reader doubts most.
 - Hover: buttons lift 1-2 px, cards light at the pointer.
 - The film plays only on click, with captions and sound off by default.
 - Everything has a reduced-motion and still-frame version (di-scroll-motion, di-react-motion-kit).
+- Every paused frame should look like a poster. Motion amplifies a composition; it never rescues one.
+- The first frame after load is the best frame of the page, not a warm-up.
+- If the background changes on scroll, all text colour follows it through one variable, and every state stays readable to the very end of the page.
+- Fixed UI (nav, corner labels, a sound toggle) never collides with content. Over imagery, use a scrim or `mix-blend-mode: difference`.
+- The native cursor stays visible. On touch, nothing depends on hover.
 
 ## 6. Copy rules
 
@@ -87,3 +92,9 @@ Order below is a good default; reorder by what the reader doubts most.
 - Mobile pass at 390 px; no horizontal scroll; tap targets 44 px.
 - Run DI's layout audit (`npm run layout` in DI Studio or `di_audit_design`) and fix every finding.
 - Ask: cover the logo. Could this page be anyone's? If yes, the signature is missing.
+
+## 9. Judge it like a jury
+
+Score your own page the way an awards jury would: design, usability, creativity and content, each starting at 6 out of 10. Every point above 6 has to be earned by something you can point at in a screenshot. Feedback is specific ("at 390 px the headline wraps to five lines; drop it to 14vw"), never vague ("the type needs work"). If you made the page in this conversation, say the score isn't independent.
+
+Sources: sections 5 and 9 draw on juliobsz/skills (`awwwards`, `jury`) and Nyx-abu/awwwards-ui-skill (MIT), vendored in `external-skills/`.

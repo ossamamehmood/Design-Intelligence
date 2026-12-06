@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/Nyx-abu/awwwards-ui-skill/tree/32951f164bc16be35346f4f772ae424c11332702/skills/awwwards_ui_design",
+  "repo": "https://github.com/Nyx-abu/awwwards-ui-skill",
+  "branch": "master",
+  "commit": "32951f164bc16be35346f4f772ae424c11332702",
+  "path": "skills/awwwards_ui_design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.187Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

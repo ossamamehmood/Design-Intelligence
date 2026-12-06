@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac/",
+  "repo": "https://github.com/Gabberflast/academic-pptx-skill",
+  "branch": "main",
+  "commit": "9f2b703ffe8d1449851617665ab1ffb3516d54ac",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.222Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "content_guidelines.md",
+    "slide_patterns.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.pdf",
+      "files": 1,
+      "kb": 190,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+}
