@@ -279,21 +279,23 @@ export const Canvas: React.FC = () => {
 // ===================================================================================================== 6. RANGE (light)
 const BOARDS: { src: string; x: number; y: number; w: number; h: number; label: string; meta: string }[] = [
   // top row, bottoms aligned at y = -140
-  { src: 'shots/post-ledgerly-light.jpg', x: -1040, y: -680, w: 432, h: 540, label: 'Ledgerly', meta: 'Post · 4:5' },
-  { src: 'shots/post-brewlab-green.jpg', x: -512, y: -680, w: 432, h: 540, label: 'Brewlab', meta: 'Post · 4:5' },
+  { src: 'shots/post-atelier.jpg', x: -1040, y: -680, w: 432, h: 540, label: 'Atelier Nord', meta: 'Post · 4:5' },
+  { src: 'shots/post-synthwave.jpg', x: -512, y: -680, w: 432, h: 540, label: 'Synthwave Fest', meta: 'Post · 4:5' },
   { src: 'shots/kiln-desktop.jpg', x: 0, y: -740, w: 960, h: 600, label: 'Kiln', meta: 'Website' },
   { src: 'shots/post-harbour-teal.jpg', x: 1040, y: -680, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
-  { src: 'shots/post-harbour-lineup.jpg', x: 1568, y: -680, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
-  { src: 'shots/deck-brewlab-problem.jpg', x: 2080, y: -680, w: 960, h: 540, label: 'Brewlab', meta: 'Deck · 16:9' },
-  // the four other showcase sites, cropped above their in-page app mock-ups
-  { src: 'shots/ledger-desktop.jpg', x: -1040, y: 0, w: 960, h: 525, label: 'Ledger Lane', meta: 'Website' },
+  { src: 'shots/post-mono.jpg', x: 1568, y: -680, w: 432, h: 540, label: 'Mono Studio', meta: 'Post · 4:5' },
+  { src: 'shots/dash-quant.jpg', x: 2080, y: -680, w: 960, h: 540, label: 'Quant', meta: 'Dashboard' },
+  // websites, cropped to their first screen, with a story at each end
+  { src: 'shots/story-stride.jpg', x: -1384, y: 0, w: 296, h: 525, label: 'Stride', meta: '9:16' },
+  { src: 'shots/nova-desktop.jpg', x: -1040, y: 0, w: 960, h: 525, label: 'Nova', meta: 'Website' },
   { src: 'shots/tidewell-desktop.jpg', x: 0, y: 0, w: 960, h: 525, label: 'Tidewell', meta: 'Website' },
   { src: 'shots/orbit-desktop.jpg', x: 1040, y: 0, w: 960, h: 525, label: 'Orbit', meta: 'Website' },
   { src: 'shots/noma-desktop.jpg', x: 2080, y: 0, w: 960, h: 525, label: 'Noma Coffee', meta: 'Website' },
+  { src: 'shots/story-halo.jpg', x: 3120, y: 0, w: 296, h: 525, label: 'Halo', meta: '9:16' },
   // bottom row
   { src: 'shots/deck-brewlab-title.jpg', x: -1040, y: 625, w: 960, h: 540, label: 'Brewlab', meta: 'Deck · 16:9' },
-  { src: 'shots/deck-ledgerly-title.jpg', x: 0, y: 625, w: 960, h: 540, label: 'Ledgerly', meta: 'Deck · 16:9' },
-  { src: 'shots/post-brewlab-cream.jpg', x: 1040, y: 625, w: 432, h: 540, label: 'Brewlab', meta: 'Post · 4:5' },
+  { src: 'shots/dash-fleet.jpg', x: 0, y: 625, w: 960, h: 540, label: 'Volt Logistics', meta: 'Dashboard' },
+  { src: 'shots/post-vault.jpg', x: 1040, y: 625, w: 432, h: 540, label: 'Vault', meta: 'Post · 4:5' },
   { src: 'shots/post-harbour-dark.jpg', x: 1568, y: 625, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
   { src: 'shots/deck-harbour-title.jpg', x: 2080, y: 625, w: 960, h: 540, label: 'Harbour Lights', meta: 'Deck · 16:9' },
 ];
@@ -302,8 +304,8 @@ const BOARDS: { src: string; x: number; y: number; w: number; h: number; label: 
 export const Range: React.FC = () => {
   const frame = useCurrentFrame();
   const t = T(frame);
-  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.05, 0.7, 0.4, 0.385], { ...clamp, easing: INOUT });
-  const cx = interpolate(t, [CUE.flipLight, 32.6], [480, 1000], { ...clamp, easing: INOUT });
+  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.05, 0.7, 0.385, 0.37], { ...clamp, easing: INOUT });
+  const cx = interpolate(t, [CUE.flipLight, 32.6], [480, 1016], { ...clamp, easing: INOUT });
   const cy = interpolate(t, [CUE.flipLight, 32.6], [262, 212], { ...clamp, easing: INOUT });
   const pill = prog(frame, 32.5, 0.5);
   return (
@@ -435,8 +437,10 @@ export const Sign: React.FC = () => {
         <div
           style={{
             font: `600 108px ${F.sans}`, letterSpacing: '-0.05em', color: D.text, lineHeight: 1,
-            // The extra right padding keeps the optical edge of the last letter inside the mask.
-            paddingRight: '0.05em', marginRight: '-0.05em',
+            // The mask only paints inside this box. lineHeight 1 leaves the tails of the g's below it, so they were cut
+            // off; the bottom padding gives them room and the negative margin keeps the lockup where it was. The extra
+            // right padding does the same for the optical edge of the last letter.
+            paddingRight: '0.05em', marginRight: '-0.05em', paddingBottom: '0.24em', marginBottom: '-0.24em', paddingTop: '0.04em', marginTop: '-0.04em',
             opacity: Math.min(1, word * 1.6),
             // A soft edge, not a hard cut: the word comes out of the mark like ink through a feathered gate.
             WebkitMaskImage: `linear-gradient(90deg, #000 ${word * 112 - 12}%, transparent ${word * 112}%)`,
@@ -449,7 +453,7 @@ export const Sign: React.FC = () => {
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 502, textAlign: 'center', font: `600 104px ${F.sans}`, letterSpacing: '-0.055em', lineHeight: 1.02, opacity: 1 - tagOut, filter: `blur(${tagOut * 8}px)` }}>
         <div style={{ color: D.text, opacity: tag, transform: `translateY(${(1 - tag) * 22}px)`, filter: `blur(${(1 - tag) * 8}px)` }}>Brief in.</div>
-        <div style={{ color: D.muted, opacity: tag2, transform: `translateY(${(1 - tag2) * 22}px)`, filter: `blur(${(1 - tag2) * 8}px)` }}>Finished design out.</div>
+        <div style={{ color: D.muted, opacity: tag2, transform: `translateY(${(1 - tag2) * 22}px)`, filter: `blur(${(1 - tag2) * 8}px)`, paddingBottom: '0.22em', marginBottom: '-0.22em' }}>Finished design out.</div>
       </div>
       {/* The same chip the landing page opens with, so the film ends where the site begins. */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 760, display: 'flex', justifyContent: 'center', opacity: chip * (1 - tagOut), transform: `translateY(${(1 - chip) * 14}px)` }}>

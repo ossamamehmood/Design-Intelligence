@@ -74,7 +74,10 @@ export const Words: React.FC<{ text: string; at: number; stagger?: number; style
         return (
           <span key={i} style={{ display: 'inline-block', whiteSpace: 'pre' }}>
             <span style={{
-              display: 'inline-block', transform: `translateY(${(1 - p) * 0.4 - o * 0.25}em)`, opacity: p * (1 - o),
+              // The padding gives g, j, p, q and y room inside the box, so the blur and any mask never trim their tails;
+              // the negative margin hands that room back so the line doesn't move.
+              display: 'inline-block', paddingBottom: '0.22em', marginBottom: '-0.22em',
+              transform: `translateY(${(1 - p) * 0.4 - o * 0.25}em)`, opacity: p * (1 - o),
               filter: `blur(${(1 - p) * 10 + o * 8}px)`, color: dim.includes(w.replace(/[.,]/g, '')) ? dimColor : undefined,
             }}>{w}</span>{i < words.length - 1 ? ' ' : ''}
           </span>

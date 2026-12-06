@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.4.2" src="https://img.shields.io/badge/version-2.4.2-5A5CFF?style=flat-square" />
+  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-766%20vetted-1F2937?style=flat-square" />

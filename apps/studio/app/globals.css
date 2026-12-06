@@ -134,12 +134,20 @@ h1,
 h2,
 h3,
 h4 {
-  margin: 0;
+  /* Display type sets tight, so the tails of g, j, p, q and y hang below the line box. Safari crops blurred and masked
+     layers to that box, which clipped the tails while headings faded in. The padding puts the tails inside the box and
+     the negative margin hands the space back, so nothing moves. */
+  margin: 0 0 -0.16em;
+  padding-bottom: 0.16em;
   font-family: var(--font-display);
   font-weight: 560;
   letter-spacing: -0.04em;
   line-height: 1;
   text-wrap: balance;
+}
+/* A heading that ends its block keeps that room, so a wrapper that fades in as one piece covers the tails too. */
+:is(h1, h2, h3, h4):last-child {
+  margin-bottom: 0;
 }
 p {
   margin: 0;
@@ -315,6 +323,14 @@ p {
   opacity: 1;
   transform: none;
   filter: none;
+}
+/* Safari (and every iOS browser, which all run WebKit) crops a blurred layer to its box, so text that hangs outside
+   it flickers in clipped. Fade and lift there, no blur. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  .js [data-reveal],
+  .rise {
+    filter: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
