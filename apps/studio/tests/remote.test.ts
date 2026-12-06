@@ -92,3 +92,11 @@ test('the build screen never claims to be checking while the model is still writ
   assert.ok(buildStep({ plan: true, model: true, chars: 200000, kind: 'social' }).step < STEPS.length - 1, 'never "checking" while writing');
   assert.deepEqual(buildStep({ plan: true, model: true, chars: 10, kind: 'social', done: true }), { step: STEPS.length, progress: 1 });
 });
+
+test('the critic is told about photos that are still loading, and only then', async () => {
+  const { criticPrompt } = await import('../lib/critic');
+  assert.doesNotMatch(criticPrompt('A poster'), /still loading/);
+  assert.match(criticPrompt('A poster', 2), /2 photo areas are still loading/);
+  assert.match(criticPrompt(undefined, 1), /1 photo area is still loading/);
+  assert.doesNotMatch(criticPrompt('A poster', Number.NaN), /still loading/);
+});

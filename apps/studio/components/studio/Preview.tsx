@@ -22,7 +22,7 @@ export interface Picked {
 }
 export interface PreviewHandle {
   audit(): Promise<AuditResult>;
-  capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number; maxHeight?: number; quality?: number }): Promise<{ url: string; width: number; height: number }>;
+  capture(opts: { format: 'png' | 'jpeg'; scale?: number; selector?: string; index?: number; maxHeight?: number; quality?: number; waitImages?: number }): Promise<{ url: string; width: number; height: number; pendingImages?: number }>;
   layers(opts?: { selector?: string; index?: number }): Promise<LayerDoc>;
   setEditing(on: boolean): void;
   setPicking(on: boolean): void;
@@ -105,7 +105,7 @@ const Preview = forwardRef<PreviewHandle, Props>(function Preview({ html, width,
 
   useImperativeHandle(ref, () => ({
     audit: () => ask<AuditResult>({ type: 'audit' }, 'audit', 15_000),
-    capture: (o) => ask({ type: 'capture', ...o }),
+    capture: (o) => ask({ type: 'capture', ...o }, undefined, 45_000 + (o.waitImages ?? 0)),
     layers: (o = {}) => ask({ type: 'layers', ...o }, undefined, 90_000),
     setEditing: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'edit', on }, '*'),
     setPicking: (on) => frame.current?.contentWindow?.postMessage({ __di: 1, type: 'pick', on }, '*'),

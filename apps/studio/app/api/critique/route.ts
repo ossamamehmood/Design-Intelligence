@@ -1,5 +1,5 @@
 /**
- * POST /api/critique { image, kind, model?, arm?, archetype?, fontPairing?, brief? }
+ * POST /api/critique { image, kind, model?, arm?, archetype?, fontPairing?, brief?, pendingImages? }
  *   → DI's visual critic on a screenshot of the design: scores for typography, layout, colour, polish and
  *     originality, an overall 1-10, the weakest point and one concrete fix (see lib/critic.ts).
  *
@@ -21,7 +21,7 @@ const PER_DAY = Number(process.env.DI_CRITIQUE_DAILY_LIMIT ?? 80);
 const used = new Map<string, { day: string; n: number }>();
 
 export async function POST(req: Request) {
-  let body: { image?: string; kind?: string; model?: string; arm?: string; archetype?: string; fontPairing?: string; brief?: string; learn?: boolean };
+  let body: { image?: string; kind?: string; model?: string; arm?: string; archetype?: string; fontPairing?: string; brief?: string; learn?: boolean; pendingImages?: number };
   try {
     body = await req.json();
   } catch {
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   used.set(sid, u);
   if (used.size > 20000) used.clear();
 
-  const c = await critique(body.image, { brief: typeof body.brief === 'string' ? body.brief.slice(0, 400) : undefined, signal: AbortSignal.any([req.signal, AbortSignal.timeout(90_000)]) });
+  const c = await critique(body.image, { brief: typeof body.brief === 'string' ? body.brief.slice(0, 400) : undefined, pendingImages: typeof body.pendingImages === 'number' ? body.pendingImages : 0, signal: AbortSignal.any([req.signal, AbortSignal.timeout(90_000)]) });
   if (!c) return Response.json({ error: 'The critic is busy right now. Try again in a minute.' }, { status: 503 });
 
   if (learningEnabled() && body.learn !== false) {

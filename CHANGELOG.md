@@ -19,6 +19,7 @@ DI now works from any AI app, shows you something worth watching while it design
 - **Two critic rounds:** a design still at 6/10 or lower after the critic's fix gets a second pass. DI keeps the best-rated version every time.
 - **Empty-space check:** posters, posts, stories and slides with a large empty band are sent back to be recomposed (bigger type or visual, or the layout spread over the whole canvas), never padded with made-up facts.
 - **Real fonts in critic screenshots:** web fonts are embedded before capture, so the critic judges the type you actually see. The critic is also told never to ask for addresses, prices or other facts the brief didn't give.
+- **The critic waits for the photos.** It used to take its screenshot the moment the page appeared, before photos arrived, then ask to "replace the empty block with an image" (the block was the image). Now it waits up to 40 seconds for the photos in view, and if any are still loading it is told to judge them as filled.
 
 ### 23 new skills (758 bundled)
 - From 10 MIT-licensed packs: typography audits, UI verification, UI animation and product design (mblode); design-system drift, component and token audits (design-system-ops); web and WebGL animation, shaders and particles (iart-ai); art direction, collateral design and brand strategy (zstvns); data visualisation, email design, generative art, motion and UI craft. All passed DI's security scan.

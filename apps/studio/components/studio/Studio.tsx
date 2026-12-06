@@ -486,11 +486,18 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       asked.add(v.id);
       setCritiques((c) => ({ ...c, [v.id]: 'busy' }));
       try {
-        const shot = await pv.current!.capture({ format: 'jpeg', scale: 1, maxHeight: 2000, quality: 0.7 });
+        // Photos arrive after the page does: give them up to 40 s, so the critic judges the real design.
+        const shot = await pv.current!.capture({ format: 'jpeg', scale: 1, maxHeight: 2000, quality: 0.7, waitImages: 40_000 });
+        if (live.current.version?.id !== v.id) {
+          // A newer version replaced it while the photos loaded: judge that one instead, if the user comes back.
+          asked.delete(v.id);
+          setCritiques(({ [v.id]: _, ...rest }) => rest);
+          return;
+        }
         const res = await fetch('/api/critique', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ image: shot.url, kind: k, brief, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
+          body: JSON.stringify({ image: shot.url, kind: k, brief, pendingImages: shot.pendingImages ?? 0, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
         });
         const c = res.ok ? ((await res.json()) as Critique) : null;
         setCritiques((all) => ({ ...all, [v.id]: c ?? 'off' }));

@@ -52,8 +52,16 @@ export function parseCritique(text: string, model: string): Critique | null {
 }
 
 /** Critiques one screenshot (a data: URL, PNG or JPEG) with the best free vision model available (lib/vision). */
-export async function critique(image: string, opts: { signal?: AbortSignal; brief?: string } = {}): Promise<Critique | null> {
-  const prompt = opts.brief ? `${RUBRIC}\n\nThe brief it was made for: ${opts.brief.slice(0, 400)}` : RUBRIC;
+/** The critic's prompt: the rubric, the brief, and a note about photos still loading (an empty frame there is a
+ *  photo on its way, not a design flaw). */
+export function criticPrompt(brief?: string, pendingImages = 0): string {
+  const n = Math.max(0, Math.min(20, Math.floor(pendingImages) || 0));
+  const loading = n ? `\n\n${n} photo area${n > 1 ? 's are' : ' is'} still loading and shows as a plain block or caption. Judge the design as if a fitting photo fills ${n > 1 ? 'them' : 'it'}; do not ask to replace or add an image there.` : '';
+  return (brief ? `${RUBRIC}\n\nThe brief it was made for: ${brief.slice(0, 400)}` : RUBRIC) + loading;
+}
+
+export async function critique(image: string, opts: { signal?: AbortSignal; brief?: string; pendingImages?: number } = {}): Promise<Critique | null> {
+  const prompt = criticPrompt(opts.brief, opts.pendingImages);
   return askVision(prompt, image, { maxTokens: 400, temperature: 0, signal: opts.signal, accept: parseCritique });
 }
 
