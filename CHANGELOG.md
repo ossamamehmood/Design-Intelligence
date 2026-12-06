@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.4.2
+
+Posters and posts learn from the right kind of design, and briefs about parties and nights out stop being read as warehouses.
+
+### Better references for graphic work
+- **The format now decides what a good reference is.** Posters, social posts, stories, carousels, brand boards, logo sheets, motion pieces and emails learn from brand-led references (media, retail, automotive). They never learn from a product UI like Figma, Notion or a fintech dashboard. App screens and dashboards prefer product UI. Landing pages and decks work as before. Before this, a jazz-night poster could be built from Figma's design guide.
+- **When a direction has no brand-led reference,** a graphic format draws from the whole library's brand-led references in the right light or dark mode.
+- **Industry words cover more briefs:** music now covers jazz, bands, albums and books, and new hints cover events, food and craft.
+
+### Brief understanding
+- "Warehouse" only means logistics when the brief is about running one (warehouse management, operations, software). A techno party in a Berlin warehouse is now music.
+- Music now covers techno, house, drum and bass, raves, club nights, DJ sets and record labels. Events now covers parties, galas, night markets, launch nights, exhibitions and fairs.
+
+### Model pool
+- Re-checked every keyless provider. Nine models are newly listed as free. Seven are too small to design a page (nano, small and sub-8B models, which DI filters out on purpose). The other two, MiniMax M3.1 Flash and Llama 3.3 70B, were rate limited every time they were tested, so they keep their current place until they can be measured. Production health: up, 20 models, none resting.
+- `scripts/test-free-models.ts --only` now takes several models at once.
+
 ## 2.4.1
 
 A cleaner film player, a real wall of DI's work on the landing page, and an end card that finally sits in the middle.

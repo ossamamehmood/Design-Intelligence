@@ -4,7 +4,7 @@
  * through the same audit the Studio preview uses. Nothing is marked as working unless it produced a design.
  *
  *   DI_TEST_PIN=1 npx next dev -p 3100        (the server must allow pinning one model per request)
- *   npx tsx scripts/test-free-models.ts --base http://localhost:3100 --kinds social,landing [--only kilo:model]
+ *   npx tsx scripts/test-free-models.ts --base http://localhost:3100 --kinds social,landing [--only kilo:a,blockrun:b]
  *     [--write lib/free-models.json] [--shots /tmp/shots] [--out /tmp/results.json]
  *
  * Every design is also judged by DI's visual critic (a free vision model; lib/critic.ts). Quality is 30% the server
@@ -27,7 +27,7 @@ const arg = (name: string, def = '') => {
 };
 const BASE = arg('base', 'http://localhost:3100');
 const KINDS = arg('kinds', 'social').split(',').filter(Boolean);
-const ONLY = arg('only');
+const ONLY = arg('only').split(',').filter(Boolean); // one or more provider:model signatures
 const PROVIDERS_ONLY = arg('providers').split(',').filter(Boolean);
 const WRITE = arg('write');
 const SHOTS = arg('shots');
@@ -111,7 +111,7 @@ async function designOnce(model: string, kind: string): Promise<Run & { html?: s
 
 async function main() {
   const list = (await (await fetch(`${BASE}/api/free?all=1`)).json()) as { providers: Array<{ provider: string; keyless: boolean; models: Array<{ id: string; context?: number }> }> };
-  const byProvider = list.providers.map((p) => ({ provider: p.provider, models: p.models.map((m) => ({ ...m, sig: `${p.provider}:${m.id}` })).filter((m) => !ONLY || m.sig === ONLY) })).filter((p) => p.models.length && (!PROVIDERS_ONLY.length || PROVIDERS_ONLY.includes(p.provider)));
+  const byProvider = list.providers.map((p) => ({ provider: p.provider, models: p.models.map((m) => ({ ...m, sig: `${p.provider}:${m.id}` })).filter((m) => !ONLY.length || ONLY.includes(m.sig)) })).filter((p) => p.models.length && (!PROVIDERS_ONLY.length || PROVIDERS_ONLY.includes(p.provider)));
   const total = byProvider.reduce((n, p) => n + p.models.length, 0);
   console.log(`Testing ${total} free models on ${byProvider.length} providers, kinds: ${KINDS.join(', ')}`);
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
