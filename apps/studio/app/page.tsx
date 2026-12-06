@@ -9,9 +9,7 @@ import LiveCanvas from '@/components/landing/LiveCanvas';
 import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
 import DesignWall from '@/components/landing/DesignWall';
-import Orbit from '@/components/landing/Orbit';
-import Spotlight from '@/components/landing/Spotlight';
-import { GALLERY, SHOWCASE, SPOTLIGHT, WALL } from '@/lib/showcase';
+import { SHOWCASE, WALL } from '@/lib/showcase';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
@@ -118,7 +116,6 @@ export default function Home() {
             <ul>
               <li><a href="#film">Film</a></li>
               <li><a href="#work">Work</a></li>
-              <li><a href="#gallery">Gallery</a></li>
               <li><a href="#how">How it works</a></li>
               <li><a href="#build">Skills</a></li>
               <li><Link href="/connect">Use anywhere</Link></li>
@@ -169,7 +166,6 @@ export default function Home() {
               <p className="sub">A brief goes in. DI picks a direction, sets the type and the grid, renders the page and checks it at every width, in front of you.</p>
             </header>
             <div className="hero-stage live-stage" data-reveal style={{ ['--i' as string]: 1 }}>
-              <span className="redline redline-x mono" aria-hidden="true"><i />1440<i /></span>
               <LiveCanvas />
             </div>
           </div>
@@ -195,11 +191,11 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head work-head" data-reveal>
               <div>
-                <Frame n="03">Work</Frame>
-                <h2>Real briefs, real output.<br /><span className="h-mute">Nothing retouched.</span></h2>
+                <Frame n="03">Featured work</Frame>
+                <h2>Featured work by DI Studio.<br /><span className="h-mute">Nothing retouched.</span></h2>
               </div>
               <div>
-                <p className="sub">Websites, app screens, phones, posts, stories, posters and decks, straight out of DI on free models. Hover a row to stop it, and open any site live.</p>
+                <p className="sub">Websites, dashboards, phones, posts, stories, posters, logos and decks, straight out of DI on free models. Hover a row to stop it, open any site live, or tap a piece to see it full size with its brief.</p>
                 <dl className="work-stats">
                   <div><dt>Pieces</dt><dd>{WALL.length}</dd></div>
                   <div><dt>Formats</dt><dd>{new Set(WALL.map((w) => w.kind)).size}</dd></div>
@@ -222,31 +218,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ------------------------------------------------------------------ gallery */}
-        <section id="gallery" className="sec gallery">
-          <div className="gal-bg" aria-hidden="true" />
-          <div className="wrap">
-            <header className="sec-head split gal-head" data-reveal>
-              <div>
-                <Frame n="04">Gallery</Frame>
-                <h2>Every format.<br /><span className="grad">One brain.</span></h2>
-              </div>
-              <div>
-                <p className="sub">Posters, posts, stories, brand boards, logo sheets, dashboards, app screens and decks. All made by DI on free models, picked from real runs, never retouched. Drag the ring to spin it, or tap the front piece to see it full size.</p>
-              </div>
-            </header>
-          </div>
-          <Orbit items={GALLERY} />
-          <div className="wrap">
-            <Spotlight items={SPOTLIGHT} />
-          </div>
-        </section>
-
         {/* ------------------------------------------------------------------ how */}
         <section id="how" className="sec how">
           <div className="wrap how-in">
             <header className="how-head" data-reveal>
-              <Frame n="05">Process</Frame>
+              <Frame n="04">Process</Frame>
               <h2>It decides before it types.</h2>
               <p className="sub">Most AI design tools start writing code straight away. DI works like a creative director first, then holds the model to its decisions. Here is one real run, Kiln, second by second.</p>
               <Link href="/studio" className="btn btn-ghost">Try a brief<Arrow /></Link>
@@ -272,7 +248,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head split" data-reveal>
               <div>
-                <Frame n="06">Standards</Frame>
+                <Frame n="05">Standards</Frame>
                 <h2>Same prompt. Different standards.</h2>
               </div>
               <p className="sub">Purple gradients on everything, emoji icons and lorem ipsum get caught before you see them. Drag the handle to compare.</p>
@@ -293,7 +269,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head split" data-reveal>
               <div>
-                <Frame n="07">Theme</Frame>
+                <Frame n="06">Theme</Frame>
                 <h2>Change the whole look in one click.</h2>
               </div>
               <p className="sub">Mode, colour, corners and type cascade across the entire design without rewriting a word. Leave them on Auto and DI picks what suits the direction, like a gradient for a tech brand and a solid accent for an editorial one.</p>
@@ -306,7 +282,7 @@ export default function Home() {
         <section id="make" className="sec make">
           <div className="wrap">
             <header className="sec-head" data-reveal>
-              <Frame n="08">Formats</Frame>
+              <Frame n="07">Formats</Frame>
               <h2>From a logo to a launch.</h2>
             </header>
             <div className="bento">
@@ -338,7 +314,7 @@ export default function Home() {
                   <img className="dd-post dd-b" src="/showcase/formats/post-brewlab-green.webp" alt="" loading="lazy" width={640} height={800} />
                   {/* eslint-enable @next/next/no-img-element */}
                 </div>
-                <div className="cell-copy"><h3>Decks and posts</h3><p>Pitch decks, carousels, stories and posters, sized exactly.</p></div>
+                <div className="cell-copy"><h3>Decks, posts and ads</h3><p>Pitch decks, carousels, stories, posters, thumbnails, covers and ad sets, sized exactly.</p></div>
               </article>
               <article className="cell c-export sel-hover" data-reveal style={{ ['--i' as string]: 2 }}>
                 <div className="cell-copy"><h3>Out to anything</h3><p>Editable Figma layers, React, clean HTML, PNG, PDF, SVG and design tokens.</p></div>
@@ -359,7 +335,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head split" data-reveal>
               <div>
-                <Frame n="09">Skills and MCP</Frame>
+                <Frame n="08">Skills and MCP</Frame>
                 <h2>The same brain, inside your agent.</h2>
               </div>
               <p className="sub">Everything DI knows lives in plain Markdown skills, with an MCP server and a REST API on top. Claude, ChatGPT, Cursor, Codex or a local model can search them, load them and run their scripts.</p>
@@ -398,7 +374,7 @@ export default function Home() {
         <section className="sec learn">
           <div className="wrap learn-in">
             <header data-reveal>
-              <Frame n="10">Learning</Frame>
+              <Frame n="09">Learning</Frame>
               <h2>Every rating makes the next design better.</h2>
               <p className="sub">DI notices what people keep: the direction they pick, what they export, what they rate and which models deliver. Every two hours it retrains and puts the winners live. No briefs, names or keys are stored. <Link href="/privacy#improve">How DI uses data</Link>.</p>
             </header>

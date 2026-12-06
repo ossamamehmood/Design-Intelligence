@@ -30,7 +30,7 @@ const CLIENTS: Array<{ id: string; name: string; steps: string; code?: string; f
 ];
 
 const TOOLS = [
-  ['design', 'Designs a landing page, app screen, dashboard, mobile app, post, carousel, story, poster, deck, brand identity, logos, email, design system or motion piece from a brief. Returns one HTML file and a Studio link.'],
+  ['design', 'Designs a landing page, app screen, dashboard, mobile app, post, carousel, story, video thumbnail, link preview, cover, ad set, poster, deck, brand identity, logos, email, design system or motion piece from a brief. Returns one HTML file and a Studio link.'],
   ['refine_design', 'Changes a DI design: pass its HTML and the change in plain words.'],
   ['design_rules', "DI's rules for a format, for when the assistant designs something itself."],
   ['list_formats', 'Every format with its canvas size and what it must contain.'],

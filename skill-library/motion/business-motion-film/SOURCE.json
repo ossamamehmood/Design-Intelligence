@@ -1,0 +1,41 @@
+{
+  "source": "https://github.com/echris6/motion-video-kit/tree/e4b1c0004080fe6a0deb883631bad5eba1e5f339/business-motion-film",
+  "repo": "https://github.com/echris6/motion-video-kit",
+  "branch": "main",
+  "commit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339",
+  "path": "business-motion-film",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.804Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/audio.md",
+    "references/business-offers.md",
+    "references/case-study-alder.md",
+    "references/case-study-duo.md",
+    "references/case-study-home-display.md",
+    "references/critic-prompts.md",
+    "references/gauntlet.md",
+    "references/launch-film-notes.md",
+    "references/motion-grammar.md",
+    "references/product-hero-realism.md",
+    "references/quality-bar.md",
+    "references/three-js-patterns.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 8,
+      "kb": 23,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 2,
+      "kb": 8,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

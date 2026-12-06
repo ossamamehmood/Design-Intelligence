@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ossamamehmood/design-intelligence",
+  "title": "DESIGN INTELLIGENCE (DI)",
+  "description": "Designs finished, on-brand visuals from a brief on free AI models: sites, apps, social, ads, posters, decks and more.",
+  "repository": {
+    "url": "https://github.com/ossamamehmood/Design-Intelligence",
+    "source": "github"
+  },
+  "websiteUrl": "https://di-studio.vercel.app/connect",
+  "version": "2.6.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://di-studio.vercel.app/api/mcp"
+    }
+  ]
+}

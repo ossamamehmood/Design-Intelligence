@@ -24,6 +24,8 @@ import { layersToPptx } from '@/lib/client/pptx';
 import { TAGS } from '@/lib/client/feedback';
 import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
+import { findTells, nextRedlinePass } from '@/lib/tells';
+import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
 
 /** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
 
@@ -516,8 +518,13 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         const rounds = pid ? (fixes.current.criticRuns.get(pid) ?? 0) : CRITIC_ROUNDS;
         const improve = (from: number, fix: string) => {
           fixes.current.criticRuns.set(pid!, rounds + 1);
-          setLog((l) => [...l, `DI's critic gave it ${from}/10 and is improving it${rounds ? ' again' : ''}: ${fix}`].slice(-8));
-          refineRef.current(fix, [], `DI applied the critic's fix (${from}/10)`, { id: v.id, score: auditScore, critic: from });
+          // Redline order: while the design still shows a tell of AI-made work, fix the earliest pass that has one
+          // (spacing, colour, icons, copy, type, layout, details, visuals, motion), one pass at a time. The critic
+          // judges each pass like any fix, so a pass that doesn't raise the score is dropped. Then the critic's own fix.
+          const red = nextRedlinePass(findTells(v.html, k));
+          const text = red ? red.instruction : fix;
+          setLog((l) => [...l, red ? `DI's critic gave it ${from}/10: redline pass on ${red.pass}` : `DI's critic gave it ${from}/10 and is improving it${rounds ? ' again' : ''}: ${fix}`].slice(-8));
+          refineRef.current(text, [], red ? `DI redline pass: ${red.pass} (${from}/10)` : `DI applied the critic's fix (${from}/10)`, { id: v.id, score: auditScore, critic: from });
         };
         const canImprove = !!(c?.fix && c.overall <= 6 && (v.content as { agent?: boolean } | undefined)?.agent && pid && rounds < CRITIC_ROUNDS && loadSettings().autoCritic !== false);
         if (c && prev) {
@@ -639,6 +646,17 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           const c = await pv.current!.capture({ format: what, scale: 2 });
           download(`${name}.${what === 'jpeg' ? 'jpg' : 'png'}`, await dataUrlToBlob(c.url));
         }
+      } else if (what === 'adset' || what === 'og') {
+        // The quick sizes, drawn by DI's card renderer from this design's headline, copy and colours.
+        const q = cardFromDesign(html, plan?.brandName ?? project?.title ?? '');
+        for (const size of what === 'adset' ? AD_SET : (['og'] as const)) {
+          q.set('size', size);
+          const r = await fetch(`/api/card?${q}`);
+          if (!r.ok) throw new Error(`the ${size} size failed (${r.status})`);
+          const [w, h] = CARD_SIZES[size];
+          download(`${name}-${what === 'og' ? 'link-preview' : size}-${w}x${h}.png`, await r.blob());
+        }
+        say(what === 'adset' ? 'Five ad sizes saved. For sizes designed one by one, pick the Ad set format.' : 'Link preview saved (1200x630).');
       } else if (what === 'pdf') {
         const { jsPDF } = await import('jspdf');
         const shots: Array<{ url: string; width: number; height: number }> = [];
@@ -760,6 +778,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
                 <button role="menuitem" onClick={() => doExport('pdf')}>PDF</button>
                 <button role="menuitem" onClick={() => doExport('svg')}>SVG file (vector{isSlides ? ', every slide' : ''})</button>
+                <p className="menu-h">Resize (quick)</p>
+                <button role="menuitem" onClick={() => doExport('adset')}>Ad set: 5 sizes as PNG</button>
+                <button role="menuitem" onClick={() => doExport('og')}>Link preview (1200x630)</button>
                 <p className="menu-h">Code</p>
                 <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
                 <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>
@@ -1215,6 +1236,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 </span>
               </p>
               {critique.worst && <p className="small">Weakest: {critique.worst}</p>}
+              {!!critique.tells?.length && <p className="small muted">Looks AI-made because of: {critique.tells.join(', ')}</p>}
               {critique.fix && critique.overall < 9 && (
                 <button type="button" className="btn btn-sm btn-ghost wide" disabled={status === 'streaming'} title={critique.fix} onClick={() => refine(critique.fix)}>
                   Apply the critic's fix

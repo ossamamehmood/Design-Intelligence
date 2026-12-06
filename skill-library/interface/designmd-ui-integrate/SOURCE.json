@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/wzc520pyfm/open-intelligent-ui/tree/69a0cad28449ff8741b931ffd741b5c344222516/skills/integrate",
+  "repo": "https://github.com/wzc520pyfm/open-intelligent-ui",
+  "branch": "main",
+  "commit": "69a0cad28449ff8741b931ffd741b5c344222516",
+  "path": "skills/integrate",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.642Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

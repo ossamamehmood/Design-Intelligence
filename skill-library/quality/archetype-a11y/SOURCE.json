@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/mocasus/unprompted/tree/f95fbbe3981930662dda9f75a0332d3550d0fec7/skills/unprompted-a11y",
+  "repo": "https://github.com/mocasus/unprompted",
+  "branch": "main",
+  "commit": "f95fbbe3981930662dda9f75a0332d3550d0fec7",
+  "path": "skills/unprompted-a11y",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.090Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 9,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

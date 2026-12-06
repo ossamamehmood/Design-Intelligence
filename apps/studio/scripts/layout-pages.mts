@@ -19,7 +19,7 @@ let g = 0;
 const gBriefs = ['Brewlab, a specialty coffee roaster in Lahore, launching an Ethiopian single origin', 'Ledgerly, an AI bookkeeping app for freelancers, new invoicing feature', 'Harbour Lights, a three-day music festival in Karachi'];
 for (const brief of gBriefs) {
   const plan = planDesign(brief);
-  for (const c of plan.concepts) for (const kind of ['social', 'story', 'poster', 'carousel', 'deck']) fs.writeFileSync(`${out}/g${g++}-${kind}-${c.archetypeId}.html`, compose(kind, plan, c, brief, null).html);
+  for (const c of plan.concepts) for (const kind of ['social', 'story', 'poster', 'cover', 'thumbnail', 'linkpreview', 'carousel', 'deck']) fs.writeFileSync(`${out}/g${g++}-${kind}-${c.archetypeId}.html`, compose(kind, plan, c, brief, null).html);
 }
 // Photo-led posts take a different layout per direction (split, overlay, framed): render each direction found across
 // a spread of briefs with a long headline and three details, so every layout is checked at its worst.
@@ -31,6 +31,6 @@ for (const brief of [...gBriefs, ...briefs, 'Pulse, a running club app', 'Saffro
       if (seen.has(c.archetypeId)) continue;
       seen.add(c.archetypeId);
       const plan = planDesign(brief, { mode });
-      for (const kind of ['social', 'story', 'poster']) fs.writeFileSync(`${out}/g${g++}-${kind}-photo-${c.archetypeId}.html`, compose(kind, plan, c, `${brief}. Rs 1,850 for 250 g`, photoPost).html);
+      for (const kind of ['social', 'story', 'poster', 'cover', 'thumbnail', 'linkpreview']) fs.writeFileSync(`${out}/g${g++}-${kind}-photo-${c.archetypeId}.html`, compose(kind, plan, c, `${brief}. Rs 1,850 for 250 g`, photoPost).html);
     }
 console.log(`${n * 2} pages and ${g} graphics (photo posts in ${seen.size} directions) in ${out}`);

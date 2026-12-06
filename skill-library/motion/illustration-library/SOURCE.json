@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/icons8/agent-skills/tree/ccae83bd8cb626dedc5fb29d70d6a1787a58749e/skills/ouch",
+  "repo": "https://github.com/icons8/agent-skills",
+  "branch": "main",
+  "commit": "ccae83bd8cb626dedc5fb29d70d6a1787a58749e",
+  "path": "skills/ouch",
+  "license": "Apache-2.0",
+  "importedAt": "2026-12-06T14:24:02.285Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/ANIMATION.md",
+    "references/LAYOUT.md",
+    "references/SLOTS.md",
+    "references/STYLES.md",
+    "references/VOCABULARY.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 11,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

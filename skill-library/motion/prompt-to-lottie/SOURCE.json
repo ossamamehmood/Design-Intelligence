@@ -1,0 +1,50 @@
+{
+  "source": "https://github.com/ajithonmain/gertie/tree/6ae5d68a2287c55a23129c2267a83e77a502e66f/skills/gertie",
+  "repo": "https://github.com/ajithonmain/gertie",
+  "branch": "main",
+  "commit": "6ae5d68a2287c55a23129c2267a83e77a502e66f",
+  "path": "skills/gertie",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.929Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "assets/THIRD-PARTY-LICENSES.txt",
+    "assets/lottie.LICENSE.md",
+    "assets/lottie.schema.json",
+    "references/artwork.md",
+    "references/ascii.md",
+    "references/cutout.md",
+    "references/export.md",
+    "references/import.md",
+    "references/lottie.md",
+    "references/motion-reference.md",
+    "references/motion.md",
+    "references/scene.md",
+    "references/three.md",
+    "references/trace.md",
+    "references/video.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 4,
+      "kb": 948,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "references/",
+      "files": 1,
+      "kb": 0,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 1034,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

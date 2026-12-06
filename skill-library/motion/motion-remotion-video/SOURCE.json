@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/iart-ai/motion-design-skills/tree/b85e50c4cef5ff17aa2187a10d49d2dae9226c74/skills/remotion-video",
+  "repo": "https://github.com/iart-ai/motion-design-skills",
+  "branch": "main",
+  "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+  "path": "skills/remotion-video",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.883Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/api-and-patterns.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/deenukhan/animation-styles/tree/7f7afbd4c5a216135e51be354cb245dcfabedb3a/",
+  "repo": "https://github.com/deenukhan/animation-styles",
+  "branch": "main",
+  "commit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.844Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SETUP.md",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "media/",
+      "files": 78,
+      "kb": 36726,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.json",
+      "files": 3,
+      "kb": 141,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "*.ts",
+      "files": 1,
+      "kb": 1,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 2,
+      "kb": 7,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "src/",
+      "files": 31,
+      "kb": 410,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

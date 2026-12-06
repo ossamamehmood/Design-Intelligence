@@ -6,6 +6,7 @@ const KINDS = [
   { id: 'brand', label: 'Brand' },
   { id: 'deck', label: 'Pitch deck' },
   { id: 'social', label: 'Social post' },
+  { id: 'thumbnail', label: 'Thumbnail' },
   { id: 'dashboard', label: 'Dashboard' },
 ];
 const IDEAS = [

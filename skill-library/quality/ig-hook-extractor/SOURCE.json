@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/sergebulaev/instagram-skills/tree/449b17944f3731b6702a66315dda1f723272a06f/skills/ig-hook-extractor",
+  "repo": "https://github.com/sergebulaev/instagram-skills",
+  "branch": "main",
+  "commit": "449b17944f3731b6702a66315dda1f723272a06f",
+  "path": "skills/ig-hook-extractor",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.202Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/classification-rules.md",
+    "references/examples.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

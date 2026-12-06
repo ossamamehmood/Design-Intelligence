@@ -6,6 +6,8 @@
  * kind of job, to reject broken output and move on, and as a learning signal.
  */
 
+import { findTells } from './tells';
+
 export interface QualityReport {
   score: number;
   issues: string[];
@@ -71,11 +73,14 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
 
   // Slop tells and content.
   if (/lorem ipsum|dolor sit amet|\[your [a-z ]+\]|placeholder text/i.test(text)) hit(14, 'Placeholder copy (lorem ipsum or [your ...]).');
-  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text)) hit(7, 'Emoji used as icons.');
-  const cliches = text.match(/\b(unlock|empower|seamless(ly)?|revolutioni[sz]e|next-gen(eration)?|supercharge|elevate your|cutting-edge|game-?changer|leverage)\b/gi) ?? [];
-  if (cliches.length > 1) hit(Math.min(10, cliches.length * 3), `Clichéd copy: ${[...new Set(cliches.map((c) => c.toLowerCase()))].slice(0, 4).join(', ')}.`);
-  if ((html.replace(/<style id="di-tokens">[\s\S]*?<\/style>/, '').match(/gradient\(/gi) ?? []).length > 10) hit(5, 'Gradient overuse.');
-  if ((html.match(/backdrop-filter/gi) ?? []).length > 4) hit(3, 'Glass overuse.');
+  // The tells of AI-made design, in redline order (lib/tells.ts): each is named, so a fix can target it.
+  let tellPts = 0;
+  for (const t of findTells(html, kind)) {
+    const pts = t.id === 'emoji-icons' ? 7 : t.id === 'hype-words' ? 5 : 3;
+    if (tellPts + pts > 18) break;
+    tellPts += pts;
+    hit(pts, `${t.pass[0].toUpperCase()}${t.pass.slice(1)}: ${t.sign}. ${t.fix}`);
+  }
 
   // Accessibility and self-containment.
   const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
@@ -85,7 +90,7 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   if (/<script\b[^>]*src=/i.test(html)) hit(6, 'External scripts.');
   if (!/:focus(-visible)?/i.test(html) && /<(a|button)\b/i.test(html)) hit(4, 'No visible focus styles.');
   if (/@keyframes|animation:/i.test(html) && !/prefers-reduced-motion/i.test(html)) hit(4, 'Motion without a prefers-reduced-motion fallback.');
-  if (text.trim().length < (['social', 'story', 'poster'].includes(kind) ? 60 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
+  if (text.trim().length < (['social', 'story', 'poster', 'cover', 'adset'].includes(kind) ? 60 : ['thumbnail', 'linkpreview'].includes(kind) ? 12 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
 
   return { score: Math.max(0, Math.min(100, Math.round(score))), issues };
 }

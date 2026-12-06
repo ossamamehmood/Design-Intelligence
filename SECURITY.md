@@ -64,7 +64,7 @@ Skills are instructions that AI agents follow, so DI treats them as untrusted un
 | Tier | Source | What DI does |
 |---|---|---|
 | DI packs | `skills/` in this repository | Written for DI, reviewed with the code |
-| DI skill library | `skill-library/` (766 skills in five collections, listed in `catalog.json`) | Scanned, repaired where needed and reviewed before inclusion; MIT/Apache only; pinned to a commit; text only |
+| DI skill library | `skill-library/` (864 skills in five collections, listed in `catalog.json`) | Scanned, repaired where needed and reviewed before inclusion; MIT, Apache-2.0 or CC BY 4.0 only; pinned to a commit; text only |
 | Local library | `~/.agents/skills`, `DI_SKILLS_DIR` | Security-scanned on indexing; never trusted automatically |
 
 ### Vendoring policy (enforced by `tests/skills.test.ts`)

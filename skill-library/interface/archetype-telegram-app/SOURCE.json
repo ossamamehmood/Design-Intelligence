@@ -1,0 +1,35 @@
+{
+  "source": "https://github.com/mocasus/unprompted/tree/f95fbbe3981930662dda9f75a0332d3550d0fec7/skills/unprompted-telegram",
+  "repo": "https://github.com/mocasus/unprompted",
+  "branch": "main",
+  "commit": "f95fbbe3981930662dda9f75a0332d3550d0fec7",
+  "path": "skills/unprompted-telegram",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.104Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/anti-patterns.md",
+    "references/bot-md.md",
+    "references/inline-keyboards.md",
+    "references/mini-apps.md",
+    "references/payments-stars.md",
+    "references/rich-messages.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 3,
+      "kb": 12,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 33,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

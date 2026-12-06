@@ -8,7 +8,7 @@
 import type { StudioConcept, StudioPlan } from '../engine/engine.mjs';
 import { inventedFacts } from '../prompt';
 
-export const COMPOSABLE = new Set(['landing', 'social', 'story', 'poster', 'carousel', 'deck']);
+export const COMPOSABLE = new Set(['landing', 'social', 'story', 'poster', 'cover', 'thumbnail', 'linkpreview', 'carousel', 'deck']);
 
 export type Visual = 'photo' | 'ui' | 'type';
 
@@ -125,7 +125,7 @@ export function schemaFor(kind: string) {
 }
 
 export function contentSystemPrompt(kind: string, plan: StudioPlan, concept: StudioConcept): string {
-  return `You are DI's copywriter and content strategist. DI's design system will lay out and style everything; your job is the words, structure, data and image direction for one ${kind === 'landing' ? 'landing page' : kind === 'deck' ? 'pitch deck' : kind === 'carousel' ? 'social carousel' : kind === 'poster' ? 'poster' : kind === 'story' ? 'vertical story' : 'social post'}.
+  return `You are DI's copywriter and content strategist. DI's design system will lay out and style everything; your job is the words, structure, data and image direction for one ${kind === 'landing' ? 'landing page' : kind === 'deck' ? 'pitch deck' : kind === 'carousel' ? 'social carousel' : kind === 'poster' ? 'poster' : kind === 'story' ? 'vertical story' : kind === 'thumbnail' ? 'video thumbnail (seen at 168x94 px in a feed: the headline is the hook, 2 to 5 words)' : kind === 'linkpreview' ? 'link preview card (the image shown when a link is shared)' : kind === 'cover' ? 'podcast or album cover (the headline is the show or album name)' : 'social post'}.
 
 Brand: ${plan.brandName}. Industry: ${plan.industry}. Audience: ${plan.audience}. Tone: ${plan.tone.join(', ')}.
 Creative direction: "${concept.title}" (${concept.archetype}): ${concept.summary} Imagery: ${concept.imagery}.

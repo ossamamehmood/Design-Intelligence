@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/ShuaiMXu/happyhands/tree/a8a6985e8bb8a0ba689731846e611fa36d076cd9/skills/happyhands",
+  "repo": "https://github.com/ShuaiMXu/happyhands",
+  "branch": "main",
+  "commit": "a8a6985e8bb8a0ba689731846e611fa36d076cd9",
+  "path": "skills/happyhands",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.556Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/agent-adapters.md",
+    "references/workflow.md"
+  ],
+  "excluded": [
+    {
+      "path": "bin/",
+      "files": 1,
+      "kb": 4,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "lib/",
+      "files": 3,
+      "kb": 15,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

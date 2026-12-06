@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/ShuaiMXu/happyhands/tree/a8a6985e8bb8a0ba689731846e611fa36d076cd9/skills/product-design/pattern-library-curator",
+  "repo": "https://github.com/ShuaiMXu/happyhands",
+  "branch": "main",
+  "commit": "a8a6985e8bb8a0ba689731846e611fa36d076cd9",
+  "path": "skills/product-design/pattern-library-curator",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.575Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "skill.json"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

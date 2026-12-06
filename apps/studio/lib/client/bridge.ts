@@ -33,6 +33,16 @@ function layout(add){
  if(drawn)add('moderate','css-text',drawn+' piece'+(drawn>1?'s':'')+' of text drawn with CSS content ('+drawnEx+'). Write every visible word and number in the HTML: CSS text can collide unseen and is lost in text editing and in Figma and Adobe exports.');
  if(hits.length)add('serious','overlap','Text collides with other text: '+hits.slice(0,3).join('; ')+'. Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden).');
 }
+function glance(add){
+ // Thumbnails and link previews are judged at a glance in a feed: YouTube shows a 1280x720 thumbnail at 168x94 px,
+ // chat apps show a 1200x630 card at about 400 px. Shrink the canvas to that size: the headline must still read and
+ // the words must be few.
+ var W=innerWidth,H=innerHeight;if(W>1300||W<1000||H<560||H>780||W/H<1.6||W/H>2)return;
+ var biggest=0,words=0;[].slice.call(document.body.querySelectorAll('*')).forEach(function(el){if(!visible(el)||el.closest('[data-di-ui]'))return;var t=[].filter.call(el.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join(' ').trim();if(t.length<2)return;var fs=parseFloat(getComputedStyle(el).fontSize)||0;if(fs>biggest)biggest=fs;words+=t.split(/\\s+/).length});
+ var at=biggest*168/W;
+ if(at<11)add('serious','glance','At feed size (168 px wide) the biggest text is only '+at.toFixed(1)+' px tall, so nobody can read it. Set the main words at least '+Math.ceil(11*W/168)+' px and cut everything else.');
+ if(words>16)add('moderate','glance-words',words+' words on a card that is read in a second. Keep it to about 3 to 8 big words plus the brand.');
+}
 function audit(){
  var issues=[];var add=function(sev,rule,msg){issues.push({sev:sev,rule:rule,msg:msg})};
  var texts=[].slice.call(document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,li,span,label,td,th,small,strong,em,figcaption,blockquote,dt,dd'));
@@ -59,6 +69,7 @@ function audit(){
  var errs=window.__diErrors||[];if(errs.length)add('serious','js-error','The page script throws "'+String(errs[0]).slice(0,140)+'". Fix it so every interaction works (check each element exists before using it).');
  layout(add);
  space(add);
+ glance(add);
  var w2={serious:14,moderate:7,minor:3};var score=Math.max(0,100-issues.reduce(function(s,i){return s+w2[i.sev]},0));
  post({type:'audit',score:score,issues:issues,checked:checked,height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth});
 }

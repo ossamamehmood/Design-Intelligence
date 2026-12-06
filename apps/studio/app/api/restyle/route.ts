@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       css: concept.css,
     });
   }
-  if (!canCompose(kind)) return Response.json({ error: 'Theme changes work on composed designs: landing pages, decks, carousels, posts, stories and posters.' }, { status: 400 });
+  if (!canCompose(kind)) return Response.json({ error: 'Theme changes work on composed designs: landing pages, decks, carousels, posts, stories, posters, covers, thumbnails and link previews.' }, { status: 400 });
   if (!body.content || typeof body.content !== 'object') return Response.json({ error: 'The design content is required.' }, { status: 400 });
   if (JSON.stringify(body.content).length > 200_000) return Response.json({ error: 'Design too large.' }, { status: 413 });
 

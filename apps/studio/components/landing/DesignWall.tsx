@@ -8,7 +8,7 @@ const TABS = [
   { id: 'Website', label: 'Websites', kinds: ['Website'] },
   { id: 'App', label: 'Apps', kinds: ['App'] },
   { id: 'Mobile', label: 'Mobile', kinds: ['Mobile'] },
-  { id: 'Social', label: 'Social & print', kinds: ['Social post', 'Story', 'Poster'] },
+  { id: 'Social', label: 'Social, print & brand', kinds: ['Social post', 'Story', 'Poster', 'Brand'] },
   { id: 'Deck', label: 'Decks', kinds: ['Deck'] },
 ] as const;
 type Kind = (typeof TABS)[number]['id'];
@@ -23,7 +23,7 @@ const width = (it: Pick<WallItem, 'w' | 'h'>) => Math.round((ROW_H * it.w) / it.
 
 /**
  * The design wall: every finished piece DI made for the showcase, drifting past in three rows that move against each
- * other. Hover a row to stop it; websites open live. Filter by format. With reduced motion the rows sit still and scroll
+ * other. Hover a row to stop it; websites open live and everything else opens full size with its brief. Filter by format. With reduced motion the rows sit still and scroll
  * sideways instead.
  */
 export default function DesignWall() {
@@ -39,6 +39,12 @@ export default function DesignWall() {
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
+  const view = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState<WallItem | null>(null);
+  const show = (it: WallItem) => {
+    setOpen(it);
+    requestAnimationFrame(() => view.current?.showModal());
+  };
   const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t.id, pick(t.id).length])), []);
 
   const rows = useMemo(() => {
@@ -73,18 +79,32 @@ export default function DesignWall() {
             <div key={r} className={`wall-row ${r % 2 ? 'rev' : ''}`} style={{ ['--dur' as string]: `${70 + r * 14}s` }}>
               <ul className="wall-track">
                 {[0, 1].map((copy) =>
-                  row.map((it, i) => <Card key={`${copy}-${i}`} it={it} hidden={copy === 1} eager={near} />)
+                  row.map((it, i) => <Card key={`${copy}-${i}`} it={it} hidden={copy === 1} eager={near} onOpen={show} />)
                 )}
               </ul>
             </div>
           ))}
         </div>
       </div>
+      <dialog ref={view} className="wall-view" onClose={() => setOpen(null)} onClick={(e) => e.target === view.current && view.current?.close()}>
+        {open && (
+          <figure>
+            <button type="button" className="wall-close" onClick={() => view.current?.close()} aria-label="Close">×</button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={open.src} alt={`${open.name}, ${open.kind.toLowerCase()} made by DI`} />
+            <figcaption>
+              <span className="mono">{open.kind}</span>
+              <b>{open.name}</b>
+              {open.brief ? <span>“{open.brief}”</span> : null}
+            </figcaption>
+          </figure>
+        )}
+      </dialog>
     </div>
   );
 }
 
-function Card({ it, hidden, eager }: { it: WallItem; hidden: boolean; eager: boolean }) {
+function Card({ it, hidden, eager, onOpen }: { it: WallItem; hidden: boolean; eager: boolean; onOpen: (it: WallItem) => void }) {
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={it.src} alt={hidden ? '' : `${it.name}, ${it.kind.toLowerCase()} made by DI`} width={width(it)} height={ROW_H} loading={eager ? 'eager' : 'lazy'} decoding="async" />
@@ -96,16 +116,18 @@ function Card({ it, hidden, eager }: { it: WallItem; hidden: boolean; eager: boo
           {img}
         </a>
       ) : (
-        img
+        <button type="button" onClick={() => onOpen(it)} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : `See the ${it.name} ${it.kind.toLowerCase()} full size`}>
+          {img}
+        </button>
       )}
-      <span className="wall-cap mono"><b>{it.name}</b>{it.kind}{it.href ? ' ↗' : ''}</span>
+      <span className="wall-cap mono"><b>{it.name}</b>{it.kind}{it.href ? ' ↗' : ' +'}</span>
     </li>
   );
 }
 
 /** Alternate formats so no row is all decks or all phones. */
 function interleave(items: WallItem[]) {
-  const groups = [['Website'], ['Social post', 'Story', 'Poster'], ['App'], ['Mobile'], ['Deck']].map((k) => items.filter((i) => k.includes(i.kind)));
+  const groups = [['Website'], ['Social post', 'Story', 'Poster', 'Brand'], ['App'], ['Mobile'], ['Deck']].map((k) => items.filter((i) => k.includes(i.kind)));
   const out: WallItem[] = [];
   for (let i = 0; groups.some((g) => g.length > i); i++) for (const g of groups) if (g[i]) out.push(g[i]);
   return out;

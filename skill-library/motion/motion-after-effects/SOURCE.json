@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/iart-ai/motion-design-skills/tree/b85e50c4cef5ff17aa2187a10d49d2dae9226c74/skills/after-effects",
+  "repo": "https://github.com/iart-ai/motion-design-skills",
+  "branch": "main",
+  "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+  "path": "skills/after-effects",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.857Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/export-recipes.md",
+    "references/expression-library.md",
+    "references/expressions.md",
+    "references/performance-triage.md",
+    "references/project-hygiene.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 3,
+      "kb": 6,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

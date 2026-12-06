@@ -237,7 +237,7 @@ describe('composer units', () => {
     const { planDesign } = await import('../lib/engine/engine.mjs');
     const briefs = ['Landing page for Brewlab, a specialty coffee roaster in Lahore', 'Ledgerly, an AI bookkeeping app for freelancers', 'Northfold, an architecture studio in Oslo', 'مقهى في دبي'];
     for (const brief of briefs)
-      for (const kind of ['landing', 'social', 'story', 'poster', 'carousel', 'deck']) {
+      for (const kind of ['landing', 'social', 'story', 'poster', 'cover', 'thumbnail', 'linkpreview', 'carousel', 'deck']) {
         const plan = planDesign(brief);
         for (const c of plan.concepts) {
           const html = draft(kind, plan, c, brief);

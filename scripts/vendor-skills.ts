@@ -25,7 +25,9 @@ type Category = 'ui_ux_hci' | 'motion_3d' | 'accessibility_qa' | 'graphic_brand'
 interface PlanRepo {
   owner: string;
   repo: string;
-  license: 'MIT' | 'Apache-2.0';
+  license: 'MIT' | 'Apache-2.0' | 'CC-BY-4.0';
+  /** Attribution text a licence like CC BY asks for: kept in SOURCE.json and THIRD-PARTY-NOTICES.md. */
+  credit?: string;
   /** Globs-lite: folder paths (relative to repo root) that contain SKILL.md. A trailing `/*` takes every child skill folder. */
   include: string[];
   exclude?: string[];
@@ -177,7 +179,7 @@ function main() {
         fs.writeFileSync(path.join(dest, 'SOURCE.json'), JSON.stringify({
           source: `https://github.com/${spec.owner}/${spec.repo}/tree/${commit}/${rel === '.' ? '' : rel}`,
           repo: `https://github.com/${spec.owner}/${spec.repo}`,
-          branch, commit, path: rel, license: spec.license,
+          branch, commit, path: rel, license: spec.license, ...(spec.credit ? { credit: spec.credit } : {}),
           importedAt: new Date().toISOString(),
           reviewed: repairs.length
             ? `Scanned by scripts/vendor-skills.ts. ${repairs.length} unsafe line(s) repaired (see repaired), then scanned again with zero findings; text only.`
@@ -188,7 +190,7 @@ function main() {
           diEquivalents: spec.diEquivalents ?? [],
         }, null, 2) + '\n');
       }
-      catalog.push({ id, owner: spec.owner, repo: spec.repo, branch, skillPath: path.posix.join(rel === '.' ? '' : rel, 'SKILL.md'), license: spec.license, category, dir });
+      catalog.push({ id, owner: spec.owner, repo: spec.repo, branch, skillPath: path.posix.join(rel === '.' ? '' : rel, 'SKILL.md'), license: spec.license, ...(spec.credit ? { credit: spec.credit } : {}), category, dir });
       report.added.push(dir);
       if (repairs.length) report.repaired.push(`${dir}: ${repairs.map((x) => `${x.file}:${x.line} ${x.rule} (${x.action})`).join('; ')}`);
     }

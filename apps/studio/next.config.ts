@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // The repo keeps its own AGENTS.md; don't let `next dev` write another one here.
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // The card renderer reads DI's brand font from disk; ship it with that function.
+  outputFileTracingIncludes: { '/api/card': ['./lib/fonts/**'] },
   async headers() {
     return [
       {

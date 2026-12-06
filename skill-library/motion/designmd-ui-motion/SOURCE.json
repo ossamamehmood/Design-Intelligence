@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/wzc520pyfm/open-intelligent-ui/tree/69a0cad28449ff8741b931ffd741b5c344222516/skills/motion",
+  "repo": "https://github.com/wzc520pyfm/open-intelligent-ui",
+  "branch": "main",
+  "commit": "69a0cad28449ff8741b931ffd741b5c344222516",
+  "path": "skills/motion",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.656Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/markup.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 13,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/educlopez/diorama/tree/96ae64bcc77a6b37c865dccdc21a30088a96be76/skills/diorama",
+  "repo": "https://github.com/educlopez/diorama",
+  "branch": "main",
+  "commit": "96ae64bcc77a6b37c865dccdc21a30088a96be76",
+  "path": "skills/diorama",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.308Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "evals/evals.json",
+    "references/concepts.md",
+    "references/craft.md",
+    "references/look.md",
+    "references/motion.md",
+    "references/react.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.html",
+      "files": 1,
+      "kb": 11,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 18,
+      "kb": 136,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "kit/",
+      "files": 1,
+      "kb": 93,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 3,
+      "kb": 30,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

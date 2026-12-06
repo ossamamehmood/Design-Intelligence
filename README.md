@@ -24,12 +24,12 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.5.0" src="https://img.shields.io/badge/version-2.5.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-766%20vetted-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-223%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-237%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 
@@ -40,16 +40,20 @@
 
 ---
 
-## What's new in 2.4
+## What's new in 2.6
 
-- **One skill library, in DI's own words.** All 766 library skills now live in five collections (interface, motion, brand, quality and engineering) under clear, descriptive names. Sixteen skills that only worked with one paid service were taken out.
-- **Unsafe lines get fixed, not just flagged.** Every skill is scanned before it's added. When a useful skill has a few risky lines (hidden characters, "don't tell the user", piping a download into a shell), DI rewrites those lines, scans again, and only then lets it in. The skill builder does the same for anything you paste or link.
-- **Terms of Service and a Privacy Policy.** Plain-language [Terms](https://di-studio.vercel.app/terms) and [Privacy](https://di-studio.vercel.app/privacy) pages, linked from every page and the Studio. They spell out exactly what DI collects (anonymous design data, never your brief) and how it uses that data to improve its designs, skills and agents.
-- **Built to be found.** A sitemap, robots rules, canonical links, structured data and full social cards on every page. Full notes in the [changelog](CHANGELOG.md).
+- **Four new formats.** Video thumbnails (1280x720, checked for how they read at feed size), link previews (1200x630), podcast and album covers (exported at 3000x3000) and ad sets: one campaign in five sizes, each re-composed for its shape. Stories now cover Reels and Shorts too.
+- **Quick sizes in one click.** Export any design as a link preview or as the five ad sizes, drawn in under a second by DI's card renderer. Any website can also point its link preview at [`/api/card`](https://di-studio.vercel.app/api/card?title=Designed%20with%20DI&brand=DI&site=di-studio.vercel.app).
+- **Names what makes a design look AI-made.** DI now checks every design for 17 tells (purple gradients, emoji icons, glows, hype words, pills on everything and more), costs points for each one, and has the critic name the ones it sees. The fix loop then works through them in a designer's order, spacing first and motion last, one pass at a time, and keeps a pass only if the design scores higher.
+- **98 more vetted skills**, now 864: a redline review, 3D for the web, motion craft, isometric scenes, Lottie, Instagram and more, all scanned and renamed. Three were refused by the security scan.
+- **Install DI in one click.** A desktop bundle (`npm run mcpb`) for the local server and a `server.json` for the MCP registry.
+- **Featured work in one place.** The landing page gallery joins the work wall: 33 pieces, 8 formats, one set of filters, and any piece opens full size with its brief.
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **2.5:** a 3D gallery of DI's work on the landing page, 32 pieces on the Work wall, and headings that no longer lose the tails of their g's.
+- **2.4:** one skill library in DI's own words (five collections), unsafe skill lines repaired instead of dropped, Terms and Privacy pages, and full search and social metadata.
 - **2.3:** stays up when free models fail (circuit breakers, a second round, automatic retries, [`/api/health`](https://di-studio.vercel.app/api/health)), learns from its best work, and every one of the 54 exports is tested in a real browser on every change.
 - **2.2:** the [skill builder](https://di-studio.vercel.app/skills), a lock file so no skill ships unscanned, and caught invented web addresses.
 - **2.1:** the [remote MCP server](https://di-studio.vercel.app/connect) for any AI app with nothing to install, a build screen instead of code, and harder self-checks.
@@ -87,7 +91,7 @@ Five briefs, five pages, one try each. These came straight out of DI on free mod
 
 ## DI Studio
 
-[`apps/studio`](apps/studio) is the web app, live at **[di-studio.vercel.app/studio](https://di-studio.vercel.app/studio)**. Pick a format (landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story, pitch deck, brand identity, logo set, email, design system or motion piece), write a brief and press **Design it**.
+[`apps/studio`](apps/studio) is the web app, live at **[di-studio.vercel.app/studio](https://di-studio.vercel.app/studio)**. Pick a format (landing page, app screen, dashboard, mobile flow, poster, social post, carousel, story or Shorts cover, video thumbnail, link preview, podcast or album cover, ad set, pitch deck, brand identity, logo set, email, design system or motion piece), write a brief and press **Design it**.
 
 | | |
 |---|---|
@@ -291,12 +295,12 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI's 25 packs and 766 vetted skills ship inside the repo, so a fresh clone has them all, and DI can use the skills already on your machine too. Every one is usable from any AI.
+DI's 25 packs and 864 vetted skills ship inside the repo, so a fresh clone has them all, and DI can use the skills already on your machine too. Every one is usable from any AI.
 
 | Tier | What it is | Trust |
 |---|---|---|
 | **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-precision-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
-| **DI skill library** ([`skill-library/`](skill-library), 766, listed in [`catalog.json`](skill-library/catalog.json)) | Five collections, below | Scanned, repaired where needed, reviewed, commit-pinned, text only; rules are injected |
+| **DI skill library** ([`skill-library/`](skill-library), 864, listed in [`catalog.json`](skill-library/catalog.json)) | Five collections, below | Scanned, repaired where needed, reviewed, commit-pinned, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 | Collection | Skills | What's in it |
@@ -552,7 +556,7 @@ npm run interop     # regenerate integrations/ after changing tools
 
 - **Add a capability:** add it as a tool in `src/core/tools.ts`. MCP, REST, OpenAPI, the CLI and the agent pick it up automatically.
 - **Add a library skill:**
-  - MIT or Apache only, text only, reviewed first.
+  - MIT, Apache or CC BY 4.0 only (CC BY credit goes in THIRD-PARTY-NOTICES), text only, reviewed first.
   - Run `scripts/vendor-skills.ts` with a plan file. It gives the skill a DI name, puts it in `skill-library/<collection>/<name>/`, scans every file, repairs unsafe lines, scans again, and writes `SOURCE.json` and the `catalog.json` entry.
   - `npm run skills:lock` locks it (add `-- --repair` to fix flagged lines in skills you edited). `tests/skills.test.ts` checks the catalog, folders, licences and the no-executables rule.
 
@@ -561,7 +565,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 ## Licence
 
 - **Design Intelligence** is released under the [MIT licence](LICENSE). Use it, change it and ship it, commercial work included.
-- **DI skill library:** 766 vetted skills, all under MIT or Apache-2.0. Each skill folder keeps its licence file and a `SOURCE.json`, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds the notices those licences require.
+- **DI skill library:** 864 vetted skills, all under MIT, Apache-2.0 or CC BY 4.0. Each skill folder keeps its licence file and a `SOURCE.json`, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds the notices those licences require.
 - **Design references:** 155 DESIGN.md references under MIT, listed in [`data/design-refs/NOTICE.md`](data/design-refs/NOTICE.md).
 - **The hosted service** at di-studio.vercel.app is covered by the [Terms of Service](https://di-studio.vercel.app/terms) and the [Privacy Policy](https://di-studio.vercel.app/privacy).
 
