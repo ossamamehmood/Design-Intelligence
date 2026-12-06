@@ -100,8 +100,8 @@ function Card({ it, hidden, eager, onOpen }: { it: WallItem; hidden: boolean; ea
 
 /** Alternate groups so no stretch of a row is all decks or all phones; live sites lead. */
 export function interleave(items: WallItem[]) {
-  const live = items.filter((i) => i.live);
-  const groups = CATS.map((c) => items.filter((i) => i.cat === c && !i.live));
+  const live = items.filter((i) => i.live && i.cat === 'Websites');
+  const groups = CATS.map((c) => items.filter((i) => i.cat === c && !live.includes(i)));
   const out: WallItem[] = [];
   for (let i = 0; groups.some((g) => g.length > i); i++) for (const g of groups) if (g[i]) out.push(g[i]);
   // Spread the live sites across the first stretch of every row.

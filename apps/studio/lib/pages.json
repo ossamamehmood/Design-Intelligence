@@ -1,1 +1,259 @@
-[]
+[
+ {
+  "id": "hourpath",
+  "name": "HourPath",
+  "url": "hourpath.vercel.app",
+  "brief": "Project time tracking for agencies and studios: a timer, client budgets and reports. Built and shipped with DI's skills.",
+  "long": "/showcase/work/hourpath-long.webp",
+  "href": "https://hourpath.vercel.app",
+  "live": true,
+  "palette": [
+   "#F5F5F0",
+   "#6B6C67"
+  ]
+ },
+ {
+  "id": "leadpureai",
+  "name": "LeadPure",
+  "url": "leadpureai.vercel.app",
+  "brief": "Email verification and list hygiene: check an inbox exists before you send. Built and shipped with DI's skills.",
+  "long": "/showcase/work/leadpureai-long.webp",
+  "href": "https://leadpureai.vercel.app",
+  "live": true,
+  "palette": [
+   "#07080F",
+   "#2E3448"
+  ]
+ },
+ {
+  "id": "minimsam",
+  "name": "Minimsam",
+  "url": "minimsam.vercel.app",
+  "brief": "A studio that designs and builds modern websites and automation. Built and shipped with DI's skills.",
+  "long": "/showcase/work/minimsam-long.webp",
+  "href": "https://minimsam.vercel.app",
+  "live": true,
+  "palette": [
+   "#0A0510",
+   "#373747"
+  ]
+ },
+ {
+  "id": "nexorabeta",
+  "name": "Nexora",
+  "url": "nexorabeta.vercel.app",
+  "brief": "A Windows PC maintenance and performance suite with privacy built in. Built and shipped with DI's skills.",
+  "long": "/showcase/work/nexorabeta-long.webp",
+  "href": "https://nexorabeta.vercel.app",
+  "live": true,
+  "palette": [
+   "#1F2047",
+   "#101521",
+   "#334A6B"
+  ]
+ },
+ {
+  "id": "helix",
+  "name": "Helix",
+  "url": "helix.studio",
+  "brief": "Helix, a gene-editing lab-on-a-chip for university labs. Dark, clinical, futuristic, precise.",
+  "long": "/showcase/work/helix-landing-full.webp",
+  "href": "/showcase/pages/helix.html",
+  "type": "Space Grotesk + Inter",
+  "palette": [
+   "#090E12",
+   "#3A434C"
+  ],
+  "secs": 93
+ },
+ {
+  "id": "quanta",
+  "name": "Quanta",
+  "url": "quanta.studio",
+  "brief": "Quanta, a quantum computing cloud for chemists. Deep space dark, precise, electric accents.",
+  "long": "/showcase/work/quanta-landing-full.webp",
+  "href": "/showcase/pages/quanta.html",
+  "type": "Space Grotesk + Inter",
+  "palette": [
+   "#0C0D12",
+   "#636477"
+  ],
+  "secs": 97
+ },
+ {
+  "id": "strata",
+  "name": "Strata",
+  "url": "strata.studio",
+  "brief": "Strata, an AI geologist that finds lithium deposits from satellite data. Earthy and futuristic.",
+  "long": "/showcase/work/strata-landing-full.webp",
+  "href": "/showcase/pages/strata.html",
+  "type": "Space Grotesk + Inter",
+  "palette": [
+   "#0C0D12",
+   "#56546C"
+  ],
+  "secs": 95
+ },
+ {
+  "id": "monolith",
+  "name": "Monolith",
+  "url": "monolith.studio",
+  "brief": "Monolith, a brutalist architecture studio in Berlin. Concrete, stark, editorial.",
+  "long": "/showcase/work/monolith-landing-full.webp",
+  "href": "/showcase/pages/monolith.html",
+  "type": "Fraunces + Inter",
+  "palette": [
+   "#F5F2ED",
+   "#5A534C"
+  ],
+  "secs": 85
+ },
+ {
+  "id": "sable",
+  "name": "Sable",
+  "url": "sable.studio",
+  "brief": "Sable, a luxury electric yacht maker. Quiet luxury, dark navy, cinematic.",
+  "long": "/showcase/work/sable-landing-full.webp",
+  "href": "/showcase/pages/sable.html",
+  "type": "Cormorant Garamond + Jost",
+  "palette": [
+   "#24221F",
+   "#A1ABAE",
+   "#304855"
+  ],
+  "secs": 68
+ },
+ {
+  "id": "pixelforge",
+  "name": "Pixelforge",
+  "url": "pixelforge.studio",
+  "brief": "Pixelforge, an AI game asset generator for indie studios. Playful, neon, futuristic.",
+  "long": "/showcase/work/pixelforge-landing-full.webp",
+  "href": "/showcase/pages/pixelforge.html",
+  "type": "Orbitron + Chakra Petch",
+  "palette": [
+   "#0C0D12",
+   "#494163"
+  ],
+  "secs": 90
+ },
+ {
+  "id": "northwind",
+  "name": "Northwind",
+  "url": "northwind.studio",
+  "brief": "Northwind, a Nordic wellness retreat with saunas on a fjord. Calm, misty, premium.",
+  "long": "/showcase/work/northwind-landing-full.webp",
+  "href": "/showcase/pages/northwind.html",
+  "type": "Hanken Grotesk + JetBrains Mono",
+  "palette": [
+   "#F6F9FE",
+   "#253434",
+   "#869697"
+  ],
+  "secs": 84
+ },
+ {
+  "id": "opal",
+  "name": "Opal",
+  "url": "opal.studio",
+  "brief": "Opal, a jewellery brand made from recycled gold. Luxurious, soft light, serif type.",
+  "long": "/showcase/work/opal-landing-full.webp",
+  "href": "/showcase/pages/opal.html",
+  "type": "Cormorant Garamond + Jost",
+  "palette": [
+   "#F9F5F1",
+   "#8D8781",
+   "#645D57",
+   "#D4CDC3"
+  ],
+  "secs": 23
+ },
+ {
+  "id": "synapse",
+  "name": "Synapse",
+  "url": "synapse.studio",
+  "brief": "Synapse, a knowledge graph for research teams. Dark, connected nodes, precise.",
+  "long": "/showcase/work/synapse-landing-full.webp",
+  "href": "/showcase/pages/synapse.html",
+  "type": "Space Grotesk + Inter",
+  "palette": [
+   "#0A0D13",
+   "#343843"
+  ],
+  "secs": 32
+ },
+ {
+  "id": "driftwood",
+  "name": "Driftwood",
+  "url": "driftwood.studio",
+  "brief": "Driftwood, a boutique surf hotel in Ericeira. Sun-bleached, relaxed, editorial.",
+  "long": "/showcase/work/driftwood-landing-full.webp",
+  "href": "/showcase/pages/driftwood.html",
+  "type": "Fraunces + Inter",
+  "palette": [
+   "#F5F2ED",
+   "#463C2F",
+   "#AAA495",
+   "#DCDBD6"
+  ],
+  "secs": 90
+ },
+ {
+  "id": "volta-bikes",
+  "name": "Volta Bikes",
+  "url": "volta-bikes.studio",
+  "brief": "Volta, a folding e-bike for city commuters. Bold, urban, orange accents.",
+  "long": "/showcase/work/volta-bikes-landing-full.webp",
+  "href": "/showcase/pages/volta-bikes.html",
+  "type": "Bebas Neue + Inter",
+  "palette": [
+   "#0D0A09",
+   "#73767C"
+  ],
+  "secs": 95
+ },
+ {
+  "id": "halcyon",
+  "name": "Halcyon",
+  "url": "halcyon.studio",
+  "brief": "Halcyon, a sleep tracking ring. Midnight blue, soft glow, calm luxury.",
+  "long": "/showcase/work/halcyon-landing-full.webp",
+  "href": "/showcase/pages/halcyon.html",
+  "type": "Cormorant Garamond + Jost",
+  "palette": [
+   "#0F1829",
+   "#272E3B",
+   "#838E9B"
+  ],
+  "secs": 91
+ },
+ {
+  "id": "bastion",
+  "name": "Bastion",
+  "url": "bastion.studio",
+  "brief": "Bastion, zero-trust security for startups. Dark, armoured, confident.",
+  "long": "/showcase/work/bastion-landing-full.webp",
+  "href": "/showcase/pages/bastion.html",
+  "type": "Inter Tight + Inter",
+  "palette": [
+   "#0B1016",
+   "#DDE3EA",
+   "#232C35"
+  ],
+  "secs": 52
+ },
+ {
+  "id": "cadence",
+  "name": "Cadence",
+  "url": "cadence.studio",
+  "brief": "Cadence, an AI music teacher for piano. Musical, elegant, warm dark.",
+  "long": "/showcase/work/cadence-landing-full.webp",
+  "href": "/showcase/pages/cadence.html",
+  "type": "Fraunces + Inter",
+  "palette": [
+   "#F7F4EF",
+   "#B8B7BB"
+  ],
+  "secs": 90
+ }
+]

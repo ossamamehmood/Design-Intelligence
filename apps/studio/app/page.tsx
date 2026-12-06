@@ -203,7 +203,7 @@ export default function Home() {
                 <dl className="work-stats">
                   <div><dt>Pieces</dt><dd>{WALL.length}</dd></div>
                   <div><dt>Formats</dt><dd>{new Set(WALL.map((w) => w.kind)).size}</dd></div>
-                  <div><dt>Live sites</dt><dd>{WALL.filter((w) => w.live).length}</dd></div>
+                  <div><dt>Live sites</dt><dd>{WALL.filter((w) => w.live && w.cat === 'Websites').length}</dd></div>
                   <div><dt>Edits by hand</dt><dd>0</dd></div>
                 </dl>
               </div>
