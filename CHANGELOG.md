@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.5.0
+
+A new gallery on the landing page, a lot more of DI's work everywhere, and no more cut-off g's.
+
+### Landing page
+- **Gallery.** A new dark stage after the Work wall. DI's work stands in a slow-turning 3D ring: drag or swipe to spin it, step with the arrows or the keyboard, and tap the piece at the front to see it full size with its brief. Under it, a spotlight grid where a soft light follows the pointer and each tile leans toward it. It works the same in light and dark, turns into a two-column masonry on phones, and holds still for anyone who prefers reduced motion.
+- **13 new pieces, every format.** Trading and fleet dashboards, an app screen, a website, posts, stories, a poster and a logo sheet, all made by DI on free models and never retouched. We ran a batch of briefs, dropped anything with broken or overlapping text or empty space, and kept the best take, so the copy says "picked from real runs" rather than "one try each".
+- **The Work wall grew from 20 to 32 pieces** and gained filters for apps and for social and print (posts, stories, posters).
+- **Gallery is in the top nav.** The nav no longer wraps onto several lines on narrow laptops and tablets: links stay on one line, and the two with their own pages give way first.
+
+### Fixes
+- **The g's no longer lose their tails.** Headings set tight, so the tails of g, j, p, q and y hang below the line box. Safari crops a blurred layer to that box, so as headings faded in the tails flickered or were cut off. Headings now carry room for their descenders (with a matching negative margin, so nothing moves), and Safari reveals use fade and lift without blur.
+
+### Film
+- **"Design Intelligence" is whole on the end card.** The wordmark's soft-edged wipe used a mask that only painted inside a box with line height 1, so both g's were cut off at the bottom. The box now has room for them, and the same fix covers the earlier title shot and the "Finished design out." line.
+- **New work in the wide shot.** The range scene now shows the new dashboards, posts, the Nova site and two stories, and pulls out a little further so everything has room.
+
 ## 2.4.2
 
 Posters and posts learn from the right kind of design, and briefs about parties and nights out stop being read as warehouses.

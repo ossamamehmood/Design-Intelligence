@@ -2,13 +2,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { WALL, type WallItem } from '@/lib/showcase';
 
-const KINDS = ['All', 'Website', 'Mobile', 'Social post', 'Deck'] as const;
-type Kind = (typeof KINDS)[number];
-const PLURAL: Record<Kind, string> = { All: 'All work', Website: 'Websites', Mobile: 'Mobile', 'Social post': 'Social', Deck: 'Decks' };
+/** The filter tabs, and which kinds of piece each one shows. */
+const TABS = [
+  { id: 'All', label: 'All work', kinds: [] as string[] },
+  { id: 'Website', label: 'Websites', kinds: ['Website'] },
+  { id: 'App', label: 'Apps', kinds: ['App'] },
+  { id: 'Mobile', label: 'Mobile', kinds: ['Mobile'] },
+  { id: 'Social', label: 'Social & print', kinds: ['Social post', 'Story', 'Poster'] },
+  { id: 'Deck', label: 'Decks', kinds: ['Deck'] },
+] as const;
+type Kind = (typeof TABS)[number]['id'];
+const pick = (k: Kind) => {
+  const t = TABS.find((x) => x.id === k)!;
+  return k === 'All' ? WALL : WALL.filter((w) => (t.kinds as readonly string[]).includes(w.kind));
+};
 
 /** Card height on the wall, in px. Widths follow each piece's own aspect ratio. */
 const ROW_H = 300;
-const width = (it: WallItem) => Math.round((ROW_H * it.w) / it.h);
+const width = (it: Pick<WallItem, 'w' | 'h'>) => Math.round((ROW_H * it.w) / it.h);
 
 /**
  * The design wall: every finished piece DI made for the showcase, drifting past in three rows that move against each
@@ -28,10 +39,10 @@ export default function DesignWall() {
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
-  const counts = useMemo(() => Object.fromEntries(KINDS.map((k) => [k, k === 'All' ? WALL.length : WALL.filter((w) => w.kind === k).length])), []);
+  const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t.id, pick(t.id).length])), []);
 
   const rows = useMemo(() => {
-    const items = kind === 'All' ? WALL : WALL.filter((w) => w.kind === kind);
+    const items = pick(kind);
     // Deal the pieces into three rows, mixing formats, then repeat each row until it is wider than a big screen so the
     // loop (two copies, shifted by half) never shows a gap.
     const order = kind === 'All' ? interleave(items) : items;
@@ -49,10 +60,10 @@ export default function DesignWall() {
   return (
     <div className="wall-wrap" ref={wrap}>
       <div className="wrap wall-tabs" role="group" aria-label="Filter the work by format">
-        {KINDS.map((k) => (
-          <button key={k} type="button" className={`wall-tab ${kind === k ? 'on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>
-            {PLURAL[k]}
-            <span className="mono">{counts[k]}</span>
+        {TABS.map(({ id, label }) => (
+          <button key={id} type="button" className={`wall-tab ${kind === id ? 'on' : ''}`} aria-pressed={kind === id} onClick={() => setKind(id)}>
+            {label}
+            <span className="mono">{counts[id]}</span>
           </button>
         ))}
       </div>
@@ -94,7 +105,7 @@ function Card({ it, hidden, eager }: { it: WallItem; hidden: boolean; eager: boo
 
 /** Alternate formats so no row is all decks or all phones. */
 function interleave(items: WallItem[]) {
-  const groups = ['Website', 'Social post', 'Mobile', 'Deck'].map((k) => items.filter((i) => i.kind === k));
+  const groups = [['Website'], ['Social post', 'Story', 'Poster'], ['App'], ['Mobile'], ['Deck']].map((k) => items.filter((i) => k.includes(i.kind)));
   const out: WallItem[] = [];
   for (let i = 0; groups.some((g) => g.length > i); i++) for (const g of groups) if (g[i]) out.push(g[i]);
   return out;
