@@ -59,6 +59,12 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').r
 
 /** Colours, fonts, radius and structure of a public web page, as a design description. */
 export async function readSite(raw: string, signal: AbortSignal): Promise<{ name: string; guide: string } | null> {
+  const page = await fetchSite(raw, signal);
+  return page ? siteGuide(page.url, page.html, page.css) : null;
+}
+
+/** A public page's HTML and up to three of its stylesheets. */
+export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string } | null> {
   const url = safeUrl(raw);
   if (!url) return null;
   const html = await get(url, 1_500_000, signal);
@@ -68,7 +74,7 @@ export async function readSite(raw: string, signal: AbortSignal): Promise<{ name
     const u = safeUrl(new URL(h, url).toString());
     if (u) css += '\n' + (await get(u, 400_000, signal).catch(() => ''));
   }
-  return siteGuide(url, html, css);
+  return { url, html, css };
 }
 
 /** The design description of a page from its HTML and stylesheets (no network). */

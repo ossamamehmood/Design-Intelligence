@@ -25,6 +25,7 @@ import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPro
 import { raceContent } from '@/lib/compose/race';
 import { copyScore } from '@/lib/compose/judge';
 import { providerUrlOk } from '@/lib/netGuard';
+import { pickStyle, styleById, styleBlock } from '@/lib/styles';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,7 @@ interface Body {
   reference?: UserReference; // the user's own reference: a website URL, a DESIGN.md or an image // agent (default): the model designs the page itself; compose: DI's section library renders model-written content
   content?: Content; // the current design's content, for refining a composed design
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
+  look?: string; // a style from DI's hierarchy (lib/styles): its id, or 'none' to skip the one the brief names
   style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
   runnerUp?: boolean; // Best mode: also send another model's finished design after the first (default on; the MCP endpoint turns it off)
 }
@@ -90,11 +92,17 @@ export async function POST(req: Request) {
   const kind = kindById(body.kind ?? 'landing');
   const { model: learned, strategies } = await getLearning();
   const strategy = body.mode === 'refine' && body.arm ? strategies.find((s) => s.id === body.arm) ?? null : chooseStrategy(strategies, learned, kind.id);
+  // The style: the one picked in the Studio, else one the brief names ("bento", "art deco"). It steers the engine
+  // (starting archetype, light or dark, three ranked type pairings) and gives the designer its rules.
+  const refiningAny = body.mode === 'refine' && !!(body.html || body.content);
+  const look = body.look === 'none' || refiningAny ? null : styleById(body.look) ?? pickStyle(body.brief);
+  const prefs = preferenceWeightsFrom(learned) as { archetypes?: Record<string, number> } | undefined;
   const plan: StudioPlan = planDesign(body.brief, {
-    prefs: preferenceWeightsFrom(learned) as never,
-    mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : undefined,
+    prefs: (look ? { fontPairings: {}, ...prefs, archetypes: { ...prefs?.archetypes, [look.base]: Math.max(prefs?.archetypes?.[look.base] ?? 0, 0) + 4 } } : prefs) as never,
+    mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : look?.mode,
     brandColor: body.brandColor,
     fontPairingId: readStyle(body.style)?.font,
+    fontPairingIds: look?.pairings,
   });
   const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
   const refining = body.mode === 'refine' && !!(body.html || body.content);
@@ -113,7 +121,7 @@ export async function POST(req: Request) {
   const bpid = composing || refining ? undefined : memory?.id ?? 'off';
   // This design's id: later signals about it (the critic, an export, a rating) find it by this.
   const did = crypto.randomBytes(6).toString('hex');
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined }, mine ? { block: userReferenceBlock(mine) } : ref);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined }, mine ? { block: userReferenceBlock(mine) } : ref);
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -135,7 +143,7 @@ export async function POST(req: Request) {
   let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), bonus);
   const modelEvents: FeedbackEvent[] = [];
   // What a scored design teaches: which strategy and blueprint made it (agent designs only: composed copy has none).
-  const scored = composing ? {} : { arm: strategy?.id, ...(bpid ? { bpid } : {}), archetype: concept.archetypeId, fontPairing: concept.fontPairingId };
+  const scored = composing ? {} : { arm: strategy?.id, ...(bpid ? { bpid } : {}), archetype: concept.archetypeId, fontPairing: concept.fontPairingId, ...(look ? { look: look.id } : {}) };
   const today = new Date().toISOString();
   if (learningEnabled()) after(() => storeEvents(modelEvents).then(() => undefined));
   if (body.offset && candidates.length > 1) {

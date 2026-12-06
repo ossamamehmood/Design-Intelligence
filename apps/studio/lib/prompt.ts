@@ -135,7 +135,7 @@ export const KIND_PACKS: Record<string, string[]> = {
   email: ['di-copywriting'],
 };
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string; style?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design', ...(KIND_PACKS[kind.id] ?? [])]
@@ -153,6 +153,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
 - Imagery: ${concept.imagery}
 - Motion: ${concept.motion} · Density: ${concept.density} · Corners: ${concept.radius} · Mode: ${concept.mode}
 - Type: display "${concept.fonts.display}", body "${concept.fonts.body}". Palette: canvas ${concept.palette.canvas}, text ${concept.palette.text}, accent ${concept.palette.accent} (≈10% of surface, for actions and key moments), secondary ${concept.palette.secondary}.`,
+    learned.style ? `\n${learned.style}` : '',
     '',
     ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
     AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id)),

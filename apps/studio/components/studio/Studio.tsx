@@ -26,6 +26,7 @@ import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 import { findTells, nextRedlinePass } from '@/lib/tells';
 import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
+import { STYLE_CHOICES } from '@/lib/styles';
 
 /** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
 
@@ -76,6 +77,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [color, setColor] = useState('#5a5cff');
   const [explore, setExplore] = useState(false);
   const [fill, setFill] = useState<'auto' | 'solid' | 'gradient'>('auto');
+  // A style from DI's hierarchy: pick a family first, then a style in it. 'auto' lets the brief decide.
+  const [look, setLook] = useState<string>('auto');
+  const lookFamily = STYLE_CHOICES.find((f) => f.styles.some((st) => st.id === look)) ?? null;
   const [themeBusy, setThemeBusy] = useState(false);
   const [resolved, setResolved] = useState<{ fill: 'solid' | 'gradient'; accent2?: string }>({ fill: 'solid' });
   const themeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -90,6 +94,39 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [modelLine, setModelLine] = useState('');
   const [reference, setReference] = useState<{ kind: 'url' | 'md' | 'image'; value: string; name?: string } | null>(null);
   // A reference file: a DESIGN.md is read as text; an image is scaled to fit the vision model (JPEG, at most 1400 px).
+  // Brand kits: read from a site or the brand's own file, kept in this browser, applied as reference + colour.
+  type Kit = { id: string; name: string; primary: string; md: string; source: string };
+  const [kits, setKits] = useState<Kit[]>([]);
+  const [kitInput, setKitInput] = useState('');
+  const [kitBusy, setKitBusy] = useState(false);
+  useEffect(() => {
+    try { setKits(JSON.parse(localStorage.getItem('di-kits') ?? '[]') as Kit[]); } catch { /* none yet */ }
+  }, []);
+  const applyKit = (k: Kit) => {
+    setColor(k.primary);
+    setUseColor(true);
+    setReference({ kind: 'md', name: `${k.name} brand kit`, value: k.md });
+  };
+  const importKit = async (payload: { url: string } | { file: { name: string; text: string } }) => {
+    setKitBusy(true);
+    try {
+      const r = await fetch('/api/brand-kit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const d = (await r.json()) as { kit?: { name: string; primary: string; source: string }; md?: string; error?: string };
+      if (!r.ok || !d.kit || !d.md) return say(d.error ?? 'Could not read a brand from that');
+      const k: Kit = { id: uid(), name: d.kit.name, primary: d.kit.primary, md: d.md, source: d.kit.source };
+      const next = [k, ...kits.filter((x) => x.source !== k.source)].slice(0, 12);
+      setKits(next);
+      localStorage.setItem('di-kits', JSON.stringify(next));
+      setKitInput('');
+      applyKit(k);
+      say(`Saved the ${k.name} brand kit`);
+    } catch {
+      say('Could not read a brand from that');
+    } finally {
+      setKitBusy(false);
+    }
+  };
+
   const attachReference = async (f: File) => {
     if (f.type.startsWith('image/')) {
       const url = URL.createObjectURL(f);
@@ -240,7 +277,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, reference: reference ?? undefined },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, look: look === 'auto' ? undefined : look, reference: reference ?? undefined },
           {
             plan: (p) => {
               plans[i] = p;
@@ -441,6 +478,19 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     }, wait);
   };
 
+  /** Accessibility, fixed in place: contrast measured in the preview, plus lang, alt text, names and focus. */
+  const fixA11y = async () => {
+    if (!project || !html) return;
+    const measured = await pv.current?.a11yFix().catch(() => null);
+    const { a11yStatic, withContrastCss } = await import('@/lib/a11yFix');
+    const st = a11yStatic(html);
+    const out = withContrastCss(st.html, measured?.css ?? '');
+    const what = [...(measured?.count ? [`${measured.count} text colour${measured.count > 1 ? 's' : ''} raised to AA`] : []), ...st.fixed];
+    if (out === html || !what.length) return say('Nothing to fix: accessibility checks pass');
+    commitVersion(project, { id: uid(), at: Date.now(), html: out, note: `Accessibility: ${what.join(', ')}`, model: version?.model, content: version?.content, did: version?.did });
+    say(`Fixed: ${what.join(', ')}`);
+  };
+
   const stop = () => {
     abort.current?.abort();
     setStatus(html ? 'done' : 'idle');
@@ -631,7 +681,12 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
     try {
       if (what === 'html') download(`${name}.html`, html, 'text/html');
-      else if (what === 'copy-html') {
+      else if (what === 'html-offline') {
+        const { selfHostFonts } = await import('@/lib/client/selfHost');
+        const r = await selfHostFonts(html);
+        download(`${name}.html`, r.html, 'text/html');
+        say(r.hosted.length ? `Fonts inside: ${r.hosted.join(', ')}${r.kept.length ? ` (still linked: ${r.kept.join(', ')})` : ''}` : 'Could not fetch the font files, so they stay linked');
+      } else if (what === 'copy-html') {
         await navigator.clipboard.writeText(html);
         say('HTML copied');
       } else if (what === 'react') download(`${name}.tsx`, htmlToReact(html, plan?.brandName ?? 'Design'), 'text/plain');
@@ -783,6 +838,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('og')}>Link preview (1200x630)</button>
                 <p className="menu-h">Code</p>
                 <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
+                <button role="menuitem" onClick={() => doExport('html-offline')}>HTML, fonts inside</button>
                 <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>
                 <button role="menuitem" onClick={() => doExport('react')}>React component (.tsx)</button>
                 <p className="menu-h">Design tokens</p>
@@ -827,6 +883,31 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 Try an example
               </button>
 
+              <div className="fld ref-fld kit-fld">
+                <span>Brand kit <i className="muted">(optional)</i></span>
+                {kits.length ? (
+                  <div className="kit-list">
+                    {kits.map((k) => (
+                      <button key={k.id} type="button" className={reference?.value === k.md ? 'on' : ''} onClick={() => (reference?.value === k.md ? setReference(null) : applyKit(k))} title={`From ${k.source}`}>
+                        <i style={{ background: k.primary }} />
+                        {k.name}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                <div className="ref-row">
+                  <input value={kitInput} onChange={(e) => setKitInput(e.target.value)} placeholder="Your website, to read your brand" aria-label="Your website address" onKeyDown={(e) => { if (e.key === 'Enter' && kitInput.trim()) { e.preventDefault(); void importKit({ url: kitInput.trim() }); } }} />
+                  <span className="kit-btns">
+                    <button type="button" className="btn btn-sm btn-ghost" disabled={kitBusy || !kitInput.trim()} onClick={() => void importKit({ url: kitInput.trim() })}>{kitBusy ? 'Reading...' : 'Import'}</button>
+                    <label className="btn btn-sm btn-ghost">
+                      File
+                      <input type="file" accept=".md,.markdown,.json,.css,.txt" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void f.text().then((text) => importKit({ file: { name: f.name, text } })); e.target.value = ''; }} />
+                    </label>
+                  </span>
+                </div>
+                <small className="muted">DI reads your colours, fonts, corners and logo, then designs in your brand. Kits stay in this browser.</small>
+              </div>
+
               <div className="fld ref-fld">
                 <span>Reference <i className="muted">(optional)</i></span>
                 {reference?.kind === 'image' || reference?.kind === 'md' && reference.name ? (
@@ -866,6 +947,33 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                     </label>
                   ))}
                 </div>
+              </fieldset>
+
+              <fieldset className="kinds-pick style-pick">
+                <legend>Style</legend>
+                <div>
+                  <label className={look === 'auto' ? 'on' : ''} title="DI picks a style from your brief">
+                    <input type="radio" name="family" checked={look === 'auto'} onChange={() => setLook('auto')} />
+                    Auto
+                  </label>
+                  {STYLE_CHOICES.map((f) => (
+                    <label key={f.id} className={lookFamily?.id === f.id ? 'on' : ''} title={f.blurb}>
+                      <input type="radio" name="family" checked={lookFamily?.id === f.id} onChange={() => setLook(f.styles[0].id)} />
+                      {f.name}
+                    </label>
+                  ))}
+                </div>
+                {lookFamily ? (
+                  <div className="style-sub">
+                    {lookFamily.styles.map((st) => (
+                      <label key={st.id} className={look === st.id ? 'on' : ''} title={st.look}>
+                        <input type="radio" name="look" checked={look === st.id} onChange={() => setLook(st.id)} />
+                        {st.name}
+                      </label>
+                    ))}
+                  </div>
+                ) : null}
+                <small className="muted">{lookFamily ? lookFamily.styles.find((st) => st.id === look)?.look : 'Name a style in your brief (bento, art deco, Y2K...) or pick one here.'}</small>
               </fieldset>
 
               <div className="row">
@@ -1219,6 +1327,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                   ))}
                 </ul>
                 <button type="button" className="btn btn-sm btn-ghost wide" disabled={status === 'streaming'} onClick={() => refine('', issues)}>Fix these issues</button>
+                {audit.issues.some((i) => i.rule === 'contrast') || /<html(?![^>]*\blang=)|<img\b(?![^>]*\balt=)/i.test(html) ? (
+                  <button type="button" className="btn btn-sm btn-ghost wide" disabled={status === 'streaming'} onClick={() => void fixA11y()}>Fix accessibility now</button>
+                ) : null}
               </>
             ) : (
               <p className="muted small">No issues found: contrast, hierarchy, copy, overflow and slop checks all pass.</p>
