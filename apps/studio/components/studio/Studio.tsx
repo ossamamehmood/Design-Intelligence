@@ -8,6 +8,8 @@ import KeysDialog from './KeysDialog';
 import ThemePanel, { type FontChoice, type ThemeState } from './ThemePanel';
 import Preview, { type AuditResult, type Picked, type PreviewHandle } from './Preview';
 import LivePreview, { livePieces } from './LivePreview';
+import BuildStage, { BuildPill } from './BuildStage';
+import { playFail, playReady, unlockSound } from '@/lib/client/sound';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { regenerate, replaceImage } from '@/lib/client/region';
@@ -58,6 +60,9 @@ const EXAMPLES: Record<string, string> = {
 
 const designOf = (p?: PlanInfo | null) => (p ? { archetype: p.concept.archetypeId, fontPairing: p.concept.fontPairingId, hue: p.concept.accentHue, skills: p.skills, arm: p.arm ?? undefined } : {});
 
+/** Automatic critic passes per design: each applies the critic's fix, and DI keeps whichever version rates higher. */
+const CRITIC_ROUNDS = 2;
+
 export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[]; providers: ProviderInfo[]; fonts: FontChoice[] }) {
   const params = useSearchParams();
   const [keys, setKeys] = useState<KeyConfig[]>([]);
@@ -105,6 +110,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
   const [log, setLog] = useState<string[]>([]);
   const [view, setView] = useState<'preview' | 'code'>('preview');
+  const [startedAt, setStartedAt] = useState(0);
+  const [gotModel, setGotModel] = useState(false);
+  const [sound, setSound] = useState(true);
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
   const [audit, setAudit] = useState<AuditResult | null>(null);
   // DI's visual critic, once per design version: a verdict, 'busy' while it looks, or 'off' when unavailable.
@@ -131,9 +139,16 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const abort = useRef<AbortController | null>(null);
   const pv = useRef<PreviewHandle>(null);
   // The agent loop: after a design renders, DI audits it and sends the model back once to fix what broke.
-  // critic: versions made from the critic's fix → the version and critic score they replaced. criticRuns: projects
-  // that already had their one automatic critic pass.
-  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number>; before: Map<string, { id: string; score: number }>; critic: Map<string, { id: string; overall: number }>; criticRuns: Set<string> }>({ pending: new Map(), done: new Map(), before: new Map(), critic: new Map(), criticRuns: new Set() });
+  // critic: versions made from the critic's fix → the version and critic score they replaced. criticRuns: how many
+  // automatic critic passes each project has had (up to CRITIC_ROUNDS).
+  const fixes = useRef<{ pending: Map<string, string[]>; done: Map<string, number>; before: Map<string, { id: string; score: number }>; critic: Map<string, { id: string; overall: number }>; criticRuns: Map<string, number> }>({ pending: new Map(), done: new Map(), before: new Map(), critic: new Map(), criticRuns: new Map() });
+  // Best mode: another model's finished design (the runner-up), compared by the critic against the first one.
+  const alt = useRef<{ projectId: string; firstId?: string; html: string; model: string; content?: unknown } | null>(null);
+  const criticOf = useRef(new Map<string, number>());
+  // Critic fixes whose layout score dipped a little: kept only if the critic rates them strictly higher.
+  const dipped = useRef(new Set<string>());
+  const projRef = useRef<Project | null>(null);
+  const tryAlternate = useRef<() => void>(() => {});
   const refineRef = useRef<(text: string, issues?: string[], note?: string, before?: { id: string; score: number; critic?: number }) => void>(() => {});
   const backTo = useRef<(id: string) => void>(() => {});
   const codeRef = useRef<HTMLPreElement>(null);
@@ -145,12 +160,14 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setShare(loadSettings().shareFeedback);
     setCritic(loadSettings().critique !== false);
     setAutoCritic(loadSettings().autoCritic !== false);
+    setSound(loadSettings().sound !== false);
   }, []);
 
   const kindInfo = kinds.find((k) => k.id === kind) ?? kinds[0];
   const version: Version | undefined = project && vIndex >= 0 ? project.versions[vIndex] : undefined;
   const html = version?.html ?? '';
   const live = useRef<{ version?: Version; kind?: string; brief?: string; plan?: PlanInfo | null; streaming: boolean; asked: Set<string>; projectId?: string }>({ streaming: false, asked: new Set() });
+  projRef.current = project;
   live.current = { ...live.current, version, kind: project?.kind, brief: project?.brief, plan, streaming: status === 'streaming', projectId: project?.id };
   const critique = version ? critiques[version.id] : undefined;
   const say = useCallback((t: string) => {
@@ -178,6 +195,26 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     return next;
   }, []);
 
+  /** A new job starts: open audio on this click (browsers need a gesture) and start the clock. */
+  const begin = (gesture = true) => {
+    if (gesture && loadSettings().sound !== false) unlockSound();
+    setStartedAt(Date.now());
+    setGotModel(false);
+  };
+  /** The design is ready: a short sound, and the tab title says so if the user looked away. */
+  const ready = () => {
+    if (loadSettings().sound !== false) playReady();
+    if (typeof document !== 'undefined' && document.hidden) {
+      const was = document.title;
+      document.title = '✓ Your design is ready · DI Studio';
+      const back = () => {
+        document.title = was;
+        document.removeEventListener('visibilitychange', back);
+      };
+      document.addEventListener('visibilitychange', back);
+    }
+  };
+
   const run = async () => {
     if (!brief.trim()) return say('Describe what you want to design first.');
     if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
@@ -194,6 +231,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setDraft('');
     setStatus('streaming');
     setView('preview');
+    begin();
+    alt.current = null;
     const count = explore ? 3 : 1;
     setVariants(Array.from({ length: count }, (_, i) => ({ concept: i, status: 'streaming', html: '', code: '' })));
     const plans: Array<PlanInfo | undefined> = [];
@@ -209,6 +248,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               if (i === 0) setPlan(p);
             },
             model: (m) => {
+              setGotModel(true);
               if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);
               setLog((l) => [...l, `Direction ${'ABC'[i]}: ${m.providerName} · ${m.model}`].slice(-8));
             },
@@ -239,11 +279,18 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 fixes.current.pending.set(vid, d.fix ?? []);
                 if (d.reference) setLog((l) => [...l, d.reference!.via ? `Designed in the style of your ${d.reference!.via}: ${d.reference!.name}` : `Designed from a DESIGN.md reference: ${d.reference!.name}`].slice(-8));
                 if (d.referenceNote) say(d.referenceNote);
+                if (count === 1) alt.current = { ...(alt.current ?? { html: '', model: '' }), projectId: base.id, firstId: vid };
                 commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
                 setDraft('');
                 if (pl) setPlan(pl);
                 setStatus('done');
+                ready();
               }
+            },
+            alternate: (a) => {
+              if (count !== 1 || !a.html) return;
+              alt.current = { ...(alt.current ?? { projectId: base.id }), projectId: base.id, html: a.html, model: `${a.provider} · ${a.model}`, content: a.content };
+              tryAlternate.current();
             },
             error: (msg) => {
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'error', error: msg } : v)));
@@ -254,7 +301,10 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         )
       )
     );
-    if (!firstDone && !ctrl.signal.aborted) setStatus('error');
+    if (!firstDone && !ctrl.signal.aborted) {
+      setStatus('error');
+      if (loadSettings().sound !== false) playFail();
+    }
   };
 
   const pickVariant = (v: Variant) => {
@@ -281,6 +331,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     abort.current = ctrl;
     setStatus('streaming');
     setCode('');
+    begin(!note);
     setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
     const proj = project;
     track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
@@ -304,6 +355,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           commitVersion(proj, { id: vid, at: Date.now(), html: restoreAssets(d.html, lean.assets), note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
           setStatus('done');
           setInstruction('');
+          if (!note) ready();
         },
         error: (m) => {
           setStatus('done');
@@ -315,6 +367,22 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
 
   refineRef.current = refine;
+  /** When both the first design's critique and the runner-up are in: show the runner-up and let the critic compare. */
+  tryAlternate.current = () => {
+    const a = alt.current;
+    const p = projRef.current;
+    if (!a?.html || !a.firstId || !p || p.id !== a.projectId || status === 'streaming') return;
+    const first = criticOf.current.get(a.firstId);
+    const cur = p.versions[p.versions.length - 1];
+    if (first == null || !cur || cur.id !== a.firstId) return; // not judged yet, or the user already moved on
+    alt.current = null;
+    if (first >= 9) return;
+    const vid = uid();
+    fixes.current.done.set(vid, 1); // judged as it is: no automatic fix pass on the runner-up
+    fixes.current.critic.set(vid, { id: a.firstId, overall: first });
+    setLog((l) => [...l, `Another model also finished: the critic is comparing it with the first design (${first}/10)`].slice(-8));
+    commitVersion(p, { id: vid, at: Date.now(), html: a.html, note: `Another model's design: ${a.model}`, model: a.model, content: a.content });
+  };
   backTo.current = (id: string) => {
     const i = project?.versions.findIndex((v) => v.id === id) ?? -1;
     if (i >= 0) setVIndex(i);
@@ -383,7 +451,13 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         const was = cur ? fixes.current.before.get(cur.id) : undefined;
         if (a && cur && was) {
           fixes.current.before.delete(cur.id);
-          if (a.score < was.score) {
+          // A critic fix is judged by the critic, who sees what the layout check can't (an empty half, a weak
+          // grid). The layout check only vetoes it when it broke more than one thing; a smaller dip means the
+          // critic must rate it strictly higher to keep it.
+          const criticFix = fixes.current.critic.has(cur.id);
+          if (criticFix && a.score < was.score) dipped.current.add(cur.id);
+          if (a.score < was.score - (criticFix ? 14 : 0)) {
+            fixes.current.critic.delete(cur.id);
             setLog((l) => [...l, `The fix scored ${a.score}, below the original's ${was.score}: kept the original`].slice(-8));
             backTo.current(was.id);
             return;
@@ -391,13 +465,16 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         }
         if (a && cur && (cur.content as { agent?: boolean } | undefined)?.agent && !live.current.streaming && !fixes.current.done.has(cur.id)) {
           fixes.current.done.set(cur.id, 1);
-          const serious = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow)$/.test(x.rule)).map((x) => x.msg);
+          const serious = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow|empty-space)$/.test(x.rule)).map((x) => x.msg);
           // CSS-drawn text rides along with a real fix; on its own it isn't worth a model call.
           const broken = serious.length ? [...serious, ...a.issues.filter((x) => x.rule === 'css-text').map((x) => x.msg)] : [];
           const todo = [...(fixes.current.pending.get(cur.id) ?? []), ...broken];
           if (todo.length) {
             setLog((l) => [...l, `DI checked the render and is fixing ${todo.length} issue${todo.length > 1 ? 's' : ''}`].slice(-8));
             refineRef.current('', todo, `DI fixed: ${todo.map((t) => t.split(/[:.(]/)[0].toLowerCase()).join(', ')}`, { id: cur.id, score: a.score });
+            // The fixed version is the one worth judging: the critic waits for it (and hands the runner-up over then).
+            if (alt.current?.firstId === cur.id) alt.current = null;
+            return;
           }
         }
       } catch {
@@ -409,29 +486,52 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       asked.add(v.id);
       setCritiques((c) => ({ ...c, [v.id]: 'busy' }));
       try {
-        const shot = await pv.current!.capture({ format: 'jpeg', scale: 1, maxHeight: 2000, quality: 0.7 });
+        // Photos arrive after the page does: give them up to 40 s, so the critic judges the real design.
+        const shot = await pv.current!.capture({ format: 'jpeg', scale: 1, maxHeight: 2000, quality: 0.7, waitImages: 40_000 });
+        if (live.current.version?.id !== v.id) {
+          // A newer version replaced it while the photos loaded: judge that one instead, if the user comes back.
+          asked.delete(v.id);
+          setCritiques(({ [v.id]: _, ...rest }) => rest);
+          return;
+        }
         const res = await fetch('/api/critique', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ image: shot.url, kind: k, brief, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
+          body: JSON.stringify({ image: shot.url, kind: k, brief, pendingImages: shot.pendingImages ?? 0, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
         });
         const c = res.ok ? ((await res.json()) as Critique) : null;
         setCritiques((all) => ({ ...all, [v.id]: c ?? 'off' }));
+        if (c) criticOf.current.set(v.id, c.overall);
         // Screenshot in the loop: a weak agent design gets the critic's own fix once, automatically, and DI keeps
         // whichever of the two the critic rates higher.
         const prev = fixes.current.critic.get(v.id);
+        const pid = live.current.projectId;
+        const rounds = pid ? (fixes.current.criticRuns.get(pid) ?? 0) : CRITIC_ROUNDS;
+        const improve = (from: number, fix: string) => {
+          fixes.current.criticRuns.set(pid!, rounds + 1);
+          setLog((l) => [...l, `DI's critic gave it ${from}/10 and is improving it${rounds ? ' again' : ''}: ${fix}`].slice(-8));
+          refineRef.current(fix, [], `DI applied the critic's fix (${from}/10)`, { id: v.id, score: auditScore, critic: from });
+        };
+        const canImprove = !!(c?.fix && c.overall <= 6 && (v.content as { agent?: boolean } | undefined)?.agent && pid && rounds < CRITIC_ROUNDS && loadSettings().autoCritic !== false);
         if (c && prev) {
           fixes.current.critic.delete(v.id);
-          if (c.overall < prev.overall) {
-            setLog((l) => [...l, `The critic liked the original more (${prev.overall} vs ${c.overall}/10): kept it`].slice(-8));
+          const wasAlt = /^Another model/.test(v.note ?? '');
+          const dip = dipped.current.delete(v.id);
+          if (c.overall < prev.overall || ((wasAlt || dip) && c.overall === prev.overall)) {
+            setLog((l) => [...l, `The critic liked the ${wasAlt ? 'first design' : 'original'} more (${prev.overall} vs ${c.overall}/10): kept it`].slice(-8));
             backTo.current(prev.id);
-          } else setLog((l) => [...l, `The critic's fix took the design from ${prev.overall} to ${c.overall}/10`].slice(-8));
-        } else if (c && c.fix && c.overall <= 6 && (v.content as { agent?: boolean } | undefined)?.agent && live.current.projectId && !fixes.current.criticRuns.has(live.current.projectId) && loadSettings().autoCritic !== false) {
-          fixes.current.criticRuns.add(live.current.projectId);
-          setLog((l) => [...l, `DI's critic gave it ${c.overall}/10 and is improving it: ${c.fix}`].slice(-8));
-          refineRef.current(c.fix, [], `DI applied the critic's fix (${c.overall}/10)`, { id: v.id, score: auditScore, critic: c.overall });
+          } else {
+            setLog((l) => [...l, wasAlt ? `The critic preferred another model's design (${c.overall} vs ${prev.overall}/10): switched to it` : `The critic's fix took the design from ${prev.overall} to ${c.overall}/10`].slice(-8));
+            // Still weak after a pass: one more round on the better version (repeated critique keeps paying off).
+            if (canImprove) improve(c.overall, c.fix!);
+          }
+        } else if (c && alt.current?.html && alt.current.firstId === v.id && c.overall <= 8) {
+          tryAlternate.current();
+        } else if (c && canImprove) {
+          improve(c.overall, c.fix!);
         }
-      } catch {
+      } catch (e) {
+        console.warn('DI critic skipped:', (e as Error)?.message ?? e);
         setCritiques((all) => ({ ...all, [v.id]: 'off' }));
       }
     }, 400);
@@ -809,8 +909,23 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               />
               Visual critique
             </label>
+            <label className="toggle small" title="A short, soft sound when your design is ready, so you can look away while DI works.">
+              <input
+                type="checkbox"
+                checked={sound}
+                onChange={(e) => {
+                  setSound(e.target.checked);
+                  saveSettings({ ...loadSettings(), sound: e.target.checked });
+                  if (e.target.checked) {
+                    unlockSound();
+                    playReady();
+                  }
+                }}
+              />
+              Sound when ready
+            </label>
             {critic && (
-              <label className="toggle small" title="When the critic rates a design 6/10 or lower, DI applies its fix once and keeps whichever version the critic rates higher.">
+              <label className="toggle small" title="When the critic rates a design 6/10 or lower, DI applies its fix (up to two rounds) and keeps whichever version the critic rates higher.">
                 <input type="checkbox" checked={autoCritic} onChange={(e) => { setAutoCritic(e.target.checked); saveSettings({ ...loadSettings(), autoCritic: e.target.checked }); }} />
                 Auto-improve weak designs
               </label>
@@ -958,32 +1073,22 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           ) : status === 'streaming' && plan && livePieces(code) ? (
             <>
               <LivePreview code={code} plan={plan} width={width} height={kindInfo.height ?? null} />
-              <div className="refining mono"><span className="spinner" aria-hidden="true" /> {html ? 'Applying the change live…' : `Designing ${plan.brandName} live${modelLine ? ` · ${modelLine}` : ''}`}</div>
+              {html ? (
+                <div className="refining mono"><span className="spinner" aria-hidden="true" /> Applying the change live…</div>
+              ) : (
+                <BuildPill kind={kind} chars={code.length} started={startedAt} accent={plan.concept.palette.accent} label={`Designing ${plan.brandName} live${modelLine ? ` · ${modelLine}` : ''}`} />
+              )}
             </>
           ) : html ? (
             <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} onPicked={onPicked} />
           ) : streamingNoHtml && draft ? (
             <>
               <Preview key="draft" html={draft} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} />
-              <div className="refining mono"><span className="spinner" aria-hidden="true" /> Writing the copy for {plan?.brandName ?? 'your design'}…</div>
+              <BuildPill kind={kind} chars={code.length} started={startedAt} accent={plan?.concept.palette.accent} label={`Writing the copy for ${plan?.brandName ?? 'your design'}`} />
             </>
           ) : streamingNoHtml ? (
             <div className="thinking">
-              <div className="think-card">
-                <span className="spinner" aria-hidden="true" />
-                <b>{plan ? `Designing ${plan.brandName}` : 'Reading your brief'}</b>
-                {plan && (
-                  <ul>
-                    <li>Direction: {plan.concept.title}</li>
-                    <li>Type: {plan.concept.fonts.display} + {plan.concept.fonts.body}</li>
-                    <li className="swatches">
-                      Palette: {Object.values(plan.concept.palette).slice(0, 6).map((c, i) => <i key={i} style={{ background: c }} />)}
-                    </li>
-                    <li>Skills: {plan.skills.slice(0, 4).join(', ')}</li>
-                  </ul>
-                )}
-                <pre className="mini-code mono" aria-hidden="true">{code.slice(-900)}</pre>
-              </div>
+              <BuildStage plan={plan} kind={kind} width={width} height={kindInfo.height ?? null} chars={code.length} model={gotModel} started={startedAt} modelLine={modelLine} />
             </div>
           ) : status === 'error' ? (
             <div className="empty">

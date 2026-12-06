@@ -24,6 +24,7 @@ export interface Critique {
 const RUBRIC = `You are a senior design director judging a screenshot of a design for craft, honestly and strictly.
 Score each from 1 to 10: typography (hierarchy, pairing, scale leaps), layout (grid, rhythm, spacing, alignment), colour (restraint, contrast, accent use), polish (detail, finish, nothing broken or default-looking), originality (avoids the generic AI-template look).
 Then overall from 1 to 10, where 5 is a generic template, 8 is portfolio-worthy and 10 is award level.
+The fix is a design change (scale, layout, type, colour, imagery, spacing, composition). Never ask to add facts: no address, date, time, price, ticket, phone, URL, statistic, review or offer, because the design may state only what its brief gives. Empty space is fixed with composition or imagery, not invented details.
 Reply ONLY with JSON: {"typography":n,"layout":n,"colour":n,"polish":n,"originality":n,"overall":n,"worst":"the weakest point in under 8 words","fix":"the one concrete change that would raise the score most, in under 25 words"}`;
 
 const n = (v: unknown) => Math.max(1, Math.min(10, Math.round(Number(v) || 0)));
@@ -51,8 +52,16 @@ export function parseCritique(text: string, model: string): Critique | null {
 }
 
 /** Critiques one screenshot (a data: URL, PNG or JPEG) with the best free vision model available (lib/vision). */
-export async function critique(image: string, opts: { signal?: AbortSignal; brief?: string } = {}): Promise<Critique | null> {
-  const prompt = opts.brief ? `${RUBRIC}\n\nThe brief it was made for: ${opts.brief.slice(0, 400)}` : RUBRIC;
+/** The critic's prompt: the rubric, the brief, and a note about photos still loading (an empty frame there is a
+ *  photo on its way, not a design flaw). */
+export function criticPrompt(brief?: string, pendingImages = 0): string {
+  const n = Math.max(0, Math.min(20, Math.floor(pendingImages) || 0));
+  const loading = n ? `\n\n${n} photo area${n > 1 ? 's are' : ' is'} still loading and shows as a plain block or caption. Judge the design as if a fitting photo fills ${n > 1 ? 'them' : 'it'}; do not ask to replace or add an image there.` : '';
+  return (brief ? `${RUBRIC}\n\nThe brief it was made for: ${brief.slice(0, 400)}` : RUBRIC) + loading;
+}
+
+export async function critique(image: string, opts: { signal?: AbortSignal; brief?: string; pendingImages?: number } = {}): Promise<Critique | null> {
+  const prompt = criticPrompt(opts.brief, opts.pendingImages);
   return askVision(prompt, image, { maxTokens: 400, temperature: 0, signal: opts.signal, accept: parseCritique });
 }
 

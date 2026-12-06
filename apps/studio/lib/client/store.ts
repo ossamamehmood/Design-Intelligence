@@ -84,6 +84,8 @@ export interface Settings {
   /** DI's visual critic: a screenshot of each new design goes to a free vision model for an honest critique. */
   critique?: boolean;
   autoCritic?: boolean; // apply the critic's fix automatically when it rates a design 6/10 or lower
+  /** A short sound when a design is ready (on by default). */
+  sound?: boolean;
 }
 /** shareFeedback = anonymous learning, on by default (no brief text, names or keys are ever sent). */
 export const loadSettings = () => ({ shareFeedback: true, useFree: true, critique: true, ...read<Partial<Settings>>(K.settings, {}) }) as Settings;

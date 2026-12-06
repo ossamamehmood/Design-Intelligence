@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.0
+
+DI now works from any AI app, shows you something worth watching while it designs, and checks its own work harder.
+
+### Use DI from any AI
+- **Remote MCP server** at `https://di-studio.vercel.app/api/mcp`. No key, no install: add the URL as a connector in Claude, ChatGPT (developer mode), Cursor, VS Code, Windsurf, Gemini CLI, Codex, Zed or Goose. Tools: `design` (any of DI's formats, with brand colour, light or dark, and a reference site), `refine_design`, `list_formats` and `design_rules`. Streamable HTTP and stateless, protocol versions 2024-11-05 to 2025-11-25 plus the 2026-07-28 style, with progress updates and keep-alives while a design runs.
+- **REST** at `/api/v1/design` with an OpenAPI file at `/api/openapi.json`, and `/llms.txt` so any model can find out how to call DI.
+- **`/connect`**: copy-paste setup for every app above, plus `mcp-remote` for apps that only speak stdio.
+- Designs made outside the Studio now load DI's own watermark-free photos too, at a lower rate per visitor.
+
+### A build screen instead of code
+- While a design streams, the Studio shows the brief taking shape: the brand name in the chosen display font, the palette, a wireframe that fills in, seven plain-language steps, a clock and tips. No code on screen. Once the preview can render, a small progress pill sits over it.
+- A short chime plays when the design is ready (toggle "Sound when ready"), and the tab title says so if you were looking elsewhere.
+
+### Better designs
+- **Runner-up:** in Best mode the second model keeps going after the first finishes. If the critic rates the first design 8/10 or lower, it scores the other model's design too and DI keeps whichever is better.
+- **Two critic rounds:** a design still at 6/10 or lower after the critic's fix gets a second pass. DI keeps the best-rated version every time.
+- **Empty-space check:** posters, posts, stories and slides with a large empty band are sent back to be recomposed (bigger type or visual, or the layout spread over the whole canvas), never padded with made-up facts.
+- **Real fonts in critic screenshots:** web fonts are embedded before capture, so the critic judges the type you actually see. The critic is also told never to ask for addresses, prices or other facts the brief didn't give.
+- **The critic waits for the photos.** It used to take its screenshot the moment the page appeared, before photos arrived, then ask to "replace the empty block with an image" (the block was the image). Now it waits up to 40 seconds for the photos in view, and if any are still loading it is told to judge them as filled.
+
+### 23 new skills (758 bundled)
+- From 10 MIT-licensed packs: typography audits, UI verification, UI animation and product design (mblode); design-system drift, component and token audits (design-system-ops); web and WebGL animation, shaders and particles (iart-ai); art direction, collateral design and brand strategy (zstvns); data visualisation, email design, generative art, motion and UI craft. All passed DI's security scan.
+
 ## 2.0.0
 
 DI Studio grows from a template filler into an agent studio that runs on free models end to end.

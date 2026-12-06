@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/iart-ai/web-animation-skills/tree/ed3a045192679b24d32090ee7a983871311ababd/skills/micro-interaction",
+  "repo": "https://github.com/iart-ai/web-animation-skills",
+  "branch": "main",
+  "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+  "path": "skills/micro-interaction",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.044Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/css-recipes.md",
+    "references/framer-motion-recipes.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

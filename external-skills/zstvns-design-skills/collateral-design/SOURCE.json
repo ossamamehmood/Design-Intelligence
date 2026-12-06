@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/zstvns/design-skills/tree/d612aa928d7e254da4b5970f4a33040d2e3640c6/skills/collateral-design",
+  "repo": "https://github.com/zstvns/design-skills",
+  "branch": "main",
+  "commit": "d612aa928d7e254da4b5970f4a33040d2e3640c6",
+  "path": "skills/collateral-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.265Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "references/ads.md",
+    "references/build-the-system.md",
+    "references/collateral-slop.md",
+    "references/composition.md",
+    "references/decks.md",
+    "references/print.md",
+    "references/self-serve-kit.md",
+    "references/tooling.md",
+    "references/viewer.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

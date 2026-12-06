@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/iart-ai/webgl-animation-skills/tree/0041933813688c357804f7b13dcb85095c5a3210/skills/shader-glsl",
+  "repo": "https://github.com/iart-ai/webgl-animation-skills",
+  "branch": "main",
+  "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+  "path": "skills/shader-glsl",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.064Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/glsl-cookbook.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

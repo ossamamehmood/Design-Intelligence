@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/mblode/agent-skills/tree/5baae5b03687d64174fee6506d392726a5a6d8f4/skills/product-design",
+  "repo": "https://github.com/mblode/agent-skills",
+  "branch": "main",
+  "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+  "path": "skills/product-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:29.945Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "evals/files/archive/archive-flow.md",
+    "evals/files/invite/invite-flow.md",
+    "evals/files/notifications/notification-brief.md",
+    "references/interface-quality.md",
+    "references/naming-and-copy.md",
+    "references/product-judgment.md",
+    "references/rules.md",
+    "references/surfaces.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

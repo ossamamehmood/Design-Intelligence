@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/Achref23illi/ui-craft/tree/ecee767b007189d5d2866f4d4cebb2fb0d6df6bf/",
+  "repo": "https://github.com/Achref23illi/ui-craft",
+  "branch": "master",
+  "commit": "ecee767b007189d5d2866f4d4cebb2fb0d6df6bf",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.229Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "refs/INDEX.md",
+    "refs/lessons.md",
+    "refs/patterns.md",
+    "refs/recipes.md",
+    "refs/ux-research.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 7,
+      "kb": 1532,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "refs/",
+      "files": 5310,
+      "kb": 388037,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 29,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

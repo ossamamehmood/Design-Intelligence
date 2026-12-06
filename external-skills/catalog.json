@@ -6613,5 +6613,212 @@
     "skillPath": "skills/imagegen-frontend-web/SKILL.md",
     "license": "MIT",
     "category": "graphic_brand"
+  },
+  {
+    "id": "product-design",
+    "owner": "mblode",
+    "repo": "agent-skills",
+    "branch": "main",
+    "skillPath": "skills/product-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "typography-audit",
+    "owner": "mblode",
+    "repo": "agent-skills",
+    "branch": "main",
+    "skillPath": "skills/typography-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "ui-animation",
+    "owner": "mblode",
+    "repo": "agent-skills",
+    "branch": "main",
+    "skillPath": "skills/ui-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "ui-verification",
+    "owner": "mblode",
+    "repo": "agent-skills",
+    "branch": "main",
+    "skillPath": "skills/ui-verification/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "component-audit",
+    "owner": "murphytrueman",
+    "repo": "design-system-ops",
+    "branch": "main",
+    "skillPath": "skills/component-audit/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "drift-detection",
+    "owner": "murphytrueman",
+    "repo": "design-system-ops",
+    "branch": "main",
+    "skillPath": "skills/drift-detection/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "token-audit",
+    "owner": "murphytrueman",
+    "repo": "design-system-ops",
+    "branch": "main",
+    "skillPath": "skills/token-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "accessible-animation",
+    "owner": "iart-ai",
+    "repo": "web-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/accessible-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "micro-interaction",
+    "owner": "iart-ai",
+    "repo": "web-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/micro-interaction/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "page-transition-animation",
+    "owner": "iart-ai",
+    "repo": "web-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/page-transition-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "svg-animation",
+    "owner": "iart-ai",
+    "repo": "web-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/svg-animation/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "particle-system",
+    "owner": "iart-ai",
+    "repo": "webgl-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/particle-system/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "shader-glsl",
+    "owner": "iart-ai",
+    "repo": "webgl-animation-skills",
+    "branch": "main",
+    "skillPath": "skills/shader-glsl/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "claude",
+    "owner": "skthewimp",
+    "repo": "karthik-data-visualization-skill",
+    "branch": "main",
+    "skillPath": "dataviz-color/claude/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "skthewimp-claude",
+    "owner": "skthewimp",
+    "repo": "karthik-data-visualization-skill",
+    "branch": "main",
+    "skillPath": "dataviz-critique/claude/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "email-design",
+    "owner": "kingadow",
+    "repo": "email-design-md",
+    "branch": "main",
+    "skillPath": "skills/email-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "email-design-review",
+    "owner": "kingadow",
+    "repo": "email-design-md",
+    "branch": "main",
+    "skillPath": "skills/email-design-review/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rossark-motion-skill",
+    "owner": "rossark0",
+    "repo": "rossark-motion-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "genart",
+    "owner": "camilleroux",
+    "repo": "genart-skill",
+    "branch": "main",
+    "skillPath": "skills/genart/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "achref23illi-ui-craft",
+    "owner": "Achref23illi",
+    "repo": "ui-craft",
+    "branch": "master",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "zstvns-art-direction",
+    "owner": "zstvns",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/art-direction/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "zstvns-brand-strategy",
+    "owner": "zstvns",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "collateral-design",
+    "owner": "zstvns",
+    "repo": "design-skills",
+    "branch": "main",
+    "skillPath": "skills/collateral-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
   }
 ]

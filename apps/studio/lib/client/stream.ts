@@ -36,6 +36,8 @@ export interface StreamHandlers {
   draft?: (html: string) => void;
   rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
   done?: (d: { html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean; via?: string } | null; referenceNote?: string }) => void;
+  /** Best mode: another model's finished design, after the first. The Studio's critic compares the two. */
+  alternate?: (a: { html: string; provider: string; model: string; keyId: string; quality?: number; content?: unknown }) => void;
   error?: (message: string) => void;
 }
 
@@ -74,6 +76,7 @@ export async function generate(req: GenerateRequest, h: StreamHandlers, signal?:
         else if (ev === 'draft') h.draft?.(d.html);
         else if (ev === 'rotate') h.rotate?.(d);
         else if (ev === 'done') h.done?.(d);
+        else if (ev === 'alternate') h.alternate?.(d);
         else if (ev === 'error') h.error?.(d.message);
       }
     }
