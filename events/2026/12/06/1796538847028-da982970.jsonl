@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-06T06:33:47.588Z","source":"server","kind":"model","model":"kilo:baidu/ernie-5.5-flash-preview:free","outcome":"rate","ms":1110,"job":"poster"}
+{"v":1,"ts":"2026-12-06T06:33:47.588Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":14157,"job":"poster","qa":100}
