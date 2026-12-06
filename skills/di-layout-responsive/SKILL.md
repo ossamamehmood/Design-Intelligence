@@ -1,7 +1,7 @@
 ---
 name: di-layout-responsive
 description: Layout, grids, spacing and responsive design with DESIGN INTELLIGENCE - macrostructures, 12-column and asymmetric grids, 4/8 px spacing, fluid type and space, container queries, breakpoints, mobile-first composition, design tokens - so pages hold up from 320 px phones to 2560 px screens. Use when building or fixing a layout, making something responsive, when a page feels cramped, flat or repetitive, or when setting up a design system's foundations.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_design_tokens, di_audit_design (overflow probes at 390/820/1440 px and grid-blowout detection).
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: design-intelligence
 description: Produce professional, verified design work with DESIGN INTELLIGENCE (DI) — brand identities, logos, websites/landing pages with motion, live WebGL shaders and real-time Three.js 3D heroes, dashboards, mobile app screens, design systems and tokens, social media sets, posters, pitch decks, HTML emails, MP4 motion graphics (logo stings, kinetic type, product reels, stories) and generative art — and audit/fix any web page for accessibility, motion, performance and visual quality in a real browser. Use when the user asks to design, brand, style, animate, mock up, make a deck/poster/social post/video, add 3D, build a design system, choose colors or fonts, or check a page's accessibility/contrast.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Requires Node.js 22.12+ and a Chromium-based browser (Chrome, Edge or Chromium) for rendering. Works offline; an LLM provider is optional.
 ---
 

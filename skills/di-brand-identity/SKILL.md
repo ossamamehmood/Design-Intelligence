@@ -1,7 +1,7 @@
 ---
 name: di-brand-identity
 description: Build a brand identity as one coherent system with DESIGN INTELLIGENCE - positioning, naming, logo and wordmark, colour, typography, voice, imagery, applications and guidelines - that looks owned rather than templated. Use when the user asks for a brand, rebrand, logo, visual identity, brand kit, style guide, naming, tagline or brand voice, or says their brand feels generic.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI connected use di_analyze_brief, di_creative_directions, di_logo_concepts, di_color_palette, di_type_system, di_design_tokens, di_design_project (deliverable brand-identity).
 ---
 

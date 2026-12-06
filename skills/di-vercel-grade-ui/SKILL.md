@@ -1,7 +1,7 @@
 ---
 name: di-vercel-grade-ui
 description: Vercel-grade interface craft with DESIGN INTELLIGENCE - the details that make developer-tool and SaaS interfaces feel precise, in the style of Vercel and Geist - a calm monochrome base with one accent, Geist/Geist Mono type, dense but breathable layout, hairline borders, keyboard-first interaction, honest loading and empty states, instant feedback, forms that never lose input, copy that is short and exact, dark mode done properly, and zero layout shift. Use when the user asks for a Vercel-like, Linear-like or Geist-style UI, a dashboard or developer tool that feels premium, interface guidelines, or "make this UI feel professional".
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Any web stack. Geist and Geist Mono are free (SIL OFL) on Google Fonts and npm (`geist`). Pairs with di-ux-principles, di-layout-qa and di-react-animation.
 ---
 

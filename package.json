@@ -4,6 +4,7 @@
   "description": "DESIGN INTELLIGENCE (DI) â€” autonomous design studio for any AI: brief in; brand identity, websites, apps, design systems, social, print, motion out â€” rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "bin": {
     "di": "./dist/cli.js",
     "di-mcp": "./dist/mcp.js"

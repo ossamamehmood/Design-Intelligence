@@ -1,7 +1,7 @@
 ---
 name: di-anti-slop-design
 description: Make design work look authored, not AI-generated — the measurable tells of template/AI "slop" (gradient and glass overuse, centred-everything layouts, emoji icons, weak type hierarchy, monotonous section rhythm, mixed icon styles, placeholder and cliché copy, decorative motion) and the craft moves that replace them, checked automatically by DESIGN INTELLIGENCE's rendered audit. Use when the user says a design looks generic, templated, "AI-ish", bland or cheap, asks to make it feel premium/designed/intentional, or wants a design review or critique.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Requires DI (Node.js 22.12+) and a Chromium-based browser for the rendered audit.
 ---
 

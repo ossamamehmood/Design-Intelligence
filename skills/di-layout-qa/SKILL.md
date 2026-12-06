@@ -1,7 +1,7 @@
 ---
 name: di-layout-qa
 description: Pixel-level layout quality and responsive QA with DESIGN INTELLIGENCE - button anatomy (label centred, never wrapping, icon on the text's centre line, equal heights in a row), text that always fits its box at every breakpoint, type fitted to fixed canvases (posts, stories, posters, slides), spacing and alignment to the grid, overflow and overlap guards, and an automated layout audit across responsive widths. Use when the user says text is breaking out, buttons look off, spacing or alignment is wrong, a slide or post overflows, or asks for a pixel-perfect, polished or production-ready layout.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: CSS only. With DI Studio, `npm run layout` renders every format and runs the geometry checks below automatically.
 ---
 

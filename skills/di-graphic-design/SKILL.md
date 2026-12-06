@@ -1,7 +1,7 @@
 ---
 name: di-graphic-design
 description: Graphic design with DESIGN INTELLIGENCE - posters, social media posts and carousels, ads, thumbnails, covers, flyers, business cards, decks, infographics and illustration systems - using composition, grids, type as image, colour and hierarchy that stop the scroll. Use for any static visual: social post, ad creative, banner, poster, flyer, thumbnail, cover, presentation slide, infographic or illustration.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_design_project (social-campaign, poster, business-card, presentation), di_render_export (PNG/JPEG/PDF at any size).
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: di-remotion-video
 description: Building launch films, promos, product demos and motion graphics in code with Remotion (React) the DESIGN INTELLIGENCE way - voice first (free offline Kokoro TTS voiceover with phrase timings), one shared timeline.json for picture, voice and music, a synthesised score with ducking and -14 LUFS loudness, a brand-shape "carrier" that travels through every cut, word-by-word kinetic type, real product UI in browser and phone frames, contact-sheet QA from stills, and deliverables (MP4, poster, captions, README GIF, vertical cut). Ships a working 42 s example film in video/. Use when the user wants a Remotion video, a launch or promo video with voiceover, an animated product film, a sizzle reel, or "a video for my landing page or README".
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Remotion 4 (free for individuals and companies of up to 3 people; larger companies need a Remotion company licence), Node 18+, Chromium or chrome-headless-shell, ffmpeg. Voiceover needs Python 3.10+ with kokoro-onnx and soundfile (Kokoro-82M is Apache 2.0). No API keys. Plan the story first with di-launch-film.
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: di-logo-design
 description: Logo design playbook from DESIGN INTELLIGENCE - from brief to a mark that works at 16 px and on a billboard. Strategy questions, the seven logo types and when each fits, concept generation methods, geometry and optical corrections, wordmark craft (custom letterforms, kerning, case), colour and mono versions, lockups and clear space, testing at real sizes, SVG delivery and a final checklist. Use for any logo, logomark, wordmark, monogram, emblem, app icon, favicon, brand mark, rebrand or logo refresh, or when the user asks for logo concepts or variations.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Framework-free guidance. DI Studio uses it for logo concepts and brand identity boards. Pairs with di-brand-identity, di-typography and di-graphic-design.
 ---
 

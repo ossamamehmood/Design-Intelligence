@@ -1,7 +1,7 @@
 ---
 name: di-web-design
 description: Design and build award-level websites and landing pages with DESIGN INTELLIGENCE - narrative structure, hero concepts, section anatomy, conversion craft, proof, pricing, CTAs, imagery, micro-interactions, performance and SEO basics - that look authored and convert. Use when the user asks for a website, landing page, homepage, portfolio, product page, pricing page or redesign, or wants a site that looks like it belongs on Awwwards rather than a template.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_design_project (landing-page, portfolio, ecommerce), di_audit_design, di_fix_design, di_motion_system, di_3d_scene.
 ---
 

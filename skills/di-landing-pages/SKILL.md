@@ -1,7 +1,7 @@
 ---
 name: di-landing-pages
 description: The landing page playbook from DESIGN INTELLIGENCE - one promise per page, hero patterns (live product demo, product film, statement, split photo, immersive), a section library with when to use each (proof bar, problem, how it works, bento, evidence, comparison, use cases, pricing, FAQ, final CTA), copy formulas that stay specific, conversion rules, motion choreography, and a launch checklist. Built from studying top 2026 product sites and DI's own shipped work. Use when the user wants a landing page, homepage, product or launch page, waitlist, SaaS or AI product site, or asks to make a landing page convert or look world class.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Framework-free guidance; DI Studio composes landing pages from it automatically. Pairs with di-web-design, di-react-motion-kit, di-scroll-motion, di-launch-film and di-layout-qa.
 ---
 

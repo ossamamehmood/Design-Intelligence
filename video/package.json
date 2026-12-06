@@ -1,6 +1,7 @@
 {
   "name": "di-launch-film",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "DESIGN INTELLIGENCE launch film, built with Remotion. Voice by Kokoro TTS, music synthesised in audio/soundtrack.py.",
   "scripts": {

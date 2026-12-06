@@ -24,6 +24,7 @@
 
 <p align="center">
   <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-661%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-28%20tools-1F2937?style=flat-square" />
@@ -541,7 +542,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 
 ## Credits & licences
 
-- **Design Intelligence:** all rights reserved by the author. The repository is public to read and try; no open-source licence has been granted yet.
+- **Design Intelligence:** [MIT](LICENSE), © 2026 Ossama Mehmood. Use it, change it and ship it, commercial work included.
 - **Bundled third-party skills:** 661 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
   - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
   - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.

@@ -1,7 +1,7 @@
 ---
 name: di-react-animation
 description: Animation engineering for React and Next.js with DESIGN INTELLIGENCE - choosing between CSS, Motion (motion/react, formerly Framer Motion), GSAP with useGSAP and ScrollTrigger, the View Transitions API and CSS scroll timelines; variants and orchestration, layout and shared-element animation, AnimatePresence exits, springs, gestures, scroll-linked motion, page transitions, performance budgets, hydration safety and reduced motion. Use when the user wants React animations, page transitions, animated UI states, smooth interactions, Framer Motion or GSAP code in React, or a "premium feeling" React app.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: React 18/19, Next.js 14-16 App Router. Motion 11+ (`motion/react`), GSAP 3.12+ with @gsap/react. CSS options need no library.
 ---
 

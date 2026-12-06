@@ -1,7 +1,7 @@
 ---
 name: di-web-3d
 description: Add real-time 3D and WebGL to websites with DESIGN INTELLIGENCE — art-directed Three.js scenes (iridescent orb, glass knot, particle field, network globe, floating device, clay shapes) and dependency-free animated shader backgrounds (gradient mesh, aurora, flow field, halftone, topographic, grain, waves), driven by the brand palette, performance-budgeted, accessible, with contrast mathematically guaranteed over animated backgrounds. Use when the user asks for 3D, three.js, WebGL, shaders, an immersive hero, an animated or gradient-mesh background, a product in 3D, or "make the site feel premium/futuristic".
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Requires DI (Node.js 22.12+, bundled three.js 0.187 + esbuild). Output runs offline from file:// or any static host; WebGL1/WebGL2 with graceful fallback.
 ---
 

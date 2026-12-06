@@ -1,7 +1,7 @@
 ---
 name: di-creative-director
 description: The thinking layer of DESIGN INTELLIGENCE. Turns any design request (brand, logo, website, app, UI/UX, dashboard, poster, social, deck, motion graphics, 3D, illustration) into a decided creative direction, picks the right DI tools and skills for the job, and gates the result against slop before delivery. Use first on any open-ended or ambitious design request, when the user wants "the best possible result", or when a brief is vague and needs a point of view.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Works with or without DI's tools. With DI connected, every step maps to a di_* tool.
 ---
 

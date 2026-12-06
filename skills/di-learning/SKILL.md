@@ -1,7 +1,7 @@
 ---
 name: di-learning
 description: How DESIGN INTELLIGENCE learns from every user - rating results, tagging what worked or failed, sharing anonymous feedback, and applying the community's learned lessons - so its skill choice, directions, fonts and rules improve over time. Use after delivering any design (ask for a rating), when the user gives feedback on a result, or when the user asks how DI improves itself.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_record_feedback. Lessons apply automatically through di_skill_plan.
 ---
 
