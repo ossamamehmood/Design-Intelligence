@@ -29,7 +29,7 @@
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-223%20passing-0F766E?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-237%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
 

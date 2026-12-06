@@ -205,7 +205,9 @@ function renderWide(kind: string, c: GraphicContent, plan: StudioPlan, concept: 
   const textW = photoLed ? Math.round(w * (thumb ? 0.56 : 0.58)) - pad * 2 : w - pad * 2 - (thumb ? 0 : 120);
   // Height left for the headline: the frame minus padding, the eyebrow row and (link preview) the sub and the foot.
   const room = h - pad * 2 - 70 - (thumb ? 30 : 150);
-  const size = fitType(c.headline, textW, room, { gw, lh: 0.94, max: thumb ? 190 : 120, min: thumb ? 96 : 64, maxLines: thumb ? 3 : 3 });
+  // Short hooks are set huge; a long one (the contract asks for 2-5 words, but a model may send more) shrinks and
+  // takes a fourth line rather than running off the canvas.
+  const size = fitType(c.headline, textW, room, { gw, lh: 0.94, max: thumb ? 190 : 120, min: thumb ? 56 : 44, maxLines: 4 });
   const accentBg = !photoLed && (p.band === 'accent' || p.card === 'hard');
   let css = BASE(p, w, h);
   css += `
