@@ -127,7 +127,7 @@ export const KIND_PACKS: Record<string, string[]> = {
   email: ['di-copywriting'],
 };
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design', ...(KIND_PACKS[kind.id] ?? [])]
@@ -152,6 +152,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,
     lessons.length ? `\nLESSONS FROM USER RATINGS:\n${lessons.join('\n')}` : '',
+    learned.blueprint ? `\nFROM DI'S DESIGN MEMORY:\n${learned.blueprint}` : '',
     learned.strategy ? `\nEMPHASIS FOR THIS DESIGN (a strategy DI is learning from what people keep; apply it inside the direction above):\n${learned.strategy}` : '',
     '',
     OUTPUT_RULES(kind),

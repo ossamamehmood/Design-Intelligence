@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.3.0
+
+DI stays up when free models fail, learns from its best work on its own, and every export is tested in a real browser on every change.
+
+### Stays up when free models fail
+- **Circuit breakers per provider.** Three outage-type failures in a row (server or network errors) rest the whole provider, so the race stops wasting attempts on it. Each new trip rests it longer (30 s, 1, 2, 4 minutes, up to 10). The first call after a rest is a probe: one success closes the breaker. Rate limits and bad keys never trip it, and a visitor's own keys are never benched.
+- **A second round.** A model that failed for a passing reason (busy, an outage, a dropped connection) gets one more go once every other model has been tried, if there's time. Up to 16 models per design, up from 10.
+- **The Studio retries by itself.** If a design ends with every model busy, the connection drops, the server cuts off, or the stream ends with no design, the Studio starts again on backup models, up to twice, before it shows an error. It no longer hangs when a stream ends with neither a design nor an error. Region edits retry once too. Errors a retry can't fix (daily limit, a bad brief) are shown at once.
+- **`GET /api/health`** says whether DI can design right now: models and providers in reach, and any provider resting. `?deep=1` asks a few free models on different providers for a one-word reply (cached for two minutes).
+- **Hourly uptime check** (`.github/workflows/uptime.yml`). It calls the health check and makes one real post through the public API. If DI can't design, it opens an `uptime` issue and starts the free-model measurement, so the ranking moves off broken models. It closes the issue when DI is back.
+- **Free models are measured twice a day** instead of once.
+- In a live run, the first-choice model was rate-limited and the race moved to the next one: a finished post in 20 seconds, scoring 100.
+
+### Learns from its best work
+- **Always on.** The learning toggle and every mention of it are gone from the Studio. What's collected is the same anonymous design data as before: never a brief, a name or a key.
+- **A design memory.** When a design scores 85 or more on DI's own checks and states nothing the brief didn't give, DI keeps its blueprint: the order of its sections and the craft techniques it used, in a fixed vocabulary. It never keeps the words. Later signals about the same design (the visual critic, exports, ratings, picks) are matched to it by a random design id. A design the critic scores under 7, or a person rates 2 or less, never gets in.
+- **Elitist, so it can't slide back.** The memory merges with the last published one and keeps the best per format, plus the best per direction for variety. A weaker design can't push out a stronger one.
+- **Earns its use.** A new design gets a remembered blueprint as a proven skeleton to adapt, never to copy. Whether blueprints help is tested all the time against designs made without one. The memory is used 80% of the time when it wins and 20% when it loses, never 0 or 100, so the test keeps running. A blueprint used 6+ times whose designs score 5+ points below designs made without one is retired for good.
+- **Every design teaches.** Each design DI scores now rewards or penalises the prompt strategy that made it (85+ is a win, under 60 a loss). Before, strategies only learned from ratings and picks, so in practice they weren't learning.
+- **Strategies evolve on free models.** Without a paid key, the evolve job writes new strategies on keyless free models (Nemotron, ERNIE, OpenRouter's free router, Qwen on OVHcloud). Only one untested challenger at a time, and it has to win real trials to keep traffic.
+- **Never a step back.** When satisfaction drops sharply, DI goes back to the last good strategy statistics, not to none, and stops adding to the memory until it recovers. The evolve job refuses to publish a model built from fewer events than the one already live.
+
+### Every export works, and is tested
+- **Photos load again in new designs.** Since 2.1, the photo loader was written inside a template string, so `https:\/\/` turned into `https://` and the `//` commented out the rest of the script. Photos in composed designs, and in agent designs with photos, never loaded. Fixed, with a test that compiles every script DI puts into a design.
+- **`npm run test:exports`** opens a production build in a real browser and clicks every item in the Export menu for an agent landing page, a composed post and an 8-slide deck: 54 exports, all passing.
+  - PNG and JPEG come out at 2x, one per slide for decks.
+  - PDF and PowerPoint have one page or slide per slide, with editable text.
+  - The Photoshop and Illustrator scripts parse, both downloaded and copied.
+  - The React component parses as TSX.
+  - The SVG is well-formed, and the Figma paste puts SVG on the clipboard.
+  - The HTML file and copy, and the CSS, DTCG JSON, Tailwind and DESIGN.md tokens, all check out.
+- It runs in CI on every pull request.
+
 ## 2.2.0
 
 A skill builder, a security gate every skill has to pass, 25 new skills, and website numbers that come from the real data.

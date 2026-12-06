@@ -31,7 +31,7 @@ interface KindInfo { id: string; label: string; width: number; height: number | 
 interface ProviderInfo { id: string; name: string; free: string | null; keyUrl: string; wire: string }
 
 type Status = 'idle' | 'streaming' | 'done' | 'error';
-interface Variant { concept: number; status: Status; html: string; code: string; plan?: PlanInfo; model?: string; error?: string; draft?: string; content?: unknown }
+interface Variant { concept: number; status: Status; html: string; code: string; plan?: PlanInfo; model?: string; error?: string; draft?: string; content?: unknown; did?: string }
 
 const DEVICES = [
   { id: 'desktop', label: 'Desktop', w: 1440 },
@@ -132,7 +132,6 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [toast, setToast] = useState('');
   const [rating, setRating] = useState(0);
   const [tags, setTags] = useState<string[]>([]);
-  const [share, setShare] = useState(false);
   const [critic, setCritic] = useState(true);
   const [projects, setProjects] = useState<Project[]>([]);
   const [panel, setPanel] = useState<'brief' | 'history'>('brief');
@@ -157,7 +156,6 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     const k = loadKeys();
     setKeys(k);
     setProjects(loadProjects());
-    setShare(loadSettings().shareFeedback);
     setCritic(loadSettings().critique !== false);
     setAutoCritic(loadSettings().autoCritic !== false);
     setSound(loadSettings().sound !== false);
@@ -271,7 +269,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               }
             },
             done: (d) => {
-              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}`, content: d.content } : v)));
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'done', html: d.html, model: `${d.provider} · ${d.model}`, content: d.content, did: d.did } : v)));
               if (!firstDone) {
                 firstDone = true;
                 const pl = plans[i];
@@ -280,7 +278,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 if (d.reference) setLog((l) => [...l, d.reference!.via ? `Designed in the style of your ${d.reference!.via}: ${d.reference!.name}` : `Designed from a DESIGN.md reference: ${d.reference!.name}`].slice(-8));
                 if (d.referenceNote) say(d.referenceNote);
                 if (count === 1) alt.current = { ...(alt.current ?? { html: '', model: '' }), projectId: base.id, firstId: vid };
-                commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content });
+                commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content, did: d.did });
                 setDraft('');
                 if (pl) setPlan(pl);
                 setStatus('done');
@@ -291,6 +289,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               if (count !== 1 || !a.html) return;
               alt.current = { ...(alt.current ?? { projectId: base.id }), projectId: base.id, html: a.html, model: `${a.provider} · ${a.model}`, content: a.content };
               tryAlternate.current();
+            },
+            retrying: () => {
+              setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, code: '' } : v)));
+              if (i === 0) setCode('');
+              setLog((l) => [...l, `Direction ${'ABC'[i]}: the free models were busy, starting again on backups`].slice(-8));
             },
             error: (msg) => {
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, status: 'error', error: msg } : v)));
@@ -310,7 +313,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const pickVariant = (v: Variant) => {
     if (!project || !v.html) return;
     if (v.plan && project.concept !== v.concept)
-      track({ kind: 'pick', job: project.kind, ...designOf(v.plan), rejected: variants.filter((x) => x.concept !== v.concept && x.plan).map((x) => ({ archetype: x.plan!.concept.archetypeId, fontPairing: x.plan!.concept.fontPairingId, arm: x.plan!.arm ?? undefined })) });
+      track({ kind: 'pick', job: project.kind, did: v.did, ...designOf(v.plan), rejected: variants.filter((x) => x.concept !== v.concept && x.plan).map((x) => ({ archetype: x.plan!.concept.archetypeId, fontPairing: x.plan!.concept.fontPairingId, arm: x.plan!.arm ?? undefined })) });
     const p2 = { ...project, concept: v.concept, plan: v.plan ?? project.plan };
     if (v.plan) setPlan(v.plan);
     const existing = p2.versions.findIndex((x) => x.html === v.html);
@@ -320,7 +323,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       saveProject(p2);
       return;
     }
-    commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content });
+    commitVersion(p2, { id: uid(), at: Date.now(), html: v.html, note: `Direction ${'ABC'[v.concept]}${v.plan ? `: ${v.plan.concept.title}` : ''}`, model: v.model, content: v.content, did: v.did });
   };
 
   const refine = async (text: string, issues: string[] = [], note?: string, before?: { id: string; score: number; critic?: number }) => {
@@ -341,6 +344,10 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       {
         model: (m) => setModelLine(`${m.providerName} · ${m.model}`),
         delta: (t) => setCode((c) => c + t),
+        retrying: () => {
+          setCode('');
+          setLog((l) => [...l, 'The free models were busy, trying again on backups'].slice(-8));
+        },
         rotate: (r) => {
           coolDown(r.keyId, r.cooldownMs);
           if (!r.keep) setCode('');
@@ -352,7 +359,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           if (note) fixes.current.done.set(vid, 1);
           if (before) fixes.current.before.set(vid, { id: before.id, score: before.score });
           if (before?.critic != null) fixes.current.critic.set(vid, { id: before.id, overall: before.critic });
-          commitVersion(proj, { id: vid, at: Date.now(), html: restoreAssets(d.html, lean.assets), note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content });
+          commitVersion(proj, { id: vid, at: Date.now(), html: restoreAssets(d.html, lean.assets), note: note || text || 'Fixed audit issues', model: `${d.provider} · ${d.model}`, content: d.content, did: d.did });
           setStatus('done');
           setInstruction('');
           if (!note) ready();
@@ -497,7 +504,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         const res = await fetch('/api/critique', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ image: shot.url, kind: k, brief, pendingImages: shot.pendingImages ?? 0, model: modelIdOf(v.model), learn: loadSettings().shareFeedback, ...designOf(pl) }),
+          body: JSON.stringify({ image: shot.url, kind: k, brief, pendingImages: shot.pendingImages ?? 0, model: modelIdOf(v.model), did: v.did, ...designOf(pl) }),
         });
         const c = res.ok ? ((await res.json()) as Critique) : null;
         setCritiques((all) => ({ ...all, [v.id]: c ?? 'off' }));
@@ -614,7 +621,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const doExport = async (what: string) => {
     if (!html) return;
     setBusyExport(what);
-    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model) });
+    track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
     try {
       if (what === 'html') download(`${name}.html`, html, 'text/html');
       else if (what === 'copy-html') {
@@ -697,8 +704,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   };
   const sendRating = () => {
     if (!rating || !plan || !project) return;
-    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: modelIdOf(version?.model), qa: audit?.score, tags });
-    say(share ? 'Thanks. DI learns from this for everyone.' : 'Thanks for rating.');
+    track({ kind: 'rating', rating, job: project.kind, ...designOf(plan), model: modelIdOf(version?.model), qa: audit?.score, tags, did: version?.did });
+    say('Thanks for rating.');
     setRating(-1);
   };
 
@@ -887,17 +894,6 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               )}
             </form>
 
-            <label className="learn-opt" title="DI learns which directions, fonts, strategies and models people keep. Only anonymous design data is sent, never your brief, name or keys.">
-              <input
-                type="checkbox"
-                checked={share}
-                onChange={(e) => {
-                  setShare(e.target.checked);
-                  saveSettings({ ...loadSettings(), shareFeedback: e.target.checked });
-                }}
-              />
-              Help DI learn (anonymous)
-            </label>
             <label className="toggle small" title="A free vision model looks at each new design and names its weakest point, with a one-click fix.">
               <input
                 type="checkbox"
@@ -1255,20 +1251,6 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                     </button>
                   ))}
                 </div>
-                <label className="toggle small">
-                  <input
-                    type="checkbox"
-                    checked={share}
-                    onChange={(e) => {
-                      setShare(e.target.checked);
-                      saveSettings({ ...loadSettings(), shareFeedback: e.target.checked });
-                    }}
-                  />
-                  <span>
-                    <b>Help DI learn</b>
-                    <small>Anonymous: format, direction, tags and what you keep. Never your brief, name or keys.</small>
-                  </span>
-                </label>
                 <button type="button" className="btn btn-sm btn-signal wide" onClick={sendRating}>Send rating</button>
               </>
             )}

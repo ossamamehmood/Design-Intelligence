@@ -7,10 +7,11 @@
 import { after } from 'next/server';
 import { planDesign, type StudioPlan } from '@/lib/engine/engine.mjs';
 import brain from '@/lib/brain.json';
-import { chooseStrategy, modelBonus, preferenceWeightsFrom, type FeedbackEvent } from '@/lib/engine/learning';
+import crypto from 'node:crypto';
+import { blueprintOf, blueprintText, chooseStrategy, modelBonus, pickExemplar, preferenceWeightsFrom, type FeedbackEvent } from '@/lib/engine/learning';
 import { getLearning } from '@/lib/learned';
 import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
-import { allowFree, coolHouse, expectedChars, houseCandidates, markUsed, waitFor, type Task } from '@/lib/freePool';
+import { allowFree, coolHouse, expectedChars, houseCandidates, markUsed, reportFail, reportOk, waitFor, type Task } from '@/lib/freePool';
 import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts, GROUNDED } from '@/lib/prompt';
@@ -54,7 +55,7 @@ interface Body {
   runnerUp?: boolean; // Best mode: also send another model's finished design after the first (default on; the MCP endpoint turns it off)
 }
 
-const MAX_ATTEMPTS = 10;
+const MAX_ATTEMPTS = 16; // models tried per design, across both rounds
 const BUDGET_MS = 285_000; // inside Vercel's 300 s limit, with room to send the result
 const STALL_MS = Number(process.env.DI_STALL_MS ?? 45_000); // a model silent this long mid-reply is abandoned
 const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
@@ -106,7 +107,13 @@ export async function POST(req: Request) {
   // The user's own reference (a site, a DESIGN.md, an image) wins over DI's library.
   const mine = !composing && !refining && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
   const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0);
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text }, mine ? { block: userReferenceBlock(mine) } : ref);
+  // DI's design memory: a fresh design may get the blueprint of one of the best designs DI has made in this format
+  // (how it was built, never what it said). How often is decided by the memory's own on/off test.
+  const memory = composing || refining ? null : pickExemplar(learned, kind.id, concept.archetypeId);
+  const bpid = composing || refining ? undefined : memory?.id ?? 'off';
+  // This design's id: later signals about it (the critic, an export, a rating) find it by this.
+  const did = crypto.randomBytes(6).toString('hex');
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined }, mine ? { block: userReferenceBlock(mine) } : ref);
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -127,6 +134,8 @@ export async function POST(req: Request) {
   const bonus = (p: string, m: string) => modelBonus(learned, `${p}:${m}`, kind.id);
   let candidates = buildCandidates(body.keys, body.cooldown, Date.now(), bonus);
   const modelEvents: FeedbackEvent[] = [];
+  // What a scored design teaches: which strategy and blueprint made it (agent designs only: composed copy has none).
+  const scored = composing ? {} : { arm: strategy?.id, ...(bpid ? { bpid } : {}), archetype: concept.archetypeId, fontPairing: concept.fontPairingId };
   const today = new Date().toISOString();
   if (learningEnabled()) after(() => storeEvents(modelEvents).then(() => undefined));
   if (body.offset && candidates.length > 1) {
@@ -191,6 +200,7 @@ export async function POST(req: Request) {
     const w = r.winner;
     const house = !!w?.keyId.startsWith('house:');
     send('done', {
+      did,
       html: out.html,
       content: out.content,
       provider: w ? (house ? `DI free · ${w.provider.id}` : w.provider.id) : 'DI',
@@ -322,11 +332,12 @@ export async function POST(req: Request) {
             // A weak design is a finished run with a low score, not a broken model: the ranking learns from the
             // score, and the model stays available (a cooldown here benched DI's best designer after one off result).
             recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
-            modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
+            modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score, ...scored });
             throw new ProviderError('model', `Low quality output (${q.score}/100): ${q.issues.slice(0, 2).join(' ')}`);
           }
-          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score });
+          modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: 'ok', ms: Date.now() - t0, job: kind.id, qa: q.score, ...scored });
           recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: true, q: q.score, ms: Date.now() - t0 });
+          reportOk(c);
           results.push({ lane, html, q, calls, ttft: firstToken, ms: Date.now() - t0 });
           if (!firstResultAt) firstResultAt = Date.now();
         } catch (e) {
@@ -335,6 +346,9 @@ export async function POST(req: Request) {
           const weak = /^Low quality/.test(err.message);
           if (!weak) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'model', model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), outcome: err.kind, ms: Date.now() - t0, job: kind.id });
           if (err.kind !== 'auth' && !weak) recordRun(`${c.provider.id}:${c.model}`, kind.id, { ok: false, ms: Date.now() - t0 });
+          if (!weak) reportFail(c, err.kind);
+          // Passing trouble (busy, an outage, a dropped connection): this model may get a second go later.
+          if (!weak && (err.kind === 'server' || err.kind === 'network' || err.kind === 'rate')) passing.add(sig);
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
           // A keyless provider has no key to be wrong: an auth refusal there is about one model, so only it rests.
           const perModel = err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless);
@@ -356,11 +370,19 @@ export async function POST(req: Request) {
       };
 
       // Picks the next model: ready now (or soon), and on a provider no running lane is using.
+      const passing = new Set<string>();
+      let secondRound = false;
       const next = (): Lane | null => {
         while (attempts < MAX_ATTEMPTS && !req.signal.aborted && left() >= 25_000) {
           const now = Date.now();
           const busy = new Set([...running.values()].map((l) => l.c.provider.id));
-          const open = candidates.filter((c) => !tried.has(`${c.keyId}:${c.model}`) && !(c.provider.maxPrompt && promptChars > c.provider.maxPrompt));
+          let open = candidates.filter((c) => !tried.has(`${c.keyId}:${c.model}`) && !(c.provider.maxPrompt && promptChars > c.provider.maxPrompt));
+          // Every model tried and time left: give the ones that only hit passing trouble one more go.
+          if (!open.length && !secondRound && passing.size && left() > 60_000) {
+            secondRound = true;
+            for (const sig of passing) tried.delete(sig);
+            open = candidates.filter((c) => passing.has(`${c.keyId}:${c.model}`));
+          }
           if (!open.length) return null;
           const pool = open.filter((c) => !busy.has(c.provider.id));
           const from = pool.length ? pool : open;
@@ -414,7 +436,9 @@ export async function POST(req: Request) {
         const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
         const invented = madeUp.get(best)!;
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
-        send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        // A design this good, with nothing made up, joins the candidates for DI's design memory (its blueprint only).
+        if (q.score >= 85 && !invented.length) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'exemplar', did, job: kind.id, qa: q.score, model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), arm: strategy?.id, archetype: concept.archetypeId, fontPairing: concept.fontPairingId, bp: blueprintOf(html) });
+        send('done', { did, html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
         sealed = true;
         // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
         // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.

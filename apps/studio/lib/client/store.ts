@@ -42,6 +42,8 @@ export interface Version {
   score?: number;
   /** Composed designs keep their content JSON so refines can edit words, not markup. */
   content?: unknown;
+  /** The server's id for this design, so the critic, exports and ratings are matched to it. */
+  did?: string;
 }
 export interface Project {
   id: string;

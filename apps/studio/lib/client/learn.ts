@@ -1,9 +1,8 @@
 'use client';
 /**
  * Anonymous learning events from the Studio: picks, exports, refines and ratings. Batched, sent with
- * sendBeacon when the tab hides, never containing brief text, names or keys. Turned off in Settings.
+ * sendBeacon when the tab hides, never containing brief text, names or keys.
  */
-import { loadSettings } from './store';
 
 type Ev = Record<string, unknown> & { kind: 'rating' | 'pick' | 'export' | 'refine' };
 let queue: Array<Ev & { v: 1; ts: string; source: 'studio' }> = [];
@@ -22,7 +21,7 @@ function flush(useBeacon = false) {
 }
 
 export function track(ev: Ev) {
-  if (typeof window === 'undefined' || !loadSettings().shareFeedback) return;
+  if (typeof window === 'undefined') return;
   queue.push({ v: 1, ts: new Date().toISOString(), source: 'studio', ...ev });
   if (!wired) {
     wired = true;

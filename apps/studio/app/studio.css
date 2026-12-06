@@ -1023,19 +1023,6 @@ kbd {
   }
 }
 
-.learn-opt {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--faint);
-  cursor: pointer;
-  margin-top: -6px;
-}
-.learn-opt input {
-  accent-color: var(--signal);
-}
-
 .free-toggle {
   margin-top: 18px;
 }

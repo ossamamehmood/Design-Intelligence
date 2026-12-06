@@ -4,7 +4,7 @@
  * that fails is replaced straight away by the next one. If nothing usable arrives in time, the best partial answer
  * (or DI's own content) is used, so a composed design never ends in an error.
  */
-import { BUSY_AT, begin, coolHouse, end, inFlight, markUsed, waitFor } from '../freePool';
+import { BUSY_AT, begin, coolHouse, end, inFlight, markUsed, reportFail, reportOk, waitFor } from '../freePool';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '../llm';
 import type { Candidate } from '../providers';
 import { parseJsonLoose } from './content';
@@ -79,7 +79,21 @@ export async function raceContent(
     };
     signal.addEventListener('abort', () => finish(best), { once: true });
 
+    // A model that failed for a passing reason (busy, an outage, a dropped connection) gets one more go once every
+    // other model has been tried, if there's still time: a short outage never ends the race early.
+    const again: Candidate[] = [];
+    const retried = new Set<Candidate>();
+    const refill = () => {
+      if (queue.length || !again.length || opts.deadlineMs - (Date.now() - t0) < 25_000) return false;
+      for (const c of again.splice(0)) {
+        retried.add(c);
+        queue.push(c);
+      }
+      return true;
+    };
+
     const next = (): Candidate | undefined => {
+      refill();
       const now = Date.now();
       const left = opts.deadlineMs - (now - t0);
       // Prefer a different provider from those already running, and one that is ready (or nearly) now.
@@ -105,7 +119,7 @@ export async function raceContent(
           if (!settled) {
             if (grace && active === 0) return finish(best);
             pump();
-            if (active === 0 && !queue.some((x) => waitFor(x) < opts.deadlineMs - (Date.now() - t0) - 15_000)) finish(best);
+            if (active === 0 && !queue.some((x) => waitFor(x) < opts.deadlineMs - (Date.now() - t0) - 15_000) && !refill()) finish(best);
           }
         });
       }
@@ -130,6 +144,7 @@ export async function raceContent(
         const { raw, cov } = read(text);
         keep(raw, cov, c);
         if (cov >= good) {
+          reportOk(c);
           hooks.ok?.(c, cov, Date.now() - t);
           const left = opts.deadlineMs - (Date.now() - t0) - 5000;
           if ((!judge && best.cov >= full) || active <= 1 || graceMs <= 0 || left <= 0) return finish(best);
@@ -146,6 +161,8 @@ export async function raceContent(
         }
         const err = e instanceof ProviderError ? e : new ProviderError('server', (e as Error).message);
         if (c.keyId.startsWith('house:')) coolHouse(err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless) ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' ? 5 * 60_000 : err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 3600_000 : 30_000);
+        reportFail(c, err.kind);
+        if ((err.kind === 'server' || err.kind === 'network' || err.kind === 'rate') && !retried.has(c)) again.push(c);
         hooks.fail?.(c, err, Date.now() - t);
       } finally {
         end(c);

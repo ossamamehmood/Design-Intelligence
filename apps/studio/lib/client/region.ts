@@ -82,19 +82,26 @@ export async function regenerate(html: string, p: Picked, req: RegionRequest, si
   const lean = stashAssets(at.el.outerHTML);
   const element = lean.html;
   if (element.length > 80_000) return { error: 'That part is too large to redesign on its own. Select something smaller, or use the refine box.' };
-  let res: Response;
-  try {
-    res = await fetch('/api/region', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...req, element, css: pageCssOf(stashAssets(html).html), outline: p.outline, photosReady: /id="di-photo"/.test(html) }),
-      signal,
-    });
-  } catch (e) {
-    return { error: (e as Error).name === 'AbortError' ? 'Stopped.' : 'Network error. Check your connection.' };
+  const body = JSON.stringify({ ...req, element, css: pageCssOf(stashAssets(html).html), outline: p.outline, photosReady: /id="di-photo"/.test(html) });
+  type Reply = { html?: string; head?: string; tail?: string; error?: string; provider?: string; model?: string };
+  let d: Reply = {};
+  // Busy models or a dropped connection get one more try on their own before the user sees an error.
+  for (let n = 1; n <= 2; n++) {
+    let res: Response;
+    try {
+      res = await fetch('/api/region', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal });
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return { error: 'Stopped.' };
+      if (n === 2) return { error: 'Network error. Check your connection.' };
+      await new Promise((r) => setTimeout(r, 2500));
+      continue;
+    }
+    d = (await res.json().catch(() => ({}))) as Reply;
+    if (res.ok && d.html) break;
+    if (res.status < 500 || n === 2 || signal?.aborted) return { error: d.error ?? 'The models are busy. Try again in a minute.' };
+    await new Promise((r) => setTimeout(r, 2500));
   }
-  const d = (await res.json().catch(() => ({}))) as { html?: string; head?: string; tail?: string; error?: string; provider?: string; model?: string };
-  if (!res.ok || !d.html) return { error: d.error ?? 'The models are busy. Try again in a minute.' };
+  if (!d.html) return { error: d.error ?? 'The models are busy. Try again in a minute.' };
   const out = splice(html, p, restoreAssets(d.html, lean.assets), { head: d.head, tail: d.tail });
   if (!out) return { error: 'The answer could not be placed. Try again.' };
   return { html: out, model: `${d.provider} · ${d.model}` };
