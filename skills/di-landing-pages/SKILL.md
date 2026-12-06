@@ -67,7 +67,7 @@ Order below is a good default; reorder by what the reader doubts most.
 
 ## 6. Copy rules
 
-- Specific nouns and numbers from the brief. Invent plausible specifics when missing and mark them as samples.
+- Specific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting). When the brief is thin, sell with what the business does and how it works.
 - No stock words: unlock, empower, seamless, elevate, revolutionize, cutting-edge, next-gen, world-class.
 - One idea per section title. Titles under 9 words.
 - Buttons say what happens. "Get started" is the last resort.

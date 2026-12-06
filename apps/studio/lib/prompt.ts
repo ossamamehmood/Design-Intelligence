@@ -19,15 +19,15 @@ export interface Kind {
 }
 
 export const KINDS: Kind[] = [
-  { id: 'landing', label: 'Landing page', brainTopic: 'landing', width: 1440, responsive: true, contract: 'A complete, responsive marketing website page: header with nav, hero, 5-8 purposeful sections with varied macrostructure, a proof section, a closing CTA and a real footer. Fully responsive from 360 px to 1920 px.' },
+  { id: 'landing', label: 'Landing page', brainTopic: 'landing', width: 1440, responsive: true, contract: 'A complete, responsive marketing website page: header with nav, hero, 5-8 purposeful sections with varied macrostructure, a section that proves the promise with true things (how it works, what is in it, the craft, the place), a closing CTA and a real footer. Fully responsive from 360 px to 1920 px.' },
   { id: 'app', label: 'Web app screen', brainTopic: 'app', width: 1440, height: 900, responsive: true, contract: 'One realistic product screen of a web app at 1440x900: app shell (sidebar or top bar), page header with primary action, the main working area with real-looking data, and every visible component in a believable state. Content fits the viewport; internal panels may scroll.' },
   { id: 'dashboard', label: 'Dashboard', brainTopic: 'dashboard', width: 1440, height: 900, responsive: true, contract: 'An analytics dashboard at 1440x900: app shell, a headline KPI that answers "am I okay?", 3-4 secondary KPIs with deltas, 2-3 charts drawn with inline SVG (axes, labels, real-looking data), and one dense table with tabular numerals. No fake lorem data.' },
   { id: 'mobile', label: 'Mobile app', brainTopic: 'mobile', width: 1440, height: 1000, responsive: false, contract: 'A presentation board at 1440x1000 showing THREE consecutive iPhone screens (each exactly 390x844, rounded 48px device frame, status bar, safe areas) of one flow, side by side and centred on a quiet backdrop, with a one-line caption under each describing the step. Bottom navigation or native patterns where appropriate.' },
-  { id: 'poster', label: 'Poster', brainTopic: 'poster', width: 1240, height: 1754, responsive: false, contract: 'A print poster at exactly 1240x1754 px (A-series ratio). Type as image, one dominant focal point, a clear grid with 6% margins, hierarchy in three levels, and a small information block (date, place, URL) set with care.' },
+  { id: 'poster', label: 'Poster', brainTopic: 'poster', width: 1240, height: 1754, responsive: false, contract: 'A print poster at exactly 1240x1754 px (A-series ratio). Type as image, one dominant focal point, a clear grid with 6% margins, hierarchy in three levels, and a small information block (the date, place or URL the brief gives) set with care.' },
   { id: 'social', label: 'Social post', brainTopic: 'social', width: 1080, height: 1350, responsive: false, contract: 'One Instagram/LinkedIn post at exactly 1080x1350 px. Hook in 7 words or fewer at huge size, one supporting line, brand mark, and a subtle CTA. Must read at thumbnail size.' },
   { id: 'carousel', label: 'Carousel', brainTopic: 'social', width: 1080, height: 1350, responsive: false, contract: 'A 5-slide social carousel. Each slide is a <section class="di-slide"> of exactly 1080x1350 px, stacked vertically with no gap. Slide 1 is the hook, slides 2-4 deliver one idea each with a fixed frame (logo, page dots, margins), slide 5 is the CTA.' },
   { id: 'story', label: 'Story / Reel cover', brainTopic: 'social', width: 1080, height: 1920, responsive: false, contract: 'A vertical story at exactly 1080x1920 px. Keep text inside the central safe area (top 250 px and bottom 250 px free). Bold hook, one visual, one action.' },
-  { id: 'deck', label: 'Pitch deck', brainTopic: 'deck', width: 1920, height: 1080, responsive: false, contract: 'An 8-slide pitch deck. Each slide is a <section class="di-slide"> of exactly 1920x1080 px, stacked vertically. Title, problem, insight, solution, product, traction (real SVG chart), business model, ask. Each headline is a full-sentence takeaway; no bullet walls.' },
+  { id: 'deck', label: 'Pitch deck', brainTopic: 'deck', width: 1920, height: 1080, responsive: false, contract: 'An 8-slide pitch deck. Each slide is a <section class="di-slide"> of exactly 1920x1080 px, stacked vertically. Title, problem, insight, solution, product, traction (an SVG chart of the numbers the brief gives, or sample data marked as sample), business model, ask. Each headline is a full-sentence takeaway; no bullet walls.' },
   { id: 'brand', label: 'Brand identity', brainTopic: 'brand', width: 1600, height: 2200, responsive: false, contract: 'A brand identity board at 1600x2200 px: an original logo symbol and wordmark drawn in inline SVG (primary, mono, favicon sizes), the palette with roles and HEX values, the type specimen, voice principles with do/don\'t lines, a graphic device, and 3 applications (business card, social post, app icon) rendered in HTML/SVG.' },
   { id: 'logo', label: 'Logo concepts', brainTopic: 'logo', width: 1600, height: 1200, responsive: false, contract: 'A logo concept sheet at 1600x1200 px: SIX distinct logo concepts drawn in clean inline SVG, each on its own tile with the concept name and a one-line rationale. Mix symbol, wordmark, monogram and combination marks. Optical, balanced, works at 32 px.' },
   { id: 'email', label: 'Email', brainTopic: 'email', width: 680, responsive: true, contract: 'A responsive HTML marketing email, 600 px content width centred on a 680 px canvas, built to survive email clients (table-based layout, inline-friendly CSS, web-safe fallbacks for fonts), with preheader, hero, 2-3 content blocks, a bulletproof button and a compliant footer.' },
@@ -53,7 +53,7 @@ HOW YOU THINK (silently, before writing):
 
 SLOP YOU NEVER SHIP: centred-everything layouts; a purple/blue gradient hero with a floating mockup by default; glassmorphism everywhere; three identical icon cards in a row; emoji as icons; lorem ipsum or "[Your Company]"; stock clichés ("unlock", "empower", "seamless", "revolutionize", "next-gen", "elevate", "supercharge"); fake partner logos of real companies; random decorative blobs; more than two saturated hues; weak hierarchy (h1 under 2.5x body); every section the same density; text over busy backgrounds without a scrim; motion on everything.
 
-CRAFT YOU ALWAYS SHIP: a confident type scale with real leaps; optical alignment to one grid; generous, rhythmic spacing; varied section rhythm (dense, airy, visual, proof); one full-bleed or grid-breaking moment; real-looking content (specific names, numbers, plausible data) clearly fit for the brief; interactive states (hover, focus-visible, active) on every control; inline SVG icons from one family (1.5px stroke, round caps); illustrations, product UI, charts and patterns built with HTML/CSS/SVG, photos only through data-di-photo (no other external image URLs, no external scripts); tabular numerals in data; text-wrap: balance on headings.
+CRAFT YOU ALWAYS SHIP: a confident type scale with real leaps; optical alignment to one grid; generous, rhythmic spacing; varied section rhythm (dense, airy, visual, proof); one full-bleed or grid-breaking moment; content built from the brief's real details (specific nouns, true claims; sample data only inside a drawn product screen); interactive states (hover, focus-visible, active) on every control; inline SVG icons from one family (1.5px stroke, round caps); illustrations, product UI, charts and patterns built with HTML/CSS/SVG, photos only through data-di-photo (no other external image URLs, no external scripts); tabular numerals in data; text-wrap: balance on headings.
 
 MOTION: purposeful and quiet. One signature moment, short reveals (8-24px, 400-700ms, staggered), springy easing from the tokens. Animate only transform, opacity, filter and clip-path. Content must be visible without JS. Respect prefers-reduced-motion. Anything looping over 5s needs a pause control.`;
 
@@ -70,7 +70,7 @@ const OUTPUT_RULES = (k: Kind) => `OUTPUT CONTRACT:
  * write true copy, and ask for photos by description (DI generates them).
  */
 const MACRO_FIXED = ['type as image: the headline is the picture', 'split canvas: image or colour field one side, words the other', 'full-bleed photo with a scrim and the words set into it', 'framed card floating on a textured ground', 'collage of cut shapes, photo and type', 'one big number or word that owns the canvas', 'a grid of facts, like a spec sheet or ticket', 'diagonal or offset layers with a strong angle'];
-const MACRO_PAGE = ['editorial long-read with a magazine opener', 'product tour that walks through the product in steps', 'bento grid of mixed-size tiles', 'manifesto: big statements, few images', 'catalogue of items with prices or specs', 'timeline or story told in order', 'comparison against the old way', 'case study with one customer story', 'single-scroll story with one idea per screen'];
+const MACRO_PAGE = ['editorial long-read with a magazine opener', 'product tour that walks through the product in steps', 'bento grid of mixed-size tiles', 'manifesto: big statements, few images', 'catalogue of the offering, item by item', 'timeline or story told in order', 'comparison against the old way', 'a day in the life of the product or place', 'single-scroll story with one idea per screen'];
 const VARIANCE = [
   { n: 5, say: 'refined: a clear grid, quiet confidence, the craft is in the details' },
   { n: 7, say: 'bold: one rule-breaking move (an oversized element, an asymmetric split, a cropped word)' },
@@ -85,6 +85,16 @@ export function tasteDials(k: Kind, brand: string, conceptId: string) {
   return { macro: list[(hashStr(brand.toLowerCase()) + i * 3) % list.length], variance: VARIANCE[i % VARIANCE.length] };
 }
 
+/**
+ * People publish what DI makes, so it states only what the brief gives. Models love to "help" with a free first
+ * session, 20% off, opening hours, a street address or "4.9 from 2,000 reviews"; every one of those is a false
+ * claim the owner never made.
+ */
+/** Kinds people publish or show as the business's own words: they may state only facts the brief gives. */
+export const GROUNDED = new Set(['landing', 'poster', 'social', 'carousel', 'story', 'deck', 'email', 'motion']);
+
+export const TRUTH = `Facts: state only what the brief gives. Never make up an offer or promotion (a discount, % off, a sale, a free trial, free first session or class, free delivery or shipping, a gift, bundle, promo code, early-bird or limited-time deal, a guarantee), a price or price list, opening hours or times, a date or year ("since 2019"), a street address, phone number or email, a statistic, percentage or customer count, a rating, review, testimonial or quote, an award, or a client or press name. Where the brief gives none of these, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. Buttons promise an action, not a deal ("Book a fitting", "See the collection"), and leave out pricing, testimonial and stats sections unless the brief gives their content. A product screen drawn inside the design (an app mockup, a chart on a slide) may show sample data: wrap it in an element with data-di-sample.`;
+
 const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; say: string } }) => `DESIGN IT, DON'T TEMPLATE IT:
 - ${dials ? `Macrostructure for this direction: ${dials.macro} (DI assigned it so the three directions differ; make it your own). Variance ${dials.variance.n}/10: ${dials.variance.say}.` : `Pick one macrostructure (${k.height ? MACRO_FIXED.join('; ') : MACRO_PAGE.join('; ')}).`} Then invent one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
 - AI tells that make work look generated; avoid every one: pure #000 or #fff for large areas (use the tokens); a second accent colour; purple-to-blue neon glows or gradient blobs the palette doesn't have; three equal cards in a row; a centred hero over a soft gradient; emoji as icons; glass panels everywhere; a "Trusted by" row of fake logos; "LABEL // 2026" tech captions; every section the same height and padding; Inter or a generic serif when the direction names other fonts; the stock "tasteful AI" look (warm cream page, high-contrast serif headline, terracotta accent, tiny all-caps tracked labels, 01/02/03 numbering) unless the brief or the direction asks for it.
@@ -94,7 +104,8 @@ const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; sa
 - Make the type do the work: a real display scale (the hero at least 3x body), tight tracking on big type, balanced line breaks, one accented word at most.
 - Draw what you need: icons, illustrations, product UI, charts, patterns and logos in inline SVG and CSS, consistent in stroke and corner.
 - Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea.
-- Copy: write it like the brand's best copywriter, from the brief's real details (the brief's style words, like "moody" or "calm, premium", describe the look; never print them): one concrete promise, proof, and buttons named by what the reader gets. Never invent prices, dates, addresses or phone numbers on a post, story or poster; on a landing page or deck, placeholder figures are fine. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
+- Copy: write it like the brand's best copywriter, from the brief's real details (the brief's style words, like "moody" or "calm, premium", describe the look; never print them): one concrete promise, proof, and buttons named by what the reader gets. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
+- ${GROUNDED.has(k.id) ? TRUTH : 'Data: realistic sample data that fits the brief (names, figures, dates) belongs on a product screen; never name real companies or people as customers.'}
 - Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.
 - Bold never breaks the basics, and DI checks each one in a real browser: text at 4.5:1 against what is actually behind it (small grey labels and text on accent fills fail first); buttons, links and nav items at least 44px tall; no element wider than ${k.height ? 'the canvas' : 'the viewport'}; every word fits its box at its size; reading text left-aligned.`;
 
@@ -219,27 +230,111 @@ export function finishAgentHtml(html: string, concept: StudioConcept): string {
 }
 
 const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
-const FACT_PATTERNS = [
-  new RegExp(`\\b\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:st|nd|rd|th)?\\s+${MONTH}\\b(?:\\s+\\d{4})?`, 'gi'), // 12 March, 13–15 March 2026
-  new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:,?\\s+\\d{4})?\\b`, 'gi'), // December 12–14, 2025
-  /\b(?:19|20)\d{2}\b/g, // a year
-  /\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b/gi, // 7pm, 10:30 am
-  /(?:\$|€|£|¥|₹|rs\.?|pkr|usd|aed|eur|gbp)\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:pkr|usd|aed|eur|gbp|rupees|dollars)\b/gi, // prices
-  /\b\d{1,3}\s?%\s?off\b/gi, // discounts
-  /\+?\d[\d\s-]{8,}\d/g, // phone numbers
-];
+const DAY = '(?:mon|tue|wed|thu|fri|sat|sun)(?:day|s|\\.)?|(?:tues|wednes|thurs|satur)day';
+const STREET = '(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Boulevard|Blvd|Way|Drive|Square|Markaz)';
+const OFFER_WORDS = /\b(free|off|discount\w*|sale|offer\w*|promo\w*|deal\w*|trial|coupon|voucher|code|save|saving|bonus|gift|early[- ]bird|limited|bogo|half|cashback|guarantee\w*)\b/gi;
 
 /**
- * Dates, times, years, prices, discounts and phone numbers on a published piece (post, story, poster, carousel)
- * that the brief never gave. A design that states them would publish a false fact, so the agent removes them.
+ * What DI checks a design's visible text for. A match is fine when the brief gave it: every number in it appears in
+ * the brief, and for a match that needs `words`, the brief also uses one of them.
+ */
+const FACT_PATTERNS: Array<{ re: RegExp; words?: RegExp; any?: boolean }> = [
+  { re: /\bfree\s+(?:first\s+|intro(?:ductory)?\s+|trial\s+)?(?:trial|session|class|lesson|consult\w*|delivery|shipping|returns?|gift|month|week|day pass|pass|tasting|drink|coffee|dessert|assessment|quote|fitting|sample|upgrade|installation|setup|check-?up|visit)s?\b/gi, words: OFFER_WORDS }, // free delivery, free first session
+  { re: /\b(?:first|1st|opening)\s+(?:\w+\s+){0,2}(?:is\s+|are\s+|on us|for )?free\b|\b(?:on the house|(?:is|are|it's) on us)\b/gi, words: OFFER_WORDS }, // first class free
+  { re: /\b(?:discount(?:ed|s)?|on sale|sale ends|flash sale|promo(?:tion)?\s*code|coupon|voucher|early[- ]bird|limited[- ](?:time|offer|edition offer|seats|spots)|today only|this week only|while stocks last|ends (?:soon|tonight|sunday|today)|bogo|buy (?:one|1|two|2)[\w\s,]{0,14}get|half[- ]price|2 for 1|two for one|money[- ]back|cashback|no[- ]questions[- ]asked|save (?:up to )?\d[\d,.]*%?|special offer|introductory offer|launch offer|members? (?:get|save))\b/gi, words: OFFER_WORDS },
+  { re: /\b\d{1,3}\s?%\s?(?:off|discount)\b/gi }, // 20% off
+  { re: /(?:\$|€|£|¥|₹|rs\.?|pkr|usd|aed|dhs?|eur|gbp|sar)\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:pkr|usd|aed|dhs|eur|gbp|sar|rupees|dollars|euros|pounds)\b/gi }, // prices
+  { re: /\b\d[\d,.]*\s?(?:%|k\+|\+)(?=[\s.,;:!?)]|$)/gi }, // 94%, 10k+, 500+
+  { re: /\b[1-5](?:\.\d)?\s?(?:\/\s?5|out of (?:5|five)|stars?)\b|★{3,}/gi, words: /★|\bstars?\b|\brat(?:ed|ing)\b|\breviews?\b/i, any: true }, // 4.9/5, ★★★★★
+  { re: /\+?\d[\d -]{8,}\d/g }, // phone numbers
+  { re: /[\w.+-]+@[\w-]+\.[a-z][\w.]*/gi }, // email addresses
+  { re: new RegExp(`\\b\\d{1,4}[a-z]?,?\\s+(?:[A-Z][\\w'-]+\\s+){1,3}${STREET}\\b`, 'g') }, // 118 Mare Street
+  { re: new RegExp(`\\b\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:st|nd|rd|th)?\\s+${MONTH}\\b(?:\\s+\\d{4})?`, 'gi') }, // 12 March, 13–15 March 2026
+  { re: new RegExp(`\\b${MONTH}\\.?\\s+\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?(?:,?\\s+\\d{4})?\\b`, 'gi') }, // December 12–14, 2025
+  { re: /\b(?:19|20)\d{2}\b/g }, // a year, "since 2019"
+  { re: /\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b/gi }, // 7pm, 10:30 am
+  { re: /\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g }, // 05:00, 18:30
+  { re: new RegExp(`\\b(?:${DAY})\\s?(?:to|–|-|through|till|until)\\s?(?:${DAY})\\b`, 'gi'), words: new RegExp(`\\b(?:${DAY}|open|hours|daily|every day)\\b`, 'i'), any: true }, // Monday to Friday
+  { re: /\b(?:open|closed)\s+(?:daily|every day|on \w+days?|\w+days?|until \w+|till \w+|from \w+|late)\b/gi, words: /\b(?:open|closed|hours|daily|until|till)\b/i, any: true }, // open until seven, closed Sunday
+];
+
+/** Removes elements marked data-di-sample (a drawn product screen's sample data) from the markup. */
+function withoutSamples(html: string): string {
+  let out = html;
+  for (let guard = 0; guard < 40; guard++) {
+    const m = /<([a-z][\w-]*)\b[^>]*\sdata-di-sample\b[^>]*>/i.exec(out);
+    if (!m) break;
+    const tag = m[1].toLowerCase();
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+    re.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let end = out.length;
+    for (let t = re.exec(out); t; t = re.exec(out)) {
+      if (t[0].endsWith('/>')) continue;
+      depth += t[1] ? -1 : 1;
+      if (!depth) {
+        end = t.index + t[0].length;
+        break;
+      }
+    }
+    out = out.slice(0, m.index) + ' ' + out.slice(end);
+  }
+  return out;
+}
+
+/** The visible text of a design, one block per line. */
+function visibleText(html: string): string {
+  return withoutSamples(html.replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' '))
+    .replace(/<(?:br|p|h\d|li|div|section|article|header|footer|td|th|tr|button|a|figure|blockquote|dd|dt)\b[^>]*>|<\/(?:p|h\d|li|div|section|article|header|footer|td|th|tr|button|a|figure|blockquote|dd|dt)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/[ \t]+/g, ' ');
+}
+
+const numbersIn = (s: string) => (s.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, ''));
+
+/**
+ * Facts on a design that the brief never gave: offers and promotions, prices, dates, years, opening hours, stats,
+ * ratings, phone numbers, emails, street addresses and customer quotes. People publish these designs, so each one
+ * would be a false claim; the agent removes them. Sample data inside a data-di-sample element (a drawn app
+ * screen) is not checked.
  */
 export function inventedFacts(html: string, facts: string): string[] {
-  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ');
-  const have = new Set((facts.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, '')));
-  const known = (s: string) => (s.match(/\d[\d,.:]*/g) ?? []).map((n) => n.replace(/[,.:]+$/, '').replace(/,/g, '')).every((n) => have.has(n));
+  const text = visibleText(html);
+  const have = new Set(numbersIn(facts));
+  const lowFacts = facts.toLowerCase();
+  // `any`: the brief only has to talk about the same thing (it says "open daily", so "Monday to Friday" is fine).
+  const known = (s: string, words?: RegExp, any?: boolean) => {
+    if (!numbersIn(s).every((n) => have.has(n))) return false;
+    if (s.includes('@')) return lowFacts.includes(s.toLowerCase());
+    if (!words) return true;
+    const w = new RegExp(words.source, words.flags.replace('g', ''));
+    // Fine when the brief itself talks about the same thing ("free delivery in Lahore", "open daily").
+    if (any) return w.test(facts);
+    const said = s.toLowerCase().match(new RegExp(words.source, 'gi')) ?? [];
+    return said.length ? said.some((x) => new RegExp(`\\b${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(facts)) : w.test(facts);
+  };
   const found = new Set<string>();
-  for (const re of FACT_PATTERNS) for (const m of text.match(re) ?? []) if (!known(m)) found.add(m.trim());
-  return [...found].slice(0, 6);
+  // A customer quote the brief never gave: a blockquote or a section about testimonials or reviews.
+  // A brand's own statement set as a blockquote is fine; one with a name or cite under it is a review.
+  const shown = withoutSamples(html);
+  // A name under it ("Ayesha K., lawyer", "— Sam Reid") makes it a review; "How we measure" is a caption.
+  const by = `(?:<cite|<figcaption|<footer)[^>]*>\\s*(?:<[^>]+>\\s*)*(?:[—–-]\\s*)?[A-Z][\\w'’-]*\\.?,?\\s+[A-Z]`;
+  const review =
+    /data-di-section="[^"]*(?:testimonial|review)|class="[^"]*\b(?:testimonial|review)s?\b/i.test(shown) ||
+    new RegExp(`<blockquote\\b[\\s\\S]{0,800}?</blockquote>\\s*(?:</?(?:p|div|span)[^>]*>\\s*)*(?:${by}|[—–-]\\s*[A-Z][a-z]+\\s+[A-Z])`).test(shown) ||
+    new RegExp(`<blockquote\\b(?:(?!</blockquote>)[\\s\\S]){0,800}?${by}`).test(shown) ||
+    /<blockquote\b[^>]*>\s*(?:<p[^>]*>\s*)?[“"][\s\S]{0,800}?<\/blockquote>\s*(?:<\/?(?:p|div|span)[^>]*>\s*)*<(?:cite|figcaption|footer)\b/i.test(shown);
+  if (review && !/["“”]|testimonial|review|quote|said/i.test(facts)) found.add('a customer quote');
+  // Two of each kind at most, so one busy timetable doesn't hide an invented discount.
+  for (const { re, words, any } of FACT_PATTERNS) {
+    const hits = [...new Set((text.match(re) ?? []).filter((m) => !known(m, words, any)).map((m) => m.trim().replace(/\s+/g, ' ').replace(/[.,;:]+$/, '')))];
+    const fresh = hits.filter((h, i) => hits.findIndex((x) => x.toLowerCase() === h.toLowerCase()) === i && ![...found].some((f) => f.toLowerCase().includes(h.toLowerCase()) || h.toLowerCase().includes(f.toLowerCase())));
+    for (const h of fresh.slice(0, 2)) found.add(h);
+  }
+  return [...found].slice(0, 12);
 }
 
 /**

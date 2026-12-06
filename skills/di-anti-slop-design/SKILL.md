@@ -33,7 +33,7 @@ Copy is checked for clichés during every project run: "elevate your", "unlock t
 ## 2. The craft moves DI applies by default
 
 - **Archetype-driven direction.** There are 13 creative archetypes, each with its own type pairing, colour logic, layout variants, decoration and motion language. Three concepts are generated and scored.
-- **Specific copy.** Headlines name the offering and the audience. Stats and testimonials are marked as samples to replace.
+- **Specific copy.** Headlines name the offering and the audience. No made-up offers, prices, stats, ratings or testimonials: only facts the brief gives.
 - **Real hierarchy and rhythm.** The fluid type scale runs on a 4 px spacing grid. Section patterns vary (bento, alternating rows, list, stats band, accent band).
 - **Purposeful motion.** Motion only explains, directs or responds. It uses compositor-only properties, springs, and supports reduced motion and pausing.
 - **Brand-true visuals.** Product mockups, generative art, shaders and 3D scenes are all built from the system's own tokens. No stock imagery.

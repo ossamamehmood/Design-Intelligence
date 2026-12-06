@@ -154,7 +154,7 @@ Return JSON: {"chosenIndex": number, "rationale": [3 short sentences on fit, dif
 Brief: """${spec.raw}"""
 Offering: ${spec.offering}. Audience: ${spec.audience}. Industry: ${spec.industry}.
 Creative direction: ${concept.title} — ${concept.archetype.summary} Voice: ${concept.archetype.tags.slice(0, 4).join(', ')}.
-Rules: headline ≤ 9 words and specific to this offering; subhead ≤ 34 words; feature bodies ≤ 24 words; numbers in stats must be plausible for a young product; testimonial attributed by role only (no personal names); records = 6 realistic domain items for an app table (e.g. invoices, shipments, bookings); icons only from ${JSON.stringify(ICON_NAMES)}.
+Rules: headline ≤ 9 words and specific to this offering; subhead ≤ 34 words; feature bodies ≤ 24 words; never make up an offer, discount, free trial, price, rating or customer count the brief does not give (stats describe the product, e.g. setup time or steps, unless the brief gives figures); testimonial attributed by role only (no personal names); records = 6 realistic domain items for an app table (e.g. invoices, shipments, bookings); icons only from ${JSON.stringify(ICON_NAMES)}.
 Keep every name, fact, claim and wording the brief states; never contradict or "improve away" an explicit instruction.${guidance ? `\n\n${guidance}` : ''}
 Return JSON with exactly these keys and the same structure as this draft (rewrite every string): ${JSON.stringify(shape)}`;
     let result = await this.llm.completeJson({ system: STUDIO_SYSTEM, prompt, validate, maxTokens: 6000 });

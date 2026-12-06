@@ -33,7 +33,7 @@ export function regionSystem(plan: StudioPlan, concept: StudioConcept, tokens: s
     `- Colours, fonts and spacing come from the CSS variables (${tokens.slice(0, 30).join(', ') || 'var(--color-*), var(--font-*)'}). No new font families.`,
     '- Keep ids, anchors, aria attributes and data-di-* attributes the element already has unless the change needs them gone.',
     '- Photos: <img data-di-photo="subject, setting, light, mood" alt="..." width="W" height="H">. Keep the description of a photo that should stay; write a new description to get a new photo. No other external image URLs, no external scripts. An image whose src is di-asset:N is the user\'s own picture: keep that src exactly.',
-    '- Write every visible word in the HTML (no CSS content text). Specific, true copy: no lorem ipsum, no placeholder brackets, no invented prices, dates or contact details.',
+    '- Write every visible word in the HTML (no CSS content text). Specific, true copy: no lorem ipsum, no placeholder brackets, no offer, discount, price, date, opening hours, contact detail, statistic or testimonial the brief does not give.',
     '- It must fit where it sits: same width behaviour, no horizontal overflow, readable contrast, works from 360 px wide up.',
   ].join('\n');
 }

@@ -295,4 +295,30 @@ describe('composer units', () => {
     assert.equal((b.content as any).world, undefined);
     assert.equal((b.content as any).art, undefined);
   });
+
+  test('a fresh composed landing page keeps only proof the brief gave', async () => {
+    const { contentFor } = await import('../lib/compose/index');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const brief = 'Thread & Needle, a tailoring studio in Islamabad';
+    const plan = planDesign(brief);
+    const raw = {
+      hero: { headline: 'Clothes that finally fit you', sub: 'Tailoring in Islamabad.', cta: 'Book a fitting', stats: [{ value: '4.9/5', label: 'from 800 reviews' }, { value: '48h', label: 'turnaround' }] },
+      proof: { label: 'Trusted by', names: ['Daraz', 'Khaadi', 'Serena'] },
+      stats: { title: 'In numbers', items: [{ value: '12k+', label: 'garments' }, { value: '98%', label: 'happy' }, { value: '15', label: 'years' }] },
+      testimonials: { title: 'Clients', items: [{ quote: 'Best fit I ever had.', name: 'Ayesha Khan', role: 'Lawyer' }] },
+      pricing: { title: 'Prices', plans: [{ name: 'Hem', price: 'Rs 800', features: ['Free pickup'] }, { name: 'Suit', price: 'Rs 9,000', features: ['Two fittings'] }] },
+      cta: { title: 'Book a fitting', body: 'Come in.', cta: 'Book', note: '20% off your first alteration' },
+    };
+    const c = contentFor('landing', plan, brief, raw) as import('../lib/compose/content').LandingContent;
+    assert.equal(c.hero.stats.length, 0);
+    assert.equal(c.stats.items.length, 0);
+    assert.equal(c.proof.names.length, 0);
+    assert.equal(c.testimonials.items.length, 0);
+    assert.equal(c.pricing, undefined);
+    assert.equal(c.cta.note, undefined);
+    // When the brief gives them, they stay.
+    const given = contentFor('landing', plan, `${brief}. Hems Rs 800, suits Rs 9,000. Featured in Dawn and Aurora.`, { ...raw, proof: { label: 'As featured in', names: ['Dawn', 'Aurora', 'Vogue'] } }) as import('../lib/compose/content').LandingContent;
+    assert.deepEqual(given.pricing?.plans.map((p) => p.price), ['Rs 800', 'Rs 9,000']);
+    assert.deepEqual(given.proof.names, ['Dawn', 'Aurora']);
+  });
 });

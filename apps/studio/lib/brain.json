@@ -1,6 +1,6 @@
 {
  "version": 1,
- "builtAt": "2026-12-05",
+ "builtAt": "2026-12-06",
  "skillCount": 684,
  "topics": {
   "landing": {
@@ -31,7 +31,7 @@
      "rules": [
       "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
       "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
-      "Pick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.",
+      "Specific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).",
       "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
      ]
     },
@@ -85,7 +85,7 @@
      ]
     }
    ],
-   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nComparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.\nUse cases / audiences: tabs or cards per role, each with a specific scenario.\nPick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
+   "guidance": "Hook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nNo caption or description under any image, render or visual. Licence credits go in one footer line.\nEvery visual renders, never an empty ground, at 1440, 1024, 768 and 390.\nOne section per screen: the hero alone on the first screen, every section exactly one or two screens tall at 1440x900, no second section heading peeking in.\nComparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.\nUse cases / audiences: tabs or cards per role, each with a specific scenario.\nSpecific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nA product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.\nSomeone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.\ndirect or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.\nUse consistent gutters and margins\nAlign content to the grid, not arbitrarily\nTest at every breakpoint, not just the extremes"
   },
   "app": {
    "skills": [
@@ -948,7 +948,7 @@
  "packs": {
   "design-intelligence": [
    "Keep the user's command intact: their brand name, colours, fonts, copy, deliverables and constraints outrank DI defaults and every skill.",
-   "Tell the user that copy, metrics and testimonials are sample content to replace before publishing."
+   "State only facts the brief gives: no made-up offers, prices, hours, addresses, stats, ratings or testimonials."
   ],
   "di-ad-creative": [
    "Product hero. Product huge, cropped boldly, headline in the clear space, CTA bottom. Use when the product is visual.",
@@ -957,7 +957,7 @@
    "Before / after split. Two halves, one change. Labels on each half. Use for tools, fitness, cleaning, edits."
   ],
   "di-anti-slop-design": [
-   "Specific copy. Headlines name the offering and the audience. Stats and testimonials are marked as samples to replace.",
+   "Specific copy. Headlines name the offering and the audience. No made-up offers, prices, stats, ratings or testimonials: only facts the brief gives.",
    "Real hierarchy and rhythm. The fluid type scale runs on a 4 px spacing grid. Section patterns vary (bento, alternating rows, list, stats band, accent band).",
    "Could a competitor use this page unchanged? If yes, the copy and visuals aren't specific enough.",
    "Check alignment. Pick one dominant axis per section and break it once, on purpose."
@@ -985,7 +985,7 @@
   "di-landing-pages": [
    "Comparison: honest table against the old way or alternatives; 5-8 rows; don't fake competitor flaws.",
    "Use cases / audiences: tabs or cards per role, each with a specific scenario.",
-   "Pick one signature: a shader sky, a product film, a giant kinetic headline, a living contour map. Repeat it in the final CTA so the page closes the loop.",
+   "Specific nouns and numbers from the brief. Never make up offers, prices, hours, addresses, stats, ratings or testimonials (see di-copywriting).",
    "Load under 2.5 s LCP on 4G; hero visual never blocks the headline."
   ],
   "di-launch-film": [
