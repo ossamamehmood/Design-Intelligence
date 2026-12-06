@@ -30,18 +30,23 @@ export interface IconResult {
   lottie?: Record<string, unknown>;
   source: string;
   note?: string;
+  /** Why the open icon models were skipped, when a fallback drew it. */
+  trace?: string[];
 }
 
 /** One icon for the prompt, or null when every free model is busy. */
 export async function makeIcon(prompt: string, format: 'svg' | 'lottie', color: string | null, signal: AbortSignal): Promise<IconResult | null> {
   const token = process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY || undefined;
   const tries = token ? [token, undefined] : [undefined];
+  const trace: string[] = [];
+  const t0 = (m: string) => trace.push(m.slice(0, 200));
   if (format === 'lottie') {
     for (const t of tries) {
       try {
-        const lottie = await omniLottie(prompt, { token: t, signal: AbortSignal.any([signal, AbortSignal.timeout(70_000)]) });
+        const lottie = await omniLottie(prompt, { token: t, trace: t0, signal: AbortSignal.any([signal, AbortSignal.timeout(70_000)]) });
         if (lottie) return { lottie, source: 'OmniLottie' };
       } catch (e) {
+        t0(`${(e as Error).name}: ${(e as Error).message}`);
         if (!(e instanceof SpaceBusy)) break;
       }
     }
@@ -50,12 +55,13 @@ export async function makeIcon(prompt: string, format: 'svg' | 'lottie', color: 
   let source = '';
   for (const t of tries) {
     try {
-      svg = await omniSvg(prompt, { token: t, signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]) });
+      svg = await omniSvg(prompt, { token: t, trace: t0, signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]) });
       if (svg) {
         source = 'OmniSVG';
         break;
       }
     } catch (e) {
+      t0(`${(e as Error).name}: ${(e as Error).message}`);
       if (!(e instanceof SpaceBusy)) break;
     }
   }
@@ -65,8 +71,9 @@ export async function makeIcon(prompt: string, format: 'svg' | 'lottie', color: 
   }
   if (!svg) return null;
   if (color) svg = svg.replace(/<svg\b/i, `<svg color="${color}"`);
-  if (format === 'svg') return { svg, source };
+  const why = source === 'OmniSVG' ? undefined : trace;
+  if (format === 'svg') return { svg, source, trace: why };
   const lottie = svgToLottie(svg, 512, 2);
-  if (!lottie) return { svg, source, note: 'This icon is too detailed to animate; here is the SVG.' };
-  return { lottie: lottie as unknown as Record<string, unknown>, svg, source: `${source}, animated by DI` };
+  if (!lottie) return { svg, source, note: 'This icon is too detailed to animate; here is the SVG.', trace: why };
+  return { lottie: lottie as unknown as Record<string, unknown>, svg, source: `${source}, animated by DI`, trace: why };
 }

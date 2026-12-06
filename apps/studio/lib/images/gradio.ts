@@ -46,7 +46,7 @@ const plans = new Map<string, { at: number; plan: Plan | null }>();
 
 async function plan(space: Space, signal?: AbortSignal): Promise<Plan | null> {
   const hit = plans.get(space.id);
-  if (hit && Date.now() - hit.at < 6 * 3600_000) return hit.plan;
+  if (hit && Date.now() - hit.at < (hit.plan ? 6 * 3600_000 : 5 * 60_000)) return hit.plan;
   const origin = spaceOrigin(space.id);
   let result: Plan | null = null;
   // Gradio 5 serves its API under /gradio_api; Gradio 4 at the root.
@@ -138,22 +138,33 @@ export async function paint(space: Space, ask: Ask, opts: { token?: string; sign
  * Calls a Space's endpoint (space.api, or the first one with a prompt) with inputs made from its schema and returns
  * the answer's data. Throws SpaceBusy when the caller is out of free GPU time or the queue is full.
  */
-export async function callSpace(space: Space, fill: (params: Param[]) => unknown[], opts: { token?: string; signal?: AbortSignal } = {}): Promise<unknown[] | null> {
+export async function callSpace(space: Space, fill: (params: Param[]) => unknown[], opts: { token?: string; signal?: AbortSignal; trace?: (step: string) => void } = {}): Promise<unknown[] | null> {
+  const note = (m: string) => opts.trace?.(`${space.id}: ${m}`);
   const p = await plan(space, opts.signal);
-  if (!p) return null;
+  if (!p) {
+    note('no API found');
+    return null;
+  }
   const auth: Record<string, string> = opts.token ? { authorization: `Bearer ${opts.token}` } : {};
   const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data: fill(p.params) }), signal: opts.signal });
   if (start.status === 429) throw new SpaceBusy(`${space.id} 429`, false);
-  if (!start.ok) return null;
+  if (!start.ok) {
+    note(`start ${start.status}`);
+    return null;
+  }
   const { event_id } = (await start.json()) as { event_id?: string };
   if (!event_id || !/^[\w-]+$/.test(event_id)) return null;
   const stream = await fetch(`${p.base}/call/${p.api}/${event_id}`, { headers: auth, signal: opts.signal });
-  if (!stream.ok) return null;
+  if (!stream.ok) {
+    note(`stream ${stream.status}`);
+    return null;
+  }
   const text = await stream.text();
   const done = text.match(/event: complete\ndata: (.*)/);
   if (!done) {
     if (QUOTA.test(text)) throw new SpaceBusy(`${space.id} quota`, true);
     if (/queue|too many|busy/i.test(text)) throw new SpaceBusy(`${space.id} busy`, false);
+    note(`no result: ${text.replace(/\s+/g, ' ').slice(0, 160)}`);
     return null;
   }
   try {
