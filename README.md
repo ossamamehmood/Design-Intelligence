@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-735%20vetted-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-758%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-28%20tools-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-172%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
@@ -38,6 +38,13 @@
 </p>
 
 ---
+
+## What's new in 2.1
+
+- **Use DI from any AI, nothing to install.** Add `https://di-studio.vercel.app/api/mcp` as a connector in Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf or Codex and ask for a design. No key. Setup for each app is on [/connect](https://di-studio.vercel.app/connect).
+- **A build screen, not code.** Watch the direction, palette and layout take shape, and hear a chime when it's ready.
+- **Harder self-checks.** Best mode keeps the runner-up model's design when the critic likes it more, weak designs get two critic rounds, and posters or posts with a big empty area are recomposed.
+- **23 new skills** (758 bundled). Full notes in the [changelog](CHANGELOG.md).
 
 ## What's new in 2.0
 
@@ -127,6 +134,20 @@ About 30 seconds later, open **`output/<taskId>/review.html`**. That's a client-
 </details>
 
 ## Use it from any AI
+
+The quickest way: DI's hosted MCP server. Paste the URL into your AI app's connector or MCP settings, no key and no install.
+
+```
+https://di-studio.vercel.app/api/mcp
+```
+
+```bash
+claude mcp add --transport http design-intelligence https://di-studio.vercel.app/api/mcp
+```
+
+It offers `design`, `refine_design`, `list_formats` and `design_rules`, runs on DI's free models under the same daily allowance as the Studio, and returns a self-contained HTML file plus a Studio link to edit and export it. Per-app steps (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf, Codex, stdio-only apps) are on [/connect](https://di-studio.vercel.app/connect). Prefer plain HTTP? `POST /api/v1/design` ([OpenAPI](https://di-studio.vercel.app/api/openapi.json)).
+
+To run the full toolset (27 tools) on your own machine:
 
 | Your AI | How it connects | Set up with |
 |---|---|---|
@@ -264,12 +285,12 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 735 vetted skills ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 758 vetted skills ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
 | **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 735, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **Vetted packs** ([`external-skills/`](external-skills), 758, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 <details>
@@ -294,6 +315,7 @@ DI connects 1,803 skills to its pipeline and makes every one usable from any AI.
 | Taste and anti-slop | `antislop` (7 skills), `unslop-anything`, `antialgorithm`, `design-taste`, `ui-taste`, `awwwards` + `jury` (juliobsz), `awwwards-ui-design` | MIT |
 | Motion and film | `cinetic`, `bang-motion`, `kinetic-typography`, `huashu-motion`, `huashu-art-motion` | MIT |
 | Website lifecycle (Rampstack) | 34 design and UX skills: forms, onboarding, booking, calculators, configurators, brand strategy, art direction, design systems, IA, usability testing | MIT |
+| Craft, audits and motion (2026 picks) | `typography-audit`, `ui-verification`, `ui-animation`, `product-design` (mblode); `drift-detection`, `component-audit`, `token-audit` (design-system-ops); web and WebGL animation, shaders and particles (iart-ai); `art-direction`, `collateral-design`, `brand-strategy` (zstvns); data-viz, email design, generative art, `ui-craft` | MIT |
 | Corey Haines: conversion | `copywriting`, `copy-editing`, `cro`, `onboarding`, `paywalls`, `popups`, `pricing`, `signup`, `marketing-psychology`, `ad-creative`, `site-architecture`, `social` | MIT |
 
 </details>
@@ -547,7 +569,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 ## Credits & licences
 
 - **Design Intelligence:** [MIT](LICENSE), © 2026 Ossama Mehmood. Use it, change it and ship it, commercial work included.
-- **Bundled third-party skills:** 735 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
+- **Bundled third-party skills:** 758 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
   - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
   - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
   - Uizze: MIT / Apache-2.0.

@@ -51,6 +51,7 @@ interface Body {
   content?: Content; // the current design's content, for refining a composed design
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
   style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
+  runnerUp?: boolean; // Best mode: also send another model's finished design after the first (default on; the MCP endpoint turns it off)
 }
 
 const MAX_ATTEMPTS = 10;
@@ -59,7 +60,8 @@ const STALL_MS = Number(process.env.DI_STALL_MS ?? 45_000); // a model silent th
 const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
 const MIN_QUALITY = 35; // below this a design counts as a failed attempt while time allows another
 const GOOD_QUALITY = 88; // a raced design this good ends the race at once
-const RACE_GRACE_MS = 20_000; // after the first finished design, how long a slower one may still beat it
+const RACE_GRACE_MS = 20_000;
+const ALT_WAIT_MS = Number(process.env.DI_ALT_WAIT_MS ?? 60_000); // after the design is sent, how long a second model may still finish its own // after the first finished design, how long a slower one may still beat it
 
 const sleep = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((r) => {
@@ -209,7 +211,16 @@ export async function POST(req: Request) {
   const enc = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const send = (event: string, data: unknown) => controller.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+      // After the design is sent, only a runner-up ('alternate') may follow; a reader that went away is ignored.
+      let sealed = false;
+      const send = (event: string, data: unknown) => {
+        if (sealed && event !== 'alternate') return;
+        try {
+          controller.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        } catch {
+          /* the reader cancelled */
+        }
+      };
       send('plan', {
         brandName: plan.brandName, industry: plan.industry, tone: plan.tone, kind: kind.id, width: kind.width, height: kind.height ?? null,
         concept: { id: concept.id, title: concept.title, archetype: concept.archetype, tagline: concept.tagline, fonts: concept.fonts, palette: concept.palette, mode: concept.mode, archetypeId: concept.archetypeId, fontPairingId: concept.fontPairingId, accentHue: concept.accentHue },
@@ -386,7 +397,9 @@ export async function POST(req: Request) {
         // Wake when a lane ends, or when the grace for a slower, possibly better design runs out.
         await Promise.race([...inflight, ...(firstResultAt ? [sleep(Math.max(0, RACE_GRACE_MS - (Date.now() - firstResultAt)) + 10)] : [])]);
       }
-      for (const l of running.values()) l.ctrl.abort();
+      // Best mode: a slower lane still writing may become the runner-up the Studio's vision critic compares.
+      const awaitAlternate = body.best && body.runnerUp !== false && !refining && inflight.size > 0 && !req.signal.aborted;
+      if (!awaitAlternate) for (const l of running.values()) l.ctrl.abort();
 
       // Between raced designs, one that makes up offers or facts loses to one that doesn't.
       const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
@@ -401,8 +414,27 @@ export async function POST(req: Request) {
         const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
         const invented = madeUp.get(best)!;
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
-        send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined });
-        controller.close();
+        send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        sealed = true;
+        // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
+        // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.
+        const runnerUp = async () => {
+          if (awaitAlternate) await Promise.race([Promise.all([...inflight]), sleep(Math.min(ALT_WAIT_MS, Math.max(0, left() - 8000)), req.signal)]);
+          for (const l of running.values()) l.ctrl.abort();
+          const alt = results
+            .filter((r) => r !== best && r.q.score >= MIN_QUALITY + 25 && !(GROUNDED.has(kind.id) && inventedFacts(r.html, facts).length))
+            .sort((a, b) => b.q.score - a.q.score)[0];
+          if (!alt || req.signal.aborted || body.runnerUp === false) return;
+          const ac = alt.lane.c;
+          const ah = ac.keyId.startsWith('house:');
+          send('alternate', { html: finishAgentHtml(injectTokens(alt.html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, provider: ah ? `DI free · ${ac.provider.id}` : ac.provider.id, model: ac.model, keyId: ah ? 'house' : ac.keyId, quality: alt.q.score, seconds: Math.round((Date.now() - started) / 1000) });
+        };
+        await runnerUp().catch(() => {});
+        try {
+          controller.close();
+        } catch {
+          /* already closed */
+        }
         return;
       }
       // Every model failed: rather than leave the user with nothing, DI's composer lays out the brief (marked as such).

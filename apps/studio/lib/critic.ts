@@ -24,6 +24,7 @@ export interface Critique {
 const RUBRIC = `You are a senior design director judging a screenshot of a design for craft, honestly and strictly.
 Score each from 1 to 10: typography (hierarchy, pairing, scale leaps), layout (grid, rhythm, spacing, alignment), colour (restraint, contrast, accent use), polish (detail, finish, nothing broken or default-looking), originality (avoids the generic AI-template look).
 Then overall from 1 to 10, where 5 is a generic template, 8 is portfolio-worthy and 10 is award level.
+The fix is a design change (scale, layout, type, colour, imagery, spacing, composition). Never ask to add facts: no address, date, time, price, ticket, phone, URL, statistic, review or offer, because the design may state only what its brief gives. Empty space is fixed with composition or imagery, not invented details.
 Reply ONLY with JSON: {"typography":n,"layout":n,"colour":n,"polish":n,"originality":n,"overall":n,"worst":"the weakest point in under 8 words","fix":"the one concrete change that would raise the score most, in under 25 words"}`;
 
 const n = (v: unknown) => Math.max(1, Math.min(10, Math.round(Number(v) || 0)));

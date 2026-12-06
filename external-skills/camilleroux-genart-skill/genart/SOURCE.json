@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/camilleroux/genart-skill/tree/36bb7f1f673580c6d6cbb13a80a15062d6c00459/skills/genart",
+  "repo": "https://github.com/camilleroux/genart-skill",
+  "branch": "main",
+  "commit": "36bb7f1f673580c6d6cbb13a80a15062d6c00459",
+  "path": "skills/genart",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.115Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/determinism.md",
+    "references/ethics.md",
+    "references/features.md",
+    "references/platforms/256art.md",
+    "references/platforms/abx.md",
+    "references/platforms/artblocks.md",
+    "references/platforms/artpoint.md",
+    "references/platforms/bootloader.md",
+    "references/platforms/comparison.md",
+    "references/platforms/highlight.md",
+    "references/platforms/plottables.md",
+    "references/platforms/self-hosted.md",
+    "references/platforms/verse.md",
+    "references/resolution.md",
+    "references/tooling.md",
+    "references/verification.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

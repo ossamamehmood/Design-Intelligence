@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-06",
- "skillCount": 760,
+ "skillCount": 783,
  "topics": {
   "landing": {
    "skills": [
@@ -376,11 +376,6 @@
      ]
     },
     {
-     "name": "sp-brand-kit",
-     "trust": "vetted",
-     "rules": []
-    },
-    {
      "name": "brand-guidelines",
      "trust": "vetted",
      "rules": [
@@ -392,6 +387,11 @@
     },
     {
      "name": "brand",
+     "trust": "vetted",
+     "rules": []
+    },
+    {
+     "name": "sp-brand-kit",
      "trust": "vetted",
      "rules": []
     }
@@ -843,16 +843,6 @@
      ]
     },
     {
-     "name": "frontend-ui-standards",
-     "trust": "vetted",
-     "rules": [
-      "Extending the old component would make it unclear or fragile.",
-      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
-      "Use the project type scale or platform text styles first.",
-      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
-     ]
-    },
-    {
      "name": "color-system",
      "trust": "vetted",
      "rules": [
@@ -861,9 +851,19 @@
       "Neutral pairings for text/surface combinations",
       "Include dark mode mappings from the start"
      ]
+    },
+    {
+     "name": "frontend-ui-standards",
+     "trust": "vetted",
+     "rules": [
+      "Extending the old component would make it unclear or fragile.",
+      "Use absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it.",
+      "Use the project type scale or platform text styles first.",
+      "Body text on mobile should remain readable; avoid tiny labels for meaningful content."
+     ]
     }
    ],
-   "guidance": "Spacing — the scale in use, usually on a 4 px or 8 px base.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAccessibility violations keep recurring in the same categories\nUse functional names: \"Primary action\" communicates purpose. \"Blue button\" communicates appearance (which will change)\nUse the name everywhere: In design files, in code (class names, component names), in conversation, in documentation\nAlways generate both light and dark mode palettes. Use [data-theme=\"dark\"] or prefers-color-scheme media query.\nTight philosophies (Brutalist, Swiss): 4px base\nDo not simply invert colors. Dark backgrounds should be warm or cool depending on the philosophy.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nStart with global tokens, then create semantic aliases\nNever reference raw values in components\nVersion tokens alongside your design system\nExtending the old component would make it unclear or fragile.\nUse absolute positioning only when the design is truly illustrative/decorative or when the platform layout model requires it."
+   "guidance": "Spacing — the scale in use, usually on a 4 px or 8 px base.\nTest: say it out loud, spell it after hearing it, check .com/handles, check it means nothing bad in major languages.\nStart from a concept, never from a shape. Concept sources: the truth, the name's meaning, the product's mechanic, a local or cultural cue.\nConstruction: optical, not mathematical. Overshoot round forms 1-3%, thin horizontals vs verticals, check at 16 px and on a billboard.\nAccessibility violations keep recurring in the same categories\nUse functional names: \"Primary action\" communicates purpose. \"Blue button\" communicates appearance (which will change)\nUse the name everywhere: In design files, in code (class names, component names), in conversation, in documentation\nAlways generate both light and dark mode palettes. Use [data-theme=\"dark\"] or prefers-color-scheme media query.\nTight philosophies (Brutalist, Swiss): 4px base\nDo not simply invert colors. Dark backgrounds should be warm or cool depending on the philosophy.\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().\nStart with global tokens, then create semantic aliases\nNever reference raw values in components\nVersion tokens alongside your design system\nSuccess (green), warning (amber), error (red), info (blue)\nEach with background, foreground, border, and icon variants"
   },
   "motion": {
    "skills": [

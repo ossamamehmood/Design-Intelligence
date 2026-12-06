@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/skthewimp/karthik-data-visualization-skill/tree/159aab6c3620a1761d02786238d2c40a2356228c/dataviz-critique/claude",
+  "repo": "https://github.com/skthewimp/karthik-data-visualization-skill",
+  "branch": "main",
+  "commit": "159aab6c3620a1761d02786238d2c40a2356228c",
+  "path": "dataviz-critique/claude",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.076Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

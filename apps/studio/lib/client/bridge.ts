@@ -58,12 +58,50 @@ function audit(){
  var anims=document.getAnimations?document.getAnimations().filter(function(a){var t=a.effect&&a.effect.getTiming&&a.effect.getTiming();return t&&t.iterations===Infinity}).length:0;if(anims>0&&!document.querySelector('[aria-label*=ause i],[aria-label*=Pause],[data-di-pause]'))add('minor','pause-control','Looping animation without a pause control (WCAG 2.2.2).');
  var errs=window.__diErrors||[];if(errs.length)add('serious','js-error','The page script throws "'+String(errs[0]).slice(0,140)+'". Fix it so every interaction works (check each element exists before using it).');
  layout(add);
+ space(add);
  var w2={serious:14,moderate:7,minor:3};var score=Math.max(0,100-issues.reduce(function(s,i){return s+w2[i.sev]},0));
  post({type:'audit',score:score,issues:issues,checked:checked,height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth});
 }
+// Fixed canvases (a post, poster, story or each slide): a tall band with nothing in it reads as unfinished. Content is
+// text, images, SVG, video and pictures in backgrounds; full-bleed backgrounds don't count. Margins up to 12% are fine.
+function space(add){
+ var slides=[].slice.call(document.querySelectorAll('.di-slide'));
+ var de=document.documentElement;
+ var frames=slides.length?slides.map(function(el){return el.getBoundingClientRect()}):(de.scrollHeight<=innerHeight+4&&innerHeight>=600?[{left:0,top:0,width:innerWidth,height:innerHeight,right:innerWidth,bottom:innerHeight}]:[]);
+ if(!frames.length)return;
+ var items=[].slice.call(document.body.querySelectorAll('*')).filter(function(el){if(!visible(el)||el.closest('[data-di-ui]'))return false;var t=el.tagName;if(/^(IMG|SVG|svg|VIDEO|CANVAS|PICTURE)$/.test(t))return true;if([].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1}))return true;var bi=getComputedStyle(el).backgroundImage;return bi&&bi.indexOf('url(')>=0}).map(function(el){return el.getBoundingClientRect()});
+ var worst=0,where='',n=0;
+ frames.forEach(function(f,i){
+  var H=f.height;if(H<300)return;
+  var iv=items.filter(function(r){var ov=Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top);return ov>4&&r.right>f.left&&r.left<f.right&&!(r.width*r.height>f.width*H*0.6)}).map(function(r){return [Math.max(r.top,f.top)-f.top,Math.min(r.bottom,f.bottom)-f.top]}).sort(function(a,b){return a[0]-b[0]});
+  if(!iv.length)return;
+  var gap=0,at=0,end=0,from=0;
+  iv.forEach(function(v){var g=v[0]-end-(end===0?H*0.12:0);if(g>gap){gap=g;at=end;from=v[0]}end=Math.max(end,v[1])});
+  var tail=H-end-H*0.12;if(tail>gap){gap=tail;at=end;from=H}
+  var share=gap/H;if(share>0.2){n++;if(share>worst){worst=share;where=(slides.length?'slide '+(i+1)+': ':'')+'from '+Math.round(at/H*100)+'% to '+Math.round(from/H*100)+'% of the height'}}
+ });
+ if(n)add(worst>0.22?'serious':'moderate','empty-space','A band of '+Math.round(worst*100)+'% of the canvas has nothing in it ('+where+(n>1?', and '+(n-1)+' more':'')+'). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give.');
+}
+// Web fonts for screenshots: html-to-image can't read Google Fonts' cross-origin stylesheet, so without this every
+// capture (and the critic that judges it) falls back to a default font. Fetch the CSS (CORS-open), keep the latin
+// faces, inline each font file as a data URL once, and hand the result to html-to-image.
+var fontCssP=null;
+function fontCss(){
+ if(fontCssP)return fontCssP;
+ var hrefs=[].map.call(document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]'),function(l){return l.href});
+ [].forEach.call(document.querySelectorAll('style'),function(st){var re=/@import\\s+url\\(["']?(https:\\/\\/fonts\\.googleapis\\.com[^"')]+)/g,mm;while((mm=re.exec(st.textContent||'')))hrefs.push(mm[1])});
+ var toData=function(u){return fetch(u).then(function(r){return r.blob()}).then(function(b){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=function(){res(u)};fr.readAsDataURL(b)})}).catch(function(){return u})};
+ fontCssP=Promise.all(hrefs.slice(0,4).map(function(h){return fetch(h).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})})).then(function(css){
+  var faces=[];css.forEach(function(c){var parts=c.split(/(?=\\/\\* [\\w-]+ \\*\\/)/);parts.forEach(function(p){var sub=/^\\/\\* ([\\w-]+) \\*\\//.exec(p);if(!sub||sub[1]==='latin')faces.push(p)})});
+  var all=faces.join('\\n');var urls=[];var re=/url\\((https:\\/\\/fonts\\.gstatic\\.com[^)]+)\\)/g,mm;while((mm=re.exec(all)))if(urls.indexOf(mm[1])<0)urls.push(mm[1]);
+  return Promise.all(urls.slice(0,24).map(toData)).then(function(d){urls.slice(0,24).forEach(function(u,i){all=all.split(u).join(d[i])});return all});
+ }).catch(function(){return ''});
+ return fontCssP;
+}
 function capture(m){
- function go(){var H=window.htmlToImage;var target=m.selector?document.querySelectorAll(m.selector)[m.index||0]:document.documentElement;if(!target){post({type:'capture',id:m.id,error:'Nothing to capture'});return}
-  var r=target.getBoundingClientRect();var opts={pixelRatio:m.scale||2,cacheBust:true,width:Math.ceil(target===document.documentElement?document.documentElement.scrollWidth:r.width),height:Math.ceil(target===document.documentElement?document.documentElement.scrollHeight:r.height),backgroundColor:getComputedStyle(document.body).backgroundColor,filter:function(n){return !(n.tagName==='SCRIPT'||(n.hasAttribute&&n.hasAttribute('data-di-ui')))}};
+ function go(){fontCss().then(function(fc){shoot(fc||undefined)})}
+ function shoot(fc){var H=window.htmlToImage;var target=m.selector?document.querySelectorAll(m.selector)[m.index||0]:document.documentElement;if(!target){post({type:'capture',id:m.id,error:'Nothing to capture'});return}
+  var r=target.getBoundingClientRect();var opts={pixelRatio:m.scale||2,cacheBust:true,fontEmbedCSS:fc,width:Math.ceil(target===document.documentElement?document.documentElement.scrollWidth:r.width),height:Math.ceil(target===document.documentElement?document.documentElement.scrollHeight:r.height),backgroundColor:getComputedStyle(document.body).backgroundColor,filter:function(n){return !(n.tagName==='SCRIPT'||(n.hasAttribute&&n.hasAttribute('data-di-ui')))}};
   if(target===document.documentElement){opts.style={transform:'none'}}
   if(m.maxHeight&&opts.height>m.maxHeight){opts.height=m.maxHeight}
   var f=m.format==='jpeg'?H.toJpeg:H.toPng;if(m.format==='jpeg')opts.quality=m.quality||0.92;

@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/mblode/agent-skills/tree/5baae5b03687d64174fee6506d392726a5a6d8f4/skills/ui-verification",
+  "repo": "https://github.com/mblode/agent-skills",
+  "branch": "main",
+  "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+  "path": "skills/ui-verification",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.001Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/evals.json",
+    "probes/axe-scan.md",
+    "probes/console-network.md",
+    "probes/failure-injection.md",
+    "probes/focus-walk.md",
+    "probes/layout-shift.md",
+    "probes/target-size.md",
+    "probes/theme-locale-matrix.md",
+    "probes/viewport-stress.md",
+    "probes/web-vitals.md",
+    "references/evidence-output.md",
+    "references/exploratory-test.md",
+    "references/rule-coverage.md",
+    "references/session-setup.md",
+    "references/visual-review.md"
+  ],
+  "excluded": [
+    {
+      "path": "evals/",
+      "files": 2,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

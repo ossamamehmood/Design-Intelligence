@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/kingadow/email-design-md/tree/ee89f14e81c9c2ad9754e88879c079dd2724d15c/skills/email-design-review",
+  "repo": "https://github.com/kingadow/email-design-md",
+  "branch": "main",
+  "commit": "ee89f14e81c9c2ad9754e88879c079dd2724d15c",
+  "path": "skills/email-design-review",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.086Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

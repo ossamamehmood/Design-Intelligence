@@ -110,7 +110,7 @@ const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; sa
 - Bold never breaks the basics, and DI checks each one in a real browser: text at 4.5:1 against what is actually behind it (small grey labels and text on accent fills fail first); buttons, links and nav items at least 44px tall; no element wider than ${k.height ? 'the canvas' : 'the viewport'}; every word fits its box at its size; reading text left-aligned.`;
 
 /** DI's own pack for each kind of job, on top of the three every design gets. */
-const KIND_PACKS: Record<string, string[]> = {
+export const KIND_PACKS: Record<string, string[]> = {
   landing: ['di-landing-pages'],
   deck: ['di-slides'],
   carousel: ['di-ad-creative'],

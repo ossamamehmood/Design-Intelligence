@@ -1,0 +1,96 @@
+[
+  {
+    "owner": "mblode",
+    "repo": "agent-skills",
+    "license": "MIT",
+    "include": [
+      "skills/typography-audit",
+      "skills/ui-verification",
+      "skills/ui-animation",
+      "skills/product-design"
+    ]
+  },
+  {
+    "owner": "murphytrueman",
+    "repo": "design-system-ops",
+    "license": "MIT",
+    "include": [
+      "skills/drift-detection",
+      "skills/component-audit",
+      "skills/token-audit"
+    ]
+  },
+  {
+    "owner": "iart-ai",
+    "repo": "web-animation-skills",
+    "license": "MIT",
+    "include": [
+      "skills/page-transition-animation",
+      "skills/micro-interaction",
+      "skills/svg-animation",
+      "skills/accessible-animation"
+    ]
+  },
+  {
+    "owner": "iart-ai",
+    "repo": "webgl-animation-skills",
+    "license": "MIT",
+    "include": [
+      "skills/shader-glsl",
+      "skills/particle-system"
+    ]
+  },
+  {
+    "owner": "skthewimp",
+    "repo": "karthik-data-visualization-skill",
+    "license": "MIT",
+    "include": [
+      "dataviz-critique/claude",
+      "dataviz-selector/claude",
+      "dataviz-color/claude"
+    ]
+  },
+  {
+    "owner": "kingadow",
+    "repo": "email-design-md",
+    "license": "MIT",
+    "include": [
+      "skills/email-design",
+      "skills/email-design-review"
+    ]
+  },
+  {
+    "owner": "rossark0",
+    "repo": "rossark-motion-skill",
+    "license": "MIT",
+    "include": [
+      "."
+    ]
+  },
+  {
+    "owner": "camilleroux",
+    "repo": "genart-skill",
+    "license": "MIT",
+    "include": [
+      "skills/genart"
+    ]
+  },
+  {
+    "owner": "Achref23illi",
+    "repo": "ui-craft",
+    "license": "MIT",
+    "include": [
+      "."
+    ]
+  },
+  {
+    "owner": "zstvns",
+    "repo": "design-skills",
+    "license": "MIT",
+    "include": [
+      "skills/art-direction",
+      "skills/collateral-design",
+      "skills/brand-strategy"
+    ]
+  }
+]

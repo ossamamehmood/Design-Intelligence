@@ -410,6 +410,16 @@
     "quality": 63
   },
   {
+    "name": "accessible-animation",
+    "description": "This skill should be used when the user asks to \"respect prefers-reduced-motion\", \"honor reduced motion\", \"make my animations accessible\", \"fix vestibular / motion-sickness issues\", \"add a useReducedMotion hook\", \"gate GSAP / Framer Motion / Lenis for reduced motion\", or \"meet WCAG 2.3.3 / C39\". Provides tiered (not all-or-nothing) reduced-motion patterns in CSS and JS.",
+    "path": "@di/external-skills/iart-ai-web-animation-skills/accessible-animation/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "ad-creative",
     "description": "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting.",
     "path": "@di/external-skills/coreyhaines31-marketingskills/ad-creative/SKILL.md",
@@ -1640,6 +1650,16 @@
     "quality": 85
   },
   {
+    "name": "collateral-design",
+    "description": "Apply a brand's defined visual system to any fixed-format piece that isn't a website — decks and presentations, one-pagers and sales sheets, social posts and graphics, blog/OG thumbnails, business cards, brochures, flyers, posters, banners, billboards, and paid ads. Use when the user mentions 'design a deck,' 'pitch deck,' 'sales deck,' 'presentation,' 'slides,' 'one-pager,' 'sales sheet,' 'leave-behind,' 'social post,' 'social graphic,' 'blog thumbnail,' 'OG image,' 'business card,' 'brochure,' 'flyer,' 'poster,' 'banner,' 'billboard,' 'print,' 'ad creative,' 'display ad,' 'collateral,' or wants a branded document or graphic that isn't a website. Mostly screen-first; print is one destination among many. Ships as a true-size viewer plus real exports.",
+    "path": "@di/external-skills/zstvns-design-skills/collateral-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "color-mode-and-theme",
     "description": "Light, dark or both, and when a theme selector is worth it. Use when defining a base palette or deciding on dark mode support.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/color-mode-and-theme/SKILL.md",
@@ -1704,6 +1724,16 @@
     "description": "Analyze how competitors present their brand — identity, messaging, positioning, voice, and visual style — to find gaps and opportunities. Use when the user says \"competitor brand analysis\", \"analyze competitor brands\", \"how do competitors position themselves\", \"competitor messaging\", \"competitor identity\", \"what are competitors saying\", \"benchmark competitors\", \"competitive brand landscape\", \"how do we compare to competitors\", \"competitive audit\", or wants to understand the brand landscape before defining their own position.",
     "path": "@di/external-skills/arnabbagxd-Brand-building-skills/competitor-branding/SKILL.md",
     "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "component-audit",
+    "description": "Deep audit of a component library: inventory, usage, duplication, complexity, coverage gaps. Triggers: audit my components, unused components, what components do I have, assess my library. Not for a whole-system view (system-health) or AI index files (codebase-index).",
+    "path": "@di/external-skills/murphytrueman-design-system-ops/component-audit/SKILL.md",
+    "category": "accessibility_qa",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -2168,6 +2198,26 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 60
+  },
+  {
+    "name": "dataviz-color",
+    "description": "Choose and assign chart colours for a specific graph - by contrast, series distinctness, CVD and grayscale survival, and focal-plus-grey. Brand takes precedence; WCAG is a soft target.",
+    "path": "@di/external-skills/skthewimp-karthik-data-visualization-skill/claude/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "dataviz-critique",
+    "description": "Critique charts with the question-data-visual triangle, semantic clarity, and evidence-fit principles.",
+    "path": "@di/external-skills/skthewimp-karthik-data-visualization-skill/skthewimp-claude/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
   },
   {
     "name": "deck-swiss-international",
@@ -2930,6 +2980,16 @@
     "quality": 85
   },
   {
+    "name": "drift-detection",
+    "description": "Finds where consuming code has drifted from what the design system intended: local re-implementations, token overrides, forked patterns, classified by cause. Use it whenever someone asks where a codebase, product or team has drifted or gone off-system. One component vs spec: design-to-code-check.",
+    "path": "@di/external-skills/murphytrueman-design-system-ops/drift-detection/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 65
+  },
+  {
     "name": "editorial-portfolio-chapters",
     "description": "Create or redesign creative-studio, agency, photographer, artist, and portfolio websites where project work leads the story. Use for dark editorial shells, full-bleed campaign media, color-coded case-study chapters, oversized service typography, restrained project reveals, and a decisive contact finale.",
     "path": "@di/external-skills/MengTo-Skills/editorial-portfolio-chapters/SKILL.md",
@@ -2978,6 +3038,26 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 60
+  },
+  {
+    "name": "email-design",
+    "description": "Designs marketing emails in Figma from a brief, using the brand's EMAIL.md and its Figma components. The deliverable is a finished, on-brand 600 px email frame (plus a 375 px mobile frame when the brand has mobile variants), built so it translates cleanly into an email platform such as Klaviyo, with the inbox preview, status box and brief panel around it. Use whenever the task is to design, lay out or build an email, a flow email or a campaign in Figma. Not for building the email inside the email platform.",
+    "path": "@di/external-skills/kingadow-email-design-md/email-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "email-design-review",
+    "description": "Blind, adversarial review of a finished email design in Figma, scored against the brand's EMAIL.md and a weighted rubric before anyone builds it. The critic role: the deliverable is a scorecard and a short list of fixes, never edits to the frame. Use after an email is designed and before it is built in the email platform, or whenever someone asks to review, QA, grade, check or score an email design. Run it as a separate agent that never saw the build.",
+    "path": "@di/external-skills/kingadow-email-design-md/email-design-review/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
   },
   {
     "name": "email-html-mjml",
@@ -3323,6 +3403,16 @@
     "name": "funnel-flow-architecture",
     "description": "Architecting cross-tool conversion flows that match audience and stage. Landing page to lead magnet to nurture sequence to offer to advanced funnels. Honest about silo-funnels (every tool standalone), kitchen-sink-funnels (every audience squeezed through one path), and matched-funnels (architecture matched to audience-and-stage) patterns. Triggers on funnel design, conversion architecture, marketing funnel, growth funnel, lifecycle architecture, nurture sequence design, multi-tool funnel orchestration. Also triggers when the team's growth tools are working individually but not together, when audience segments share one nurture path, or when a funnel is being architected from scratch.",
     "path": "@di/external-skills/rampstackco-claude-skills/funnel-flow-architecture/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "genart",
+    "description": "Craft long-form generative art for onchain platforms — Art Blocks, ABX, 256ART, Verse, Highlight, Plottables, bootloader.art, or a self-hosted drop — and for screen diffusion channels such as Artpoint. Covers hash-seeded determinism, resolution-agnostic rendering, features and rarity design, preview capture signals, debug GUIs and image/video export shortcuts, verification of a sketch before minting, and the ethics of the field. Use when the user mentions generative art, gen art, creative coding, long-form, onchain art, a seeded sketch, a PRNG or deterministic randomness, traits, rarity, features, a mint, a plotter or SVG output, art on screen or delivering a piece as a video, or pastes platform APIs such as tokenData, $features, inputData, $bootloader, BTLDR, hl-gen, or a base64 payload query param.",
+    "path": "@di/external-skills/camilleroux-genart-skill/genart/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -4560,6 +4650,16 @@
     "quality": 70
   },
   {
+    "name": "micro-interaction",
+    "description": "This skill should be used when the user asks to \"add a hover/press effect\", \"animate a toggle or switch\", \"build an animated like button\", \"make a toast/snackbar slide in\", \"animate a drawer or modal\", \"animate list reordering or add/remove\", \"do a shared-element layout transition\", or \"polish UI feedback\". Covers UI motion with Framer Motion (motion/react) and modern CSS.",
+    "path": "@di/external-skills/iart-ai-web-animation-skills/micro-interaction/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "micro-interaction-spec",
     "description": "Specify one micro-interaction completely — trigger, rules, feedback, loops, and modes. Use when handing a single interaction to engineering. For motion craft alone use `animation-principles`; for multi-state components use `state-machine`.",
     "path": "@di/external-skills/Owl-Listener-designer-skills/micro-interaction-spec/SKILL.md",
@@ -5110,6 +5210,16 @@
     "quality": 60
   },
   {
+    "name": "page-transition-animation",
+    "description": "This skill should be used when the user asks to \"animate page or route transitions\", \"add a page transition or crossfade between views\", \"animate route changes in Next.js App Router\", \"use the View Transitions API\", \"AnimatePresence exit doesn't fire on navigation\", or \"Framer Motion exit animation not working / exit animation before unmount in Next.js\". Covers enter/exit page-transition animation with the View Transitions API and Framer Motion, for Next.js App Router and general SPA routing.",
+    "path": "@di/external-skills/iart-ai-web-animation-skills/page-transition-animation/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "paint",
     "description": "Paint a complete visual universe with genjutsu - art direction brainstorm, design system, implementation, audit. Anti-AI-slop design pipeline. Adapts to Web, Android (Compose), Apple (SwiftUI).",
     "path": "@di/external-skills/AThevon-genjutsu/paint/SKILL.md",
@@ -5158,6 +5268,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "particle-system",
+    "description": "This skill should be used when the user asks to \"build a particle system\", \"make confetti/snow/smoke/sparks\", \"create a connected-dot/constellation network background\", \"add a flow-field or curl-noise particle effect\", \"render thousands of GPU particles with Three.js Points\", or \"animate emitters with forces\". Covers per-particle integration, forces, flow fields, burst/continuous emission, spatial-grid connected dots, and GPU points + shaders.",
+    "path": "@di/external-skills/iart-ai-webgl-animation-skills/particle-system/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "pattern-library",
@@ -5358,6 +5478,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "product-design",
+    "description": "Specifies interaction choices, action scope, reversibility, recovery, and reachable states. Use when asked to \"design the flow\", \"should delete be undoable\", \"choose the control\", or \"review this product decision\".",
+    "path": "@di/external-skills/mblode-agent-skills/product-design/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 95
   },
   {
     "name": "product-marketing",
@@ -5670,6 +5800,16 @@
     "quality": 65
   },
   {
+    "name": "rossark-motion-skill",
+    "description": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+    "path": "@di/external-skills/rossark0-rossark-motion-skill/rossark-motion-skill/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "scheduler-and-booking-design",
     "description": "Designing meeting schedulers and booking experiences that qualify leads, set up calls well, and convert at higher rates than a generic Calendly link. Availability logic, qualification gating, prep automation, follow-up sequencing. Honest about any-time-friction (no qualification, just a booking link), interrogation-gate (so much qualification it scares users off), and qualified-fast-path (just enough qualification to set up the call well) patterns. Triggers on scheduler design, meeting booking, demo scheduling, sales call scheduling, calendar tool, booking page, qualification flow. Also triggers when sales team complains about cold demos, when booking conversion is poor, or when scheduler is being scoped for the first time.",
     "path": "@di/external-skills/rampstackco-claude-skills/scheduler-and-booking-design/SKILL.md",
@@ -5848,6 +5988,16 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 80
+  },
+  {
+    "name": "shader-glsl",
+    "description": "This skill should be used when the user asks to \"write a fragment shader\", \"make a GLSL gradient/noise/plasma background\", \"create an image transition (dissolve, displacement, glitch)\", \"add distortion or chromatic aberration\", \"build an SDF shape shader\", \"wire up a Three.js ShaderMaterial with uniforms\", or \"do GPU post-processing\". Covers GLSL fragment shaders, noise/fbm, SDFs, domain warping, transitions, and Three.js integration.",
+    "path": "@di/external-skills/iart-ai-webgl-animation-skills/shader-glsl/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "shaders-cursor-ripples",
@@ -6148,6 +6298,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "svg-animation",
+    "description": "This skill should be used when the user asks to \"animate an SVG\", \"make a line draw itself on\", \"do a stroke draw-on / signature animation\", \"morph one shape into another\", \"move an element along a path\", \"animate an icon/logo\", or \"animate an SVG gradient or filter\". Covers stroke-dashoffset draw-on, path morphing, motion-along-path, and animated icons/gradients/filters via CSS, SMIL, and GSAP.",
+    "path": "@di/external-skills/iart-ai-web-animation-skills/svg-animation/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "swiftui-graphics",
@@ -6530,6 +6690,16 @@
     "quality": 85
   },
   {
+    "name": "token-audit",
+    "description": "Audit how design tokens are defined: tiers, naming, alias chains, raw values, orphans, DTCG readiness. Triggers: audit my tokens, token architecture review, token health check. Not for code consuming tokens (token-compliance), theme parity (theme-audit) or Figma variables (figma-variable-audit).",
+    "path": "@di/external-skills/murphytrueman-design-system-ops/token-audit/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "token-build",
     "description": "Set up or run the token build pipeline. Transform the DTCG tokens/*.json (source of truth) into platform artifacts (CSS variables, Tailwind @theme, JS/TS, iOS Asset Catalog, Android, Compose) with Style Dictionary / Tokens Studio / W3C DTCG export. Use when the user wants to generate platform theme files from tokens, wire token CI, or multi-platform token output.",
     "path": "@di/external-skills/plugin87-ux-ui-agent-skills/token-build/SKILL.md",
@@ -6600,6 +6770,16 @@
     "quality": 85
   },
   {
+    "name": "typography-audit",
+    "description": "Audits font loading, type scales, measure, spacing, OpenType, and rendered punctuation with 78 scoped rules. Use when asked to \"audit typography\", \"fix the fonts\", or \"review my type system\". For a new visual direction use ui-design Direction; for general UI defects use ui-design Audit.",
+    "path": "@di/external-skills/mblode-agent-skills/typography-audit/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "typography-scale",
     "description": "Create a modular type scale with size, weight, and line-height relationships. Use when establishing typographic structure. For line length only use `readable-measure`; for judging type on an existing screen use `critique-typography` (visual-critique).",
     "path": "@di/external-skills/Owl-Listener-designer-skills/typography-scale/SKILL.md",
@@ -6608,6 +6788,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 70
+  },
+  {
+    "name": "ui-animation",
+    "description": "Builds, reviews, and measures UI motion, including springs, gestures, scroll effects, curve fitting from recordings, and sparse interface sound. Use when asked to \"add animation\", \"match this easing\", \"reverse engineer this motion\", \"add a click sound\", or find animation opportunities.",
+    "path": "@di/external-skills/mblode-agent-skills/ui-animation/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "ui-context-and-scope",
@@ -6621,13 +6811,13 @@
   },
   {
     "name": "ui-craft",
-    "description": "Use for UI design and implementation work to avoid generic AI-looking interfaces. Provides anti-slop rules, a required discovery phase before coding, and guidance for layout, typography, color, motion, accessibility, dashboards, tables, landing pages, theming, and polish. Trigger when editing UI code or reviewing and refining components, pages, screens, layouts, animations, responsive behavior, or design systems.",
-    "path": "@di/external-skills/educlopez-ui-craft/ui-craft/SKILL.md",
+    "description": "Make a mobile UI look and feel like a shipped app. Rules with numbers, 29 screen recipes (plus 200 measured ones), a fast screenshot review and lessons from a real redesign, grounded in 4,500 iOS screens from 78 apps (Spotify, Airbnb, Instagram, Apple Music, Wise, Coinbase, Google Maps, Uber Eats, Halide, Notion…). Use before designing or restyling any mobile screen (React Native, Expo, SwiftUI, Flutter, mobile web), when reviewing screenshots for \"does this look like a real app\", or when you need a reference for a pattern (feed, player, editor, sheet, paywall, settings, onboarding, empty state, money home, checkout, map, calendar, sign-in, AI chat, workout).",
+    "path": "@di/external-skills/Achref23illi-ui-craft/achref23illi-ui-craft/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 85
+    "quality": 65
   },
   {
     "name": "ui-craft-dense-dashboard",
@@ -6728,6 +6918,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "ui-verification",
+    "description": "Runs scoped browser probes for focus, hit targets, overflow, themes, request failures, and performance attribution, with evidence linked to UI rule IDs, plus an exploratory pass that uses a finished feature like a real user. Use when asked to \"verify this in the browser\", \"reproduce this UI finding\", \"re-measure after the UI fix\", \"review before and after screenshots\", or \"try to break this feature\".",
+    "path": "@di/external-skills/mblode-agent-skills/ui-verification/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "uizze-ui",

@@ -79,6 +79,7 @@ export default function Home() {
               <li><a href="#work">Work</a></li>
               <li><a href="#how">How it works</a></li>
               <li><a href="#build">Skills</a></li>
+              <li><Link href="/connect">Use anywhere</Link></li>
               <li><Link href="/brand">Brand</Link></li>
             </ul>
           </nav>
@@ -337,6 +338,7 @@ export default function Home() {
           <p className="mono">Design Intelligence by Ossama Mehmood. Showcase pages are unedited DI output; their copy and numbers are samples.</p>
           <ul>
             <li><Link href="/studio">Studio</Link></li>
+            <li><Link href="/connect">Use DI anywhere</Link></li>
             <li><Link href="/brand">Brand</Link></li>
             <li><a href="#film">Film</a></li>
             <li><a href={REPO}>GitHub</a></li>

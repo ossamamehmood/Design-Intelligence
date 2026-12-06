@@ -1,0 +1,49 @@
+{
+  "source": "https://github.com/mblode/agent-skills/tree/5baae5b03687d64174fee6506d392726a5a6d8f4/skills/ui-animation",
+  "repo": "https://github.com/mblode/agent-skills",
+  "branch": "main",
+  "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+  "path": "skills/ui-animation",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:29.990Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "evals/discovery-mode.json",
+    "evals/evals.json",
+    "references/choreography.md",
+    "references/clip-path-techniques.md",
+    "references/code-output.md",
+    "references/component-patterns.md",
+    "references/contextual-animations.md",
+    "references/curve-fitting.md",
+    "references/debugging-symptoms.md",
+    "references/decision-framework.md",
+    "references/gesture-drag.md",
+    "references/interface-sfx.md",
+    "references/measurement-guide.md",
+    "references/performance-deep-dive.md",
+    "references/review-format.md",
+    "references/scroll-animations.md",
+    "references/spring-animations.md",
+    "references/svg-animation.md",
+    "references/transition-recipes.md",
+    "references/vocabulary.md"
+  ],
+  "excluded": [
+    {
+      "path": "evals/",
+      "files": 1,
+      "kb": 2,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 3,
+      "kb": 21,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/murphytrueman/design-system-ops/tree/f1678981b69bb0a55d1003f494fff37e95ff6e74/skills/drift-detection",
+  "repo": "https://github.com/murphytrueman/design-system-ops",
+  "branch": "main",
+  "commit": "f1678981b69bb0a55d1003f494fff37e95ff6e74",
+  "path": "skills/drift-detection",
+  "license": "MIT",
+  "importedAt": "2026-12-06T05:50:30.021Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

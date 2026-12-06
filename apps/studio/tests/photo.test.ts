@@ -91,15 +91,22 @@ test('Pexels goes first when its key is set, and the Spaces catch what it misses
   assert.ok(flux.length > 0);
 });
 
-test('the photo route turns away other sites, bad URLs and servers without a key', async () => {
+test('the photo route serves other sites at a lower rate, and turns away bad URLs and servers without a key', async () => {
   const ask = (u: string, headers: Record<string, string> = {}) => GET(new Request(`https://di.example/api/photo?u=${encodeURIComponent(u)}`, { headers }));
   const names = SOURCES.flatMap((s) => s.env.flatMap((e) => e.split('|')));
   const saved = Object.fromEntries(names.map((n) => [n, process.env[n]]));
   for (const n of names) delete process.env[n];
   try {
-    assert.equal((await ask(url, { 'sec-fetch-site': 'cross-site' })).status, 403);
     assert.equal((await ask('https://evil.example/x')).status, 400);
     globalThis.fetch = (async () => new Response('down', { status: 503 })) as typeof fetch; // Hugging Face unreachable
+    // A design saved and opened elsewhere still asks DI for its photos: allowed, with CORS, but only a few a minute.
+    const away = { 'sec-fetch-site': 'cross-site', 'x-forwarded-for': '203.0.113.77' };
+    const first = await ask(url, away);
+    assert.notEqual(first.status, 403);
+    assert.equal(first.headers.get('access-control-allow-origin'), '*');
+    const codes = [];
+    for (let i = 0; i < 8; i++) codes.push((await ask(url, away)).status);
+    assert.ok(codes.includes(429), `outside requests are rate limited: ${codes}`);
     const r = await ask(url, { 'sec-fetch-site': 'same-origin' });
     assert.equal(r.status, 404); // only the keyless Spaces, and they missed: the Studio moves on
     assert.equal(r.headers.get('x-di-photo-miss'), '1');
