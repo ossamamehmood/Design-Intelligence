@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { SHOWCASE } from '@/lib/showcase';
+import { RUNS as SHOWCASE } from '@/lib/heroRuns';
 
 /**
  * The hero: a page designing itself on a canvas. Every value shown is real: the brief, direction, fonts, palette,

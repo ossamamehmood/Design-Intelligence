@@ -2994,3 +2994,163 @@ h2 {
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
+
+/* --- the wall's buttons, the Live badge and the "browse every piece" link */
+.wall-card button,
+.work-tile button,
+.work-tile a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.work-tile a {
+  cursor: pointer;
+}
+.wall-card button:focus-visible,
+.work-tile :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.wall-live {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 8px;
+  border-radius: 999px;
+  background: rgba(7, 8, 15, 0.78);
+  color: #f2f4f8;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.wall-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--verified);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verified) 30%, transparent);
+}
+.wall-all {
+  margin-left: auto;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+/* --- /work: every piece in a masonry grid */
+.work-page h1 {
+  font-size: var(--step-5);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.work-tabs {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.work-grid {
+  columns: 4 260px;
+  column-gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-tile {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 24px 50px -30px rgba(0, 0, 0, 0.5);
+  animation: fade-in 0.5s var(--ease-out) both;
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.3s;
+}
+.work-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.work-tile:hover,
+.work-tile:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px var(--accent), 0 34px 70px -30px rgba(0, 0, 0, 0.6);
+}
+.work-tile-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 2px;
+  padding: 28px 14px 12px;
+  background: linear-gradient(transparent, rgba(5, 6, 11, 0.86));
+  color: #f2f4f8;
+  text-align: left;
+  font-size: 0.95rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out);
+}
+.work-tile-cap .mono {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3abbd;
+}
+.work-tile:hover .work-tile-cap,
+.work-tile:focus-within .work-tile-cap {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .work-tile-cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tall pieces (full pages, stories, emails) scroll inside the full-size view. */
+.wall-view-img.tall {
+  max-height: 72vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.wall-view figcaption .btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* --- the page list scrolls once it holds more than a screen of pages */
+.wg-list {
+  max-height: clamp(460px, 58vw, 700px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.wg-time.wg-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--verified);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}
+.wg-time.wg-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
