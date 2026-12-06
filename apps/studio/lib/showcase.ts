@@ -21,3 +21,21 @@ export const SHOWCASE = [
     brief: 'Ledger Lane, bookkeeping for freelance designers. Auto-categorised expenses, quarterly tax estimates, invoices that chase themselves.',
   },
 ];
+
+/** Every finished piece on the landing page's design wall: real DI output, one try each, untouched. */
+export type WallItem = { src: string; name: string; kind: 'Website' | 'Mobile' | 'Social post' | 'Deck'; w: number; h: number; href?: string };
+
+export const WALL: WallItem[] = [
+  ...SHOWCASE.map((s) => ({ src: `/showcase/${s.id}.webp`, name: s.name, kind: 'Website' as const, w: 1200, h: 750, href: `/showcase/${s.id}.html` })),
+  ...SHOWCASE.map((s) => ({ src: `/showcase/${s.id}-mobile.webp`, name: s.name, kind: 'Mobile' as const, w: 390, h: 844, href: `/showcase/${s.id}.html` })),
+  { src: '/showcase/formats/post-ledgerly-light.webp', name: 'Ledgerly', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/post-brewlab-green.webp', name: 'Brewlab', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/post-harbour-teal.webp', name: 'Harbour Lights', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/post-brewlab-cream.webp', name: 'Brewlab', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/post-harbour-lineup.webp', name: 'Harbour Lights', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/post-harbour-dark.webp', name: 'Harbour Lights', kind: 'Social post', w: 640, h: 800 },
+  { src: '/showcase/formats/deck-brewlab-title.webp', name: 'Brewlab', kind: 'Deck', w: 1120, h: 630 },
+  { src: '/showcase/formats/deck-ledgerly-title.webp', name: 'Ledgerly', kind: 'Deck', w: 1120, h: 630 },
+  { src: '/showcase/formats/deck-harbour-title.webp', name: 'Harbour Lights', kind: 'Deck', w: 1120, h: 630 },
+  { src: '/showcase/formats/deck-brewlab-problem.webp', name: 'Brewlab', kind: 'Deck', w: 1120, h: 630 },
+];

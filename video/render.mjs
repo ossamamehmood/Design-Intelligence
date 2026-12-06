@@ -1,4 +1,5 @@
-// Renders the launch film, a poster and a short silent highlight. Usage: node render.mjs [--frames 0-120] [--still 300]
+// Renders the launch film and its poster into out/. See README.md in this folder for the whole edit-and-render loop.
+// Usage: node render.mjs [--frames 0-120] [--still 300,900] [--poster]
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import path from 'node:path';
@@ -20,6 +21,16 @@ if (arg('--still')) {
   }
   process.exit(0);
 }
+// The poster is the finished end card: lockup, tagline and chip all in, nothing leaving yet.
+const timeline = JSON.parse(fs.readFileSync('timeline.json', 'utf8'));
+const POSTER_FRAME = Math.round((timeline.cues.close - 0.9) * timeline.fps);
+const poster = async () => {
+  const still = await selectComposition({ ...opts, id: 'LaunchFilm', inputProps: { audio: false } });
+  await renderStill({ ...opts, composition: still, frame: POSTER_FRAME, imageFormat: 'jpeg', jpegQuality: 88, output: path.join(out, 'poster.jpg'), inputProps: { audio: false } });
+  console.log('poster', path.join(out, 'poster.jpg'), 'frame', POSTER_FRAME);
+};
+if (args.includes('--poster')) { await poster(); process.exit(0); }
+
 const comp = await selectComposition({ ...opts, id: 'LaunchFilm' });
 const range = arg('--frames')?.split('-').map(Number);
 await renderMedia({
@@ -28,3 +39,4 @@ await renderMedia({
   onProgress: ({ progress }) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); },
 });
 console.log('\ndone', path.join(out, range ? 'preview.mp4' : 'launch-film.mp4'), fs.existsSync(path.join(out, range ? 'preview.mp4' : 'launch-film.mp4')));
+if (!range) await poster();

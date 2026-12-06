@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.4.1
+
+A cleaner film player, a real wall of DI's work on the landing page, and an end card that finally sits in the middle.
+
+### Film
+- **One control.** The player is a single "Watch the film" pill with the running time. Tap it, or anywhere on the film, to play with sound; tap again to pause. Nothing sits on top of the picture while it plays. The visible transcript is gone; screen readers still get it.
+- **The end card is centred.** The lockup used to sit in a fixed-width box, so it drifted about 100 px left of the tagline. It now centres from its own width, so it stays centred whatever the font or wording. The wordmark wipes in with a soft edge, and the film ends on the same "Free models · No API keys" chip the landing page opens with.
+- **New poster.** The poster is now the finished end card, so the film reads as a title card before you press play.
+- **Easy to edit.** `video/README.md` maps every file and walks through the usual changes. `node render.mjs` renders the film and poster, and `video/finish.sh` makes the web cut, poster and README highlight in one go.
+
+### Landing page and site
+- **Design wall.** The Work section opens with all 20 showcase pieces (websites, phone screens, social posts and decks) drifting past on a tilted plane in three rows. Filter by format, hover to stop a row, open any site live. With reduced motion the rows sit still and scroll sideways.
+- **Work stats** in a ruled grid: pieces, formats, slowest site, edits by hand.
+- **Formats card** shows real decks and posts DI made instead of drawn placeholders.
+- **Skills grid** ends on an open "your skill here" slot that leads to the skill builder.
+- **Connect page code blocks** have a title bar (URL, JSON, TOML or terminal) with the copy button, so the code gets the full width.
+
 ## 2.4.0
 
 DI's skill library speaks DI's language, unsafe skill lines get repaired instead of thrown away, and the site now has proper Terms, a Privacy Policy and search basics.

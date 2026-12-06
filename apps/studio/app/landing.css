@@ -1791,29 +1791,46 @@ h2 {
 }
 .deck-demo {
   position: relative;
-  height: 110px;
+  height: 180px;
   margin-bottom: auto;
 }
-.deck-demo i {
+.deck-demo img {
   position: absolute;
-  left: calc(var(--k, 0) * 28px);
-  top: calc(var(--k, 0) * 12px);
-  width: 170px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-spring);
+}
+.dd-deck {
+  left: 0;
+  top: 18px;
+  width: min(280px, 62%);
+  height: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: linear-gradient(var(--paper-2), var(--paper-2)) 12px 14px / 60% 8px no-repeat, linear-gradient(var(--faint), var(--faint)) 12px 30px / 40% 5px no-repeat, var(--ink-3);
-  transition: transform 0.5s var(--ease-out);
 }
-.deck-demo i:nth-child(2) {
-  --k: 1;
+.dd-post {
+  width: min(118px, 26%);
+  height: auto;
+  aspect-ratio: 4 / 5;
 }
-.deck-demo i:nth-child(3) {
-  --k: 2;
-  background: linear-gradient(var(--paper), var(--paper)) 12px 14px / 70% 9px no-repeat, linear-gradient(var(--accent), var(--accent)) 12px 32px / 30% 5px no-repeat, linear-gradient(var(--accent-soft), var(--accent-soft)) right 12px bottom 12px / 36% 40% no-repeat, var(--ink-4);
+.dd-a {
+  left: min(238px, 53%);
+  top: 0;
+  transform: rotate(4deg);
 }
-.c-deck:hover .deck-demo i:nth-child(3) {
-  transform: translate(14px, 4px) rotate(2deg);
+.dd-b {
+  left: min(330px, 73%);
+  top: 26px;
+  transform: rotate(9deg);
+}
+.c-deck:hover .dd-deck {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+.c-deck:hover .dd-a {
+  transform: translate(6px, -8px) rotate(1deg);
+}
+.c-deck:hover .dd-b {
+  transform: translate(14px, -4px) rotate(12deg);
 }
 .c-export {
   flex-direction: row;
@@ -1909,86 +1926,95 @@ h2 {
 }
 
 /* ============================================================================================ film */
+/* One control: a "Watch the film" pill in the corner. Tap to play, tap again to pause. Nothing sits on the film while
+   it plays; the pill returns when it is paused or ends. The pill stays dark in both themes because it sits on video. */
 .film {
   position: relative;
 }
 .film-frame {
   position: relative;
-  border-radius: 4px;
+  border-radius: 14px;
   overflow: hidden;
-  background: #000;
+  background: #07080f;
   aspect-ratio: 16 / 9;
+  cursor: pointer;
 }
 .film-frame video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.film-frame video {
-  cursor: pointer;
-}
-.film-toggle {
+.film-pill {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: clamp(56px, 7vw, 84px);
-  aspect-ratio: 1;
-  padding: 0;
+  left: clamp(12px, 2.6vw, 32px);
+  bottom: clamp(12px, 2.6vw, 32px);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  padding: clamp(6px, 0.7vw, 9px) clamp(16px, 2vw, 28px) clamp(6px, 0.7vw, 9px) clamp(6px, 0.7vw, 9px);
   border: 0;
-  border-radius: 50%;
-  background: rgba(242, 244, 248, 0.94);
-  color: #0b0d14;
-  box-shadow: 0 0 0 8px rgba(242, 244, 248, 0.16), 0 12px 40px rgba(7, 8, 15, 0.35);
+  border-radius: 999px;
+  background: rgba(7, 8, 15, 0.92);
+  color: #f2f4f8;
+  box-shadow: 0 0 0 1px rgba(242, 244, 248, 0.1), 0 24px 60px -18px rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   cursor: pointer;
-  transform: translate(-50%, -50%);
   transition: opacity 0.35s, transform 0.5s var(--ease-spring), box-shadow 0.3s;
 }
-.film-toggle svg {
-  width: 42%;
+.film-pill-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 4.6vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #07080f;
 }
-.film-toggle:hover {
-  transform: translate(-50%, -50%) scale(1.07);
-  box-shadow: 0 0 0 12px rgba(242, 244, 248, 0.2), 0 12px 40px rgba(7, 8, 15, 0.35);
+.film-pill-icon svg {
+  width: 44%;
+  margin-left: 6%;
 }
-.film-toggle:focus-visible {
+.film-playing .film-pill-icon svg {
+  margin-left: 0;
+}
+.film-pill-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 0.7rem + 0.9vw, 1.55rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.film-pill-time {
+  font-size: clamp(0.85rem, 0.6rem + 0.8vw, 1.35rem);
+  color: rgba(242, 244, 248, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+.film-frame:hover .film-pill {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(242, 244, 248, 0.18), 0 28px 70px -18px rgba(0, 0, 0, 0.7);
+}
+.film-pill:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
-/* While the film plays, the button steps back and only returns on movement or focus. */
-.film-playing .film-toggle {
-  width: clamp(48px, 5vw, 64px);
-  background: rgba(7, 8, 15, 0.55);
-  color: #f2f4f8;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px rgba(242, 244, 248, 0.18);
-}
-.film-quiet .film-toggle:not(:focus-visible) {
+/* While it plays: nothing on the film. Keyboard users still reach the pause control. */
+.film-playing .film-pill:not(:focus-visible) {
   opacity: 0;
+  transform: translateY(8px);
   pointer-events: none;
 }
-.film-quiet .film-frame video {
-  cursor: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .film-toggle {
-    transition: opacity 0.2s;
+@media (max-width: 520px) {
+  .film-pill-time {
+    display: none;
   }
 }
-.transcript {
-  max-width: 760px;
-  margin-top: 36px;
-  color: var(--mute);
-}
-.transcript summary {
-  cursor: pointer;
-  font-size: 0.8rem;
-  color: var(--paper);
-}
-.transcript p {
-  margin-top: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .film-pill {
+    transition: opacity 0.2s;
+  }
 }
 
 /* ============================================================================================ build */
@@ -2104,6 +2130,39 @@ h2 {
 .skill-grid p {
   color: var(--mute);
   font-size: 0.9rem;
+}
+/* The last cell: an open slot that leads to the skill builder. */
+.skill-grid .skill-own {
+  padding: 0;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  transition: border-color 0.25s, background 0.25s;
+}
+.skill-own a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+.skill-grid .skill-own .mono {
+  color: var(--faint);
+}
+.skill-own b {
+  margin-top: 2px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.skill-own:hover,
+.skill-own:focus-within {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 @media (max-width: 960px) {
   .build-grid {
@@ -2306,11 +2365,6 @@ h2 {
   }
 }
 
-/* Film in the hero: a muted preview loops with captions, the overlay shrinks to a pill. */
-.hero-stage .transcript {
-  margin: 18px auto 0;
-  text-align: left;
-}
 .live-stage {
   margin-top: 0;
 }
@@ -2619,3 +2673,250 @@ h2 {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ============================================================================================ design wall */
+/* Every showcase piece on one tilted plane, three rows drifting against each other. Hover a row to stop it. */
+.work .sec-head {
+  max-width: none;
+}
+.work-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+.work-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 6px 0 0;
+  border-top: 1px solid var(--line);
+}
+.work-stats div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 14px 4px 0;
+}
+.work-stats div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 520px) {
+  .work-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .work-stats div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+.work-stats dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.work-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.wall-wrap {
+  position: relative;
+}
+.wall-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.wall-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.wall-tab span {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.wall-tab:hover {
+  color: var(--paper);
+  border-color: var(--paper);
+}
+.wall-tab.on {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+.wall-tab.on span {
+  color: var(--ink);
+  opacity: 0.6;
+}
+.wall {
+  position: relative;
+  overflow: hidden;
+  padding-block: 40px 70px;
+  perspective: 2400px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.wall-plane {
+  display: grid;
+  gap: 20px;
+  transform: rotateX(16deg) rotateZ(-4deg) scale(1.04);
+  transform-origin: 50% 40%;
+  animation: wall-in 1.2s var(--ease-out) both;
+}
+@keyframes wall-in {
+  from {
+    opacity: 0;
+    transform: rotateX(28deg) rotateZ(-6deg) scale(0.96) translateY(40px);
+  }
+}
+.wall-row {
+  overflow: visible;
+}
+.wall-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: wall-drift var(--dur, 80s) linear infinite;
+}
+.wall-row.rev .wall-track {
+  animation-direction: reverse;
+}
+.wall-row:hover .wall-track,
+.wall-row:focus-within .wall-track {
+  animation-play-state: paused;
+}
+@keyframes wall-drift {
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+.wall-card {
+  position: relative;
+  flex: none;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.3s;
+}
+.wall-card.k-mobile {
+  border-radius: 22px;
+}
+.wall-card a {
+  display: block;
+  height: 100%;
+}
+.wall-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.wall-card:hover,
+.wall-card:focus-within {
+  z-index: 2;
+  transform: translateY(-10px) scale(1.035);
+  box-shadow: 0 0 0 1px var(--accent), 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+.wall-cap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(7, 8, 15, 0.82);
+  color: #a3abbd;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.wall-cap b {
+  color: #f2f4f8;
+  font-weight: 500;
+}
+.wall-card:hover .wall-cap,
+.wall-card:focus-within .wall-cap {
+  opacity: 1;
+  transform: none;
+}
+.wall-card a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.work-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+  margin: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 40px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.work-live h3 {
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
+}
+.work-live p {
+  color: var(--mute);
+  max-width: 52ch;
+}
+@media (max-width: 860px) {
+  .work-head {
+    grid-template-columns: 1fr;
+  }
+  .wall-card {
+    height: 210px;
+  }
+  .wall-plane {
+    gap: 14px;
+    transform: rotateX(10deg) rotateZ(-3deg);
+  }
+  .wall-track {
+    gap: 14px;
+  }
+  .work-live {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-plane {
+    transform: none;
+    animation: none;
+  }
+  .wall-row {
+    overflow-x: auto;
+  }
+  .wall-track {
+    animation: none;
+  }
+}
+
+/* Second line of a section title, set back a step. */
+.h-mute { color: var(--mute); }

@@ -8,6 +8,8 @@ import HeroBrief from '@/components/landing/HeroBrief';
 import LiveCanvas from '@/components/landing/LiveCanvas';
 import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
+import DesignWall from '@/components/landing/DesignWall';
+import { SHOWCASE, WALL } from '@/lib/showcase';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
@@ -149,11 +151,7 @@ export default function Home() {
             </div>
           </div>
           <div id="film" className="wrap hero-stage rise" style={{ ['--i' as string]: 5 }}>
-            <div className="sel-box"><Film /></div>
-            <details className="transcript">
-              <summary className="mono">Read the transcript</summary>
-              {TRANSCRIPT.map((l) => <p key={l}>{l}</p>)}
-            </details>
+            <div className="sel-box"><Film transcript={TRANSCRIPT} /></div>
           </div>
         </section>
 
@@ -192,11 +190,31 @@ export default function Home() {
         {/* ------------------------------------------------------------------ work */}
         <section id="work" className="sec work">
           <div className="wrap">
-            <header className="sec-head" data-reveal>
-              <Frame n="03">Work</Frame>
-              <h2>Five briefs. Five pages. One try each.</h2>
-              <p className="sub">Every page here came straight out of DI on free models, in under 31 seconds, untouched. Pick a brief and scroll the page it became.</p>
+            <header className="sec-head work-head" data-reveal>
+              <div>
+                <Frame n="03">Work</Frame>
+                <h2>Real briefs, real output.<br /><span className="h-mute">Nothing retouched.</span></h2>
+              </div>
+              <div>
+                <p className="sub">Websites, phone screens, social posts and decks, straight out of DI on free models, one try each. Hover a row to stop it, and open any site live.</p>
+                <dl className="work-stats">
+                  <div><dt>Pieces</dt><dd>{WALL.length}</dd></div>
+                  <div><dt>Formats</dt><dd>{new Set(WALL.map((w) => w.kind)).size}</dd></div>
+                  <div><dt>Slowest site</dt><dd>{Math.ceil(Math.max(...SHOWCASE.map((s) => s.secs)))} s</dd></div>
+                  <div><dt>Edits by hand</dt><dd>0</dd></div>
+                </dl>
+              </div>
             </header>
+          </div>
+          <DesignWall />
+          <div className="wrap">
+            <div className="work-live" data-reveal>
+              <div>
+                <h3>Scroll the pages it built.</h3>
+                <p>Pick a brief and scroll the whole page DI made from it, top to bottom.</p>
+              </div>
+              <Link href="/studio" className="btn btn-ghost">Write your own brief<Arrow /></Link>
+            </div>
             <div data-reveal style={{ ['--i' as string]: 1 }}><WorkGallery /></div>
           </div>
         </section>
@@ -290,7 +308,13 @@ export default function Home() {
                 <div className="cell-copy"><h3>Motion and video</h3><p>Logo stings, reels and launch films as MP4, Lottie or Remotion code.</p></div>
               </article>
               <article className="cell c-deck sel-hover" data-reveal style={{ ['--i' as string]: 1 }}>
-                <div className="deck-demo" aria-hidden="true"><i /><i /><i /></div>
+                <div className="deck-demo" aria-hidden="true">
+                  {/* eslint-disable @next/next/no-img-element */}
+                  <img className="dd-deck" src="/showcase/formats/deck-ledgerly-title.webp" alt="" loading="lazy" width={1120} height={630} />
+                  <img className="dd-post dd-a" src="/showcase/formats/post-harbour-teal.webp" alt="" loading="lazy" width={640} height={800} />
+                  <img className="dd-post dd-b" src="/showcase/formats/post-brewlab-green.webp" alt="" loading="lazy" width={640} height={800} />
+                  {/* eslint-enable @next/next/no-img-element */}
+                </div>
                 <div className="cell-copy"><h3>Decks and posts</h3><p>Pitch decks, carousels, stories and posters, sized exactly.</p></div>
               </article>
               <article className="cell c-export sel-hover" data-reveal style={{ ['--i' as string]: 2 }}>
@@ -336,6 +360,13 @@ export default function Home() {
                   <p>{s.d}</p>
                 </li>
               ))}
+              <li className="skill-own" data-reveal style={{ ['--i' as string]: 3 }}>
+                <Link href="/skills">
+                  <span className="mono">your-skill-here</span>
+                  <p>Describe a job and the skill builder writes it, scans it and checks it.</p>
+                  <b>Build one <span aria-hidden="true">→</span></b>
+                </Link>
+              </li>
             </ul>
           </div>
         </section>
