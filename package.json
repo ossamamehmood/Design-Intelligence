@@ -33,7 +33,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
     "esbuild": "0.28.2",
-    "openai": "^7.68.0",
+    "openai": "^7.69.0",
     "three": "0.187.0"
   },
   "devDependencies": {
