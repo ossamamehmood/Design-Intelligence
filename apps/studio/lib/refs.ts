@@ -57,27 +57,49 @@ const FIT: Array<[RegExp, RegExp]> = [
   [/\b(fintech|bank|finance|payment|crypto|invest|insurance|accounting|bookkeeping)\b/i, /Fintech|Enterprise|Principles/],
   [/\b(shop|store|retail|fashion|beauty|jewel|luxury|e-?commerce|apparel)\b/i, /E-commerce|Media|Principles/],
   [/\b(car|auto|automotive|motor|ev|vehicle)\b/i, /Automotive/],
-  [/\b(media|news|magazine|publishing|music|film|game|gaming|stream)\b/i, /Media|Design/],
+  [/\b(media|news|magazine|publishing|music|film|game|gaming|stream|jazz|band|album|book|novel)\b/i, /Media/],
+  [/\b(event|events|party|night|festival|concert|gig|club|dj|wedding|exhibition|market|fair)\b/i, /Media|E-commerce/],
+  [/\b(food|restaurant|cafe|café|coffee|bakery|bar|menu|kitchen|ramen|pizza|wine|brewery)\b/i, /E-commerce|Media/],
+  [/\b(craft|pottery|ceramics|maker|handmade|florist|interior|home)\b/i, /E-commerce|Media|Principles/],
   [/\b(agency|studio|design|creative|portfolio|architecture)\b/i, /Design|Media|Principles/],
   [/\b(health|wellness|clinic|medical|fitness|care)\b/i, /Principles|Media|Productivity/],
   [/\b(saas|software|app|platform|productivity|startup|b2b)\b/i, /Productivity|Developer|AI/],
 ];
 
+// Formats change what a good reference is. A poster, post or logo sheet is brand work: it learns from brands that
+// live in print and campaigns, not from a product's UI chrome. App screens and dashboards are the opposite.
+const GRAPHIC = new Set(['poster', 'social', 'carousel', 'story', 'brand', 'logo', 'motion', 'email']);
+const PRODUCT = new Set(['app', 'dashboard', 'system']);
+const BRAND_LED = /Media|E-commerce|Automotive|Retro/;
+const isProductUi = (c: RefCard) => /Productivity|Developer|Backend|AI & LLM|Design & Creative/.test(c.category) || /dashboard|admin|console/i.test(c.id);
+/** How well a reference's kind of design suits the format: brand-led for graphics, product UI for screens. */
+const formatFit = (c: RefCard, kindId?: string) => {
+  if (kindId && GRAPHIC.has(kindId)) return BRAND_LED.test(c.category) ? 3 : isProductUi(c) ? -3 : 0;
+  if (kindId && PRODUCT.has(kindId)) return isProductUi(c) ? 2 : 0;
+  return 0;
+};
+
 /**
  * The reference for one direction: the brief's named reference wins; otherwise one of the references curated for
- * this direction, preferring those whose category fits the industry, rotated by `seed` so variants differ.
+ * this direction, preferring those whose kind of design suits the format and whose category fits the industry,
+ * rotated by `seed` so variants differ. When a graphic format's direction has no brand-led reference, the whole
+ * library's brand-led references in the right mode are used instead, so a poster never learns from a SaaS dashboard.
  */
-export function pickReference(brief: string, plan: StudioPlan, concept: StudioConcept, seed = 0): { card: RefCard; named: boolean } | null {
+export function pickReference(brief: string, plan: StudioPlan, concept: StudioConcept, seed = 0, kindId?: string): { card: RefCard; named: boolean } | null {
   const named = namedReference(brief);
   if (named) return { card: named, named: true };
-  const pool = (lib.directions[concept.archetypeId] ?? []).map((id) => byId.get(id)).filter((c): c is RefCard => !!c);
+  let pool = (lib.directions[concept.archetypeId] ?? []).map((id) => byId.get(id)).filter((c): c is RefCard => !!c);
+  if (kindId && GRAPHIC.has(kindId) && !pool.some((c) => formatFit(c, kindId) > 0)) {
+    const wide = REFS.filter((c) => formatFit(c, kindId) > 0 && c.mode === concept.mode);
+    if (wide.length) pool = wide;
+  }
   if (!pool.length) return null;
   const hay = `${plan.industry} ${brief}`;
   const fits = FIT.filter(([w]) => w.test(hay)).map(([, cat]) => cat);
-  const score = (c: RefCard) => (fits.some((cat) => cat.test(c.category)) ? 2 : 0) + (c.mode === concept.mode ? 1 : 0);
+  const score = (c: RefCard) => formatFit(c, kindId) + (fits.some((cat) => cat.test(c.category)) ? 2 : 0) + (c.mode === concept.mode ? 1 : 0);
   const ranked = [...pool].sort((a, b) => score(b) - score(a));
   const top = ranked.filter((c) => score(c) === score(ranked[0]));
-  const shortlist = top.length >= 2 ? top : ranked.slice(0, 3);
+  const shortlist = top.length >= 2 ? top : ranked.slice(0, 3).filter((c) => score(c) >= score(ranked[0]) - 1);
   return { card: shortlist[Math.abs(seed) % shortlist.length], named: false };
 }
 

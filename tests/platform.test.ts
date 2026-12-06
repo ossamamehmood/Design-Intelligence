@@ -94,6 +94,10 @@ test('brief understanding: what the business is, not a stray word ("nail bar", "
     ['Cocktail bar in Soho', 'food'],
     ['Design studio in Berlin', 'agency'],
     ['Wedding cake bakery', 'food'],
+    ['Event poster for a techno party in a Berlin warehouse', 'music'],
+    ['Birthday party invitation for Zara, turning 30', 'events'],
+    ['Night market poster for Frere Hall, Karachi', 'events'],
+    ['Warehouse management software for 3PL teams', 'logistics'],
   ];
   for (const [b, want] of cases) assert.equal(analyzeBrief(b).industry, want, b);
   assert.ok(!analyzeBrief('Clearwater, a nonprofit bringing clean water to villages').tone.includes('minimal'));

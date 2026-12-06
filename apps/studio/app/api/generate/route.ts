@@ -106,7 +106,7 @@ export async function POST(req: Request) {
   // The agent designs from a DESIGN.md reference: the one the brief names, or one DI matches to this direction.
   // The user's own reference (a site, a DESIGN.md, an image) wins over DI's library.
   const mine = !composing && !refining && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
-  const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0);
+  const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0, kind.id);
   // DI's design memory: a fresh design may get the blueprint of one of the best designs DI has made in this format
   // (how it was built, never what it said). How often is decided by the memory's own on/off test.
   const memory = composing || refining ? null : pickExemplar(learned, kind.id, concept.archetypeId);

@@ -91,6 +91,36 @@ describe('references', () => {
     assert.match(referenceBlock(r!.card, true), /never use .*name/);
   });
 
+  test('graphic formats learn from brand-led references, never from product UI', async () => {
+    const { pickReference } = await import('../lib/refs');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const productUi = /Productivity|Developer|Backend|AI & LLM|Design & Creative/;
+    for (const [brief, kind] of [
+      ['A poster for a jazz night at Blue Room, Friday 9pm', 'poster'],
+      ['Event poster for a techno party in a Berlin warehouse', 'poster'],
+      ['Instagram post for Brewlab, a specialty coffee roaster in Lahore', 'social'],
+      ['Wedding invitation for Sara and Omar, garden ceremony in Lahore', 'story'],
+    ] as const) {
+      const plan = planDesign(brief);
+      for (let seed = 0; seed < plan.concepts.length; seed++) {
+        const r = pickReference(brief, plan, plan.concepts[seed], seed, kind);
+        assert.ok(r, `${brief}: a reference`);
+        assert.doesNotMatch(r!.card.category, productUi, `${kind} "${brief}" (${plan.concepts[seed].archetypeId}) got ${r!.card.id}`);
+      }
+    }
+  });
+
+  test('dashboards still learn from product UI, and a named reference always wins', async () => {
+    const { pickReference } = await import('../lib/refs');
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const brief = 'Analytics dashboard for Ledgerly, a bookkeeping app for small cafes';
+    const plan = planDesign(brief);
+    const r = pickReference(brief, plan, plan.concepts[0], 0, 'dashboard');
+    assert.match(r!.card.category + r!.card.id, /Productivity|Developer|Backend|AI|Fintech|Principles|dashboard/);
+    const named = 'Jazz night poster, styled like Linear';
+    assert.equal(pickReference(named, planDesign(named), planDesign(named).concepts[0], 0, 'poster')?.named, true);
+  });
+
   test('looks and remixes from awesome-claude-design can be asked for by name', async () => {
     const { namedReference } = await import('../lib/refs');
     assert.equal(namedReference('Notes app landing page, inspired by Granola')?.id, 'awesome-claude-design/granola');
