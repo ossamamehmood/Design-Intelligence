@@ -1045,6 +1045,20 @@ kbd {
 }
 .critic p { margin: 0; }
 
+.motion-check {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.2));
+  display: grid;
+  gap: 6px;
+}
+.motion-check p { margin: 0; }
+.row-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 /* Theme panel: Stitch-style instant controls */
 .theme-panel {
   position: relative;

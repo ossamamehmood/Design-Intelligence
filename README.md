@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.7.0" src="https://img.shields.io/badge/version-2.7.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.8.0" src="https://img.shields.io/badge/version-2.8.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
@@ -40,19 +40,19 @@
 
 ---
 
-## What's new in 2.7
+## What's new in 2.8
 
-- **30 styles in 6 families.** Name one in your brief ("bento", "art deco", "Y2K, chrome, acid colours") or pick it in the Studio, and DI starts from the right direction with that style's type, corners, texture and rules, plus the mistakes that make it look fake.
-- **Type that isn't Inter by default.** 17 new pairings (41 in all) and a catalogue of all 58 font families, tagged by classification and mood and measured for width and x-height. Inter is capped at a fifth of the pairings and is never a headline face.
-- **Your brand in one step.** Paste your website, or upload your DESIGN.md, tokens or CSS, and DI saves a brand kit (colours, fonts, radius, logo and a full colour scheme) to design with.
-- **Fix accessibility now.** One click raises every failing text colour to WCAG AA against its real background and adds language, alt text, button names and focus rings. No model call.
-- **One focal point.** The render check now flags competing headlines, flat hierarchy and too many type sizes.
-- **Fonts inside.** A new HTML export with the fonts embedded, so the file works offline.
-- **di-bench**, 30 fixed briefs across 12 formats and every style family. A release has to hold up against the last one on the same briefs. 2.7 scores 66.0 against 2.6's 59.4 baseline.
+- **Animate this.** One click adds motion to a finished design: the headline arrives first, the rest follows in reading order, and it all settles by 2.5 s. Layout, words and colours stay as they were.
+- **A motion critic.** DI holds the animation still at many moments and checks it like a motion designer: text cut off once things settle, entrances that end invisible, text passing over text, too much moving at once, no reduced-motion version. **Fix motion** sends the findings back in one click.
+- **Motion exports.** A video (.mp4) encoded in your browser from the design's own timeline, a HyperFrames project you can edit and render, a Lottie (.json and .lottie), and for logos a full kit: icons from 16 to 1024 px, favicon, SVG and an animated logo.
+- **Checked before you get it.** Every video is measured by DI word by word before it is saved, then a free video model watches it for broken frames and flicker.
+- **Icons from a sentence**, as SVG or Lottie, on free open models. Also in MCP as `make_icon`, next to the new `animate_design`.
+MEASURED_README
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **2.7:** 30 named styles in 6 families, 17 new font pairings, brand kits from your website or DESIGN.md, one-click accessibility fixes, a one-focal-point check, an HTML export with fonts inside, and di-bench.
 - **2.6:** thumbnails, link previews, covers and ad sets, quick sizes in one click, 17 named AI tells that DI checks and fixes in a designer's order, 864 vetted skills, a desktop bundle and one work wall on the landing page.
 - **2.5:** a 3D gallery of DI's work on the landing page, 32 pieces on the Work wall, and headings that no longer lose the tails of their g's.
 - **2.4:** one skill library in DI's own words (five collections), unsafe skill lines repaired instead of dropped, Terms and Privacy pages, and full search and social metadata.

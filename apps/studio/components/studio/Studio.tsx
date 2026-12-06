@@ -6,7 +6,7 @@ import { Logo } from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import KeysDialog from './KeysDialog';
 import ThemePanel, { type FontChoice, type ThemeState } from './ThemePanel';
-import Preview, { type AuditResult, type Picked, type PreviewHandle } from './Preview';
+import Preview, { type AuditResult, type MotionFrame, type MotionScan, type Picked, type PreviewHandle } from './Preview';
 import LivePreview, { livePieces } from './LivePreview';
 import BuildStage, { BuildPill } from './BuildStage';
 import { playFail, playReady, unlockSound } from '@/lib/client/sound';
@@ -27,6 +27,7 @@ import type { Critique } from '@/lib/critic';
 import { findTells, nextRedlinePass } from '@/lib/tells';
 import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
 import { STYLE_CHOICES } from '@/lib/styles';
+import { ANIMATE, MOTION_FIX } from '@/lib/motionPrompt';
 
 /** "DI free · kilo · model-id" or "openai · gpt-5" → "kilo:model-id" (the id DI learns under). */
 
@@ -154,6 +155,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [sound, setSound] = useState(true);
   const [device, setDevice] = useState<(typeof DEVICES)[number]['id']>('desktop');
   const [audit, setAudit] = useState<AuditResult | null>(null);
+  const [motion, setMotion] = useState<MotionScan | null>(null);
+  const frameRef = useRef<MotionFrame>({ w: 1440, h: 900 });
   // DI's visual critic, once per design version: a verdict, 'busy' while it looks, or 'off' when unavailable.
   const [autoCritic, setAutoCritic] = useState(true);
   const [critiques, setCritiques] = useState<Record<string, Critique | 'busy' | 'off'>>({});
@@ -504,6 +507,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         const a = await pv.current?.audit();
         if (a) setAudit(a);
         auditScore = a?.score ?? 0;
+        // The motion critic: the animation checked at several moments, not just where it ends.
+        const ms = await pv.current?.motion(frameRef.current).catch(() => null);
+        setMotion(ms ?? null);
         // Agent designs: broken layout (text colliding or cut off, a crashing script, sideways scroll) or facts
         // the brief never gave go straight back to the model, once, before the user has to ask.
         const cur = live.current.version;
@@ -524,7 +530,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         }
         if (a && cur && (cur.content as { agent?: boolean } | undefined)?.agent && !live.current.streaming && !fixes.current.done.has(cur.id)) {
           fixes.current.done.set(cur.id, 1);
-          const serious = a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow|empty-space)$/.test(x.rule)).map((x) => x.msg);
+          const serious = [...a.issues.filter((x) => x.sev === 'serious' && /^(overlap|clipped|js-error|overflow|empty-space)$/.test(x.rule)).map((x) => x.msg), ...(ms?.issues ?? []).filter((x) => x.sev === 'serious').map((x) => x.msg)];
           // CSS-drawn text rides along with a real fix; on its own it isn't worth a model call.
           const broken = serious.length ? [...serious, ...a.issues.filter((x) => x.rule === 'css-text').map((x) => x.msg)] : [];
           const todo = [...(fixes.current.pending.get(cur.id) ?? []), ...broken];
@@ -680,7 +686,44 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setBusyExport(what);
     track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
     try {
-      if (what === 'html') download(`${name}.html`, html, 'text/html');
+      if (what === 'video' || what === 'hyperframes' || what === 'lottie' || what === 'logokit') {
+        const mx = await import('@/lib/client/motionExport');
+        const frame = frameRef.current;
+        const title = plan?.brandName ?? project?.title ?? name;
+        if (what === 'video') {
+          // DI's own check measures every word at every moment; the AI then watches the finished video.
+          const exact = await pv.current!.motion(frame).catch(() => null);
+          if (exact) setMotion(exact);
+          const serious = exact?.issues.filter((i) => i.sev === 'serious') ?? [];
+          const out = await mx.videoExport(pv.current!, frame, (p) => setBusyExport(`video ${Math.round(p * 100)}%`));
+          download(`${name}.mp4`, out.video);
+          const size = `${out.plan.width}x${out.plan.height}, ${out.plan.seconds} s`;
+          if (serious.length) {
+            say(`Video saved (${size}), but DI's motion check found: ${serious.map((i) => i.msg).join(' · ')} Use Fix motion in Quality, then export again.`);
+          } else {
+            setBusyExport('the video check');
+            const v = await mx.checkVideo(out.check, project?.kind ?? kind, out.plan.seconds);
+            say(!v ? `Video saved (${size}). Nothing is cut off or hidden. The AI watcher was busy, so it wasn't watched.` : v.ok ? `Video saved (${size}). Nothing is cut off or hidden, and the AI watcher saw no broken frames, flicker or overlaps.` : `Video saved (${size}). Nothing is cut off or hidden. The AI watcher noticed: ${v.issues.map((i) => `${i.at ? `${i.at}: ` : ''}${i.problem}`).join(' · ')}`);
+          }
+        } else if (what === 'hyperframes') {
+          const info = await pv.current!.motionInfo(frame);
+          await pv.current!.motionEnd().catch(() => undefined);
+          const { planVideo } = await import('@/lib/client/video');
+          download(`${name}-hyperframes.zip`, await mx.hyperframesZip(html, frame, planVideo(info.frame, info.span).seconds, title));
+          say('HyperFrames project saved. Unzip it, then run npm run dev to preview and edit, or npm run render for an MP4.');
+        } else {
+          const doc = await pv.current!.layers(isSlides ? { selector: '.di-slide', index: 0 } : {});
+          if (what === 'lottie') {
+            const r = await mx.lottieExport(doc, html, name);
+            download(`${name}.json`, r.json, 'application/json');
+            download(`${name}.lottie`, r.lottie);
+            say(`Lottie saved: ${r.anim.layers.length} layers arriving in about 2 seconds. The .json plays in lottie-web and After Effects, the .lottie in dotLottie players.`);
+          } else {
+            download(`${name}-logo-kit.zip`, await mx.logoKit(pv.current!, doc, html, title, plan?.concept.palette.bg ?? '#ffffff'));
+            say('Logo kit saved: icons from 16 to 1024 px, favicon, SVG and the animated logo.');
+          }
+        }
+      } else if (what === 'html') download(`${name}.html`, html, 'text/html');
       else if (what === 'html-offline') {
         const { selfHostFonts } = await import('@/lib/client/selfHost');
         const r = await selfHostFonts(html);
@@ -784,6 +827,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
 
   const fixed = Boolean(kindInfo.height);
   const width = fixed ? kindInfo.width : DEVICES.find((d) => d.id === device)!.w;
+  frameRef.current = { w: fixed ? kindInfo.width : width, h: kindInfo.height ?? Math.round(width * 0.625) };
   const streamingNoHtml = status === 'streaming' && !html;
   const activeKeys = keys.filter((k) => !k.disabled).length;
   const issues = useMemo(() => audit?.issues.map((i) => i.msg) ?? [], [audit]);
@@ -836,6 +880,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <p className="menu-h">Resize (quick)</p>
                 <button role="menuitem" onClick={() => doExport('adset')}>Ad set: 5 sizes as PNG</button>
                 <button role="menuitem" onClick={() => doExport('og')}>Link preview (1200x630)</button>
+                <p className="menu-h">Motion</p>
+                <button role="menuitem" onClick={() => doExport('video')}>Video (.mp4), checked</button>
+                <button role="menuitem" onClick={() => doExport('hyperframes')}>HyperFrames project (.zip)</button>
+                <button role="menuitem" onClick={() => doExport('lottie')}>Lottie animation (.json, .lottie)</button>
+                {(project?.kind ?? kind) === 'logo' && <button role="menuitem" onClick={() => doExport('logokit')}>Logo and icon kit (.zip)</button>}
                 <p className="menu-h">Code</p>
                 <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
                 <button role="menuitem" onClick={() => doExport('html-offline')}>HTML, fonts inside</button>
@@ -1336,6 +1385,25 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
             )
           ) : (
             <p className="muted small">Every design is checked for contrast, hierarchy, overflow, placeholder copy and AI-slop tells.</p>
+          )}
+          {motion && (
+            <div className="motion-check">
+              <p className="small">
+                <b>Motion{motion.count ? `: ${motion.score}` : ''}</b>{' '}
+                <span className="muted">{motion.count ? `${motion.count} animation${motion.count > 1 ? 's' : ''}, ${motion.span.toFixed(1)} s${motion.reduced ? ', reduced-motion ready' : ''}` : 'This design is still. Add motion to export it as a video or animation.'}</span>
+              </p>
+              {motion.issues.length > 0 && (
+                <ul className="issues">
+                  {motion.issues.map((i) => (
+                    <li key={i.rule} className={i.sev}>{i.msg}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="row-btns">
+                <button type="button" className="btn btn-sm btn-ghost" disabled={status === 'streaming'} onClick={() => refine(ANIMATE, [], motion.count ? 'Motion redone' : 'Animated')}>{motion.count ? 'Animate again' : 'Animate this'}</button>
+                {motion.issues.length > 0 && <button type="button" className="btn btn-sm btn-ghost" disabled={status === 'streaming'} onClick={() => refine(MOTION_FIX(motion.issues.map((i) => i.msg)), [], 'Motion fixed')}>Fix motion</button>}
+              </div>
+            </div>
           )}
           {critique === 'busy' && <p className="muted small critic">DI's critic is looking at the design…</p>}
           {critique && typeof critique === 'object' && (

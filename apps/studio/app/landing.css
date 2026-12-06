@@ -875,7 +875,7 @@ h2 {
 .spec-row {
   /* Hairlines between cells come from the 1px gaps, so any number of cells wraps cleanly. */
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin: 0;
   background: var(--line);
