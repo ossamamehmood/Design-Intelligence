@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:55:42.017Z",
+  "updatedAt": "2026-12-06T15:43:10.878Z",
   "models": {
     "ovh:DeepSeek-V4.1-Flash-1017": {
       "ok": true,
@@ -471,6 +471,17 @@
         }
       },
       "testedAt": "2026-12-05T13:55:42.016Z"
+    },
+    "ovh:Meta-Llama-3_3-70B-Instruct": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used)"
+        }
+      },
+      "error": "no content from the model (DI fallback used)",
+      "testedAt": "2026-12-06T15:43:10.877Z"
     }
   }
 }

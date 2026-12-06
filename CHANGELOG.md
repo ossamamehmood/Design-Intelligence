@@ -20,7 +20,6 @@ Thumbnails, link previews, covers and ad sets; quick sizes in one click; and DI 
 - **The server score costs points for each tell and names it**, so the race between models prefers the cleaner design.
 - **The critic names up to three tells it can see**, and the Studio shows them under the score ("Looks AI-made because of...").
 - **The fix loop works through the tells one pass at a time, in a designer's order**: spacing, colour, icons, copy, type, layout, details, visuals, motion. A pass is kept only if the design scores higher, so a colour fix never undoes a spacing fix.
-- **Direction first.** Models now write a one-line art direction before any code, and the list of things to avoid grew to cover glows, blobs, tracked caps, sparkles and pills.
 
 ### Skills
 - **98 new vetted skills, 864 in all**, in DI's own names: a nine-pass redline review, 3D for the web, motion craft and art direction, isometric scenes, prompt-to-Lottie, mascot logos, image-first decks, 3:4 carousels, Instagram planning, component audits and more. The security scan refused three; they stay out.
@@ -29,6 +28,13 @@ Thumbnails, link previews, covers and ad sets; quick sizes in one click; and DI 
 ### Install
 - **Desktop bundle:** `npm run mcpb` builds `design-intelligence.mcpb`, DI's local MCP server with its skills and data, for one-click install in apps that take MCP bundles.
 - **MCP registry:** `server.json` describes DI's hosted, keyless MCP endpoint for the official registry.
+
+### Landing page
+- **Featured work by DI Studio, all in one place.** The separate gallery is folded into the work wall, so every piece sits in one section with one set of filters. Tap any piece that isn't a live site to see it full size with the brief it was made from. The wall now holds 33 pieces in 8 formats, including the logo sheet.
+- The magenta width ruler over the live canvas is gone, and the sections are renumbered.
+
+### Dependencies
+- `openai` 7.69.0.
 
 ## 2.5.0
 

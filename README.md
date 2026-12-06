@@ -47,6 +47,7 @@
 - **Names what makes a design look AI-made.** DI now checks every design for 17 tells (purple gradients, emoji icons, glows, hype words, pills on everything and more), costs points for each one, and has the critic name the ones it sees. The fix loop then works through them in a designer's order, spacing first and motion last, one pass at a time, and keeps a pass only if the design scores higher.
 - **98 more vetted skills**, now 864: a redline review, 3D for the web, motion craft, isometric scenes, Lottie, Instagram and more, all scanned and renamed. Three were refused by the security scan.
 - **Install DI in one click.** A desktop bundle (`npm run mcpb`) for the local server and a `server.json` for the MCP registry.
+- **Featured work in one place.** The landing page gallery joins the work wall: 33 pieces, 8 formats, one set of filters, and any piece opens full size with its brief.
 
 <details>
 <summary><b>Earlier releases</b></summary>
