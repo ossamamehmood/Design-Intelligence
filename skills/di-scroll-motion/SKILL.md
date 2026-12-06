@@ -1,7 +1,7 @@
 ---
 name: di-scroll-motion
 description: Scroll-driven and kinetic web motion with DESIGN INTELLIGENCE - CSS scroll timelines and view timelines, word-by-word kinetic headlines, scroll "ink" statements, marquee tickers, parallax and count-ups, tuned by a per-brand motion personality (calm, smooth, snappy, bold), with zero JavaScript where possible and a guaranteed still frame for design-tool, SVG and print exports. Use when the user wants a page that moves as you scroll, animated or kinetic typography, a futuristic or "alive" landing page, an Awwwards-style scroll story, or motion that must also export cleanly as a static design.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Pure CSS (Chrome/Edge 115+, Safari 26+ for scroll timelines; everything else gets the finished state). With DI Studio, composed landing pages and graphics apply this automatically.
 ---
 

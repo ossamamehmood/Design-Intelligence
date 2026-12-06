@@ -1,7 +1,7 @@
 ---
 name: di-motion-design
 description: Design and ship purposeful web motion and motion graphics with DESIGN INTELLIGENCE — per-brand motion languages, physically based springs compiled to CSS linear(), scroll reveals, split-text headlines, count-ups, chart draw-ons, magnetic buttons, View Transitions, and frame-perfect MP4 videos (logo sting, kinetic type, product reel, stat counter, 9:16 story). Use when the user asks for animation, micro-interactions, motion design, easing, springs, scroll effects, page transitions, animated logos, motion graphics, social video or "make it feel alive".
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Requires DI (Node.js 22.12+). MP4 export needs a Chromium-based browser with WebCodecs (Chrome/Edge 94+). No ffmpeg, no After Effects.
 ---
 

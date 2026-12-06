@@ -1,7 +1,7 @@
 ---
 name: di-launch-film
 description: Writing and directing a 30-60 second product launch film with DESIGN INTELLIGENCE - the five-act structure (hook, tension, reveal, proof, sign-off), voiceover scripts timed in words per second, beat sheets, shot lists, on-screen type rules, music and sound, pacing, captions, aspect ratios and deliverables for a landing page, README, X, LinkedIn and Reels. Use when the user wants a launch video, promo video, product film, teaser, sizzle reel, explainer or "a video for my landing page", before building it with di-remotion-video or di_motion_video.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Tool-agnostic planning. Build with di-remotion-video (Remotion, React) or DI's di_motion_video (HTML to MP4).
 ---
 

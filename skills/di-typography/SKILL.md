@@ -1,7 +1,7 @@
 ---
 name: di-typography
 description: Choose, pair, scale and set type like a senior designer with DESIGN INTELLIGENCE - font selection by personality, pairing, fluid modular scales, line length, leading, tracking, hierarchy, font loading and licensing - for web, app, print, motion and brand work. Use when choosing fonts, fixing hierarchy, when text looks bland or cramped, or when a design needs more character.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_type_system (24 tagged pairings, fluid clamp() scales), di_design_tokens.
 ---
 

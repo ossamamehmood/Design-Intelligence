@@ -2,6 +2,7 @@
   "name": "di-studio",
   "version": "2.0.0",
   "private": true,
+  "license": "MIT",
   "description": "DI Studio: describe anything, get a finished, on-brand design. Bring any AI key.",
   "scripts": {
     "brain": "node scripts/build-brain.mjs",

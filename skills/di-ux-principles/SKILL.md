@@ -1,7 +1,7 @@
 ---
 name: di-ux-principles
 description: UX and product design with DESIGN INTELLIGENCE - user goals, flows, information architecture, interaction states, forms, navigation, feedback, empty/loading/error states, onboarding, dashboards, mobile patterns and usability heuristics - so interfaces are easy, not just pretty. Use when designing app screens, user flows, dashboards, forms, onboarding or navigation, or when reviewing a product's usability.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: DI tools optional. With DI: di_design_project (dashboard, mobile-app), di_audit_design, di_critique_design.
 ---
 

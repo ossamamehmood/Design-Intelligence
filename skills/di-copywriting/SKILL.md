@@ -1,7 +1,7 @@
 ---
 name: di-copywriting
 description: Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, invented-detail rules (plausible, never false claims), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Framework-free guidance. DI Studio's composer follows it whenever a brief leaves copy out. Pairs with di-landing-pages, di-ad-creative, di-graphic-design and di-anti-slop-design.
 ---
 

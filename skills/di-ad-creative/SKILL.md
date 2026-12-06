@@ -1,7 +1,7 @@
 ---
 name: di-ad-creative
 description: Ad creative playbook from DESIGN INTELLIGENCE - performance and brand ads that stop the scroll and get the click. Hook formulas, the 1-second test, layouts for Meta, Instagram, TikTok, LinkedIn, YouTube, Google Display and out-of-home, offer and proof framing, safe zones per placement, variant matrices for testing, and a pre-flight checklist. Use for any paid ad, sponsored post, banner, display ad, promo graphic, sale or launch creative, UGC-style ad, thumbnail ad, or when the user asks for ad variations, A/B tests or creatives that convert.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: Framework-free guidance. DI Studio uses it for social posts, stories, posters and carousels. Pairs with di-graphic-design, di-copywriting, di-typography and di-brand-identity.
 ---
 

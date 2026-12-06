@@ -26,6 +26,7 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - Brand v2 (lens mark, aqua to magenta), the landing page, the `/brand` page and a 47-second launch film made in code.
 
 ### Site and repo polish
+- Design Intelligence is now MIT-licensed (`LICENSE`). DI's 23 own skill packs say so too; bundled third-party skills and design references keep their own licences.
 - The launch film has one control now: a play/pause button that fades away while it plays. No captions, no native control bar, no badge, and the "Film · 0:47" measurement line above it is gone. The transcript stays below the film for anyone who can't play sound.
 - Fixed on the landing page: the "Design it" button sat lower than the brief text, the logo sat 4 px above the nav links, the "DI Studio" label covered the transaction card in the compare slider, phone mockups covered the "Websites and apps" text on phones, the MCP install tab was cut off on phones, and the tag line wrapped awkwardly at 390 px. In the Studio, "DI Studio" no longer breaks onto two lines on phones.
 - New README with a theme-aware banner (`scripts/brand/build_banner.py`), a gallery of real DI pages, and the reference material folded away.

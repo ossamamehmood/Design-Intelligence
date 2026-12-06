@@ -1,7 +1,7 @@
 ---
 name: di-react-motion-kit
 description: A React Bits-style kit of animated components with DESIGN INTELLIGENCE - split, blur, shiny, gradient, decrypt and rotating text; aurora, beams, grid, noise and particle backgrounds; magnetic buttons, tilt and spotlight cards, click sparks, docks, marquees, counters and stacked cards. Every component is original, dependency-light (React + CSS, Motion optional), themable from design tokens, accessible and reduced-motion safe. Use when the user asks for React Bits, animated React components, a "wow" hero, text effects, animated backgrounds, interactive cards, or wants a landing page or app to feel alive in React, Next.js or any JSX framework.
-license: Proprietary (owner's private repository)
+license: MIT
 compatibility: React 18+ or 19, Next.js App Router ('use client' on interactive parts). CSS-only fallbacks work in any framework. Pairs with di-react-animation for orchestration and di-scroll-motion for scroll timelines.
 ---
 
