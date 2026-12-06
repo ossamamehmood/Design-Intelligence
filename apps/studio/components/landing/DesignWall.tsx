@@ -1,35 +1,29 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { WALL, type WallItem } from '@/lib/showcase';
+import { CATS, WALL, type Cat, type WallItem } from '@/lib/showcase';
+import WorkView, { useWorkView } from './WorkView';
 
-/** The filter tabs, and which kinds of piece each one shows. */
-const TABS = [
-  { id: 'All', label: 'All work', kinds: [] as string[] },
-  { id: 'Website', label: 'Websites', kinds: ['Website'] },
-  { id: 'App', label: 'Apps', kinds: ['App'] },
-  { id: 'Mobile', label: 'Mobile', kinds: ['Mobile'] },
-  { id: 'Social', label: 'Social, print & brand', kinds: ['Social post', 'Story', 'Poster', 'Brand'] },
-  { id: 'Deck', label: 'Decks', kinds: ['Deck'] },
-] as const;
-type Kind = (typeof TABS)[number]['id'];
-const pick = (k: Kind) => {
-  const t = TABS.find((x) => x.id === k)!;
-  return k === 'All' ? WALL : WALL.filter((w) => (t.kinds as readonly string[]).includes(w.kind));
-};
+type Tab = 'All' | Cat;
+const TABS: Tab[] = ['All', ...CATS.filter((c) => WALL.some((w) => w.cat === c))];
+/** The "All" wall shows a mix of the best pieces; every piece is on /work. */
+const ALL_CAP = 84;
 
 /** Card height on the wall, in px. Widths follow each piece's own aspect ratio. */
 const ROW_H = 300;
 const width = (it: Pick<WallItem, 'w' | 'h'>) => Math.round((ROW_H * it.w) / it.h);
 
+export const pick = (t: Tab) => (t === 'All' ? interleave(WALL).slice(0, ALL_CAP) : WALL.filter((w) => w.cat === t));
+
 /**
- * The design wall: every finished piece DI made for the showcase, drifting past in three rows that move against each
- * other. Hover a row to stop it; websites open live and everything else opens full size with its brief. Filter by format. With reduced motion the rows sit still and scroll
- * sideways instead.
+ * The design wall: finished pieces drifting past in three rows that move against each other, each row its own pieces.
+ * Hover a row to stop it; live sites open in a new tab and everything else opens full size with its brief. With
+ * reduced motion the rows sit still and scroll sideways instead.
  */
 export default function DesignWall() {
-  const [kind, setKind] = useState<Kind>('All');
+  const [tab, setTab] = useState<Tab>('All');
   // Cards clipped by the wall never count as "in view" for native lazy loading, so they would drift in blank. Load the
-  // whole wall (20 small files, shared by every copy) once it comes within a screen of the viewport instead.
+  // wall once it comes within a screen of the viewport instead.
   const wrap = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -39,67 +33,48 @@ export default function DesignWall() {
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
-  const view = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState<WallItem | null>(null);
-  const show = (it: WallItem) => {
-    setOpen(it);
-    requestAnimationFrame(() => view.current?.showModal());
-  };
-  const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t.id, pick(t.id).length])), []);
+  const view = useWorkView();
+  const counts = useMemo(() => Object.fromEntries(TABS.map((t) => [t, t === 'All' ? WALL.length : pick(t).length])), []);
 
   const rows = useMemo(() => {
-    const items = pick(kind);
-    // Deal the pieces into three rows, mixing formats, then repeat each row until it is wider than a big screen so the
-    // loop (two copies, shifted by half) never shows a gap.
-    const order = kind === 'All' ? interleave(items) : items;
+    const items = pick(tab);
+    // Deal the pieces into three rows so no piece shows twice on screen. A row only repeats (as the hidden second copy
+    // the loop needs, or to fill a short filter) when there are too few pieces to cover a wide screen.
     const out: WallItem[][] = [[], [], []];
-    order.forEach((it, i) => out[i % 3].push(it));
-    return out.map((row, r) => {
-      if (!row.length) row = order.slice(r % order.length, (r % order.length) + 1);
-      const filled = [...row];
-      let k = 0;
-      while (filled.reduce((a, it) => a + width(it) + 20, 0) < 2400) filled.push(row[k++ % row.length]);
-      return filled;
-    });
-  }, [kind]);
+    items.forEach((it, i) => out[i % 3].push(it));
+    return out
+      .filter((row) => row.length)
+      .map((row) => {
+        const filled = [...row];
+        let k = 0;
+        while (filled.reduce((a, it) => a + width(it) + 20, 0) < 2400) filled.push(row[k++ % row.length]);
+        return filled;
+      });
+  }, [tab]);
 
   return (
     <div className="wall-wrap" ref={wrap}>
       <div className="wrap wall-tabs" role="group" aria-label="Filter the work by format">
-        {TABS.map(({ id, label }) => (
-          <button key={id} type="button" className={`wall-tab ${kind === id ? 'on' : ''}`} aria-pressed={kind === id} onClick={() => setKind(id)}>
-            {label}
-            <span className="mono">{counts[id]}</span>
+        {TABS.map((t) => (
+          <button key={t} type="button" className={`wall-tab ${tab === t ? 'on' : ''}`} aria-pressed={tab === t} onClick={() => setTab(t)}>
+            {t === 'All' ? 'All work' : t}
+            <span className="mono">{counts[t]}</span>
           </button>
         ))}
+        <Link href="/work" className="wall-tab wall-all">Browse every piece ↗</Link>
       </div>
-      <div className="wall" key={kind}>
+      <div className="wall" key={tab}>
         <div className="wall-plane">
           {rows.map((row, r) => (
-            <div key={r} className={`wall-row ${r % 2 ? 'rev' : ''}`} style={{ ['--dur' as string]: `${70 + r * 14}s` }}>
+            <div key={r} className={`wall-row ${r % 2 ? 'rev' : ''}`} style={{ ['--dur' as string]: `${Math.max(60, row.length * 7) + r * 12}s` }}>
               <ul className="wall-track">
-                {[0, 1].map((copy) =>
-                  row.map((it, i) => <Card key={`${copy}-${i}`} it={it} hidden={copy === 1} eager={near} onOpen={show} />)
-                )}
+                {[0, 1].map((copy) => row.map((it, i) => <Card key={`${copy}-${i}`} it={it} hidden={copy === 1} eager={near} onOpen={view.show} />))}
               </ul>
             </div>
           ))}
         </div>
       </div>
-      <dialog ref={view} className="wall-view" onClose={() => setOpen(null)} onClick={(e) => e.target === view.current && view.current?.close()}>
-        {open && (
-          <figure>
-            <button type="button" className="wall-close" onClick={() => view.current?.close()} aria-label="Close">×</button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={open.src} alt={`${open.name}, ${open.kind.toLowerCase()} made by DI`} />
-            <figcaption>
-              <span className="mono">{open.kind}</span>
-              <b>{open.name}</b>
-              {open.brief ? <span>“{open.brief}”</span> : null}
-            </figcaption>
-          </figure>
-        )}
-      </dialog>
+      <WorkView {...view} />
     </div>
   );
 }
@@ -107,28 +82,29 @@ export default function DesignWall() {
 function Card({ it, hidden, eager, onOpen }: { it: WallItem; hidden: boolean; eager: boolean; onOpen: (it: WallItem) => void }) {
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={it.src} alt={hidden ? '' : `${it.name}, ${it.kind.toLowerCase()} made by DI`} width={width(it)} height={ROW_H} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img src={eager ? it.src : undefined} data-src={it.src} alt={hidden ? '' : `${it.name}, ${it.kind.toLowerCase()}`} width={width(it)} height={ROW_H} decoding="async" />
   );
+  const label = it.live ? `Open ${it.name}, a live site built with DI's skills` : it.href ? `Open the ${it.name} page DI made, live` : `See the ${it.name} ${it.kind.toLowerCase()} full size`;
   return (
-    <li className={`wall-card k-${it.kind.split(' ')[0].toLowerCase()}`} style={{ aspectRatio: `${it.w} / ${it.h}` }} aria-hidden={hidden || undefined}>
-      {it.href ? (
-        <a href={it.href} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : `Open the ${it.name} page DI made, live`}>
-          {img}
-        </a>
+    <li className={`wall-card ${it.h > it.w * 1.6 ? 'k-tall' : ''}`} style={{ aspectRatio: `${it.w} / ${it.h}` }} aria-hidden={hidden || undefined}>
+      {it.live && it.href ? (
+        <a href={it.href} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : label}>{img}</a>
       ) : (
-        <button type="button" onClick={() => onOpen(it)} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : `See the ${it.name} ${it.kind.toLowerCase()} full size`}>
-          {img}
-        </button>
+        <button type="button" onClick={() => onOpen(it)} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : label}>{img}</button>
       )}
-      <span className="wall-cap mono"><b>{it.name}</b>{it.kind}{it.href ? ' ↗' : ' +'}</span>
+      {it.live ? <span className="wall-live mono" aria-hidden="true">Live</span> : null}
+      <span className="wall-cap mono"><b>{it.name}</b>{it.kind}{it.live ? ' ↗' : ' +'}</span>
     </li>
   );
 }
 
-/** Alternate formats so no row is all decks or all phones. */
-function interleave(items: WallItem[]) {
-  const groups = [['Website'], ['Social post', 'Story', 'Poster', 'Brand'], ['App'], ['Mobile'], ['Deck']].map((k) => items.filter((i) => k.includes(i.kind)));
+/** Alternate groups so no stretch of a row is all decks or all phones; live sites lead. */
+export function interleave(items: WallItem[]) {
+  const live = items.filter((i) => i.live && i.cat === 'Websites');
+  const groups = CATS.map((c) => items.filter((i) => i.cat === c && !live.includes(i)));
   const out: WallItem[] = [];
   for (let i = 0; groups.some((g) => g.length > i); i++) for (const g of groups) if (g[i]) out.push(g[i]);
+  // Spread the live sites across the first stretch of every row.
+  live.forEach((it, n) => out.splice(n * 3, 0, it));
   return out;
 }

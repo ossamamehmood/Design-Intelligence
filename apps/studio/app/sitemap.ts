@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/studio', 0.9, 'weekly'),
     page('/connect', 0.8, 'monthly'),
     page('/skills', 0.7, 'monthly'),
+    page('/work', 0.7, 'weekly'),
     page('/brand', 0.5, 'monthly'),
     page('/terms', 0.3, 'yearly'),
     page('/privacy', 0.3, 'yearly'),

@@ -9,7 +9,7 @@ import LiveCanvas from '@/components/landing/LiveCanvas';
 import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
 import DesignWall from '@/components/landing/DesignWall';
-import { SHOWCASE, WALL } from '@/lib/showcase';
+import { WALL } from '@/lib/showcase';
 import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
@@ -199,11 +199,11 @@ export default function Home() {
                 <h2>Featured work by DI Studio.<br /><span className="h-mute">Nothing retouched.</span></h2>
               </div>
               <div>
-                <p className="sub">Websites, dashboards, phones, posts, stories, posters, logos and decks, straight out of DI on free models. Hover a row to stop it, open any site live, or tap a piece to see it full size with its brief.</p>
+                <p className="sub">Websites, apps, dashboards, phones, posts, stories, posters, covers, brands, logos, decks, ads and emails, each from a one-line brief on free models. Hover a row to stop it, filter by format, or tap a piece to see it full size with its brief.</p>
                 <dl className="work-stats">
                   <div><dt>Pieces</dt><dd>{WALL.length}</dd></div>
                   <div><dt>Formats</dt><dd>{new Set(WALL.map((w) => w.kind)).size}</dd></div>
-                  <div><dt>Slowest site</dt><dd>{Math.ceil(Math.max(...SHOWCASE.map((s) => s.secs)))} s</dd></div>
+                  <div><dt>Live sites</dt><dd>{WALL.filter((w) => w.live && w.cat === 'Websites').length}</dd></div>
                   <div><dt>Edits by hand</dt><dd>0</dd></div>
                 </dl>
               </div>
@@ -214,7 +214,7 @@ export default function Home() {
             <div className="work-live" data-reveal>
               <div>
                 <h3>Scroll the pages it built.</h3>
-                <p>Pick a brief and scroll the whole page DI made from it, top to bottom.</p>
+                <p>Real sites shipped with DI&apos;s skills, then pages straight out of the Studio. Pick one and scroll it top to bottom.</p>
               </div>
               <Link href="/studio" className="btn btn-ghost">Write your own brief<Arrow /></Link>
             </div>
