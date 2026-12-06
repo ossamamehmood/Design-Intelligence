@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-06T04:05:19.733Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":34,"job":"landing"}
+{"v":1,"ts":"2026-12-06T04:05:19.733Z","source":"server","kind":"model","model":"kilo:baidu/ernie-5.5-flash-preview:free","outcome":"ok","ms":36769,"job":"landing","qa":95}
