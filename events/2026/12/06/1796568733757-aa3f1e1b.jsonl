@@ -1,0 +1,3 @@
+{"v":1,"ts":"2026-12-06T14:50:25.436Z","source":"server","kind":"model","model":"ovh:deepseek-v4.1-flash-1017","outcome":"model","ms":38897,"job":"app"}
+{"v":1,"ts":"2026-12-06T14:50:25.436Z","source":"server","kind":"model","model":"kilo:baidu/ernie-5.5-flash-preview:free","outcome":"ok","ms":43170,"job":"app","qa":54,"arm":"rich-detail","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
+{"v":1,"ts":"2026-12-06T14:50:25.436Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"ok","ms":68914,"job":"app","qa":70,"arm":"rich-detail","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
