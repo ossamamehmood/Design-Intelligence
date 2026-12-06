@@ -1,0 +1,36 @@
+{
+  "source": "https://github.com/lovisdotio/motion2code/tree/0f003288997604487df04c1b7a0586900d3e36bb/skills/motion2code",
+  "repo": "https://github.com/lovisdotio/motion2code",
+  "branch": "main",
+  "commit": "0f003288997604487df04c1b7a0586900d3e36bb",
+  "path": "skills/motion2code",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.829Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/animation-architecture.md",
+    "references/interfaces-and-sites.md",
+    "references/motion-vocabulary.md",
+    "references/seamless-loop.md",
+    "references/study-the-source.md",
+    "references/verification.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 7,
+      "kb": 44,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 3,
+      "kb": 25,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

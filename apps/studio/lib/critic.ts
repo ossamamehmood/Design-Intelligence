@@ -8,6 +8,7 @@
  * signal for which models and strategies produce work people would keep.
  */
 import { askVision } from './vision';
+import { TELL_NAMES } from './tells';
 
 export interface Critique {
   typography: number;
@@ -18,6 +19,7 @@ export interface Critique {
   overall: number; // 1-10: 5 is a generic template, 8 portfolio-worthy, 10 award level
   worst: string; // the single weakest point, as a short phrase
   fix: string; // one concrete change that would raise the score most
+  tells?: string[]; // named tells of AI-made design the critic saw (lib/tells.ts), never just "generic"
   model: string;
 }
 
@@ -25,7 +27,8 @@ const RUBRIC = `You are a senior design director judging a screenshot of a desig
 Score each from 1 to 10: typography (hierarchy, pairing, scale leaps), layout (grid, rhythm, spacing, alignment), colour (restraint, contrast, accent use), polish (detail, finish, nothing broken or default-looking), originality (avoids the generic AI-template look).
 Then overall from 1 to 10, where 5 is a generic template, 8 is portfolio-worthy and 10 is award level.
 The fix is a design change (scale, layout, type, colour, imagery, spacing, composition). Never ask to add facts: no address, date, time, price, ticket, phone, URL, statistic, review or offer, because the design may state only what its brief gives. Empty space is fixed with composition or imagery, not invented details.
-Reply ONLY with JSON: {"typography":n,"layout":n,"colour":n,"polish":n,"originality":n,"overall":n,"worst":"the weakest point in under 8 words","fix":"the one concrete change that would raise the score most, in under 25 words"}`;
+Name what makes it look AI-made instead of saying "generic" or "template": list up to three tells you can actually see, chosen from: ${TELL_NAMES}, weak hierarchy, an empty band of the canvas, text too small to read. The worst point names one specific, visible problem.
+Reply ONLY with JSON: {"typography":n,"layout":n,"colour":n,"polish":n,"originality":n,"overall":n,"tells":["up to three visible tells"],"worst":"the weakest point in under 8 words","fix":"the one concrete change that would raise the score most, in under 25 words"}`;
 
 const n = (v: unknown) => Math.max(1, Math.min(10, Math.round(Number(v) || 0)));
 
@@ -44,6 +47,7 @@ export function parseCritique(text: string, model: string): Critique | null {
       overall: n(j.overall),
       worst: String(j.worst ?? '').slice(0, 80),
       fix: String(j.fix ?? '').slice(0, 200),
+      tells: Array.isArray(j.tells) ? j.tells.map((t: unknown) => String(t).slice(0, 60)).filter(Boolean).slice(0, 3) : [],
       model,
     };
   } catch {

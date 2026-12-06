@@ -1,0 +1,25 @@
+{
+  "source": "https://github.com/sergebulaev/instagram-skills/tree/449b17944f3731b6702a66315dda1f723272a06f/skills/ig-humanizer",
+  "repo": "https://github.com/sergebulaev/instagram-skills",
+  "branch": "main",
+  "commit": "449b17944f3731b6702a66315dda1f723272a06f",
+  "path": "skills/ig-humanizer",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.209Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/audit-checklist.md",
+    "references/examples.md",
+    "references/scrub-rules.md",
+    "sub-skills/illustration.md",
+    "sub-skills/judge.md",
+    "sub-skills/learn-from-edits.md",
+    "sub-skills/post-audit.md",
+    "sub-skills/rubric-setup.md",
+    "sub-skills/voice-profile.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

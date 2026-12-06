@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/JDhruv14/line-art-animation/tree/f9be468823ce9efa763be038dca1a90077d2404e/skills/line-art-animation",
+  "repo": "https://github.com/JDhruv14/line-art-animation",
+  "branch": "main",
+  "commit": "f9be468823ce9efa763be038dca1a90077d2404e",
+  "path": "skills/line-art-animation",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.788Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

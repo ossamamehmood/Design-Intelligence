@@ -23,7 +23,7 @@ const MODERN = ['2026-07-28'];
 const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
 
 export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand visuals from a brief, on free AI models.
-- Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story, poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave.
+- Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story or Shorts cover, video thumbnail, link preview image, podcast or album cover, ad set in five sizes, poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave.
 - It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, PowerPoint) or change parts of it by clicking.
 - Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
 - Use "design_rules" to read DI's design rules for a format when you design something yourself.
@@ -37,7 +37,7 @@ const TOOLS = [
     name: 'design',
     title: 'Design something',
     description:
-      'Design a finished visual from a brief with DI: landing page, web app screen, dashboard, mobile app, social post, carousel, story, poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Returns one self-contained HTML file plus a link to open it in DI Studio. Takes 20 s to about 3 minutes.',
+      'Design a finished visual from a brief with DI: landing page, web app screen, dashboard, mobile app, social post, carousel, story or Shorts cover, video thumbnail, link preview, podcast cover, ad set (five sizes), poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Returns one self-contained HTML file plus a link to open it in DI Studio. Takes 20 s to about 3 minutes.',
     inputSchema: {
       type: 'object',
       properties: {

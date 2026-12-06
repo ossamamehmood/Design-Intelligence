@@ -72,17 +72,29 @@ const POST_LAYOUT: Record<string, 'split' | 'overlay' | 'framed'> = {
   'soft-organic': 'framed', 'playful-pop': 'framed', 'nordic-calm': 'framed', 'civic-accessible': 'framed', 'swiss-precision': 'framed', 'retro-modern': 'framed',
 };
 
-/** Social post, story or poster. */
+/** Canvas size of each single-canvas graphic DI composes. */
+export const GRAPHIC_SIZE: Record<string, [number, number]> = {
+  social: [1080, 1350],
+  story: [1080, 1920],
+  poster: [1240, 1754],
+  cover: [1500, 1500],
+  thumbnail: [1280, 720],
+  linkpreview: [1200, 630],
+};
+
+/** Social post, story, poster or cover; wide canvases (thumbnail, link preview) go to renderWide. */
 export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan, concept: StudioConcept): string {
   const p = profileOf(concept);
-  const [w, h] = kind === 'story' ? [1080, 1920] : kind === 'poster' ? [1240, 1754] : [1080, 1350];
-  const pad = kind === 'poster' ? 96 : kind === 'story' ? 96 : 84;
+  const [w, h] = GRAPHIC_SIZE[kind] ?? GRAPHIC_SIZE.social;
+  if (w > h * 1.3) return renderWide(kind, c, plan, concept, w, h);
+  const pad = kind === 'poster' || kind === 'story' || kind === 'cover' ? 96 : 84;
   const safeTop = kind === 'story' ? 260 : pad;
   const safeBottom = kind === 'story' ? 260 : pad;
   const photoLed = c.visual === 'photo';
+  const big = kind === 'poster' || kind === 'cover';
   // Bold display archetypes set wider type, and uppercase wider still (the longest word must fit the column).
   const gw = /--heading-case:\s*uppercase/.test(concept.css) ? 0.72 : p.scale > 1.1 ? 0.66 : 0.58;
-  const max = Math.round((kind === 'poster' ? 220 : 180) * Math.min(1.15, p.scale));
+  const max = Math.round((big ? 220 : 180) * Math.min(1.15, p.scale));
   const arrow = icon('arrow', 0, 28);
   let css = BASE(p, w, h);
   let inner: string;
@@ -102,8 +114,8 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .bottom{position:absolute;left:${pad}px;right:${pad}px;bottom:${safeBottom}px}
 .head{font-size:${size}px;line-height:.96;letter-spacing:-.02em;color:#fff}
 .cv .hl{background:var(--fill-accent-img,linear-gradient(var(--color-accent),var(--color-accent))) 0 55%/100% 84% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--color-on-accent);padding:0 .1em;font-style:normal}
-.sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;color:rgb(255 255 255/.86);max-width:30ch;margin-top:26px}
-.details{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:${kind === 'poster' ? 32 : 26}px;color:rgb(255 255 255/.92);margin-top:26px;padding-top:22px;border-top:1px solid rgb(255 255 255/.3)}.details span:first-child{font-weight:700}
+.sub{font-size:${big ? 34 : 32}px;line-height:1.35;color:rgb(255 255 255/.86);max-width:30ch;margin-top:26px}
+.details{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:${big ? 32 : 26}px;color:rgb(255 255 255/.92);margin-top:26px;padding-top:22px;border-top:1px solid rgb(255 255 255/.3)}.details span:first-child{font-weight:700}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:40px}
 .mark{color:#fff}`;
     inner = `<div style="position:absolute;inset:0;--mark-size:${Math.round(h * 0.9)}px">${photo(c.imagePrompt, w, h, concept, c.headline, '', true, c.brand[0] ?? '')}</div><div class="scrim" aria-hidden="true"></div>
@@ -120,10 +132,10 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 .frame{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .handle{font-size:24px;opacity:.75;font-family:var(--font-mono)}
 .head{font-size:${size}px;line-height:.98;letter-spacing:-.025em}
-.sub{font-size:${kind === 'poster' ? 34 : 30}px;line-height:1.35;color:var(--color-text-secondary);max-width:32ch;margin-top:22px}
+.sub{font-size:${big ? 34 : 30}px;line-height:1.35;color:var(--color-text-secondary);max-width:32ch;margin-top:22px}
 .card{position:relative;flex:1;min-height:${cardH}px;border-radius:var(--g-radius-lg,28px);overflow:hidden${hard ? ';border:3px solid var(--color-text);box-shadow:10px 10px 0 var(--color-text)' : ';box-shadow:0 30px 60px -30px rgb(0 0 0/.35)'}}
 .details{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-wrap:wrap;gap:10px}
-.details span{background:var(--color-canvas);color:var(--color-text);padding:12px 20px;border-radius:999px;font-size:${kind === 'poster' ? 28 : 24}px;font-weight:600;box-shadow:0 6px 18px -8px rgb(0 0 0/.35)}
+.details span{background:var(--color-canvas);color:var(--color-text);padding:12px 20px;border-radius:999px;font-size:${big ? 28 : 24}px;font-weight:600;box-shadow:0 6px 18px -8px rgb(0 0 0/.35)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px}`;
     inner = `<div class="frame"><span class="eb">${esc(c.eyebrow)}</span><span class="handle">${esc(c.handle)}</span></div>
 <div><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
@@ -131,7 +143,7 @@ export function renderGraphic(kind: string, c: GraphicContent, plan: StudioPlan,
 ${foot}`;
   } else if (photoLed) {
     // Split: the image owns the top, the type sits on a solid panel so it reads at thumbnail size.
-    const split = Math.round(h * (kind === 'story' ? 0.5 : kind === 'poster' ? 0.48 : 0.5));
+    const split = Math.round(h * (kind === 'story' ? 0.5 : big ? 0.48 : 0.5));
     // Room for the headline: the panel minus its padding, the sub, the details and the footer.
     const room = h - split - Math.round(pad * 0.9) - safeBottom - 90 - 130 - (c.details.length ? 80 : 0);
     const size = fitType(c.headline, w - pad * 2, room, { gw, lh: 0.98, max, min: 56, maxLines: 4 });
@@ -140,14 +152,14 @@ ${foot}`;
 .panel{position:absolute;left:0;right:0;top:${split}px;bottom:0;background:${p.band === 'inverse' ? 'var(--color-text)' : p.band === 'accent' ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${p.band === 'inverse' ? 'var(--color-text-inverse)' : p.band === 'accent' ? 'var(--color-on-accent)' : 'var(--color-text)'};padding:${Math.round(pad * 0.9)}px ${pad}px ${safeBottom}px;display:flex;flex-direction:column;justify-content:space-between}
 .panel .hl{${p.band !== 'sunken' ? 'color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;background:none' : ''}}
 .head{font-size:${size}px;line-height:.98;letter-spacing:-.02em}
-.sub{font-size:${kind === 'poster' ? 34 : 32}px;line-height:1.35;opacity:.82;max-width:28ch;margin-top:28px}
+.sub{font-size:${big ? 34 : 32}px;line-height:1.35;opacity:.82;max-width:28ch;margin-top:28px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
 /* On a coloured panel the button swaps the panel's own two colours (not currentColor: inside .btn that is the
    button's text colour, which left a white button with light text on dark inverse panels). */
 ${p.band === 'inverse' ? '.panel .btn{background:var(--color-text-inverse);color:var(--color-text)}' : p.band === 'accent' ? '.panel .btn{background:var(--color-on-accent);color:var(--color-accent)}' : ''}
 .chip{position:absolute;left:${pad}px;top:${safeTop}px}
 .tagline{position:absolute;right:${pad}px;top:${safeTop}px;background:var(--color-canvas);color:var(--color-text);padding:12px 20px;font-size:22px;border-radius:999px;font-weight:600}
-.details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${kind === 'poster' ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
+.details{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:${big ? 34 : 26}px;opacity:.9}.details span:first-child{font-weight:700}
 .mark{color:inherit}${p.band === 'accent' ? '.panel .mark i{background:var(--color-on-accent);color:var(--color-accent)}' : ''}`;
     inner = `<div class="top" style="--mark-size:${Math.round(split * 1.15)}px">${photo(c.imagePrompt, w, split, concept, c.headline, '', true, c.brand[0] ?? '')}<span class="eb chip" style="background:var(--color-canvas)${p.eyebrow === 'tag' ? ';color:var(--color-text)' : ''}">${esc(c.eyebrow)}</span></div>
 <div class="panel"><div><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p>${c.details.length ? `<div class="details" style="margin-top:28px">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}</div>
@@ -162,7 +174,7 @@ ${p.band === 'inverse' ? '.panel .btn{background:var(--color-text-inverse);color
 ${accentBg ? '.cv .hl{background:linear-gradient(var(--color-text),var(--color-text)) 0 55%/100% 84% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--color-canvas);padding:0 .08em;font-style:normal}.cv .eb{background:color-mix(in oklch,currentColor 16%,transparent);color:inherit}.cv .mark i{background:var(--color-text);color:var(--color-canvas)}.cv .btn{background:var(--color-text);color:var(--color-canvas)}' : ''}
 .frame{display:flex;justify-content:space-between;align-items:center}
 .head{font-size:${size}px;line-height:.94;letter-spacing:-.03em}
-.sub{font-size:${kind === 'poster' ? 38 : 34}px;line-height:1.35;opacity:.8;max-width:26ch;margin-top:40px}
+.sub{font-size:${big ? 38 : 34}px;line-height:1.35;opacity:.8;max-width:26ch;margin-top:40px}
 .device{position:absolute;right:-${Math.round(w * 0.16)}px;top:${Math.round(h * 0.08)}px;width:${Math.round(w * 0.62)}px;height:${Math.round(w * 0.62)}px;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid ${accentBg ? 'color-mix(in oklch,currentColor 35%,transparent)' : 'var(--color-accent)'};opacity:.9}
 .device::after{content:"";position:absolute;inset:18%;border-radius:50%;background:${accentBg ? 'color-mix(in oklch,currentColor 12%,transparent)' : 'var(--color-accent-subtle)'}}
 .details{display:grid;gap:10px;font-size:28px;border-top:2px solid currentColor;padding-top:28px;margin-bottom:40px}
@@ -174,6 +186,51 @@ ${accentBg ? '.cv .hl{background:linear-gradient(var(--color-text),var(--color-t
 <div style="position:relative"><h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1><p class="sub">${esc(c.sub)}</p></div>
 <div style="position:relative">${c.details.length ? `<div class="details">${c.details.map((d) => `<span>${esc(d)}</span>`).join('')}</div>` : ''}<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="btn"><span>${esc(c.cta)}</span>${arrow}</span></div></div>`;
   }
+  // A cover is a title and a picture: no button on it.
+  if (kind === 'cover') css += '\n.cv .btn{display:none}';
+  return doc(`${c.brand}: ${c.headline}`, css, `<main class="cv" data-di-section="${kind}">${inner}</main>`, { dir: plan.direction });
+}
+
+/**
+ * Wide canvases: a video thumbnail (1280x720, seen at 168x94 in a feed) and a link preview (1200x630, seen in
+ * chats). Both are read in a glance, so the hook is set as big as it fits, there are no buttons, and the image,
+ * when there is one, takes the right side. A thumbnail keeps its bottom-right corner clear for the video length.
+ */
+function renderWide(kind: string, c: GraphicContent, plan: StudioPlan, concept: StudioConcept, w: number, h: number): string {
+  const p = profileOf(concept);
+  const thumb = kind === 'thumbnail';
+  const pad = thumb ? 64 : 60;
+  const gw = /--heading-case:\s*uppercase/.test(concept.css) ? 0.72 : p.scale > 1.1 ? 0.66 : 0.58;
+  const photoLed = c.visual === 'photo';
+  const textW = photoLed ? Math.round(w * (thumb ? 0.56 : 0.58)) - pad * 2 : w - pad * 2 - (thumb ? 0 : 120);
+  // Height left for the headline: the frame minus padding, the eyebrow row and (link preview) the sub and the foot.
+  const room = h - pad * 2 - 70 - (thumb ? 30 : 150);
+  const size = fitType(c.headline, textW, room, { gw, lh: 0.94, max: thumb ? 190 : 120, min: thumb ? 96 : 64, maxLines: thumb ? 3 : 3 });
+  const accentBg = !photoLed && (p.band === 'accent' || p.card === 'hard');
+  let css = BASE(p, w, h);
+  css += `
+.cv{display:grid;grid-template-columns:${photoLed ? `${thumb ? 56 : 58}% 1fr` : '1fr'};background:${accentBg ? 'var(--color-accent)' : 'var(--color-canvas)'};color:${accentBg ? 'var(--color-on-accent)' : 'var(--color-text)'}}
+.txt{position:relative;z-index:1;padding:${pad}px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.frame{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.head{font-size:${size}px;line-height:.94;letter-spacing:-.03em;overflow-wrap:break-word}
+.sub{font-size:30px;line-height:1.3;opacity:.82;max-width:34ch;margin-top:20px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.site{font-family:var(--font-mono);font-size:24px;opacity:.8}
+.pic{position:relative;min-height:100%;overflow:hidden}
+${accentBg ? '.cv .hl{background:linear-gradient(var(--color-text),var(--color-text)) 0 55%/100% 84% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--color-canvas);padding:0 .08em;font-style:normal}.cv .eb{background:color-mix(in oklch,currentColor 16%,transparent);color:inherit}.cv .mark i{background:var(--color-text);color:var(--color-canvas)}' : ''}
+.device{position:absolute;right:-${Math.round(h * 0.3)}px;top:-${Math.round(h * 0.2)}px;width:${Math.round(h * 1.1)}px;height:${Math.round(h * 1.1)}px;border-radius:50%;border:${p.divider === 'thick' ? 6 : 2}px solid ${accentBg ? 'color-mix(in oklch,currentColor 35%,transparent)' : 'var(--color-accent)'};opacity:.9;pointer-events:none}
+.device::after{content:"";position:absolute;inset:18%;border-radius:50%;background:${accentBg ? 'color-mix(in oklch,currentColor 12%,transparent)' : 'var(--color-accent-subtle)'}}`;
+  const head = `<h1 class="head kin">${kinetic(c.headline, c.highlight)}</h1>`;
+  // A thumbnail is the hook and the picture; a link preview adds the line under the title and the site name.
+  const body = thumb ? `<div>${head}</div>` : `<div>${head}<p class="sub">${esc(c.sub)}</p></div>`;
+  const foot = thumb
+    ? `<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span></div>`
+    : `<div class="foot"><span class="mark"><i>${initial(c.brand)}</i>${esc(c.brand)}</span><span class="site">${esc(c.handle)}</span></div>`;
+  // A thumbnail carries no small print: the eyebrow would be 3 px tall in the feed.
+  const txt = `<div class="txt">${thumb ? '<div></div>' : `<div class="frame"><span class="eb">${esc(c.eyebrow)}</span></div>`}${body}${foot}</div>`;
+  const inner = photoLed
+    ? `${txt}<div class="pic" style="--mark-size:${Math.round(h * 0.95)}px">${photo(c.imagePrompt, Math.round(w * (thumb ? 0.44 : 0.42)), h, concept, c.headline, '', true, c.brand[0] ?? '')}</div>`
+    : `<div class="device" aria-hidden="true"></div>${txt}`;
   return doc(`${c.brand}: ${c.headline}`, css, `<main class="cv" data-di-section="${kind}">${inner}</main>`, { dir: plan.direction });
 }
 

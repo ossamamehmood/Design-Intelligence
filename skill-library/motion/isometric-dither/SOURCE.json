@@ -1,0 +1,54 @@
+{
+  "source": "https://github.com/educlopez/diorama/tree/96ae64bcc77a6b37c865dccdc21a30088a96be76/skills/diorama-dither",
+  "repo": "https://github.com/educlopez/diorama",
+  "branch": "main",
+  "commit": "96ae64bcc77a6b37c865dccdc21a30088a96be76",
+  "path": "skills/diorama-dither",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.320Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/yard.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 4,
+      "kb": 26,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "kit-src/",
+      "files": 1,
+      "kb": 13,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "kit/",
+      "files": 2,
+      "kb": 64,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.json",
+      "files": 2,
+      "kb": 2,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 5,
+      "kb": 92,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

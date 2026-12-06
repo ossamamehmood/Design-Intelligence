@@ -1,0 +1,54 @@
+{
+  "manifest_version": "0.3",
+  "name": "design-intelligence",
+  "display_name": "DESIGN INTELLIGENCE (DI)",
+  "version": "2.6.0",
+  "description": "An autonomous design studio: brief in, finished brand, web, app, social, print and motion design out, rendered and checked.",
+  "long_description": "DI runs on your computer and gives your AI a full design team: brief analysis, three creative directions, colour and type systems, tokens, logos, motion, a real-browser accessibility audit with automatic fixes, PNG, PDF and SVG export, and a searchable library of security-scanned design skills. No key is needed; add one for a model you already pay for if you like.",
+  "author": {
+    "name": "Ossama Mehmood",
+    "url": "https://github.com/ossamamehmood"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ossamamehmood/Design-Intelligence"
+  },
+  "homepage": "https://di-studio.vercel.app",
+  "documentation": "https://github.com/ossamamehmood/Design-Intelligence#readme",
+  "support": "https://github.com/ossamamehmood/Design-Intelligence/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "branding",
+    "landing page",
+    "social media",
+    "accessibility",
+    "design system",
+    "figma"
+  ],
+  "privacy_policies": [
+    "https://di-studio.vercel.app/privacy"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/mcp.js"
+      ]
+    }
+  },
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.12.0"
+    }
+  }
+}

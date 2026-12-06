@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/nolangz/pixel2motion/tree/e9faedb28930df0da2acf17da00c80730a78cfe8/",
+  "repo": "https://github.com/nolangz/pixel2motion",
+  "branch": "main",
+  "commit": "e9faedb28930df0da2acf17da00c80730a78cfe8",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.780Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/html-delivery-template.md",
+    "references/motion-personality.md",
+    "references/reveal-patterns.md",
+    "references/ribbon-fitting.md",
+    "references/twelve-principles-for-logos.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 2,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 17,
+      "kb": 3416,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 11,
+      "kb": 118,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

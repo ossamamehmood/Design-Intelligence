@@ -17,7 +17,7 @@ export { resolveFill, type Fill, type Radius } from './theme';
 export { COMPOSABLE, contentSystemPrompt, contentUserPrompt, parseJsonLoose, type Content } from './content';
 
 /** Rough size of the content JSON per job, for choosing models that can write it in time. */
-export const CONTENT_CHARS: Record<string, number> = { landing: 9000, deck: 6500, carousel: 2600, social: 1100, story: 1100, poster: 1200 };
+export const CONTENT_CHARS: Record<string, number> = { landing: 9000, deck: 6500, carousel: 2600, social: 1100, story: 1100, poster: 1200, cover: 900, thumbnail: 800, linkpreview: 900 };
 
 export const canCompose = (kind: string) => COMPOSABLE.has(kind);
 

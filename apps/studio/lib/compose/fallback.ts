@@ -323,10 +323,10 @@ export function fallbackGraphic(plan: StudioPlan, brief: string, kind: string): 
   const s = firstSentence(brief);
   return {
     brand: b,
-    handle: kind === 'poster' ? siteOf(b) : handleOf(b),
+    handle: kind === 'poster' || kind === 'linkpreview' ? siteOf(b) : handleOf(b),
     visual: visualFor(plan.industry, brief) === 'photo' ? 'photo' : 'type',
     eyebrow: kind === 'poster' ? 'Save the date' : c.social.eyebrow,
-    headline: kind === 'poster' ? b : c.social.headline,
+    headline: kind === 'poster' || kind === 'cover' ? b : c.social.headline,
     sub: describe(brief, b) || (s.length > 20 && s.length < 110 && !s.toLowerCase().startsWith(b.toLowerCase()) ? s : `From ${b}. Details at the link in bio.`),
     cta: kind === 'poster' ? (g === 'event' ? 'Get tickets' : 'Book your place') : g === 'product' || g === 'software' || g === 'event' ? c.social.cta : 'Link in bio',
     imagePrompt: photoPrompt(plan, brief),

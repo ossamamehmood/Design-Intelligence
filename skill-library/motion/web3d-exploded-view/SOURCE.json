@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/Moh4696/open-3d-skills/tree/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/exploded-view",
+  "repo": "https://github.com/Moh4696/open-3d-skills",
+  "branch": "main",
+  "commit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+  "path": "skills/exploded-view",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.528Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 3,
+      "kb": 26,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

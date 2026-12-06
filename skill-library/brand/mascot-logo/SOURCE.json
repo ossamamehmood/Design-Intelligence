@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/s1dashu/ip-as-logo-skill/tree/6e808f31f30f6a358ccacc85cc145573de3f74a2/",
+  "repo": "https://github.com/s1dashu/ip-as-logo-skill",
+  "branch": "main",
+  "commit": "6e808f31f30f6a358ccacc85cc145573de3f74a2",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.992Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 1,
+      "kb": 697,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

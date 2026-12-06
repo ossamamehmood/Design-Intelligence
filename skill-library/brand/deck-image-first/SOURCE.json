@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/oil-oil/oil-slide/tree/1485b3a35adc04247ac9552d37e85e53cec6df70/oil-slide",
+  "repo": "https://github.com/oil-oil/oil-slide",
+  "branch": "main",
+  "commit": "1485b3a35adc04247ac9552d37e85e53cec6df70",
+  "path": "oil-slide",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.634Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/art-directions.md",
+    "references/brand-and-canvas.md",
+    "references/design-baseline.txt",
+    "references/prompt-compiler.md",
+    "references/restore-and-pptx.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 16,
+      "kb": 845,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/obeskay/rive-animator-skill/tree/28033b7e0bd79b887db8223bb4570ac53b36dc48/skills/rive-animator",
+  "repo": "https://github.com/obeskay/rive-animator-skill",
+  "branch": "main",
+  "commit": "28033b7e0bd79b887db8223bb4570ac53b36dc48",
+  "path": "skills/rive-animator",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.904Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 3,
+      "kb": 12,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/howseen-ai/claude-motion-design/tree/3d90d349ef3fdde9b7e89de4df4a2159c9e8697f/skill/motion-design",
+  "repo": "https://github.com/howseen-ai/claude-motion-design",
+  "branch": "main",
+  "commit": "3d90d349ef3fdde9b7e89de4df4a2159c9e8697f",
+  "path": "skill/motion-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.817Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "scripts/remake/BRIEF_TEMPLATE.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 13,
+      "kb": 45,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

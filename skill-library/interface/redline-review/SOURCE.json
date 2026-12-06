@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/heydamir/unslop/tree/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop",
+  "repo": "https://github.com/heydamir/unslop",
+  "branch": "main",
+  "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+  "path": "skills/unslop",
+  "license": "CC-BY-4.0",
+  "credit": "unslop by Damir Sokolovsky (https://github.com/heydamir/unslop), CC BY 4.0. DI renamed it, reorganised it and kept its text otherwise unchanged except for any lines listed as repaired in its SOURCE.json.",
+  "importedAt": "2026-12-06T14:24:01.512Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/cjk.md",
+    "references/effects.md",
+    "references/refs.md",
+    "references/rtl.md",
+    "references/signs.md",
+    "references/tokens.md",
+    "references/visuals.md"
+  ],
+  "excluded": [
+    {
+      "path": "references/",
+      "files": 5,
+      "kb": 1311,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 3,
+      "kb": 38,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

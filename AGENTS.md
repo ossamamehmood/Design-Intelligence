@@ -70,7 +70,7 @@ DI is an autonomous design studio exposed as 29 tools. Connect it one of three w
   - Add capabilities as tools in `src/core/tools.ts` — MCP, REST, OpenAPI, CLI and the agent pick them up automatically. Run `npm run interop` to refresh `integrations/`.
   - Never commit `.env`, `data/private/`, `output/`, `*.sqlite`. Never put personal data or local paths in committed files.
   - Library skills go in `skill-library/<collection>/<name>/`, where the collection is `interface`, `motion`, `brand`, `quality` or `engineering` and the name is DI's own (`src/ingestion/library-names.ts`). Use `scripts/vendor-skills.ts` with a plan file; it scans every file, repairs unsafe lines (`src/security/skill-repair.ts`), rescans, copies text only and writes SOURCE.json + catalog entries:
-    - Only MIT or Apache content, reviewed first. Keep each skill's licence file and `SOURCE.json`; the licences require them. User-facing text uses DI names only.
+    - Only MIT, Apache or CC BY 4.0 content, reviewed first; CC BY needs its credit line in the vendor plan, which carries it to THIRD-PARTY-NOTICES. Keep each skill's licence file and `SOURCE.json`; the licences require them. User-facing text uses DI names only.
     - Text only: instructions, references, data and licences. Never executables or large assets.
     - Each skill needs a `SOURCE.json` (provenance, commit, licence, `excluded` with reasons, `repaired`, `diEquivalents`).
     - Add one entry to `skill-library/catalog.json` (the vetted list). `tests/skills.test.ts` checks that the catalog and folders match, plus licences, size and the no-executables rule.

@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/Moh4696/open-3d-skills/tree/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/cursor-rig",
+  "repo": "https://github.com/Moh4696/open-3d-skills",
+  "branch": "main",
+  "commit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+  "path": "skills/cursor-rig",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.526Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 1,
+      "kb": 9,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 16,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/helloianneo/ian-xhs-carousel/tree/1e16387315c29225deb54f2661a42fb503eb34e7/ian-xhs-carousel",
+  "repo": "https://github.com/helloianneo/ian-xhs-carousel",
+  "branch": "main",
+  "commit": "1e16387315c29225deb54f2661a42fb503eb34e7",
+  "path": "ian-xhs-carousel",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:01.665Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/checklist.md",
+    "references/design-system.md",
+    "references/figures.md",
+    "references/layouts.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 7,
+      "kb": 1443,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 8,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

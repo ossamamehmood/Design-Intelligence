@@ -1,0 +1,119 @@
+{
+  "source": "https://github.com/Aaryan1524/Visualize/tree/3818769858d0da2391c810ffdd0901b2a9a9ba20/",
+  "repo": "https://github.com/Aaryan1524/Visualize",
+  "branch": "main",
+  "commit": "3818769858d0da2391c810ffdd0901b2a9a9ba20",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.071Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "SKILL.md",
+    "docs/roadmap/engineer-mode-issues.md",
+    "docs/superpowers/specs/2026-11-22-everyday-visuals-and-modes-design.md",
+    "evals/README.md",
+    "evals/evals.json",
+    "examples/attention/review.json",
+    "examples/automatic-watch/review.json",
+    "examples/bloom/review.json",
+    "examples/derailleur/review.json",
+    "examples/differential/review.json",
+    "examples/escalator/review.json",
+    "examples/helion-polaris/review.json",
+    "examples/lock/review.json",
+    "examples/lru-3d/review.json",
+    "examples/lru/review.json",
+    "examples/mechazilla-catch/review.json",
+    "examples/multi-agent/review.json",
+    "examples/perfume-atomizer/review.json",
+    "examples/raptor-engine/review.json",
+    "examples/retries/review.json",
+    "examples/turbofan/review.json",
+    "examples/venturi-atomizer/review.json",
+    "examples/watch-everyday/review.json",
+    "pnpm-workspace.yaml",
+    "references/authoring.md",
+    "references/concept-rig.md",
+    "references/craft.md",
+    "references/drawing.md",
+    "references/figures.md",
+    "references/kit.md",
+    "references/layout.md",
+    "references/legacy-v2-drawing.md",
+    "references/look.md",
+    "references/objects.md",
+    "references/spreads.md",
+    "references/studio-director.md",
+    "references/studio-engines.md",
+    "references/studio-qa.md",
+    "references/verify.md",
+    "src/parts/README.md",
+    "src/render/fonts/IBMPlexMono-OFL.txt",
+    "src/render/fonts/Manrope-OFL.txt",
+    "src/render/fonts/PlayfairDisplaySC-OFL.txt",
+    "src/render/fonts/README.md"
+  ],
+  "excluded": [
+    {
+      "path": ".github/",
+      "files": 42,
+      "kb": 19582,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "examples/",
+      "files": 115,
+      "kb": 49324,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "gallery/",
+      "files": 8,
+      "kb": 351,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.json",
+      "files": 2,
+      "kb": 5,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "*.yaml",
+      "files": 1,
+      "kb": 47,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 55,
+      "kb": 611,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "src/",
+      "files": 81,
+      "kb": 1282,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "test/",
+      "files": 8,
+      "kb": 43,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/icons8/agent-skills/tree/ccae83bd8cb626dedc5fb29d70d6a1787a58749e/skills/ux-writing",
+  "repo": "https://github.com/icons8/agent-skills",
+  "branch": "main",
+  "commit": "ccae83bd8cb626dedc5fb29d70d6a1787a58749e",
+  "path": "skills/ux-writing",
+  "license": "Apache-2.0",
+  "importedAt": "2026-12-06T14:24:02.293Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/patterns.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

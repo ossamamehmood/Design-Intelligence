@@ -1,6 +1,6 @@
 {
   "name": "design-intelligence",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "DESIGN INTELLIGENCE (DI): an autonomous design studio for any AI. Brief in; brand identity, websites, apps, design systems, social, print, motion out, rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
   "type": "module",
   "private": true,
@@ -25,6 +25,7 @@
     "audit:skills": "tsx src/security/skill-scan.ts && tsx src/security/skill-lock.ts",
     "skills:lock": "tsx src/security/skill-lock.ts --update",
     "notices": "tsx scripts/third-party-notices.ts",
+    "mcpb": "node scripts/build-mcpb.mjs",
     "audit:security": "tsx src/security/skill-scan.ts && tsx src/security/skill-lock.ts && npm audit --audit-level=moderate && npm --prefix apps/studio audit --audit-level=moderate && npm --prefix video audit --audit-level=moderate"
   },
   "engines": {

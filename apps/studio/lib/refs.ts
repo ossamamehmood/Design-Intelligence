@@ -68,7 +68,7 @@ const FIT: Array<[RegExp, RegExp]> = [
 
 // Formats change what a good reference is. A poster, post or logo sheet is brand work: it learns from brands that
 // live in print and campaigns, not from a product's UI chrome. App screens and dashboards are the opposite.
-const GRAPHIC = new Set(['poster', 'social', 'carousel', 'story', 'brand', 'logo', 'motion', 'email']);
+const GRAPHIC = new Set(['poster', 'social', 'carousel', 'story', 'thumbnail', 'linkpreview', 'cover', 'adset', 'brand', 'logo', 'motion', 'email']);
 const PRODUCT = new Set(['app', 'dashboard', 'system']);
 const BRAND_LED = /Media|E-commerce|Automotive|Retro/;
 const isProductUi = (c: RefCard) => /Productivity|Developer|Backend|AI & LLM|Design & Creative/.test(c.category) || /dashboard|admin|console/i.test(c.id);

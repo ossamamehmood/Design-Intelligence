@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/icons8/agent-skills/tree/ccae83bd8cb626dedc5fb29d70d6a1787a58749e/skills/icons8",
+  "repo": "https://github.com/icons8/agent-skills",
+  "branch": "main",
+  "commit": "ccae83bd8cb626dedc5fb29d70d6a1787a58749e",
+  "path": "skills/icons8",
+  "license": "Apache-2.0",
+  "importedAt": "2026-12-06T14:24:02.228Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/ANIMATION.md",
+    "references/KITS.md",
+    "references/PACKS.md",
+    "references/VOCABULARY.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

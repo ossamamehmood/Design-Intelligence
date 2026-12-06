@@ -42,8 +42,10 @@ test('every vetted external skill is vendored locally with provenance and its li
     const dir = path.join(EXT, spec.dir);
     assert.ok(fs.existsSync(path.join(dir, 'SKILL.md')), `${spec.id}: SKILL.md vendored (works offline)`);
     assert.ok(fs.existsSync(path.join(dir, 'SOURCE.json')), `${spec.id}: SOURCE.json provenance`);
-    const src = JSON.parse(fs.readFileSync(path.join(dir, 'SOURCE.json'), 'utf8')) as { license?: string; commit?: string; files?: string[] };
-    assert.ok(src.license && /MIT|Apache/.test(src.license), `${spec.id}: permissive licence recorded (${src.license})`);
+    const src = JSON.parse(fs.readFileSync(path.join(dir, 'SOURCE.json'), 'utf8')) as { license?: string; commit?: string; files?: string[]; credit?: string };
+    assert.ok(src.license && /MIT|Apache|CC-BY-4\.0/.test(src.license), `${spec.id}: permissive licence recorded (${src.license})`);
+    // CC BY asks for the author's credit: it must be recorded, so THIRD-PARTY-NOTICES can carry it.
+    if (/CC-BY/.test(src.license)) assert.ok(src.credit && src.credit.length > 10, `${spec.id}: CC BY credit recorded`);
     // Skills vendored with full provenance (commit-pinned) must also carry the upstream licence/notice text.
     if (src.commit) {
       assert.match(src.commit, /^[0-9a-f]{40}$/, `${spec.id}: pinned commit`);

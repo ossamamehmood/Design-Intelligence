@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/caru-ini/stack-diagram/tree/1b375941783ff0b1503b91afa079cdf59a966523/skills/stack-diagram",
+  "repo": "https://github.com/caru-ini/stack-diagram",
+  "branch": "main",
+  "commit": "1b375941783ff0b1503b91afa079cdf59a966523",
+  "path": "skills/stack-diagram",
+  "license": "MIT",
+  "importedAt": "2026-12-06T14:24:02.006Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "assets/fonts/OFL-Geist.txt",
+    "assets/fonts/OFL-JetBrainsMono.txt",
+    "assets/fonts/README.md",
+    "references/geometry.md",
+    "references/tsx.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 8,
+      "kb": 80,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 50,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}
