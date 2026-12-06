@@ -53,15 +53,16 @@ const fillFor = (prompt: string, extra: (name: string, def: unknown) => unknown)
   });
 
 /** OmniSVG: one SVG for the prompt, or null. */
-export async function omniSvg(prompt: string, opts: { token?: string; signal?: AbortSignal } = {}): Promise<string | null> {
+export async function omniSvg(prompt: string, opts: { token?: string; signal?: AbortSignal; trace?: (step: string) => void } = {}): Promise<string | null> {
   const out = await callSpace(OMNISVG, fillFor(prompt, (name, def) => (/candidate/.test(name) ? 1 : def ?? null)), opts);
   if (!out) return null;
   for (const v of out) if (typeof v === 'string' && /<svg\b/i.test(v)) return safeSvg(v);
+  opts.trace?.(`OmniSVG: no SVG in ${JSON.stringify(out).slice(0, 160)}`);
   return null;
 }
 
 /** OmniLottie: one animation for the prompt, or null. */
-export async function omniLottie(prompt: string, opts: { token?: string; signal?: AbortSignal } = {}): Promise<Record<string, unknown> | null> {
+export async function omniLottie(prompt: string, opts: { token?: string; signal?: AbortSignal; trace?: (step: string) => void } = {}): Promise<Record<string, unknown> | null> {
   const out = await callSpace(OMNILOTTIE, fillFor(prompt, (_n, def) => def ?? null), opts);
   if (!out) return null;
   for (const v of out) {
@@ -86,6 +87,7 @@ export async function omniLottie(prompt: string, opts: { token?: string; signal?
       }
     }
   }
+  opts.trace?.(`OmniLottie: no animation in ${JSON.stringify(out).slice(0, 160)}`);
   return null;
 }
 
