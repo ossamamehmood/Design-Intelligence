@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.9.0
+
+Reels and promos from any design: 15 to 30 seconds, vertical or wide, with music and a voice-over, cut and mixed in your browser.
+
+### Reels
+- **Reel 9:16 and Promo 16:9** in the Export menu, from any finished design. A free model writes the storyboard from the design's own words: a quick hook, the main ideas walking down the page, and a call to action to end on. DI then draws it frame by frame in the design's own fonts and colours: the design itself in a glass window that pans through each section, headlines that rise in word by word, a cross-dissolve on every cut and a button that springs in at the end. Every line is measured before it is drawn, so nothing is ever cut off at the frame edge.
+- **Music and voice on free open models.** A voice line per scene from Chatterbox (MIT licence) and an instrumental bed from ACE-Step (Apache-2.0), both on free Hugging Face Spaces. When they are busy, DI plays its own score instead: a chord bed in the brand's mood, a soft pulse after the hook, a whoosh into every cut and a low hit on the call to action. MusicGen is left out on purpose because its weights are for non-commercial use only.
+- **Mixed like a real promo.** The music ducks under every voice line and fades out at the end. Then the whole mix is set to -14 LUFS (where Reels, TikTok and YouTube play) with a lookahead limiter holding peaks under -1 dBFS. The soundtrack also comes as a WAV for editors.
+- **One file.** Picture and sound are encoded together into one MP4 (H.264 with AAC, or Opus where the browser has no AAC encoder).
+
+### A reel critic
+- **Pacing:** 15 to 30 s overall, a hook inside 3 s, no scene too short to register or long enough to drag, and a rhythm that varies.
+- **Time to read:** each scene stays up for about 1 s plus 1 s for every 3 words on screen.
+- **Voice fit:** every voice line fits its scene, measured on the real clip once it is recorded.
+- **Ending:** the reel ends on a call to action held for at least 2.5 s.
+- **Stock phrasing:** lines like "like never before" or "the future of" are flagged, and a voice line made of filler is dropped (silence beats filler).
+- **Loudness:** integrated loudness measured with the broadcast method (ITU-R BS.1770, gated), plus peaks.
+- DI fixes the timing itself, shortening long lines only where the sentence naturally breaks, so it never writes new words. The page's "Skip to content" link is no longer mistaken for the call to action.
+
+### MCP
+- New `plan_reel` tool: a checked reel storyboard (scenes, timings, voice lines, music mood) from any design's HTML. The MP4 with music and voice is made in the Studio.
+- New `POST /api/reel` (storyboard) and `POST /api/reel/audio` (one voice line or music bed).
+
+### Measured
+- **Storyboards, 10 showcase designs, free models, same critic.** The models' own storyboards averaged 57.5/100, with 3.5 real issues each, mostly lines too fast to read and voice lines longer than their scene. After DI's fixes they average 99.4, with 0 issues and 10 of 10 clean. An earlier run, where a different model won most races, went from 89.7 to 100.
+- **Loudness:** DI's meter reads a full-scale 997 Hz tone as -3.01 LUFS, the reference value. Finished reels land at -14.0 LUFS. ffmpeg's own loudness meter reads the encoded MP4s at -14.0 and -14.1 LUFS.
+- **Tests:** 196 studio tests and 9 browser tests pass, including a full reel drawn, mixed and encoded in Chromium, then checked with ffprobe (1080x1920, a sound track, the right length).
+
 ## 2.8.0
 
 Designs that move, and motion you can take anywhere: a video, a HyperFrames project, a Lottie or a full logo kit. Every one is checked before you get it.

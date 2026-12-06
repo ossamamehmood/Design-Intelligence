@@ -29,7 +29,7 @@ const SPEC: Array<[string, number, string]> = [
   ['Formats', KINDS.length, 'from landing pages to decks and posters'],
   ['Styles', STYLES.length, `in ${FAMILIES.length} families, named in a brief or picked`],
   ['Exports', EXPORTS.length, 'Figma, Photoshop, PowerPoint, PDF, code, tokens and more'],
-  ['Motion exports', MOTION_EXPORTS.length, 'video, HyperFrames, Lottie and a logo kit, each checked'],
+  ['Motion exports', MOTION_EXPORTS.length, 'video, reels with music and voice, HyperFrames, Lottie and a logo kit, each checked'],
   ['Keys needed', 0, 'free by default, or bring your own'],
 ];
 

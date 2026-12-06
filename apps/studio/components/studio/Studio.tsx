@@ -686,7 +686,14 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     setBusyExport(what);
     track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
     try {
-      if (what === 'video' || what === 'hyperframes' || what === 'lottie' || what === 'logokit') {
+      if (what === 'reel' || what === 'promo') {
+        const mx = await import('@/lib/client/motionExport');
+        const r = await mx.reelExport(pv.current!, html, { aspect: what === 'reel' ? '9:16' : '16:9', brief: project?.brief ?? brief, brand: plan?.brandName }, (m) => setBusyExport(m));
+        download(`${name}-${what === 'reel' ? 'reel-9x16' : 'promo-16x9'}.mp4`, r.video);
+        if (r.soundtrack) download(`${name}-soundtrack.wav`, r.soundtrack);
+        const sound = `${r.voices ? `${r.voices} voice line${r.voices > 1 ? 's' : ''} over ` : 'captions only, '}${r.music === 'model' ? 'AI music' : "DI's own score"}${r.lufs != null ? ` at ${r.lufs} LUFS` : ''}`;
+        say(`${what === 'reel' ? 'Reel' : 'Promo'} saved: ${r.seconds} s, ${sound}. Pacing check ${r.before} → ${r.after}/100${r.issues.length ? `. Still to look at: ${r.issues.join(' · ')}` : ', every line on screen long enough to read'}.`);
+      } else if (what === 'video' || what === 'hyperframes' || what === 'lottie' || what === 'logokit') {
         const mx = await import('@/lib/client/motionExport');
         const frame = frameRef.current;
         const title = plan?.brandName ?? project?.title ?? name;
@@ -882,6 +889,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('og')}>Link preview (1200x630)</button>
                 <p className="menu-h">Motion</p>
                 <button role="menuitem" onClick={() => doExport('video')}>Video (.mp4), checked</button>
+                <button role="menuitem" onClick={() => doExport('reel')}>Reel 9:16 with music and voice (.mp4)</button>
+                <button role="menuitem" onClick={() => doExport('promo')}>Promo 16:9 with music and voice (.mp4)</button>
                 <button role="menuitem" onClick={() => doExport('hyperframes')}>HyperFrames project (.zip)</button>
                 <button role="menuitem" onClick={() => doExport('lottie')}>Lottie animation (.json, .lottie)</button>
                 {(project?.kind ?? kind) === 'logo' && <button role="menuitem" onClick={() => doExport('logokit')}>Logo and icon kit (.zip)</button>}
