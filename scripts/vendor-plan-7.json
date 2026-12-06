@@ -1,0 +1,126 @@
+[
+  {
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "license": "MIT",
+    "include": [
+      "skills/make-logo",
+      "skills/make-font",
+      "skills/ui-review",
+      "skills/build-design-system",
+      "skills/token-mapping"
+    ]
+  },
+  {
+    "owner": "wondelai",
+    "repo": "skills",
+    "license": "MIT",
+    "include": [
+      "web-typography",
+      "top-design",
+      "steve-jobs-design-review",
+      "design-everyday-things"
+    ]
+  },
+  {
+    "owner": "raphaelsalaja",
+    "repo": "skills",
+    "license": "MIT",
+    "include": [
+      "skills/color",
+      "skills/alignment",
+      "skills/icons",
+      "skills/restraint"
+    ],
+    "idPrefix": "raphaelsalaja"
+  },
+  {
+    "owner": "adewale",
+    "repo": "swiss-poster-skill",
+    "license": "MIT",
+    "include": [
+      "swiss-poster"
+    ]
+  },
+  {
+    "owner": "jiemianduan",
+    "repo": "poster-style-transfer",
+    "license": "MIT",
+    "include": [
+      "."
+    ]
+  },
+  {
+    "owner": "karefined-eng",
+    "repo": "information-is-beautiful-skill",
+    "license": "MIT",
+    "include": [
+      "skills/information-is-beautiful",
+      "skills/metaphorical-translation"
+    ]
+  },
+  {
+    "owner": "OrRon",
+    "repo": "EpicInfographics",
+    "license": "MIT",
+    "include": [
+      "skills/epic-infographics"
+    ]
+  },
+  {
+    "owner": "ashishkaloge",
+    "repo": "map-design",
+    "license": "MIT",
+    "include": [
+      "skills/map-design"
+    ]
+  },
+  {
+    "owner": "carrapido",
+    "repo": "rob-janoff-design",
+    "license": "MIT",
+    "include": [
+      "skills/rob-janoff-design"
+    ]
+  },
+  {
+    "owner": "stanesjenson11-lgtm",
+    "repo": "Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine",
+    "license": "Apache-2.0",
+    "include": [
+      "skills/folio"
+    ]
+  },
+  {
+    "owner": "dhruvjainin",
+    "repo": "pristine",
+    "license": "Apache-2.0",
+    "include": [
+      "skills/pristine"
+    ]
+  },
+  {
+    "owner": "buidangminh23",
+    "repo": "spacing-skill",
+    "license": "MIT",
+    "include": [
+      "skills/spacing-skill"
+    ]
+  },
+  {
+    "owner": "victorzhang016-code",
+    "repo": "victor-design",
+    "license": "MIT",
+    "include": [
+      "."
+    ]
+  },
+  {
+    "owner": "ythx-101",
+    "repo": "huatu-skill",
+    "license": "MIT",
+    "include": [
+      "."
+    ]
+  }
+]

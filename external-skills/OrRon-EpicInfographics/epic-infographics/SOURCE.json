@@ -1,0 +1,53 @@
+{
+  "source": "https://github.com/OrRon/EpicInfographics/tree/bf97e589df21302aacb24d9c7631393e81b9a015/skills/epic-infographics",
+  "repo": "https://github.com/OrRon/EpicInfographics",
+  "branch": "main",
+  "commit": "bf97e589df21302aacb24d9c7631393e81b9a015",
+  "path": "skills/epic-infographics",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.352Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/charts.md",
+    "references/composition.md",
+    "references/data-vocabulary.md",
+    "references/design-languages/_template.md",
+    "references/design-languages/blueprint.md",
+    "references/design-languages/corporate-clean.md",
+    "references/design-languages/cutaway.md",
+    "references/design-languages/dark-glass.md",
+    "references/design-languages/editorial.md",
+    "references/design-languages/hand-drawn.md",
+    "references/design-languages/isometric-world.md",
+    "references/design-languages/naturalist-plate.md",
+    "references/design-languages/neo-brutalist.md",
+    "references/design-languages/park-poster.md",
+    "references/design-languages/retro-print.md",
+    "references/design-languages/swiss.md",
+    "references/illustration-and-texture.md",
+    "references/motion.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.json",
+      "files": 2,
+      "kb": 3,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 3,
+      "kb": 30,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 1,
+      "kb": 3,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

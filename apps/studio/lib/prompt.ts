@@ -256,7 +256,12 @@ const OFFER_WORDS = /\b(free|off|discount\w*|sale|offer\w*|promo\w*|deal\w*|tria
  * What DI checks a design's visible text for. A match is fine when the brief gave it: every number in it appears in
  * the brief, and for a match that needs `words`, the brief also uses one of them.
  */
-const FACT_PATTERNS: Array<{ re: RegExp; words?: RegExp; any?: boolean }> = [
+const TLD = 'com|co\\.uk|org\\.uk|co|uk|io|ai|app|net|org|dev|studio|shop|store|cafe|club|design|art|xyz|me|pk|in|ae|de|fr|es|it|nl|au|ca|us|eu|ie|nz|sg|jp|br|mx|biz|info|online|site|website|agency|events|bar|restaurant|coffee|fitness|gym|health|travel|tech|live|world|london|nyc';
+const FACT_PATTERNS: Array<{ re: RegExp; words?: RegExp; any?: boolean; exact?: boolean }> = [
+  // A web address or social handle the brief never gave: people would type it, and it may belong to someone else.
+  { re: new RegExp(`\\b(?:https?:\\/\\/)?(?:www\\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9-]+)*\\.(?:${TLD})\\b(?:\\/[\\w/-]*)?`, 'gi'), exact: true }, // blueroom.co.uk, www.kiln.studio/book
+  { re: /(?<![\w.@])@[a-z0-9_](?:[a-z0-9_.]{1,28}[a-z0-9_])\b/gi, exact: true }, // @blueroommcr
+
   { re: /\bfree\s+(?:first\s+|intro(?:ductory)?\s+|trial\s+)?(?:trial|session|class|lesson|consult\w*|delivery|shipping|returns?|gift|month|week|day pass|pass|tasting|drink|coffee|dessert|assessment|quote|fitting|sample|upgrade|installation|setup|check-?up|visit)s?\b/gi, words: OFFER_WORDS }, // free delivery, free first session
   { re: /\b(?:first|1st|opening)\s+(?:\w+\s+){0,2}(?:is\s+|are\s+|on us|for )?free\b|\b(?:on the house|(?:is|are|it's) on us)\b/gi, words: OFFER_WORDS }, // first class free
   { re: /\b(?:discount(?:ed|s)?|on sale|sale ends|flash sale|promo(?:tion)?\s*code|coupon|voucher|early[- ]bird|limited[- ](?:time|offer|edition offer|seats|spots)|today only|this week only|while stocks last|ends (?:soon|tonight|sunday|today)|bogo|buy (?:one|1|two|2)[\w\s,]{0,14}get|half[- ]price|2 for 1|two for one|money[- ]back|cashback|no[- ]questions[- ]asked|save (?:up to )?\d[\d,.]*%?|special offer|introductory offer|launch offer|members? (?:get|save))\b/gi, words: OFFER_WORDS },
@@ -315,7 +320,7 @@ const numbersIn = (s: string) => (s.match(/\d[\d,.:]*/g) ?? []).map((n) => n.rep
 
 /**
  * Facts on a design that the brief never gave: offers and promotions, prices, dates, years, opening hours, stats,
- * ratings, phone numbers, emails, street addresses and customer quotes. People publish these designs, so each one
+ * ratings, phone numbers, emails, web addresses, social handles, street addresses and customer quotes. People publish these designs, so each one
  * would be a false claim; the agent removes them. Sample data inside a data-di-sample element (a drawn app
  * screen) is not checked.
  */
@@ -324,7 +329,13 @@ export function inventedFacts(html: string, facts: string): string[] {
   const have = new Set(numbersIn(facts));
   const lowFacts = facts.toLowerCase();
   // `any`: the brief only has to talk about the same thing (it says "open daily", so "Monday to Friday" is fine).
-  const known = (s: string, words?: RegExp, any?: boolean) => {
+  const known = (s: string, words?: RegExp, any?: boolean, exact?: boolean) => {
+    // Addresses and handles must appear in the brief as they are (DI's own site is always fine).
+    if (exact) {
+      // A page on the brief's own site is fine too ("kiln.studio" in the brief, "kiln.studio/book" on the design).
+      const bare = s.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+      return lowFacts.includes(bare) || /^di-studio\.vercel\.app\b/.test(bare);
+    }
     if (!numbersIn(s).every((n) => have.has(n))) return false;
     if (s.includes('@')) return lowFacts.includes(s.toLowerCase());
     if (!words) return true;
@@ -347,8 +358,8 @@ export function inventedFacts(html: string, facts: string): string[] {
     /<blockquote\b[^>]*>\s*(?:<p[^>]*>\s*)?[“"][\s\S]{0,800}?<\/blockquote>\s*(?:<\/?(?:p|div|span)[^>]*>\s*)*<(?:cite|figcaption|footer)\b/i.test(shown);
   if (review && !/["“”]|testimonial|review|quote|said/i.test(facts)) found.add('a customer quote');
   // Two of each kind at most, so one busy timetable doesn't hide an invented discount.
-  for (const { re, words, any } of FACT_PATTERNS) {
-    const hits = [...new Set((text.match(re) ?? []).filter((m) => !known(m, words, any)).map((m) => m.trim().replace(/\s+/g, ' ').replace(/[.,;:]+$/, '')))];
+  for (const { re, words, any, exact } of FACT_PATTERNS) {
+    const hits = [...new Set((text.match(re) ?? []).filter((m) => !known(m, words, any, exact)).map((m) => m.trim().replace(/\s+/g, ' ').replace(/[.,;:]+$/, '')))];
     const fresh = hits.filter((h, i) => hits.findIndex((x) => x.toLowerCase() === h.toLowerCase()) === i && ![...found].some((f) => f.toLowerCase().includes(h.toLowerCase()) || h.toLowerCase().includes(f.toLowerCase())));
     for (const h of fresh.slice(0, 2)) found.add(h);
   }

@@ -1,0 +1,35 @@
+{
+  "source": "https://github.com/carrapido/rob-janoff-design/tree/d10bd384c6d4483ff53936c4d2e81588aafe2869/skills/rob-janoff-design",
+  "repo": "https://github.com/carrapido/rob-janoff-design",
+  "branch": "main",
+  "commit": "d10bd384c6d4483ff53936c4d2e81588aafe2869",
+  "path": "skills/rob-janoff-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.427Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "examples/cat.md",
+    "examples/sketch-to-concepts.md",
+    "references/01-apple-process.md",
+    "references/02-case-studies.md",
+    "references/03-rules-and-typography.md",
+    "references/04-drawing-and-tests.md"
+  ],
+  "excluded": [
+    {
+      "path": "examples/",
+      "files": 6,
+      "kb": 57,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 14,
+      "kb": 56,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

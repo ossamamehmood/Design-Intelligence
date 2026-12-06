@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/wondelai/skills/tree/436074a61568d7805e94607bdedec4a73784a6da/top-design",
+  "repo": "https://github.com/wondelai/skills",
+  "branch": "main",
+  "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+  "path": "top-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.250Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/animation-patterns.md",
+    "references/case-studies.md",
+    "references/layout-systems.md",
+    "references/technical-stack.md",
+    "references/typography.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

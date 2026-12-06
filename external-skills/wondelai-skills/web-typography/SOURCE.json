@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/wondelai/skills/tree/436074a61568d7805e94607bdedec4a73784a6da/web-typography",
+  "repo": "https://github.com/wondelai/skills",
+  "branch": "main",
+  "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+  "path": "web-typography",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.262Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/css-implementation.md",
+    "references/evaluating-typefaces.md",
+    "references/pairing-strategies.md",
+    "references/responsive-typography.md",
+    "references/typeface-anatomy.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

@@ -23,11 +23,11 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-758%20vetted-1F2937?style=flat-square" />
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-28%20tools-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-783%20vetted-1F2937?style=flat-square" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-172%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
 </p>
@@ -38,6 +38,13 @@
 </p>
 
 ---
+
+## What's new in 2.2
+
+- **A skill builder.** Describe a job and DI writes the SKILL.md, or hand it one to improve. It learns from DI's library and from open-source skills on GitHub, and every reference is security-scanned before a model reads it. Open [`/skills`](https://di-studio.vercel.app/skills), or call `build_skill` from any MCP app.
+- **No unscanned skills.** Every skill folder has a hash in `skills.lock.json`, written only after DI's security scan passes it. CI fails on anything added or edited without a scan.
+- **25 new skills** (783 bundled), including logo method, Swiss posters, print layout, infographics, maps and colour.
+- **Invented web addresses are caught,** and the website numbers now come from the real data. Full notes in the [changelog](CHANGELOG.md).
 
 ## What's new in 2.1
 
@@ -147,13 +154,13 @@ claude mcp add --transport http design-intelligence https://di-studio.vercel.app
 
 It offers `design`, `refine_design`, `list_formats` and `design_rules`, runs on DI's free models under the same daily allowance as the Studio, and returns a self-contained HTML file plus a Studio link to edit and export it. Per-app steps (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf, Codex, stdio-only apps) are on [/connect](https://di-studio.vercel.app/connect). Prefer plain HTTP? `POST /api/v1/design` ([OpenAPI](https://di-studio.vercel.app/api/openapi.json)).
 
-To run the full toolset (27 tools) on your own machine:
+To run the full toolset (29 tools) on your own machine:
 
 | Your AI | How it connects | Set up with |
 |---|---|---|
 | Claude Code / Desktop, Cursor, VS Code Copilot, Windsurf, Codex, Gemini CLI, Cline, Continue, Zed, Goose, LM Studio, OpenCode | MCP over stdio | `di connect <client>` |
 | ChatGPT (developer mode), claude.ai connectors | MCP over Streamable HTTP | `di serve` + an HTTPS tunnel + `DI_API_TOKEN` |
-| Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain | REST + OpenAPI 3.1 (27 operations) | `https://<host>/openapi.json` |
+| Custom GPT Actions, Dify, Coze, n8n, Zapier, LangChain | REST + OpenAPI 3.1 (28 operations) | `https://<host>/openapi.json` |
 | Any model with function calling | OpenAI, Anthropic and Gemini tool schemas | `di tools --format openai\|anthropic\|gemini` |
 | DeepSeek, GLM, Qwen, Kimi, Mistral, Llama… driving DI | DI's own agent loop | `di agent "<goal>" --provider deepseek` |
 | Anything with a shell | CLI, JSON out | `di call <tool> @input.json` |
@@ -285,12 +292,12 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 758 vetted skills ship inside the repo, so a fresh clone has them all.
+DI connects 1,803 skills to its pipeline and makes every one usable from any AI. DI's 25 packs and 783 vetted skills ship inside the repo, so a fresh clone has them all.
 
 | Tier | What it is | Trust |
 |---|---|---|
 | **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-vercel-grade-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
-| **Vetted packs** ([`external-skills/`](external-skills), 758, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
+| **Vetted packs** ([`external-skills/`](external-skills), 783, listed in [`catalog.json`](external-skills/catalog.json)) | See the table below | Reviewed, commit-pinned, licensed, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 <details>
@@ -438,7 +445,7 @@ Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, the
 ## Tools
 
 <details>
-<summary><b>All 28 tools</b> (the same registry feeds MCP, REST, OpenAPI, function calling, the CLI and the agent)</summary>
+<summary><b>All 29 tools</b> (the same registry feeds MCP, REST, OpenAPI, function calling, the CLI and the agent)</summary>
 
 | Group | Tools |
 |---|---|
@@ -447,7 +454,7 @@ Honest limits are listed in [CAPABILITIES.md](CAPABILITIES.md). For example, the
 | Direction & parts | `di_analyze_brief`, `di_creative_directions`, `di_color_palette`, `di_type_system`, `di_design_tokens`, `di_logo_concepts` |
 | Motion, 3D & video | `di_motion_system`, `di_spring_easing`, `di_3d_scene`, `di_motion_video` |
 | Quality | `di_audit_design`, `di_fix_design`, `di_critique_design`, `di_check_contrast` |
-| Skills | `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource`, `di_run_skill_script` (local only, approval-gated) |
+| Skills | `di_skill_plan`, `di_search_skills`, `di_load_skill`, `di_read_skill_resource`, `di_check_skill`, `di_run_skill_script` (local only, approval-gated) |
 | Knowledge & learning | `di_search_knowledge`, `di_brand_systems`, `di_record_feedback`, `di_capabilities` |
 
 </details>
@@ -569,7 +576,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 ## Credits & licences
 
 - **Design Intelligence:** [MIT](LICENSE), © 2026 Ossama Mehmood. Use it, change it and ship it, commercial work included.
-- **Bundled third-party skills:** 758 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
+- **Bundled third-party skills:** 783 vetted skills, each keeping its own licence and attribution in its folder (`SOURCE.json`, plus a NOTICE where the licence asks for one).
   - Apache-2.0: Anthropic's skills, Impeccable, Google Stitch, Open Design and UI UX Pro Max's `ui-styling`.
   - MIT: Hallmark, Taste Skill, UI UX Pro Max, Emil Kowalski, three.js skills (CloudAI-X), Addy Osmani's web-quality skills, Vercel, GreenSock, jakubkrehel and Corey Haines' conversion skills.
   - Uizze: MIT / Apache-2.0.

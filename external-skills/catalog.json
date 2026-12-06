@@ -6820,5 +6820,230 @@
     "skillPath": "skills/collateral-design/SKILL.md",
     "license": "MIT",
     "category": "graphic_brand"
+  },
+  {
+    "id": "build-design-system",
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "branch": "main",
+    "skillPath": "skills/build-design-system/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "make-font",
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "branch": "main",
+    "skillPath": "skills/make-font/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "make-logo",
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "branch": "main",
+    "skillPath": "skills/make-logo/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "token-mapping",
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "branch": "main",
+    "skillPath": "skills/token-mapping/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "ui-review",
+    "owner": "arla6ka",
+    "repo": "design.how",
+    "branch": "main",
+    "skillPath": "skills/ui-review/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-everyday-things",
+    "owner": "wondelai",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "design-everyday-things/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "steve-jobs-design-review",
+    "owner": "wondelai",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "steve-jobs-design-review/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "top-design",
+    "owner": "wondelai",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "top-design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "web-typography",
+    "owner": "wondelai",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "web-typography/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "raphaelsalaja-alignment",
+    "owner": "raphaelsalaja",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/alignment/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "raphaelsalaja-color",
+    "owner": "raphaelsalaja",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/color/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "raphaelsalaja-icons",
+    "owner": "raphaelsalaja",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/icons/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "raphaelsalaja-restraint",
+    "owner": "raphaelsalaja",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/restraint/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "swiss-poster",
+    "owner": "adewale",
+    "repo": "swiss-poster-skill",
+    "branch": "main",
+    "skillPath": "swiss-poster/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "poster-style-transfer",
+    "owner": "jiemianduan",
+    "repo": "poster-style-transfer",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "information-is-beautiful",
+    "owner": "karefined-eng",
+    "repo": "information-is-beautiful-skill",
+    "branch": "main",
+    "skillPath": "skills/information-is-beautiful/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "metaphorical-translation",
+    "owner": "karefined-eng",
+    "repo": "information-is-beautiful-skill",
+    "branch": "main",
+    "skillPath": "skills/metaphorical-translation/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "epic-infographics",
+    "owner": "OrRon",
+    "repo": "EpicInfographics",
+    "branch": "main",
+    "skillPath": "skills/epic-infographics/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "map-design",
+    "owner": "ashishkaloge",
+    "repo": "map-design",
+    "branch": "main",
+    "skillPath": "skills/map-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rob-janoff-design",
+    "owner": "carrapido",
+    "repo": "rob-janoff-design",
+    "branch": "main",
+    "skillPath": "skills/rob-janoff-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "folio",
+    "owner": "stanesjenson11-lgtm",
+    "repo": "Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine",
+    "branch": "main",
+    "skillPath": "skills/folio/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "pristine",
+    "owner": "dhruvjainin",
+    "repo": "pristine",
+    "branch": "main",
+    "skillPath": "skills/pristine/SKILL.md",
+    "license": "Apache-2.0",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "spacing-skill",
+    "owner": "buidangminh23",
+    "repo": "spacing-skill",
+    "branch": "main",
+    "skillPath": "skills/spacing-skill/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "victor-design",
+    "owner": "victorzhang016-code",
+    "repo": "victor-design",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "huatu-skill",
+    "owner": "ythx-101",
+    "repo": "huatu-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
   }
 ]

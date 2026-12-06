@@ -540,6 +540,16 @@
     "quality": 85
   },
   {
+    "name": "alignment",
+    "description": "Measures a running page for edges, gaps, centring and radii that miss by a pixel or two, then judges visual weight and returns a numbered report with proof.",
+    "path": "@di/external-skills/raphaelsalaja-skills/raphaelsalaja-alignment/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
     "name": "alt-text-headings",
     "description": "Alt text, SVGs, figures, charts, heading order, page titles and landmarks.",
     "path": "@di/external-skills/Community-Access-accessibility-agents/alt-text-headings/SKILL.md",
@@ -1440,6 +1450,16 @@
     "quality": 65
   },
   {
+    "name": "build-design-system",
+    "description": "Use when someone wants a design system built from the UI an app already ships, or one phase of it, such as \"extract tokens from the app\", \"add states to our Button\", \"replace the hardcoded colors with tokens\" or \"start a design system\". Moving screens onto an existing system's components is migrate-design-system. A vague whole-app ask goes to design-system-boss.",
+    "path": "@di/external-skills/arla6ka-design.how/build-design-system/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "build-interactive-particle-trail",
     "description": "Build a cursor or touch particle interaction that emits by distance along the traveled segment into a recycled GPU point pool, with optional keyboard-triggered bursts. Use for interactive particle trails, pollen lifted from a surface, dust disturbed by a pointer, hover particle bursts, and discrete motes whose spacing must stay consistent at different gesture speeds.",
     "path": "@di/external-skills/MengTo-Skills/build-interactive-particle-trail/SKILL.md",
@@ -1658,6 +1678,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "color",
+    "description": "Holds text and control contrast to exact ratios, routes colour through role tokens and gives dark mode its own palette.",
+    "path": "@di/external-skills/raphaelsalaja-skills/raphaelsalaja-color/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "color-mode-and-theme",
@@ -2340,6 +2370,16 @@
     "quality": 85
   },
   {
+    "name": "design-everyday-things",
+    "description": "Apply foundational design principles: affordances, signifiers, constraints, feedback, and conceptual models. Use when the user mentions \"why is this confusing\", \"affordance\", \"error prevention\", \"discoverability\", \"human-centered design\", \"mental model\", \"mapping\", \"seven stages of action\", \"users keep making mistakes\", \"this is unintuitive\", or \"people cant figure out how to use it\". Also trigger when reducing product complexity or feature creep. Covers the gulfs of execution and evaluation. For usability scoring, see ux-heuristics. For iOS-specific patterns, see ios-hig-design.",
+    "path": "@di/external-skills/wondelai-skills/design-everyday-things/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "design-first-ui-prompting",
     "description": "Use when you need design-first, spec-driven, skimmable prompts for UI generation. Covers prompt structure, constraints, variations, typography/spacing rules, and iteration workflow for consistent UI outputs.",
     "path": "@di/external-skills/MengTo-Skills/design-first-ui-prompting/SKILL.md",
@@ -2488,6 +2528,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "design-spacing-rhythm",
+    "description": "The most complete spacing & alignment skill for AI-generated UI and written documents. Reads the layout, sets three dials (SPACING_STEP / DENSITY / ALIGNMENT_RIGOR), derives ONE scale, and lets proximity carry meaning — establishing a spacing scale, vertical rhythm, optical alignment, whitespace hierarchy, responsive/fluid density, accessibility floors, component recipes, document & long-form (Word / Docs / PDF / Markdown) spacing, and an anti-slop checklist. Every rule is CONTEXTUAL: read the situation, then pull only what fits. Not a blanket \"add more padding\" pass.",
+    "path": "@di/external-skills/buidangminh23-spacing-skill/spacing-skill/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "design-sprint-plan",
@@ -3100,6 +3150,16 @@
     "quality": 85
   },
   {
+    "name": "epic-infographics",
+    "description": "Create polished, professional infographic images from data, facts, or a topic. Builds a self-contained HTML/CSS+SVG page in one of several fully-specified design languages, renders it to PNG with a bundled script, then reviews and fixes its own output. Can also choreograph the same file with CSS animation and render it to MP4/GIF. Use when the user asks for an infographic, a visual summary, a stats poster, a social graphic, a one-pager image, an animated infographic or short data video, or \"turn this data into an image.\"",
+    "path": "@di/external-skills/OrRon-EpicInfographics/epic-infographics/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "error-handling-ux",
     "description": "Design error prevention, detection, and recovery across a product — message content, placement, and escape routes. Use when errors span multiple flows. For validation inside a single form, use `form-design`.",
     "path": "@di/external-skills/Owl-Listener-designer-skills/error-handling-ux/SKILL.md",
@@ -3274,6 +3334,16 @@
     "description": "Turn a user flow into an end-to-end test with a UX budget — the test fails when the happy path needs more clicks, fields or page loads than allowed, so UX regressions break CI the way performance regressions do. Playwright by default, adapted to Cypress or the project's existing E2E setup. Use when asked to test a flow, add a click budget, keep onboarding, signup or checkout from getting longer, or after a happy-path audit sets a budget.",
     "path": "@di/external-skills/Trystan-SA-claude-design-system-prompt/flow-test/SKILL.md",
     "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "folio",
+    "description": "Design print-grade magazines, brochures, company profiles, annual reports, catalogs, newsletters, e-books, posters, flyers, trifolds and trade-show panels as paged HTML rendered to PDF, plus a Canva-editable version, that do not look AI-generated or templated. Use it whenever the user wants to create, redesign or restyle any multi-page print or PDF piece, especially \"make a magazine / brochure / poster from this PDF, text or website\": folio then guides them step by step (logo, colour palettes suggested from the logo, one of its signed-off styles such as sports, editorial, pop or business, their photos and where each goes, contacts, a page plan to approve, a first look). Also use it when they hand over raw content, photos, a logo, reference images to copy 1:1, pencil layout sketches or an old PDF to redesign; to critique or preflight a layout; to pick a palette; to grade or source imagery; or to write and humanize brochure copy. Not for websites, app UI or slide decks.",
+    "path": "@di/external-skills/stanesjenson11-lgtm-Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine/folio/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3820,6 +3890,16 @@
     "quality": 85
   },
   {
+    "name": "huatu-skill",
+    "description": "Turn articles, research, notes, data, or existing drafts into clear Xiaohongshu carousel images or self-contained ELI5 visual explainer HTML. Use for 小红书图文、小红书轮播图、信息卡片、知识型笔记、研究型长图, responsive mechanism explainers, local PNG/HTML rendering, and checks for typography, hierarchy, overflow, sources, simplification boundaries, and safe self-contained delivery.",
+    "path": "@di/external-skills/ythx-101-huatu-skill/huatu-skill/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "hue",
     "description": "Meta-skill that generates new design language skills. Works on Claude Code and Codex. Use when the user says 'create a design skill', 'generate design language', 'new design system skill', 'design skill inspired by X', 'design skill from this screenshot', '/hue', or 'use hue'. Also triggers for 'remix my design skill' or 'make my skill more X'.",
     "path": "@di/external-skills/dominikmartn-hue/hue/SKILL.md",
@@ -3848,6 +3928,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 70
+  },
+  {
+    "name": "icons",
+    "description": "Draws a missing icon or adds one the set lacks, in the project's own style measured from every icon the set already has, then shows the whole set on one sheet.",
+    "path": "@di/external-skills/raphaelsalaja-skills/raphaelsalaja-icons/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
   },
   {
     "name": "ideagram",
@@ -4094,6 +4184,16 @@
     "description": "Design content structure, hierarchy, labelling, and the navigation model. Use when organising what exists. For the UI that exposes it use `navigation-patterns` (interaction-design); for user-generated grouping evidence use `card-sort-analysis` (design-research).",
     "path": "@di/external-skills/Owl-Listener-designer-skills/information-architecture/SKILL.md",
     "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "information-is-beautiful",
+    "description": "Turn raw data into beautiful, honest, and emotionally resonant information design — editorial-quality charts, graphs, plots, infographics, KPI dashboards, and data-driven layouts for slides, decks, reports, and the web. Use whenever the user asks to plot, graph, chart, or visualize data (CSV, tables, metrics), pick the right chart type, diagnose audience emotional friction, or fix a chart, dashboard, or report visual that looks cluttered, misleading, ugly, or off — including matplotlib, plotly, d3, recharts, ECharts, and SVG work. Not for general page styling — landing pages and marketing sites belong to other skills; this one owns the charts and data layouts inside any page or deck. An original synthesis of David McCandless' public design philosophy, never a copy of the book.",
+    "path": "@di/external-skills/karefined-eng-information-is-beautiful-skill/information-is-beautiful/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -4560,6 +4660,36 @@
     "quality": 85
   },
   {
+    "name": "make-font",
+    "description": "Use when someone wants their own font made from fonts they like, such as \"make me a font like these\", \"/make-font\" or \"build a typeface from these screenshots\". It measures the references, fits the closest open-licence font to them, checks it, and delivers an OFL font with web files and a font book. It never copies outlines.",
+    "path": "@di/external-skills/arla6ka-design.how/make-font/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "make-logo",
+    "description": "Use when someone wants a logo, mark or wordmark for their product, such as \"make me a logo\", \"/make-logo\" or \"a logo like these but ours\". It learns proportions from logos they like and from Are.na, builds original marks from shapes and open fonts, traces the strongest ones and changes them to fit the idea, sets wordmarks in display fonts, and delivers a logo book of six directions.",
+    "path": "@di/external-skills/arla6ka-design.how/make-logo/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active",
+    "quality": 90
+  },
+  {
+    "name": "map-design",
+    "description": "Make real, accurate maps as one self-contained HTML, SVG and PNG. Choropleths by country, state, province or US county, or by any boundaries in the user's own GeoJSON, TopoJSON or KML (districts, ZIP codes, wards, constituencies, sales territories); bubble, spike and point maps; routes, voyages and GPS tracks from GPX; flow maps; locator maps with an inset globe; and OpenStreetMap city posters. Use whenever the user asks for a map, a \"where is\" graphic, data by country/state/county/region/district, a trip, flight, run or ride, a city poster, or any geographic visualization. Ships Natural Earth, US Census and OurAirports data, so coastlines, borders and coordinates are real rather than drawn from memory.",
+    "path": "@di/external-skills/ashishkaloge-map-design/map-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "marketing-psychology",
     "description": "When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tactic is honest: biases, mental models, anchoring, social proof, scarcity, loss aversion, framing. For a page, see cro. For pricing tactics, see pricing. For copy, see copywriting.",
     "path": "@di/external-skills/coreyhaines31-marketingskills/marketing-psychology/SKILL.md",
@@ -4638,6 +4768,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "metaphorical-translation",
+    "description": "Map data visualizations to physical metaphors instead of generic shapes — Data is physical; context has weight. Transform rectangles and circles into semantic forms that carry meaning.",
+    "path": "@di/external-skills/karefined-eng-information-is-beautiful-skill/metaphorical-translation/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
   },
   {
     "name": "metrics-definition",
@@ -5440,6 +5580,16 @@
     "quality": 75
   },
   {
+    "name": "poster-style-transfer",
+    "description": "Analyze an uploaded or local reference poster, extract its reusable design system, and transpose that system to an original poster with a new theme, title, subtitle, or campaign copy.",
+    "path": "@di/external-skills/jiemianduan-poster-style-transfer/poster-style-transfer/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "presentation-deck",
     "description": "Structure a design presentation for a specific audience and decision. Use when presenting internally. For a portfolio narrative use `case-study`; for the written argument use `design-rationale`.",
     "path": "@di/external-skills/Owl-Listener-designer-skills/presentation-deck/SKILL.md",
@@ -5464,6 +5614,16 @@
     "description": "Use when designing or rewriting a high-converting SaaS pricing page (structure, plan design, copywriting, SEO/AEO, FAQs, layout patterns, experiments). Includes checklists, templates, and common pitfalls.",
     "path": "@di/external-skills/MengTo-Skills/pricing-page/SKILL.md",
     "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "pristine",
+    "description": "Make web UI pristine. Use when the user wants to document a product's design context (DESIGN.md), critique or rate a UI, screenshot, URL, or file, design a new page/component/flow from scratch or redesign an existing one, see several live layout variants of a page to choose from, or polish/improve any web interface: sites, apps, components, docs, blogs, landing pages, dashboards, charts. Covers hierarchy, layout, typography, color, dark mode, responsive/mobile, 60fps motion and micro-transitions, accessibility, UX copy, edge cases, and performance, including a goal-driven loop that measures load and page transitions across network speeds and devices until the page is fast enough. Commands: init, critique, design, polish, perf (bare invocation routes by intent). Not for native iOS/Android or backend-only work.",
+    "path": "@di/external-skills/dhruvjainin-pristine/pristine/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -5770,6 +5930,16 @@
     "quality": 85
   },
   {
+    "name": "restraint",
+    "description": "Ships the smallest thing that does the job and deletes what nobody asked for.",
+    "path": "@di/external-skills/raphaelsalaja-skills/raphaelsalaja-restraint/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
     "name": "reveal-hover-effect",
     "description": "Build cursor-following spotlight reveals that expose a second aligned image through a soft radial mask. Use for hover-to-color, before-and-after, x-ray, material, texture, product-detail, and illustrated hero effects where a desaturated or embossed base image should remain visible while another treatment follows an eased pointer.",
     "path": "@di/external-skills/MengTo-Skills/reveal-hover-effect/SKILL.md",
@@ -5798,6 +5968,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 65
+  },
+  {
+    "name": "rob-janoff-design",
+    "description": "Design logos, logomarks, monograms and SVG graphics by applying the complete methodology from Rob Janoff's book \"Taking a Bite out of the Apple\", drawing each mark as a vectorized silhouette and closing with a self-critique of where the logo or brand identity could be renewed. Use it whenever the user asks to create a logo, design a brand icon, vectorize a concept as SVG, critique or evaluate a logo or visual identity, or refresh an existing logo.",
+    "path": "@di/external-skills/carrapido-rob-janoff-design/rob-janoff-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "rossark-motion-skill",
@@ -6190,6 +6370,16 @@
     "quality": 85
   },
   {
+    "name": "steve-jobs-design-review",
+    "description": "Review designs, products, and features with Steve Jobs' standards: ruthless simplicity, focus, and end-to-end excellence. Use when the user mentions \"Steve Jobs review\", \"design review\", \"product review\", \"what would Steve do\", \"insanely great\", \"this feels too complicated\", \"too many features\", \"product taste\", \"saying no\", or \"is this good enough to ship\". Also trigger when critiquing a UI, feature, or roadmap for focus and simplicity, cutting scope to the essential, or pressure-testing the whole experience from first run to daily use. Covers the simplicity audit, the no list, design-is-how-it-works, end-to-end ownership, demo culture, and a Jobs-style review protocol with binary verdicts. For visual design fundamentals, see refactoring-ui. For usability audits, see ux-heuristics. For detail polish, see microinteractions.",
+    "path": "@di/external-skills/wondelai-skills/steve-jobs-design-review/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "sticky-and-fixed-elements",
     "description": "Sticky headers, bottom toolbars, floating action buttons and pinned table headers. Use when deciding what stays on screen while the user scrolls.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/sticky-and-fixed-elements/SKILL.md",
@@ -6333,6 +6523,16 @@
     "name": "swiss-design",
     "description": "Apply a Swiss International Style design system using Tailwind CSS. Use when asked to style a webpage, clean up a UI, apply a design system, make something look great, or when the user references Swiss design, grotesque fonts, Helvetica, grid systems, modernist typography, or 1960s/1950s design aesthetics. Implements IBM Plex Sans typography, stone color palette, opacity-based hierarchy, generous whitespace, and structured grid layouts.",
     "path": "@di/external-skills/zeke-swiss-design-skill/swiss-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "swiss-poster",
+    "description": "Apply a Swiss Poster design system using Tailwind CSS. Use when asked to style a webpage with poster-style layouts where one dominant graphic event breaks the grid, overlaps, bleeds/crops at the edge, uses microtype, hard figure/ground contrast, and extreme typographic scale. Implements IBM Plex Sans, stone color palette, opacity hierarchy, and compositional techniques from Weingart, Troxler, Hofmann, and Odermatt & Tissi.",
+    "path": "@di/external-skills/adewale-swiss-poster-skill/swiss-poster/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -6710,6 +6910,16 @@
     "quality": 75
   },
   {
+    "name": "token-mapping",
+    "description": "Use to report how hardcoded style values on a page, file or diff map onto a project's existing design tokens, such as \"are we using our tokens here\", \"which hardcoded colors map to which tokens\", a token audit or planning a token migration. It never edits. Replacing the values is build-design-system.",
+    "path": "@di/external-skills/arla6ka-design.how/token-mapping/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "tokens",
     "description": "Audit or establish the project's 3-layer token spine. Invoke when the user asks for tokens on their UI, or mentions 'tokens' alongside design / UI / frontend work.",
     "path": "@di/external-skills/educlopez-ui-craft/tokens/SKILL.md",
@@ -6718,6 +6928,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "top-design",
+    "description": "Create award-winning, immersive web experiences at the level of Awwwards-featured agencies. Use when the user mentions \"Awwwards quality\", \"make my site stunning\", \"scroll animations\", \"parallax storytelling\", \"cinematic web design\", \"portfolio site\", or \"brand experience\". Also trigger when elevating a standard landing page into a memorable digital experience. Covers dramatic typography, purposeful motion, scroll-based composition, and performance-optimized animation. For foundational UI, see refactoring-ui. For type selection, see web-typography.",
+    "path": "@di/external-skills/wondelai-skills/top-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "training",
@@ -6888,6 +7108,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "ui-review",
+    "description": "Use to critique a screen, flow, prototype or running build, accessibility included, and rank what is broken, such as \"check this page before I ship\", \"is this flow ready\", \"is it accessible\", keyboard or screen-reader checks, \"it feels off on my phone\" or \"it feels janky\". Not for token compliance, which is token-mapping.",
+    "path": "@di/external-skills/arla6ka-design.how/ui-review/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "ui-styling",
@@ -7210,6 +7440,16 @@
     "quality": 95
   },
   {
+    "name": "victor-design-system",
+    "description": "证据驱动的跨载体视觉设计与交付系统。用于海报、图文/社交内容、PPT/演示和产品 UI：理解主题与情绪，学习优秀人工参考，选择有依据且足够丰富的设计手法，制作 HTML 母版并完成可编辑交付与审查。",
+    "path": "@di/external-skills/victorzhang016-code-victor-design/victor-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active",
+    "quality": 80
+  },
+  {
     "name": "visual-emphasis-and-hierarchy",
     "description": "Size, colour, weight and position mark what matters most. Use when designing button groups, CTAs, cards, dashboards or any layout with a primary action.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/visual-emphasis-and-hierarchy/SKILL.md",
@@ -7318,6 +7558,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "web-typography",
+    "description": "Select, pair, and implement typefaces for web projects. Use when the user mentions \"font pairing\", \"which typeface\", \"line height\", \"responsive typography\", \"web font loading\", \"type hierarchy\", \"variable fonts\", \"FOUT/FOIT\", \"typographic scale\", or \"the text is hard to read\". Also trigger when choosing between system fonts and web fonts, optimizing font-loading performance, or designing readable long-form content. Covers readability evaluation, CSS implementation, and performance optimization. For overall UI design systems, see refactoring-ui. For dramatic typographic experiences, see top-design.",
+    "path": "@di/external-skills/wondelai-skills/web-typography/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "web-video-presentation",

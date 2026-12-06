@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/karefined-eng/information-is-beautiful-skill/tree/414817340bc0626a52a1fda272394060cab3f611/skills/metaphorical-translation",
+  "repo": "https://github.com/karefined-eng/information-is-beautiful-skill",
+  "branch": "main",
+  "commit": "414817340bc0626a52a1fda272394060cab3f611",
+  "path": "skills/metaphorical-translation",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.331Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

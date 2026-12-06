@@ -235,3 +235,11 @@ describe('copy judge', () => {
     assert.ok(judgeWords('<h1>Nightjar</h1><p>Moody, warm, a little playful.</p>', brief, 'Nightjar').penalty >= 12);
   });
 });
+
+test('invented web addresses and social handles are caught; ones from the brief are fine', async () => {
+  const { inventedFacts } = await import('../lib/prompt');
+  const brief = 'A poster for Blue Room, a jazz club in Manchester: Friday late session with the Ama Owusu Trio, 9pm.';
+  assert.deepEqual(inventedFacts('<h1>Ama Owusu Trio</h1><p>Friday, 9pm</p><p>blueroom.co.uk</p><p>@blueroommcr</p>', brief), ['blueroom.co.uk', '@blueroommcr']);
+  assert.deepEqual(inventedFacts('<p>www.kiln.studio/book</p><p>hello@kiln.studio</p><p>@kilnlisbon</p>', 'Kiln, Lisbon. Site kiln.studio, email hello@kiln.studio, Instagram @kilnlisbon'), []);
+  assert.deepEqual(inventedFacts('<p>Built with Node.js and Next.js. Version 2.0, 3.5x faster, e.g. on mobile.</p>', 'an app'), []);
+});

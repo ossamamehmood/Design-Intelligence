@@ -4,7 +4,7 @@ Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepS
 
 ## Using DI as a tool
 
-DI is an autonomous design studio exposed as 28 tools. Connect it one of three ways:
+DI is an autonomous design studio exposed as 29 tools. Connect it one of three ways:
 
 | You are… | Connect via | Entry point |
 |---|---|---|
@@ -74,6 +74,7 @@ DI is an autonomous design studio exposed as 28 tools. Connect it one of three w
     - Text only: instructions, references, data and licences. Never executables or large assets.
     - Each skill needs a `SOURCE.json` (repo, commit, licence, `excluded` with reasons, `diEquivalents`).
     - Add one entry to `external-skills/catalog.json` (the vetted list). `tests/skills.test.ts` checks that the catalog and folders match, plus licences, size and the no-executables rule.
+    - Every skill folder (`skills/` and `external-skills/`) must be in `skills.lock.json`, which only `npm run skills:lock` writes, and only after DI's security scan finds nothing high. Adding or editing a skill by hand fails `npm run audit:skills` and CI until it is scanned again. Never edit the lock by hand.
   - Never let an LLM be enabled implicitly: providers are opt-in via `DI_LLM_PROVIDER`.
   - Generated pages must pass `auditDesign` (≥ 85, no serious a11y issues). Look at the screenshots, not just the score.
   - Motion rules:

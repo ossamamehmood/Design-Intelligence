@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/adewale/swiss-poster-skill/tree/887cbec3078f86a688e81646934299618eb75225/swiss-poster",
+  "repo": "https://github.com/adewale/swiss-poster-skill",
+  "branch": "main",
+  "commit": "887cbec3078f86a688e81646934299618eb75225",
+  "path": "swiss-poster",
+  "license": "MIT",
+  "importedAt": "2026-12-06T07:37:08.304Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/components.md",
+    "references/design-system.md",
+    "references/prompting.md",
+    "references/research.md",
+    "references/tailwind-config.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

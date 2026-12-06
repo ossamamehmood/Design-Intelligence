@@ -10,11 +10,13 @@ export function GET() {
 
 ## Use DI from an AI app
 
-- Remote MCP server (no key): ${SITE}/api/mcp  (tools: design, refine_design, list_formats, design_rules)
+- Remote MCP server (no key): ${SITE}/api/mcp  (tools: design, refine_design, list_formats, design_rules, find_skills, check_skill, build_skill)
 - HTTP API: POST ${SITE}/api/v1/design  with JSON {"brief": "...", "format": "landing"}  -> {"html": "...", "studio_url": "..."}
 - OpenAPI: ${SITE}/api/openapi.json
 - Setup for Claude, ChatGPT, Cursor, VS Code, Gemini CLI and more: ${SITE}/connect
 - Studio (edit visually, export to Figma, PNG, PDF, PowerPoint): ${SITE}/studio
+- Skill builder (write, improve and check Agent Skills; every reference is security-scanned first): ${SITE}/skills
+- Check a skill over HTTP: POST ${SITE}/api/skills/check  with JSON {"skill": "<SKILL.md>"} or {"url": "<GitHub link>"}
 
 ## Formats
 
