@@ -77,19 +77,20 @@ h2 {
   font-weight: 500;
 }
 
-/* Selection boxes: the outline and four handles a design tool draws around the thing you picked. */
+/* Selection box: the outline and four handles a design tool draws around the thing you picked. Only the sample on
+   the brand page draws it; the landing page keeps its frames clean. */
 .sel-box,
 .sel-hover {
   position: relative;
 }
-.sel-box::before,
-.sel-hover::before {
+.sel-box.m-sel::before {
   --h: var(--ink);
   content: '';
   position: absolute;
   inset: -12px;
   pointer-events: none;
   z-index: 2;
+  opacity: 0.85;
   background:
     linear-gradient(var(--h), var(--h)) left 1px top 1px / 5px 5px no-repeat,
     linear-gradient(var(--h), var(--h)) right 1px top 1px / 5px 5px no-repeat,
@@ -103,18 +104,6 @@ h2 {
     linear-gradient(var(--accent), var(--accent)) left 3px bottom 3px / calc(100% - 6px) 1px no-repeat,
     linear-gradient(var(--accent), var(--accent)) left 3px top 3px / 1px calc(100% - 6px) no-repeat,
     linear-gradient(var(--accent), var(--accent)) right 3px top 3px / 1px calc(100% - 6px) no-repeat;
-}
-.sel-hover::before {
-  inset: -4px;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.sel-hover:hover::before,
-.sel-hover:focus-within::before {
-  opacity: 1;
-}
-.sel-box::before {
-  opacity: 0.85;
 }
 
 /* ============================================================================================ nav */
