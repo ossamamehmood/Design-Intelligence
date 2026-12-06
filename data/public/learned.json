@@ -1,24 +1,158 @@
 {
   "version": 1,
   "updatedAt": "2026-12-06",
-  "events": 16,
+  "events": 39,
   "prior": {
-    "mean": 3.5,
+    "mean": 3.2,
     "strength": 8
   },
-  "skills": {},
-  "archetypes": {},
-  "fontPairings": {},
-  "hues": [],
-  "jobs": {},
+  "skills": {
+    "auteur": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "brand": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "brand-guidelines": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "brand-identity": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "build-awwwards-quality-sites": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "design": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "design-taste-frontend": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "di-brand-identity": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "di-graphic-design": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "di-landing-pages": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "di-web-design": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "landing-page": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "layout-grid": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "logo-design": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "sp-brand-kit": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "taste-design": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    }
+  },
+  "archetypes": {
+    "swiss-precision": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    }
+  },
+  "fontPairings": {
+    "swiss-inter": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    }
+  },
+  "hues": [
+    {
+      "hue": 270,
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    }
+  ],
+  "jobs": {
+    "brand": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    },
+    "landing": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.2,
+      "weight": 1
+    }
+  },
   "models": {
     "kilo:baidu/ernie-5.5-flash-preview:free": {
-      "n": 16,
-      "ok": 16,
-      "rate": 1,
-      "reliability": 0.952,
-      "p50ms": 20559,
-      "fails": {},
+      "n": 23,
+      "ok": 20,
+      "rate": 0.87,
+      "reliability": 0.857,
+      "p50ms": 29532,
+      "fails": {
+        "rate": 3
+      },
       "jobs": {
         "poster": {
           "n": 3,
@@ -29,27 +163,166 @@
           "quality": 100
         },
         "landing": {
-          "n": 7,
-          "quality": 100
+          "n": 11,
+          "quality": 93.636
         },
         "social": {
-          "n": 3,
-          "quality": 97.333
+          "n": 4,
+          "quality": 96.5
         },
         "carousel": {
           "n": 1,
           "quality": 100
+        },
+        "deck": {
+          "n": 1,
+          "quality": 100
         }
       },
-      "quality": 98.867
+      "quality": 95.571
+    },
+    "huggingface:zai-org/glm-5.3-flash": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
+    },
+    "ovh:deepseek-v4.1-flash-1017": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "rate": 1
+      },
+      "quality": null
+    },
+    "kilo:nvidia/nemotron-3.5-super-vl:free": {
+      "n": 5,
+      "ok": 5,
+      "rate": 1,
+      "reliability": 0.9,
+      "p50ms": 52296,
+      "fails": {},
+      "jobs": {
+        "brand": {
+          "n": 5,
+          "quality": 75.6
+        },
+        "poster": {
+          "n": 1,
+          "quality": 100
+        },
+        "social": {
+          "n": 1,
+          "quality": 96
+        }
+      },
+      "quality": 82
     }
   },
-  "arms": {},
+  "arms": {
+    "social": {
+      "typographic-hero": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "colour-as-structure": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "*": {
+      "typographic-hero": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "colour-as-structure": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    }
+  },
   "tags": {},
   "lessons": [],
   "health": {
     "status": "ok",
     "recent": null,
     "previous": null
-  }
+  },
+  "exemplars": {
+    "social": [
+      {
+        "id": "a5cdb9e6df55",
+        "job": "social",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "motion"
+        ],
+        "qa": 96,
+        "exports": 0,
+        "score": 91.2,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-06"
+      },
+      {
+        "id": "c7852c4b4a5c",
+        "job": "social",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
+        "s": [
+          "header"
+        ],
+        "f": [
+          "svg-art",
+          "big-number"
+        ],
+        "qa": 94,
+        "exports": 0,
+        "score": 89.3,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-06"
+      }
+    ]
+  },
+  "blueprint": {
+    "on": {
+      "n": 0,
+      "a": 1,
+      "b": 1,
+      "mean": 0.5
+    },
+    "off": {
+      "n": 2,
+      "a": 3,
+      "b": 1,
+      "mean": 0.75
+    },
+    "p": 0.5
+  },
+  "retired": []
 }
