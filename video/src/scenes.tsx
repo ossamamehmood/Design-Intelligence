@@ -411,21 +411,52 @@ export const Sign: React.FC = () => {
   const word = prog(frame, CUE.lockup + 0.45, 0.8) * (1 - fold);
   const tag = prog(frame, CUE.tagline, 0.8);
   const tag2 = prog(frame, CUE.tagline + 0.45, 0.8);
+  const chip = prog(frame, CUE.tagline + 1.1, 0.7);
   const M = 168;
+  const GAP = 34 * (1 - fold);
   const scale = 1 + travel * 0.75;
-  const top = 296 + travel * (540 - M / 2 - 296);
+  // Layout, top to bottom: lockup, two-line tagline, chip. The block sits on the frame's centre line.
+  const LOCK = 232;
+  const top = LOCK + travel * (540 - M / 2 - LOCK);
   const cursorBlink = frame >= s(CUE.close + 1.5) ? blink(frame, CUE.close + 1.5) : 1;
+  // Centring without measuring: the row is only as wide as the mark, the gap and the full wordmark, and sits on the
+  // centre line (left 50%, -50%). While the wordmark is hidden, the row slides right by half of what is hidden, which is
+  // (row - mark) / 2, so the mark alone is centred; as the word wipes in, the lockup grows out evenly to both sides.
+  // translateX percentages are of the row's own width, so this holds for any font metrics.
+  const hidden = 1 - word;
+  // The mark's square starts 19/128 into its box; pull the full lockup left by half of that so its ink is centred too.
+  const shift = `calc(-50% + ${hidden * 50}% - ${hidden * (M / 2) + word * ((19 / 128) * M) / 2}px)`;
   return (
     <AbsoluteFill style={{ background: D.canvas }}>
       <Dots th={D} />
-      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% ${45 + travel * 5}%, rgba(90,92,255,${0.22 * Math.max(open, 0.35)}), transparent 42%)` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 * (1 - fold) }}>
-        <Mark size={M} open={open} cursor={(1 - open) * cursorBlink} style={{ transform: `translateX(${-travel * (11 / 128) * M * scale}px) scale(${scale})` }} />
-        <div style={{ font: `600 108px ${F.sans}`, letterSpacing: '-0.05em', color: D.text, opacity: word, transform: `translateX(${(1 - word) * -24}px)`, filter: `blur(${(1 - word) * 8}px)`, width: word * 1040, overflow: 'hidden', whiteSpace: 'nowrap' }}>Design Intelligence</div>
+      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% ${46 + travel * 4}%, rgba(90,92,255,${0.22 * Math.max(open, 0.35)}), transparent 42%)` }} />
+      <div style={{ position: 'absolute', left: '50%', top, display: 'flex', alignItems: 'center', gap: GAP, transform: `translateX(${shift})`, whiteSpace: 'nowrap' }}>
+        <Mark size={M} open={open} cursor={(1 - open) * cursorBlink} style={{ flex: 'none', transform: `translateX(${-travel * (11 / 128) * M * scale}px) scale(${scale})` }} />
+        <div
+          style={{
+            font: `600 108px ${F.sans}`, letterSpacing: '-0.05em', color: D.text, lineHeight: 1,
+            // The extra right padding keeps the optical edge of the last letter inside the mask.
+            paddingRight: '0.05em', marginRight: '-0.05em',
+            opacity: Math.min(1, word * 1.6),
+            // A soft edge, not a hard cut: the word comes out of the mark like ink through a feathered gate.
+            WebkitMaskImage: `linear-gradient(90deg, #000 ${word * 112 - 12}%, transparent ${word * 112}%)`,
+            maskImage: `linear-gradient(90deg, #000 ${word * 112 - 12}%, transparent ${word * 112}%)`,
+            filter: `blur(${hidden * 6}px)`,
+          }}
+        >
+          Design Intelligence
+        </div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 566, textAlign: 'center', font: `600 104px ${F.sans}`, letterSpacing: '-0.055em', lineHeight: 1.02, opacity: 1 - tagOut, filter: `blur(${tagOut * 8}px)` }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 502, textAlign: 'center', font: `600 104px ${F.sans}`, letterSpacing: '-0.055em', lineHeight: 1.02, opacity: 1 - tagOut, filter: `blur(${tagOut * 8}px)` }}>
         <div style={{ color: D.text, opacity: tag, transform: `translateY(${(1 - tag) * 22}px)`, filter: `blur(${(1 - tag) * 8}px)` }}>Brief in.</div>
         <div style={{ color: D.muted, opacity: tag2, transform: `translateY(${(1 - tag2) * 22}px)`, filter: `blur(${(1 - tag2) * 8}px)` }}>Finished design out.</div>
+      </div>
+      {/* The same chip the landing page opens with, so the film ends where the site begins. */}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 760, display: 'flex', justifyContent: 'center', opacity: chip * (1 - tagOut), transform: `translateY(${(1 - chip) * 14}px)` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 32px 16px 24px', borderRadius: 999, background: 'rgba(17,19,30,.72)', boxShadow: `0 0 0 1px ${D.lineStrong}`, font: `400 30px ${F.mono}`, color: D.muted, letterSpacing: '0.01em' }}>
+          <span style={{ width: 14, height: 14, borderRadius: 7, background: D.verified, boxShadow: `0 0 0 5px rgba(43,245,216,.16)` }} />
+          Free models · No API keys
+        </div>
       </div>
     </AbsoluteFill>
   );

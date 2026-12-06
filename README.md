@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.4.0" src="https://img.shields.io/badge/version-2.4.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.4.1" src="https://img.shields.io/badge/version-2.4.1-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-766%20vetted-1F2937?style=flat-square" />
@@ -480,7 +480,9 @@ The launch film was built the way the [`di-launch-film`](skills/di-launch-film) 
 
 1. **Voice first.** Eight lines in [`video/vo/script.json`](video/vo/script.json) go through Kokoro, a free open TTS model that runs on the CPU (`npm run voice`). Every cut is timed to the words in [`video/timeline.json`](video/timeline.json).
 2. **Score in code.** [`video/audio/soundtrack.py`](video/audio/soundtrack.py) synthesises the music and sound design with numpy, ducks it under the voice and masters to -14 LUFS (`npm run audio`).
-3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas. A cold open of finished pages collapses into an empty canvas, a cursor opens into the DI mark, and a real brief is typed. Direction, grid and wireframe appear, then the real Kiln page renders and gets checked at 1440, 820 and 390 px. The theme flips to light for everything else DI makes, and the film closes back on the cursor. Every artboard is real DI output, and the film carries no dates, links or model names, so it stays accurate. `npm run render` writes a 1080p H.264 file.
+3. **Picture in React.** Seven scenes in [`video/src`](video/src) play out on one design canvas. A cold open of finished pages collapses into an empty canvas, a cursor opens into the DI mark, and a real brief is typed. Direction, grid and wireframe appear, then the real Kiln page renders and gets checked at 1440, 820 and 390 px. The theme flips to light for everything else DI makes, and the film closes back on the cursor. Every artboard is real DI output, and the film carries no dates, links or model names, so it stays accurate. `npm run render` writes a 1080p H.264 file and the poster, and `./finish.sh` turns them into the web cut and the README loop.
+
+Want to change the film? [`video/README.md`](video/README.md) maps every file and walks through the common edits: copy, timing, voice, length, poster.
 
 Any AI can do the same through DI's skill tools:
 
