@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/iart-ai/kinetic-typography-skills/tree/2b79c81230c6647a344844f9ed53b6fa07f3f1f9/skills/kinetic-typography",
+  "repo": "https://github.com/iart-ai/kinetic-typography-skills",
+  "branch": "main",
+  "commit": "2b79c81230c6647a344844f9ed53b6fa07f3f1f9",
+  "path": "skills/kinetic-typography",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.798Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/reveal-recipes.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

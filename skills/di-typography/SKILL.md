@@ -21,6 +21,8 @@ Type is 90% of most interfaces. Get it right and the design is half done.
   - Warm, friendly: Nunito, Outfit, Plus Jakarta Sans, Lexend
 - Pairing rule: contrast in one axis (serif vs sans, or width, or weight), agreement in others (x-height, era, mood). Never two display faces.
 - Overuse penalty: don't reach for Inter, Roboto, Poppins, Montserrat or Open Sans for a flagship brand unless asked.
+- Reflex defaults: AI models reach for Inter, Geist and Space Grotesk, and for Fraunces or Instrument Serif whenever a brief says "premium". Those faces are fine when chosen; write one sentence on why this brand needs them. "It feels premium" is not a reason.
+- Three families at most (display, body, optional mono). Never two sans faces that are similar but not identical.
 
 ## Scale
 
@@ -30,6 +32,11 @@ Type is 90% of most interfaces. Get it right and the design is half done.
 - At most 4-5 sizes per screen. Use weight, colour and spacing for the rest.
 
 ## Set
+
+- Body text first. It's most of the reading, so settle it before headings: on the web, 15-25 px, line spacing 120-145%, and a measure that holds up at every breakpoint.
+- Paragraphs: first-line indents or space between paragraphs, never both. Don't centre running text. Justify only where the language's hyphenation makes the spacing even.
+- Headings: the smallest distinction that works. More space above a heading than below, so it belongs to what follows. No underlines, and never a heading alone at the bottom of a column or slide.
+- Emphasis: one signal at a time (italic or bold, not both), shorter than a sentence. Underline means link and nothing else.
 
 - Line length: 45-75 characters (`max-width: 65ch`).
 - Leading: body 1.5-1.7, headings 1.0-1.2, display 0.9-1.05.
@@ -46,3 +53,14 @@ Type is 90% of most interfaces. Get it right and the design is half done.
 ## Check
 
 Squint: three clear levels only. Read the page in 5 seconds: does the order of reading match the order of importance? Zoom to 200%: nothing clips or overlaps.
+
+## Type in motion
+
+- Pick the unit by length: characters for a word or two, words for a line, lines for a paragraph. Per-character reveals on long copy feel busy.
+- Stagger lines 60-100 ms apart, words 40-70 ms, characters 20-40 ms, and keep the whole reveal near 800 ms.
+- Enter with a strong ease-out (for example `cubic-bezier(0.16, 1, 0.3, 1)`). A blur-in (12 px to 0 with opacity) reads as a focus pull; keep it short.
+- Check the start, middle and end frames: no clipped descenders, masks that fully hide the baseline, no flash of fallback font, and line breaks that match the final layout.
+
+## Sources
+
+The body text, paragraph, heading and emphasis rules follow danium/practicaltypography (MIT), a working summary of Butterick's Practical Typography. Type in motion draws on iart-ai/kinetic-typography-skills (MIT). Both are vendored in `external-skills/`.

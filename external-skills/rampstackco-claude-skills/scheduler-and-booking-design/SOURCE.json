@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/scheduler-and-booking-design",
+  "repo": "https://github.com/rampstackco/claude-skills",
+  "branch": "main",
+  "commit": "9d281db6e7a5c4a0084ba89c91633a07f5f7e42b",
+  "path": "skills/scheduler-and-booking-design",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.723Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/availability-logic-patterns.md",
+    "references/common-scheduler-failures.md",
+    "references/prep-automation-patterns.md",
+    "references/qualification-field-design.md",
+    "references/reminder-sequence-patterns.md",
+    "references/reschedule-and-no-show-handling.md",
+    "references/routing-patterns.md",
+    "references/scheduler-anti-patterns.md",
+    "references/scheduler-decision-criteria.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

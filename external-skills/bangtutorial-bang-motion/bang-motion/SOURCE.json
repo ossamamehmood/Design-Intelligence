@@ -1,0 +1,61 @@
+{
+  "source": "https://github.com/bangtutorial/bang-motion/tree/c1aa65e921c970d858705fcb4a53a8294d1a4131/",
+  "repo": "https://github.com/bangtutorial/bang-motion",
+  "branch": "main",
+  "commit": "c1aa65e921c970d858705fcb4a53a8294d1a4131",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.788Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/ae-bridge-higgsfield.md",
+    "references/anti-ppt.md",
+    "references/architecture.md",
+    "references/explainer.md",
+    "references/kartun-panggung.md",
+    "references/opener-konsep.md",
+    "references/roadmap.md",
+    "references/techniques.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 7,
+      "kb": 140,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 13,
+      "kb": 1707,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.png",
+      "files": 1,
+      "kb": 174,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.svg",
+      "files": 1,
+      "kb": 2,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 9,
+      "kb": 35,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+}

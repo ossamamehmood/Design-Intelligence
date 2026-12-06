@@ -5947,5 +5947,671 @@
     "skillPath": "skills/soft-skill/SKILL.md",
     "license": "Apache-2.0",
     "category": "motion_3d"
+  },
+  {
+    "id": "diagram-design",
+    "owner": "cathrynlavery",
+    "repo": "diagram-design",
+    "branch": "main",
+    "skillPath": "skills/diagram-design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "figma-designer",
+    "owner": "elayadesign",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "skills/figma-designer/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "landing-page-design",
+    "owner": "elayadesign",
+    "repo": "ai-design-skills",
+    "branch": "main",
+    "skillPath": "skills/landing-page-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "antislop",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "antislop-code",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-code/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "antislop-copywriting",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-copywriting/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "antislop-human",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-human/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "antislop-layoutmobile",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "antislop-pixel",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-pixel/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "antislop-ui",
+    "owner": "miqdadbadjuber",
+    "repo": "anti-slop",
+    "branch": "main",
+    "skillPath": "skills/antislop-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "unslop-anything",
+    "owner": "erkamyaman",
+    "repo": "unslop-anything",
+    "branch": "main",
+    "skillPath": "skills/unslop-anything/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "antialgorithm",
+    "owner": "mankidev",
+    "repo": "antialgorithm",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "awwwards",
+    "owner": "juliobsz",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "awwwards/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "jury",
+    "owner": "juliobsz",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "jury/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "rampstackco-accessibility-audit",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/accessibility-audit/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "ads-creative-development",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/ads-creative-development/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "art-direction",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/art-direction/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-archetype-system",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-archetype-system/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-discovery",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-discovery/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-ideation",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-ideation/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rampstackco-brand-identity",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-identity/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "brand-style-guide",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-style-guide/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rampstackco-brand-voice",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/brand-voice/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "calculator-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/calculator-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "chatbot-flow-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/chatbot-flow-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "comparison-tool-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/comparison-tool-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "creative-brief",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/creative-brief/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "creative-direction",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/creative-direction/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "cro-optimization",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/cro-optimization/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "design-standards",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/design-standards/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rampstackco-design-system",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/design-system/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "form-strategy",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/form-strategy/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "frontend-component-build",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/frontend-component-build/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering"
+  },
+  {
+    "id": "funnel-flow-architecture",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/funnel-flow-architecture/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "rampstackco-information-architecture",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/information-architecture/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "interactive-product-tour",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/interactive-product-tour/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "rampstackco-journey-mapping",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/journey-mapping/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "landing-page-copy",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/landing-page-copy/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "lead-magnet-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/lead-magnet-design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "rampstackco-logo-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/logo-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "multi-step-form-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/multi-step-form-design/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "onboarding-wizard-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/onboarding-wizard-design/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "product-configurator-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/product-configurator-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "quiz-and-assessment-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/quiz-and-assessment-design/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "scheduler-and-booking-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/scheduler-and-booking-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "upgrade-flow-design",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/upgrade-flow-design/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "usability-testing",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/usability-testing/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "rampstackco-ux-research",
+    "owner": "rampstackco",
+    "repo": "claude-skills",
+    "branch": "main",
+    "skillPath": "skills/ux-research/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "bang-motion",
+    "owner": "bangtutorial",
+    "repo": "bang-motion",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "kinetic-typography",
+    "owner": "iart-ai",
+    "repo": "kinetic-typography-skills",
+    "branch": "main",
+    "skillPath": "skills/kinetic-typography/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "cinetic",
+    "owner": "Leonxlnx",
+    "repo": "cinetic",
+    "branch": "main",
+    "skillPath": "skills/cinetic/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "huashu-art-motion",
+    "owner": "alchaincyf",
+    "repo": "huashu-art-motion",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "huashu-motion",
+    "owner": "alchaincyf",
+    "repo": "huashu-motion",
+    "branch": "main",
+    "skillPath": "skills/huashu-motion/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "generate-icons",
+    "owner": "sergiobanhos",
+    "repo": "generate-icons",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "app-ui-ux-best-practices",
+    "owner": "touchine-ojo",
+    "repo": "OJO-Design-Skills",
+    "branch": "main",
+    "skillPath": "skills/app-ui-ux-best-practices/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "pixel-paper-editorial",
+    "owner": "touchine-ojo",
+    "repo": "OJO-Design-Skills",
+    "branch": "main",
+    "skillPath": "skills/pixel-paper-editorial/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "design-taste",
+    "owner": "h3nryprod01",
+    "repo": "design-taste",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "ui-taste",
+    "owner": "rob1-alt",
+    "repo": "ui-taste",
+    "branch": "main",
+    "skillPath": "skills/ui-taste/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "typography",
+    "owner": "danium",
+    "repo": "practicaltypography",
+    "branch": "main",
+    "skillPath": "skills/typography/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "academic",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/academic/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "consulting",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/consulting/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "kanagi",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/kanagi/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "neue-klasse",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/neue-klasse/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "opex",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/opex/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "pitch",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/pitch/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "product-marketing",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/product-marketing/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "training",
+    "owner": "SlideSpeak",
+    "repo": "slide-design-skill",
+    "branch": "main",
+    "skillPath": "skills/training/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "awwwards-ui-design",
+    "owner": "Nyx-abu",
+    "repo": "awwwards-ui-skill",
+    "branch": "master",
+    "skillPath": "skills/awwwards_ui_design/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "beautify-github-readme",
+    "owner": "oil-oil",
+    "repo": "beautify-github-readme",
+    "branch": "main",
+    "skillPath": "skills/beautify-github-readme/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d"
+  },
+  {
+    "id": "academic-pptx-skill",
+    "owner": "Gabberflast",
+    "repo": "academic-pptx-skill",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa"
+  },
+  {
+    "id": "leonxlnx-brandkit",
+    "owner": "Leonxlnx",
+    "repo": "imagegen-skills",
+    "branch": "main",
+    "skillPath": "skills/brandkit/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
+  },
+  {
+    "id": "leonxlnx-image-to-code",
+    "owner": "Leonxlnx",
+    "repo": "imagegen-skills",
+    "branch": "main",
+    "skillPath": "skills/image-to-code/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "imagegen-frontend-mobile",
+    "owner": "Leonxlnx",
+    "repo": "imagegen-skills",
+    "branch": "main",
+    "skillPath": "skills/imagegen-frontend-mobile/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci"
+  },
+  {
+    "id": "leonxlnx-imagegen-frontend-web",
+    "owner": "Leonxlnx",
+    "repo": "imagegen-skills",
+    "branch": "main",
+    "skillPath": "skills/imagegen-frontend-web/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand"
   }
 ]

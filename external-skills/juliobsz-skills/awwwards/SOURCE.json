@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/juliobsz/skills/tree/65131d38dc5206b7cac77464fe98b40137d1a5fc/awwwards",
+  "repo": "https://github.com/juliobsz/skills",
+  "branch": "main",
+  "commit": "65131d38dc5206b7cac77464fe98b40137d1a5fc",
+  "path": "awwwards",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.549Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/anatomy.md",
+    "references/art-direction.md",
+    "references/astro.md",
+    "references/concepts.md",
+    "references/content.md",
+    "references/engine.md",
+    "references/layout.md",
+    "references/motion.md",
+    "references/nextjs.md",
+    "references/patterns.md",
+    "references/quality-bar.md",
+    "references/quality.md",
+    "references/ship.md",
+    "references/typography.md",
+    "references/webgl.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 7,
+      "kb": 71,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -1,0 +1,56 @@
+{
+  "source": "https://github.com/mankidev/antialgorithm/tree/573a3f0d07f40d5ed36ca72d6e36a3149e4edd59/",
+  "repo": "https://github.com/mankidev/antialgorithm",
+  "branch": "main",
+  "commit": "573a3f0d07f40d5ed36ca72d6e36a3149e4edd59",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.525Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "docs/README_DE.md",
+    "docs/README_ES.md",
+    "docs/README_FR.md",
+    "docs/README_JA.md",
+    "docs/README_KO.md",
+    "docs/README_PT.md",
+    "docs/README_RU.md",
+    "docs/README_TR.md",
+    "docs/README_ZH.md",
+    "scripts/pyproject.toml",
+    "visuals.md"
+  ],
+  "excluded": [
+    {
+      "path": ".claude-plugin/",
+      "files": 1,
+      "kb": 13,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "images/",
+      "files": 2,
+      "kb": 1958,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 5,
+      "kb": 76,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

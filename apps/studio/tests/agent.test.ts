@@ -145,6 +145,17 @@ describe('agent output', () => {
     assert.doesNotMatch(buildSystemPrompt(plan, plan.concepts[0], kindById('dashboard')), /Never make up an offer/);
   });
 
+  test("each kind of job also gets DI's own pack for it (a deck gets di-slides)", async () => {
+    const { buildSystemPrompt, kindById } = await import('../lib/prompt');
+    const brain = (await import('../lib/brain.json')).default as { packs: Record<string, string[]> };
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const plan = planDesign('Pitch deck for Northlight, an invoice tracker for freelancers');
+    assert.ok(brain.packs['di-slides']?.length && brain.packs['di-diagrams']?.length, 'new packs are in the brain');
+    const deck = buildSystemPrompt(plan, plan.concepts[0], kindById('deck'));
+    assert.ok(deck.includes(brain.packs['di-slides'][0]), 'deck prompt carries a di-slides rule');
+    assert.ok(!buildSystemPrompt(plan, plan.concepts[0], kindById('social')).includes(brain.packs['di-slides'][0]));
+  });
+
   test('a refine sends the model its own design; a theme change swaps tokens and keeps photos', async () => {
     const { finishAgentHtml, forModel, injectTokens, retheme } = await import('../lib/prompt');
     const { planDesign } = await import('../lib/engine/engine.mjs');

@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/funnel-flow-architecture",
+  "repo": "https://github.com/rampstackco/claude-skills",
+  "branch": "main",
+  "commit": "9d281db6e7a5c4a0084ba89c91633a07f5f7e42b",
+  "path": "skills/funnel-flow-architecture",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.651Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/architecture-anti-patterns.md",
+    "references/audience-and-stage-segmentation.md",
+    "references/common-funnel-architecture-failures.md",
+    "references/cross-tool-data-flow-patterns.md",
+    "references/entry-point-architecture-patterns.md",
+    "references/funnel-iteration-discipline.md",
+    "references/funnel-measurement-patterns.md",
+    "references/nurture-sequence-architecture.md",
+    "references/tool-to-funnel-mapping.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

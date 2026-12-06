@@ -45,3 +45,25 @@ Copy is checked for clichés during every project run: "elevate your", "unlock t
 3. Count the effects. Each gradient, shadow, glow, blur and animation needs a job.
 4. Check alignment. Pick one dominant axis per section and break it once, on purpose.
 5. Re-run `di_audit_design`. Visual and accessibility should be at 100, with no `slop-` rules left.
+
+## 4. Tells the audit can't measure yet
+
+Look for these by eye. Each one is a default wearing a costume.
+
+- **Decoration with no meaning.** A coloured stripe down one side of a card, a pulsing dot, a glow on every button. Keep it only if it marks a real state (active, live, warning, new). Otherwise it goes.
+- **Proof with no evidence.** A "Trusted by" row of logos nobody named, a testimonials section with no real quotes, the middle pricing plan with a "Most popular" badge by reflex. If the brief has no proof, leave the section out and show how the product works instead.
+- **Navigation to nowhere.** Nav links to pages or sections that don't exist. Every item needs a real destination, or it doesn't belong in the nav.
+- **Motion that never rests.** Endless pulses, shimmer, floating blobs. Motion marks a moment and then stops.
+- **The model's favourite fonts.** Inter, Geist and Space Grotesk for sans, Fraunces and Instrument Serif for "premium" serif. Pick type for the brand's character and be able to say why in one sentence.
+- **Cards as the default container.** Cards are for things that really sit above the page. Group the rest with space, rules or a shared background. A card inside a card is always wrong.
+- **Swapping one generic look for another.** Fixing slop means the result looks more like *this* product, not like a different template. Never replace the brand's colour or typeface to "freshen it up".
+- **The first idea.** Before you commit, ask: is this what most people would make first? If yes, move it. Start from the brief's own context (the place, the product, the people), not from the category's average.
+- **Fake states.** "No data available" with a stock illustration, or a skeleton that looks nothing like the real content. Empty states are designed screens that say what to do next.
+
+## 5. Final pass
+
+Remove one accessory. Find the weakest decorative effect on the page and cut it. Hover, press and focus feedback are not accessories: restyle them, never remove them.
+
+## Sources
+
+Section 4 and 5 distil ideas from these vetted packs in `external-skills/`: miqdadbadjuber/anti-slop, erkamyaman/unslop-anything, mankidev/antialgorithm, h3nryprod01/design-taste, rob1-alt/ui-taste and juliobsz/skills (all MIT).

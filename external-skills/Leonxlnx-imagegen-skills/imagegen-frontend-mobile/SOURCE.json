@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/Leonxlnx/imagegen-skills/tree/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills/imagegen-frontend-mobile",
+  "repo": "https://github.com/Leonxlnx/imagegen-skills",
+  "branch": "main",
+  "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+  "path": "skills/imagegen-frontend-mobile",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.247Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

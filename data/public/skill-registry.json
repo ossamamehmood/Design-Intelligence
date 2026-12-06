@@ -350,6 +350,26 @@
     "quality": 85
   },
   {
+    "name": "academic",
+    "description": "University-tier research and lecture decks. Citation-heavy, evidence-led, restrained. Use when the user asks for 'academic deck', 'research presentation', 'lecture slides', 'conference talk', 'thesis defense', 'paper presentation'.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/academic/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "academic-pptx",
+    "description": "Use this skill whenever the user wants to create or improve a presentation for an academic context — conference papers, seminar talks, thesis defenses, grant briefings, lab meetings, invited lectures, or any presentation where the audience will evaluate reasoning and evidence. Triggers include: 'conference talk', 'seminar slides', 'thesis defense', 'research presentation', 'academic deck', 'academic presentation'. Also triggers when the user asks to 'make slides' in combination with academic content (e.g., 'make slides for my paper on X', 'create a presentation for my dissertation defense', 'build a deck for my grant proposal'). This skill governs CONTENT and STRUCTURE decisions. For the technical work of creating or editing the .pptx file itself, also read the pptx SKILL.md.",
+    "path": "@di/external-skills/Gabberflast-academic-pptx-skill/academic-pptx-skill/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "accessibility",
     "description": "Quality assurance for web accessibility and usability, particularly for users with disabilities. Use when involved in any web project.",
     "path": "@di/external-skills/KreerC-ACCESSIBILITY.md/kreerc-accessibility/SKILL.md",
@@ -438,6 +458,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "ads-creative-development",
+    "description": "How to produce ad creative that converts at performance scale. Hook patterns, format selection, video pacing, variation systems, sequential testing methodology, fatigue detection, brand-voice alignment without conversion dilution, and platform-specific creative norms. Triggers on ad creative, ad design, hook patterns, ad video pacing, creative testing, ad variations, creative refresh, creative fatigue, refresh ad creative, video ads for Meta, TikTok creative, LinkedIn ad creative, ad asset library. Also triggers when a team is producing creative at scale, planning a creative test cycle, or auditing why creative is not converting.",
+    "path": "@di/external-skills/rampstackco-claude-skills/ads-creative-development/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "aesthetic-usability",
@@ -630,6 +660,86 @@
     "quality": 85
   },
   {
+    "name": "antialgorithm",
+    "description": "Stops the safe, average, comfortable pick that AI reaches for first. Use when a creative choice is left open to the agent: ideas, names, story, game mechanics, visual style, color, poster or page layout, app or web interface design, composition, slogans, titles, taglines, creative copy. Not for code identifiers, bug fixes, choices the user already made, or texts whose form the user's standing rules already set, such as a README, a store page, a commit message, release notes or license text. Also use when the user says \"too generic\", \"boring\", \"typical AI\", \"too safe\", \"cliche\", \"average\", \"seen it before\".",
+    "path": "@di/external-skills/mankidev-antialgorithm/antialgorithm/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active",
+    "quality": 80
+  },
+  {
+    "name": "antislop",
+    "description": "Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "antislop-code",
+    "description": "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-code/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "antislop-copywriting",
+    "description": "Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-copywriting/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "antislop-human",
+    "description": "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-human/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "antislop-layoutmobile",
+    "description": "Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-layoutmobile/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "antislop-pixel",
+    "description": "Reproduce a web UI 1:1 (Reference Website) or extract a measured Design System spec (design.md) from Screenshots (single or multi-state), Live Links, or Screen Recordings. Runs Step 0 preflight readiness checks first, adapts keyframes to cover long scrolls cleanly, keeps debug artifacts in .antislop-pixel/, and enforces calibrated pixel, structural, and zoom gates.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-pixel/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "antislop-ui",
+    "description": "UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core.",
+    "path": "@di/external-skills/miqdadbadjuber-anti-slop/antislop-ui/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "app-shell",
     "description": "Top bar, sidebar rail, app launcher, tenant and environment cue, status bar. Use when designing the persistent shell, a collapsible sidebar, or navigation between apps behind one login.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/app-shell/SKILL.md",
@@ -638,6 +748,16 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 75
+  },
+  {
+    "name": "app-ui-ux-best-practices",
+    "description": "Comprehensive App UI/UX design best practices. Supports two tracks: Convention Track (adopt a proven design language for SaaS/utility products) and Innovation Track (multiple brand-driven design methodologies — Material Metaphor, archetype-driven, narrative-driven, cultural-semiotic — for brand-driven products). Use when users want to: (1) Define visual identity for a new product, (2) Create design specifications and tokens, (3) Establish UI component guidelines, (4) Build a cohesive design language, (5) Review UI/UX quality, (6) Refine existing designs, (7) Audit design quality. Triggers: 'design system', 'UI design', 'UX design', 'visual identity', 'design specs', 'design tokens', 'component guidelines', 'look and feel', 'app design', 'design refine', 'design audit', '视觉设计', '设计规范', '设计系统', 'UI最佳实践', 'UX最佳实践'.",
+    "path": "@di/external-skills/touchine-ojo-OJO-Design-Skills/app-ui-ux-best-practices/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "apple-design",
@@ -698,6 +818,26 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 85
+  },
+  {
+    "name": "art-direction",
+    "description": "Direct visual and creative work for campaigns, photography, illustration, video, and branded experiences. Use this skill whenever the user wants to brief a photographer, direct illustrators, plan a creative campaign, develop visual concepts, or evaluate creative work for fit. Triggers on art direction, photo brief, photography brief, illustration brief, campaign concept, creative concept, visual direction, mood board, look and feel, visual treatment, video direction. Also triggers when the user has approved brand identity but needs to extend it into specific creative deliverables. Use `creative-direction` instead when the ask is the project-wide aesthetic brief that this skill consumes as input.",
+    "path": "@di/external-skills/rampstackco-claude-skills/art-direction/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "article-magazine",
+    "description": "Huashu / huashu-md-html-inspired magazine article layout for turning Markdown or notes into a polished long-form HTML essay.",
+    "path": "@di/external-skills/nexu-io-open-design/article-magazine/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 35
   },
   {
     "name": "ask-emil",
@@ -770,6 +910,26 @@
     "quality": 85
   },
   {
+    "name": "awwwards",
+    "description": "Build award-caliber websites from a one-line prompt such as \"make me a portfolio, my name is Ana\". Uses the bar of sites that win Awwwards Site of the Day as a quality standard. Covers concept, art direction, typography, motion choreography, WebGL, page transitions, real content, SEO, accessibility and performance, then visual QA in a browser. Next.js by default, Astro for animation-heavy static showcases, or the stack the project already uses. Use for portfolios, studio or agency sites, personal sites, product or brand launches, landing pages that must impress, and any request for an award-winning, premium, immersive, creative or \"insane\" website. To only score or review a site without changing it, use /jury.",
+    "path": "@di/external-skills/juliobsz-skills/awwwards/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "awwwards-ui-design",
+    "description": "Use when the user requests \"cool ui\", \"amazing ui\", or premium, Awwwards-level web design. Instructs the AI to implement WebGL, smooth scrolling, custom cursors, accessible typography, and curated color palettes. Requires a mandatory self-audit before returning code.",
+    "path": "@di/external-skills/Nyx-abu-awwwards-ui-skill/awwwards-ui-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "background-grid-webgl",
     "description": "Create a perspective WebGL background grid with fading lines, subtle particle haze, slow forward drift, and gentle camera parallax.",
     "path": "@di/external-skills/MengTo-Skills/background-grid-webgl/SKILL.md",
@@ -778,6 +938,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 60
+  },
+  {
+    "name": "bang-motion",
+    "description": "Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Gunakan skill ini setiap kali user meminta \"video promo\", \"opener\", \"intro animasi\", \"motion graphic\", \"bumper\", \"kinetic typography\", \"animasi teks sinematik\", \"explainer\", \"video penjelasan\" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata \"motion graphic\" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web \"seperti PPT/presentasi\" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.",
+    "path": "@di/external-skills/bangtutorial-bang-motion/bang-motion/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "banner-design",
@@ -818,6 +988,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 80
+  },
+  {
+    "name": "beautify-github-readme",
+    "description": "Redesign GitHub README homepages or create project-native pure SVG, hybrid SVG-composed PNG/WebP, and opt-in animated GIF assets. Use when a user asks to beautify, redesign, rebrand, visually upgrade, simplify, or audit a GitHub README; create only a hero, section headers, diagrams, badges, motion graphics, showcase modules, or other README assets; or turn a repository homepage into a cohesive visual story. If whole-README work versus asset-only work is unclear, ask which scope the user wants. For hero-like assets where pure SVG and generated raster material are both viable, explain the tradeoffs and confirm the implementation before creating the asset.",
+    "path": "@di/external-skills/oil-oil-beautify-github-readme/beautify-github-readme/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "behavioural-analytics",
@@ -980,6 +1160,16 @@
     "quality": 85
   },
   {
+    "name": "brand-archetype-system",
+    "description": "Apply pre-composed aesthetic archetype defaults to jumpstart brand design work covering color, typography, layout, voice, and imagery direction. Use this skill whenever the user wants a starting point for brand visual and verbal direction, references a brand they want to design near (for example 'something like Stripe' or 'editorial like Linear'), needs to converge faster from many directions to one, or wants known-good defaults for a specific industry vertical. Triggers on archetype, design archetype, brand archetype, near to (brand), in the style of, similar aesthetic, design starting point, brand template, vertical-typical, industry-typical. Also triggers when the user has a brief and wants to map it to a known aesthetic family rather than design from first principles.",
+    "path": "@di/external-skills/rampstackco-claude-skills/brand-archetype-system/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "brand-architecture",
     "description": "Define how multiple brands, sub-brands, and product lines relate to each other under one organization. Use when the user says \"brand architecture\", \"sub-brand\", \"brand portfolio\", \"master brand\", \"house of brands\", \"branded house\", \"product naming system\", \"how do our brands relate\", \"parent brand\", \"brand hierarchy\", \"brand family\", \"we have multiple products and need a naming system\", \"brand extension\", \"new product launch under existing brand\", or when a company has grown beyond a single brand and needs a system to manage brand relationships.",
     "path": "@di/external-skills/arnabbagxd-Brand-building-skills/brand-architecture/SKILL.md",
@@ -1010,6 +1200,26 @@
     "quality": 85
   },
   {
+    "name": "brand-discovery",
+    "description": "Run upstream brand discovery covering audience research, competitive landscape, category dynamics, problem space, and positioning territory exploration. Use this skill at the very start of a brand or website project when the user needs to understand who they're for, who they compete with, what the audience actually needs, and where the brand could plausibly stand. Triggers on brand discovery, audience research, market research, competitive scan, category research, customer research, who is this for, who are we, positioning research, intake, kickoff. Also triggers when a creative brief is requested but the upstream inputs (audience, competitors, problem space) are not yet clear.",
+    "path": "@di/external-skills/rampstackco-claude-skills/brand-discovery/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "brand-extract",
+    "description": "Extract a complete Brand Kit from a live website by driving the in-app\nbrowser. Use when a brand-extraction project opens with a site in the Browser\ntab, or when the user asks to \"extract a brand\", \"pull the brand from <url>\",\n\"get the colors/fonts/logo from this site\", or build a brand/design system\nfrom a reference website. Pairs with the agent-browser tool for measurement\nand pauses for the user when an anti-bot wall blocks the page.",
+    "path": "@di/external-skills/nexu-io-open-design/brand-extract/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "brand-guidelines",
     "description": "Create a comprehensive brand standards document — covering logo usage, color, typography, voice, messaging, and application rules. Use when the user says \"brand guidelines\", \"brand standards\", \"brand book\", \"style guide\", \"brand guide\", \"brand manual\", \"brand rules\", \"brand documentation\", \"brand toolkit\", \"onboarding designers or copywriters\", \"need a document for the team\", \"brand consistency across teams\", or wants to codify all brand decisions into a reusable reference document.",
     "path": "@di/external-skills/arnabbagxd-Brand-building-skills/brand-guidelines/SKILL.md",
@@ -1018,6 +1228,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "brand-ideation",
+    "description": "Generate, evaluate, and narrow brand concepts during early ideation including positioning territories, naming candidates, mood directions, and narrative angles. Use this skill whenever the user is in the early phase of brand creation, exploring brand directions, brainstorming names, building moodboards, generating positioning options, or trying to choose between multiple brand directions. Triggers on brand ideation, brand concept, naming, brand name, name candidates, positioning, brand positioning, mood board, brand directions, exploring brands, early brand work, brand exploration, brand brainstorm, brand options. Also triggers when the user has multiple half-formed brand ideas and needs help converging on one, even if they do not say 'ideation' explicitly.",
+    "path": "@di/external-skills/rampstackco-claude-skills/brand-ideation/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "brand-identity",
@@ -1110,6 +1330,16 @@
     "quality": 75
   },
   {
+    "name": "brand-style-guide",
+    "description": "Build or audit a comprehensive brand style guide that documents the full brand system including story, logo system, color, typography, imagery, voice, applications, and dos/don'ts. Use this skill whenever the user wants to create brand guidelines, document an existing brand, build a brand book, audit an existing style guide for completeness, or produce the artifact that other teams will reference for years. Triggers on style guide, brand guidelines, brand book, brand standards, brand manual, style sheet, brand documentation, brand reference. Also triggers when the brand identity is finished and needs to be documented for handoff to designers, developers, vendors, or future team members.",
+    "path": "@di/external-skills/rampstackco-claude-skills/brand-style-guide/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
     "name": "brand-visual-language",
     "description": "Shape language across type, radius and icons carries brand personality. Use when starting a design system, picking icons or radius tokens, or reviewing visual consistency.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/brand-visual-language/SKILL.md",
@@ -1131,13 +1361,13 @@
   },
   {
     "name": "brandkit",
-    "description": "Generate a complete, accessible brand design system from a brief, as primitive → semantic → component DTCG tokens (color, type, spacing, radius, shadow, motion), light + dark, plus a single theme.css, verified for WCAG. Use when the user wants a from-scratch brand/design foundation, a new palette + type system, or a themeable token kit for a product.",
-    "path": "@di/external-skills/plugin87-ux-ui-agent-skills/brandkit/SKILL.md",
+    "description": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts.",
+    "path": "@di/external-skills/Leonxlnx-imagegen-skills/leonxlnx-brandkit/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 75
+    "quality": 65
   },
   {
     "name": "break",
@@ -1240,6 +1470,16 @@
     "quality": 85
   },
   {
+    "name": "calculator-design",
+    "description": "Designing interactive calculators (ROI calculators, pricing estimators, savings projections, mortgage calculators, custom assessments) that deliver real decision-support value while serving as lead magnets and qualified-traffic generators. Honest about vanity-calculator (no real value), lead-trap (hides the answer behind email), and transparent-decision-tool (gives the result and earns the email through tiered value) patterns. Triggers on calculator, ROI calculator, pricing estimator, savings calculator, custom calculator, interactive tool, decision tool, financial calculator. Also triggers when an audience needs a calculation-driven lead magnet, when a vanity calculator is producing leads but no qualified ones, or when a calculator is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/calculator-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "canvas-design",
     "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
     "path": "@di/external-skills/anthropics-skills/canvas-design/SKILL.md",
@@ -1290,6 +1530,16 @@
     "quality": 75
   },
   {
+    "name": "chatbot-flow-design",
+    "description": "Designing conversational flows for website chatbots and AI agents. Intent recognition architecture, branching logic, fallback handling, escalation to human, conversation analytics. Honest about scripted-bot (rigid trees, fail edge cases), hallucinating-bot (LLM without structure, makes things up), and structured-guided-conversation (LLM-powered with intent architecture and fallback discipline) patterns. Distinguishes chatbot DESIGN (this skill) from chatbot IMPLEMENTATION (engineering and platform work). Triggers on chatbot, conversational AI, AI agent, chat widget, intent design, conversational flow, bot escalation, LLM grounding. Also triggers when a chatbot is hallucinating, when a scripted bot is failing edge cases, or when a chatbot is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/chatbot-flow-design/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "choreograph",
     "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
     "path": "@di/external-skills/emilkowalski-skills/choreograph/SKILL.md",
@@ -1318,6 +1568,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "cinetic",
+    "description": "Direct, build and render premium motion films from code - product launch films, feature and update videos, teasers, social clips, UI walkthroughs, kinetic type, logo reveals. Use this whenever the user wants any video, animation, motion graphic or animated demo made with Remotion or React, or asks to storyboard, animate, score, render, polish or critique one - even if they only say \"make a video about X\", \"animate this feature\" or \"we need a launch clip\". It brings a director's method (beats, one world, carried transitions, type as an event), a Remotion kit and a motion library of finished moves picked by job (kinetic type, 3D camera, product UI, real logos, transitions, sound locked to picture), licensed sound and music, and tools that measure every frame.",
+    "path": "@di/external-skills/Leonxlnx-cinetic/cinetic/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "clarify",
@@ -1420,6 +1680,16 @@
     "quality": 60
   },
   {
+    "name": "comparison-tool-design",
+    "description": "Designing side-by-side comparison tools (plan-compare, product-compare, alternative-compare) that help users decide rather than just listing features. Axis selection, default-comparison logic, recommendation discipline. Honest about feature-list-dump (every feature in a row, no decision support), hidden-recommendation (biased comparison pretending to be neutral), and honest-comparison-with-guidance (genuine comparison plus opinionated recommendation) patterns. Triggers on comparison tool, plan compare, product compare, alternative compare, vs page, decision support tool. Also triggers when conversion through comparison stages is poor, when users are abandoning at the comparison step, or when a comparison tool is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/comparison-tool-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "competitive-analysis",
     "description": "Compare UX patterns, features, strengths, and gaps across rival products. Use when you need to know what others actually do. For deliberately adopting their conventions, use `jakobs-law` (interaction-design).",
     "path": "@di/external-skills/Owl-Listener-designer-skills/competitive-analysis/SKILL.md",
@@ -1494,6 +1764,16 @@
     "description": "Choose between competing concepts against criteria fixed in advance, and record what each rejected concept was testing. Use when several directions are alive and one has to win. For picking which problem to work on, use `opportunity-framework` (ux-strategy); for deciding by production traffic, use `a-b-test-design`.",
     "path": "@di/external-skills/Owl-Listener-designer-skills/concept-selection/SKILL.md",
     "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "consulting",
+    "description": "McKinsey/BCG-tier strategy decks. Dense, structured, signal-color callouts on neutral grounds. Use when the user asks for 'strategy', 'consulting', 'case', 'recommendation', 'McKinsey-style', 'BCG-style', 'consulting deck'.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/consulting/SKILL.md",
+    "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -1640,6 +1920,26 @@
     "quality": 75
   },
   {
+    "name": "creative-brief",
+    "description": "Create or refine a creative brief that bridges discovery and execution. Use this skill whenever the user is starting a new project, kicking off a website, beginning a brand build or redesign, briefing a designer or developer or AI agent, or trying to align a team before building. Triggers on creative brief, design brief, brand brief, project kickoff, kicking off, briefing the team, project intake, design direction, brief the designer, brief the dev, where do we start, how do we start, write a brief, project overview, scope this project, align on direction. Also triggers when the user has a vague idea and needs to make it concrete enough to hand off, even if they do not say 'brief' explicitly.",
+    "path": "@di/external-skills/rampstackco-claude-skills/creative-brief/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "creative-direction",
+    "description": "Walk the user through four directional axes (tone register, aesthetic philosophy, audience relationship, sensory ambition) and produce a structured aesthetic brief that downstream content, copy, design, and art-direction skills consume as required input. The aesthetic depth layer, distinct from `creative-brief` (operational kickoff: scope, audience, deliverables, constraints). Use when a project needs aesthetic coherence across many small decisions and the user has only a vague feeling, or when multiple downstream aesthetic-producing skills need a shared brief. Triggers on creative direction, aesthetic direction, set the aesthetic, define the visual direction, what's the vibe, what's the tone, the four axes. Does NOT fire for a general kickoff brief (use `creative-brief`), tactical single-piece work, already-documented direction, purely functional output, or locked production-stage work.",
+    "path": "@di/external-skills/rampstackco-claude-skills/creative-direction/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "critique",
     "description": "Design lens critique covering visual hierarchy, clarity, and anti-slop patterns — produces a findings table, no code edits unless asked. Use when the user wants a design review, says \"what's wrong with this UI\", or needs a second opinion before a handoff or presentation. Invoke when the user asks for critique on their UI, or mentions 'critique' alongside design / UI / frontend work.",
     "path": "@di/external-skills/educlopez-ui-craft/educlopez-critique/SKILL.md",
@@ -1728,6 +2028,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "cro-optimization",
+    "description": "Run conversion rate optimization through hypothesis-driven testing including audit, hypothesis generation, test design, statistical analysis, and rollout decisions. Use this skill whenever the user wants to optimize conversion, run A/B tests, audit a funnel, generate test hypotheses, design experiments, or analyze test results. Triggers on conversion optimization, CRO, A/B test, split test, multivariate test, hypothesis, conversion funnel, funnel audit, experiment design, statistical significance, lift, optimization. Also triggers when the user has a conversion problem and isn't sure where to start, or when test results are ambiguous and need interpretation.",
+    "path": "@di/external-skills/rampstackco-claude-skills/cro-optimization/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "css-alpha-masking",
@@ -1830,6 +2140,16 @@
     "quality": 85
   },
   {
+    "name": "data-report",
+    "description": "Turns CSV, Excel, or JSON data into a polished visual report page.",
+    "path": "@di/external-skills/nexu-io-open-design/data-report/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 35
+  },
+  {
     "name": "data-visualization",
     "description": "Select chart types and design data encodings — marks, axes, labels, and accessible chart styling. Use when presenting data graphically. Owns chart selection and encoding only; the categorical colour ramp itself belongs to `color-system`.",
     "path": "@di/external-skills/Owl-Listener-designer-skills/data-visualization/SKILL.md",
@@ -1848,6 +2168,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 60
+  },
+  {
+    "name": "deck-swiss-international",
+    "description": "16-column grid, one saturated accent, and 22 locked layouts (Klein Blue, Lemon, Mint, Safety Orange).",
+    "path": "@di/external-skills/nexu-io-open-design/deck-swiss-international/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 55
   },
   {
     "name": "delight",
@@ -2120,6 +2450,16 @@
     "quality": 70
   },
   {
+    "name": "design-standards",
+    "description": "Apply production-grade design standards when building or reviewing pages, components, or UI. Use this skill whenever the user asks to build a page, design a component, lay out a section, review the UI, fix the layout, or check design quality. Triggers on build a page, create a component, design a section, hero, card, CTA, layout, review the UI, fix the design, design system, design tokens, spacing, typography scale, button standards, mobile design. Also triggers for any production design decision where contrast, accessibility, spacing, or visual hierarchy matters.",
+    "path": "@di/external-skills/rampstackco-claude-skills/design-standards/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "design-system",
     "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
     "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/design-system/SKILL.md",
@@ -2178,6 +2518,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "design-taste",
+    "description": "Elite frontend design taste for building, reviewing, and polishing web interfaces. Use whenever the user wants to design, redesign, shape, critique, audit, polish, or improve any UI (landing pages, portfolios, dashboards, product UI, components, forms, onboarding, empty states) or asks to make something look better / premium / modern, fix the styling, add or fix animations, or make a design feel less generic (\"AI slop\"). Covers typography, color, spacing, layout, visual hierarchy, motion, micro-interactions, component states, accessibility, responsive behavior, UX copy, and anti-pattern detection.",
+    "path": "@di/external-skills/h3nryprod01-design-taste/design-taste/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active",
+    "quality": 80
   },
   {
     "name": "design-taste-frontend",
@@ -2271,7 +2621,7 @@
   },
   {
     "name": "di-copywriting",
-    "description": "Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, invented-detail rules (plausible, never false claims), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.",
+    "description": "Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, fact rules (never a made-up offer, price, stat or testimonial), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.",
     "path": "@di/skills/di-copywriting/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
@@ -2290,6 +2640,16 @@
     "quality": 65
   },
   {
+    "name": "di-diagrams",
+    "description": "Diagram and infographic design with DESIGN INTELLIGENCE - architecture and system diagrams, flows, processes, timelines, org charts, comparisons, loops and explainer graphics drawn as clean inline SVG, with one focal point, honest connections and type that reads at a glance. Use when the user wants a diagram, flowchart, architecture map, process, timeline, infographic or visual explanation, or when a diagram looks cluttered.",
+    "path": "@di/skills/di-diagrams/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
+  },
+  {
     "name": "di-graphic-design",
     "description": "Graphic design with DESIGN INTELLIGENCE - posters, social media posts and carousels, ads, thumbnails, covers, flyers, business cards, decks, infographics and illustration systems - using composition, grids, type as image, colour and hierarchy that stop the scroll. Use for any static visual: social post, ad creative, banner, poster, flyer, thumbnail, cover, presentation slide, infographic or illustration.",
     "path": "@di/skills/di-graphic-design/SKILL.md",
@@ -2297,7 +2657,7 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 70
+    "quality": 75
   },
   {
     "name": "di-landing-pages",
@@ -2410,6 +2770,16 @@
     "quality": 85
   },
   {
+    "name": "di-slides",
+    "description": "Presentation design with DESIGN INTELLIGENCE - pitch decks, sales and product decks, consulting and board decks, academic and conference talks, and training slides - built on one claim per slide, takeaway headlines, real charts and a visual system matched to the kind of deck and the room it's shown in. Use for any deck, slide, keynote, pitch, talk or presentation, or when slides look crowded, generic or hard to follow.",
+    "path": "@di/skills/di-slides/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "di-typography",
     "description": "Choose, pair, scale and set type like a senior designer with DESIGN INTELLIGENCE - font selection by personality, pairing, fluid modular scales, line length, leading, tracking, hierarchy, font loading and licensing - for web, app, print, motion and brand work. Use when choosing fonts, fixing hierarchy, when text looks bland or cramped, or when a design needs more character.",
     "path": "@di/skills/di-typography/SKILL.md",
@@ -2417,7 +2787,7 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 70
+    "quality": 75
   },
   {
     "name": "di-ux-principles",
@@ -2427,7 +2797,7 @@
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
-    "quality": 70
+    "quality": 75
   },
   {
     "name": "di-vercel-grade-ui",
@@ -2458,6 +2828,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 70
+  },
+  {
+    "name": "diagram-design",
+    "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.",
+    "path": "@di/external-skills/cathrynlavery-diagram-design/diagram-design/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "diary-study-plan",
@@ -2750,6 +3130,16 @@
     "quality": 70
   },
   {
+    "name": "figma-designer",
+    "description": "Design inside Figma the way this designer does: real variables, text styles, auto layout and components, on a fixed visual system (Tailwind type and radius scale, spacing tokens, two-layer color tokens, button and state rules). Use this skill whenever you create, edit or review anything in a Figma file through the Figma MCP: screens, landing pages, components, mockups, design systems, tokens, or any UI. Use it even when the user doesn't name the skill and only says things like 'design a page in Figma', 'make a button component', 'mock this up' or shares a figma.com link. Load it before writing any use_figma code.",
+    "path": "@di/external-skills/elayadesign-ai-design-skills/figma-designer/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "figma-integration",
     "description": "Keep Figma and code in sync. Map the 3-tier DTCG tokens to Figma Variables (collections + modes), sync in either direction, use the Figma MCP when connected, and verify component parity (variants/states). Use when the user wants to push tokens/components to Figma, pull a design into code, set up token↔Variable sync, or check design-code drift.",
     "path": "@di/external-skills/plugin87-ux-ui-agent-skills/figma-integration/SKILL.md",
@@ -2820,6 +3210,16 @@
     "quality": 75
   },
   {
+    "name": "form-strategy",
+    "description": "Design forms that convert, validate well, resist spam, and integrate cleanly with downstream systems. Use this skill when designing or auditing any form (contact, signup, checkout, multi-step, embedded), planning validation logic, fighting spam, choosing form tooling, or improving form conversion. Triggers on form design, form validation, form conversion, multi-step form, form spam, captcha, honeypot, form abandonment, signup form, contact form. Also triggers when form completion rates are low or spam is overwhelming.",
+    "path": "@di/external-skills/rampstackco-claude-skills/form-strategy/SKILL.md",
+    "category": "research_strategy",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "forms-specialist",
     "description": "Labels, validation, error handling, multi-step wizards and autocomplete.",
     "path": "@di/external-skills/Community-Access-accessibility-agents/forms-specialist/SKILL.md",
@@ -2828,6 +3228,16 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 85
+  },
+  {
+    "name": "frame-liquid-bg-hero",
+    "description": "WebGL-style fluid displacement background with a quote overlay, suited to video intros, landing heroes, or posters.",
+    "path": "@di/external-skills/nexu-io-open-design/frame-liquid-bg-hero/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 50
   },
   {
     "name": "framed-grid-layout",
@@ -2854,6 +3264,16 @@
     "description": "Framer Motion / Motion sub-skill - AnimatePresence, layout animations, gestures, motion values.",
     "path": "@di/external-skills/AThevon-genjutsu/framer-motion/SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "frontend-component-build",
+    "description": "Build production-ready frontend components with accessible markup, sensible props, defined states, and tested behavior. Use this skill whenever the user wants to build a component from scratch, refactor an existing one, design a component API, or implement a UI element with proper states and accessibility. Triggers on build a component, create a button, create a modal, create a form input, component API, props design, component states, refactor component, accessible component. Also triggers when implementing UI from a design that needs to be reusable.",
+    "path": "@di/external-skills/rampstackco-claude-skills/frontend-component-build/SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -2898,6 +3318,26 @@
     "hasScripts": false,
     "integrationStatus": "indexed",
     "quality": 65
+  },
+  {
+    "name": "funnel-flow-architecture",
+    "description": "Architecting cross-tool conversion flows that match audience and stage. Landing page to lead magnet to nurture sequence to offer to advanced funnels. Honest about silo-funnels (every tool standalone), kitchen-sink-funnels (every audience squeezed through one path), and matched-funnels (architecture matched to audience-and-stage) patterns. Triggers on funnel design, conversion architecture, marketing funnel, growth funnel, lifecycle architecture, nurture sequence design, multi-tool funnel orchestration. Also triggers when the team's growth tools are working individually but not together, when audience segments share one nurture path, or when a funnel is being architected from scratch.",
+    "path": "@di/external-skills/rampstackco-claude-skills/funnel-flow-architecture/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "generate-icons",
+    "description": "Generates a complete, original icon library that matches your project's design system. It reads the project's tokens, theme, fonts and the icons already in use, derives a style sheet (grid, stroke or fill, tones, radius, states, palette), proves it with a small sample next to the real UI, then draws every icon by hand as SVG and ships framework components (React, Vue, Svelte, React Native or plain SVG), standalone SVGs, a sprite, a self-contained review catalog and a README, all validated. Use it whenever someone wants custom icons, an icon set or icon pack, icons that match their brand or design system, to replace emoji or generic placeholder icons, product-specific icons (menu, product types, statuses, empty states, landing page), or types /generate-icons, even if they never say \"library\". Also covers duotone, outline, solid, 3D gradient, app-icon, flat, pixel and hand-drawn styles for projects with no design system yet.",
+    "path": "@di/external-skills/sergiobanhos-generate-icons/generate-icons/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "generate-ledger-logo-register",
@@ -3230,6 +3670,16 @@
     "quality": 65
   },
   {
+    "name": "high-end-visual-design",
+    "description": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic.",
+    "path": "@di/external-skills/nexu-io-open-design/soft-skill/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "horizontal-scroll-scenes",
     "description": "Build scene-by-scene chapters that advance left to right on one fixed stage while the user scrolls vertically, with native scroll as the only input. One pure function turns scrollY into scene, dwell and move, so forward, reverse, scrollbar drags, fast skips and reload at depth all land on the right frame. Covers dwell versus transition budgets, a burn-wipe or pan between scenes, chapter index and progress UI, glide-to-scene links that skip intermediate scenes, keyboard and reduced-motion behaviour. Use for horizontal scrollytelling, multi-scene product tours, \"scroll down to travel sideways\", chapter carousels driven by the wheel, or any piece where a wheel-jacked slider keeps breaking on touch, keys, refresh or back.",
     "path": "@di/external-skills/MengTo-Skills/horizontal-scroll-scenes/SKILL.md",
@@ -3250,10 +3700,30 @@
     "quality": 95
   },
   {
+    "name": "huashu-art-motion",
+    "description": "艺术与视频动画：拆解复刻动画；36种既有实做风格＋16种可迁移研究配方；9种解说动画语法，8种可按口播参数渲片段；含口播整片参考代码及框景检查；人用AI生帧；可选已有录音、系统声音与语音复刻，按需配置。",
+    "path": "@di/external-skills/alchaincyf-huashu-art-motion/huashu-art-motion/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": true,
+    "integrationStatus": "active",
+    "quality": 90
+  },
+  {
     "name": "huashu-design",
     "description": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。",
     "path": "@di/external-skills/alchaincyf-huashu-design/huashu-design/SKILL.md",
     "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "huashu-motion",
+    "description": "Motion graphics, launch videos and explainers as editable code. A director picks the motion language for your product; you point at frames to change them. 动画、发布片、解说视频，指着画面改。",
+    "path": "@di/external-skills/alchaincyf-huashu-motion/huashu-motion/SKILL.md",
+    "category": "motion_3d",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3462,7 +3932,7 @@
   {
     "name": "image-to-code",
     "description": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop.",
-    "path": "@di/external-skills/MengTo-Skills/image-to-code/SKILL.md",
+    "path": "@di/external-skills/Leonxlnx-imagegen-skills/leonxlnx-image-to-code/SKILL.md",
     "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3474,6 +3944,26 @@
     "description": "Recreate an image, screenshot, or mockup as a 1:1 UI implementation. Match the reference rather than redesigning it, then render and compare the result to correct visible differences.",
     "path": "@di/external-skills/uizze-uizze/image-to-ui/SKILL.md",
     "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "imagegen-frontend-mobile",
+    "description": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code.",
+    "path": "@di/external-skills/Leonxlnx-imagegen-skills/imagegen-frontend-mobile/SKILL.md",
+    "category": "frontend_engineering",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
+    "name": "imagegen-frontend-web",
+    "description": "Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate.",
+    "path": "@di/external-skills/Leonxlnx-imagegen-skills/leonxlnx-imagegen-frontend-web/SKILL.md",
+    "category": "frontend_engineering",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3500,6 +3990,16 @@
     "quality": 75
   },
   {
+    "name": "industrial-brutalist-ui",
+    "description": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.",
+    "path": "@di/external-skills/nexu-io-open-design/brutalist-skill/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "information-architecture",
     "description": "Design content structure, hierarchy, labelling, and the navigation model. Use when organising what exists. For the UI that exposes it use `navigation-patterns` (interaction-design); for user-generated grouping evidence use `card-sort-analysis` (design-research).",
     "path": "@di/external-skills/Owl-Listener-designer-skills/information-architecture/SKILL.md",
@@ -3524,6 +4024,16 @@
     "description": "Design meaningful interactions, microinteractions, animations, state machines, gesture patterns, error prevention, and product behavior. Specify how products respond to user input across all states and contexts using established interaction design principles.",
     "path": "@di/external-skills/cuellarfr-design-skills/interaction-design/SKILL.md",
     "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "interactive-product-tour",
+    "description": "Designing in-product tours, tooltips, and contextual help that teach product capabilities without becoming friction. Trigger logic, tour architecture, contextual placement, completion tracking. Honest about tooltip-spam (visual noise that users develop blindness to), one-and-done (help invisible at the moment of need), and contextual-when-needed (surfaces help at the moment friction occurs) patterns. Triggers on product tour, in-product tooltip, contextual help, walkthrough, feature tour, hint system, in-app guidance, tour platform. Also triggers when feature adoption is low, when users miss key product capabilities, or when an in-product help system is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/interactive-product-tour/SKILL.md",
+    "category": "ui_ux_hci",
     "securityStatus": "clean",
     "hasScripts": false,
     "integrationStatus": "active",
@@ -3610,6 +4120,26 @@
     "quality": 75
   },
   {
+    "name": "jury",
+    "description": "Score any website the way an Awwwards jury would, from evidence alone. Screenshots every page type on desktop, a throttled phone and reduced motion, measures LCP, CLS, FPS, axe, keyboard focus and hover feedback, audits SEO and metadata, then a fresh critic that never sees the code scores Design, Usability, Creativity, Content and the six developer areas, with a ranked fix list. Use when someone asks to review, critique, score, rate or roast a website, portfolio or landing page, asks whether a site is good enough for Awwwards or Site of the Day, or wants design QA of a live URL or a local build. Not for building or redesigning a site; use /awwwards for that.",
+    "path": "@di/external-skills/juliobsz-skills/jury/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "kanagi",
+    "description": "Workshop-specimen language for a heritage Japanese blade maker selling craft to professional buyers. Plaster ground, graphite ink, one oxide-red seal. Use for craft-heritage launch and distribution decks where material precision is the argument.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/kanagi/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
     "name": "kb-accessibility-rules",
     "description": "Reference data, not a reviewer. Cross-format accessibility rule reference with WCAG 2.2 mapping for Word, Excel, PowerPoint, and PDF documents.",
     "path": "@di/external-skills/Community-Access-accessibility-agents/kb-accessibility-rules/SKILL.md",
@@ -3690,9 +4220,39 @@
     "quality": 85
   },
   {
+    "name": "kinetic-typography",
+    "description": "This skill should be used when the user asks to \"animate a headline\", \"make a kinetic typography video\", \"do a split-text reveal\", \"stagger text by character/word/line\", \"make a lyric or caption video\", \"animate a variable font weight\", \"put text on a path\", or \"create an animated title card\". Covers reveal techniques in CSS, GSAP SplitText, Framer Motion, and Remotion.",
+    "path": "@di/external-skills/iart-ai-kinetic-typography-skills/kinetic-typography/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "landing-page",
     "description": "Use when designing or rewriting a high-converting landing page (single-offer page) for SaaS/apps/services. Covers structure, layout patterns, conversion strategies, copywriting, SEO/AEO, and common pitfalls.",
     "path": "@di/external-skills/MengTo-Skills/landing-page/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "landing-page-copy",
+    "description": "Write landing page copy with attention to the hero, value proposition, social proof, objection handling, and conversion-focused CTAs. Use this skill whenever the user wants to write a landing page, sales page, hero section, or any conversion-focused web copy. Triggers on landing page, sales page, hero copy, value proposition, headline, subheadline, hero section, CTA copy, conversion copy, opt-in page, squeeze page. Also triggers when the user has a marketing campaign or product launch needing dedicated conversion copy. Use `cro-optimization` instead when the page already exists and the ask is to lift its conversion rate through testing rather than to write the copy.",
+    "path": "@di/external-skills/rampstackco-claude-skills/landing-page-copy/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
+  },
+  {
+    "name": "landing-page-design",
+    "description": "Complete system for building high converting landing pages: intake questions, page structure, layout selection, conversion copywriting, SEO, plus strict visual rules for typography, spacing, corner radius, backgrounds, hero layout, icons, and motion. Use this skill whenever building, editing, styling, reviewing, or writing copy for ANY landing page, marketing site, web UI, page section, component, or prototype, even when the user does not mention design, conversion, tokens, or a design system. Always consult it before choosing page sections, headlines, CTAs, fonts, font sizes, spacing values, border radii, background colors, icons, or transitions.",
+    "path": "@di/external-skills/elayadesign-ai-design-skills/landing-page-design/SKILL.md",
     "category": "graphic_brand",
     "securityStatus": "clean",
     "hasScripts": false,
@@ -3798,6 +4358,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "lead-magnet-design",
+    "description": "Designing lead magnets that earn the email. The discipline of building gated content (ebooks, templates, checklists, swipe files, mini-courses, free tools) that delivers genuine standalone value while qualifying the lead and warming them for what comes next. Honest about thin-bait (overpromises, underdelivers), kitchen-sink-resource (everything, helps with nothing), and earned-value-magnet (delivers standalone value while qualifying the lead). Triggers on lead magnet, gated content, opt-in offer, ebook, checklist, template, swipe file, mini-course, free tool, content upgrade, freebie, opt-in, list-building offer. Also triggers when an audience is being asked for an email and the offer attached to that ask needs design discipline, when previous lead magnets converted but did not produce qualified leads, or when a lead magnet is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/lead-magnet-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "learn-taste",
@@ -4080,6 +4650,16 @@
     "quality": 85
   },
   {
+    "name": "mockup-device-3d",
+    "description": "Static iPhone and MacBook 3D-style showcase with real HTML embedded on screens, glass-lens refraction, and 360-degree turntable composition.",
+    "path": "@di/external-skills/nexu-io-open-design/mockup-device-3d/SKILL.md",
+    "category": "motion_3d",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 50
+  },
+  {
     "name": "modal-and-overlay-patterns",
     "description": "Modals, drawers, bottom sheets and popovers, each with its scope and blocking level. Use when designing dialogs, confirmations, side panels or action sheets.",
     "path": "@di/external-skills/dembrandt-dembrandt-skills/modal-and-overlay-patterns/SKILL.md",
@@ -4220,6 +4800,16 @@
     "quality": 75
   },
   {
+    "name": "multi-step-form-design",
+    "description": "Designing forms with multiple steps, progress indicators, conditional logic, and save-and-resume mechanics. The discipline of breaking complex data collection into stages that respect cognitive load while maintaining completion intent. Honest about kitchen-sink-single-page (overwhelms before the user starts), progress-theater (steps without genuine staging), and genuinely-staged (each step earns its own page) patterns. Triggers on multi-step form, multi-page form, form wizard, signup wizard, lead form, application form, intake form, configurator, onboarding form. Also triggers when a long form is converting poorly, when an audience is dropping off mid-form, or when a multi-step form is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/multi-step-form-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "multimodal-orchestration",
     "description": "Coordinating text, image, voice, and tool-use modalities in a single interaction.",
     "path": "@di/external-skills/Owl-Listener-ai-design-skills/multimodal-orchestration/SKILL.md",
@@ -4278,6 +4868,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 45
+  },
+  {
+    "name": "neue-klasse",
+    "description": "Executive automotive strategy deck in the visual language of BMW Group / bmw.com: precise, technical, confident, premium. Structured grids, restrained colour, a motorsport tricolour signature, charts/matrices/journey maps/timelines. Use for premium automotive product & transformation strategy.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/neue-klasse/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 70
   },
   {
     "name": "newsletter-promo",
@@ -4440,6 +5040,16 @@
     "quality": 75
   },
   {
+    "name": "onboarding-wizard-design",
+    "description": "Designing first-run product onboarding wizards that get users to the ah-ha moment without overwhelming them. Step architecture, progressive disclosure, escape hatches, completion incentives, drop-off measurement. Honest about tutorial-overload (dump everything upfront), skip-friendly-empty (skipped onboarding leads to abandoned product), and earned-progressive-disclosure (right things at the right moments) patterns. Triggers on onboarding wizard, product onboarding, first-run experience, signup flow, activation flow, FRX, time-to-value, ah-ha moment design. Also triggers when activation rates are low, when users skip onboarding and never return, when onboarding flows are being scoped for the first time, or when audience research shows users not finding key features.",
+    "path": "@di/external-skills/rampstackco-claude-skills/onboarding-wizard-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "operational-enterprise-ai",
     "description": "Create or redesign enterprise AI, automation, security, and operations product pages that explain system boundaries, approvals, auditability, exceptions, and rollback. Use for dark cinematic heroes, hairline grids, metric pauses, expandable solution rows, case-study evidence, security proof, and qualified demo or waitlist handoffs.",
     "path": "@di/external-skills/MengTo-Skills/operational-enterprise-ai/SKILL.md",
@@ -4458,6 +5068,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "opex",
+    "description": "Internal management presentation for a large traditional industrial manufacturing group. Conservative, structured, content-heavy steering-committee style: white ground, deep navy ink, one corporate blue accent, hairline-ruled grids, charts, tables, risk matrices, org hierarchies, roadmaps. Use for board, steering-committee and transformation-programme decks that must look like real enterprise communication, not a startup pitch.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/opex/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 70
   },
   {
     "name": "opportunity-framework",
@@ -4620,6 +5240,26 @@
     "quality": 65
   },
   {
+    "name": "pitch",
+    "description": "High-stakes startup pitch decks. Bold, confident, one-claim-per-slide, founder-voice. Use when the user asks for 'pitch deck', 'investor deck', 'fundraising deck', 'demo day deck', 'YC-style', 'seed pitch', 'series A deck'.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/pitch/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "pixel-paper-editorial",
+    "description": "Create or redesign responsive websites with a white dotted background, pixel art stickers, retro pixel UI, and optional bold cutout collage heroes. Use for pixel sticker, dotted paper, or pixel editorial website requests. Preserve this visual language while inventing theme-specific sticker subjects, accent colors, and layouts instead of copying reference assets.",
+    "path": "@di/external-skills/touchine-ojo-OJO-Design-Skills/pixel-paper-editorial/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "platform-conventions",
     "description": "Design to iOS and Android conventions — what each OS mandates, where they diverge, and when to unify. Use when shipping native apps. For breakpoint adaptation use `responsive-design`; for matching competitor patterns use `jakobs-law` (interaction-design).",
     "path": "@di/external-skills/Owl-Listener-designer-skills/platform-conventions/SKILL.md",
@@ -4710,6 +5350,26 @@
     "quality": 75
   },
   {
+    "name": "product-configurator-design",
+    "description": "Designing build-your-own product configurators (Tesla-style, custom-pricing, plan-builders) with constraint logic, real-time pricing, validation, and save-and-share mechanics. Honest about infinite-options (decision paralysis), canned-bundles-only (no real customization), and guided-configuration (smart defaults plus meaningful constraints plus escape hatches) patterns. Triggers on configurator design, build-your-own, custom configuration, plan builder, product customizer, configuration tool. Also triggers when users abandon mid-configuration, when configurator conversion is poor, or when a configurator is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/product-configurator-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
+    "name": "product-marketing",
+    "description": "Product launch and marketing decks. Benefit-led, customer-voice, visual-anchor heavy. Use when the user asks for 'product launch deck', 'marketing deck', 'feature launch', 'go-to-market deck', 'campaign deck', 'product announcement', 'PMM deck'.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/product-marketing/SKILL.md",
+    "category": "other",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "indexed",
+    "quality": 75
+  },
+  {
     "name": "product-proof-saas",
     "description": "Create or redesign SaaS and AI product landing pages where a real workflow, interface, or deterministic demo is the central proof. Use for pale atmospheric shells, product UI in the hero, prompt-to-output stories, audience tabs, compact feature modules, honest pricing comparisons, and FAQ handoffs.",
     "path": "@di/external-skills/MengTo-Skills/product-proof-saas/SKILL.md",
@@ -4790,6 +5450,16 @@
     "quality": 60
   },
   {
+    "name": "quiz-and-assessment-design",
+    "description": "Designing quizzes, personality assessments, and recommendation tools that segment users into actionable categories rather than generating clicks for clicks' sake. Question architecture, scoring algorithms, result categorization, recommendation mapping, lead capture integration. Honest about clickbait-quiz (engagement only), vanity-result (entertaining, not useful), and actionable-segmentation (genuine categorization that drives next-step recommendations) patterns. Triggers on quiz, assessment, personality test, recommendation tool, scorecard, diagnostic, fit evaluator, what-type-of-X-are-you, persona quiz. Also triggers when an audience needs a categorization-driven lead magnet, when a vanity quiz is producing engagement but no qualified leads, or when an assessment is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/quiz-and-assessment-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "react-vite-dashboard",
     "description": "Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem).",
     "path": "@di/external-skills/google-labs-code-stitch-skills/stitch-react-vite-dashboard/SKILL.md",
@@ -4850,6 +5520,16 @@
     "quality": 65
   },
   {
+    "name": "redesign-existing-projects",
+    "description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS.",
+    "path": "@di/external-skills/nexu-io-open-design/redesign-skill/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 65
+  },
+  {
     "name": "reel-export",
     "description": "Turn any horizontal or square motion video into a 1080 x 1920 Instagram Reel or TikTok that uploads cleanly. Headline and logos inside the safe zone, H.264, yuv420p, limited colour range, bt709, a silent audio track when there is no sound, and an ffprobe check before upload. Use when someone says \"make this a reel\", \"vertical version\", \"export for Instagram\", \"TikTok version\", \"9:16 cut\", \"reel export\" or has a 16:9 or 4:5 video that needs to go on a vertical feed.",
     "path": "@di/external-skills/charlie947-motion-graphics-skills/reel-export/SKILL.md",
@@ -4868,6 +5548,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 85
+  },
+  {
+    "name": "reference-design-contract",
+    "description": "Turn vague taste, screenshots, URLs, product notes, or \"make it feel like this\"\nreferences into a grounded DESIGN.md plus an implementation handoff. Use it\nbefore prototypes, decks, redesigns, or image remix work when the user needs\na reusable visual direction rather than a one-off prompt.",
+    "path": "@di/external-skills/nexu-io-open-design/reference-design-contract/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
   },
   {
     "name": "reference-to-motion",
@@ -4978,6 +5668,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 65
+  },
+  {
+    "name": "scheduler-and-booking-design",
+    "description": "Designing meeting schedulers and booking experiences that qualify leads, set up calls well, and convert at higher rates than a generic Calendly link. Availability logic, qualification gating, prep automation, follow-up sequencing. Honest about any-time-friction (no qualification, just a booking link), interrogation-gate (so much qualification it scares users off), and qualified-fast-path (just enough qualification to set up the call well) patterns. Triggers on scheduler design, meeting booking, demo scheduling, sales call scheduling, calendar tool, booking page, qualification flow. Also triggers when sales team complains about cold demos, when booking conversion is poor, or when scheduler is being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/scheduler-and-booking-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "scroll-areas",
@@ -5850,6 +6550,16 @@
     "quality": 75
   },
   {
+    "name": "training",
+    "description": "Workshop, training, and onboarding decks. Approachable, instructional, scaffolded. Use when the user asks for 'training deck', 'workshop', 'onboarding deck', 'L&D', 'tutorial', 'how-to deck', 'enablement deck', 'curriculum'.",
+    "path": "@di/external-skills/SlideSpeak-slide-design-skill/training/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
     "name": "typeset",
     "description": "Typography pass covering font choice, modular scale, tracking, leading, weight hierarchy, and micro-typography details. Use when fonts feel generic (default Inter with no reason), the scale is ad hoc, hierarchy is flat, or the user says \"fix the typography\" / \"the text doesn't feel right\". Invoke when the user asks for typeset on their UI, or mentions 'typeset' alongside design / UI / frontend work.",
     "path": "@di/external-skills/educlopez-ui-craft/typeset/SKILL.md",
@@ -5878,6 +6588,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 75
+  },
+  {
+    "name": "typography",
+    "description": "Use when styling or reviewing text in any medium; choosing fonts, size, spacing, measure, headings, emphasis, punctuation, or numeric typography; auditing websites, documents, slides, email, resumes, tables, or PDFs; or resolving a user's visual preference against typographic, accessibility, language, and delivery constraints",
+    "path": "@di/external-skills/danium-practicaltypography/typography/SKILL.md",
+    "category": "graphic_brand",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
   },
   {
     "name": "typography-scale",
@@ -5990,6 +6710,16 @@
     "quality": 95
   },
   {
+    "name": "ui-taste",
+    "description": "Give the agent UI taste before it builds an interface, and build landing pages that are distinctive rather than templated (three concepts from different directions, one signature move). Use whenever you design, build, restyle or review a user interface or set up a design system (tokens, colour scales, type scale, DESIGN.md) (landing page, pricing page, dashboard, docs, changelog, login, settings, component, mobile screen), when the user says the UI looks generic, \"AI-made\", bland or off, or asks to make it look like Linear, Stripe, Vercel or another well-designed product. Looks up real screens captured from strong products, with the fonts, type scale, colours, radii and widths they really use, then builds from the project's own design system and checks the rendered result against an anti-slop checklist.",
+    "path": "@di/external-skills/rob1-alt-ui-taste/ui-taste/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "ui-ux-pro-max",
     "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.",
     "path": "@di/external-skills/nextlevelbuilder-ui-ux-pro-max-skill/ui-ux-pro-max/SKILL.md",
@@ -6040,6 +6770,26 @@
     "quality": 80
   },
   {
+    "name": "unslop-anything",
+    "description": "Find and fix AI-generated, vibe-coded, or template-looking UI and UX in mobile apps, web apps, and websites. Mobile - SwiftUI, UIKit, Jetpack Compose, React Native, Expo, Flutter, Ionic, Capacitor, Angular Native, NativeScript. Web - React, Next.js, Vue, Nuxt, Svelte, Astro, Angular, plain HTML and CSS, Tailwind. Use when an app or site looks generic or AI-made, a mobile app feels like a website in a phone, or when asked to review, audit, critique, polish, unslop, or make screens feel native or designed. Commands - review, treat, style, scan, chart, follow-up. Styles - material-you, ios-native, monochrome, editorial.",
+    "path": "@di/external-skills/erkamyaman-unslop-anything/unslop-anything/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 75
+  },
+  {
+    "name": "upgrade-flow-design",
+    "description": "Designing free-to-paid conversion flows for SaaS products. Trigger moments, paywall design, value demonstration, upsell vs downsell, win-back flows, churn prevention. Honest about paywall-everywhere (gates everything aggressively), free-forever-trap (no upgrade path surfaces), and value-triggered-upgrade (paywall surfaces at moments of demonstrated value) patterns. Triggers on upgrade flow, paywall, free-to-paid, freemium conversion, trial conversion, plan upgrade, subscription upgrade, win-back flow, churn prevention. Also triggers when free-to-paid conversion is low, when paywalls are blocking the wrong moments, or when upgrade flows are being scoped for the first time.",
+    "path": "@di/external-skills/rampstackco-claude-skills/upgrade-flow-design/SKILL.md",
+    "category": "ui_ux_hci",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 85
+  },
+  {
     "name": "upskill",
     "description": "Studies a project and your past agent sessions on it, proposes the skills, hooks and automations that would have saved you the most time, then builds the ones you pick.",
     "path": "@di/external-skills/jakubkrehel-skills/upskill/SKILL.md",
@@ -6058,6 +6808,16 @@
     "hasScripts": false,
     "integrationStatus": "active",
     "quality": 70
+  },
+  {
+    "name": "usability-testing",
+    "description": "Plan and run usability tests on existing or prototype designs including test design, task scripts, moderation, observation, and findings synthesis. Use this skill whenever the user wants to test usability, run a moderated test, run an unmoderated test, validate a design, find usability issues, or improve task completion. Triggers on usability test, usability testing, moderated test, unmoderated test, task script, think aloud, prototype testing, user testing, design validation, task completion. Also triggers when the user has built something and wants to know if real users can use it before shipping.",
+    "path": "@di/external-skills/rampstackco-claude-skills/usability-testing/SKILL.md",
+    "category": "accessibility_qa",
+    "securityStatus": "clean",
+    "hasScripts": false,
+    "integrationStatus": "active",
+    "quality": 95
   },
   {
     "name": "user-flow-diagram",

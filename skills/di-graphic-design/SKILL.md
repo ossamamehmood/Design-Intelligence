@@ -46,7 +46,15 @@ Slide 1 is the hook, the last slide is the CTA. Keep a fixed frame (logo, page d
 
 ## Decks
 
-One idea per slide, headline as a full-sentence takeaway, evidence below it. Big numbers, real charts, no bullet walls (max 3 bullets of 6 words).
+One idea per slide, headline as a full-sentence takeaway, evidence below it. Big numbers, real charts, no bullet walls (max 3 bullets of 6 words). The full playbook, by kind of deck, is in **di-slides**.
+
+## Diagrams and infographics
+
+Every box is a distinct idea and every line carries information. If a table says it as well, use the table. The full playbook is in **di-diagrams**.
+
+## Icon sets
+
+One metaphor per concept across the whole set, front-facing, with the same amount of detail in every icon. Each icon must read on its own at 16 px in a single colour before any second tone is added. Colours come from the palette only. Decorative icons are hidden from screen readers; icons that carry meaning get a title.
 
 ## Illustration systems
 

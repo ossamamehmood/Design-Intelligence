@@ -1,0 +1,73 @@
+{
+  "source": "https://github.com/alchaincyf/huashu-motion/tree/69b91953e2e895c5bc1326f2012f635ced481136/skills/huashu-motion",
+  "repo": "https://github.com/alchaincyf/huashu-motion",
+  "branch": "main",
+  "commit": "69b91953e2e895c5bc1326f2012f635ced481136",
+  "path": "skills/huashu-motion",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.027Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/about-author.md",
+    "references/colour.md",
+    "references/contract.md",
+    "references/craft.md",
+    "references/depth.md",
+    "references/director.md",
+    "references/experience.md",
+    "references/grammars.md",
+    "references/library/README.md",
+    "references/library/formats.md",
+    "references/library/languages/3d-object.md",
+    "references/library/languages/art-styles.md",
+    "references/library/languages/card-montage.md",
+    "references/library/languages/character.md",
+    "references/library/languages/continuous-morph.md",
+    "references/library/languages/cursor-demo.md",
+    "references/library/languages/data-story.md",
+    "references/library/languages/editorial-collage.md",
+    "references/library/languages/flat-world.md",
+    "references/library/languages/generative-field.md",
+    "references/library/languages/hand-drawn.md",
+    "references/library/languages/kinetic-type.md",
+    "references/library/languages/liquid-glass.md",
+    "references/library/languages/mechanism.md",
+    "references/library/languages/modular-grid.md",
+    "references/library/languages/photo-led.md",
+    "references/library/languages/retro-digital.md",
+    "references/library/languages/showreel.md",
+    "references/library/languages/system-diagram.md",
+    "references/library/languages/talking-head.md",
+    "references/library/product-fit.md",
+    "references/library/techniques.md",
+    "references/music-sources.md",
+    "references/music.md",
+    "references/product-demo-continuity.md",
+    "references/provenance.md",
+    "references/punch-up.md",
+    "references/rhythm.md",
+    "references/sound.md",
+    "references/talking-head.md",
+    "references/verification.md",
+    "references/visual-direction.md"
+  ],
+  "excluded": [
+    {
+      "path": "bin/",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "references/",
+      "files": 3,
+      "kb": 12,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+}

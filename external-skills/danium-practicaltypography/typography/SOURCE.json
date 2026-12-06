@@ -1,0 +1,23 @@
+{
+  "source": "https://github.com/danium/practicaltypography/tree/dc7c25f5a4485c5b06586480d552ce134888b6fb/skills/typography",
+  "repo": "https://github.com/danium/practicaltypography",
+  "branch": "main",
+  "commit": "dc7c25f5a4485c5b06586480d552ce134888b6fb",
+  "path": "skills/typography",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.161Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "composition.md",
+    "fonts.md",
+    "international.md",
+    "layout.md",
+    "media.md",
+    "provenance.md",
+    "web.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

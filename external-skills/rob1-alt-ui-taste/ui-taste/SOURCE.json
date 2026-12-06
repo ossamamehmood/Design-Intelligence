@@ -1,0 +1,44 @@
+{
+  "source": "https://github.com/rob1-alt/ui-taste/tree/edbf0b682fcd7ef4089a053d45049be3f7b2ad53/skills/ui-taste",
+  "repo": "https://github.com/rob1-alt/ui-taste",
+  "branch": "main",
+  "commit": "edbf0b682fcd7ef4089a053d45049be3f7b2ad53",
+  "path": "skills/ui-taste",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.151Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "assets/DESIGN.md",
+    "references/anti-slop.md",
+    "references/backgrounds.md",
+    "references/brief-template.md",
+    "references/design-systems.md",
+    "references/imagery.md",
+    "references/landing-concepts.md",
+    "references/landing-recipe.md",
+    "references/taste-rules.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 4,
+      "kb": 26,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "library/",
+      "files": 2529,
+      "kb": 466691,
+      "reason": "Over the size budget for vendored text; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 9,
+      "kb": 543,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

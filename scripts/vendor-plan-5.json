@@ -1,0 +1,271 @@
+[
+ {
+  "owner": "cathrynlavery",
+  "repo": "diagram-design",
+  "license": "MIT",
+  "include": [
+   "skills/diagram-design"
+  ]
+ },
+ {
+  "owner": "elayadesign",
+  "repo": "ai-design-skills",
+  "license": "MIT",
+  "include": [
+   "skills/*"
+  ]
+ },
+ {
+  "owner": "miqdadbadjuber",
+  "repo": "anti-slop",
+  "license": "MIT",
+  "include": [
+   "skills/*"
+  ]
+ },
+ {
+  "owner": "erkamyaman",
+  "repo": "unslop-anything",
+  "license": "MIT",
+  "include": [
+   "skills/unslop-anything"
+  ]
+ },
+ {
+  "owner": "felipebasurto",
+  "repo": "unslop-ui",
+  "license": "MIT",
+  "include": [
+   "skills/unslop-ui"
+  ]
+ },
+ {
+  "owner": "mankidev",
+  "repo": "antialgorithm",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "juliobsz",
+  "repo": "skills",
+  "license": "MIT",
+  "include": [
+   "awwwards",
+   "jury"
+  ]
+ },
+ {
+  "owner": "rampstackco",
+  "repo": "claude-skills",
+  "license": "MIT",
+  "include": [
+   "skills/accessibility-audit",
+   "skills/art-direction",
+   "skills/brand-archetype-system",
+   "skills/brand-discovery",
+   "skills/brand-ideation",
+   "skills/brand-identity",
+   "skills/brand-style-guide",
+   "skills/brand-voice",
+   "skills/calculator-design",
+   "skills/chatbot-flow-design",
+   "skills/comparison-tool-design",
+   "skills/creative-brief",
+   "skills/creative-direction",
+   "skills/design-standards",
+   "skills/design-system",
+   "skills/form-strategy",
+   "skills/information-architecture",
+   "skills/interactive-product-tour",
+   "skills/journey-mapping",
+   "skills/landing-page-copy",
+   "skills/lead-magnet-design",
+   "skills/logo-design",
+   "skills/multi-step-form-design",
+   "skills/onboarding-wizard-design",
+   "skills/product-configurator-design",
+   "skills/quiz-and-assessment-design",
+   "skills/scheduler-and-booking-design",
+   "skills/upgrade-flow-design",
+   "skills/usability-testing",
+   "skills/ux-research",
+   "skills/cro-optimization",
+   "skills/funnel-flow-architecture",
+   "skills/frontend-component-build",
+   "skills/ads-creative-development"
+  ]
+ },
+ {
+  "owner": "oil-oil",
+  "repo": "oil-motion",
+  "license": "MIT",
+  "include": [
+   "."
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "bangtutorial",
+  "repo": "bang-motion",
+  "license": "MIT",
+  "include": [
+   "."
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "iart-ai",
+  "repo": "kinetic-typography-skills",
+  "license": "MIT",
+  "include": [
+   "skills/kinetic-typography"
+  ]
+ },
+ {
+  "owner": "alexgreensh",
+  "repo": "anidoodle",
+  "license": "Apache-2.0",
+  "include": [
+   "skills/anidoodle"
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "Leonxlnx",
+  "repo": "cinetic",
+  "license": "MIT",
+  "include": [
+   "skills/cinetic"
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "alchaincyf",
+  "repo": "huashu-art-motion",
+  "license": "MIT",
+  "include": [
+   "."
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "alchaincyf",
+  "repo": "huashu-motion",
+  "license": "MIT",
+  "include": [
+   "skills/huashu-motion"
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "sergiobanhos",
+  "repo": "generate-icons",
+  "license": "MIT",
+  "include": [
+   "."
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "touchine-ojo",
+  "repo": "OJO-Design-Skills",
+  "license": "MIT",
+  "include": [
+   "skills/*"
+  ]
+ },
+ {
+  "owner": "h3nryprod01",
+  "repo": "design-taste",
+  "license": "MIT",
+  "include": [
+   "."
+  ]
+ },
+ {
+  "owner": "rob1-alt",
+  "repo": "ui-taste",
+  "license": "MIT",
+  "include": [
+   "skills/ui-taste"
+  ]
+ },
+ {
+  "owner": "danium",
+  "repo": "practicaltypography",
+  "license": "MIT",
+  "include": [
+   "skills/typography"
+  ]
+ },
+ {
+  "owner": "SlideSpeak",
+  "repo": "slide-design-skill",
+  "license": "MIT",
+  "include": [
+   "skills/*"
+  ]
+ },
+ {
+  "owner": "Nyx-abu",
+  "repo": "awwwards-ui-skill",
+  "license": "MIT",
+  "include": [
+   "skills/awwwards_ui_design"
+  ]
+ },
+ {
+  "owner": "oil-oil",
+  "repo": "beautify-github-readme",
+  "license": "MIT",
+  "include": [
+   "skills/beautify-github-readme"
+  ]
+ },
+ {
+  "owner": "patch-gg",
+  "repo": "pixelfx",
+  "license": "MIT",
+  "include": [
+   "skills/pixelfx"
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "Gabberflast",
+  "repo": "academic-pptx-skill",
+  "license": "MIT",
+  "include": [
+   "."
+  ],
+  "diEquivalents": [
+   "DI vendors the instructions only; the pack's own scripts and binaries are not included, and DI's agent engine, renderer and exporters do that work"
+  ]
+ },
+ {
+  "owner": "Leonxlnx",
+  "repo": "imagegen-skills",
+  "license": "MIT",
+  "include": [
+   "skills/*"
+  ]
+ }
+]

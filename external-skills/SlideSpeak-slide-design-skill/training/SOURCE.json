@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/SlideSpeak/slide-design-skill/tree/5e87d8ae71f6306e0c88f4910e6c09114581d91b/skills/training",
+  "repo": "https://github.com/SlideSpeak/slide-design-skill",
+  "branch": "main",
+  "commit": "5e87d8ae71f6306e0c88f4910e6c09114581d91b",
+  "path": "skills/training",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:49.178Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "image-style.md",
+    "layout-grammar.md",
+    "tokens.json"
+  ],
+  "excluded": [
+    {
+      "path": "*.css",
+      "files": 1,
+      "kb": 3,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.html",
+      "files": 1,
+      "kb": 15,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

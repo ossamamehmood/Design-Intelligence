@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/elayadesign/ai-design-skills/tree/456d9e0d3e2d84c748bb143c6ca3d90c45e16213/skills/figma-designer",
+  "repo": "https://github.com/elayadesign/ai-design-skills",
+  "branch": "main",
+  "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+  "path": "skills/figma-designer",
+  "license": "MIT",
+  "importedAt": "2026-12-06T04:06:48.424Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}
