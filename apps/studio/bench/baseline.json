@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-06T16:09:53.594Z",
+  "label": "baseline-2.6.0",
+  "designs": 30,
+  "finished": 30,
+  "score": 59.4,
+  "critic": 4.2,
+  "audit": 83.9,
+  "seconds": 58.4,
+  "byFormat": {
+    "app": 59,
+    "cover": 68,
+    "dashboard": 43,
+    "deck": 48.5,
+    "email": 68,
+    "landing": 61.8,
+    "linkpreview": 63,
+    "logo": 51,
+    "poster": 58.6,
+    "social": 69.2,
+    "story": 57.3,
+    "thumbnail": 46.3
+  },
+  "byFamily": {
+    "editorial": 64.6,
+    "expressive": 59.8,
+    "luxe": 56.8,
+    "nostalgic": 56.5,
+    "soft": 56,
+    "structured": 61
+  }
+}

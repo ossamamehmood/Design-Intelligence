@@ -7,15 +7,17 @@ import type { Browser } from 'playwright';
 import { withBridge } from '../lib/client/bridge';
 import { KINDS } from '../lib/prompt';
 
-export async function audit(browser: Browser, html: string, kind: string, shot?: string): Promise<{ score: number; issues: string[]; jpeg?: string }> {
+export async function audit(browser: Browser, html: string, kind: string, shot?: string, opts: { fonts?: boolean } = {}): Promise<{ score: number; issues: string[]; jpeg?: string }> {
   // Each format's own canvas width (a 1080px story rendered in a 1440px window looked broken to the critic).
   const width = KINDS.find((k) => k.id === kind)?.width ?? 1440;
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   try {
-    // Fonts come from Google Fonts, which the test sandbox may not reach: don't wait on them.
-    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    // Fonts come from Google Fonts. The model sweep skips them (speed); di-bench loads them, because type is half of
+    // what the critic is judging.
+    if (!opts.fonts) await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await page.setContent(withBridge(html, 'http://localhost'), { waitUntil: 'load', timeout: 30_000 });
     await page.waitForTimeout(600);
+    if (opts.fonts) await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 8000))])).catch(() => undefined);
     // DI's loader fetches generated photos one at a time after load. Wait for the ones in the first screens (what the
     // critic sees), or an empty photo slot gets judged as an unfinished design.
     await page

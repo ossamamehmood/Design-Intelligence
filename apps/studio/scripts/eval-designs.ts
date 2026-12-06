@@ -42,9 +42,9 @@ export const EVAL_SET: Array<{ id: string; kind: string; brief: string }> = [
 
 type Result = { id: string; kind: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; issues?: string[]; error?: string };
 
-async function generate(brief: string, kind: string): Promise<{ html?: string; done?: Record<string, unknown>; seconds: number; error?: string }> {
+export async function generate(brief: string, kind: string, base = BASE): Promise<{ html?: string; done?: Record<string, unknown>; seconds: number; error?: string }> {
   const t = Date.now();
-  const res = await fetch(`${BASE}/api/generate`, {
+  const res = await fetch(`${base}/api/generate`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ brief, kind, keys: [], useFree: true, best: true }),

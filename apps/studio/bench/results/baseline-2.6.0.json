@@ -1,0 +1,585 @@
+{
+  "at": "2026-12-06T16:09:53.593Z",
+  "label": "baseline-2.6.0",
+  "runs": 1,
+  "build": {
+    "designs": 30,
+    "finished": 30,
+    "score": 59.4,
+    "critic": 4.2,
+    "audit": 83.9,
+    "seconds": 58.4,
+    "byFormat": {
+      "app": 59,
+      "cover": 68,
+      "dashboard": 43,
+      "deck": 48.5,
+      "email": 68,
+      "landing": 61.8,
+      "linkpreview": 63,
+      "logo": 51,
+      "poster": 58.6,
+      "social": 69.2,
+      "story": 57.3,
+      "thumbnail": 46.3
+    },
+    "byFamily": {
+      "editorial": 64.6,
+      "expressive": 59.8,
+      "luxe": 56.8,
+      "nostalgic": 56.5,
+      "soft": 56,
+      "structured": 61
+    }
+  },
+  "rows": [
+    {
+      "id": "post-saas",
+      "kind": "social",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 74,
+      "model": "DI free · kilo:baidu/ernie-5.5-flash-preview:free",
+      "server": 100,
+      "audit": 72,
+      "critic": 6,
+      "score": 73,
+      "worst": "headline scale leap is underwhelming",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"+ 12 more this week\", \"No sorting. No shoebox.\", \"See it on your books\". Make it fit: smaller size, fewer words, wrap, or a wider column.",
+        "Text collides with other text: \"themselves.\" and \"Receipt matching\"; \"Automatic receipt matching for small c…\" and \"$42.80\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "post-jazz",
+      "kind": "social",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 71,
+      "model": "DI free · kilo:baidu/ernie-5.5-flash-preview:free",
+      "server": 94,
+      "audit": 72,
+      "critic": 6,
+      "score": 72,
+      "worst": "Bottom band wastes space with cramped text",
+      "issues": [
+        "5 text elements below WCAG AA contrast (worst 1.10:1 on \"Nightjar\"). Raise contrast using the token text colours.",
+        "Text runs off the canvas and gets cut: \"Live trio · Thursdays\", \"Come sit in\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "post-ceramics",
+      "kind": "social",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 89,
+      "model": "DI free · kilo:baidu/ernie-5.5-flash-preview:free",
+      "server": 75,
+      "audit": 86,
+      "critic": 6,
+      "score": 70,
+      "worst": "bottom band cuts off headline and image",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"New autumn glazes\", \"Shop the mugs online\", \"Shop online\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "post-y2k",
+      "kind": "social",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 40,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 96,
+      "audit": 79,
+      "critic": 5,
+      "score": 69,
+      "worst": "empty right band wastes the canvas",
+      "issues": [
+        "h1 is only 0.8x body size. Make the main heading at least 2.5x body.",
+        "Text runs off the canvas and gets cut: \"Console\", \"Handheld\", \"Era\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "post-gallery",
+      "kind": "social",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 91,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 87,
+      "audit": 76,
+      "critic": 6,
+      "score": 71,
+      "worst": "repetitive title and rigid card grid",
+      "issues": [
+        "3 text elements below WCAG AA contrast (worst 3.45:1 on \"exhibition\"). Raise contrast using the token text colours.",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"See the show\", \"Kunsthalle Nord\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "story-sale",
+      "kind": "story",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 57,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 86,
+      "critic": 5,
+      "score": 72,
+      "worst": "right half is empty dead space",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"Rove goes wild\", \"goes\", \"Gear built for the trail, priced to mo…\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "story-spa",
+      "kind": "story",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 35,
+      "model": "DI free · chat-at:default",
+      "server": 66,
+      "audit": 86,
+      "critic": 5,
+      "score": 63,
+      "worst": "Text floats over a blurry photo with no structure",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"Evening Thermal Sessions\", \"ExperienceExperience the calm luxury o…\", \"Join Us\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "story-app",
+      "kind": "story",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 47,
+      "model": "DI free · chat-at:default",
+      "server": 55,
+      "audit": 72,
+      "critic": 1,
+      "score": 37,
+      "worst": "Canvas is blank except one caption line",
+      "issues": [
+        "1 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "Text runs off the canvas and gets cut: \"Introducing Wind-Down Mode\", \"Relax and prepare for a restful sleep.\", \"Try Wind-Down Mode\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "post-bakery",
+      "kind": "social",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 178,
+      "model": "DI free · chat-at:default",
+      "server": 74,
+      "audit": 86,
+      "critic": 4,
+      "score": 60,
+      "worst": "Logo reads as placeholder and text is lost",
+      "issues": [
+        "1 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images."
+      ]
+    },
+    {
+      "id": "poster-talk",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 31,
+      "model": "DI free · chat-at:default",
+      "server": 63,
+      "audit": 100,
+      "critic": 5,
+      "score": 66,
+      "worst": "Vast empty lower half with no visual anchor",
+      "issues": []
+    },
+    {
+      "id": "poster-deco",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 32,
+      "model": "DI free · chat-at:default",
+      "server": 63,
+      "audit": 79,
+      "critic": 3,
+      "score": 51,
+      "worst": "Most of the poster is blank space",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 2.20:1 on \"Gatsby Gala\"). Raise contrast using the token text colours.",
+        "Text runs off the canvas and gets cut: \"Gatsby Gala\", \"A Black-Tie Fundraiser\", \"Brighton Museum\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "poster-gig",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 21,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 79,
+      "critic": 5,
+      "score": 70,
+      "worst": "Bottom-right band is empty and unresolved",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 3.87:1 on \"The Lexington, London\"). Raise contrast using the token text colours.",
+        "Text runs off the canvas and gets cut: \"London\", \"Salt Static live\", \"Salt Static\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "poster-synth",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 43,
+      "model": "DI free · chat-at:default",
+      "server": 69,
+      "audit": 79,
+      "critic": 3,
+      "score": 52,
+      "worst": "Bottom half is empty dead space",
+      "issues": [
+        "No h1 heading. Give the page one clear h1.",
+        "Text runs off the canvas and gets cut: \"Retrowave • Neon Horizon • Chrome Type\", \"A synthwave club night in Manchester\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thumb-tech",
+      "kind": "thumbnail",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 27,
+      "model": "DI free · chat-at:default",
+      "server": 38,
+      "audit": 72,
+      "critic": 2,
+      "score": 38,
+      "worst": "Text is illegible due to overlapping letters",
+      "issues": [
+        "1 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "Text collides with other text: \"I Built A Robot\" and \"That Waters My Plants\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thumb-cook",
+      "kind": "thumbnail",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 28,
+      "model": "DI free · chat-at:default",
+      "server": 64,
+      "audit": 86,
+      "critic": 2,
+      "score": 48,
+      "worst": "Overlapping grey text is illegible",
+      "issues": [
+        "Text collides with other text: \"Ramen from Scratch\" and \"in 30 Minutes\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thumb-finance",
+      "kind": "thumbnail",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 4,
+      "model": "DI free · chat-at:default",
+      "server": 53,
+      "audit": 100,
+      "critic": 3,
+      "score": 53,
+      "worst": "dead empty lower canvas",
+      "issues": []
+    },
+    {
+      "id": "cover-podcast",
+      "kind": "cover",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 5,
+      "model": "DI free · kilo:baidu/ernie-5.5-flash-preview:free",
+      "server": 89,
+      "audit": 79,
+      "critic": 5,
+      "score": 67,
+      "worst": "title is cut off at bottom edge",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 1.07:1 on \"NightShift\"). Raise contrast using the token text colours.",
+        "Text runs off the canvas and gets cut: \"NightShift\", \"Interviews with people who work while …\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "cover-album",
+      "kind": "cover",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 10,
+      "model": "DI free · kilo:baidu/ernie-5.5-flash-preview:free",
+      "server": 74,
+      "audit": 100,
+      "critic": 5,
+      "score": 69,
+      "worst": "Title dominates, artist line feels like an afterthought",
+      "issues": []
+    },
+    {
+      "id": "poster-punk",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 22,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 85,
+      "audit": 72,
+      "critic": 3,
+      "score": 54,
+      "worst": "empty right half with no visual weight",
+      "issues": [
+        "No h1 heading. Give the page one clear h1.",
+        "3 separate pieces of text share the largest size in the first screen (\"six\", \"bands\", \"one\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Text runs off the canvas and gets cut: \"one\", \"room\", \"all-dayer\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "link-blog",
+      "kind": "linkpreview",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 28,
+      "model": "DI free · chat-at:default",
+      "server": 53,
+      "audit": 100,
+      "critic": 5,
+      "score": 63,
+      "worst": "Vast empty lower canvas with no visual anchor",
+      "issues": []
+    },
+    {
+      "id": "landing-brand",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 88,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 83,
+      "audit": 83,
+      "critic": 6,
+      "score": 72,
+      "worst": "Hero image is a blank beige square",
+      "issues": [
+        "18 text elements below WCAG AA contrast (worst 1.10:1 on \"01\"). Raise contrast using the token text colours.",
+        "18 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "landing-bento",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 94,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 70,
+      "audit": 100,
+      "critic": 4,
+      "score": 63,
+      "worst": "Massive empty white band kills visual weight",
+      "issues": []
+    },
+    {
+      "id": "landing-app",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 62,
+      "critic": 5,
+      "score": 66,
+      "worst": "hero image is cropped and floating with no grid",
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 3.68:1 on \"Tide and swell forecasting for Cornwall\"). Raise contrast using the token text colours.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Text runs off the canvas and gets cut: \"Skip to content\". Make it fit: smaller size, fewer words, wrap, or a wider column.",
+        "1 piece of text drawn with CSS content (\"Featured\"). Write every visible word and number in the HTML: CSS text can collide unseen and is lost in text editing and in Figma and Adobe exports."
+      ]
+    },
+    {
+      "id": "deck-pitch",
+      "kind": "deck",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 65,
+      "model": "DI free · chat-at:default",
+      "server": 47,
+      "audit": 93,
+      "critic": 3,
+      "score": 50,
+      "worst": "Vast empty canvas with no visual anchor",
+      "issues": [
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "landing-clay",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 99,
+      "model": "DI free · chat-at:default",
+      "server": 42,
+      "audit": 83,
+      "critic": 3,
+      "score": 46,
+      "worst": "No claymorphism or soft 3D shapes anywhere",
+      "issues": [
+        "3 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "app-habit",
+      "kind": "app",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 39,
+      "model": "DI free · chat-at:default",
+      "server": 55,
+      "audit": 100,
+      "critic": 4,
+      "score": 59,
+      "worst": "empty lower canvas with no visual weight",
+      "issues": []
+    },
+    {
+      "id": "deck-zine",
+      "kind": "deck",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 89,
+      "model": "DI free · chat-at:default",
+      "server": 50,
+      "audit": 79,
+      "critic": 3,
+      "score": 47,
+      "worst": "Nothing but centered text on a blank page",
+      "issues": [
+        "Horizontal overflow at 1920px wide. Fix elements wider than the viewport.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "dash-energy",
+      "kind": "dashboard",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 74,
+      "model": "DI free · chat-at:default",
+      "server": 37,
+      "audit": 76,
+      "critic": 3,
+      "score": 43,
+      "worst": "identical card rows with no visual weight",
+      "issues": [
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Usage\", \"Solar\", \"Battery\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "logo-medieval",
+      "kind": "logo",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 51,
+      "model": "DI free · chat-at:default",
+      "server": 66,
+      "audit": 79,
+      "critic": 3,
+      "score": 51,
+      "worst": "identical card layout kills concept differentiation",
+      "issues": [
+        "4 separate pieces of text share the largest size in the first screen (\"Concept 1: Ironwood Crest\", \"Concept 2: Mead & Oak\", \"Concept 3: The Mead Chalice\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Text runs off the canvas and gets cut: \"A stylized chalice representing celebr…\", \"A tree symbolizing growth and the natu…\", \"Concept 5: The Royal Mead\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "email-launch",
+      "kind": "email",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 129,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 53,
+      "audit": 100,
+      "critic": 6,
+      "score": 68,
+      "worst": "Awkward vertical gaps break editorial rhythm",
+      "issues": []
+    }
+  ]
+}

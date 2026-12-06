@@ -26,7 +26,7 @@ test('notifications get no answer', async () => {
 test('tools/list offers the design and skill tools with valid schemas', async () => {
   const r = (await call('tools/list')) as any;
   const names = r.result.tools.map((t: any) => t.name);
-  assert.deepEqual(names, ['design', 'refine_design', 'list_formats', 'design_rules', 'find_skills', 'check_skill', 'build_skill']);
+  assert.deepEqual(names, ['design', 'refine_design', 'list_formats', 'list_styles', 'design_rules', 'find_skills', 'check_skill', 'build_skill']);
   for (const t of r.result.tools) {
     assert.equal(t.inputSchema.type, 'object');
     assert.ok(t.description.length > 20);
@@ -42,6 +42,9 @@ test('list_formats and design_rules answer without calling a model', async () =>
   assert.ok(f.result.structuredContent.formats.length >= 10);
   const d = (await call('tools/call', { name: 'design_rules', arguments: { format: 'poster' } })) as any;
   assert.ok(d.result.content[0].text.length > 400);
+  const s = (await call('tools/call', { name: 'list_styles', arguments: {} })) as any;
+  assert.match(s.result.content[0].text, /Nostalgic .*\n- retrowave: Retrowave/s);
+  assert.equal(s.result.structuredContent.styles.length, 30);
 });
 
 test('unknown tools, methods and bad versions return JSON-RPC errors', async () => {

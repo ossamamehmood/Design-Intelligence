@@ -45,12 +45,15 @@ export interface StudioPlan {
   concepts: StudioConcept[];
 }
 
-export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string; fontPairingId?: string } = {}): StudioPlan {
+export function planDesign(brief: string, opts: { prefs?: PreferenceWeights; mode?: 'light' | 'dark'; brandColor?: string; fontPairingId?: string; fontPairingIds?: string[] } = {}): StudioPlan {
   const spec = analyzeBrief(brief, opts.mode ? { mode: opts.mode } : {});
   if (opts.brandColor && /^#[0-9a-f]{6}$/i.test(opts.brandColor) && !spec.colorHints.hexes.includes(opts.brandColor)) spec.colorHints.hexes.unshift(opts.brandColor);
   const font = opts.fontPairingId && FONT_PAIRINGS.some((f) => f.id === opts.fontPairingId) ? opts.fontPairingId : undefined;
-  const concepts = generateConcepts(spec, opts.prefs).map((c0): StudioConcept => {
-    const c = font ? { ...c0, fontPairingId: font } : c0;
+  // A style's ranked pairings: concept 1 gets the first, concept 2 the second... (a font the person picked wins).
+  const ranked = (opts.fontPairingIds ?? []).filter((id) => FONT_PAIRINGS.some((f) => f.id === id));
+  const concepts = generateConcepts(spec, opts.prefs).map((c0, i): StudioConcept => {
+    const pick = font ?? ranked[i] ?? ranked[0];
+    const c = pick ? { ...c0, fontPairingId: pick } : c0;
     const sys = buildDesignSystem(spec.brandName, c);
     const t = sys.theme;
     return {

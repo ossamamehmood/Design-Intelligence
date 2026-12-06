@@ -5,6 +5,7 @@
  */
 import pkg from '../package.json';
 import { FORMATS, designRules, runDesign, SITE, type DesignArgs } from './remote';
+import { STYLES, FAMILIES } from './styles';
 import { allowFree } from './freePool';
 import { sourceId } from './learnStore';
 import { getText, LIBRARY_SIZE, lintSkill, rawSkillUrl, searchLibrary, type SkillReport } from './skillBuilder';
@@ -46,6 +47,7 @@ const TOOLS = [
         brand_color: { type: 'string', pattern: '^#[0-9a-fA-F]{6}$', description: 'Optional brand colour as #RRGGBB.' },
         theme: { type: 'string', enum: ['auto', 'light', 'dark'], description: 'Light or dark. Default: auto (DI picks for the direction).' },
         reference: { type: 'string', description: 'Optional https:// link to a public website to design in the style of.' },
+        style: { type: 'string', enum: STYLES.map((s) => s.id), description: 'Optional visual style from DI (see list_styles), like bento, art-deco or y2k. Default: DI reads it from the brief.' },
       },
       required: ['brief'],
       additionalProperties: false,
@@ -75,6 +77,13 @@ const TOOLS = [
     description: 'The formats DI designs, with their canvas sizes and what each must contain.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { title: 'List design formats', readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'list_styles',
+    title: 'List design styles',
+    description: "DI's 30 visual styles in 6 families (structured, editorial, expressive, soft, luxe, nostalgic), each with its look, type, rules and what to avoid. Pass a style id to design.",
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { title: 'List design styles', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'design_rules',
@@ -154,6 +163,10 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
   if (name === 'list_formats') {
     return { content: [text(FORMATS.map((f) => `- ${f.id}: ${f.label}, ${f.width}${f.height ? `x${f.height}` : ' wide, responsive'}. ${f.what}`).join('\n'))], structuredContent: { formats: FORMATS } };
   }
+  if (name === 'list_styles') {
+    const out = FAMILIES.map((f) => `${f.name} (${f.blurb}):\n${STYLES.filter((s) => s.family === f.id).map((s) => `- ${s.id}: ${s.name}. ${s.look} Avoid: ${s.avoid.join('; ')}.`).join('\n')}`).join('\n\n');
+    return { content: [text(out)], structuredContent: { families: FAMILIES, styles: STYLES.map(({ cues: _c, ...s }) => s) } };
+  }
   if (name === 'design_rules') return { content: [text(designRules(typeof args.format === 'string' ? args.format : undefined))] };
   if (name === 'find_skills') {
     const limit = Math.min(20, Math.max(1, Number(args.limit) || 8));
@@ -191,7 +204,7 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
   if (name !== 'design' && name !== 'refine_design') throw new RpcError(-32602, `Unknown tool: ${name}`);
   const a: DesignArgs =
     name === 'design'
-      ? { brief: String(args.brief ?? ''), format: args.format as string | undefined, brand_color: args.brand_color as string | undefined, theme: args.theme as DesignArgs['theme'], reference: args.reference as string | undefined }
+      ? { brief: String(args.brief ?? ''), format: args.format as string | undefined, brand_color: args.brand_color as string | undefined, theme: args.theme as DesignArgs['theme'], reference: args.reference as string | undefined, style: typeof args.style === 'string' ? args.style : undefined }
       : { brief: String(args.brief ?? 'Change this design as asked.'), format: args.format as string | undefined, html: String(args.html ?? ''), instruction: String(args.instruction ?? '') };
   if (name === 'refine_design' && (!a.html || !a.instruction)) return { isError: true, content: [text('Pass the design HTML and the change you want.')] };
   try {

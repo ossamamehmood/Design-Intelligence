@@ -1,0 +1,1978 @@
+{
+ "note": "Built by scripts/build-fonts.ts. Classification and mood from Google Fonts; width and x-height measured.",
+ "fonts": [
+  {
+   "family": "Anton",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "business",
+    "excited",
+    "happy",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.455,
+   "xHeight": 0.74,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "punk-cutup"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "anton",
+   "licence": "OFL"
+  },
+  {
+   "family": "Archivo",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.496,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "archivo-bold"
+    ]
+   },
+   "source": "google",
+   "fontsource": "archivo",
+   "licence": "OFL"
+  },
+  {
+   "family": "Archivo Black",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "business",
+    "calm",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "wide",
+   "widthRatio": 0.615,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "archivo-bold"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "archivo-black",
+   "licence": "OFL"
+  },
+  {
+   "family": "Atkinson Hyperlegible",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "business",
+    "calm",
+    "loud",
+    "rugged",
+    "sincere",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.483,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    700
+   ],
+   "roles": {
+    "display": [
+     "atkinson-accessible"
+    ],
+    "body": [
+     "atkinson-accessible"
+    ]
+   },
+   "source": "google",
+   "fontsource": "atkinson-hyperlegible",
+   "licence": "OFL"
+  },
+  {
+   "family": "Bebas Neue",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "business",
+    "excited",
+    "futuristic",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.389,
+   "xHeight": 0.7,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "bebas-impact"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "bebas-neue",
+   "licence": "OFL"
+  },
+  {
+   "family": "Big Shoulders Display",
+   "classification": "display",
+   "style": "",
+   "mood": [],
+   "width": "condensed",
+   "widthRatio": 0.326,
+   "xHeight": 0.6,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    700,
+    800,
+    900
+   ],
+   "roles": {
+    "display": [
+     "riso-zine"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "big-shoulders-display",
+   "licence": "OFL"
+  },
+  {
+   "family": "Bodoni Moda",
+   "classification": "serif",
+   "style": "Modern",
+   "mood": [
+    "calm",
+    "competent",
+    "rugged"
+   ],
+   "width": "normal",
+   "widthRatio": 0.531,
+   "xHeight": 0.46,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "math",
+    "symbols"
+   ],
+   "weights": [
+    500,
+    700,
+    900
+   ],
+   "roles": {
+    "display": [
+     "collage-mix"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "bodoni-moda",
+   "licence": "OFL"
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "playful"
+   ],
+   "width": "normal",
+   "widthRatio": 0.535,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "bricolage-playful"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "bricolage-grotesque",
+   "licence": "OFL"
+  },
+  {
+   "family": "Chakra Petch",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "active",
+    "awkward",
+    "business",
+    "calm",
+    "futuristic",
+    "loud",
+    "rugged",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.509,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "thai",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "retrowave-chrome"
+    ]
+   },
+   "source": "google",
+   "fontsource": "chakra-petch",
+   "licence": "OFL"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "classification": "serif",
+   "style": "Old Style Garalde",
+   "mood": [
+    "rugged"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.441,
+   "xHeight": 0.39,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "cormorant-couture"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "cormorant-garamond",
+   "licence": "OFL"
+  },
+  {
+   "family": "Courier Prime",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "business",
+    "competent",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.6,
+   "xHeight": 0.46,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    700
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "punk-cutup",
+     "anti-raw"
+    ]
+   },
+   "source": "google",
+   "fontsource": "courier-prime",
+   "licence": "OFL"
+  },
+  {
+   "family": "DM Mono",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "business",
+    "calm",
+    "futuristic",
+    "loud",
+    "rugged",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.6,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500
+   ],
+   "roles": {
+    "display": [],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "dm-mono",
+   "licence": "OFL"
+  },
+  {
+   "family": "DM Sans",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "calm",
+    "competent",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.519,
+   "xHeight": 0.51,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    700
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "dm-serif-modern"
+    ]
+   },
+   "source": "google",
+   "fontsource": "dm-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "DM Serif Display",
+   "classification": "serif",
+   "style": "Transitional",
+   "mood": [
+    "business",
+    "loud",
+    "rugged",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.513,
+   "xHeight": 0.49,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "dm-serif-modern"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "dm-serif-display",
+   "licence": "OFL"
+  },
+  {
+   "family": "Familjen Grotesk",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.479,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "anti-raw"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "familjen-grotesk",
+   "licence": "OFL"
+  },
+  {
+   "family": "Figtree",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.507,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "bento-figtree"
+    ],
+    "body": [
+     "bricolage-playful",
+     "y2k-acid",
+     "bento-figtree"
+    ]
+   },
+   "source": "google",
+   "fontsource": "figtree",
+   "licence": "OFL"
+  },
+  {
+   "family": "Fraunces",
+   "classification": "serif",
+   "style": "Old Style Garalde",
+   "mood": [
+    "rugged"
+   ],
+   "width": "normal",
+   "widthRatio": 0.537,
+   "xHeight": 0.47,
+   "axes": [
+    "wght",
+    "opsz",
+    "SOFT",
+    "WONK"
+   ],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "fraunces-editorial"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "fraunces",
+   "licence": "OFL"
+  },
+  {
+   "family": "Fredoka",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "playful"
+   ],
+   "width": "normal",
+   "widthRatio": 0.502,
+   "xHeight": 0.49,
+   "axes": [],
+   "scripts": [
+    "hebrew",
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "clay-soft"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "fredoka",
+   "licence": "OFL"
+  },
+  {
+   "family": "Geist",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.515,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "glass-geist"
+    ],
+    "body": [
+     "glass-geist"
+    ]
+   },
+   "source": "google",
+   "fontsource": "geist",
+   "licence": "OFL"
+  },
+  {
+   "family": "Geist Mono",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.6,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500
+   ],
+   "roles": {
+    "display": [],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "geist-mono",
+   "licence": "OFL"
+  },
+  {
+   "family": "Hanken Grotesk",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.501,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "hanken-calm"
+    ],
+    "body": [
+     "hanken-calm"
+    ]
+   },
+   "source": "google",
+   "fontsource": "hanken-grotesk",
+   "licence": "OFL"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "business",
+    "calm",
+    "futuristic",
+    "loud",
+    "rugged",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.6,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500
+   ],
+   "roles": {
+    "display": [],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "ibm-plex-mono",
+   "licence": "OFL"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "stiff"
+   ],
+   "width": "normal",
+   "widthRatio": 0.504,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "plex-enterprise"
+    ],
+    "body": [
+     "plex-enterprise",
+     "tech-mono"
+    ]
+   },
+   "source": "google",
+   "fontsource": "ibm-plex-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Instrument Sans",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.523,
+   "xHeight": 0.51,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "instrument-editorial"
+    ]
+   },
+   "source": "google",
+   "fontsource": "instrument-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Instrument Serif",
+   "classification": "serif",
+   "style": "Modern",
+   "mood": [
+    "business",
+    "competent",
+    "loud",
+    "rugged",
+    "sincere",
+    "vintage"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.388,
+   "xHeight": 0.51,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "instrument-editorial"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "instrument-serif",
+   "licence": "OFL"
+  },
+  {
+   "family": "Inter",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "calm",
+    "competent"
+   ],
+   "width": "normal",
+   "widthRatio": 0.535,
+   "xHeight": 0.55,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "swiss-inter",
+     "grotesk-tech",
+     "fraunces-editorial",
+     "bebas-impact",
+     "syne-art",
+     "outfit-clean"
+    ]
+   },
+   "source": "google",
+   "fontsource": "inter",
+   "licence": "OFL"
+  },
+  {
+   "family": "Inter Tight",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.485,
+   "xHeight": 0.55,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "swiss-inter"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "inter-tight",
+   "licence": "OFL"
+  },
+  {
+   "family": "JetBrains Mono",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.6,
+   "xHeight": 0.55,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "tech-mono"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "jetbrains-mono",
+   "licence": "OFL"
+  },
+  {
+   "family": "Josefin Sans",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "loud",
+    "rugged"
+   ],
+   "width": "normal",
+   "widthRatio": 0.496,
+   "xHeight": 0.42,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "josefin-retro"
+    ],
+    "body": [
+     "deco-gala"
+    ]
+   },
+   "source": "google",
+   "fontsource": "josefin-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Jost",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.47,
+   "xHeight": 0.46,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "cormorant-couture"
+    ]
+   },
+   "source": "google",
+   "fontsource": "jost",
+   "licence": "OFL"
+  },
+  {
+   "family": "Karla",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "loud",
+    "stiff"
+   ],
+   "width": "normal",
+   "widthRatio": 0.519,
+   "xHeight": 0.48,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    700
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "josefin-retro"
+    ]
+   },
+   "source": "google",
+   "fontsource": "karla",
+   "licence": "OFL"
+  },
+  {
+   "family": "Krona One",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "active",
+    "awkward",
+    "business",
+    "calm",
+    "excited",
+    "futuristic",
+    "happy",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "wide",
+   "widthRatio": 0.736,
+   "xHeight": 0.58,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "y2k-acid"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "krona-one",
+   "licence": "OFL"
+  },
+  {
+   "family": "Libre Baskerville",
+   "classification": "serif",
+   "style": "Transitional",
+   "mood": [
+    "loud"
+   ],
+   "width": "normal",
+   "widthRatio": 0.587,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    700
+   ],
+   "roles": {
+    "display": [
+     "baskerville-trust"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "libre-baskerville",
+   "licence": "OFL"
+  },
+  {
+   "family": "Libre Caslon Display",
+   "classification": "serif",
+   "style": "Old Style Garalde",
+   "mood": [
+    "business",
+    "rugged",
+    "vintage"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.41,
+   "xHeight": 0.43,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "magazine-caslon"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "libre-caslon-display",
+   "licence": "OFL"
+  },
+  {
+   "family": "Libre Franklin",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.527,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "magazine-caslon"
+    ]
+   },
+   "source": "google",
+   "fontsource": "libre-franklin",
+   "licence": "OFL"
+  },
+  {
+   "family": "Limelight",
+   "classification": "display",
+   "style": "",
+   "mood": [
+    "artistic",
+    "awkward",
+    "excited",
+    "loud",
+    "rugged",
+    "sincere",
+    "vintage"
+   ],
+   "width": "wide",
+   "widthRatio": 0.609,
+   "xHeight": 0.54,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "deco-gala"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "limelight",
+   "licence": "OFL"
+  },
+  {
+   "family": "Lora",
+   "classification": "serif",
+   "style": "Transitional",
+   "mood": [
+    "loud"
+   ],
+   "width": "normal",
+   "widthRatio": 0.526,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "math",
+    "symbols",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "lora-classic"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "lora",
+   "licence": "OFL"
+  },
+  {
+   "family": "Manrope",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "loud",
+    "rugged",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.521,
+   "xHeight": 0.54,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "manrope-modern"
+    ],
+    "body": [
+     "manrope-modern",
+     "unbounded-future",
+     "aurora-sora"
+    ]
+   },
+   "source": "google",
+   "fontsource": "manrope",
+   "licence": "OFL"
+  },
+  {
+   "family": "Newsreader",
+   "classification": "serif",
+   "style": "Transitional",
+   "mood": [
+    "competent",
+    "loud",
+    "rugged"
+   ],
+   "width": "normal",
+   "widthRatio": 0.485,
+   "xHeight": 0.45,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "newsreader-news"
+    ],
+    "body": [
+     "newsreader-news"
+    ]
+   },
+   "source": "google",
+   "fontsource": "newsreader",
+   "licence": "OFL"
+  },
+  {
+   "family": "Nunito",
+   "classification": "sans",
+   "style": "Humanist",
+   "mood": [
+    "playful",
+    "rugged"
+   ],
+   "width": "normal",
+   "widthRatio": 0.506,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "nunito-soft"
+    ],
+    "body": [
+     "naive-hand"
+    ]
+   },
+   "source": "google",
+   "fontsource": "nunito",
+   "licence": "OFL"
+  },
+  {
+   "family": "Nunito Sans",
+   "classification": "sans",
+   "style": "Humanist",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.506,
+   "xHeight": 0.49,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "nunito-soft",
+     "clay-soft"
+    ]
+   },
+   "source": "google",
+   "fontsource": "nunito-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Orbitron",
+   "classification": "sans",
+   "style": "",
+   "mood": [
+    "awkward"
+   ],
+   "width": "wide",
+   "widthRatio": 0.632,
+   "xHeight": 0.58,
+   "axes": [],
+   "scripts": [
+    "latin"
+   ],
+   "weights": [
+    600,
+    700,
+    900
+   ],
+   "roles": {
+    "display": [
+     "retrowave-chrome"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "orbitron",
+   "licence": "OFL"
+  },
+  {
+   "family": "Outfit",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.497,
+   "xHeight": 0.48,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "outfit-clean"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "outfit",
+   "licence": "OFL"
+  },
+  {
+   "family": "Pirata One",
+   "classification": "display",
+   "style": "",
+   "mood": [
+    "active",
+    "artistic",
+    "awkward",
+    "happy",
+    "loud",
+    "rugged",
+    "stiff",
+    "vintage"
+   ],
+   "width": "condensed",
+   "widthRatio": 0.403,
+   "xHeight": 0.58,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400
+   ],
+   "roles": {
+    "display": [
+     "medieval-modern"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "pirata-one",
+   "licence": "OFL"
+  },
+  {
+   "family": "Playfair Display",
+   "classification": "serif",
+   "style": "Didone",
+   "mood": [
+    "rugged",
+    "stiff"
+   ],
+   "width": "normal",
+   "widthRatio": 0.508,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "playfair-luxury"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "playfair-display",
+   "licence": "OFL"
+  },
+  {
+   "family": "Plus Jakarta Sans",
+   "classification": "sans",
+   "style": "Geometric",
+   "mood": [
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.539,
+   "xHeight": 0.54,
+   "axes": [],
+   "scripts": [
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "jakarta-product"
+    ],
+    "body": [
+     "jakarta-product"
+    ]
+   },
+   "source": "google",
+   "fontsource": "plus-jakarta-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Roboto",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.499,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "math",
+    "symbols",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "m3-flex"
+    ]
+   },
+   "source": "google",
+   "fontsource": "roboto",
+   "licence": "OFL"
+  },
+  {
+   "family": "Roboto Flex",
+   "classification": "sans",
+   "style": "",
+   "mood": [],
+   "width": "normal",
+   "widthRatio": 0.494,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "m3-flex"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "roboto-flex",
+   "licence": "OFL"
+  },
+  {
+   "family": "Rubik",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.53,
+   "xHeight": 0.52,
+   "axes": [],
+   "scripts": [
+    "arabic",
+    "cyrillic",
+    "cyrillic-ext",
+    "hebrew",
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    700,
+    800,
+    900
+   ],
+   "roles": {
+    "display": [
+     "dopamine-rubik"
+    ],
+    "body": [
+     "dopamine-rubik"
+    ]
+   },
+   "source": "google",
+   "fontsource": "rubik",
+   "licence": "OFL"
+  },
+  {
+   "family": "Schibsted Grotesk",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.525,
+   "xHeight": 0.53,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "schibsted-news"
+    ],
+    "body": [
+     "schibsted-news"
+    ]
+   },
+   "source": "google",
+   "fontsource": "schibsted-grotesk",
+   "licence": "OFL"
+  },
+  {
+   "family": "Shantell Sans",
+   "classification": "sans",
+   "style": "",
+   "mood": [
+    "awkward",
+    "childlike",
+    "loud",
+    "playful",
+    "rugged",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.54,
+   "xHeight": 0.51,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "naive-hand"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "shantell-sans",
+   "licence": "OFL"
+  },
+  {
+   "family": "Sora",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.577,
+   "xHeight": 0.54,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "aurora-sora"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "sora",
+   "licence": "OFL"
+  },
+  {
+   "family": "Source Sans 3",
+   "classification": "sans",
+   "style": "Humanist",
+   "mood": [
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.472,
+   "xHeight": 0.49,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "playfair-luxury",
+     "baskerville-trust"
+    ]
+   },
+   "source": "google",
+   "fontsource": "source-sans-3",
+   "licence": "OFL"
+  },
+  {
+   "family": "Space Grotesk",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "awkward",
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.553,
+   "xHeight": 0.49,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "grotesk-tech"
+    ],
+    "body": [
+     "collage-mix",
+     "medieval-modern"
+    ]
+   },
+   "source": "google",
+   "fontsource": "space-grotesk",
+   "licence": "OFL"
+  },
+  {
+   "family": "Space Mono",
+   "classification": "mono",
+   "style": "Monospace",
+   "mood": [
+    "awkward",
+    "business",
+    "calm",
+    "futuristic",
+    "loud",
+    "rugged",
+    "sincere",
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.612,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    700
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "riso-zine"
+    ]
+   },
+   "source": "google",
+   "fontsource": "space-mono",
+   "licence": "OFL"
+  },
+  {
+   "family": "Syne",
+   "classification": "sans",
+   "style": "Neo Grotesque",
+   "mood": [
+    "loud",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.502,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "greek",
+    "latin",
+    "latin-ext"
+   ],
+   "weights": [
+    600,
+    700,
+    800
+   ],
+   "roles": {
+    "display": [
+     "syne-art"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "syne",
+   "licence": "OFL"
+  },
+  {
+   "family": "Unbounded",
+   "classification": "sans",
+   "style": "Humanist",
+   "mood": [
+    "excited",
+    "stiff",
+    "vintage"
+   ],
+   "width": "wide",
+   "widthRatio": 0.685,
+   "xHeight": 0.57,
+   "axes": [],
+   "scripts": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    500,
+    600,
+    700
+   ],
+   "roles": {
+    "display": [
+     "unbounded-future"
+    ],
+    "body": []
+   },
+   "source": "google",
+   "fontsource": "unbounded",
+   "licence": "OFL"
+  },
+  {
+   "family": "Work Sans",
+   "classification": "sans",
+   "style": "Grotesque",
+   "mood": [
+    "stiff",
+    "vintage"
+   ],
+   "width": "normal",
+   "widthRatio": 0.546,
+   "xHeight": 0.5,
+   "axes": [],
+   "scripts": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "weights": [
+    400,
+    500,
+    600
+   ],
+   "roles": {
+    "display": [],
+    "body": [
+     "lora-classic"
+    ]
+   },
+   "source": "google",
+   "fontsource": "work-sans",
+   "licence": "OFL"
+  }
+ ]
+}

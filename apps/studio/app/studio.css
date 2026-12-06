@@ -315,6 +315,14 @@
   background: var(--paper);
   border-color: var(--paper);
 }
+.style-pick .style-sub {
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+.style-pick .style-sub label {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+}
 .kinds-pick input {
   position: absolute;
   opacity: 0;
@@ -1109,6 +1117,12 @@ kbd {
 
 /* The user's own reference: a URL or pasted DESIGN.md, or an uploaded file shown as a chip. */
 .ref-fld { margin-top: 14px; }
+.kit-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-list button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--line); background: none; color: var(--mute); font-size: 0.8rem; cursor: pointer; }
+.kit-list button.on, .kit-list button:hover { color: var(--paper); border-color: var(--line-strong); }
+.kit-list i { width: 10px; height: 10px; border-radius: 50%; }
+.kit-fld .ref-row input { min-height: 38px; font-size: 0.84rem; }
+.kit-btns { display: inline-flex; gap: 6px; }
 .ref-fld > span i { font-style: normal; font-weight: 400; }
 .ref-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
 .ref-row textarea { min-height: 44px; font-size: 0.84rem; }

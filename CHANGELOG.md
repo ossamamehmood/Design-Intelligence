@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.7.0
+
+Styles you can name, type that isn't Inter by default, your own brand in one step, and a benchmark every release now has to beat.
+
+### Styles
+- **30 styles in 6 families**: Structured, Editorial, Expressive, Soft, Luxe and Nostalgic. Bento, Swiss grid, technical mono, magazine grid, type collage, neo-brutalist, dopamine colour, punk, zine and riso, claymorphism, material expressive, liquid glass, aurora, art deco, retrowave, Y2K acid, future medieval and more. Each one carries its corner shape, density and texture, three ranked type pairings, what it is made of, and the mistakes that make it look fake.
+- **Say it in the brief and DI uses it.** "Y2K, chrome, acid colours" or "a bento grid of features" now picks that style, starts from the right direction, sets light or dark, and gives each of the three concepts its own pairing. Plain mood words ("calm", "premium") never trigger a style on their own.
+- **A style picker in the Studio**, families first, then the styles in each.
+- The MCP endpoint has a new `list_styles` tool, and `design` takes a `style`.
+
+### Type
+- **17 new pairings, 41 in all**, chosen for the new styles: Big Shoulders with Space Mono, Bodoni Moda with Space Grotesk, Limelight with Josefin Sans, Orbitron with Chakra Petch, Krona One, Anton with Courier Prime, Pirata One, Familjen Grotesk, Shantell Sans, Fredoka, Geist, Sora, Figtree, Roboto Flex, Libre Caslon Display, Rubik and JetBrains Mono. Each was checked to load with exactly its weights.
+- **A font catalogue** (`lib/fonts.json`) of all 58 families: classification and mood from Google Fonts, width and x-height measured by rendering each font, scripts, variable axes, Fontsource id and licence. A test keeps it in step with the pairings.
+- **The Inter budget.** Inter stays in at most a fifth of the pairings and is never a display face, and the render check now flags a headline set in a default sans when the direction chose a display face.
+- **HTML, fonts inside**: a new export that embeds the fonts from Fontsource, so the file works offline and asks nothing of Google. Any font it can't fetch stays linked.
+
+### Hierarchy
+- **The render check looks for one focal point.** It flags three or more pieces of text sharing the biggest size in the first screen, a headline barely bigger than the next level, and more than four display sizes.
+
+### Your brand
+- **Brand kits.** Paste your website, or upload your DESIGN.md, tokens JSON or CSS, and DI reads your colours, fonts, corner radius and logo, builds a full colour scheme from your primary colour, and saves it as a kit in your browser. Pick the kit and every design is in your brand.
+- Colour schemes come from Google's design service when it answers, and from DI's own maths when it doesn't. Every call is cached for a day and gives up after a few seconds.
+
+### Accessibility
+- **Fix accessibility now**, in the Quality panel. DI measures every text against the background it actually sits on and moves each failing colour the shortest way to WCAG AA, then adds the page language, alt text, names for icon-only buttons and a keyboard focus ring. No model call, so it's instant, and it saves as a new version.
+
+### di-bench
+- **A fixed benchmark of 30 briefs** across 12 formats and all 6 style families. It runs this build and the last release side by side on the same briefs, loads the real fonts so the critic judges the real type, and fails a release that drops more than 8 points in any format or 4 overall.
+- **Measured:** on the 30 briefs, 2.7 scores 66.0 (critic 4.9/10) against 59.4 (critic 4.2) for 2.6 in the baseline run, and 66.0 against 64.7 when both ran side by side. The 17 briefs that name a style scored 64.3 against 62.4, and the gate passed in every format.
+
 ## 2.6.0
 
 Thumbnails, link previews, covers and ad sets; quick sizes in one click; and DI now names what makes a design look AI-made, then fixes it in a designer's order.
