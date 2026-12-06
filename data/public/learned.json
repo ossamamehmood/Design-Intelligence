@@ -1,154 +1,208 @@
 {
   "version": 1,
   "updatedAt": "2026-12-06",
-  "events": 39,
+  "events": 49,
   "prior": {
-    "mean": 3.2,
+    "mean": 3.417,
     "strength": 8
   },
   "skills": {
     "auteur": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     },
     "brand": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "brand-guidelines": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "brand-identity": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "build-awwwards-quality-sites": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     },
     "design": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "design-taste-frontend": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
+    },
+    "design-taste-rules": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
     },
     "di-brand-identity": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "di-graphic-design": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "di-landing-pages": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
+    },
+    "di-layout-responsive": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
+    },
+    "di-ux-principles": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
     },
     "di-web-design": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     },
     "landing-page": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     },
     "layout-grid": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     },
     "logo-design": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
+    },
+    "material-design-3-ui": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
+    },
+    "micro-interactions": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
+    },
+    "nielsen-usability-heuristics": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
     },
     "sp-brand-kit": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "taste-design": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
+    },
+    "ui-design-brain": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
+    },
+    "web-design-guidelines": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
     }
   },
   "archetypes": {
     "swiss-precision": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "n": 6,
+      "mean": 3.417,
+      "bayes": 3.344,
+      "weight": 0.982
     }
   },
   "fontPairings": {
     "swiss-inter": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "n": 6,
+      "mean": 3.417,
+      "bayes": 3.344,
+      "weight": 0.982
     }
   },
   "hues": [
     {
       "hue": 270,
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "n": 6,
+      "mean": 3.417,
+      "bayes": 3.344,
+      "weight": 0.982
     }
   ],
   "jobs": {
+    "app": {
+      "n": 3,
+      "mean": 3.633,
+      "bayes": 3.476,
+      "weight": 1.015
+    },
     "brand": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.373,
+      "weight": 0.989
     },
     "landing": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.2,
-      "weight": 1
+      "bayes": 3.393,
+      "weight": 0.994
     }
   },
   "models": {
     "kilo:baidu/ernie-5.5-flash-preview:free": {
-      "n": 23,
-      "ok": 20,
-      "rate": 0.87,
-      "reliability": 0.857,
+      "n": 26,
+      "ok": 23,
+      "rate": 0.885,
+      "reliability": 0.871,
       "p50ms": 29532,
       "fails": {
         "rate": 3
@@ -167,8 +221,8 @@
           "quality": 93.636
         },
         "social": {
-          "n": 4,
-          "quality": 96.5
+          "n": 5,
+          "quality": 95.6
         },
         "carousel": {
           "n": 1,
@@ -177,9 +231,13 @@
         "deck": {
           "n": 1,
           "quality": 100
+        },
+        "app": {
+          "n": 5,
+          "quality": 77.8
         }
       },
-      "quality": 95.571
+      "quality": 92.148
     },
     "huggingface:zai-org/glm-5.3-flash": {
       "n": 1,
@@ -193,13 +251,14 @@
       "quality": null
     },
     "ovh:deepseek-v4.1-flash-1017": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "rate": 1
+        "rate": 1,
+        "model": 1
       },
       "quality": null
     },
@@ -225,6 +284,21 @@
         }
       },
       "quality": 82
+    },
+    "ovh:qwen3.8-27b": {
+      "n": 1,
+      "ok": 1,
+      "rate": 1,
+      "reliability": 0.833,
+      "p50ms": 68914,
+      "fails": {},
+      "jobs": {
+        "app": {
+          "n": 1,
+          "quality": 70
+        }
+      },
+      "quality": 70
     }
   },
   "arms": {
@@ -236,6 +310,12 @@
         "mean": 0.667
       },
       "colour-as-structure": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "baseline": {
         "n": 1,
         "a": 2,
         "b": 1,
@@ -254,6 +334,26 @@
         "a": 2,
         "b": 1,
         "mean": 0.667
+      },
+      "rich-detail": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      },
+      "baseline": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "app": {
+      "rich-detail": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
       }
     }
   },
@@ -283,8 +383,8 @@
         "qa": 96,
         "exports": 0,
         "score": 91.2,
-        "uses": 0,
-        "useMean": null,
+        "uses": 1,
+        "useMean": 92,
         "at": "2026-12-06"
       },
       {
@@ -306,21 +406,46 @@
         "uses": 0,
         "useMean": null,
         "at": "2026-12-06"
+      },
+      {
+        "id": "5cc7b9e547c8",
+        "job": "social",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
+        "s": [
+          "header",
+          "hero",
+          "section",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "motion",
+          "tabular-nums",
+          "big-number"
+        ],
+        "qa": 92,
+        "exports": 0,
+        "score": 87.4,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-06"
       }
     ]
   },
   "blueprint": {
     "on": {
-      "n": 0,
-      "a": 1,
+      "n": 1,
+      "a": 2,
       "b": 1,
-      "mean": 0.5
+      "mean": 0.667
     },
     "off": {
-      "n": 2,
+      "n": 4,
       "a": 3,
-      "b": 1,
-      "mean": 0.75
+      "b": 2,
+      "mean": 0.6
     },
     "p": 0.5
   },
