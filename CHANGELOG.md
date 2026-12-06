@@ -28,7 +28,7 @@ Styles you can name, type that isn't Inter by default, your own brand in one ste
 
 ### di-bench
 - **A fixed benchmark of 30 briefs** across 12 formats and all 6 style families. It runs this build and the last release side by side on the same briefs, loads the real fonts so the critic judges the real type, and fails a release that drops more than 8 points in any format or 4 overall.
-BENCH_RESULT
+- **Measured:** on the 30 briefs, 2.7 scores 66.0 (critic 4.9/10) against 59.4 (critic 4.2) for 2.6 in the baseline run, and 66.0 against 64.7 when both ran side by side. The 17 briefs that name a style scored 64.3 against 62.4, and the gate passed in every format.
 
 ## 2.6.0
 

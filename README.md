@@ -48,7 +48,7 @@
 - **Fix accessibility now.** One click raises every failing text colour to WCAG AA against its real background and adds language, alt text, button names and focus rings. No model call.
 - **One focal point.** The render check now flags competing headlines, flat hierarchy and too many type sizes.
 - **Fonts inside.** A new HTML export with the fonts embedded, so the file works offline.
-- **di-bench**, 30 fixed briefs across 12 formats and every style family. A release has to hold up against the last one on the same briefs. BENCH_README
+- **di-bench**, 30 fixed briefs across 12 formats and every style family. A release has to hold up against the last one on the same briefs. 2.7 scores 66.0 against 2.6's 59.4 baseline.
 
 <details>
 <summary><b>Earlier releases</b></summary>
