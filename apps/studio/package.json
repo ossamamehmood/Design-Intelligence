@@ -13,6 +13,7 @@
     "postinstall": "node scripts/copy-vendor.mjs",
     "test": "DI_ALLOW_PRIVATE_PROVIDERS=1 tsx --test tests/*.test.ts",
     "test:exports": "tsx scripts/export-e2e.ts",
+    "test:browser": "tsx --test tests/browser/*.test.ts",
     "test:models": "tsx scripts/test-free-models.ts",
     "layout": "node scripts/layout-audit.mjs",
     "eval": "tsx scripts/eval-designs.ts",
