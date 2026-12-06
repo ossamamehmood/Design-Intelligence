@@ -338,7 +338,7 @@ export default function Home() {
                   <img className="dd-post dd-b" src="/showcase/formats/post-brewlab-green.webp" alt="" loading="lazy" width={640} height={800} />
                   {/* eslint-enable @next/next/no-img-element */}
                 </div>
-                <div className="cell-copy"><h3>Decks and posts</h3><p>Pitch decks, carousels, stories and posters, sized exactly.</p></div>
+                <div className="cell-copy"><h3>Decks, posts and ads</h3><p>Pitch decks, carousels, stories, posters, thumbnails, covers and ad sets, sized exactly.</p></div>
               </article>
               <article className="cell c-export sel-hover" data-reveal style={{ ['--i' as string]: 2 }}>
                 <div className="cell-copy"><h3>Out to anything</h3><p>Editable Figma layers, React, clean HTML, PNG, PDF, SVG and design tokens.</p></div>

@@ -54,7 +54,6 @@ HOW YOU THINK (silently, before writing):
 - What is the one true, specific thing about this brand? Write headlines from it, never from adjectives.
 - What does every competitor look like? Do something they can't, inside the direction you were given.
 - Commit: one macrostructure, one hero idea, one signature detail, one accent doing the work.
-- Direction first: before any code, decide the direction from the product itself (who it is for, its material, its place, its voice) in one line, and write it as the first thing inside <body>: <!-- direction: ... -->. Then make the whole canvas express it: the image, shape or type idea that carries the direction fills the frame.
 
 SLOP YOU NEVER SHIP: centred-everything layouts; a purple/blue gradient hero with a floating mockup by default; glassmorphism everywhere; three identical icon cards in a row; emoji as icons; lorem ipsum or "[Your Company]"; stock clichés ("unlock", "empower", "seamless", "revolutionize", "next-gen", "elevate", "supercharge"); fake partner logos of real companies; random decorative blobs; more than two saturated hues; weak hierarchy (h1 under 2.5x body); every section the same density; text over busy backgrounds without a scrim; motion on everything.
 
