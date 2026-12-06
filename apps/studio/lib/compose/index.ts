@@ -24,7 +24,8 @@ export const canCompose = (kind: string) => COMPOSABLE.has(kind);
 /** The finished content: the model's JSON (parsed and repaired) over DI's defaults. */
 export function contentFor(kind: string, plan: StudioPlan, brief: string, raw: Record<string, unknown> | null, base?: Content): Content {
   // On a refine, anything the model leaves out keeps the current design's content.
-  if (kind === 'landing') return normalizeLanding(raw, (base as never) ?? fallbackLanding(plan, brief));
+  // A fresh page keeps only proof the brief gave; on a refine the current content (maybe the user's own) stays.
+  if (kind === 'landing') return normalizeLanding(raw, (base as never) ?? fallbackLanding(plan, brief), base ? undefined : brief);
   if (kind === 'carousel' || kind === 'deck') return normalizeSlides(raw, (base as never) ?? fallbackSlides(plan, brief, kind), kind === 'deck' ? 8 : 5);
   // Facts a post may state: the brief and, on a refine, the current design's own lines (the user may have typed them).
   return normalizeGraphic(raw, (base as never) ?? fallbackGraphic(plan, brief, kind), brief);

@@ -106,5 +106,5 @@ For anything other than a whole project, plan first: `npx tsx src/cli.ts skills 
 
 - Keep the user's command intact: their brand name, colours, fonts, copy, deliverables and constraints outrank DI defaults and every skill.
 - Report only file paths that DI returned.
-- Tell the user that copy, metrics and testimonials are sample content to replace before publishing.
+- State only facts the brief gives: no made-up offers, prices, hours, addresses, stats, ratings or testimonials. Tell the user which parts (feature names, sample data in product screens) they should check before publishing.
 - After delivery, ask for a 1–5 rating and record it: `npx tsx src/cli.ts feedback <taskId> <rating> "<note>"`.

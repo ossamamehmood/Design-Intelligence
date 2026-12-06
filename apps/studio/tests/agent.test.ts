@@ -119,6 +119,32 @@ describe('agent output', () => {
     assert.deepEqual(inventedFacts('<p>Tickets Rs 4,500</p>', 'Harbour Lights, tickets Rs 4,500'), []);
   });
 
+  test('DI catches made-up offers, hours, stats, addresses and quotes, and leaves sample screens alone', async () => {
+    const { inventedFacts, buildSystemPrompt, kindById, GROUNDED } = await import('../lib/prompt');
+    const brief = 'Landing page for IronBox, a gym in Dubai Marina';
+    const page = `<h1>IronBox</h1><a class="btn">Claim a free session</a><p>Free delivery over AED 45. Use code IRON20 for 20% off.</p>
+      <p>Open Monday to Friday, 05:00 to 23:00. Since 2019.</p><p>118 Marina Walk Road</p><p>94% renew after month one</p>
+      <p>Rated 4.9/5</p><figure><blockquote>They rebuilt me from an empty bar.</blockquote><figcaption>Sara M., member</figcaption></figure><a href="mailto:x">hello@ironbox.example</a>
+      <div class="screen" data-di-sample><div><p>Invoice due 12 Jun</p><b>£8,420</b></div></div>`;
+    const found = inventedFacts(page, brief).join(' | ');
+    for (const want of [/free session/i, /20% off/, /05:00/, /2019/, /118 Marina/, /94%/, /4\.9\/5/, /customer quote/]) assert.match(found, want);
+    assert.match(inventedFacts('<p>Open Monday to Friday, closed Sunday</p>', brief).join(' | '), /Monday to Friday/);
+    assert.deepEqual(inventedFacts('<blockquote>A size is a number on a label. We work from your shoulders.</blockquote>', brief), [], "a brand's own statement is not a review");
+    assert.doesNotMatch(found, /8,420|12 Jun/, 'sample data inside data-di-sample is not checked');
+    // The same words are fine when the brief gives them.
+    assert.deepEqual(inventedFacts('<p>Free delivery in Lahore. 20% off this Eid.</p>', 'Bakery post: free delivery in Lahore, 20% off this Eid'), []);
+    assert.deepEqual(inventedFacts('<p>Open daily until 11pm</p><dl><dt>Monday to Friday</dt><dd>8am to 11pm</dd></dl>', 'Cafe, open daily 8am until 11pm'), []);
+    assert.deepEqual(inventedFacts('<h1>Fresh sourdough, baked in Lahore</h1><a>Order a loaf</a>', 'Crumb & Co bakery in Lahore, now baking sourdough'), []);
+    // Every page people publish carries the rule; a product screen may use sample data.
+    const { planDesign } = await import('../lib/engine/engine.mjs');
+    const plan = planDesign(brief);
+    for (const k of ['landing', 'social', 'deck', 'email']) {
+      assert.ok(GROUNDED.has(k));
+      assert.match(buildSystemPrompt(plan, plan.concepts[0], kindById(k)), /Never make up an offer or promotion/);
+    }
+    assert.doesNotMatch(buildSystemPrompt(plan, plan.concepts[0], kindById('dashboard')), /Never make up an offer/);
+  });
+
   test('a refine sends the model its own design; a theme change swaps tokens and keeps photos', async () => {
     const { finishAgentHtml, forModel, injectTokens, retheme } = await import('../lib/prompt');
     const { planDesign } = await import('../lib/engine/engine.mjs');

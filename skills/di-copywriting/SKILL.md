@@ -1,6 +1,6 @@
 ---
 name: di-copywriting
-description: Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, invented-detail rules (plausible, never false claims), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.
+description: Copywriting playbook from DESIGN INTELLIGENCE - write the words when the brief has none, and make them specific, believable and short. Voice from three adjectives, the message ladder (promise, proof, action), headline formulas, section-by-section copy for landing pages, decks, posts, ads and emails, microcopy and buttons, fact rules (never a made-up offer, price, stat or testimonial), a banned-words list and an edit pass. Use whenever a design needs copy the user didn't provide, or the user asks for headlines, taglines, CTAs, product copy, landing page copy, ad copy, social captions or to make copy sharper.
 license: MIT
 compatibility: Framework-free guidance. DI Studio's composer follows it whenever a brief leaves copy out. Pairs with di-landing-pages, di-ad-creative, di-graphic-design and di-anti-slop-design.
 ---
@@ -62,16 +62,22 @@ If you can't write the promise in under ten words, the design will be vague too.
 - Errors say what happened and what to do, without blame.
 - Labels are nouns; helper text is one short sentence.
 
-## 7. Inventing details (when the brief is thin)
+## 7. Facts and thin briefs
 
-The design needs believable specifics. You may invent plausible, low-stakes details that fit the brief: product feature names, step names, a city for a local business, a sensible opening time, a realistic stat label. Keep them modest and generic enough to replace.
+People publish what you write, often without reading every line, so a made-up fact becomes their false claim. State only facts the brief gives.
 
-Mockups and published pieces differ:
+Never make up, on any kind of design:
 
-- **Landing pages and decks** are mockups the owner edits before launch. Plan prices, figures and testimonial names may be plausible placeholders, in the currency of the place in the brief.
-- **Posts, stories, posters, carousels and ads** are often published as they are. Never invent a price, discount, date, time, year, street address or phone number on them. If the brief gives none, use true things from it instead: the city, the product, what is new, the website.
+- Offers and promotions: a discount, % off, a sale, a free trial, a free first session or class, free delivery or shipping, a gift, a bundle, a promo code, an early-bird or limited-time deal, a guarantee.
+- Prices, price lists and pricing plans.
+- Dates, years ("since 2019"), times and opening hours.
+- Street addresses, phone numbers and emails.
+- Statistics, percentages, customer counts, ratings, reviews and testimonials.
+- Awards, certifications, press titles and client names.
 
-Never invent anywhere: awards, certifications, press logos, named real customers, legal claims, medical or financial outcomes, or review scores presented as real. If proof is missing, use a benefit or a mechanism instead.
+When the brief is thin, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. You may still name things the design needs to work: feature names, step names, section titles. Buttons promise an action, not a deal ("Book a fitting", not "Claim your free fitting"). Leave out pricing, testimonial and stats sections unless the brief gives their content.
+
+The one exception is a product screen drawn inside the design (an app mockup on a landing page, a chart on a slide). It may show sample data, because readers see it as an illustration. Mark it as sample (DI Studio uses a `data-di-sample` wrapper).
 
 ## 8. Banned words and patterns
 

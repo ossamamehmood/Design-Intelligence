@@ -25,6 +25,11 @@ DI Studio grows from a template filler into an agent studio that runs on free mo
 - Security sweep: SSRF guard for every visitor-supplied URL, a stricter skill scanner, Checks CI and Dependabot. Only `main` builds on Vercel, so previews no longer burn the daily deploy limit.
 - Brand v2 (lens mark, aqua to magenta), the landing page, the `/brand` page and a 47-second launch film made in code.
 
+### Designs state only what the brief gives
+- DI no longer makes things up. Landing pages, decks and emails used to get invented offers ("Claim a free session", "Free delivery over £45"), price lists, opening hours, street addresses, stats ("94% renew"), ratings and testimonials, because DI's own prompt allowed "placeholder figures" on them. Now every page people publish (landing, post, story, poster, carousel, deck, email, motion) follows one rule: no offer, price, date, hours, address, contact, statistic, rating or testimonial unless the brief gives it. App screens and dashboards still get realistic sample data, and a product screen drawn inside a landing page can too, marked `data-di-sample`.
+- DI's checker now catches offers and promotions, 24-hour times, opening days, percentages and counts, ratings, emails, street addresses and customer quotes, not only dates, prices and phone numbers. Anything it finds goes back to the model for a fix pass, and when models race, a design that makes things up loses to one that doesn't.
+- The section composer drops made-up stats, logos, testimonials and pricing from a fresh page and leaves those sections out, and its backup copy no longer promises free classes, early-bird tickets or free returns.
+
 ### Site and repo polish
 - Design Intelligence is now MIT-licensed (`LICENSE`). DI's 23 own skill packs say so too; bundled third-party skills and design references keep their own licences.
 - The launch film has one control now: a play/pause button that fades away while it plays. No captions, no native control bar, no badge, and the "Film · 0:47" measurement line above it is gone. The transcript stays below the film for anyone who can't play sound.

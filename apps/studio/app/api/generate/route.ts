@@ -13,7 +13,7 @@ import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
 import { allowFree, coolHouse, expectedChars, houseCandidates, markUsed, waitFor, type Task } from '@/lib/freePool';
 import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
-import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts } from '@/lib/prompt';
+import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts, GROUNDED } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
 import { judgeWords } from '@/lib/agentJudge';
@@ -57,7 +57,6 @@ const MAX_ATTEMPTS = 10;
 const BUDGET_MS = 285_000; // inside Vercel's 300 s limit, with room to send the result
 const STALL_MS = Number(process.env.DI_STALL_MS ?? 45_000); // a model silent this long mid-reply is abandoned
 const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
-const PUBLISHED = new Set(['social', 'story', 'poster', 'carousel']);
 const MIN_QUALITY = 35; // below this a design counts as a failed attempt while time allows another
 const GOOD_QUALITY = 88; // a raced design this good ends the race at once
 const RACE_GRACE_MS = 20_000; // after the first finished design, how long a slower one may still beat it
@@ -115,7 +114,7 @@ export async function POST(req: Request) {
           : contentUserPrompt(body.brief)
         : refining && body.html
           ? refinePrompt(forModel(body.html), body.instruction ?? '', body.issues)
-          : userPrompt(body.brief, { brandColor: body.brandColor, notes: PUBLISHED.has(kind.id) ? 'This piece gets published as it is: state only facts the brief gives. No date, time, year, price, discount, address or phone number unless the brief says it.' : '' }),
+          : userPrompt(body.brief, { brandColor: body.brandColor, notes: GROUNDED.has(kind.id) ? 'People publish this as it is, so state only facts the brief gives: no offer, discount, free trial or session, price, date, year, opening hours, address, phone, email, statistic, rating or testimonial unless the brief says it.' : '' }),
     },
   ];
 
@@ -389,7 +388,10 @@ export async function POST(req: Request) {
       }
       for (const l of running.values()) l.ctrl.abort();
 
-      const best = results.sort((a, b) => b.q.score - a.q.score)[0];
+      // Between raced designs, one that makes up offers or facts loses to one that doesn't.
+      const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
+      const madeUp = new Map(results.map((r) => [r, GROUNDED.has(kind.id) ? inventedFacts(r.html, facts) : []]));
+      const best = results.sort((a, b) => b.q.score - 10 * madeUp.get(b)!.length - (a.q.score - 10 * madeUp.get(a)!.length))[0];
       if (best) {
         const { lane, html, q } = best;
         const c = lane.c;
@@ -397,9 +399,8 @@ export async function POST(req: Request) {
         // DI's tokens (with the theme the user picked) go under the design, then the safety net and photos.
         const style = refining ? readStyle((body.content as { style?: unknown } | undefined)?.style) : readStyle(body.style);
         const themed = { ...concept, css: `${concept.css}\n${themeCss(concept, style ?? {})}` };
-        const facts = refining && body.instruction ? `${body.brief}\n${body.instruction}` : body.brief;
-        const invented = PUBLISHED.has(kind.id) ? inventedFacts(html, facts) : [];
-        const issues = [...(invented.length ? [`States facts the brief never gave (${invented.join(', ')}). Remove them or replace them with true details from the brief.`] : []), ...q.issues].slice(0, 6);
+        const invented = madeUp.get(best)!;
+        const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
         send('done', { html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined });
         controller.close();
         return;

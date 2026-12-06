@@ -937,7 +937,7 @@ export const TOOLS: DITool[] = [
           'Logo lockup text is font-based; outline it in a vector editor before trademark filing.',
           'Print PDFs are RGB with bleed in the page size; CMYK conversion and press proofing happen at the printer.',
           'Video: motion exports as animated PNG + Lottie; MP4 needs ffmpeg/Remotion installed.',
-          'Copy, metrics and testimonials are sample content until replaced with real material.',
+          'Copy states only what the brief gives; check feature names and any sample product data before publishing.',
         ],
       };
       return { summary: `Browser: ${data.browserRendering ? 'yes' : 'no'} · LLM: ${llm ?? 'none (deterministic engine)'} · skills: ${data.skills.total}`, data };
