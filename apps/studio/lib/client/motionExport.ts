@@ -251,3 +251,68 @@ In your site's <head>:
 `;
   return zip(files);
 }
+
+// ---------- Reel ----------
+
+export interface ReelReport {
+  video: Blob;
+  soundtrack: Blob | null;
+  seconds: number;
+  /** The reel critic on the model's storyboard, then on the finished reel (with its measured loudness). */
+  before: number;
+  after: number;
+  issues: string[];
+  lufs: number | null;
+  music: string;
+  voices: number;
+  audio: string;
+  model: string;
+}
+
+/**
+ * A 15 to 30 second reel or promo cut from the design: storyboard (free model, fixed by DI's critic), voice and
+ * music (free Spaces, else DI's own score), mixed to -14 LUFS and encoded with the picture in this browser.
+ */
+export async function reelExport(pv: PreviewHandle, html: string, opts: { aspect: import('../reel').ReelAspect; brief: string; brand?: string; voice?: boolean }, step: (msg: string) => void): Promise<ReelReport> {
+  if (!canEncode()) throw new Error("this browser can't make video files. Try Chrome, Edge or Safari 17+");
+  const { checkReel, fixReel, totalOf } = await import('../reel');
+  const R = await import('./reel');
+  step('writing the storyboard');
+  const res = await fetch('/api/reel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ html, brief: opts.brief, aspect: opts.aspect, brand: opts.brand, voice: opts.voice !== false }) });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `the storyboard failed (${res.status})`);
+  const sb = (await res.json()) as { plan: import('../reel').ReelPlan; before: { score: number }; facts: import('../reel').DesignFacts; model: string };
+  let plan = sb.plan;
+
+  step('capturing the design');
+  const shot = await pv.capture({ format: 'jpeg', scale: 1, maxHeight: 9000, quality: 0.9, waitImages: 8000 });
+  const page = await createImageBitmap(await (await fetch(shot.url)).blob());
+  await loadDesignFonts(html);
+
+  step('recording the voice and music');
+  const ask = (kind: 'voice' | 'music', text: string, seconds: number) =>
+    fetch('/api/reel/audio', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, text, seconds }), signal: AbortSignal.timeout(115_000) })
+      .then(async (r) => (r.ok ? R.decodeAudio(await r.arrayBuffer()) : null))
+      .catch(() => null);
+  const [music, ...voices] = await Promise.all([ask('music', `${plan.music}, instrumental, ${plan.bpm} bpm, no vocals`, Math.ceil(totalOf(plan)) + 2), ...plan.scenes.map((s) => (s.voice ? ask('voice', s.voice, 10) : Promise.resolve(null)))]);
+  // Real voice lengths now known: give every scene the time its voice needs.
+  plan = fixReel(plan, voices.map((v) => v?.duration));
+  const sound = await R.mixReel(plan, music, voices);
+  const assets = { page, facts: sb.facts };
+  step('drawing the reel');
+  const out = await R.encodeReel(plan, (ctx, t) => R.drawReel(ctx, plan, assets, t), sound, (p) => step(`drawing the reel ${Math.round(p * 100)}%`));
+  page.close();
+  const final = checkReel(plan, { loudness: sound.loudness, voiceSecs: voices.map((v) => v?.duration) });
+  return {
+    video: out.video,
+    soundtrack: R.wavFrom(sound),
+    seconds: totalOf(plan),
+    before: sb.before.score,
+    after: final.score,
+    issues: final.issues.map((i) => i.msg),
+    lufs: Number.isFinite(sound.loudness.lufs) ? Math.round(sound.loudness.lufs * 10) / 10 : null,
+    music: sound.music,
+    voices: sound.voices,
+    audio: out.audio,
+    model: sb.model,
+  };
+}

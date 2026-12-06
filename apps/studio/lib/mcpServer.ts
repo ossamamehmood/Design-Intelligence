@@ -3,6 +3,8 @@
  * so any instance can serve any request. Supports the 2024-11-05 through 2025-11-25 protocol versions, and the
  * stateless 2026-07-28 style (protocol version in _meta, no initialize).
  */
+import { planReel } from './reelServer';
+import { designFacts, totalOf } from './reel';
 import pkg from '../package.json';
 import { FORMATS, designRules, runDesign, SITE, type DesignArgs } from './remote';
 import { STYLES, FAMILIES } from './styles';
@@ -30,6 +32,7 @@ export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand
 - It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, PowerPoint) or change parts of it by clicking.
 - Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
 - Use "animate_design" to add motion to a design DI made (CSS animations that export to video, HyperFrames or Lottie in DI Studio).
+- Use "plan_reel" for a 15 to 30 second reel or promo storyboard cut from a design DI made (scenes, timings, voice lines, music mood, checked for pacing and time to read). The finished MP4 with music and voice is made in DI Studio.
 - Use "make_icon" for one icon as SVG, or a small Lottie animation, from a sentence.
 - Use "design_rules" to read DI's design rules for a format when you design something yourself.
 - Skills: "find_skills" searches DI's library of security-scanned design skills, "check_skill" checks a SKILL.md (authoring rules plus DI's security scan), and "build_skill" writes a new skill or improves one, learning from scanned open-source skills.
@@ -105,6 +108,23 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { title: 'Make an icon', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'plan_reel',
+    title: 'Plan a reel',
+    description: "A 15 to 30 second reel or promo storyboard cut from a design: scenes with on-screen lines, timings, voice-over lines and a music mood. DI's reel critic checks the hook, the time each line needs to be read, voice fit, the ending and stock phrasing, and fixes the timing. Uses only the design's own words. Render it with music and voice in DI Studio (Export, Reel).",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        html: { type: 'string', description: 'The design as HTML (a design DI made, or any landing page).', maxLength: 600000 },
+        aspect: { type: 'string', enum: ['9:16', '16:9', '1:1'], description: '9:16 (default) for Reels, Shorts and TikTok; 16:9 for a wide promo.' },
+        seconds: { type: 'number', minimum: 15, maximum: 30, description: 'Target length, 15 to 30 seconds (default 20).' },
+        voice: { type: 'boolean', description: 'Write voice-over lines (default true).' },
+      },
+      required: ['html'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Plan a reel', readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'list_formats',
@@ -235,6 +255,16 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
       const e = err as Error & { report?: SkillReport };
       return { isError: true, content: [text(`${e.message}${e.report ? `\n\n${skillSummary(e.report)}` : ''}`)] };
     }
+  }
+  if (name === 'plan_reel') {
+    if (typeof args.html !== 'string' || args.html.length < 40) return { isError: true, content: [text('Pass the design HTML to cut a reel from.')] };
+    if (!allowFree(sourceId(req))) return { isError: true, content: [text(`Today's free runs are used up. Try again tomorrow: ${SITE}/studio`)] };
+    const aspect = args.aspect === '16:9' || args.aspect === '1:1' ? args.aspect : '9:16';
+    const secs = typeof args.seconds === 'number' && args.seconds >= 15 && args.seconds <= 30 ? Math.round(args.seconds) : 20;
+    const r = await planReel(designFacts(args.html.slice(0, 600_000)), '', aspect, secs, args.voice !== false, AbortSignal.any([req.signal, AbortSignal.timeout(80_000)]));
+    const lines = r.plan.scenes.map((sc, i) => `${i + 1}. ${sc.kind}, ${sc.dur} s: "${sc.head}"${sc.sub ? ` / ${sc.sub}` : ''}${sc.voice ? `  (voice: ${sc.voice})` : ''}`);
+    const summary = [`Reel storyboard, ${aspect}, ${totalOf(r.plan)} s, music: ${r.plan.music} at ${r.plan.bpm} bpm.`, ...lines, `Reel check: ${r.before.score} before DI's fixes, ${r.after.score}/100 after.${r.after.issues.length ? ` Still to look at: ${r.after.issues.map((i) => i.msg).join(' ')}` : ''}`, `Make the MP4 with music and voice in DI Studio: ${SITE}/studio (Export, Reel).`].join('\n');
+    return { content: [text(summary)], structuredContent: { plan: r.plan, before: r.before.score, after: r.after.score, issues: r.after.issues, model: r.model } };
   }
   if (name === 'make_icon') {
     const prompt = typeof args.prompt === 'string' ? args.prompt.trim().slice(0, 300) : '';

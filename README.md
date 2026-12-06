@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.8.0" src="https://img.shields.io/badge/version-2.8.0-5A5CFF?style=flat-square" />
+  <img alt="version 2.9.0" src="https://img.shields.io/badge/version-2.9.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
@@ -40,18 +40,18 @@
 
 ---
 
-## What's new in 2.8
+## What's new in 2.9
 
-- **Animate this.** One click adds motion to a finished design: the headline arrives first, the rest follows in reading order, and it all settles by 2.5 s. Layout, words and colours stay as they were.
-- **A motion critic.** DI holds the animation still at many moments and checks it like a motion designer: text cut off once things settle, entrances that end invisible, text passing over text, too much moving at once, no reduced-motion version. **Fix motion** sends the findings back in one click.
-- **Motion exports.** A video (.mp4) encoded in your browser from the design's own timeline, a HyperFrames project you can edit and render, a Lottie (.json and .lottie), and for logos a full kit: icons from 16 to 1024 px, favicon, SVG and an animated logo.
-- **Checked before you get it.** Every video is measured by DI word by word before it is saved, then a free video model watches it for broken frames and flicker.
-- **Icons from a sentence**, as SVG or Lottie, on free open models. Also in MCP as `make_icon`, next to the new `animate_design`.
-- **Measured:** on six fresh designs, Animate this plus one Fix motion scores 99.3 on DI's motion critic with nothing cut off, up from 91.8 for the first version of the instruction.
+- **Reels and promos from any design.** 15 to 30 seconds, 9:16 or 16:9, with music and a voice-over. A free model writes the storyboard from the design's own words, and DI draws it frame by frame in the design's fonts and colours.
+- **Music and voice on free open models**, licensed for commercial use: a voice per scene from Chatterbox and a music bed from ACE-Step. When those are busy, DI plays its own score.
+- **Mixed like a real promo.** The music ducks under the voice, and the mix is set to -14 LUFS (where Reels, TikTok and YouTube play) with peaks held under -1 dBFS. You get one MP4 with picture and sound, plus the soundtrack as a WAV.
+- **A reel critic** checks pacing, the time each line needs to be read, voice fit, the ending, stock phrasing and loudness, then fixes the timing without writing new words. Also in MCP as `plan_reel`.
+- **Measured:** on 10 designs, the free models' own storyboards scored 57.5. After DI's fixes they scored 99.4, and all 10 came out clean.
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **2.8:** Animate this, a motion critic with Fix motion, motion exports (MP4, HyperFrames, Lottie, a logo kit), and icons from a sentence.
 - **2.7:** 30 named styles in 6 families, 17 new font pairings, brand kits from your website or DESIGN.md, one-click accessibility fixes, a one-focal-point check, an HTML export with fonts inside, and di-bench.
 - **2.6:** thumbnails, link previews, covers and ad sets, quick sizes in one click, 17 named AI tells that DI checks and fixes in a designer's order, 864 vetted skills, a desktop bundle and one work wall on the landing page.
 - **2.5:** a 3D gallery of DI's work on the landing page, 32 pieces on the Work wall, and headings that no longer lose the tails of their g's.
