@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-07T12:20:30.787Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":52,"job":"cover"}
+{"v":1,"ts":"2026-12-07T12:20:30.787Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"rate","ms":376,"job":"cover"}
+{"v":1,"ts":"2026-12-07T12:20:30.787Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":7922,"job":"cover","qa":80,"arm":"signature-motion","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T12:20:30.787Z","source":"server","kind":"model","model":"ovh:gpt-oss-120b","outcome":"ok","ms":8630,"job":"cover","qa":43,"arm":"signature-motion","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
