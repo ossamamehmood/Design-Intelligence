@@ -74,13 +74,13 @@ Five briefs, five pages, one try each. These came straight out of DI on free mod
 
 <table>
   <tr>
-    <td width="33%"><a href="https://di-studio.vercel.app/showcase/kiln.html"><img src="apps/studio/public/showcase/kiln.webp" alt="Kiln, a pottery studio in Lisbon: an editorial landing page with a serif headline and a warm studio photo" /></a><br /><b>Kiln</b> · pottery studio<br /><sub>Editorial warmth · 18.9 s</sub></td>
-    <td width="33%"><a href="https://di-studio.vercel.app/showcase/tidewell.html"><img src="apps/studio/public/showcase/tidewell.webp" alt="Tidewell, a cold-water swim club: a bold condensed headline over deep teal water" /></a><br /><b>Tidewell</b> · swim club<br /><sub>Bold kinetic · 23.5 s</sub></td>
-    <td width="33%"><a href="https://di-studio.vercel.app/showcase/orbit.html"><img src="apps/studio/public/showcase/orbit.webp" alt="Orbit, an AI analytics copilot: a dark product page with big stats" /></a><br /><b>Orbit</b> · analytics copilot<br /><sub>Dark tech · 29.9 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/kinetica.html"><img src="apps/studio/public/showcase/kinetica.webp" alt="Kinetica, an AI personal trainer: a dark page with a huge condensed headline and a black and white training photo" /></a><br /><b>Kinetica</b> · AI personal trainer<br /><sub>Bold kinetic · 36 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/corvid.html"><img src="apps/studio/public/showcase/corvid.webp" alt="Corvid Labs, an AI security analyst: a dark green page with a live alert feed beside the headline" /></a><br /><b>Corvid Labs</b> · AI security<br /><sub>Dark tech luxe · 92 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/monolith.html"><img src="apps/studio/public/showcase/monolith.webp" alt="Monolith, a brutalist architecture studio: a giant serif headline on warm concrete grey" /></a><br /><b>Monolith</b> · architecture studio<br /><sub>Editorial brutalism · 85 s</sub></td>
   </tr>
   <tr>
-    <td width="33%"><a href="https://di-studio.vercel.app/showcase/noma.html"><img src="apps/studio/public/showcase/noma.webp" alt="Noma Coffee Roasters: a specialty roaster's landing page" /></a><br /><b>Noma Coffee</b> · roaster<br /><sub>23.6 s</sub></td>
-    <td width="33%"><a href="https://di-studio.vercel.app/showcase/ledger.html"><img src="apps/studio/public/showcase/ledger.webp" alt="Ledger Lane, bookkeeping for freelancers: a calm, precise landing page" /></a><br /><b>Ledger Lane</b> · bookkeeping<br /><sub>30.3 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/kelpie.html"><img src="apps/studio/public/showcase/kelpie.webp" alt="Kelpie, seaweed packaging: a clean light page with a teal accent and an underwater photo" /></a><br /><b>Kelpie</b> · ocean packaging<br /><sub>Swiss precision · 121 s</sub></td>
+    <td width="33%"><a href="https://di-studio.vercel.app/showcase/quarry.html"><img src="apps/studio/public/showcase/quarry.webp" alt="Quarry, an open-source design system: a precise blue and white page with a data table preview" /></a><br /><b>Quarry</b> · design system<br /><sub>Data-dense pro · 118 s</sub></td>
     <td width="33%" align="center"><a href="https://di-studio.vercel.app/studio"><b>Your brief here →</b></a><br /><sub>Free, no sign-up, no key.</sub></td>
   </tr>
 </table>
@@ -268,7 +268,7 @@ DI never asks you for a key. Out of the box it uses:
 | Background removal | Free BiRefNet Spaces (MIT). |
 | Critique | A free vision model scores each design and suggests fixes. |
 
-A daily workflow measures every free model on real briefs, and a model that starts failing is rested on its own. Add your own key for priority whenever you like.
+A workflow measures every free model on real briefs twice a day, and a model that starts failing is rested on its own. The [status page](https://di-studio.vercel.app/status) shows which models are working right now, which providers are resting after an outage, and when each was last tested. It updates itself: nobody edits it. Add your own key for priority whenever you like.
 
 ## Type one thing
 
@@ -351,7 +351,7 @@ DI improves itself continuously, with GitHub as the only backend and no human in
 2. **Store.** The Studio's `/api/learn` writes batches to the repo's `di-learning` branch (set `DI_LEARN_GITHUB_TOKEN` on Vercel). Issues labelled `di-feedback` are harvested as well.
 3. **Retrain and evolve, every 2 hours.** The **DI evolve** workflow ([`.github/workflows/evolve.yml`](.github/workflows/evolve.yml)) aggregates everything into `learned.json`: Bayesian skill, direction, font and hue weights (bounded 0.75x-1.3x, capped per source), model reliability, lessons from recurring complaints, and a bandit over **prompt strategies**. With `DI_EVOLVE_API_KEY` set as a repo secret, it also *evolves* new strategies from the winners (an LLM proposes, strict guardrails validate, losers retire, seeds are never deleted). This is the evolutionary, archive-of-generations idea from self-improving agent frameworks, applied safely to prompts and weights instead of letting the system rewrite its own code.
 4. **Verify and publish.** It runs the checks and commits straight to `di-learning`. No pull requests, and `main` isn't touched, so Vercel doesn't redeploy on every run.
-5. **Live everywhere.** DI Studio reads the newest model every 10 minutes and Thompson-samples strategies, so traffic shifts to what people keep while new ideas still get tried. CLI, MCP and server installs refresh it in the background every 6 hours. A circuit breaker resets strategy statistics if satisfaction drops sharply. `DI_LEARNING=off` disables all of it.
+5. **Live everywhere.** DI Studio reads the newest model every 10 minutes and Thompson-samples strategies, so traffic shifts to what people keep while new ideas still get tried. CLI, MCP and server installs refresh it in the background every 6 hours. The landing page's free-model count and the status page read the same branch, so the numbers move without a deploy. A circuit breaker resets strategy statistics if satisfaction drops sharply. `DI_LEARNING=off` disables all of it.
 
 ## Recipes
 
@@ -579,7 +579,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 
 | | |
 |---|---|
-| Use DI | [Studio](https://di-studio.vercel.app/studio) · [Connect any AI](https://di-studio.vercel.app/connect) · [Skill builder](https://di-studio.vercel.app/skills) · [Brand](https://di-studio.vercel.app/brand) · [Status](https://di-studio.vercel.app/api/health) |
+| Use DI | [Studio](https://di-studio.vercel.app/studio) · [Connect any AI](https://di-studio.vercel.app/connect) · [Skill builder](https://di-studio.vercel.app/skills) · [Brand](https://di-studio.vercel.app/brand) · [Status](https://di-studio.vercel.app/status) |
 | Build with DI | [AGENTS.md](AGENTS.md) · [Integrations](docs/INTEGRATIONS.md) · [Architecture](ARCHITECTURE.md) · [Capabilities and limits](CAPABILITIES.md) · [OpenAPI](https://di-studio.vercel.app/api/openapi.json) · [llms.txt](https://di-studio.vercel.app/llms.txt) · [Studio README](apps/studio/README.md) |
 | Policies | [Terms of Service](https://di-studio.vercel.app/terms) · [Privacy Policy](https://di-studio.vercel.app/privacy) · [Security](SECURITY.md) · [Licence](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) |
 | History | [Changelog](CHANGELOG.md) |

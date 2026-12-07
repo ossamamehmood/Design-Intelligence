@@ -12,9 +12,9 @@ const L = LIGHT;
 
 // ===================================================================================================== 1. HOOK
 const COLD = [
+  { src: 'shots/n-kinetica.jpg', name: 'Kinetica', kind: 'Website' },
+  { src: 'shots/n-monolith.jpg', name: 'Monolith', kind: 'Website' },
   { src: 'shots/n-corvid.jpg', name: 'Corvid Labs', kind: 'Website' },
-  { src: 'shots/n-arena.jpg', name: 'Arena Esports', kind: 'Dashboard' },
-  { src: 'shots/n-saffron.jpg', name: 'Saffron & Salt', kind: 'Website' },
 ];
 const CW = 1440, CH = 810;
 

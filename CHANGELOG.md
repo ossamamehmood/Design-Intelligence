@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+A status page that runs itself, numbers that update without a deploy, and a landing page that shows DI's best work.
+
+### Site
+- **/status**: is DI up right now, which free models passed the last design test, which providers are resting after an outage, and live replies from a few models. It checks itself in the browser every minute and reads the latest model measurements from the learning branch, so nobody has to update it. Linked from the footer.
+- **Live numbers.** The landing page's free-model count now comes from the newest twice-daily measurement instead of the copy bundled at build time.
+- **Live canvas (02)** replays five new runs with five different directions, typefaces and palettes: Corvid Labs, Kinetica, Monolith, Kelpie and Quarry.
+- **Spec strip** has a heading and eight numbers.
+- **Standards (05)** compares a real DI page with the usual AI version of the same brief, and shows four full designs below that scroll on hover.
+- **Work (03)** is all DI-made pieces now, with new website designs in place of the hand-built live sites.
+
+### Launch film
+- The cold open starts on Kinetica, Monolith and Corvid Labs.
+
 ## 3.2.0
 
 A 300-piece showcase, one footer across the whole site, and decks that come out finished.

@@ -3,7 +3,7 @@ import { LANGS } from '@/lib/lang';
 import brain from '@/lib/brain.json';
 import { KINDS } from '@/lib/prompt';
 import refs from '@/lib/refs.json';
-import freeModels from '@/lib/free-models.json';
+import { liveCatalog, workingCount } from '@/lib/liveCatalog';
 import Film from '@/components/landing/Film';
 import HeroBrief from '@/components/landing/HeroBrief';
 import LiveCanvas from '@/components/landing/LiveCanvas';
@@ -22,8 +22,7 @@ import { EXPORTS, MOTION_EXPORTS } from '@/lib/exportList';
 const REPO = 'https://github.com/ossamamehmood/Design-Intelligence';
 
 // The numbers on the strip come from the data the Studio runs on, so they stay true after every update.
-const liveModels = Object.values(freeModels.models as Record<string, { ok?: boolean }>).filter((m) => m.ok).length;
-const SPEC: Array<[string, number, string]> = [
+const spec = (liveModels: number): Array<[string, number, string]> => [
   ['Skills', brain.skillCount, 'design playbooks, scanned and made safe before use'],
   ['Design references', refs.cards.length, 'real design systems to learn from'],
   ['Free models', liveModels, 'tested daily, raced on every design'],
@@ -32,7 +31,6 @@ const SPEC: Array<[string, number, string]> = [
   ['Styles', STYLES.length, `in ${FAMILIES.length} families, named in a brief or picked`],
   ['Exports', EXPORTS.length, 'Figma, Photoshop, PowerPoint, PDF, code, tokens and more'],
   ['Motion exports', MOTION_EXPORTS.length, 'video, reels with music and voice, HyperFrames, Lottie and a logo kit, each checked'],
-  ['Keys needed', 0, 'free by default, or bring your own'],
 ];
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://di-studio.vercel.app';
@@ -98,6 +96,14 @@ const TRANSCRIPT = [
   'Design Intelligence. Brief in. Finished design out.',
 ];
 
+// Full pages under the Standards comparison: hover to scroll each one top to bottom.
+const STD_REEL: Array<[string, string, string]> = [
+  ['corvid-labs-landing', 'Corvid Labs', 'AI security'],
+  ['kelpie-landing', 'Kelpie', 'Ocean packaging'],
+  ['monolith-landing', 'Monolith', 'Architecture studio'],
+  ['saffron-salt-landing', 'Saffron & Salt', 'Supper club'],
+];
+
 const CHECKS = ['Text contrast 4.5:1 or better', 'No sideways scroll at 390 px', 'Tap targets 44 px or larger', 'Headings in order', 'Images sized, zero layout shift', 'No emoji icons or lorem ipsum'];
 
 function Arrow() {
@@ -109,7 +115,11 @@ function Frame({ n, children }: { n: string; children: React.ReactNode }) {
   return <p className="frame-label mono"><span>{n}</span>{children}</p>;
 }
 
-export default function Home() {
+// The free-model count follows the latest measurement on the learning branch, re-read at most once an hour.
+export const revalidate = 3600;
+
+export default async function Home() {
+  const SPEC = spec(workingCount(await liveCatalog()));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
@@ -181,6 +191,11 @@ export default function Home() {
         {/* ------------------------------------------------------------------ spec strip */}
         <section className="spec" aria-label="Design Intelligence in numbers">
           <div className="wrap">
+            <header className="spec-head">
+              <p className="mono spec-kicker">By the numbers</p>
+              <h2 className="spec-title">Everything DI knows and makes, counted live.</h2>
+              <p className="spec-note">Free to use, no key needed. These numbers come straight from the code and the daily model check, so they move when DI does.</p>
+            </header>
             <dl className="spec-row">
               {SPEC.map(([k, v, d]) => (
                 <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd><small>{d}</small></div>
@@ -206,7 +221,7 @@ export default function Home() {
                 <dl className="work-stats">
                   <div><dt>Pieces</dt><dd>{WALL.length}</dd></div>
                   <div><dt>Formats</dt><dd>{new Set(WALL.map((w) => w.kind)).size}</dd></div>
-                  <div><dt>Live sites</dt><dd>{WALL.filter((w) => w.live && w.cat === 'Websites').length}</dd></div>
+                  <div><dt>Categories</dt><dd>{new Set(WALL.map((w) => w.cat)).size}</dd></div>
                   <div><dt>Edits by hand</dt><dd>0</dd></div>
                 </dl>
               </div>
@@ -217,7 +232,7 @@ export default function Home() {
             <div className="work-live" data-reveal>
               <div>
                 <h3>Scroll the pages it built.</h3>
-                <p>Real sites shipped with DI&apos;s skills, then pages straight out of the Studio. Pick one and scroll it top to bottom.</p>
+                <p>Full pages straight out of the Studio, each from a one-line brief. Pick one and scroll it top to bottom.</p>
               </div>
               <Link href="/studio" className="btn btn-ghost">Write your own brief<Arrow /></Link>
             </div>
@@ -258,14 +273,31 @@ export default function Home() {
                 <Frame n="05">Standards</Frame>
                 <h2>Same prompt. Different standards.</h2>
               </div>
-              <p className="sub">Purple gradients on everything, emoji icons and lorem ipsum get caught before you see them. Drag the handle to compare.</p>
+              <p className="sub">One brief, two results. On the right is the real page DI made, in one try on a free model. On the left is what you usually get: purple gradients, emoji icons and lorem ipsum. Drag to compare.</p>
             </header>
             <div className="std-grid">
-              <div className="sel-box" data-reveal style={{ ['--i' as string]: 1 }}>
-                <CompareSlider />
+              <div data-reveal style={{ ['--i' as string]: 1 }}>
+                <p className="std-prompt"><b className="mono">Brief</b>Landing page for Kinetica, an AI personal trainer that watches your form through the camera. Energetic, dark.</p>
+                <div className="sel-box"><CompareSlider /></div>
               </div>
               <ul className="audit" data-reveal style={{ ['--i' as string]: 2 }} aria-label="Checks DI runs on every page">
                 {CHECKS.map((c) => <li key={c}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{c}</li>)}
+              </ul>
+            </div>
+            <div className="std-reel" data-reveal style={{ ['--i' as string]: 3 }}>
+              <div className="std-reel-head">
+                <h3>Every page passes the same checks.</h3>
+                <Link href="/work">See all {WALL.length} designs</Link>
+              </div>
+              <ul>
+                {STD_REEL.map(([id, name, what]) => (
+                  <li key={id}>
+                    <Link href="/work" className="std-page" aria-label={`${name}, ${what}: see it in the gallery`}>
+                      <img src={`/showcase/work/${id}-full.webp`} alt="" loading="lazy" decoding="async" />
+                    </Link>
+                    <p>{name}<span>{what}</span></p>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -296,7 +328,7 @@ export default function Home() {
               <article className="cell c-web sel-hover" data-reveal>
                 <div className="cell-copy"><h3>Websites and apps</h3><p>Responsive pages with motion, real copy and working layouts. Checked at three widths.</p></div>
                 <div className="phones" aria-hidden="true">
-                  {['tidewell', 'kiln', 'orbit'].map((id) => (
+                  {['corvid', 'kinetica', 'kelpie'].map((id) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img key={id} src={`/showcase/${id}-mobile.webp`} alt="" loading="lazy" width={390} height={844} />
                   ))}

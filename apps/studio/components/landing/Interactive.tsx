@@ -74,35 +74,21 @@ export function CompareSlider() {
   return (
     <div className="compare" style={{ ['--v' as string]: `${v}%` }}>
       <div className="cmp-pane cmp-slop" aria-hidden="true">
-        <div className="slop-nav">✨ AIFlow <span>Features</span><span>Pricing</span><i>Get Started 🚀</i></div>
+        <div className="slop-nav">✨ Kinetica AI <span>Features</span><span>Pricing</span><i>Get Started 🚀</i></div>
         <div className="slop-hero">
-          <b>Unlock the power of seamless AI</b>
-          <p>Empower your team with next-gen solutions that revolutionize your workflow.</p>
-          <i>Get Started 🚀</i>
+          <b>Revolutionize your fitness journey with AI</b>
+          <p>Unlock your full potential with cutting-edge, AI-powered workouts that empower you to reach new heights.</p>
+          <i>Start Your Journey 💪</i>
         </div>
         <div className="slop-cards">
-          <span>⚡ Fast<small>Lorem ipsum dolor sit amet.</small></span>
-          <span>🔒 Secure<small>Lorem ipsum dolor sit amet.</small></span>
-          <span>📈 Scalable<small>Lorem ipsum dolor sit amet.</small></span>
+          <span>🤖 Smart<small>Lorem ipsum dolor sit amet.</small></span>
+          <span>📊 Track<small>Lorem ipsum dolor sit amet.</small></span>
+          <span>🏆 Results<small>Lorem ipsum dolor sit amet.</small></span>
         </div>
       </div>
       <div className="cmp-pane cmp-di" aria-hidden="true">
-        <div className="di-nav"><b>Ledgerly</b><span>Product</span><span>Pricing</span><span>Stories</span><i>Book a demo</i></div>
-        <div className="di-hero">
-          <small className="mono">Bookkeeping for 1-person studios</small>
-          <b>
-            Your books, <em className="serif">closed</em> by Friday.
-          </b>
-          <p>Ledgerly matches 94% of transactions on its own and flags the six that need you.</p>
-        </div>
-        <div className="di-grid">
-          <div className="di-stat"><b>94%</b><small>auto-matched last month</small></div>
-          <div className="di-ui">
-            <span><i />Figma subscription<em>−$45.00</em></span>
-            <span><i />Client: Northwind<em>+$4,200</em></span>
-            <span className="flag"><i />Unknown: SQ*CAFE<em>Review</em></span>
-          </div>
-        </div>
+        {/* A real page DI made from the brief above, in one try on a free model. */}
+        <img src="/showcase/kinetica.webp" alt="" width={1200} height={750} loading="lazy" decoding="async" />
       </div>
       <div className="cmp-labels mono" aria-hidden="true">
         <span>Typical AI output</span>

@@ -35,7 +35,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
       { label: 'Changelog', href: `${REPO}/blob/main/CHANGELOG.md` },
       { label: 'Report an issue', href: `${REPO}/issues` },
       { label: 'Contributing', href: `${REPO}/blob/main/AGENTS.md` },
-      { label: 'Status', href: '/api/health' },
+      { label: 'Status', href: '/status' },
     ],
   },
   {

@@ -1,23 +1,23 @@
 /** Five real briefs and the real pages DI's free models made from them, in one try: the runs the hero canvas replays. */
 export const RUNS = [
   {
-    id: 'kiln', name: 'Kiln', url: 'kiln.studio', secs: 18.9, model: 'Free pool · Kilo Gateway', direction: 'Editorial warmth', world: 'Grain', palette: ['#F7F4EF', '#9A523C', '#FFF4F1', '#211F1C'], type: 'Fraunces + Inter',
-    brief: 'Kiln, a pottery studio in Lisbon. Beginner wheel classes, open studio evenings, glaze nights. Warm and hands-on.',
+    id: 'corvid', layout: 'Split hero', name: 'Corvid Labs', url: 'corvidlabs.ai', secs: 92, model: 'Nemotron 3.5 Super · Kilo (free)', direction: 'Dark tech luxe', world: 'Grid', palette: ['#0A0F0A', '#1F9D55', '#121A13', '#F2F6F3'], type: 'Orbitron + Chakra Petch',
+    brief: 'Corvid Labs, an AI security analyst that watches cloud logs and explains every alert in plain words. Dark, sharp, neon green.',
   },
   {
-    id: 'tidewell', name: 'Tidewell', url: 'tidewell.club', secs: 23.5, model: 'Free pool · Kilo Gateway', direction: 'Bold kinetic', world: 'Flow', palette: ['#080C0D', '#00758D', '#01242D', '#F3F6F6'], type: 'Bebas Neue + Inter',
-    brief: 'Tidewell, a cold-water swimming club in Brighton. Sunrise swims, coaching for beginners, sauna after. Brisk and bold.',
+    id: 'kinetica', layout: 'Split hero', name: 'Kinetica', url: 'kinetica.fit', secs: 36, model: 'ERNIE 5.5 Flash · Kilo (free)', direction: 'Bold kinetic', world: 'Pulse', palette: ['#0A0B0E', '#5046E5', '#16181F', '#F4F5F7'], type: 'Bebas Neue + Inter',
+    brief: 'Kinetica, an AI personal trainer that watches your form through the camera. Energetic, dark.',
   },
   {
-    id: 'orbit', name: 'Orbit', url: 'orbit.ai', secs: 29.9, model: 'Qwen 3.8 · OVHcloud (free)', direction: 'Dark tech luxe', world: 'Aurora', palette: ['#0C0D12', '#4E56D3', '#1A1E3E', '#F4F5F9'], type: 'Space Grotesk + Inter',
-    brief: 'Orbit, an AI analytics copilot for product teams. Ask questions in plain English, get charts from your warehouse. Dark, precise.',
+    id: 'monolith', layout: 'Full-width headline', name: 'Monolith', url: 'monolith.berlin', secs: 85, model: 'ERNIE 5.5 Flash · Kilo (free)', direction: 'Editorial brutalism', world: 'Grain', palette: ['#F7F4EF', '#7A6453', '#EDE8E0', '#211F1C'], type: 'Fraunces + Inter',
+    brief: 'Monolith, a brutalist architecture studio in Berlin. Concrete, stark, editorial.',
   },
   {
-    id: 'noma', name: 'Noma Coffee', url: 'noma.coffee', secs: 23.6, model: 'Free pool · Kilo Gateway', direction: 'Editorial warmth', world: 'Grain', palette: ['#F7F4EF', '#A44B26', '#FFF4F0', '#211F1C'], type: 'Fraunces + Inter',
-    brief: 'Noma Coffee Roasters, a specialty roaster in Copenhagen. Single-origin subscriptions, a tasting bar, brewing classes. Nordic, editorial.',
+    id: 'kelpie', layout: 'Stacked hero', name: 'Kelpie', url: 'kelpie.earth', secs: 121, model: 'Nemotron 3.5 Super · Kilo (free)', direction: 'Swiss precision', world: 'Flow', palette: ['#FAF6F2', '#00758D', '#F1ECE6', '#211F1C'], type: 'Bricolage Grotesque + Figtree',
+    brief: 'Kelpie, seaweed-based packaging that dissolves in the ocean in six weeks. Fresh, oceanic, confident.',
   },
   {
-    id: 'ledger', name: 'Ledger Lane', url: 'ledgerlane.co', secs: 30.3, model: 'ERNIE 5.5 Flash · Kilo (free)', direction: 'Swiss precision', world: 'Mesh', palette: ['#F7FAFF', '#2569B8', '#F1F7FF', '#1D1F22'], type: 'Inter Tight + Inter',
-    brief: 'Ledger Lane, bookkeeping for freelance designers. Auto-categorised expenses, quarterly tax estimates, invoices that chase themselves.',
+    id: 'quarry', layout: 'Split hero', name: 'Quarry', url: 'quarry.design', secs: 118, model: 'Nemotron 3.5 Super · Kilo (free)', direction: 'Data-dense pro', world: 'Mesh', palette: ['#F7FAFF', '#1267C3', '#EEF3FB', '#1D1F22'], type: 'Inter Tight + Inter',
+    brief: 'Quarry, an open-source design system for data-heavy apps. Precise, Swiss grid, black and electric blue.',
   },
 ];

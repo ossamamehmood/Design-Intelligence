@@ -1,58 +1,5 @@
 [
  {
-  "id": "hourpath",
-  "name": "HourPath",
-  "url": "hourpath.vercel.app",
-  "brief": "Project time tracking for agencies and studios: a timer, client budgets and reports. Built and shipped with DI's skills.",
-  "long": "/showcase/work/hourpath-long.webp",
-  "href": "https://hourpath.vercel.app",
-  "live": true,
-  "palette": [
-   "#F5F5F0",
-   "#6B6C67"
-  ]
- },
- {
-  "id": "leadpureai",
-  "name": "LeadPure",
-  "url": "leadpureai.vercel.app",
-  "brief": "Email verification and list hygiene: check an inbox exists before you send. Built and shipped with DI's skills.",
-  "long": "/showcase/work/leadpureai-long.webp",
-  "href": "https://leadpureai.vercel.app",
-  "live": true,
-  "palette": [
-   "#07080F",
-   "#2E3448"
-  ]
- },
- {
-  "id": "minimsam",
-  "name": "Minimsam",
-  "url": "minimsam.vercel.app",
-  "brief": "A studio that designs and builds modern websites and automation. Built and shipped with DI's skills.",
-  "long": "/showcase/work/minimsam-long.webp",
-  "href": "https://minimsam.vercel.app",
-  "live": true,
-  "palette": [
-   "#0A0510",
-   "#373747"
-  ]
- },
- {
-  "id": "nexorabeta",
-  "name": "Nexora",
-  "url": "nexorabeta.vercel.app",
-  "brief": "A Windows PC maintenance and performance suite with privacy built in. Built and shipped with DI's skills.",
-  "long": "/showcase/work/nexorabeta-long.webp",
-  "href": "https://nexorabeta.vercel.app",
-  "live": true,
-  "palette": [
-   "#1F2047",
-   "#101521",
-   "#334A6B"
-  ]
- },
- {
   "id": "strata",
   "name": "Strata",
   "url": "strata.studio",
@@ -123,6 +70,20 @@
    "#869697"
   ],
   "secs": 84
+ },
+ {
+  "id": "kinetica",
+  "name": "Kinetica",
+  "url": "kinetica.studio",
+  "brief": "Kinetica, an AI personal trainer that watches your form through the camera. Energetic, dark.",
+  "long": "/showcase/work/kinetica-landing-full.webp",
+  "href": "/showcase/pages/kinetica.html",
+  "type": "Bebas Neue + Inter",
+  "palette": [
+   "#0A0B0E",
+   "#6F6F92"
+  ],
+  "secs": 36
  },
  {
   "id": "opal",
@@ -227,5 +188,47 @@
    "#B8B7BB"
   ],
   "secs": 90
+ },
+ {
+  "id": "corvid-labs",
+  "name": "Corvid Labs",
+  "url": "corvid-labs.studio",
+  "brief": "Corvid Labs, an AI security analyst that watches cloud logs and explains every alert in plain words. Sections: hero, live alert feed, how it works, integrations, pricing, FAQ. Dark, sharp, futuristic, neon green accents.",
+  "long": "/showcase/work/corvid-labs-landing-full.webp",
+  "href": "/showcase/pages/corvid-labs.html",
+  "type": "Orbitron + Chakra Petch",
+  "palette": [
+   "#151F1E",
+   "#4E6159"
+  ],
+  "secs": 92
+ },
+ {
+  "id": "kelpie",
+  "name": "Kelpie",
+  "url": "kelpie.studio",
+  "brief": "Kelpie, seaweed-based packaging that dissolves in the ocean in six weeks. Fresh, oceanic, confident, big numbers.",
+  "long": "/showcase/work/kelpie-landing-full.webp",
+  "href": "/showcase/pages/kelpie.html",
+  "type": "Bricolage Grotesque + Figtree",
+  "palette": [
+   "#FAF6F2",
+   "#526D73"
+  ],
+  "secs": 121
+ },
+ {
+  "id": "quarry",
+  "name": "Quarry",
+  "url": "quarry.studio",
+  "brief": "Quarry, an open-source design system for data-heavy apps. Sections: hero with a component preview, principles, components, tokens, get started. Precise, Swiss grid, black and electric blue.",
+  "long": "/showcase/work/quarry-landing-full.webp",
+  "href": "/showcase/pages/quarry.html",
+  "type": "Inter Tight + Inter",
+  "palette": [
+   "#F7FAFF",
+   "#A7AEB7"
+  ],
+  "secs": 118
  }
 ]
