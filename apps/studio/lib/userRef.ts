@@ -7,6 +7,7 @@
  */
 import { describeDesign } from './critic';
 import { guardedFetch } from './netGuard';
+import { referenceTokens, tokensFromText, describeTokens, type RefTokens } from './refTokens';
 
 export interface UserReference {
   kind: 'url' | 'md' | 'image';
@@ -58,9 +59,44 @@ const top = (xs: string[], n: number) => {
 const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 
 /** Colours, fonts, radius and structure of a public web page, as a design description. */
-export async function readSite(raw: string, signal: AbortSignal): Promise<{ name: string; guide: string } | null> {
-  const page = await fetchSite(raw, signal);
-  return page ? siteGuide(page.url, page.html, page.css) : null;
+export async function readSite(raw: string, signal: AbortSignal): Promise<{ name: string; guide: string; tokens: RefTokens } | null> {
+  const [page, shot] = await Promise.all([fetchSite(raw, signal).catch(() => null), screenshotLayout(raw, signal).catch(() => null)]);
+  const g = page ? siteGuide(page.url, page.html, page.css) : null;
+  const css = page ? [...page.html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n') + '\n' + page.css : '';
+  // The CSS is exact; the screenshot fills what a script-built page leaves out of its HTML.
+  const tokens = { ...(shot ? tokensFromText(shot) : {}), ...(page ? stripEmpty(referenceTokens(page.html, css)) : {}) };
+  if (!g && !shot) return null;
+  const name = g?.name ?? safeUrl(raw)?.hostname ?? 'the site';
+  const guide = [g?.guide, shot ? `How the page looks (read from a screenshot):\n${shot}` : ''].filter(Boolean).join('\n\n');
+  return { name, guide, tokens };
+}
+
+const stripEmpty = (t: RefTokens): RefTokens => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && v !== '')) as RefTokens;
+
+/**
+ * A screenshot of the page from a public screenshot service, read by a free vision model into a layout and style
+ * description. Sites built by scripts send almost no CSS in their HTML, so this is often the better read of them.
+ */
+async function screenshotLayout(raw: string, signal: AbortSignal): Promise<string | null> {
+  const url = safeUrl(raw);
+  if (!url) return null;
+  const shot = new URL(`https://s.wordpress.com/mshots/v1/${encodeURIComponent(url.toString())}`);
+  shot.searchParams.set('w', '1280');
+  shot.searchParams.set('h', '960');
+  // The service answers with a placeholder until the shot is ready: ask a few times, a few seconds apart.
+  for (let i = 0; i < 4 && !signal.aborted; i++) {
+    const res = await guardedFetch(shot, { signal, redirect: 'follow' }, { httpsOnly: true }).catch(() => null);
+    const type = res?.headers.get('content-type') ?? '';
+    if (res?.ok && /image\/(jpe?g|png|webp)/.test(type)) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 12_000) {
+        const d = await describeDesign(`data:${type.split(';')[0]};base64,${buf.toString('base64')}`, signal);
+        return d?.text ?? null;
+      }
+    } else void res?.body?.cancel().catch(() => {});
+    await new Promise((r) => setTimeout(r, 3500));
+  }
+  return null;
 }
 
 /** A public page's HTML and up to three of its stylesheets. */
@@ -103,14 +139,16 @@ export function siteGuide(url: URL, html: string, sheetCss = ''): { name: string
 }
 
 /** Reads the user's reference into { name, guide }, or null when it can't be read. */
-export async function resolveUserReference(r: UserReference | undefined, signal: AbortSignal): Promise<{ name: string; guide: string; via: string } | null> {
+export interface ResolvedReference { name: string; guide: string; via: string; tokens?: RefTokens }
+
+export async function resolveUserReference(r: UserReference | undefined, signal: AbortSignal): Promise<ResolvedReference | null> {
   if (!r || typeof r.value !== 'string' || !r.value.trim()) return null;
   const sig = AbortSignal.any([signal, AbortSignal.timeout(25_000)]);
   try {
     if (r.kind === 'md') {
       const text = r.value.slice(0, MAX_MD);
       const name = r.name || text.match(/^name:\s*(.+)$/m)?.[1]?.trim() || text.match(/^#\s+(.+)$/m)?.[1]?.trim() || 'your DESIGN.md';
-      return { name: name.slice(0, 80), guide: text.slice(0, 6000), via: 'DESIGN.md' };
+      return { name: name.slice(0, 80), guide: text.slice(0, 6000), via: 'DESIGN.md', tokens: tokensFromText(text) };
     }
     if (r.kind === 'url') {
       const site = await readSite(r.value.slice(0, 2000), sig);
@@ -118,7 +156,7 @@ export async function resolveUserReference(r: UserReference | undefined, signal:
     }
     if (r.kind === 'image' && r.value.length <= MAX_IMAGE) {
       const d = await describeDesign(r.value, sig);
-      return d ? { name: r.name || 'your image', guide: d.text, via: 'image' } : null;
+      return d ? { name: r.name || 'your image', guide: d.text, via: 'image', tokens: tokensFromText(d.text) } : null;
     }
   } catch {
     return null;
@@ -127,6 +165,13 @@ export async function resolveUserReference(r: UserReference | undefined, signal:
 }
 
 /** The user's reference as a prompt block: their look, their brand. */
-export function userReferenceBlock(ref: { name: string; guide: string; via: string }): string {
-  return `THE USER'S REFERENCE (they attached a ${ref.via}: ${ref.name}). Make the design clearly in this style: its palette, type, layout, density, component treatment and imagery, applied to THEIR brand and brief. You may override DI's colour, font and radius tokens in a :root block at the top of your <style> to match it, and load its fonts (or the closest Google Fonts) with one @import url(https://fonts.googleapis.com/css2?...). Keep text contrast at WCAG AA. Never copy its brand name, logo, product names or text.\n${ref.guide}`;
+export function userReferenceBlock(ref: ResolvedReference): string {
+  const set = ref.tokens ? describeTokens(ref.tokens) : '';
+  return [
+    `THE USER'S REFERENCE (they attached a ${ref.via}: ${ref.name}). This is the most important input after the brief: the person wants THIS look for their own brand. Someone who knows the reference should recognise its style at a glance.`,
+    set ? `DI has already set the design tokens to the reference's own values (${set}). Use the token variables everywhere and do not redefine them; any extra colour you need comes from this palette.` : 'Match its palette, fonts and corner radius: put them in a :root block at the top of your <style> and load the fonts (or the closest Google Fonts) with one @import url(https://fonts.googleapis.com/css2?...).',
+    'Match it beyond colour: the same layout rhythm and section order, density and white space, heading scale and weight, letter spacing and case, button shape, borders and shadows, card treatment, imagery style and how much decoration it uses. When it is restrained, stay restrained; when it is loud, be loud.',
+    'Apply it to THEIR brand and brief. Keep text contrast at WCAG AA. Never copy its brand name, logo, product names or text.',
+    ref.guide,
+  ].join('\n');
 }

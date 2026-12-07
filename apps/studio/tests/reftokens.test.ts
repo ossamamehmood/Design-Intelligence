@@ -1,0 +1,72 @@
+// A reference site's CSS read into DI design tokens.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { referenceTokens, cleanFamily, freeFont, fontsUrl, parseColour, tokensCss, tokensFromText } from '../lib/refTokens';
+
+test('font names from build tools are cleaned and mapped to free fonts', () => {
+  assert.equal(cleanFamily('__Inter_d65c78'), 'Inter');
+  assert.equal(cleanFamily("'inter-var'"), 'Inter');
+  assert.equal(cleanFamily('Inter Variable'), 'Inter');
+  assert.equal(freeFont('__Geist_a1b2c3'), 'Geist');
+  assert.equal(freeFont('sohne-var'), 'Hanken Grotesk');
+  assert.equal(freeFont('Circular Std'), 'DM Sans');
+  assert.equal(freeFont('Some Private Face'), undefined);
+  assert.equal(fontsUrl(['Inter', 'Anton']), 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap');
+});
+
+test('colours in every common notation', () => {
+  assert.deepEqual(parseColour('#635bff'), [99, 91, 255]);
+  assert.deepEqual(parseColour('rgb(8 9 10)'), [8, 9, 10]);
+  assert.deepEqual(parseColour('222.2 47.4% 11.2%'), parseColour('hsl(222.2, 47.4%, 11.2%)'));
+  const ok = parseColour('oklch(0.623 0.214 259.815)')!; // Tailwind's blue-500, #3B82F6 give or take a step
+  assert.ok(Math.abs(ok[0] - 0x3b) < 20 && Math.abs(ok[2] - 0xf6) < 12, String(ok));
+  assert.equal(parseColour('rgba(0,0,0,0.1)'), null);
+});
+
+test('a dark product site with hashed fonts (Next.js style)', () => {
+  const css = `:root{--color-bg-primary:#08090a;--color-text-primary:#f7f8f8;--color-brand-bg:#5e6ad2;--font-regular:"__Inter_d65c78","__Inter_Fallback_d65c78"}
+    body{background:var(--color-bg-primary);color:var(--color-text-primary);font-family:var(--font-regular)}
+    .btn{border-radius:8px;background:var(--color-brand-bg)} .card{border-radius:8px} pre{font-family:"Berkeley Mono",monospace}`;
+  const t = referenceTokens('<html></html>', css);
+  assert.equal(t.mode, 'dark');
+  assert.equal(t.canvas, '#08090A');
+  assert.equal(t.text, '#F7F8F8');
+  assert.equal(t.accent, '#5E6AD2');
+  assert.equal(t.body, 'Inter');
+  assert.equal(t.mono, 'JetBrains Mono');
+  assert.equal(t.radius, 8);
+});
+
+test('a utility-first site (HSL channel variables)', () => {
+  const css = `:root{--background:0 0% 100%;--foreground:222.2 84% 4.9%;--primary:262 83% 58%;--primary-foreground:210 40% 98%;--radius:0.75rem}
+    body{background-color:hsl(var(--background));color:hsl(var(--foreground))} .rounded-lg{border-radius:var(--radius)}`;
+  const t = referenceTokens('<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap">', css);
+  assert.equal(t.mode, 'light');
+  assert.equal(t.canvas, '#FFFFFF');
+  assert.ok(t.accent && t.accent !== '#FFFFFF');
+  assert.equal(t.body, 'Plus Jakarta Sans');
+  assert.equal(t.radius, 12);
+});
+
+test('a light marketing site with a paid font and an accent only in buttons', () => {
+  const css = `html{background:#fff} body{color:#0a2540;font-family:sohne-var,"Helvetica Neue",Arial,sans-serif}
+    h1,h2{font-family:sohne-var} .Button--primary{background-color:#635bff;border-radius:4px} a{color:#635bff}`;
+  const t = referenceTokens('', css);
+  assert.equal(t.accent, '#635BFF');
+  assert.equal(t.text, '#0A2540');
+  assert.equal(t.body, 'Hanken Grotesk');
+  assert.equal(t.fontNames?.[0], 'Sohne');
+  assert.match(tokensCss(t), /--font-body: "Hanken Grotesk"/);
+});
+
+test('tokens from a written description (an image read by the vision model)', () => {
+  const t = tokensFromText(['## Palette', '- Background: #0B0B0F (near-black page)', '- Text: #EDEDF2', '- Primary button and links: #7C5CFF', '## Typography', '- Headings in Söhne, body in Inter, code in JetBrains Mono', '- Corner radius about 12px on cards', 'A small cabin photo sits in the hero.'].join('\n'));
+  assert.equal(t.mode, 'dark');
+  assert.equal(t.canvas, '#0B0B0F');
+  assert.equal(t.text, '#EDEDF2');
+  assert.equal(t.accent, '#7C5CFF');
+  assert.equal(t.display, 'Hanken Grotesk');
+  assert.equal(t.body, 'Inter');
+  assert.equal(t.mono, 'JetBrains Mono');
+  assert.equal(t.radius, 12);
+});
