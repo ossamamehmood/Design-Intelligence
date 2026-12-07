@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T13:29:50.140Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":7845,"job":"cover","qa":48,"arm":"baseline","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T13:29:50.140Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":43460,"job":"cover","qa":70,"arm":"baseline","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
