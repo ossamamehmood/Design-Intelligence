@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T12:20:24.694Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":77605,"job":"appstore","qa":82,"arm":"asymmetric-editorial","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2026-12-07T12:20:24.694Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-super-120b","outcome":"model","ms":92338,"job":"appstore"}
