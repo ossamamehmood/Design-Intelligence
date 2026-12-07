@@ -1,0 +1,5 @@
+{"v":1,"ts":"2026-12-07T15:27:34.762Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":42,"job":"app"}
+{"v":1,"ts":"2026-12-07T15:27:34.762Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"rate","ms":90053,"job":"app"}
+{"v":1,"ts":"2026-12-07T15:27:34.762Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"rate","ms":113,"job":"app"}
+{"v":1,"ts":"2026-12-07T15:27:34.762Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":9723,"job":"app","qa":37,"arm":"typographic-hero","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2026-12-07T15:27:34.762Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":187217,"job":"app","qa":92,"arm":"typographic-hero","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
