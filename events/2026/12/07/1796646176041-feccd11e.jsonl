@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T12:22:22.453Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3.5-bolt","outcome":"ok","ms":24199,"job":"card","qa":69,"arm":"typographic-hero","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T12:22:22.453Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":33583,"job":"card","qa":91,"arm":"typographic-hero","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
