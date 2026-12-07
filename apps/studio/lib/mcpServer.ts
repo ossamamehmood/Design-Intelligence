@@ -15,6 +15,7 @@ import { runSkillBuild } from './skillRun';
 import { makeIcon } from './icon';
 import { ANIMATE } from './motionPrompt';
 import { LANGS } from './lang';
+import { APP_RESOURCES, APP_TOOL_META, appMeta, readAppResource } from './mcpApp';
 import { rebuildImage } from './fromImage';
 
 export interface Rpc {
@@ -46,6 +47,7 @@ const FORMAT_IDS = FORMATS.map((f) => f.id);
 const TOOLS = [
   {
     name: 'design',
+    _meta: APP_TOOL_META,
     title: 'Design something',
     description:
       'Design a finished visual from a brief with DI: landing page, web app screen, dashboard, mobile app, social post, carousel, story or Shorts cover, video thumbnail, link preview, podcast cover, ad set (five sizes), poster, infographic, App Store screenshots, flyer, business card, pitch deck, brand identity, logo concepts, email, design system or motion piece. Returns one self-contained HTML file plus a link to open it in DI Studio. Takes 20 s to about 3 minutes.',
@@ -67,6 +69,7 @@ const TOOLS = [
   },
   {
     name: 'refine_design',
+    _meta: APP_TOOL_META,
     title: 'Change a design',
     description: 'Change a design DI made: pass its full HTML and what to change in plain words ("bigger headline", "add a pricing section", "make it dark"). Returns the updated HTML.',
     inputSchema: {
@@ -84,6 +87,7 @@ const TOOLS = [
   },
   {
     name: 'animate_design',
+    _meta: APP_TOOL_META,
     title: 'Animate a design',
     description: "Add purposeful motion to a design DI made: the hero arrives first, the rest follows in reading order and everything settles by 2.5 s, with a reduced-motion fallback. Keeps layout, words and colours. Returns the animated HTML; open it in DI Studio to export a video (.mp4), a HyperFrames project or a Lottie.",
     inputSchema: {
@@ -132,6 +136,7 @@ const TOOLS = [
   },
   {
     name: 'image_to_design',
+    _meta: APP_TOOL_META,
     title: 'Turn a picture into an editable design',
     description: 'Rebuild a flat picture of a design (a screenshot, a poster, a social post, a thumbnail) as an editable DI design: live text, real fonts and colours, shapes as SVG and named layers. Photos inside it are marked with data-di-crop boxes (percent of the original) so you can cut them from the picture. Returns HTML. Takes 5 to 60 s.',
     inputSchema: {
@@ -296,7 +301,7 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
     const r = await rebuildImage(image, w, h, AbortSignal.any([req.signal, AbortSignal.timeout(110_000)]));
     if (!r) return { isError: true, content: [text('No free vision model could rebuild that picture right now. Try again in a minute.')] };
     const summary = `Rebuilt the picture as an editable ${r.kind} design (${r.width}x${r.height ?? 'auto'}) with ${r.model} in ${r.seconds} s.${r.photos ? ` ${r.photos} photo${r.photos > 1 ? 's are' : ' is'} marked with data-di-crop (x,y,w,h in percent of the original): cut them from the picture, or open DI Studio and use Make it editable, which does it for you.` : ''} Edit and export it in DI Studio: ${SITE}/studio`;
-    return { content: [text(summary), text(r.html)], structuredContent: { kind: r.kind, width: r.width, height: r.height, model: r.model, seconds: r.seconds, photos: r.photos } };
+    return { _meta: appMeta(r.html, { studioUrl: `${SITE}/studio`, width: r.width, height: r.height, label: FORMATS.find((f) => f.id === r.kind)?.label ?? r.kind }), content: [text(summary), text(r.html)], structuredContent: { kind: r.kind, width: r.width, height: r.height, model: r.model, seconds: r.seconds, photos: r.photos } };
   }
   if (name === 'make_icon') {
     const prompt = typeof args.prompt === 'string' ? args.prompt.trim().slice(0, 300) : '';
@@ -329,7 +334,8 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
       `Save the HTML below as a .html file (or render it) to view it. Edit it visually, export to Figma, PNG, PDF or PowerPoint, or click any part to change it in DI Studio: ${r.studioUrl}`,
       'Photos in the design are generated from their descriptions when the page opens.',
     ].join('\n');
-    return { content: [text(summary), text(r.html)], structuredContent: { format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: r.studioUrl, html_chars: r.html.length } };
+    const label = FORMATS.find((f) => f.id === r.format)?.label ?? r.format;
+    return { _meta: appMeta(r.html, { studioUrl: r.studioUrl, width: r.width, height: r.height, label }), content: [text(summary), text(r.html)], structuredContent: { format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: r.studioUrl, html_chars: r.html.length } };
   } catch (err) {
     return { isError: true, content: [text(`${(err as Error).message} You can also design it in DI Studio: ${SITE}/studio`)] };
   }
@@ -367,7 +373,12 @@ export async function handleRpc(msg: Rpc, req: Request, notify?: (m: unknown) =>
       case 'tools/list':
         return ok({ tools: TOOLS });
       case 'resources/list':
-        return ok({ resources: [] });
+        return ok({ resources: APP_RESOURCES });
+      case 'resources/read': {
+        const r = readAppResource(String(p.uri ?? ''));
+        if (!r) throw new RpcError(-32002, `Resource not found: ${String(p.uri ?? '')}`);
+        return ok(r);
+      }
       case 'resources/templates/list':
         return ok({ resourceTemplates: [] });
       case 'prompts/list':

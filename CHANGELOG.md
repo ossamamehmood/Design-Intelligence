@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.1.0
+
+A Canvas for whole campaigns, share links people can comment on, and designs that show up inside the chat.
+
+### Canvas and campaigns
+- **Canvas** (`/canvas`): every piece of a project on one board, with pan, zoom and Fit. Each frame opens in the Studio or downloads as HTML, and the board is kept in your browser.
+- **Campaign mode.** Pick a set (launch, social, screens or print) and DI designs the lead piece first, then the rest two at a time, pinned to the lead's theme, colour, style and fonts so they read as one campaign.
+- **Wireframe view** in the Studio and on the Canvas: grey boxes and outlines over the real layout. Export is off while it's on, so you never ship the wireframe by mistake.
+
+### Sharing
+- **Review links with comments.** Comments can be pinned to a spot on fixed-size designs. Up to 200 per link.
+- **Publish to a live URL** (`/p/...`): full screen for pages, centred for fixed sizes.
+- **Encrypted end to end.** The design and its comments are sealed with AES-GCM in your browser. The key sits after the `#` in the link, which never reaches a server, so DI stores only ciphertext (on the `di-shares` branch of this repo). Stop sharing deletes it.
+- New `POST /api/share`, `GET` and `DELETE /api/share/{id}`, and `/api/share/{id}/comments`, rate limited per connection.
+
+### Export and input
+- **New GitHub repository**, with `index.html`, a README and GitHub Pages turned on. Your browser calls GitHub directly with a token you paste, held only in memory.
+- **Voice briefs** in the Studio and Canvas, using the browser's Web Speech API. Hidden where the browser has none.
+
+### MCP
+- **In-chat app.** `design`, `refine_design`, `animate_design` and `image_to_design` declare an MCP App (`ui://di/design-preview.html`, plus an Apps SDK version), so hosts that support it draw the design in a sandboxed frame inside the chat, with Another version, Download and Open in DI Studio.
+
+### Fixes
+- **Place in a scene** no longer gives up on Spaces whose settings page can't be read. DI now tries every path before falling back, and knows IC-Light's inputs so it can still call it.
+
+### Measured
+- **Campaign:** the first four pieces of a six-piece launch campaign were ready in about 27 seconds, all in the lead's named style and font pair.
+- **Tests:** 10 new Studio tests (sharing round trip and tampering, the GitHub storage, campaign layout, wireframe, GitHub export, Space fallback) and a browser test that runs the in-chat app against a stand-in host.
+
 ## 3.0.0
 
 Pictures become editable designs, designs speak 25 languages, and four new formats come with print-ready PDFs.

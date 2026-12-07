@@ -124,6 +124,7 @@ export default function Home() {
               <li><a href="#work">Work</a></li>
               <li><a href="#how">How it works</a></li>
               <li><a href="#build">Skills</a></li>
+              <li><Link href="/canvas">Canvas</Link></li>
               <li><Link href="/connect">Use anywhere</Link></li>
               <li><Link href="/brand">Brand</Link></li>
             </ul>

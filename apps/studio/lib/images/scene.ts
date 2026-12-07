@@ -5,7 +5,25 @@
  */
 import { callSpace, fetchSpaceFile, lastFileUrl, type Param, type Space } from './gradio';
 
-export const SCENE_SPACES: Space[] = [{ id: 'lllyasviel/IC-Light', api: 'process_relight' }];
+/** IC-Light's inputs, in order (its app.py `ips`), for when its Gradio 4.29 /info can't be read. */
+const IC_LIGHT_PARAMS = [
+  ['input_fg', 'Image', null],
+  ['prompt', 'Prompt', ''],
+  ['image_width', 'Image Width', 512],
+  ['image_height', 'Image Height', 640],
+  ['num_samples', 'Images', 1],
+  ['seed', 'Seed', 12345],
+  ['steps', 'Steps', 25],
+  ['a_prompt', 'Added Prompt', 'best quality'],
+  ['n_prompt', 'Negative Prompt', 'lowres, bad anatomy, bad hands, cropped, worst quality'],
+  ['cfg', 'CFG Scale', 2],
+  ['highres_scale', 'Highres Scale', 1.5],
+  ['highres_denoise', 'Highres Denoise', 0.5],
+  ['lowres_denoise', 'Lowres Denoise (for initial latent)', 0.9],
+  ['bg_source', 'Lighting Preference (Initial Latent)', 'None'],
+].map(([parameter_name, label, parameter_default]) => ({ parameter_name: String(parameter_name), label: String(label), parameter_default }));
+
+export const SCENE_SPACES: Space[] = [{ id: 'lllyasviel/IC-Light', api: 'process_relight', params: IC_LIGHT_PARAMS }];
 
 export function sceneSpaces(env: Record<string, string | undefined> = process.env): Space[] {
   const extra = (env.DI_SCENE_SPACES ?? '')

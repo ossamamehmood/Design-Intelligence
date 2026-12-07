@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = '6 December 2026';
+const UPDATED = '7 December 2026';
 
 const sections: LegalSection[] = [
   {
@@ -50,6 +50,14 @@ const sections: LegalSection[] = [
         <h3>What stays in your browser</h3>
         <p>
           Your designs, version history, settings, theme and any AI provider keys you add are saved in your browser&apos;s local storage. They are not sent to us except when a request needs them: your keys travel with your request so DI can call that provider for you, and DI does not log or store them. Clearing your browser&apos;s site data removes all of it.
+        </p>
+        <h3>Share links</h3>
+        <p>
+          When you make a review link or publish a design to a live URL, your browser encrypts the design (and later any comments on it) before it leaves your device. The key is only in the part of the link after the <code>#</code>, which browsers never send to a server, so DI stores only the encrypted text and can&apos;t read it. That encrypted text is kept on a branch of the project&apos;s public GitHub repository. Anyone you give the full link to can see the design and comment. Stop sharing deletes it.
+        </p>
+        <h3>Voice briefs and GitHub export</h3>
+        <p>
+          The microphone button uses your browser&apos;s own speech recognition, which may send your voice to your browser&apos;s maker (for example, Google in Chrome) to turn it into text. DI never receives the audio, only the text you then send as a brief. When you export to a new GitHub repository, your browser talks to GitHub directly with the token you paste; DI never sees or stores it.
         </p>
         <h3>Anonymous design data</h3>
         <p>When you use DI (in the Studio, through the API or through an AI app), DI records small, anonymous events about how designs turn out:</p>
@@ -109,6 +117,7 @@ const sections: LegalSection[] = [
             <tr><td>Image services (Hugging Face Spaces, Pollinations)</td><td>Short image descriptions; photos you ask DI to cut out</td><td>To make photos and remove backgrounds</td></tr>
             <tr><td>Vercel</td><td>Standard request data</td><td>Hosting the Service</td></tr>
             <tr><td>GitHub</td><td>Anonymous design data; search words when you use the skill builder</td><td>Storing learning data; finding open-source skills</td></tr>
+            <tr><td>GitHub (share links)</td><td>Encrypted designs and comments that DI cannot read</td><td>Keeping shared links working</td></tr>
             <tr><td>Google Fonts</td><td>Standard request data from your browser</td><td>Loading typefaces on this site and in designs</td></tr>
           </tbody>
         </table>
@@ -128,6 +137,7 @@ const sections: LegalSection[] = [
       <ul>
         <li>Briefs, references, uploads and design text: not kept after your request is done.</li>
         <li>Anonymous design data: kept as long as it helps DI improve. Older data is summarised into DI&apos;s learned model and may be deleted.</li>
+        <li>Share links: until you stop sharing. Encrypted text can&apos;t be read without the link&apos;s key.</li>
         <li>Hosting logs: kept for the short period our hosting provider uses.</li>
         <li>Everything in your browser: until you delete it.</li>
       </ul>
