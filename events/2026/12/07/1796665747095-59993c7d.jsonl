@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T17:48:41.275Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":16542,"job":"landing","qa":76,"arm":"signature-motion","bpid":"off","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-07T17:48:41.275Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":25813,"job":"landing","qa":51,"arm":"signature-motion","bpid":"off","archetype":"nordic-calm","fontPairing":"hanken-calm"}
