@@ -6,6 +6,7 @@ import { repairCss, repairStyles } from '../lib/cssRepair';
 import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT } from '../lib/layoutGuard';
 import { extractHtml, finishAgentHtml, forModel } from '../lib/prompt';
 import { scoreDesign } from '../lib/quality';
+import { textFreePhoto } from '../lib/compose/kit';
 
 const page = (css: string, body = '<main><section><h1>Hi</h1></section></main>') => `<!doctype html><html><head><style>${css}</style></head><body>${body}</body></html>`;
 
@@ -65,4 +66,18 @@ test('a landing page with phone-only layout loses to one with a desktop layout',
   assert.ok(phone.issues.some((i) => /Phone layout only/.test(i)));
   assert.ok(!desk.issues.some((i) => /Phone layout only/.test(i)));
   assert.ok(desk.score > phone.score);
+});
+
+test('a heading width the guard set comes out with the guard', () => {
+  const marked = page('.a{color:red}', '<div class="t" style="max-width: 48ch; --di-w:460px;" data-di-fix="widen"><h2>How it works</h2></div><p style="--di-w:300px">x</p>');
+  const back = withoutLayoutGuard(withLayoutGuard(marked));
+  assert.ok(back.includes('style="max-width: 48ch;"'));
+  assert.ok(!/--di-w|style=""/.test(back));
+});
+
+test('a photo asked to show a screen becomes a text-free scene', () => {
+  assert.match(textFreePhoto('clean product UI screenshot of a notes app'), /screen turned away/);
+  assert.match(textFreePhoto('analytics dashboard on a monitor'), /screen turned away/);
+  assert.equal(textFreePhoto('a ceramic mug on oak, morning light'), 'a ceramic mug on oak, morning light');
+  assert.equal(textFreePhoto('a quiet building at dusk'), 'a quiet building at dusk', '"ui" inside a word is not a match');
 });

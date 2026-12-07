@@ -107,7 +107,17 @@ const hash = (s: string) => {
 /** A generated photo for the prompt (keyless, per visitor IP). The keyless tier stamps a small mark in the bottom
  *  corner whatever nologo says, so every .ph img box is 112% of its frame: the bottom strip is always clipped.
  *  The design always has a designed backdrop under it, so a slow or refused image never leaves a hole. */
+/** Image models draw screens as smudged fake text. A photo asked to show a UI, screenshot or dashboard becomes a
+ *  calm workspace scene whose screens are turned away or out of focus. */
+const SCREEN_PHOTO = /\b(screenshots?|user interfaces?|ui|interfaces?|dashboards?|app screens?|software screens?|web ?app|mockups?|wireframes?)\b/i;
+export function textFreePhoto(prompt: string): string {
+  return SCREEN_PHOTO.test(prompt)
+    ? 'a calm modern workspace, a laptop seen from the side with its screen turned away, notebook and coffee on a clean desk, shallow depth of field'
+    : prompt;
+}
+
 export function photoUrl(prompt: string, w: number, h: number, concept: StudioConcept): string {
+  prompt = textFreePhoto(prompt);
   // Free image models draw objects, places and materials well and faces badly: keep people distant or out of frame.
   // (The archetype's imagery note is not added: for some directions it asks for UI mockups, which ruins photos.)
   const style = `${prompt}. ${concept.mode === 'dark' ? 'Moody low-key lighting' : 'Soft natural light'}, editorial photography, high detail, no close-up faces, no text, no watermark, no logo`;
