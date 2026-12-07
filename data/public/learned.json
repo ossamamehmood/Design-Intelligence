@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06",
-  "events": 49,
+  "updatedAt": "2026-12-07",
+  "events": 51,
   "prior": {
     "mean": 3.417,
     "strength": 8
@@ -199,10 +199,10 @@
   },
   "models": {
     "kilo:baidu/ernie-5.5-flash-preview:free": {
-      "n": 26,
-      "ok": 23,
-      "rate": 0.885,
-      "reliability": 0.871,
+      "n": 27,
+      "ok": 24,
+      "rate": 0.889,
+      "reliability": 0.875,
       "p50ms": 29532,
       "fails": {
         "rate": 3
@@ -221,8 +221,8 @@
           "quality": 93.636
         },
         "social": {
-          "n": 5,
-          "quality": 95.6
+          "n": 6,
+          "quality": 96.333
         },
         "carousel": {
           "n": 1,
@@ -237,7 +237,7 @@
           "quality": 77.8
         }
       },
-      "quality": 92.148
+      "quality": 92.429
     },
     "huggingface:zai-org/glm-5.3-flash": {
       "n": 1,
@@ -316,10 +316,10 @@
         "mean": 0.667
       },
       "baseline": {
-        "n": 1,
-        "a": 2,
+        "n": 2,
+        "a": 3,
         "b": 1,
-        "mean": 0.667
+        "mean": 0.75
       }
     },
     "*": {
@@ -342,10 +342,10 @@
         "mean": 0.5
       },
       "baseline": {
-        "n": 1,
-        "a": 2,
+        "n": 2,
+        "a": 3,
         "b": 1,
-        "mean": 0.667
+        "mean": 0.75
       }
     },
     "app": {
@@ -366,6 +366,27 @@
   },
   "exemplars": {
     "social": [
+      {
+        "id": "466e7f8ae440",
+        "job": "social",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
+        "s": [
+          "header",
+          "hero",
+          "footer"
+        ],
+        "f": [
+          "gradient"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
       {
         "id": "a5cdb9e6df55",
         "job": "social",
@@ -406,31 +427,6 @@
         "uses": 0,
         "useMean": null,
         "at": "2026-12-06"
-      },
-      {
-        "id": "5cc7b9e547c8",
-        "job": "social",
-        "archetype": "editorial-warmth",
-        "fontPairing": "fraunces-editorial",
-        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
-        "s": [
-          "header",
-          "hero",
-          "section",
-          "footer"
-        ],
-        "f": [
-          "grid",
-          "motion",
-          "tabular-nums",
-          "big-number"
-        ],
-        "qa": 92,
-        "exports": 0,
-        "score": 87.4,
-        "uses": 0,
-        "useMean": null,
-        "at": "2026-12-06"
       }
     ]
   },
@@ -442,10 +438,10 @@
       "mean": 0.667
     },
     "off": {
-      "n": 4,
-      "a": 3,
+      "n": 5,
+      "a": 4,
       "b": 2,
-      "mean": 0.6
+      "mean": 0.667
     },
     "p": 0.5
   },
