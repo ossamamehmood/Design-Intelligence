@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T14:16:36.241Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":53699,"job":"landing","qa":93,"arm":"typographic-hero","bpid":"off","archetype":"swiss-precision","fontPairing":"bento-figtree","look":"bento"}
+{"v":1,"ts":"2026-12-07T14:16:36.241Z","source":"server","kind":"model","model":"blockrun:stepfun/step-5-preview","outcome":"model","ms":90001,"job":"landing"}
