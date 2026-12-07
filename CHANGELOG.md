@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Site
+- **Works with** keeps moving: the pause button and pause-on-hover are gone. Visitors who turn on reduced motion in their system still get a still strip they can scroll.
+
 ## 3.3.0
 
 The first GitHub release. A status page that runs itself, numbers and live sites that update without a deploy, a landing page that shows DI's best work, and cleaner pages from every free model.

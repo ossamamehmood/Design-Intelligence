@@ -1,5 +1,4 @@
 'use client';
-import { useState } from 'react';
 import { Logo } from '@/components/Logo';
 
 type Mark = { id: string; name: string };
@@ -59,11 +58,10 @@ function Row({ marks, dir, label }: { marks: Mark[]; dir: 'l' | 'r'; label: stri
   );
 }
 
-/** "Works with": two rows of logos stream into the DI mark from both sides. Pauses on hover, on its button, and for reduced motion. */
+/** "Works with": two rows of logos stream into the DI mark from both sides. Always moving; holds still only for visitors who ask their system for reduced motion. */
 export default function LogoRail() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className={`lr ${paused ? 'paused' : ''}`}>
+    <div className="lr">
       <div className="lr-labels mono" aria-hidden="true">
         <span>Top · apps it works inside</span>
         <span>Bottom · models it designs with</span>
@@ -77,9 +75,6 @@ export default function LogoRail() {
           <span className="lr-badge"><Logo size={34} /></span>
         </div>
       </div>
-      <button type="button" className="lr-pause mono" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
-        {paused ? 'Play logos' : 'Pause logos'}
-      </button>
     </div>
   );
 }
