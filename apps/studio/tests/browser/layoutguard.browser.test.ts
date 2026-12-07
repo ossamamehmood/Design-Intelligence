@@ -12,6 +12,7 @@ h2{font-size:80px;line-height:1.1;margin:0}.faq{max-width:60rem;margin:0 auto;di
 <div class="head" style="max-width:20ch;margin:0 auto;text-align:center"><h2>What founders say</h2><p>Short line.</p></div>
 <div class="head2" style="max-width:20ch"><h2>Hi</h2></div>
 <div class="faq"><div><button class="q" aria-expanded="false">How do I charge it? <span>v</span></button><div class="a">Place it on the base.</div></div><div><button class="q" aria-expanded="false">Is there a plan? <span>v</span></button><div class="a">No.</div></div></div>
+<div class="plans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:16px"><div class="plan">A plan with enough words to be a card</div><div class="plan">A plan with enough words to be a card</div><div class="plan">A plan with enough words to be a card</div></div>
 </div></body></html>`;
 
 test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a collapsed answer', async () => {
@@ -30,6 +31,7 @@ test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a 
         border: qs.borderTopStyle, bg: qs.backgroundColor, font: qs.fontFamily,
         full: q.getBoundingClientRect().width === q.parentElement!.getBoundingClientRect().width,
         shut: a.getBoundingClientRect().height,
+        plans: document.querySelector('.plans')!.getAttribute('data-di-cols'),
         faqCols: document.querySelector('.faq')!.hasAttribute('data-di-cols'),
         errors: (window as any).__diGuardErrors,
       };
@@ -42,6 +44,7 @@ test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a 
     assert.match(r.font, /Georgia/);
     assert.ok(r.full, 'the toggle spans its item');
     assert.equal(r.shut, 0, 'nothing of the collapsed answer shows');
+    assert.equal(r.plans, '3', 'three cards fill one row instead of leaving one alone');
     assert.equal(r.faqCols, false, 'a FAQ list stays one column');
   } finally {
     await b.close();

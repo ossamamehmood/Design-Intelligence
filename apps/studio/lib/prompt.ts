@@ -5,6 +5,7 @@
  */
 import { repairStyles } from './cssRepair';
 import { repairScripts } from './jsRepair';
+import { mendContent } from './contentMend';
 import { withLayoutGuard, withoutLayoutGuard } from './layoutGuard';
 import { fillMissingVars } from './cssVars';
 import { withPhotoInk } from './photoInk';
@@ -109,7 +110,7 @@ export function tasteDials(k: Kind, brand: string, conceptId: string) {
 /** Kinds people publish or show as the business's own words: they may state only facts the brief gives. */
 export const GROUNDED = new Set(['infographic', 'appstore', 'flyer', 'card', 'landing', 'poster', 'social', 'carousel', 'story', 'thumbnail', 'linkpreview', 'cover', 'adset', 'deck', 'email', 'motion']);
 
-export const TRUTH = `Facts: state only what the brief gives. Never make up an offer or promotion (a discount, % off, a sale, a free trial, free first session or class, free delivery or shipping, a gift, bundle, promo code, early-bird or limited-time deal, a guarantee), a price or price list, opening hours or times, a date or year ("since 2019"), a street address, phone number or email, a statistic, percentage or customer count, a rating, review, testimonial or quote, an award, or a client or press name. Where the brief gives none of these, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. Buttons promise an action, not a deal ("Book a fitting", "See the collection"), and leave out pricing, testimonial and stats sections unless the brief gives their content. A product screen drawn inside the design (an app mockup, a chart on a slide) may show sample data: wrap it in an element with data-di-sample.`;
+export const TRUTH = `Facts: state only what the brief gives. Never make up an offer or promotion (a discount, % off, a sale, a free trial, free first session or class, free delivery or shipping, a gift, bundle, promo code, early-bird or limited-time deal, a guarantee), a price or price list, opening hours or times, a date or year ("since 2019"), a street address, phone number or email, a statistic, percentage or customer count, a rating, review, testimonial or quote, an award, or a client or press name. Where the brief gives none of these, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. Buttons promise an action, not a deal ("Book a fitting", "See the collection"), and leave out pricing, testimonial and stats sections unless the brief gives their content. When the brief asks for a section whose facts it does not give (pricing with no prices), build it from what is true (plan names, what each includes, who it is for) and write honest words where the fact would go ("Custom quote", "Priced per location"): never leave a slot empty or a unit with no number ("/month"). A product screen drawn inside the design (an app mockup, a chart on a slide) may show sample data: wrap it in an element with data-di-sample.`;
 
 const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; say: string } }) => `DESIGN IT, DON'T TEMPLATE IT:
 - ${dials ? `Macrostructure for this direction: ${dials.macro} (DI assigned it so the three directions differ; make it your own). Variance ${dials.variance.n}/10: ${dials.variance.say}.` : `Pick one macrostructure (${k.height ? MACRO_FIXED.join('; ') : MACRO_PAGE.join('; ')}).`} Then invent one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
@@ -271,7 +272,7 @@ export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErr
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
-  const out = withLayoutGuard(withPhotoInk(fillMissingVars(repairScripts(repairStyles(withPhotos(html, concept)).html).html).html), responsive);
+  const out = withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(html, concept)).html).html)).html), responsive);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }

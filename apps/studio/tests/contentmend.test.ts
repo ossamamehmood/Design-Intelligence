@@ -1,0 +1,36 @@
+// Content slips that make a finished design look broken, mended for every kind of design.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spaceRunTogether, fillEmptyPrices, emptyPriceSlots } from '../lib/contentMend';
+import { finishAgentHtml } from '../lib/prompt';
+import { scoreDesign } from '../lib/quality';
+
+test('words that run together across inline elements get a space', () => {
+  const r = spaceRunTogether('<p><strong>Payroll support</strong><span>Track hours.</span></p>');
+  assert.equal(r.html, '<p><strong>Payroll support</strong> <span>Track hours.</span></p>');
+  assert.equal(r.fixed, 1);
+});
+
+test('joins that are meant to touch, and scripts and styles, are left alone', () => {
+  for (const h of ['<p><span>$</span><span>49</span></p>', '<h1><span>Every</span><span>thing</span></h1>', '<p><b>Hi</b> <i>There</i></p>']) assert.equal(spaceRunTogether(h).html, h);
+  const code = '<script>var s="<b>a</b><i>B</i>"</script>';
+  assert.equal(spaceRunTogether(code).html, code);
+});
+
+test('a price slot with only a unit gets honest words, and a card is not mistaken for one', () => {
+  const page = '<html lang="en"><body><div class="price-card"><h3>Starter</h3><div class="price"><span>/month</span></div><p class="price-amount"><span>$49</span></p></div></body></html>';
+  assert.equal(emptyPriceSlots(page), 1);
+  const r = fillEmptyPrices(page);
+  assert.equal(r.fixed, 1);
+  assert.match(r.html, /<div class="price"><span data-di-mend[^>]*>Custom quote<\/span><\/div>/);
+  assert.ok(r.html.includes('$49'));
+  const es = fillEmptyPrices(page.replace('lang="en"', 'lang="es"')).html;
+  assert.ok(es.includes('<div class="price"></div>') && !es.includes('Custom quote'));
+});
+
+test('every finished design gets the mends, and an empty price costs score', () => {
+  const page = (price: string) => `<!doctype html><html lang="en"><head><style>.a{color:red}</style></head><body><main><section data-di-section="pricing"><h2>Plans</h2><div class="price">${price}</div><p><strong>Fast</strong><span>Setup in a day.</span></p></section></main></body></html>`;
+  const done = finishAgentHtml(page('<span>/mo</span>'), { photos: [] } as never, true);
+  assert.ok(done.includes('Custom quote') && done.includes('</strong> <span>'));
+  assert.ok(scoreDesign(page('<span>/mo</span>'), 'landing').score < scoreDesign(page('Custom quote'), 'landing').score);
+});

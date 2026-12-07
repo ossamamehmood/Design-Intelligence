@@ -7,6 +7,7 @@
  */
 
 import { findTells } from './tells';
+import { emptyPriceSlots } from './contentMend';
 
 export interface QualityReport {
   score: number;
@@ -64,6 +65,8 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   // A product screen ordered from the image model comes back as smudged fake UI text: draw it in HTML instead.
   const fakeUi = (own.match(/data-di-photo="[^"]*\b(screenshot|user interface|\bui\b|interface|dashboard|app screen|software screen)\b[^"]*"/gi) ?? []).length;
   if (fakeUi) hit(Math.min(16, 8 * fakeUi), 'A product screen ordered as a photo; draw product UI in HTML/CSS/SVG.');
+  const noPrice = emptyPriceSlots(own);
+  if (noPrice) hit(Math.min(12, 4 * noPrice), 'Price slots with no price ("/month" alone); write honest words such as "Custom quote".');
 
   // Broken leftovers that show on the page (bad stitching or a model talking inside the document).
   const visible = own.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[a-z!/][^>]*>/gi, ' ');
