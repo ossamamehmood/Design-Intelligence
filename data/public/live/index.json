@@ -1,0 +1,22 @@
+{
+ "hourpath": {
+  "hash": "15e696ca916f285d",
+  "shotAt": "2026-12-07T08:16:17.167Z",
+  "height": 8405
+ },
+ "leadpureai": {
+  "hash": "b1370151bc83c016",
+  "shotAt": "2026-12-07T08:16:21.980Z",
+  "height": 6618
+ },
+ "minimsam": {
+  "hash": "36346aa58448c83a",
+  "shotAt": "2026-12-07T08:16:28.164Z",
+  "height": 11440
+ },
+ "nexorabeta": {
+  "hash": "2e70655e0935846f",
+  "shotAt": "2026-12-07T08:16:31.954Z",
+  "height": 4088
+ }
+}
