@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/davila7/claude-code-templates/tree/3769f0f5e0d63a314f65dc0c4803d0df73068e0c/cli-tool/components/skills/creative-design/claude-d3js-skill",
+  "repo": "https://github.com/davila7/claude-code-templates",
+  "branch": "main",
+  "commit": "3769f0f5e0d63a314f65dc0c4803d0df73068e0c",
+  "path": "cli-tool/components/skills/creative-design/claude-d3js-skill",
+  "license": "MIT",
+  "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+  "importedAt": "2026-12-07T03:31:50.206Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "assets/sample-data.json",
+    "references/colour-schemes.md",
+    "references/d3-patterns.md",
+    "references/scale-reference.md"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 2,
+      "kb": 10,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

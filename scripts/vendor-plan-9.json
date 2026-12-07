@@ -1,0 +1,49 @@
+[
+  {
+    "owner": "GoogleChrome",
+    "repo": "modern-web-guidance",
+    "license": "Apache-2.0",
+    "include": [
+      "skills/modern-web-guidance"
+    ],
+    "credit": "modern-web-guidance by the Google Chrome team (https://github.com/GoogleChrome/modern-web-guidance), Apache License 2.0. DI renamed it and kept its guides unchanged except for any lines listed as repaired in its SOURCE.json.",
+    "exclude": [
+      "guides/security/",
+      "guides/privacy/",
+      "guides/pwa/",
+      "guides/wasm/",
+      "guides/webmcp/",
+      "guides/built-in-ai/",
+      "guides/js/",
+      "guides/performance/"
+    ]
+  },
+  {
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "license": "MIT",
+    "include": [
+      "cli-tool/components/skills/creative-design/premium-web-design",
+      "cli-tool/components/skills/creative-design/ui-design-system",
+      "cli-tool/components/skills/creative-design/ux-researcher-designer",
+      "cli-tool/components/skills/creative-design/tailwind-patterns",
+      "cli-tool/components/skills/creative-design/accessibility-auditor",
+      "cli-tool/components/skills/creative-design/claude-d3js-skill",
+      "cli-tool/components/skills/creative-design/mermaid-diagrams",
+      "cli-tool/components/skills/creative-design/excalidraw",
+      "cli-tool/components/skills/creative-design/diagrammer"
+    ],
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply."
+  },
+  {
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "license": "Apache-2.0",
+    "include": [
+      "cli-tool/components/skills/creative-design/scroll-experience",
+      "cli-tool/components/skills/creative-design/3d-web-experience",
+      "cli-tool/components/skills/creative-design/interactive-portfolio"
+    ],
+    "credit": "From vibeship-spawner-skills (Apache License 2.0), as redistributed in Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, MIT)."
+  }
+]

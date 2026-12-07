@@ -133,6 +133,8 @@ function main() {
         if (nested.some((n) => r.startsWith(n + '/'))) continue;
         const size = fs.statSync(f).size;
         const top = r.includes('/') ? r.split('/')[0] + '/' : '*' + (path.extname(r) || '.noext');
+        // A file or folder (ending in /) the plan leaves out by its path inside the skill (exclude also takes whole skill folders).
+        if ((spec.exclude ?? []).some((x) => x === r || (x.endsWith('/') && r.startsWith(x)))) { skip(top, size, 'Left out of this intake on purpose (outside what DI designs with); see upstream.'); continue; }
         // Build and CI files are text, but without the code beside them they only drag in dependency alerts.
         if (BUILD_FILE.test(r)) { skip(top, size, 'Package manifest, lockfile or CI config for tooling DI does not ship; see upstream.'); continue; }
         if (!(TEXT_EXT.test(r) || LICENCE.test(path.basename(r)))) {
