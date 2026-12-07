@@ -3278,10 +3278,6 @@ h2 {
   animation-name: lr-right;
   animation-duration: 75s;
 }
-.lr:hover .lr-track,
-.lr.paused .lr-track {
-  animation-play-state: paused;
-}
 @keyframes lr-left {
   to { transform: translateX(-50%); }
 }
@@ -3370,22 +3366,6 @@ h2 {
 }
 @media (prefers-reduced-motion: reduce) {
   .lr-ring { animation: none; opacity: 0.4; }
-}
-.lr-pause {
-  justify-self: center;
-  margin-top: 6px;
-  padding: 4px 12px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--faint);
-  font-size: 0.7rem;
-  cursor: pointer;
-}
-.lr-pause:hover,
-.lr-pause:focus-visible {
-  color: var(--paper);
-  border-color: var(--line-strong);
 }
 @media (max-width: 760px) {
   .lr-labels { display: none; }
