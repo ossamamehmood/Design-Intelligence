@@ -119,7 +119,7 @@ export interface Task {
 }
 
 /** Typical finished size of each format, in characters of HTML (measured from good designs). */
-const EXPECT: Record<string, number> = { landing: 30000, deck: 34000, brand: 26000, system: 30000, app: 22000, dashboard: 24000, mobile: 22000, carousel: 20000, email: 14000, logo: 14000, motion: 12000, poster: 9000, social: 8000, story: 8000, thumbnail: 7000, linkpreview: 7000, cover: 8000, adset: 26000 };
+const EXPECT: Record<string, number> = { landing: 30000, deck: 34000, brand: 26000, system: 30000, app: 22000, dashboard: 24000, mobile: 22000, carousel: 20000, email: 14000, logo: 14000, motion: 12000, poster: 9000, social: 8000, story: 8000, thumbnail: 7000, linkpreview: 7000, cover: 8000, adset: 26000, infographic: 16000, appstore: 30000, flyer: 9000, card: 9000 };
 export const expectedChars = (kind: string, mode: 'generate' | 'refine', htmlChars = 0) => (mode === 'refine' && htmlChars ? Math.round(htmlChars * 1.1) : EXPECT[kind] ?? 20000);
 
 /** Unmeasured models: speed and quality guesses from the model name, so new free models still get a fair try. */

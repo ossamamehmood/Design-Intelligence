@@ -13,6 +13,7 @@ import { playFail, playReady, unlockSound } from '@/lib/client/sound';
 import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { regenerate, replaceImage } from '@/lib/client/region';
+import { placeInScene } from '@/lib/client/scene';
 import { restoreAssets, stashAssets } from '@/lib/assets';
 import { removeBackground } from '@/lib/client/cutout';
 import { loadImage } from '@/lib/client/images';
@@ -26,6 +27,7 @@ import { modelIdOf, track } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 import { findTells, nextRedlinePass } from '@/lib/tells';
 import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
+import { LANGS } from '@/lib/lang';
 import { STYLE_CHOICES } from '@/lib/styles';
 import { ANIMATE, MOTION_FIX } from '@/lib/motionPrompt';
 
@@ -80,6 +82,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [fill, setFill] = useState<'auto' | 'solid' | 'gradient'>('auto');
   // A style from DI's hierarchy: pick a family first, then a style in it. 'auto' lets the brief decide.
   const [look, setLook] = useState<string>('auto');
+  const [lang, setLang] = useState<string>('auto');
   const lookFamily = STYLE_CHOICES.find((f) => f.styles.some((st) => st.id === look)) ?? null;
   const [themeBusy, setThemeBusy] = useState(false);
   const [resolved, setResolved] = useState<{ fill: 'solid' | 'gradient'; accent2?: string }>({ fill: 'solid' });
@@ -165,7 +168,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const [picking, setPicking] = useState(false);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [regionAsk, setRegionAsk] = useState('');
-  const [regionBusy, setRegionBusy] = useState<'' | 'edit' | 'cutout'>('');
+  const [regionBusy, setRegionBusy] = useState<'' | 'edit' | 'cutout' | 'scene'>('');
   const pickingRef = useRef(false);
   pickingRef.current = picking;
   const [instruction, setInstruction] = useState('');
@@ -255,6 +258,31 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     }
   };
 
+  /** Image to design: the reference picture rebuilt as an editable design (live text, layers, its own photos). */
+  const rebuildImage = async () => {
+    if (reference?.kind !== 'image') return;
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    begin();
+    setStatus('streaming');
+    setLog(['Reading your picture: text, type, colours and layout']);
+    try {
+      const { rebuildFromImage } = await import('@/lib/client/fromImage');
+      const r = await rebuildFromImage(reference.value, ctrl.signal);
+      setKind(r.kind);
+      const p: Project = { id: uid(), title: `Rebuilt: ${reference.name ?? 'your picture'}`.slice(0, 60), brief: brief.trim() || `Rebuilt from ${reference.name ?? 'a picture'}`, kind: r.kind, concept: 0, theme, versions: [], updatedAt: Date.now() };
+      commitVersion(p, { id: uid(), at: Date.now(), html: r.html, note: `Rebuilt from your picture${r.photos ? `, ${r.photos} photo${r.photos > 1 ? 's' : ''} cut from it` : ''}`, model: r.model });
+      setStatus('done');
+      setView('preview');
+      ready();
+      say(`Rebuilt in ${r.seconds} s. Every word is live text and each part is its own layer: edit it, or export to Figma, Photoshop or PowerPoint.`);
+    } catch (e) {
+      setStatus('idle');
+      if (!ctrl.signal.aborted) say(`Couldn't rebuild it: ${(e as Error).message}`);
+    }
+  };
+
   const run = async () => {
     if (!brief.trim()) return say('Describe what you want to design first.');
     if (!keys.some((k) => !k.disabled) && !loadSettings().useFree) return setKeysOpen(true);
@@ -280,7 +308,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     await Promise.all(
       Array.from({ length: count }, (_, i) =>
         generate(
-          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, look: look === 'auto' ? undefined : look, reference: reference ?? undefined },
+          { mode: 'generate', brief: brief.trim(), kind, concept: i, brandColor: useColor ? color : undefined, theme, keys, cooldown: loadCooldown(), offset: i, useFree: loadSettings().useFree, best: count === 1, style: fill === 'auto' ? undefined : { fill }, look: look === 'auto' ? undefined : look, lang: lang === 'auto' ? undefined : lang, reference: reference ?? undefined },
           {
             plan: (p) => {
               plans[i] = p;
@@ -665,6 +693,28 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
   };
 
+  const scenePicked = async () => {
+    const p = picked;
+    if (!project || !html || !p?.img) return;
+    const proj = project;
+    setRegionBusy('scene');
+    const blob = p.img.src ? await loadImage(p.img.src, 0) : null;
+    if (!blob) {
+      setRegionBusy('');
+      return say('That photo has not loaded yet. Wait for it, then try again.');
+    }
+    const r = await placeInScene(blob, regionAsk, p.img.w || 1024, p.img.h || 1024);
+    setRegionBusy('');
+    if ('error' in r) return say(r.error);
+    const next = replaceImage(html, p, r.url);
+    if (!next) return say('That photo moved. Select it again.');
+    const vid = uid();
+    fixes.current.done.set(vid, 1);
+    commitVersion(proj, { id: vid, at: Date.now(), html: next, note: `Placed a product in a scene${regionAsk.trim() ? `: ${regionAsk.trim()}` : ''}`.slice(0, 120), model: r.model, content: version?.content });
+    setRegionAsk('');
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+  };
+
   const onEdited = useCallback(
     (h: string) => {
       setProject((p) => {
@@ -762,6 +812,13 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           download(`${name}-${what === 'og' ? 'link-preview' : size}-${w}x${h}.png`, await r.blob());
         }
         say(what === 'adset' ? 'Five ad sizes saved. For sizes designed one by one, pick the Ad set format.' : 'Link preview saved (1200x630).');
+      } else if (what === 'print') {
+        if (!kindInfo.height) throw new Error('print PDFs are for fixed-size designs (posters, flyers, cards, posts). Pick one of those formats');
+        const { printPdf } = await import('@/lib/client/print');
+        const n = isSlides ? (html.match(/class="[^"]*\bdi-slide\b/g) ?? []).length : 0;
+        const r = await printPdf(pv.current!, { kind: project?.kind ?? kind, width: kindInfo.width, height: kindInfo.height, slides: n, name });
+        download(`${name}-print-${r.spec.label.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}.pdf`, r.blob);
+        say(`Print PDF saved: ${r.spec.label}, ${r.pages} page${r.pages > 1 ? 's' : ''} at ${r.dpi} dpi, with 3 mm bleed and crop marks. Colours are RGB; ask your printer to convert them if they want CMYK.`);
       } else if (what === 'pdf') {
         const { jsPDF } = await import('jspdf');
         const shots: Array<{ url: string; width: number; height: number }> = [];
@@ -883,6 +940,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('png')}>PNG {isSlides ? '(every slide)' : '@2x'}</button>
                 <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
                 <button role="menuitem" onClick={() => doExport('pdf')}>PDF</button>
+                {kindInfo.height ? <button role="menuitem" onClick={() => doExport('print')}>Print PDF (300 dpi, bleed, crop marks)</button> : null}
                 <button role="menuitem" onClick={() => doExport('svg')}>SVG file (vector{isSlides ? ', every slide' : ''})</button>
                 <p className="menu-h">Resize (quick)</p>
                 <button role="menuitem" onClick={() => doExport('adset')}>Ad set: 5 sizes as PNG</button>
@@ -972,6 +1030,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                   <div className="ref-chip">
                     {reference.kind === 'image' ? <img src={reference.value} alt="" /> : <b className="mono">MD</b>}
                     <span>{reference.name}</span>
+                    {reference.kind === 'image' ? (
+                      <button type="button" className="btn btn-sm btn-ghost" disabled={status === 'streaming'} onClick={rebuildImage} title="Turn this picture into an editable design: live text, separate layers, its own photos">
+                        Make it editable
+                      </button>
+                    ) : null}
                     <button type="button" aria-label="Remove the reference" onClick={() => setReference(null)}>×</button>
                   </div>
                 ) : (
@@ -1033,6 +1096,18 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 ) : null}
                 <small className="muted">{lookFamily ? lookFamily.styles.find((st) => st.id === look)?.look : 'Name a style in your brief (bento, art deco, Y2K...) or pick one here.'}</small>
               </fieldset>
+
+              <label className="lang-pick">
+                <span>Language</span>
+                <select className="tp-select" value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language of the design">
+                  <option value="auto">Auto (from your brief)</option>
+                  {LANGS.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.name === l.native ? l.name : `${l.name} · ${l.native}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
               <div className="row">
                 <fieldset className="seg small">
@@ -1330,6 +1405,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                     {picked.img && picked.img.src && (
                       <button type="button" onClick={() => void cutoutPicked()} disabled={!!regionBusy}>
                         {regionBusy === 'cutout' ? 'Removing background…' : 'Remove background'}
+                      </button>
+                    )}
+                    {picked.img && picked.img.src && (
+                      <button type="button" onClick={() => void scenePicked()} disabled={!!regionBusy} title="Type a setting above (or leave it empty), then place the product in it">
+                        {regionBusy === 'scene' ? 'Building the scene…' : 'Place in a scene'}
                       </button>
                     )}
                   </div>

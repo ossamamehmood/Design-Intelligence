@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.0.0
+
+Pictures become editable designs, designs speak 25 languages, and four new formats come with print-ready PDFs.
+
+### Image to design
+- **Make it editable.** Add a picture as a reference in the Studio and click Make it editable. A free vision model rebuilds it as a real design: the exact words as live text, Google Fonts that match, exact colours, shapes as SVG and every layer named. DI picks the closest format from the picture's shape.
+- **Real photos, not redrawn ones.** The model marks each photo with a box, and the Studio cuts that box from your original picture.
+- New `POST /api/from-image` and MCP tool `image_to_design`.
+
+### Languages
+- **25 languages**, picked under Style or read from the brief itself (it notices the script, and phrases like "in traditional Chinese").
+- **Right to left done properly** for Arabic, Hebrew, Persian and Urdu: the page direction set, layouts mirrored with logical properties, and no letter-spacing on Arabic script.
+- **Fonts made for each script**, put ahead of the design's own fonts only where they are needed, plus each script's type rules: taller line height for Arabic and Indic scripts, strict line breaking for Japanese and Chinese, whole words for Korean.
+- MCP `design` takes a `language`.
+
+### New formats
+- **Infographic** (1200x2400), **App Store screenshots** (five slides, exported at 1290x2796), **A5 flyer** and **business card** (front and back, 85x55 mm).
+
+### Print
+- **Print PDF** in the Export menu for every fixed-size design: 300 dpi at real paper sizes (A3 posters, A5 flyers, 85x55 mm cards), 3 mm bleed made by mirroring the edges, and crop marks in registration black.
+
+### Scenes
+- **Place in a scene.** Select a product photo, type a setting (or leave it empty) and DI relights the product into that scene with IC-Light, a free open model on Hugging Face. When it is busy, DI cuts the product out, generates a backdrop and adds a soft contact shadow.
+- New `POST /api/scene`.
+
+### Measured
+- **Image to design:** 6 composed graphics (post, poster, story, thumbnail, link preview, cover) rebuilt with 100% of their text as live text and 80 to 90% pixel similarity, in 5 to 10 s each. Before this, a picture had no editable text at all.
+- **Eval:** the four new formats plus an Arabic post and a Japanese poster averaged 72.8 on DI's eval (server checks, rendered audit and visual critic), 3 points above the baseline. All six finished.
+- **Tests:** 205 studio tests pass, including print sizes, bleed and crop marks, language detection and the scene inputs.
+
 ## 2.9.0
 
 Reels and promos from any design: 15 to 30 seconds, vertical or wide, with music and a voice-over, cut and mixed in your browser.

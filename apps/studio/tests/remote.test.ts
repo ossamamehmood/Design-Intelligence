@@ -26,7 +26,7 @@ test('notifications get no answer', async () => {
 test('tools/list offers the design and skill tools with valid schemas', async () => {
   const r = (await call('tools/list')) as any;
   const names = r.result.tools.map((t: any) => t.name);
-  assert.deepEqual(names, ['design', 'refine_design', 'animate_design', 'make_icon', 'plan_reel', 'list_formats', 'list_styles', 'design_rules', 'find_skills', 'check_skill', 'build_skill']);
+  assert.deepEqual(names, ['design', 'refine_design', 'animate_design', 'make_icon', 'plan_reel', 'image_to_design', 'list_formats', 'list_styles', 'design_rules', 'find_skills', 'check_skill', 'build_skill']);
   for (const t of r.result.tools) {
     assert.equal(t.inputSchema.type, 'object');
     assert.ok(t.description.length > 20);

@@ -1436,3 +1436,8 @@ kbd {
 .st-legal a:hover {
   color: var(--paper, #fff);
 }
+
+/* Language of the design (lib/lang) */
+.lang-pick { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted, inherit); }
+.lang-pick span { white-space: nowrap; }
+.lang-pick .tp-select { flex: 1; min-width: 0; }

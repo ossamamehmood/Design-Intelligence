@@ -14,6 +14,7 @@ import { learningEnabled, sourceId, storeEvents } from '@/lib/learnStore';
 import { allowFree, coolHouse, expectedChars, houseCandidates, markUsed, reportFail, reportOk, waitFor, type Task } from '@/lib/freePool';
 import { buildCandidates, type Candidate, type KeyConfig } from '@/lib/providers';
 import { ProviderError, streamChat, type ChatMessage, type StreamInfo } from '@/lib/llm';
+import { applyLang, detectLang, langByCode, languageBlock } from '@/lib/lang';
 import { buildSystemPrompt, extractHtml, stitch, injectTokens, kindById, refinePrompt, userPrompt, finishAgentHtml, forModel, inventedFacts, GROUNDED } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
@@ -54,6 +55,7 @@ interface Body {
   best?: boolean; // Best mode: one design, more models write it at once, and the judge keeps the sharpest copy
   look?: string; // a style from DI's hierarchy (lib/styles): its id, or 'none' to skip the one the brief names
   style?: unknown; // a fresh design's theme: fill (auto, solid, gradient), radius, font pairing
+  lang?: string; // the language to write the design in (a code from lib/lang); else the one the brief names or is written in
   runnerUp?: boolean; // Best mode: also send another model's finished design after the first (default on; the MCP endpoint turns it off)
 }
 
@@ -121,7 +123,9 @@ export async function POST(req: Request) {
   const bpid = composing || refining ? undefined : memory?.id ?? 'off';
   // This design's id: later signals about it (the critic, an export, a rating) find it by this.
   const did = crypto.randomBytes(6).toString('hex');
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined }, mine ? { block: userReferenceBlock(mine) } : ref);
+  // The language: the one picked in the Studio, else the one the brief names or is written in.
+  const lang = langByCode(body.lang) ?? detectLang(body.brief);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang) }, mine ? { block: userReferenceBlock(mine) } : ref);
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -446,7 +450,7 @@ export async function POST(req: Request) {
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
         // A design this good, with nothing made up, joins the candidates for DI's design memory (its blueprint only).
         if (q.score >= 85 && !invented.length) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'exemplar', did, job: kind.id, qa: q.score, model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), arm: strategy?.id, archetype: concept.archetypeId, fontPairing: concept.fontPairingId, bp: blueprintOf(html) });
-        send('done', { did, html: finishAgentHtml(injectTokens(html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(html, themed), concept), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
         sealed = true;
         // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
         // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.
@@ -459,7 +463,7 @@ export async function POST(req: Request) {
           if (!alt || req.signal.aborted || body.runnerUp === false) return;
           const ac = alt.lane.c;
           const ah = ac.keyId.startsWith('house:');
-          send('alternate', { html: finishAgentHtml(injectTokens(alt.html, themed), concept), content: { agent: true, ...(style ? { style } : {}) }, provider: ah ? `DI free · ${ac.provider.id}` : ac.provider.id, model: ac.model, keyId: ah ? 'house' : ac.keyId, quality: alt.q.score, seconds: Math.round((Date.now() - started) / 1000) });
+          send('alternate', { html: applyLang(finishAgentHtml(injectTokens(alt.html, themed), concept), lang), content: { agent: true, ...(style ? { style } : {}) }, provider: ah ? `DI free · ${ac.provider.id}` : ac.provider.id, model: ac.model, keyId: ah ? 'house' : ac.keyId, quality: alt.q.score, seconds: Math.round((Date.now() - started) / 1000) });
         };
         await runnerUp().catch(() => {});
         try {

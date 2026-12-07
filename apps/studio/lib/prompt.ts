@@ -31,6 +31,10 @@ export const KINDS: Kind[] = [
   { id: 'linkpreview', label: 'Link preview', brainTopic: 'social', width: 1200, height: 630, responsive: false, contract: 'A link preview (Open Graph) card at exactly 1200x630 px, the picture that shows when the link is shared in chats and on social sites. The title in 3 to 9 words at 72px or more, one supporting line, the brand mark and the site name. Keep text inside a 60px safe margin on every side, since some apps crop the edges. No buttons. Fill the whole card.' },
   { id: 'cover', label: 'Podcast or album cover', brainTopic: 'social', width: 1500, height: 1500, responsive: false, contract: 'A square podcast or album cover at exactly 1500x1500 px (exported at 3000x3000). The show or album name dominates and still reads at 55x55 px in an app list, so set it huge and keep words few; at most one short secondary line (host or artist). One bold visual idea fills the whole square, edge to edge. No small print, no buttons.' },
   { id: 'adset', label: 'Ad set', brainTopic: 'social', width: 1200, height: 1080, responsive: false, contract: 'One ad campaign laid out in FIVE sizes, each a <section class="di-slide"> stacked vertically with no gap, at exactly these sizes in this order: 1080x1080 (square feed), 1080x1350 (portrait feed), 1080x1920 (story; keep the top and bottom 250 px free of text), 1200x628 (landscape link ad), 1200x300 (wide banner). Every size carries the same idea, headline, brand mark and call to action, re-composed for its shape rather than scaled: the banner is one line of headline plus the button, the story stacks, the landscape sets text beside the image. Each section sets its own width and height.' },
+  { id: 'infographic', label: 'Infographic or diagram', brainTopic: 'poster', width: 1200, height: 2400, responsive: false, contract: 'A tall infographic at exactly 1200x2400 px that explains one subject from top to bottom: a headline that states the takeaway, a short standfirst, then 4 to 6 blocks that each make one point with a drawn visual (an inline SVG chart with axes and labels, a flow or architecture diagram of boxes and arrows, a timeline, a comparison, an anatomy with callouts, an icon row with numbers), and a source or note line at the foot. Charts use only numbers the brief gives; where it gives none, explain with structure (steps, parts, before and after) instead, or mark an illustrative chart with data-di-sample and the words "Sample data". One reading path, generous gutters, the same chart style throughout. Fill the whole canvas.' },
+  { id: 'appstore', label: 'App Store screenshots', brainTopic: 'mobile', width: 645, height: 1398, responsive: false, contract: 'A set of FIVE App Store screenshots for one app, each a <section class="di-slide"> of exactly 645x1398 px (exported at 1290x2796, the 6.9-inch iPhone size), stacked vertically with no gap. Each screenshot sells one benefit: a caption of 3 to 7 words set large at the top (about 52 to 64px), an optional one-line subcaption, and below it an iPhone drawn in HTML/CSS (about 520px wide, 44px corner radius, a thin dark bezel, a Dynamic Island, status bar) showing a realistic screen of the app built in HTML (real UI: lists, cards, charts, buttons; sample data allowed inside the phone, wrapped in data-di-sample). The first screenshot carries the app\'s main promise. All five share one background system (a colour field or gradient that can flow across the set) and one caption style, so they read as a series in the store. Keep the top 60px and the outer 30px clear of text.' },
+  { id: 'flyer', label: 'Flyer (A5 print)', brainTopic: 'poster', width: 874, height: 1240, responsive: false, contract: 'A printed A5 flyer at exactly 874x1240 px (148x210 mm at 150 dpi; DI prints it at 300 dpi with 3 mm bleed). A headline that stops someone walking past, one strong visual, the 2 to 4 details a reader needs to act (only the ones the brief gives), and a clear action. Keep all text at least 40px (5 mm) inside the edges: that band may be trimmed. Backgrounds and photos run to the very edge so the bleed has something to extend. Body text at least 18px so it reads on paper.' },
+  { id: 'card', label: 'Business card', brainTopic: 'brand', width: 1004, height: 650, responsive: false, contract: 'A business card, front and back, each a <section class="di-slide"> of exactly 1004x650 px (85x55 mm at 300 dpi; DI adds bleed and crop marks for print), stacked vertically with no gap. Front: the logo or wordmark drawn in inline SVG and one confident graphic idea. Back: the person\'s name, role and the contact lines the brief gives, set with care (name about 44px, details at least 22px). Where the brief gives no contact details, the back carries the logo and one line about the business; never make up a phone number, email or address. Keep all text at least 48px (4 mm) inside the edges; colour fields run to the edge.' },
   { id: 'deck', label: 'Pitch deck', brainTopic: 'deck', width: 1920, height: 1080, responsive: false, contract: 'An 8-slide pitch deck. Each slide is a <section class="di-slide"> of exactly 1920x1080 px, stacked vertically. Title, problem, insight, solution, product, traction (an SVG chart of the numbers the brief gives, or sample data marked as sample), business model, ask. Each headline is a full-sentence takeaway; no bullet walls.' },
   { id: 'brand', label: 'Brand identity', brainTopic: 'brand', width: 1600, height: 2200, responsive: false, contract: 'A brand identity board at 1600x2200 px: an original logo symbol and wordmark drawn in inline SVG (primary, mono, favicon sizes), the palette with roles and HEX values, the type specimen, voice principles with do/don\'t lines, a graphic device, and 3 applications (business card, social post, app icon) rendered in HTML/SVG.' },
   { id: 'logo', label: 'Logo concepts', brainTopic: 'logo', width: 1600, height: 1200, responsive: false, contract: 'A logo concept sheet at 1600x1200 px: SIX distinct logo concepts drawn in clean inline SVG, each on its own tile with the concept name and a one-line rationale. Mix symbol, wordmark, monogram and combination marks. Optical, balanced, works at 32 px.' },
@@ -38,6 +42,9 @@ export const KINDS: Kind[] = [
   { id: 'system', label: 'Design system', brainTopic: 'system', width: 1440, responsive: true, contract: 'A living style guide page: colour roles with contrast ratios, type scale specimen, spacing and radius scales, elevation, and core components (buttons in all states, inputs with validation, cards, badges, tabs, table, modal, toast) using only the tokens.' },
   { id: 'motion', label: 'Motion piece', brainTopic: 'motion', width: 1920, height: 1080, responsive: false, contract: 'A 10-15 second motion graphics piece at exactly 1920x1080 px made with CSS @keyframes (and optional small vanilla JS), looping, in 3-4 choreographed scenes with kinetic typography and shape transitions. Animate only transform, opacity, filter and clip-path. Include a visible pause button and honour prefers-reduced-motion with a still final frame.' },
 ];
+
+/** Kinds made of several fixed-size <section class="di-slide"> frames stacked vertically. */
+export const SLIDE_KINDS = new Set(['deck', 'carousel', 'appstore', 'card']);
 
 export const kindById = (id: string) => KINDS.find((k) => k.id === id) ?? KINDS[0];
 
@@ -65,7 +72,7 @@ const OUTPUT_RULES = (k: Kind) => `OUTPUT CONTRACT:
 - Reply with ONE complete HTML document and nothing else: start with <!DOCTYPE html>, end with </html>. No markdown fences, no explanation.
 - Put the exact comment <!-- DI:TOKENS --> as the first line inside <head>. DI replaces it with the design system's <link> and <style>. Do not redefine the token variables; use them: colours var(--color-canvas|surface|surface-elevated|surface-sunken|text|text-secondary|text-muted|text-inverse|accent|accent-hover|accent-subtle|on-accent|accent-text|secondary|on-secondary|border-subtle|border-strong|focus|success|warning|danger|info|scrim|chart-1..8), scales var(--brand-50..950) and var(--neutral-50..950); type var(--font-display|body|mono), var(--heading-weight), var(--text-xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl) with matching var(--leading-*) and var(--tracking-*); space var(--space-1..15), var(--section-y), var(--container-max), var(--gutter), var(--measure); shape var(--radius-sm|md|lg|xl|pill), var(--border-width), var(--shadow-sm|md|lg); motion var(--duration-fast|base|slow), var(--ease-standard|enter|emphasized). For poster-scale display type you may go beyond --text-6xl with clamp() or px. You may derive tints with color-mix(in oklch, ...).
 - Mark each major block with data-di-section="name" (hero, features, pricing...), and keep the DOM clean and semantic so it converts to Figma layers and React components.
-- ${k.height ? `Fixed canvas: html and body are exactly ${k.width}px wide${k.id === 'deck' || k.id === 'carousel' ? ' and every slide is exactly ' + k.width + 'x' + k.height + 'px' : ` and ${k.height}px tall, overflow hidden`}. Use px for layout on this canvas.` : `Responsive: mobile-first, fluid type and space, no horizontal scroll at 320px.`}
+- ${k.height ? `Fixed canvas: html and body are exactly ${k.width}px wide${SLIDE_KINDS.has(k.id) ? ' and every slide is exactly ' + k.width + 'x' + k.height + 'px' : ` and ${k.height}px tall, overflow hidden`}. Use px for layout on this canvas.` : `Responsive: mobile-first, fluid type and space, no horizontal scroll at 320px.`}
 - Inline all CSS in one <style> and any JS in one small <script> at the end of body. No external resources except the fonts DI injects.
 - THE JOB: ${k.contract}`;
 
@@ -95,7 +102,7 @@ export function tasteDials(k: Kind, brand: string, conceptId: string) {
  * claim the owner never made.
  */
 /** Kinds people publish or show as the business's own words: they may state only facts the brief gives. */
-export const GROUNDED = new Set(['landing', 'poster', 'social', 'carousel', 'story', 'thumbnail', 'linkpreview', 'cover', 'adset', 'deck', 'email', 'motion']);
+export const GROUNDED = new Set(['infographic', 'appstore', 'flyer', 'card', 'landing', 'poster', 'social', 'carousel', 'story', 'thumbnail', 'linkpreview', 'cover', 'adset', 'deck', 'email', 'motion']);
 
 export const TRUTH = `Facts: state only what the brief gives. Never make up an offer or promotion (a discount, % off, a sale, a free trial, free first session or class, free delivery or shipping, a gift, bundle, promo code, early-bird or limited-time deal, a guarantee), a price or price list, opening hours or times, a date or year ("since 2019"), a street address, phone number or email, a statistic, percentage or customer count, a rating, review, testimonial or quote, an award, or a client or press name. Where the brief gives none of these, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. Buttons promise an action, not a deal ("Book a fitting", "See the collection"), and leave out pricing, testimonial and stats sections unless the brief gives their content. A product screen drawn inside the design (an app mockup, a chart on a slide) may show sample data: wrap it in an element with data-di-sample.`;
 
@@ -125,6 +132,10 @@ export const KIND_PACKS: Record<string, string[]> = {
   cover: ['di-typography'],
   adset: ['di-ad-creative'],
   poster: ['di-typography'],
+  infographic: ['di-diagrams', 'di-typography'],
+  appstore: ['di-ad-creative', 'di-ux-principles'],
+  flyer: ['di-typography'],
+  card: ['di-brand-identity'],
   brand: ['di-brand-identity'],
   logo: ['di-logo-design'],
   motion: ['di-motion-design'],
@@ -135,7 +146,7 @@ export const KIND_PACKS: Record<string, string[]> = {
   email: ['di-copywriting'],
 };
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string; style?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string; style?: string; language?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design', ...(KIND_PACKS[kind.id] ?? [])]
@@ -154,6 +165,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
 - Motion: ${concept.motion} · Density: ${concept.density} · Corners: ${concept.radius} · Mode: ${concept.mode}
 - Type: display "${concept.fonts.display}", body "${concept.fonts.body}". Palette: canvas ${concept.palette.canvas}, text ${concept.palette.text}, accent ${concept.palette.accent} (≈10% of surface, for actions and key moments), secondary ${concept.palette.secondary}.`,
     learned.style ? `\n${learned.style}` : '',
+    learned.language ? `\n${learned.language}` : '',
     '',
     ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
     AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id)),

@@ -21,6 +21,7 @@ export interface GenerateRequest {
   /** A fresh design's theme: fill (solid, gradient), radius, font pairing. */
   style?: Record<string, unknown>;
   look?: string;
+  lang?: string;
   prefer?: string;
   /** The current design's content JSON: refines of a composed design edit this instead of the HTML. */
   content?: unknown;

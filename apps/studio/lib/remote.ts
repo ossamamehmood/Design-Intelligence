@@ -17,6 +17,7 @@ export interface DesignArgs {
   theme?: 'light' | 'dark' | 'auto';
   reference?: string;
   style?: string; // a style id from DI's hierarchy (list_styles)
+  language?: string; // a language code from lib/lang (en, ar, ja...)
   html?: string; // refine: the design to change
   instruction?: string; // refine: what to change
 }
@@ -61,6 +62,7 @@ export async function runDesign(req: Request, a: DesignArgs, onProgress?: (msg: 
     brandColor: color,
     theme: a.theme === 'light' || a.theme === 'dark' ? a.theme : 'auto',
     ...(a.style ? { look: a.style } : {}),
+    ...(a.language ? { lang: a.language } : {}),
     keys: [],
     useFree: true,
     best: true,

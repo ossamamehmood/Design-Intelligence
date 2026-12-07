@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LANGS } from '@/lib/lang';
 import brain from '@/lib/brain.json';
 import { KINDS } from '@/lib/prompt';
 import refs from '@/lib/refs.json';
@@ -26,7 +27,8 @@ const SPEC: Array<[string, number, string]> = [
   ['Skills', brain.skillCount, 'design playbooks, scanned and made safe before use'],
   ['Design references', refs.cards.length, 'real design systems to learn from'],
   ['Free models', liveModels, 'tested daily, raced on every design'],
-  ['Formats', KINDS.length, 'from landing pages to decks and posters'],
+  ['Formats', KINDS.length, 'from landing pages to infographics, App Store shots and print'],
+  ['Languages', LANGS.length, 'right to left included, in fonts made for each script'],
   ['Styles', STYLES.length, `in ${FAMILIES.length} families, named in a brief or picked`],
   ['Exports', EXPORTS.length, 'Figma, Photoshop, PowerPoint, PDF, code, tokens and more'],
   ['Motion exports', MOTION_EXPORTS.length, 'video, reels with music and voice, HyperFrames, Lottie and a logo kit, each checked'],
@@ -50,7 +52,7 @@ const JSON_LD = {
       description: 'An AI design studio: write a brief and get a finished website, app screen, brand identity, deck, social post or motion piece, checked in a real browser. Free models, no sign-up.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': `${SITE}/#org` },
-      featureList: [`${brain.skillCount} security-scanned design skills`, `${KINDS.length} formats`, 'Export to Figma, React, HTML, PNG, PDF, SVG and PowerPoint', 'Remote MCP server and HTTP API'],
+      featureList: [`${brain.skillCount} security-scanned design skills`, `${KINDS.length} formats`, 'Export to Figma, React, HTML, PNG, PDF, print-ready PDF, SVG and PowerPoint', `Designs in ${LANGS.length} languages`, 'Turn a picture into an editable design', 'Remote MCP server and HTTP API'],
     },
   ],
 };

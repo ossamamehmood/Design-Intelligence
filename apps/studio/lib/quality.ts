@@ -64,7 +64,7 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   const sections = (html.match(/data-di-section=|<section\b/gi) ?? []).length;
   if (need && sections < Math.ceil(need / 2)) hit(12, `Only ${sections} sections; this format needs about ${need}.`);
   else if (need && sections < need) hit(4, `${sections} sections; this format usually has ${need}.`);
-  if ((kind === 'deck' || kind === 'carousel') && !/class="[^"]*di-slide/.test(html)) hit(10, 'Slides are not marked as <section class="di-slide">.');
+  if (['deck', 'carousel', 'appstore', 'card'].includes(kind) && !/class="[^"]*di-slide/.test(html)) hit(10, 'Slides are not marked as <section class="di-slide">.');
   if (!/<h1\b/i.test(html) && !['logo', 'brand', 'motion'].includes(kind)) hit(5, 'No h1.');
   if (!/<style\b/i.test(html)) hit(12, 'No stylesheet.');
   if ((kind === 'dashboard' || kind === 'deck') && !/<svg\b/i.test(html)) hit(8, 'No SVG charts.');
@@ -90,7 +90,7 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   if (/<script\b[^>]*src=/i.test(html)) hit(6, 'External scripts.');
   if (!/:focus(-visible)?/i.test(html) && /<(a|button)\b/i.test(html)) hit(4, 'No visible focus styles.');
   if (/@keyframes|animation:/i.test(html) && !/prefers-reduced-motion/i.test(html)) hit(4, 'Motion without a prefers-reduced-motion fallback.');
-  if (text.trim().length < (['social', 'story', 'poster', 'cover', 'adset'].includes(kind) ? 60 : ['thumbnail', 'linkpreview'].includes(kind) ? 12 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
+  if (text.trim().length < (['social', 'story', 'poster', 'cover', 'adset', 'flyer', 'appstore', 'infographic'].includes(kind) ? 60 : ['thumbnail', 'linkpreview', 'card'].includes(kind) ? 12 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
 
   return { score: Math.max(0, Math.min(100, Math.round(score))), issues };
 }
