@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T00:13:09.008Z","source":"server","kind":"model","model":"kilo:baidu/ernie-5.5-flash-preview:free","outcome":"ok","ms":6600,"job":"social","qa":100,"arm":"baseline","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T00:13:09.008Z","source":"server","kind":"exemplar","did":"466e7f8ae440","job":"social","qa":100,"model":"kilo:baidu/ernie-5.5-flash-preview:free","arm":"baseline","archetype":"editorial-warmth","fontPairing":"fraunces-editorial","bp":{"s":["header","hero","footer"],"f":["gradient"]}}
