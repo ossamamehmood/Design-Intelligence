@@ -44,7 +44,7 @@
 
 - **Your brief picks the right skills.** Ask for a scroll-driven page, a 3D product viewer, a floor plan or a site "like" one you name, and the Studio brings in the matching skill's rules on its own. You don't have to know the skill exists.
 - **Nine new skills (886 vetted).** Site teardowns and remixes, scroll and pointer motion, code-only motion design, real 3D models on a web page, and a floor plan turned into a 3D house.
-- **A craft pass on every design.** Long headings wrap instead of spilling out, reduced motion is respected everywhere, and `transition: all` is rewritten to the properties that are cheap to animate.
+- **A craft pass on every design.** Every animation respects reduced motion, and `transition: all` is rewritten to the properties that are cheap to animate, so hovering a card no longer moves its layout.
 - **Three new tells.** DI now catches italic accent words in every heading, vague proof like "trusted by leading teams", and animations that move width, height or margins instead of transforms.
 - **Safer by default.** An outside security audit was checked line by line and every finding that held up is fixed: the local server refuses other websites, skill scripts run only as approved, your API keys are sealed and write-only.
 - **A branded scrollbar** across the whole site, in DI's own gradient.
