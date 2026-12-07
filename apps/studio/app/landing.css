@@ -1165,7 +1165,6 @@ h2 {
   height: clamp(360px, 46vw, 600px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 .wg-shot img {
   width: 100%;
@@ -3189,7 +3188,6 @@ h2 {
   max-height: clamp(460px, 58vw, 700px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 .wg-time.wg-live {
   display: inline-flex;

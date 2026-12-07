@@ -160,12 +160,64 @@ export const KIND_PACKS: Record<string, string[]> = {
   email: ['di-copywriting'],
 };
 
-export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string; style?: string; language?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
+/**
+ * Skills a brief asks for by what it says, not by its format: scroll and pointer motion, a 3D object, a floor plan,
+ * a site to take after. Each adds a few rules a one-shot designer can act on, written from the DI skill named, and
+ * only when the brief calls for it, so ordinary briefs get exactly the prompt they had.
+ */
+const WEB = new Set(['landing', 'app', 'dashboard', 'mobile', 'system', 'email']);
+export const BRIEF_SKILLS: Array<{ skill: string; when: RegExp; kinds?: Set<string>; rules: string[] }> = [
+  {
+    skill: 'scroll-pointer-motion',
+    kinds: WEB,
+    when: /\b(scroll(?:-|\s)?(?:driven|triggered|telling|animation|effects?)|scrollytelling|parallax|pinned|sticky (?:scroll|story)|cursor|mouse|pointer|hover effects?|interactive|magnetic)\b/i,
+    rules: [
+      'Map each scroll or pointer effect to one progress value from 0 to 1, with a rest state at 0 that the element returns to when the pointer leaves.',
+      'Move only transform, opacity and clip-path, in requestAnimationFrame with passive listeners; an IntersectionObserver runs only the effects on screen.',
+      'Pointer effects only under @media (hover:hover) and (pointer:fine); touch screens get the rest state.',
+      'Under prefers-reduced-motion show the finished state, still, and keep every word readable with scripts off.',
+    ],
+  },
+  {
+    skill: 'blender-to-web',
+    kinds: WEB,
+    when: /\b(3d|3-d|three\.?js|webgl|product (?:viewer|spin|in 3d)|rotat(?:e|ing) (?:the )?(?:product|model)|exploded view|blender)\b/i,
+    rules: [
+      'Build the 3D object from layered inline SVG or CSS 3D transforms (perspective, preserve-3d), no external libraries, split into named parts in page order so each section turns it to show its part.',
+      'Keep headlines and copy as HTML outside the object, and draw the object still first so the page never shows an empty box.',
+      'Light it like a product shot: one key light, a soft fill, neutral materials; the accent colour on one part at most.',
+    ],
+  },
+  {
+    skill: 'blueprint',
+    when: /\b(floor ?plans?|blueprints?|architect(?:ure|s|ural)?|real estate|property listing|apartments?|villas?|home ?builders?|interior design(?:er|ers)?)\b/i,
+    rules: [
+      'Draw floor plans in inline SVG at true proportions: wall thickness, door swings, labelled rooms, a north arrow and a scale bar; areas only when the brief gives them.',
+      'Rooms are shown lived in and lit, a bright day or blue hour; never an empty room or a blank wall at close range.',
+    ],
+  },
+  {
+    skill: 'remix-site',
+    when: /\b(like|inspired by|in the style of|in the spirit of|clone|remix|similar to)\s+(?:the\s+)?(?:[a-z0-9-]+\.(?:com|io|ai|app|co|dev|design)|[A-Z][\w&.-]+)/,
+    rules: [
+      "Take the reference's system, not its content: colour roles, type scale, radius, spacing and motion timing.",
+      "Never its words, logo, product names or photos: copy, brand and hero assets are always the brief's own.",
+    ],
+  },
+];
+
+export function briefSkills(brief: string | undefined, kindId: string): Array<{ skill: string; rules: string[] }> {
+  if (!brief) return [];
+  return BRIEF_SKILLS.filter((b) => (!b.kinds || b.kinds.has(kindId)) && b.when.test(brief)).map(({ skill, rules }) => ({ skill, rules }));
+}
+
+export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind: Kind, learned: { lessons?: Array<{ rule: string }>; strategy?: string; blueprint?: string; style?: string; language?: string; brief?: string } = {}, ref?: { card: RefCard; named: boolean } | { block: string } | null): string {
   const topic = brain.topics[kind.brainTopic];
   const packs = brain.packs as Record<string, string[]>;
   const packRules = ['di-creative-director', 'di-anti-slop-design', kind.responsive ? 'di-layout-responsive' : 'di-graphic-design', ...(KIND_PACKS[kind.id] ?? [])]
     .flatMap((p) => (packs[p] ?? []).slice(0, 4));
   const lessons = (learned.lessons ?? (brain.lessons as Array<{ rule: string }>)).map((l) => `- ${l.rule}`).slice(0, 6);
+  const asked = briefSkills(learned.brief, kind.id);
   return [
     CHARTER,
     '',
@@ -187,6 +239,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,
+    asked.length ? `\nSKILLS YOUR BRIEF ASKED FOR (${asked.map((a) => a.skill).join(', ')}):\n${asked.flatMap((a) => a.rules).map((r) => `- ${r}`).join('\n')}` : '',
     lessons.length ? `\nLESSONS FROM USER RATINGS:\n${lessons.join('\n')}` : '',
     learned.blueprint ? `\nFROM DI'S DESIGN MEMORY:\n${learned.blueprint}` : '',
     learned.strategy ? `\nEMPHASIS FOR THIS DESIGN (a strategy DI is learning from what people keep; apply it inside the direction above):\n${learned.strategy}` : '',

@@ -5,7 +5,7 @@
  * posters is caught.
  *
  *   npx tsx scripts/di-bench.ts --base http://localhost:3100 [--against http://localhost:3200] [--runs 1]
- *       [--set thin] [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
+ *       [--set thin|skills] [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
  *
  * --against runs a second server (usually main) on the same briefs at the same moment, so model luck and rate
  * limits hit both sides alike: the fair way to compare two builds. Results go to bench/results/<label>.json. Without
@@ -110,6 +110,14 @@ export function gate(now: ReturnType<typeof summarise>, base: ReturnType<typeof 
   return fails;
 }
 
+/** Briefs that ask for a skill by what they say (scroll and pointer motion, 3D, floor plans, a site to take after): --set skills. */
+const SKILLED: typeof BENCH = [
+  { id: 'skill-scroll', kind: 'landing', family: 'structured', brief: 'Launch page for Halo, a noise-cancelling headphone, with a scroll-driven story and a subtle parallax hero.' },
+  { id: 'skill-3d', kind: 'landing', family: 'expressive', brief: 'Product site for Orbit, a modular desk lamp, with a 3D product viewer that shows each part as you scroll.' },
+  { id: 'skill-plan', kind: 'landing', family: 'luxe', brief: 'Website for Casa Alba, three new villas in Comporta, with floor plans and the light in each room.' },
+  { id: 'skill-like', kind: 'landing', family: 'structured', brief: 'Pricing page like Linear for Tidewell, a bookkeeping app for small agencies.' },
+];
+
 /** One-line briefs, the way people really type them: the case DI's creative director is for (--set thin). */
 export const THIN: Array<{ id: string; kind: string; family: string; brief: string }> = [
   { id: 'thin-pricing', kind: 'landing', family: 'structured', brief: 'Pricing page for Tidewell, a bookkeeping app for small agencies.' },
@@ -131,7 +139,7 @@ async function main() {
   const SHOTS = arg('shots');
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
-  const set = (arg('set') === 'thin' ? THIN : BENCH).filter((b) => !ONLY.length || ONLY.includes(b.kind) || ONLY.includes(b.id) || ONLY.includes(b.family));
+  const set = (arg('set') === 'thin' ? THIN : arg('set') === 'skills' ? SKILLED : BENCH).filter((b) => !ONLY.length || ONLY.includes(b.kind) || ONLY.includes(b.id) || ONLY.includes(b.family));
   const sides: Array<[string, string]> = [['build', BASE], ...(AGAINST ? ([['against', AGAINST]] as Array<[string, string]>) : [])];
   const jobs = Array.from({ length: RUNS }, (_, r) => set.map((b) => ({ b, run: r + 1 }))).flat();
   const browser = await chromium.launch();

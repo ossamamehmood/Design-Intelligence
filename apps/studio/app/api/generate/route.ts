@@ -138,7 +138,7 @@ export async function POST(req: Request) {
   const did = crypto.randomBytes(6).toString('hex');
   // The language: the one picked in the Studio, else the one the brief names or is written in.
   const lang = langByCode(body.lang) ?? detectLang(body.brief);
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang) }, mine ? { block: userReferenceBlock(mine) } : ref);
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang), brief: body.brief }, mine ? { block: userReferenceBlock(mine) } : ref);
   const patchBase = refining && body.html && !composing ? forModel(body.html) : undefined;
   const messages: ChatMessage[] = [
     {

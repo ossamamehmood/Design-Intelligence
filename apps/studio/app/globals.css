@@ -350,3 +350,69 @@ p {
     filter: none;
   }
 }
+
+/* --- Scrollbars: the brand spectrum on every page and panel.
+   The thumb is the aqua → indigo → magenta ramp, inset from a quiet track so it floats; it widens under the pointer and when grabbed.
+   Chromium and Safari draw it from the ::-webkit-scrollbar parts. Firefox can't paint a gradient there, so it gets
+   the indigo accent on the same track (set only where those parts don't exist, because Chromium 121+ drops the
+   custom parts on any element that sets scrollbar-color). */
+:root,
+[data-theme='dark'] {
+  --sb-track: var(--ink);
+  --sb-ramp: linear-gradient(180deg, #02fedc 0%, #5a5cff 52%, #f502fd 100%);
+  --sb-ramp-x: linear-gradient(90deg, #02fedc 0%, #5a5cff 52%, #f502fd 100%);
+  --sb-solid: #7577ff;
+}
+[data-theme='light'] {
+  --sb-track: var(--ink-3);
+  --sb-ramp: linear-gradient(180deg, #00b89f 0%, #4446e8 52%, #c400ca 100%);
+  --sb-ramp-x: linear-gradient(90deg, #00b89f 0%, #4446e8 52%, #c400ca 100%);
+  --sb-solid: #4446e8;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+html::-webkit-scrollbar-track {
+  background: var(--sb-track);
+  box-shadow: inset 1px 0 0 var(--line);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sb-ramp) padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:horizontal {
+  background: var(--sb-ramp-x) padding-box;
+  min-width: 48px;
+}
+html::-webkit-scrollbar-thumb {
+  border-width: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-solid) transparent;
+  }
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: var(--sb-solid) var(--sb-track);
+  }
+}
