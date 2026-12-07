@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T13:31:17.561Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":43,"job":"landing"}
+{"v":1,"ts":"2026-12-07T13:31:17.561Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":54904,"job":"landing","qa":96,"arm":"baseline","bpid":"off","archetype":"bold-sport","fontPairing":"bebas-impact"}
