@@ -57,7 +57,7 @@ export function findTells(html: string, kind = 'landing'): Tell[] {
   const out: Tell[] = [];
   const css = cssOf(html);
   const text = visibleText(html);
-  const graphic = ['poster', 'social', 'story', 'carousel', 'thumbnail', 'linkpreview', 'cover', 'adset', 'motion', 'logo', 'brand'].includes(kind);
+  const graphic = ['poster', 'social', 'story', 'carousel', 'thumbnail', 'linkpreview', 'cover', 'adset', 'motion', 'logo', 'brand', 'infographic', 'appstore', 'flyer', 'card'].includes(kind);
   const add = (pass: RedlinePass, id: string, sign: string, fix: string) => out.push({ pass, id, sign, fix });
 
   // Spacing: arbitrary values off the 4 px scale.

@@ -38,6 +38,12 @@ export const EVAL_SET: Array<{ id: string; kind: string; brief: string }> = [
   { id: 'poster-talk', kind: 'poster', brief: 'Poster for a public lecture, "Cities After Cars", at the Bartlett School of Architecture. Intelligent, editorial.' },
   { id: 'landing-app', kind: 'landing', brief: 'Landing page for Tidewell, a tide and swell forecasting app for surfers in Cornwall: hero with a live forecast card, how it works, spot alerts, pricing (free and 4 pounds a month), FAQ.' },
   { id: 'landing-brand', kind: 'landing', brief: 'Landing page for Oreum, a small-batch Korean skincare brand built on fermented rice. Calm, premium, tactile.' },
+  { id: 'infographic-water', kind: 'infographic', brief: 'Infographic for Brightwater Trust on how a city loses drinking water: leaks in old pipes, evaporation from open reservoirs, illegal connections and metering errors, and the four fixes that save the most.' },
+  { id: 'appstore-habit', kind: 'appstore', brief: 'App Store screenshots for Stride, a habit tracker that builds streaks around one small daily action, with reminders, a weekly review and a home-screen widget.' },
+  { id: 'flyer-market', kind: 'flyer', brief: 'A5 flyer for the Saturday farmers market at Hollin Yard: local cheese, sourdough, seasonal veg and live folk music, 8am to 1pm every Saturday.' },
+  { id: 'card-studio', kind: 'card', brief: 'Business card for Mara Okafor, architect at Okafor Field Studio. Front: the studio mark. Back: name, role, mara@okaforfield.com, okaforfield.com.' },
+  { id: 'social-arabic', kind: 'social', brief: 'منشور انستغرام لمقهى ريحان في عمّان يعلن عن قائمة الإفطار الجديدة: فطائر الزعتر، الشكشوكة، والقهوة العربية. دافئ وبسيط.' },
+  { id: 'poster-japanese', kind: 'poster', brief: '京都の小さな書店「月灯書房」の夜の朗読会のポスター。毎月第一金曜日、午後七時から。静かで上品に。' },
 ];
 
 type Result = { id: string; kind: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; issues?: string[]; error?: string };

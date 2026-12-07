@@ -14,6 +14,8 @@ import { getText, LIBRARY_SIZE, lintSkill, rawSkillUrl, searchLibrary, type Skil
 import { runSkillBuild } from './skillRun';
 import { makeIcon } from './icon';
 import { ANIMATE } from './motionPrompt';
+import { LANGS } from './lang';
+import { rebuildImage } from './fromImage';
 
 export interface Rpc {
   jsonrpc?: string;
@@ -28,11 +30,12 @@ const MODERN = ['2026-07-28'];
 const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
 
 export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand visuals from a brief, on free AI models.
-- Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story or Shorts cover, video thumbnail, link preview image, podcast or album cover, ad set in five sizes, poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave.
-- It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, PowerPoint) or change parts of it by clicking.
+- Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story or Shorts cover, video thumbnail, link preview image, podcast or album cover, ad set in five sizes, poster, infographic, App Store screenshots, flyer, business card, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave. It designs in 25 languages, right to left included (set "language" or write the brief in that language).
+- It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, print-ready PDF with bleed, PowerPoint) or change parts of it by clicking.
 - Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
 - Use "animate_design" to add motion to a design DI made (CSS animations that export to video, HyperFrames or Lottie in DI Studio).
 - Use "plan_reel" for a 15 to 30 second reel or promo storyboard cut from a design DI made (scenes, timings, voice lines, music mood, checked for pacing and time to read). The finished MP4 with music and voice is made in DI Studio.
+- Use "image_to_design" to turn a flat picture of a design (screenshot, poster, post) into an editable design with live text and layers.
 - Use "make_icon" for one icon as SVG, or a small Lottie animation, from a sentence.
 - Use "design_rules" to read DI's design rules for a format when you design something yourself.
 - Skills: "find_skills" searches DI's library of security-scanned design skills, "check_skill" checks a SKILL.md (authoring rules plus DI's security scan), and "build_skill" writes a new skill or improves one, learning from scanned open-source skills.
@@ -45,7 +48,7 @@ const TOOLS = [
     name: 'design',
     title: 'Design something',
     description:
-      'Design a finished visual from a brief with DI: landing page, web app screen, dashboard, mobile app, social post, carousel, story or Shorts cover, video thumbnail, link preview, podcast cover, ad set (five sizes), poster, pitch deck, brand identity, logo concepts, email, design system or motion piece. Returns one self-contained HTML file plus a link to open it in DI Studio. Takes 20 s to about 3 minutes.',
+      'Design a finished visual from a brief with DI: landing page, web app screen, dashboard, mobile app, social post, carousel, story or Shorts cover, video thumbnail, link preview, podcast cover, ad set (five sizes), poster, infographic, App Store screenshots, flyer, business card, pitch deck, brand identity, logo concepts, email, design system or motion piece. Returns one self-contained HTML file plus a link to open it in DI Studio. Takes 20 s to about 3 minutes.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -55,6 +58,7 @@ const TOOLS = [
         theme: { type: 'string', enum: ['auto', 'light', 'dark'], description: 'Light or dark. Default: auto (DI picks for the direction).' },
         reference: { type: 'string', description: 'Optional https:// link to a public website to design in the style of.' },
         style: { type: 'string', enum: STYLES.map((s) => s.id), description: 'Optional visual style from DI (see list_styles), like bento, art-deco or y2k. Default: DI reads it from the brief.' },
+        language: { type: 'string', enum: LANGS.map((l) => l.code), description: 'Optional language for every word in the design (ar, he, fa and ur are laid out right to left). Default: DI reads it from the brief.' },
       },
       required: ['brief'],
       additionalProperties: false,
@@ -125,6 +129,22 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { title: 'Plan a reel', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'image_to_design',
+    title: 'Turn a picture into an editable design',
+    description: 'Rebuild a flat picture of a design (a screenshot, a poster, a social post, a thumbnail) as an editable DI design: live text, real fonts and colours, shapes as SVG and named layers. Photos inside it are marked with data-di-crop boxes (percent of the original) so you can cut them from the picture. Returns HTML. Takes 5 to 60 s.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        image: { type: 'string', description: 'The picture as a data URL (PNG, JPEG or WebP, up to about 3 MB).', maxLength: 4500000 },
+        width: { type: 'number', minimum: 16, description: 'The picture width in pixels.' },
+        height: { type: 'number', minimum: 16, description: 'The picture height in pixels.' },
+      },
+      required: ['image', 'width', 'height'],
+      additionalProperties: false,
+    },
+    annotations: { title: 'Turn a picture into an editable design', readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'list_formats',
@@ -266,6 +286,18 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
     const summary = [`Reel storyboard, ${aspect}, ${totalOf(r.plan)} s, music: ${r.plan.music} at ${r.plan.bpm} bpm.`, ...lines, `Reel check: ${r.before.score} before DI's fixes, ${r.after.score}/100 after.${r.after.issues.length ? ` Still to look at: ${r.after.issues.map((i) => i.msg).join(' ')}` : ''}`, `Make the MP4 with music and voice in DI Studio: ${SITE}/studio (Export, Reel).`].join('\n');
     return { content: [text(summary)], structuredContent: { plan: r.plan, before: r.before.score, after: r.after.score, issues: r.after.issues, model: r.model } };
   }
+  if (name === 'image_to_design') {
+    const image = typeof args.image === 'string' ? args.image : '';
+    const w = Number(args.width), h = Number(args.height);
+    if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) return { isError: true, content: [text('Pass the picture as a PNG, JPEG or WebP data URL.')] };
+    if (image.length > 4_500_000) return { isError: true, content: [text('That picture is too large. Scale it to 1600 px or less.')] };
+    if (!(w > 16 && h > 16 && w < 20000 && h < 40000)) return { isError: true, content: [text("Pass the picture's width and height in pixels.")] };
+    if (!allowFree(sourceId(req))) return { isError: true, content: [text(`Today's free runs are used up. Try again tomorrow: ${SITE}/studio`)] };
+    const r = await rebuildImage(image, w, h, AbortSignal.any([req.signal, AbortSignal.timeout(110_000)]));
+    if (!r) return { isError: true, content: [text('No free vision model could rebuild that picture right now. Try again in a minute.')] };
+    const summary = `Rebuilt the picture as an editable ${r.kind} design (${r.width}x${r.height ?? 'auto'}) with ${r.model} in ${r.seconds} s.${r.photos ? ` ${r.photos} photo${r.photos > 1 ? 's are' : ' is'} marked with data-di-crop (x,y,w,h in percent of the original): cut them from the picture, or open DI Studio and use Make it editable, which does it for you.` : ''} Edit and export it in DI Studio: ${SITE}/studio`;
+    return { content: [text(summary), text(r.html)], structuredContent: { kind: r.kind, width: r.width, height: r.height, model: r.model, seconds: r.seconds, photos: r.photos } };
+  }
   if (name === 'make_icon') {
     const prompt = typeof args.prompt === 'string' ? args.prompt.trim().slice(0, 300) : '';
     if (prompt.length < 2) return { isError: true, content: [text('Describe the icon in a few words.')] };
@@ -286,7 +318,7 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
   if (name !== 'design' && name !== 'refine_design') throw new RpcError(-32602, `Unknown tool: ${name}`);
   const a: DesignArgs =
     name === 'design'
-      ? { brief: String(args.brief ?? ''), format: args.format as string | undefined, brand_color: args.brand_color as string | undefined, theme: args.theme as DesignArgs['theme'], reference: args.reference as string | undefined, style: typeof args.style === 'string' ? args.style : undefined }
+      ? { brief: String(args.brief ?? ''), format: args.format as string | undefined, brand_color: args.brand_color as string | undefined, theme: args.theme as DesignArgs['theme'], reference: args.reference as string | undefined, style: typeof args.style === 'string' ? args.style : undefined, language: typeof args.language === 'string' ? args.language : undefined }
       : { brief: String(args.brief ?? 'Change this design as asked.'), format: args.format as string | undefined, html: String(args.html ?? ''), instruction: String(args.instruction ?? '') };
   if (name === 'refine_design' && (!a.html || !a.instruction)) return { isError: true, content: [text('Pass the design HTML and the change you want.')] };
   try {

@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.9.0" src="https://img.shields.io/badge/version-2.9.0-5A5CFF?style=flat-square" />
+  <img alt="version 3.0.0" src="https://img.shields.io/badge/version-3.0.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-864%20vetted-1F2937?style=flat-square" />
@@ -40,17 +40,19 @@
 
 ---
 
-## What's new in 2.9
+## What's new in 3.0
 
-- **Reels and promos from any design.** 15 to 30 seconds, 9:16 or 16:9, with music and a voice-over. A free model writes the storyboard from the design's own words, and DI draws it frame by frame in the design's fonts and colours.
-- **Music and voice on free open models**, licensed for commercial use: a voice per scene from Chatterbox and a music bed from ACE-Step. When those are busy, DI plays its own score.
-- **Mixed like a real promo.** The music ducks under the voice, and the mix is set to -14 LUFS (where Reels, TikTok and YouTube play) with peaks held under -1 dBFS. You get one MP4 with picture and sound, plus the soundtrack as a WAV.
-- **A reel critic** checks pacing, the time each line needs to be read, voice fit, the ending, stock phrasing and loudness, then fixes the timing without writing new words. Also in MCP as `plan_reel`.
-- **Measured:** on 10 designs, the free models' own storyboards scored 57.5. After DI's fixes they scored 99.4, and all 10 came out clean.
+- **Turn a picture into a design.** Drop in a screenshot, poster or post and DI rebuilds it with live text, real fonts and colours, SVG shapes and named layers. Photos are cut from your original, so nothing is redrawn. Also in MCP as `image_to_design`.
+- **Designs in 25 languages**, Arabic, Hebrew, Persian and Urdu laid out right to left. Each script gets fonts made for it and its own type rules (no letter-spacing in Arabic, line breaks that respect Japanese and Chinese, Korean words kept whole). Write the brief in that language or pick one under Style.
+- **New formats:** infographics, App Store screenshots (five slides at 1290x2796), A5 flyers and business cards (front and back).
+- **Print-ready PDFs** at 300 dpi with 3 mm bleed and crop marks, at real sizes: A3 posters, A5 flyers, 85x55 mm cards.
+- **Place in a scene.** Pick a product photo, describe a setting, and DI relights the product into it with IC-Light, a free open model. When it is busy, DI cuts the product out and sets it on a generated backdrop with a soft shadow.
+- **Measured:** pictures rebuilt as designs kept 100% of their text on 6 of 6 test graphics and looked 80 to 90% the same pixel for pixel. The new formats and two non-English briefs averaged 72.8 on DI's eval, 3 points above the baseline.
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **2.9:** reels and promos from any design, with music and a voice-over on free open models, mixed to -14 LUFS, and a reel critic (`plan_reel` in MCP).
 - **2.8:** Animate this, a motion critic with Fix motion, motion exports (MP4, HyperFrames, Lottie, a logo kit), and icons from a sentence.
 - **2.7:** 30 named styles in 6 families, 17 new font pairings, brand kits from your website or DESIGN.md, one-click accessibility fixes, a one-focal-point check, an HTML export with fonts inside, and di-bench.
 - **2.6:** thumbnails, link previews, covers and ad sets, quick sizes in one click, 17 named AI tells that DI checks and fixes in a designer's order, 864 vetted skills, a desktop bundle and one work wall on the landing page.
@@ -158,7 +160,7 @@ https://di-studio.vercel.app/api/mcp
 claude mcp add --transport http design-intelligence https://di-studio.vercel.app/api/mcp
 ```
 
-It offers `design`, `refine_design`, `list_formats` and `design_rules`, runs on DI's free models under the same daily allowance as the Studio, and returns a self-contained HTML file plus a Studio link to edit and export it. Per-app steps (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf, Codex, stdio-only apps) are on [/connect](https://di-studio.vercel.app/connect). Prefer plain HTTP? `POST /api/v1/design` ([OpenAPI](https://di-studio.vercel.app/api/openapi.json)).
+It offers `design`, `refine_design`, `image_to_design`, `list_formats` and `design_rules`, runs on DI's free models under the same daily allowance as the Studio, and returns a self-contained HTML file plus a Studio link to edit and export it. Per-app steps (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Windsurf, Codex, stdio-only apps) are on [/connect](https://di-studio.vercel.app/connect). Prefer plain HTTP? `POST /api/v1/design` ([OpenAPI](https://di-studio.vercel.app/api/openapi.json)).
 
 To run the full toolset (29 tools) on your own machine:
 
@@ -552,7 +554,7 @@ tests/             node:test suites (browser tests skip without Chromium)
 ```bash
 npm run lint        # tsc --noEmit
 npm test            # 79 tests: engines, pipeline, MCP, agent protocols, intent, skills, browser QA, MP4
-cd apps/studio && npm test   # 142 Studio tests: routing, free models, region edits, cutouts, skills, exports
+cd apps/studio && npm test   # 205 Studio tests: routing, free models, region edits, cutouts, skills, exports, print, languages
 npm run build       # dist/
 npm run interop     # regenerate integrations/ after changing tools
 ```
