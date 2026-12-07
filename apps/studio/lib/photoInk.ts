@@ -44,6 +44,6 @@ window.__diInk=run})();</script>`;
 
 /** Adds the text-on-photo fix to a page once. */
 export function withPhotoInk(html: string): string {
-  if (html.includes('data-di-ink>') || !/<img\b|background(?:-image)?\s*:[^;]*url\(/i.test(html)) return html;
+  if (/<script data-di-ink(="")?>/.test(html) || !/<img\b|background(?:-image)?\s*:[^;]*url\(/i.test(html)) return html;
   return /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${PHOTO_INK}</body>`) : html + PHOTO_INK;
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Design quality
+- **Landing pages hold together on a laptop.** Testing the live Studio showed free models often write a page that only works on a phone: the nav links hidden behind a menu button, the hero and every grid in one long column, buttons stretched full width. Every page now ships with a small layout guard that measures it in the browser and fixes only what it can prove is broken: it shows the nav, spreads single-column grids into real columns and puts button rows side by side from 900 px up, so phones keep the model's own layout. It also sizes icons that blow up to full width, gives cards squeezed into one column of a 12-column grid a real span, moves a step number off the heading it sits on, turns a carousel whose cards slid out of view into a grid, pushes a decorative layer back behind the text it was covering, and stops sideways scrolling on phones.
+- **Broken CSS is mended.** One free model kept closing values with a brace instead of a parenthesis (`var(--space-4}`), which made the browser drop or misplace every rule after it: icons grew to 60% of the page, and pricing, FAQ and footer lost their styles. DI now repairs those slips, stray braces and unclosed rules before a design is scored or shown, and adds border-box sizing when a page forgets it.
+- **The model race prefers real desktop layouts.** A landing page whose desktop CSS never widens its grids or shows its nav now scores lower, and so does a product screen ordered as a photo (it comes back as smudged fake text). The design brief now spells out the desktop rules.
+
 ## 3.4.0
 
 A landing page that answers the questions people ask before their first brief, and a logo strip that never stops.
