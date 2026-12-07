@@ -37,10 +37,39 @@ function fromLab(L: number, a: number, b: number): RGB {
   return [3.1341359569958707 * X - 1.6173863321612538 * Y - 0.4906619460083532 * Z, -0.978795502912089 * X + 1.916254567259524 * Y + 0.03344273116131949 * Z, 0.07195537988411677 * X - 0.2289768264158322 * Y + 1.405386058324125 * Z].map(toGamma) as RGB;
 }
 
-/** #rgb, #rrggbb, rgb(), rgba() and hsl() as RGB 0..255; null for anything else or near-transparent. */
-export function parseColour(raw: string): RGB | null {
+/** The top-level arguments of fn(...), or null when the value is not that call. */
+function splitCall(v: string, fn: string): string[] | null {
+  if (!v.startsWith(fn + '(') || !v.endsWith(')')) return null;
+  const inner = v.slice(fn.length + 1, -1);
+  const out: string[] = [];
+  let depth = 0, cur = '';
+  for (const ch of inner) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+/** #rgb, #rrggbb, rgb(), hsl(), lab/lch/oklab/oklch, display-p3, light-dark() and color-mix() as RGB 0..255; null for
+ *  anything else or near-transparent. */
+export function parseColour(raw: string, scheme: 'light' | 'dark' = 'light'): RGB | null {
   const c = raw.trim().toLowerCase();
   if (NAMED[c]) return parseColour(NAMED[c]);
+  // light-dark(a, b): the page's own scheme picks one.
+  const ld = splitCall(c, 'light-dark');
+  if (ld && ld.length === 2) return parseColour(ld[scheme === 'dark' ? 1 : 0], scheme);
+  // color-mix(in <space>, a [p%], b [q%]): mixed in sRGB, close enough to pick a theme colour.
+  const mix = splitCall(c, 'color-mix');
+  if (mix && mix.length === 3) {
+    const part = (v: string) => { const m = v.match(/^(.*?)\s+([\d.]+)%$/); return { col: parseColour(m ? m[1] : v, scheme) ?? (/transparent/.test(v) ? null : undefined), p: m ? +m[2] / 100 : null }; };
+    const a = part(mix[1]), b = part(mix[2]);
+    if (b.col === null) return a.p != null && a.p < 0.8 ? null : a.col ?? null; // mixed with transparent: kept only if mostly opaque
+    if (!a.col || !b.col) return null;
+    const pa = a.p ?? (b.p != null ? 1 - b.p : 0.5);
+    return a.col.map((v, i) => Math.round(v * pa + b.col![i] * (1 - pa))) as RGB;
+  }
   let m = c.match(/^#([0-9a-f]{3,8})$/);
   if (m) {
     let h = m[1];
@@ -165,16 +194,49 @@ interface Rule { sel: string; body: string }
 const rules = (css: string): Rule[] => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
 
 /** Reads a page's CSS (inline styles and stylesheets) into design tokens. */
+const DARK_SEL = /\.dark\b|\.theme-dark\b|\.dark-theme\b|\[data-(?:theme|mode|color-scheme|color-mode)=["']?dark["']?\]|:root\.dark/i;
+
+/** content="" of a <meta name=...>, in either attribute order. */
+function metaContent(html: string, name: string): string | undefined {
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!new RegExp(`name=["']?${name}["']?[\\s>/]`, 'i').test(tag)) continue;
+    if (/media=["'][^"']*prefers-color-scheme:\s*light/i.test(tag)) continue; // the light variant of a pair
+    const c = tag.match(/content=["']([^"']+)/i)?.[1];
+    if (c) return c;
+  }
+  return undefined;
+}
+
+/** Light or dark, as the page itself says: a class or attribute on <html>/<body>, color-scheme, or its theme colour. */
+function pageScheme(html: string, all: Rule[]): 'light' | 'dark' {
+  const tags = (html.match(/<(?:html|body)\b[^>]*>/gi) ?? []).join(' ');
+  if (/\b(?:class|data-(?:theme|mode|color-scheme|color-mode))=["'][^"']*\bdark\b/i.test(tags) || /style=["'][^"']*color-scheme:\s*dark/i.test(tags)) return 'dark';
+  if (/\b(?:class|data-(?:theme|mode|color-scheme|color-mode))=["'][^"']*\blight\b/i.test(tags)) return 'light';
+  const meta = metaContent(html, 'color-scheme');
+  if (meta && /^\s*dark\b/i.test(meta) && !/light/i.test(meta)) return 'dark';
+  for (const r of all) if (/(^|[\s,])(html|:root)(\s*[,{]|$)/i.test(r.sel)) {
+    const cs = r.body.match(/(?:^|;)\s*color-scheme\s*:\s*([^;]+)/i)?.[1];
+    if (cs && /^\s*dark\b/i.test(cs) && !/light/i.test(cs)) return 'dark';
+  }
+  const theme = parseColour(metaContent(html, 'theme-color') ?? '');
+  return theme && lum(theme) < 0.2 ? 'dark' : 'light';
+}
+
 export function referenceTokens(html: string, css: string): RefTokens {
   const all = rules(css);
+  const scheme = pageScheme(html, all);
   const vars = new Map<string, string>();
   for (const r of all) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
+  // A dark page whose theme is switched by a class or attribute (.dark, [data-theme=dark]): its own values win over
+  // the light defaults declared first on :root.
+  if (scheme === 'dark') for (const r of all) if (DARK_SEL.test(r.sel)) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars.set(m[1], m[2].trim());
   // var(--x) anywhere in a value, as many levels deep as the site nests them (hsl(var(--primary)) included).
   const resolve = (v: string, depth = 0): string => {
     if (depth > 6 || !v.includes('var(')) return v;
     return resolve(v.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g, (_m, k: string, fb?: string) => vars.get(k) ?? fb?.trim() ?? ''), depth + 1);
   };
-  const colourOf = (v: string | undefined) => (v ? parseColour(resolve(v.trim()).replace(/\s*!important$/, '')) : null);
+  const colourOf = (v: string | undefined) => (v ? parseColour(resolve(v.trim()).replace(/\s*!important$/, ''), scheme) : null);
   const declared = (selRe: RegExp, prop: RegExp) => {
     for (const r of all) if (selRe.test(r.sel)) for (const m of r.body.matchAll(new RegExp(`(?:^|;)\\s*${prop.source}\\s*:\\s*([^;]+)`, 'gi'))) { const c = colourOf(m[1]); if (c) return c; }
     return null;
@@ -186,10 +248,25 @@ export function referenceTokens(html: string, css: string): RefTokens {
   const bodyAttr = html.match(/<body[^>]*style="[^"]*background(?:-color)?\s*:\s*([^;"]+)/i)?.[1];
   const ROOT = /(^|[\s,])(html|body|:root)(\s*[,{]|$)/i;
 
-  const canvas = declared(ROOT, /background(?:-color)?/) ?? colourOf(bodyAttr) ?? byName(/^--(?:color-)?(?:bg|background|canvas|page|base)(?:-(?:color|primary|default|base|100|0))?$/i, () => true);
-  let text = declared(/(^|[\s,])(html|body)(\s*[,{]|$)/i, /color/) ?? byName(/^--(?:color-)?(?:fg|foreground|text|ink|body)(?:-(?:color|primary|default|base))?$/i, () => true);
+  const themeColour = colourOf(metaContent(html, 'theme-color'));
+  // The most used value of a property across the stylesheet, with page-level selectors counted more.
+  const mostUsed = (prop: RegExp, ok: (c: RGB) => boolean) => {
+    const counts = new Map<string, number>();
+    for (const r of all) for (const m of r.body.matchAll(new RegExp(`(?:^|;)\\s*${prop.source}\\s*:\\s*([^;]+)`, 'gi'))) {
+      const c = colourOf(m[1]);
+      if (c && ok(c)) counts.set(hex(c), (counts.get(hex(c)) ?? 0) + (/(^|[\s,.#])(html|body|main|page|layout|app|root|wrapper|section)\b/i.test(r.sel) ? 4 : 1));
+    }
+    const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    return best && best[1] >= 3 ? parseColour(best[0]) : null;
+  };
+  const canvas = declared(ROOT, /background(?:-color)?/) ?? colourOf(bodyAttr) ?? byName(/^--(?:color-)?(?:bg|background|canvas|page|base|surface)(?:-(?:color|primary|default|base|100|0|1))?$/i, () => true)
+    ?? (themeColour && sat(themeColour) < 0.35 ? themeColour : null)
+    ?? mostUsed(/background(?:-color)?/, (c) => sat(c) < 0.3 && (scheme === 'dark' ? lum(c) < 0.2 : lum(c) > 0.6));
+  let text = declared(/(^|[\s,])(html|body)(\s*[,{]|$)/i, /color/) ?? byName(/^--(?:color-)?(?:fg|foreground|text|ink|body)(?:-(?:color|primary|default|base|1))?$/i, () => true)
+    ?? (canvas ? mostUsed(/color/, (c) => sat(c) < 0.3 && contrast(c, canvas) >= 4.5) : null);
   const accent = byName(/(?:primary|brand|accent|cta|highlight)(?![\w-]*(?:foreground|fg|text|contrast|subtle|muted|light|dark|hover|soft|50|100|200|900|950)\b)/i, vivid)
     ?? declared(/\b(btn|button|cta)\b/i, /background(?:-color)?/)
+    ?? (themeColour && vivid(themeColour) ? themeColour : null)
     ?? (() => {
       const counts = new Map<string, number>();
       for (const raw of css.match(COLOUR) ?? []) { const c = parseColour(raw); if (c && vivid(c)) counts.set(hex(c), (counts.get(hex(c)) ?? 0) + 1); }

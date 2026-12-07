@@ -68,7 +68,8 @@ export async function readSite(raw: string, signal: AbortSignal): Promise<{ name
   if (!g && !shot) return null;
   const name = g?.name ?? safeUrl(raw)?.hostname ?? 'the site';
   const guide = [g?.guide, shot ? `How the page looks (read from a screenshot):\n${shot}` : ''].filter(Boolean).join('\n\n');
-  return { name, guide, tokens, seen: { sheets: page?.sheets ?? 0, cssKb: Math.round(css.length / 1024), shot: !!shot } };
+  const vars = (css.match(/--[\w-]+\s*:/g) ?? []).length;
+  return { name, guide, tokens, seen: { sheets: page?.sheets ?? 0, links: page?.links ?? 0, cssKb: Math.round(css.length / 1024), vars, shot: !!shot } };
 }
 
 const stripEmpty = (t: RefTokens): RefTokens => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && v !== '')) as RefTokens;
@@ -101,9 +102,9 @@ async function screenshotLayout(raw: string, signal: AbortSignal): Promise<strin
 
 /**
  * A public page's HTML and its stylesheets. Frameworks split CSS into many small files and the theme (the colour and
- * font variables) is often in a late one, so DI reads up to ten in parallel and follows their @imports once.
+ * font variables) is often in a late one, so DI reads up to twenty in parallel and follows their @imports once.
  */
-export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string; sheets: number } | null> {
+export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string; sheets: number; links: number } | null> {
   const url = safeUrl(raw);
   if (!url) return null;
   const html = await get(url, 1_500_000, signal);
@@ -112,16 +113,16 @@ export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url
     .filter((l) => /rel=["']?(?:stylesheet|preload)["']?/i.test(l) && (/stylesheet/i.test(l) || /as=["']?style/i.test(l)))
     .map((l) => l.match(/href=["']([^"']+)/i)?.[1])
     .filter((h): h is string => !!h && !/fonts\.googleapis/.test(h));
-  const read = (list: string[], base: URL) =>
-    Promise.all([...new Set(list)].slice(0, 10).map(async (h) => {
+  const read = (list: string[], base: URL, max: number) =>
+    Promise.all([...new Set(list)].slice(0, max).map(async (h) => {
       const u = safeUrl(new URL(h.replace(/&amp;/g, '&'), base).toString());
       return u ? { u, css: await get(u, 600_000, signal).catch(() => '') } : null;
     }));
-  const first = (await read(hrefs, url)).filter((x): x is { u: URL; css: string } => !!x && !!x.css);
+  const first = (await read(hrefs, url, 20)).filter((x): x is { u: URL; css: string } => !!x && !!x.css);
   const imports = first.flatMap((x) => [...x.css.matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/gi)].map((m) => new URL(m[1], x.u).toString())).filter((h) => !/fonts\.googleapis/.test(h));
-  const more = imports.length ? (await read(imports.slice(0, 4), url)).filter((x): x is { u: URL; css: string } => !!x && !!x.css) : [];
+  const more = imports.length ? (await read(imports, url, 4)).filter((x): x is { u: URL; css: string } => !!x && !!x.css) : [];
   const all = [...first, ...more];
-  return { url, html, css: all.map((x) => x.css).join('\n'), sheets: all.length };
+  return { url, html, css: all.map((x) => x.css).join('\n'), sheets: all.length, links: new Set(hrefs).size };
 }
 
 /** The design description of a page from its HTML and stylesheets (no network). */
@@ -151,7 +152,8 @@ export function siteGuide(url: URL, html: string, sheetCss = ''): { name: string
 
 /** Reads the user's reference into { name, guide }, or null when it can't be read. */
 /** What DI managed to read of a site: shown with the result so a thin read can be told from a plain site. */
-export interface ReferenceSeen { sheets: number; cssKb: number; shot: boolean }
+/** What DI could read of a reference site: stylesheets read of those linked, CSS size, custom properties, screenshot. */
+export interface ReferenceSeen { sheets: number; links?: number; cssKb: number; vars?: number; shot: boolean }
 export interface ResolvedReference { name: string; guide: string; via: string; tokens?: RefTokens; seen?: ReferenceSeen }
 
 export async function resolveUserReference(r: UserReference | undefined, signal: AbortSignal): Promise<ResolvedReference | null> {
