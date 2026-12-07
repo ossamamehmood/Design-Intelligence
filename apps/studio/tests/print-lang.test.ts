@@ -130,6 +130,7 @@ test('a Space with built-in inputs is still called when its /info is unreadable 
   globalThis.fetch = (async (url: string, init?: RequestInit) => {
     seen.push(`${init?.method ?? 'GET'} ${url}`);
     if (url.endsWith('/info')) return new Response('<html>app</html>', { status: 200, headers: { 'content-type': 'text/html' } });
+    if (url.endsWith('/upload')) return Response.json(['/tmp/gradio/abc/input.png']);
     if (url.endsWith('/call/process_relight')) return (sent = JSON.parse(String(init!.body)).data), Response.json({ event_id: 'ev1' });
     if (url.endsWith('/call/process_relight/ev1')) return new Response('event: complete\ndata: [{"url":"https://lllyasviel-ic-light.hf.space/file=a.png"},[{"image":{"url":"https://lllyasviel-ic-light.hf.space/file=b.png"}}]]\n\n');
     return new Response('', { status: 404 });
@@ -139,6 +140,8 @@ test('a Space with built-in inputs is still called when its /info is unreadable 
     assert.ok(out, 'called');
     assert.ok(seen.includes('POST https://lllyasviel-ic-light.hf.space/call/process_relight'), seen.join('\n'));
     assert.equal(sent.length, 14);
+    assert.ok(seen.includes('POST https://lllyasviel-ic-light.hf.space/upload'), 'the picture is uploaded first');
+    assert.equal((sent[0] as { path?: string }).path, '/tmp/gradio/abc/input.png');
     assert.equal(sent[1], 'on marble');
     assert.equal(sent[13], 'None');
   } finally {

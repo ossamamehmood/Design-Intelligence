@@ -152,7 +152,8 @@ export async function callSpace(space: Space, fill: (params: Param[]) => unknown
     return null;
   }
   const auth: Record<string, string> = opts.token ? { authorization: `Bearer ${opts.token}` } : {};
-  const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data: fill(p.params) }), signal: opts.signal });
+  const data = await uploadInputs(p.base, fill(p.params), auth, opts.signal);
+  const start = await fetch(`${p.base}/call/${p.api}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ data }), signal: opts.signal });
   if (start.status === 429) throw new SpaceBusy(`${space.id} 429`, false);
   if (!start.ok) {
     note(`start ${start.status}`);
@@ -179,6 +180,32 @@ export async function callSpace(space: Space, fill: (params: Param[]) => unknown
   } catch {
     return null;
   }
+}
+
+/**
+ * Gradio 4 reads an input file only from `path`, a file already uploaded to the Space, and ignores `url`. So each
+ * picture sent as a data URL is uploaded first and its path added. If the upload fails the input goes as it was,
+ * which newer Gradio versions accept.
+ */
+async function uploadInputs(base: string, inputs: unknown[], auth: Record<string, string>, signal?: AbortSignal): Promise<unknown[]> {
+  return Promise.all(
+    inputs.map(async (v) => {
+      const f = v as { url?: unknown; path?: unknown } | null;
+      if (!f || typeof f !== 'object' || f.path || typeof f.url !== 'string') return v;
+      const m = /^data:([\w/+.-]+);base64,(.+)$/.exec(f.url);
+      if (!m) return v;
+      try {
+        const form = new FormData();
+        form.append('files', new Blob([Buffer.from(m[2], 'base64')], { type: m[1] }), `input.${m[1].split('/')[1]?.replace('jpeg', 'jpg') ?? 'png'}`);
+        const r = await fetch(`${base}/upload`, { method: 'POST', headers: auth, body: form, signal });
+        const paths = r.ok ? ((await r.json()) as unknown) : null;
+        const path = Array.isArray(paths) && typeof paths[0] === 'string' ? paths[0] : null;
+        return path ? { ...f, path, url: undefined, orig_name: 'input.png' } : v;
+      } catch {
+        return v;
+      }
+    }),
+  );
 }
 
 /** Fetches a file a Space produced, only from the Space itself, and only of the expected type. */
