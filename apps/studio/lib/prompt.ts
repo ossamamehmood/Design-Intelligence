@@ -4,6 +4,7 @@
  * The model writes the design; DI decides the system it must live inside.
  */
 import { fillMissingVars } from './cssVars';
+import { withPhotoInk } from './photoInk';
 import brain from './brain.json';
 import type { StudioConcept, StudioPlan } from './engine/engine.mjs';
 import { referenceBlock, type RefCard } from './refs';
@@ -265,7 +266,7 @@ export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErr
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept): string {
-  const out = fillMissingVars(withPhotos(html, concept)).html;
+  const out = withPhotoInk(fillMissingVars(withPhotos(html, concept)).html);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }

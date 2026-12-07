@@ -42,3 +42,15 @@ test('finishAgentHtml applies it to every model-written page', () => {
   const out = finishAgentHtml(page('section{padding:var(--space-20) 0}'), { photos: [] } as never);
   assert.match(out, /--space-20:5rem/);
 });
+
+test('pages with photos get the text-on-photo check once; pages without photos do not', async () => {
+  const { withPhotoInk, PHOTO_INK } = await import('../lib/photoInk');
+  const withImg = '<html><body><img src="https://image.pollinations.ai/prompt/x"><h1>Hi</h1></body></html>';
+  const once = withPhotoInk(withImg);
+  assert.ok(once.includes(PHOTO_INK) && once.indexOf(PHOTO_INK) < once.indexOf('</body>'));
+  assert.equal(withPhotoInk(once), once);
+  const bg = withPhotoInk('<html><head><style>.h{background-image:url(a.jpg)}</style></head><body><h1 class="h">Hi</h1></body></html>');
+  assert.ok(bg.includes('data-di-ink'));
+  const plain = '<html><body><h1>Hi</h1></body></html>';
+  assert.equal(withPhotoInk(plain), plain);
+});

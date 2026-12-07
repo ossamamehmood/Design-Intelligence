@@ -6,6 +6,7 @@ The first GitHub release. A status page that runs itself, numbers and live sites
 
 ### Design quality
 - **Missing design tokens are filled in.** Free models often write `var(--space-24)` or `var(--leading-tight)` out of habit when DI never defined them. Browsers drop those rules silently, so sections lost their padding and headings their line height. DI now gives every such variable a sensible value (or points it at the page's own token) before the design reaches you. Skip-to-content links also stay hidden until they get keyboard focus.
+- **Text on photos is readable.** DI's contrast fix only measured text on solid colours, so a model could set dark copy on a dark photo and still score well. Each design now reads the actual photo under every line of text (including any overlay in between) once the images load, and when the text falls below WCAG AA it switches to white or near-black, whichever reads better, with a soft shadow for busy photos. Text that already reads well is left alone.
 
 ### Repo
 - **Automatic releases.** A new version in `package.json` on `main` is tagged and published as a GitHub release with its changelog section as the notes.
