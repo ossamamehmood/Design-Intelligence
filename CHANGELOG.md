@@ -23,7 +23,7 @@ A Canvas for whole campaigns, share links people can comment on, and designs tha
 - **In-chat app.** `design`, `refine_design`, `animate_design` and `image_to_design` declare an MCP App (`ui://di/design-preview.html`, plus an Apps SDK version), so hosts that support it draw the design in a sandboxed frame inside the chat, with Another version, Download and Open in DI Studio.
 
 ### Fixes
-- **Place in a scene** no longer gives up on Spaces whose settings page can't be read. DI now tries every path before falling back, and knows IC-Light's inputs so it can still call it.
+- **Place in a scene** no longer gives up on Spaces whose settings page can't be read. DI now tries every path before falling back, knows IC-Light's inputs so it can still call it, and uploads your photo to the Space first, which older Gradio versions need to read it.
 
 ### Measured
 - **Campaign:** the first four pieces of a six-piece launch campaign were ready in about 27 seconds, all in the lead's named style and font pair.
