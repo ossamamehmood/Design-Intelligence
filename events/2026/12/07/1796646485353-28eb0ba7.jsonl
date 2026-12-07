@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T12:27:01.354Z","source":"server","kind":"model","model":"kilo:particle-ai/particle-1:free","outcome":"rate","ms":8331,"job":"email"}
+{"v":1,"ts":"2026-12-07T12:27:01.354Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"ok","ms":55662,"job":"email","qa":43,"arm":"baseline","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
