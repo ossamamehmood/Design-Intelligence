@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.2.0
+
+A 300-piece showcase, one footer across the whole site, and decks that come out finished.
+
+### Showcase
+- **300 designs on the Work wall**, in nine categories with their own pieces: websites, apps and dashboards, mobile, social and stories, posters and covers, brand and logos, decks, ads and thumbnails, email and design systems. Every brand name appears once.
+- **Every piece was reviewed by eye.** Broken layouts, clipped headlines, empty placeholder boxes and text-only slides were regenerated or dropped. Multi-slide formats show their strongest slide.
+- **The launch film opens on the new work.** The cold open and the range wall now use pieces from this showcase.
+
+### Site
+- **One footer on every page**, Studio, Canvas and shared review links included, with every product, connection, open-source and legal link in one place. Canvas is in the sitemap.
+
+### Generation
+- **Decks no longer arrive as bare headings.** When every design back so far is thin for its format, the race now waits up to 45 seconds (was 20) for a richer one. In a check of four decks, all four came from the stronger model and scored 86 to 100.
+
+### Skills
+- **13 new vetted skills**: modern web guidance (CSS, visual design, UI behaviours, components, accessibility and HTML), premium web design, scroll experiences, 3D web, interactive portfolios, d3 charts, UI design systems, UX research, Tailwind v4 patterns, accessibility audits and diagram skills. 877 in total, every file scanned.
+
+### Measured
+- **Modern web guides in the design prompt:** tried and not kept. Across the eval set they scored 65.2 against 67.0 without them, so they stay in the skill library and out of the default prompt.
+
 ## 3.1.0
 
 A Canvas for whole campaigns, share links people can comment on, and designs that show up inside the chat.

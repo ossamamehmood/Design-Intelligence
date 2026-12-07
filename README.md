@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.1.0" src="https://img.shields.io/badge/version-3.1.0-5A5CFF?style=flat-square" />
+  <img alt="version 3.2.0" src="https://img.shields.io/badge/version-3.2.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-877%20vetted-1F2937?style=flat-square" />
@@ -40,19 +40,18 @@
 
 ---
 
-## What's new in 3.1
+## What's new in 3.2
 
-- **Canvas.** Every screen and size of a project on one board you can pan and zoom. Ask for a launch campaign and DI designs the lead piece, then the social post, story, poster, thumbnail, link preview and landing page in the same style, fonts and colours. Open any frame in the Studio to keep working on it.
-- **Wireframe view.** Flip any design, or the whole Canvas, to grey boxes and outlines to judge the layout before the look.
-- **Share a review link.** Reviewers open the design and leave comments, pinned to the exact spot. Designs and comments are encrypted in your browser and the key lives only in the link, so DI can't read them.
-- **Publish to a live URL.** The same encryption, shown full screen like a real page. Stop sharing deletes it.
-- **Export to a new GitHub repo** with GitHub Pages turned on, straight from your browser. Your token never touches DI.
-- **Speak your brief.** A microphone button in the Studio and Canvas, using your browser's own speech recognition.
-- **The design shows up in the chat.** DI's MCP tools now come with an in-chat app, so Claude, ChatGPT and other hosts that support MCP Apps show the design itself, not just a link.
+- **300 designs on the [Work wall](https://di-studio.vercel.app/work).** Nine categories, each with its own pieces and no repeated brands: websites, apps and dashboards, mobile, social and stories, posters and covers, brand and logos, decks, ads and thumbnails, email and design systems. Every one was checked by eye, and anything broken was remade or dropped.
+- **Decks come out finished.** When the first designs back are thin, DI now waits longer for a richer one instead of shipping bare headings.
+- **One footer on every page**, with every link to the product, the connections, the source and the legal pages.
+- **13 new vetted skills** for modern CSS, visual design, scroll experiences, 3D web, charts, design systems and accessibility audits.
+- **The launch film opens on the new work.**
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **3.1:** the Canvas for whole campaigns, a wireframe view, encrypted review links with pinned comments, publish to a live URL, export to a new GitHub repo, spoken briefs, and designs that show up inside the chat.
 - **3.0:** pictures rebuilt as editable designs, 25 languages with proper right to left, infographics, App Store screenshots, flyers and business cards, print-ready PDFs with bleed, and Place in a scene.
 - **2.9:** reels and promos from any design, with music and a voice-over on free open models, mixed to -14 LUFS, and a reel critic (`plan_reel` in MCP).
 - **2.8:** Animate this, a motion critic with Fix motion, motion exports (MP4, HyperFrames, Lottie, a logo kit), and icons from a sentence.
