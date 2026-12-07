@@ -37,7 +37,7 @@ export interface StreamHandlers {
   /** A complete design from DI's own content, sent before any model replies (instant first paint). */
   draft?: (html: string) => void;
   rotate?: (r: { keyId: string; provider: string; model: string; kind: string; message: string; cooldownMs: number; partial: boolean; keep?: boolean }) => void;
-  done?: (d: { did?: string; html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean; via?: string } | null; referenceNote?: string }) => void;
+  done?: (d: { did?: string; html: string; provider: string; model: string; keyId: string; quality?: number; seconds?: number; content?: unknown; composed?: boolean; fix?: string[]; issues?: string[]; reference?: { name: string; named: boolean; via?: string; read?: string } | null; referenceNote?: string }) => void;
   /** Best mode: another model's finished design, after the first. The Studio's critic compares the two. */
   alternate?: (a: { html: string; provider: string; model: string; keyId: string; quality?: number; content?: unknown }) => void;
   error?: (message: string) => void;

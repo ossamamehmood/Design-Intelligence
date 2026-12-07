@@ -182,7 +182,8 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
     learned.language ? `\n${learned.language}` : '',
     '',
     ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
-    AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id, concept.mode)),
+    // With the user's own reference, its layout leads: DI's layout library steps aside.
+    AGENT_CRAFT(kind, ref && 'block' in ref ? undefined : tasteDials(kind, plan.brandName, concept.id, concept.mode)),
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,

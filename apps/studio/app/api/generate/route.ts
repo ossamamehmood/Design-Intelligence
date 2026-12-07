@@ -24,6 +24,7 @@ import { applyPatches, isPatchReply } from '@/lib/patch';
 import { GRAPHIC_KINDS } from '@/lib/blueprints';
 import { rankForDesign, recordRun } from '@/lib/modelRank';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
+import { withReferenceTokens, describeTokens } from '@/lib/refTokens';
 import { scoreDesign } from '@/lib/quality';
 import { canCompose, compose, CONTENT_CHARS, contentSystemPrompt, contentUserPrompt, draft, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { raceContent } from '@/lib/compose/race';
@@ -104,16 +105,21 @@ export async function POST(req: Request) {
   // The style: the one picked in the Studio, else one the brief names ("bento", "art deco"). It steers the engine
   // (starting archetype, light or dark, three ranked type pairings) and gives the designer its rules.
   const refiningAny = body.mode === 'refine' && !!(body.html || body.content);
-  const look = body.look === 'none' || refiningAny ? null : styleById(body.look) ?? pickStyle(body.brief);
+  // The user's own reference (a site, a DESIGN.md, an image) is read first: its colours, fonts and light or dark page
+  // become the design's tokens, and DI's own style and layout picks step aside for it.
+  const mine = !refiningAny && body.engine !== 'compose' && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
+  const rt = mine?.tokens;
+  const look = mine || body.look === 'none' || refiningAny ? null : styleById(body.look) ?? pickStyle(body.brief);
   const prefs = preferenceWeightsFrom(learned) as { archetypes?: Record<string, number> } | undefined;
   const plan: StudioPlan = planDesign(body.brief, {
     prefs: (look ? { fontPairings: {}, ...prefs, archetypes: { ...prefs?.archetypes, [look.base]: Math.max(prefs?.archetypes?.[look.base] ?? 0, 0) + 4 } } : prefs) as never,
-    mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : look?.mode,
-    brandColor: body.brandColor,
+    mode: body.theme === 'light' || body.theme === 'dark' ? body.theme : rt?.mode ?? look?.mode,
+    brandColor: body.brandColor ?? rt?.accent,
     fontPairingId: readStyle(body.style)?.font,
     fontPairingIds: look?.pairings,
   });
-  const concept = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
+  const picked = plan.concepts[Math.min(Math.max(body.concept ?? 0, 0), plan.concepts.length - 1)];
+  const concept = rt ? withReferenceTokens(picked, rt) : picked;
   const refining = body.mode === 'refine' && !!(body.html || body.content);
   // Composed jobs: the model writes a small content JSON and DI's section library designs it (fast, reliable).
   // The agent designs every page itself. DI's composer only renders older composed designs (a refine of one) or when
@@ -122,11 +128,10 @@ export async function POST(req: Request) {
   const composing = canCompose(kind.id) && (refining ? !!body.content && !agentContent : body.engine === 'compose');
   // The agent designs from a DESIGN.md reference: the one the brief names, or one DI matches to this direction.
   // The user's own reference (a site, a DESIGN.md, an image) wins over DI's library.
-  const mine = !composing && !refining && body.reference ? await resolveUserReference(body.reference, req.signal) : null;
   const ref = composing || refining || mine ? null : pickReference(body.brief, plan, concept, body.concept ?? 0, kind.id);
   // DI's design memory: a fresh design may get the blueprint of one of the best designs DI has made in this format
   // (how it was built, never what it said). How often is decided by the memory's own on/off test.
-  const memory = composing || refining ? null : pickExemplar(learned, kind.id, concept.archetypeId);
+  const memory = composing || refining || mine ? null : pickExemplar(learned, kind.id, concept.archetypeId);
   const bpid = composing || refining ? undefined : memory?.id ?? 'off';
   // This design's id: later signals about it (the critic, an export, a rating) find it by this.
   const did = crypto.randomBytes(6).toString('hex');
@@ -463,7 +468,7 @@ export async function POST(req: Request) {
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
         // A design this good, with nothing made up, joins the candidates for DI's design memory (its blueprint only).
         if (q.score >= 85 && !invented.length) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'exemplar', did, job: kind.id, qa: q.score, model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), arm: strategy?.id, archetype: concept.archetypeId, fontPairing: concept.fontPairingId, bp: blueprintOf(html) });
-        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind)), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind)), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via, read: rt ? describeTokens(rt) || undefined : undefined } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
         sealed = true;
         // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
         // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.
