@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T21:58:12.107Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3","outcome":"quota","ms":34,"job":"social"}
+{"v":1,"ts":"2026-12-07T21:58:12.107Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":9481,"job":"social","qa":64,"arm":"typographic-hero","bpid":"1d146ac32480","archetype":"retro-modern","fontPairing":"josefin-retro"}
