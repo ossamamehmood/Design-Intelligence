@@ -7,11 +7,11 @@ import assert from 'node:assert/strict';
 import { withLayoutGuard } from '../../lib/layoutGuard';
 
 const page = `<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;font:16px Georgia,serif}.c{max-width:1200px;margin:0 auto}
-h2{font-size:80px;line-height:1.1;margin:0}.faq{max-width:40rem;margin:0 auto}.q{display:flex;justify-content:space-between;font-size:20px}
+h2{font-size:80px;line-height:1.1;margin:0}.faq{max-width:60rem;margin:0 auto;display:grid;grid-template-columns:1fr}.q{display:flex;justify-content:space-between;font-size:20px}
 .a{max-height:0;overflow:hidden;padding-bottom:12px}</style></head><body><div class="c">
 <div class="head" style="max-width:20ch;margin:0 auto;text-align:center"><h2>What founders say</h2><p>Short line.</p></div>
 <div class="head2" style="max-width:20ch"><h2>Hi</h2></div>
-<div class="faq"><div><button class="q" aria-expanded="false">How do I charge it? <span>v</span></button><div class="a">Place it on the base.</div></div></div>
+<div class="faq"><div><button class="q" aria-expanded="false">How do I charge it? <span>v</span></button><div class="a">Place it on the base.</div></div><div><button class="q" aria-expanded="false">Is there a plan? <span>v</span></button><div class="a">No.</div></div></div>
 </div></body></html>`;
 
 test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a collapsed answer', async () => {
@@ -30,6 +30,7 @@ test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a 
         border: qs.borderTopStyle, bg: qs.backgroundColor, font: qs.fontFamily,
         full: q.getBoundingClientRect().width === q.parentElement!.getBoundingClientRect().width,
         shut: a.getBoundingClientRect().height,
+        faqCols: document.querySelector('.faq')!.hasAttribute('data-di-cols'),
         errors: (window as any).__diGuardErrors,
       };
     });
@@ -41,6 +42,7 @@ test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a 
     assert.match(r.font, /Georgia/);
     assert.ok(r.full, 'the toggle spans its item');
     assert.equal(r.shut, 0, 'nothing of the collapsed answer shows');
+    assert.equal(r.faqCols, false, 'a FAQ list stays one column');
   } finally {
     await b.close();
   }

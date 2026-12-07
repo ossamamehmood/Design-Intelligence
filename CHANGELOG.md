@@ -9,6 +9,8 @@
 - **Headings get the room they need.** A section heading set at display size inside a box measured for body text (`max-width: 48ch`) wrapped to one or two words a line ("How it / works"). The guard now spots a badly squeezed heading and widens its box just enough for the heading to sit on one line, so the subtitle under it keeps its reading width.
 - **FAQ toggles look designed.** Disclosure buttons the model forgot to reset showed the browser's grey box, outset border and default font, and only as wide as their text. They now take the page's font, lose the browser styling and span the full item, and a collapsed answer no longer shows a strip of text through its padding. On phones, a grid whose cells are placed by hand (an app shell) now stacks into one column instead of tangling, and a screen drawn on a fixed 1440 px canvas is left as designed.
 - **No more fake screenshots.** A photo asked to show a UI, dashboard or screenshot came back with garbled fake text. DI now turns that request into a calm workspace photo whose screens face away.
+- **Page scripts survive a missing bracket.** A model that closes `list.forEach(item => { ... }` without its `)` stops the whole script, so the menu, the FAQ and the scroll reveals all die. When a page's script does not parse, DI closes the call left open and keeps the fix only if the result parses (the code is compiled to check, never run).
+- **FAQ lists stay one column.** The layout guard no longer spreads an accordion into side-by-side columns of tiny toggles.
 
 ## 3.4.0
 
