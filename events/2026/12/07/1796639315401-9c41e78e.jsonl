@@ -1,0 +1,3 @@
+{"v":1,"ts":"2026-12-07T10:25:21.211Z","source":"server","kind":"model","model":"ovh:deepseek-v4.1-flash-1017","outcome":"rate","ms":196,"job":"landing"}
+{"v":1,"ts":"2026-12-07T10:25:21.211Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":45,"job":"landing"}
+{"v":1,"ts":"2026-12-07T10:25:21.211Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":114172,"job":"landing","qa":82,"arm":"typographic-hero","bpid":"off","archetype":"nordic-calm","fontPairing":"hanken-calm"}
