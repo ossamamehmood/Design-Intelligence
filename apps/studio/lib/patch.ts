@@ -11,8 +11,10 @@ export const PATCH_RULES = [
   '=======',
   '(the new lines)',
   '>>>>>>> REPLACE',
-  'Use as many blocks as you need, each SEARCH copied character for character. Keep blocks small. If the change',
-  'rebuilds most of the page, reply with the complete updated HTML document instead.',
+  'Use as many blocks as you need, each SEARCH copied character for character. Keep each SEARCH to 1 to 5 lines:',
+  'never copy a whole section into SEARCH. To add something new, SEARCH one nearby line (like the opening tag of',
+  'the next section) and REPLACE it with the new part followed by that same line. If the change rebuilds most of',
+  'the page, reply with the complete updated HTML document instead.',
 ].join('\n');
 
 const BLOCK = /<{5,9} ?SEARCH[^\n]*\n([\s\S]*?)\n?={5,9}[^\n]*\n([\s\S]*?)\n?>{5,9} ?REPLACE/g;
