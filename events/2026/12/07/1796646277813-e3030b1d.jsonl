@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T12:21:58.129Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"server","ms":110060,"job":"appstore"}
+{"v":1,"ts":"2026-12-07T12:21:58.129Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3.5-bolt","outcome":"ok","ms":49617,"job":"appstore","qa":81,"arm":"asymmetric-editorial","archetype":"soft-organic","fontPairing":"bricolage-playful"}
