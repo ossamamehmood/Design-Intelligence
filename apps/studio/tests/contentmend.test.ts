@@ -1,7 +1,7 @@
 // Content slips that make a finished design look broken, mended for every kind of design.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spaceRunTogether, fillEmptyPrices, emptyPriceSlots } from '../lib/contentMend';
+import { spaceRunTogether, fillEmptyPrices, emptyPriceSlots, briefEcho, dropBriefEcho } from '../lib/contentMend';
 import { finishAgentHtml } from '../lib/prompt';
 import { scoreDesign } from '../lib/quality';
 
@@ -44,4 +44,21 @@ test('a photo note written as text becomes a photo, or goes when the photo is al
   assert.doesNotMatch(dup, /<div/);
   assert.equal(photoNotes('<p>Fresh beans [image: a cup] every week</p>'), '<p>Fresh beans  every week</p>');
   assert.equal(photoNotes('<p>No notes here [1]</p>'), '<p>No notes here [1]</p>');
+});
+
+const BRIEF = 'Poster for Spit & Sawdust, a punk all-dayer in Bristol with six bands. Cut-and-paste, photocopied, loud.';
+const ECHO = '<html><head><style>p{color:red}</style></head><body><h1>SPIT &amp; SAWDUST</h1><p>Six bands. One long day.</p><p>Poster for Spit &amp; Sawdust, a punk all-dayer in Bristol with six bands.</p></body></html>';
+
+test('a brief sentence printed as copy is spotted', () => {
+  assert.equal(briefEcho(ECHO, BRIEF), true);
+  assert.equal(briefEcho('<p>Six bands. One long day.</p>', BRIEF), false);
+});
+
+test('only the echoed line is dropped', () => {
+  const out = dropBriefEcho(ECHO, BRIEF);
+  assert.equal(briefEcho(out, BRIEF), false);
+  assert.ok(out.includes('Six bands. One long day.'));
+  assert.ok(out.includes('SPIT &amp; SAWDUST'));
+  assert.ok(out.includes('p{color:red}'));
+  assert.equal(dropBriefEcho(ECHO, 'Punk poster.'), ECHO);
 });

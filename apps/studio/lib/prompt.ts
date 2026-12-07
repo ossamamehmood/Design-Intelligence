@@ -6,6 +6,8 @@
 import { repairStyles } from './cssRepair';
 import { repairScripts } from './jsRepair';
 import { mendContent, photoNotes } from './contentMend';
+import { shapeOf, pickBlueprint, GRID_RULES } from './blueprints';
+import { withFinish, noiseTile } from './finish';
 import { withLayoutGuard, withoutLayoutGuard } from './layoutGuard';
 import { fillMissingVars } from './cssVars';
 import { withPhotoInk } from './photoInk';
@@ -96,10 +98,12 @@ const VARIANCE = [
 const hashStr = (x: string) => [...x].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 
 /** Each direction gets its own macrostructure and variance, so three directions never collapse into one layout. */
-export function tasteDials(k: Kind, brand: string, conceptId: string) {
+export function tasteDials(k: Kind, brand: string, conceptId: string, mode?: string) {
   const list = k.height ? MACRO_FIXED : MACRO_PAGE;
   const i = Math.max(0, 'ABC'.indexOf(conceptId));
-  return { macro: list[(hashStr(brand.toLowerCase()) + i * 3) % list.length], variance: VARIANCE[i % VARIANCE.length] };
+  const shape = shapeOf(k);
+  const blueprint = shape ? pickBlueprint(shape, brand, conceptId, mode) : undefined;
+  return { macro: list[(hashStr(brand.toLowerCase()) + i * 3) % list.length], variance: VARIANCE[i % VARIANCE.length], blueprint, shape };
 }
 
 /**
@@ -112,8 +116,10 @@ export const GROUNDED = new Set(['infographic', 'appstore', 'flyer', 'card', 'la
 
 export const TRUTH = `Facts: state only what the brief gives. Never make up an offer or promotion (a discount, % off, a sale, a free trial, free first session or class, free delivery or shipping, a gift, bundle, promo code, early-bird or limited-time deal, a guarantee), a price or price list, opening hours or times, a date or year ("since 2019"), a street address, phone number or email, a statistic, percentage or customer count, a rating, review, testimonial or quote, an award, or a client or press name. Where the brief gives none of these, sell with what is true: what the business does, how it works, what is in it, who it is for, the place. Buttons promise an action, not a deal ("Book a fitting", "See the collection"), and leave out pricing, testimonial and stats sections unless the brief gives their content. When the brief asks for a section whose facts it does not give (pricing with no prices), build it from what is true (plan names, what each includes, who it is for) and write honest words where the fact would go ("Custom quote", "Priced per location"): never leave a slot empty or a unit with no number ("/month"). A product screen drawn inside the design (an app mockup, a chart on a slide) may show sample data: wrap it in an element with data-di-sample.`;
 
-const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; say: string } }) => `DESIGN IT, DON'T TEMPLATE IT:
-- ${dials ? `Macrostructure for this direction: ${dials.macro} (DI assigned it so the three directions differ; make it your own). Variance ${dials.variance.n}/10: ${dials.variance.say}.` : `Pick one macrostructure (${k.height ? MACRO_FIXED.join('; ') : MACRO_PAGE.join('; ')}).`} Then invent one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
+const AGENT_CRAFT = (k: Kind, dials?: ReturnType<typeof tasteDials>) => `DESIGN IT, DON'T TEMPLATE IT:
+- ${dials?.blueprint ? `LAYOUT BLUEPRINT from DI's layout library, "${dials.blueprint.name}" (a composition proven to look high end; follow its grid, zones and proportions exactly, and put all your invention into the type, colour, imagery and detail): ${dials.blueprint.spec}${k.id === 'carousel' || k.id === 'adset' ? ' Use it for the first frame; every other frame keeps the same grid, margins and type levels so the set reads as one system.' : ''}
+- ${dials.shape === 'page' ? GRID_RULES.page : GRID_RULES.fixed}
+- Variance ${dials.variance.n}/10 inside that structure: ${dials.variance.say}.` : dials ? `Macrostructure for this direction: ${dials.macro} (DI assigned it so the three directions differ; make it your own). Variance ${dials.variance.n}/10: ${dials.variance.say}.` : `Pick one macrostructure (${k.height ? MACRO_FIXED.join('; ') : MACRO_PAGE.join('; ')}).`} Then invent one hero idea a competitor would not have, and one signature detail (a custom SVG mark, a data visual, a typographic device, a cut or overlap, a texture).
 - AI tells that make work look generated; avoid every one: pure #000 or #fff for large areas (use the tokens); a second accent colour; purple-to-blue neon glows or gradient blobs the palette doesn't have; three equal cards in a row; a centred hero over a soft gradient; emoji as icons; glass panels everywhere; a "Trusted by" row of fake logos; "LABEL // 2026" tech captions; every section the same height and padding; Inter or a generic serif when the direction names other fonts; the stock "tasteful AI" look (warm cream page, high-contrast serif headline, terracotta accent, tiny all-caps tracked labels, 01/02/03 numbering) unless the brief or the direction asks for it.
 - Avoid the default "hero, three cards, testimonials, CTA" order unless the brief needs exactly that. Vary section rhythm: dense, airy, visual, proof. Break the grid once on purpose.
 - Lay text out in flow (grid and flex), never absolutely positioned on top of other text. Overlap only decorative layers (shapes, outlined or faint giant type marked aria-hidden="true"). ${k.height ? `Every text block must sit fully inside the ${k.width}x${k.height} canvas with at least 6% margins; size display type so the longest line fits (a 12-letter word at 140px is about 1000px wide).` : 'Nothing may cause sideways scroll at 360px.'}
@@ -122,7 +128,7 @@ ${k.height ? '' : `- Build it to hold on every screen (DI renders it at 1440 and
 - Make the type do the work: a real display scale (the hero at least 3x body), tight tracking on big type, balanced line breaks, one accented word at most.
 - Draw what you need: icons, illustrations, product UI, charts, patterns and logos in inline SVG and CSS, consistent in stroke and corner.
 - Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea, never for a product screen, app UI, dashboard or screenshot: an image model draws those as smudged fake text, so build them in HTML/CSS/SVG.
-- Copy: write it like the brand's best copywriter, from the brief's real details (the brief's style words, like "moody" or "calm, premium", describe the look; never print them): one concrete promise, proof, and buttons named by what the reader gets. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
+- Copy: write it like the brand's best copywriter, from the brief's real details (the brief's style words, like "moody" or "calm, premium", describe the look; never print them, and never print the brief itself, like "Poster for X, a ..."): one concrete promise, proof, and buttons named by what the reader gets. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
 - ${GROUNDED.has(k.id) ? TRUTH : 'Data: realistic sample data that fits the brief (names, figures, dates) belongs on a product screen; never name real companies or people as customers.'}
 - Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.
 - Bold never breaks the basics, and DI checks each one in a real browser: text at 4.5:1 against what is actually behind it (small grey labels and text on accent fills fail first); buttons, links and nav items at least 44px tall; no element wider than ${k.height ? 'the canvas' : 'the viewport'}; every word fits its box at its size; reading text left-aligned.`;
@@ -175,7 +181,7 @@ export function buildSystemPrompt(plan: StudioPlan, concept: StudioConcept, kind
     learned.language ? `\n${learned.language}` : '',
     '',
     ref ? `${'block' in ref ? ref.block : referenceBlock(ref.card, ref.named)}\n` : '',
-    AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id)),
+    AGENT_CRAFT(kind, tasteDials(kind, plan.brandName, concept.id, concept.mode)),
     '',
     `SKILLS DI SELECTED FOR THIS JOB (${topic.skills.map((s) => s.name).join(', ')}):
 ${[...packRules, ...topic.guidance.split('\n')].filter(Boolean).slice(0, 22).map((r) => `- ${r}`).join('\n')}`,
@@ -243,7 +249,10 @@ export function stitch(prev: string, cont: string): string {
  * Turns the agent's <img data-di-photo="..."> requests into DI's generated photos: each gets its image URL (sized to
  * how it is shown), a token-coloured backdrop while it loads, and DI's one-at-a-time loader. Nothing breaks without JS.
  */
-export const PHOTO_CSS = '<style id="di-photo">img[data-di-src]{background:linear-gradient(135deg,var(--color-accent-subtle,#ddd),var(--color-surface-sunken,#eee));color:transparent}img[data-di-src]:not([src]){content:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}</style>';
+/** What a photo slot shows before (or instead of) its photo: a soft two-tone glow in the brand's colours with a fine
+ *  grain, so a slow or failed photo still reads as a deliberate image rather than an empty grey box. */
+export const PHOTO_ART = `${noiseTile(0.07)},radial-gradient(120% 90% at 18% 12%,color-mix(in oklab,var(--color-accent,#b5651d) 34%,transparent),transparent 62%),radial-gradient(90% 80% at 88% 92%,color-mix(in oklab,var(--color-secondary,var(--color-accent,#b5651d)) 26%,transparent),transparent 66%),linear-gradient(160deg,var(--color-surface-sunken,#ece6df),var(--color-accent-subtle,#e2d6c9))`;
+export const PHOTO_CSS = '<style id="di-photo">img[data-di-src]{background:' + PHOTO_ART + ';color:transparent}img[data-di-src]:not([src]){content:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}</style>';
 
 export function withPhotos(html: string, concept: StudioConcept): string {
   let n = 0;
@@ -276,7 +285,7 @@ export const fluidKind = (k?: { responsive: boolean; height?: number }) => (k ? 
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
-  const out = withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(photoNotes(html), concept)).html).html)).html), responsive);
+  const out = withFinish(withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(photoNotes(html), concept)).html).html)).html), responsive), concept);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }

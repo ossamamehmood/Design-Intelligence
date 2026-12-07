@@ -75,6 +75,7 @@ const mean = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + 
 async function one(browser: Browser, base: string, side: string, b: (typeof BENCH)[number], run: number, shots: string): Promise<Row> {
   const g = await generate(b.brief, b.kind, base);
   if (!g.html) return { id: b.id, kind: b.kind, family: b.family, side, run, ok: false, seconds: g.seconds, error: g.error };
+  if (shots) fs.writeFileSync(path.join(shots, `${side}-${b.id}-${run}.html`), g.html);
   const a = await audit(browser, g.html, b.kind, shots ? path.join(shots, `${side}-${b.id}-${run}.png`) : undefined, { fonts: true });
   const c = a.jpeg ? await critique(a.jpeg, { brief: b.brief }).catch(() => null) : null;
   const server = Number(g.done?.quality ?? 0);

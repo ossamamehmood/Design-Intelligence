@@ -55,7 +55,7 @@ export interface RankParts { prior: number; measured: number; live: number; lear
 /** Score one free model for one format. Higher is better. */
 export function rankModel(provider: string, model: string, kind: string, learnedBonus = 0, now = Date.now()): RankParts {
   const r = designRank(model);
-  const prior = r >= 100 ? -14 : r >= 50 ? 0 : 24 - 2.5 * r;
+  const prior = r >= 100 ? -14 : r >= 80 ? -10 : r >= 50 ? 0 : 24 - 2.5 * r;
 
   let measured = 0;
   let observed = 0;
