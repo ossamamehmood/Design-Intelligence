@@ -1,0 +1,546 @@
+{
+  "at": "2026-12-07T21:16:25.630Z",
+  "label": "skills-pin",
+  "runs": 2,
+  "build": {
+    "designs": 12,
+    "finished": 12,
+    "score": 63.6,
+    "critic": 4.9,
+    "audit": 64.9,
+    "seconds": 130.1,
+    "byFormat": {
+      "dashboard": 59.5,
+      "landing": 67,
+      "mobile": 54
+    },
+    "byFamily": {
+      "luxe": 60.5,
+      "soft": 63.3,
+      "structured": 64.8
+    }
+  },
+  "against": {
+    "designs": 12,
+    "finished": 12,
+    "score": 65.8,
+    "critic": 5.2,
+    "audit": 69.3,
+    "seconds": 119.8,
+    "byFormat": {
+      "dashboard": 65.5,
+      "landing": 65.3,
+      "mobile": 68
+    },
+    "byFamily": {
+      "luxe": 70.5,
+      "soft": 68.3,
+      "structured": 62.5
+    }
+  },
+  "rows": [
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 174,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 95,
+      "audit": 62,
+      "critic": 3,
+      "score": 54,
+      "worst": "headline breaks mid-word across lines",
+      "issues": [
+        "5 text elements below WCAG AA contrast (worst 3.04:1 on \"Bookkeeping for small agencies.\"). Raise contrast using the token text colours.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "The page script throws \"Uncaught SyntaxError: Invalid or unexpected token\". Fix it so every interaction works (check each element exists before using it)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 97,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 76,
+      "critic": 5,
+      "score": 69,
+      "worst": "Empty lower canvas with no pricing content",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 2.98:1 on \"Talk to us\"). Raise contrast using the token text colours.",
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 169,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 87,
+      "audit": 90,
+      "critic": 6,
+      "score": 74,
+      "worst": "Hero image is cropped too tight and feels stock",
+      "issues": [
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 196,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 94,
+      "audit": 62,
+      "critic": 5,
+      "score": 64,
+      "worst": "Empty placeholder box where product should be",
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 2.97:1 on \"Privacy First\"). Raise contrast using the token text colours.",
+        "3 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text collides with other text: \"Decision point recorded at T+0:15.\" and \"Action item: Review security protocols.\"; \"Linked Note: Q3 Roadmap Sync\" and \"Linked Note: Security Audit Checklist\"; \"Action item: Review security protocols.\" and \"Follow-up required on integration scope.\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 219,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 66,
+      "critic": 6,
+      "score": 72,
+      "worst": "Large empty band below the hero",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 1.12:1 on \"Choose your cadence\"). Raise contrast using the token text colours.",
+        "16 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"Skip to main content\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 155,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 95,
+      "audit": 73,
+      "critic": 6,
+      "score": 72,
+      "worst": "excessive whitespace between headline and body",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 1.00:1 on \"How it works\"). Raise contrast using the token text colours.",
+        "8 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 127,
+      "model": "DI free · ovh:nemotron3-omni-30b",
+      "server": 85,
+      "audit": 65,
+      "critic": 4,
+      "score": 58,
+      "worst": "identical card rows feel templated",
+      "issues": [
+        "13 text elements below WCAG AA contrast (worst 4.38:1 on \"22°C\"). Raise contrast using the token text colours.",
+        "74% of text is centred. Left-align reading content.",
+        "6 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 104,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 90,
+      "audit": 62,
+      "critic": 6,
+      "score": 68,
+      "worst": "weak visual hierarchy in hero section",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 1.44:1 on \"Book a class\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "8 gradient surfaces. Keep one focal gradient; make the rest flat brand surfaces.",
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "10 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 61,
+      "model": "DI free · ovh:Qwen3.5-397B-A17B",
+      "server": 93,
+      "audit": 59,
+      "critic": 6,
+      "score": 68,
+      "worst": "pricing page shows a transaction table instead",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 3.26:1 on \"/ mo\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "16 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text collides with other text: \"Yes. Tidewell supports one-click migra…\" and \"Do you handle sales tax calculations?\"; \"Tidewell automatically calculates sale…\" and \"Is my financial data secure?\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 102,
+      "model": "DI free · chat-at:default",
+      "server": 61,
+      "audit": 76,
+      "critic": 3,
+      "score": 49,
+      "worst": "placeholder feature text and empty canvas",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 3.79:1 on \"View Plans\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "The main headline is set in inter, a default sans, while the direction chose inter tight. Use var(--font-display) for display text.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 117,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 85,
+      "audit": 55,
+      "critic": 5,
+      "score": 60,
+      "worst": "Every screen repeats the same greeting and card row",
+      "issues": [
+        "31 text elements below WCAG AA contrast (worst 4.18:1 on \"Good Morning\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text collides with other text: \"Tired\" and \"Calm\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 150,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 84,
+      "audit": 72,
+      "critic": 6,
+      "score": 69,
+      "worst": "three near-identical screens feel like one template",
+      "issues": [
+        "3 text elements below WCAG AA contrast (worst 4.23:1 on \"4:32 remaining\"). Raise contrast using the token text colours.",
+        "3 separate pieces of text share the largest size in the first screen (\"Morning Clarity: 10 Minutes\", \"Morning Clarity\", \"Morning Clarity Complete\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Text runs off the canvas and gets cut: \"Start Morning Clarity Session\", \"Active Session: Focus on Breath\", \"Session Complete: Calm Achieved\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 124,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 91,
+      "audit": 62,
+      "critic": 4,
+      "score": 58,
+      "worst": "vast empty left half with no composition",
+      "issues": [
+        "9 text elements below WCAG AA contrast (worst 1.97:1 on \"Efficiency: 92.1%\"). Raise contrast using the token text colours.",
+        "h1 is only 1.3x body size. Make the main heading at least 2.5x body.",
+        "The biggest text (29 px) is barely bigger than the next level (24 px). Make the focal line at least 1.3x the next size so the eye knows where to start.",
+        "Text runs off the canvas and gets cut: \"Daily Output vs. Forecast\", \"Day 1\", \"Day 30\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 178,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 93,
+      "audit": 65,
+      "critic": 6,
+      "score": 70,
+      "worst": "Weak hierarchy confuses focus.",
+      "issues": [
+        "8 text elements below WCAG AA contrast (worst 1.07:1 on \"just now\"). Raise contrast using the token text colours.",
+        "h1 is only 1.6x body size. Make the main heading at least 2.5x body.",
+        "The page script throws \"Uncaught TypeError: Cannot read properties of null (reading 'querySelectorAll')\". Fix it so every interaction works (check each element exists before using it)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 139,
+      "model": "DI free · ovh:Qwen3.5-9B",
+      "server": 100,
+      "audit": 76,
+      "critic": 6,
+      "score": 74,
+      "worst": "empty band of canvas at bottom",
+      "issues": [
+        "12 text elements below WCAG AA contrast (worst 3.12:1 on \"Core Engine\"). Raise contrast using the token text colours.",
+        "9 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 106,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 93,
+      "audit": 76,
+      "critic": 4,
+      "score": 62,
+      "worst": "Right half of hero is dead empty space",
+      "issues": [
+        "5 text elements below WCAG AA contrast (worst 2.82:1 on \"Action item:\"). Raise contrast using the token text colours.",
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 167,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 89,
+      "audit": 83,
+      "critic": 6,
+      "score": 73,
+      "worst": "Weak hierarchy confuses message.",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 1.12:1 on \"Talk to us\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 93,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 86,
+      "audit": 52,
+      "critic": 6,
+      "score": 65,
+      "worst": "massive empty right band wastes canvas",
+      "issues": [
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Horizontal overflow at 1440px wide. Fix elements wider than the viewport.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"Close\", \"How it works\", \"The coffee\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 100,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 78,
+      "audit": 52,
+      "critic": 6,
+      "score": 63,
+      "worst": "Hero band sits empty on the right",
+      "issues": [
+        "16 text elements below WCAG AA contrast (worst 2.57:1 on \"Map view\"). Raise contrast using the token text colours.",
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"Classes\", \"Schedule\", \"Teachers\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 94,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 96,
+      "audit": 76,
+      "critic": 6,
+      "score": 73,
+      "worst": "Weak hierarchy confuses main message.",
+      "issues": [
+        "14 text elements below WCAG AA contrast (worst 4.38:1 on \"Kindred\"). Raise contrast using the token text colours.",
+        "14 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 75,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 97,
+      "audit": 65,
+      "critic": 4,
+      "score": 61,
+      "worst": "Cards dominate with no visual hierarchy",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 4.22:1 on \"Export CSV\"). Raise contrast using the token text colours.",
+        "h1 is only 1.3x body size. Make the main heading at least 2.5x body.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Farm Layout & Output\", \"Open Maintenance Tickets\", \"Inverter 4: High Temp Alert\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 109,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 95,
+      "audit": 69,
+      "critic": 4,
+      "score": 61,
+      "worst": "empty lower canvas with no visual weight",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 4.21:1 on \"▲ +4.2%\"). Raise contrast using the token text colours.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"Operational Health\", \"Inverter 3 reporting minor shading det…\", \"System Nominal: All primary components…\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 89,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 88,
+      "audit": 44,
+      "critic": 3,
+      "score": 48,
+      "worst": "repeated card rows feel like an AI template",
+      "issues": [
+        "23 text elements below WCAG AA contrast (worst 4.38:1 on \"Start\"). Raise contrast using the token text colours.",
+        "81% of text is centred. Left-align reading content.",
+        "h1 is only 1.3x body size. Make the main heading at least 2.5x body.",
+        "The page script throws \"Uncaught SyntaxError: Unexpected token 'var'\". Fix it so every interaction works (check each element exists before using it).",
+        "Text runs off the canvas and gets cut: \"A gentle start designed for the quiet …\", \"Home\", \"Library\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 53,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 96,
+      "audit": 72,
+      "critic": 5,
+      "score": 67,
+      "worst": "Cards repeat with no visual rhythm",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 4.38:1 on \"Start Session\"). Raise contrast using the token text colours.",
+        "Text runs off the canvas and gets cut: \"Breathe in. Breathe out.\", \"Start your day with gentle awareness.\", \"Consistency, naturally tracked.\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    }
+  ]
+}

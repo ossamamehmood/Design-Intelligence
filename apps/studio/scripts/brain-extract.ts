@@ -27,6 +27,8 @@ const JOBS: Record<string, { task: string; deliverables: string[]; topics: strin
 
 // Hand-picked rules from the web-craft skills the planner would not rank first, pinned ahead of the plan so they
 // reach the designer prompt. Only rules a one-shot generator can act on (no agent workflow, no tool calls).
+// Landing pages only: on the bench these lifted landing scores, while the same idea on dashboards and mobile
+// screens scored lower, so other jobs keep their planned skills until a rule set beats them there.
 const PINNED: Record<string, Array<{ skill: string; rules: string[] }>> = {
   landing: [
     { skill: 'designed-not-generated', rules: [
@@ -42,49 +44,6 @@ const PINNED: Record<string, Array<{ skill: string; rules: string[] }>> = {
     ] },
     { skill: 'award-caliber-sites', rules: [
       'One easing family for the page; bigger things move slower; staggers of 20-80ms; animate only transform, opacity and clip-path.',
-    ] },
-  ],
-  app: [
-    { skill: 'interface-polish', rules: [
-      'Every interactive element has hover, :focus-visible, active and disabled states that look deliberate.',
-      'Tabular numerals for numbers that change or line up; align numbers right in tables.',
-    ] },
-    { skill: 'designed-not-generated', rules: [
-      'One primary button style and one radius per nesting level; never a card inside a card or emoji used as icons.',
-    ] },
-  ],
-  dashboard: [
-    { skill: 'interface-polish', rules: [
-      'Tabular numerals for every figure; numbers right-aligned in tables; units and deltas set smaller than the value.',
-      'Every interactive element has hover, :focus-visible and active states.',
-    ] },
-    { skill: 'designed-not-generated', rules: [
-      'One radius per nesting level, never a card inside a card; no decorative status dots that mean nothing.',
-    ] },
-  ],
-  mobile: [
-    { skill: 'interface-polish', rules: [
-      'Tap targets at least 44px tall with 8px between them; pressed states on every control.',
-    ] },
-  ],
-  email: [
-    { skill: 'designed-not-generated', rules: [
-      'One primary button, a verb and an object; never invented numbers, quotes or logo walls.',
-    ] },
-  ],
-  system: [
-    { skill: 'designed-not-generated', rules: [
-      'All tokens as custom properties on :root; one radius per nesting level; one primary button style.',
-      ':focus-visible styles on every interactive component and a prefers-reduced-motion fallback.',
-    ] },
-  ],
-  motion: [
-    { skill: 'award-caliber-sites', rules: [
-      'One easing family; bigger things move slower; stagger related items 20-80ms apart.',
-      'Animate only transform, opacity, clip-path and shader uniforms; never width, height, top or left, and never transition: all.',
-    ] },
-    { skill: 'scroll-pointer-motion', rules: [
-      'Scroll and pointer effects stay inside their own section, rest under prefers-reduced-motion and never hide content when scripts are off.',
     ] },
   ],
 };
