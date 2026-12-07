@@ -34,3 +34,8 @@ test('only short briefs get a director, and grounded formats keep facts to the b
   assert.match(directorPrompt('poster', 'Jazz night', { grounded: true }).system, /COMPOSITION:/);
   assert.match(directionBlock('AUDIENCE: a'), /Never print these notes/);
 });
+
+test('a model measured weak at pages starts lower for pages only', async () => {
+  const { rankModel } = await import('../lib/modelRank');
+  assert.ok(rankModel('chat-at', 'default', 'landing').prior < rankModel('chat-at', 'default', 'poster').prior);
+});

@@ -17,7 +17,9 @@ test('a sealed key opens only on the server, and hides the key', () => {
 
 test('a changed or foreign sealed key does not open', () => {
   const s = sealKey(KEY);
-  const flipped = s.slice(0, -3) + (s.endsWith('A') ? 'B' : 'A') + s.slice(-2);
+  const at = s.length - 3;
+  const flipped = s.slice(0, at) + (s[at] === 'A' ? 'B' : 'A') + s.slice(at + 1);
+  assert.notEqual(flipped, s);
   assert.equal(unsealKey(flipped), null);
   assert.equal(unsealKey('dik1.' + Buffer.from('nope').toString('base64url')), null);
   assert.equal(unsealKey(KEY), null);
