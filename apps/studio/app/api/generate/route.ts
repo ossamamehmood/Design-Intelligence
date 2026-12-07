@@ -66,6 +66,10 @@ const FIRST_TOKEN_MS = Number(process.env.DI_FIRST_TOKEN_MS ?? 90_000);
 const MIN_QUALITY = 35; // below this a design counts as a failed attempt while time allows another
 const GOOD_QUALITY = 88; // a raced design this good ends the race at once
 const RACE_GRACE_MS = 20_000;
+// When every design in so far is thin for its format (a deck of bare headings, say), a richer lane still writing is
+// worth a longer wait: fast models often finish first with a sketch while a stronger one is mid-way through.
+const THIN_GRACE_MS = 45_000;
+const isThin = (q: { issues: string[] }) => q.issues.some((i) => /\bthin for this format\b/i.test(i));
 const ALT_WAIT_MS = Number(process.env.DI_ALT_WAIT_MS ?? 60_000); // after the design is sent, how long a second model may still finish its own // after the first finished design, how long a slower one may still beat it
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -269,7 +273,8 @@ export async function POST(req: Request) {
       let kept = false; // the client kept a failed lane's part-design (a relay): the next lane continues it
       const results: Array<{ lane: Lane; html: string; q: ReturnType<typeof scoreDesign>; calls: number; ttft: number; ms: number }> = [];
       let firstResultAt = 0;
-      const enough = () => results.some((r) => r.q.score >= GOOD_QUALITY) || (results.length > 0 && (running.size === 0 || Date.now() - firstResultAt > RACE_GRACE_MS));
+      const grace = () => (results.length && results.every((r) => isThin(r.q)) ? THIN_GRACE_MS : RACE_GRACE_MS);
+      const enough = () => results.some((r) => r.q.score >= GOOD_QUALITY) || (results.length > 0 && (running.size === 0 || Date.now() - firstResultAt > grace()));
       // The visible stream follows one lane; when it fails, the next running lane takes over from what it has.
       const lead = (sig: string | null) => {
         leader = sig;
@@ -429,7 +434,7 @@ export async function POST(req: Request) {
         }
         if (!inflight.size) break;
         // Wake when a lane ends, or when the grace for a slower, possibly better design runs out.
-        await Promise.race([...inflight, ...(firstResultAt ? [sleep(Math.max(0, RACE_GRACE_MS - (Date.now() - firstResultAt)) + 10)] : [])]);
+        await Promise.race([...inflight, ...(firstResultAt ? [sleep(Math.max(0, grace() - (Date.now() - firstResultAt)) + 10)] : [])]);
       }
       // Best mode: a slower lane still writing may become the runner-up the Studio's vision critic compares.
       const awaitAlternate = body.best && body.runnerUp !== false && !refining && inflight.size > 0 && !req.signal.aborted;
