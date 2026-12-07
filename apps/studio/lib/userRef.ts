@@ -102,7 +102,7 @@ async function screenshotLayout(raw: string, signal: AbortSignal): Promise<strin
 
 /**
  * A public page's HTML and its stylesheets. Frameworks split CSS into many small files and the theme (the colour and
- * font variables) is often in a late one, so DI reads up to twenty in parallel and follows their @imports once.
+ * font variables) is often in a late one, so DI reads up to 48 in parallel and follows their @imports once.
  */
 export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string; sheets: number; links: number } | null> {
   const url = safeUrl(raw);
@@ -118,7 +118,7 @@ export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url
       const u = safeUrl(new URL(h.replace(/&amp;/g, '&'), base).toString());
       return u ? { u, css: await get(u, 600_000, signal).catch(() => '') } : null;
     }));
-  const first = (await read(hrefs, url, 20)).filter((x): x is { u: URL; css: string } => !!x && !!x.css);
+  const first = (await read(hrefs, url, 48)).filter((x): x is { u: URL; css: string } => !!x && !!x.css);
   const imports = first.flatMap((x) => [...x.css.matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/gi)].map((m) => new URL(m[1], x.u).toString())).filter((h) => !/fonts\.googleapis/.test(h));
   const more = imports.length ? (await read(imports, url, 4)).filter((x): x is { u: URL; css: string } => !!x && !!x.css) : [];
   const all = [...first, ...more];

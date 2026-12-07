@@ -177,11 +177,15 @@ export function cleanFamily(raw: string): string {
 /** The free Google font DI loads for one of the site's fonts, or undefined when there is no good match. */
 export function freeFont(name: string): string | undefined {
   const n = cleanFamily(name);
-  const exact = [...GOOGLE].find((g) => g.toLowerCase() === n.toLowerCase());
-  if (exact) return exact;
-  const base = [...GOOGLE].find((g) => g.toLowerCase() === n.replace(/\s+(display|text|pro|sans)$/i, '').toLowerCase());
-  if (base) return base;
-  return STAND_IN.find(([r]) => r.test(n))?.[1];
+  // Build tools join words ("GeistSans", "GeistMono"): try the name as written and with its words split.
+  const split = n.replace(/([a-z])([A-Z])/g, '$1 $2');
+  for (const v of [n, split]) {
+    const exact = [...GOOGLE].find((g) => g.toLowerCase() === v.toLowerCase());
+    if (exact) return exact;
+    const base = [...GOOGLE].find((g) => g.toLowerCase() === v.replace(/\s+(display|text|pro|sans|ui)$/i, '').toLowerCase());
+    if (base) return base;
+  }
+  return STAND_IN.find(([r]) => r.test(n) || r.test(split))?.[1];
 }
 
 /** Google Fonts stylesheet URL for some families (weights only where the family has them). */
@@ -298,7 +302,7 @@ export function referenceTokens(html: string, css: string): RefTokens {
   const ranked = [...fam.entries()].sort((a, b) => b[1] - a[1]).map(([f]) => f);
   if (ranked.length) out.fontNames = ranked.slice(0, 4);
   const mono = ranked.find((f) => /mono|code|courier/i.test(f));
-  const prose = ranked.filter((f) => f !== mono);
+  const prose = ranked.filter((f) => !/mono|code|courier/i.test(f));
   const bodyFont = prose.map(freeFont).find(Boolean);
   const displayFont = prose.slice(0, 3).map(freeFont).find((f) => f && f !== bodyFont) ?? bodyFont;
   if (bodyFont) { out.body = bodyFont; out.display = displayFont; }
