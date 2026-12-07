@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
 };
 
-const UPDATED = '6 December 2026';
+const UPDATED = '7 December 2026';
 
 const sections: LegalSection[] = [
   {
@@ -70,6 +70,7 @@ const sections: LegalSection[] = [
           <li>probe, attack or bypass the Service&apos;s security, or use it to reach private networks;</li>
           <li>break the usage policies of the AI providers whose models the Service uses.</li>
         </ul>
+        <p>The same rules apply to designs you share or publish with a link. You are responsible for who you give a link to and for what it shows. We can&apos;t read shared designs, but we may take down a link reported to break these rules.</p>
         <p>We may refuse requests, remove access or block traffic that breaks these rules.</p>
       </>
     ),

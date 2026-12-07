@@ -14,6 +14,10 @@ import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { regenerate, replaceImage } from '@/lib/client/region';
 import { placeInScene } from '@/lib/client/scene';
+import { shareDesign, unshare, type ShareLinks } from '@/lib/client/share';
+import { wireframe } from '@/lib/wireframe';
+import GitHubDialog from './GitHubDialog';
+import VoiceButton from '@/components/VoiceButton';
 import { restoreAssets, stashAssets } from '@/lib/assets';
 import { removeBackground } from '@/lib/client/cutout';
 import { loadImage } from '@/lib/client/images';
@@ -173,6 +177,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   pickingRef.current = picking;
   const [instruction, setInstruction] = useState('');
   const [exportOpen, setExportOpen] = useState(false);
+  const [wire, setWire] = useState(false);
+  const [ghOpen, setGhOpen] = useState(false);
+  const [shared, setShared] = useState<(ShareLinks & { vid?: string }) | null>(null);
   const [busyExport, setBusyExport] = useState('');
   const [toast, setToast] = useState('');
   const [rating, setRating] = useState(0);
@@ -200,7 +207,18 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   useEffect(() => {
     const k = loadKeys();
     setKeys(k);
-    setProjects(loadProjects());
+    const all = loadProjects();
+    setProjects(all);
+    const asked = params.get('project');
+    const p = asked ? all.find((x) => x.id === asked) : undefined;
+    if (p) {
+      setProject(p);
+      setVIndex(p.versions.length - 1);
+      setPlan(p.plan ?? null);
+      setKind(p.kind);
+      setBrief(p.brief);
+      setStatus('done');
+    }
     setCritic(loadSettings().critique !== false);
     setAutoCritic(loadSettings().autoCritic !== false);
     setSound(loadSettings().sound !== false);
@@ -731,6 +749,37 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const name = slug(plan?.brandName ?? project?.title ?? 'design');
   const isSlides = /class="[^"]*\bdi-slide\b/.test(html);
 
+  /** Share for review (comments) or publish as a live page: one encrypted link, two views. */
+  const doShare = async (how: 'review' | 'live' | 'stop') => {
+    if (how === 'stop') {
+      if (!shared) return;
+      const ok = await unshare(shared.id, shared.owner);
+      if (ok) setShared(null);
+      return say(ok ? 'That link is gone. Anyone who opens it now sees that it was removed.' : 'Could not remove the link. Try again in a minute.');
+    }
+    if (!html) return;
+    const vid = version?.id;
+    let s = shared && shared.vid === vid ? shared : null;
+    if (!s) {
+      setBusyExport('share');
+      const r = await shareDesign({ title: plan?.brandName ?? project?.title ?? 'Design', kind: kindInfo.label, html }, { width: kindInfo.width, height: kindInfo.height ?? null });
+      setBusyExport('');
+      if ('error' in r) return say(r.error);
+      s = { ...r, vid };
+      setShared(s);
+      try {
+        const all = JSON.parse(localStorage.getItem('di-shares') ?? '[]') as unknown[];
+        localStorage.setItem('di-shares', JSON.stringify([{ id: r.id, owner: r.owner, review: r.review, at: Date.now(), title: plan?.brandName ?? project?.title ?? 'Design' }, ...all].slice(0, 100)));
+      } catch {
+        /* storage full or off: the link still works */
+      }
+      track({ kind: 'export', job: project?.kind ?? kind, format: 'share', ...designOf(plan) });
+    }
+    const link = how === 'review' ? s.review : s.live;
+    await navigator.clipboard.writeText(link).catch(() => undefined);
+    say(how === 'review' ? `Review link copied. People can comment on it, pinned to a spot. ${link}` : `Live page published and copied: ${link}`);
+  };
+
   const doExport = async (what: string) => {
     if (!html) return;
     setBusyExport(what);
@@ -915,13 +964,19 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         </div>
         <div className="st-actions">
           {modelLine && <span className="model-pill mono" title="Model that wrote the current design">{modelLine}</span>}
+          <a className="btn btn-sm btn-ghost" href="/canvas" title="One brief, a matched set of designs side by side">Canvas</a>
+          {html && (
+            <button type="button" className={`btn btn-sm btn-ghost${wire ? ' on' : ''}`} aria-pressed={wire} onClick={() => setWire((w) => !w)} title="Structure only: no colour, photos or brand fonts">
+              Wireframe
+            </button>
+          )}
           <ThemeToggle />
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setKeysOpen(true)}>
             <span className="led ok" aria-hidden="true" />
             {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''} + free` : 'Free models'}
           </button>
           <div className="menu-wrap">
-            <button type="button" className="btn btn-sm btn-signal" disabled={!html} onClick={() => setExportOpen((o) => !o)} aria-expanded={exportOpen} aria-haspopup="menu">
+            <button type="button" className="btn btn-sm btn-signal" disabled={!html || wire} title={wire ? 'Leave the wireframe view to export' : undefined} onClick={() => setExportOpen((o) => !o)} aria-expanded={exportOpen} aria-haspopup="menu">
               Export
             </button>
             {exportOpen && html && (
@@ -957,6 +1012,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button role="menuitem" onClick={() => doExport('html-offline')}>HTML, fonts inside</button>
                 <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>
                 <button role="menuitem" onClick={() => doExport('react')}>React component (.tsx)</button>
+                <p className="menu-h">Share</p>
+                <button role="menuitem" onClick={() => void doShare('review')}>Review link with comments</button>
+                <button role="menuitem" onClick={() => void doShare('live')}>Publish to a live URL</button>
+                {shared && <button role="menuitem" onClick={() => void doShare('stop')}>Stop sharing the last link</button>}
+                <button role="menuitem" onClick={() => setGhOpen(true)}>New GitHub repository (with Pages)</button>
                 <p className="menu-h">Design tokens</p>
                 <button role="menuitem" onClick={() => doExport('tokens-css')}>CSS variables</button>
                 <button role="menuitem" onClick={() => doExport('tokens-json')}>JSON (DTCG)</button>
@@ -995,9 +1055,12 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                   placeholder="Name it, say who it's for and how it should feel. Add colours, fonts, headlines: DI keeps your words exactly."
                 />
               </label>
-              <button type="button" className="link-btn" onClick={() => setBrief(EXAMPLES[kind] ?? EXAMPLES.landing)}>
-                Try an example
-              </button>
+              <div className="brief-tools">
+                <button type="button" className="link-btn" onClick={() => setBrief(EXAMPLES[kind] ?? EXAMPLES.landing)}>
+                  Try an example
+                </button>
+                <VoiceButton lang={lang ? LANGS.find((l) => l.code === lang)?.code : undefined} onText={(t) => setBrief((b) => (b.trim() ? `${b.trim()} ${t}` : t))} />
+              </div>
 
               <div className="fld ref-fld kit-fld">
                 <span>Brand kit <i className="muted">(optional)</i></span>
@@ -1341,7 +1404,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               )}
             </>
           ) : html ? (
-            <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} onPicked={onPicked} />
+            wire ? (
+              <Preview key="wire" html={wireframe(html)} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} interactive={false} title="Wireframe view" />
+            ) : (
+              <Preview ref={pv} html={html} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} onReady={onReady} onEdited={onEdited} onPicked={onPicked} />
+            )
           ) : streamingNoHtml && draft ? (
             <>
               <Preview key="draft" html={draft} width={width} height={kindInfo.height} fit={kindInfo.height ? 'contain' : 'width'} />
@@ -1562,6 +1629,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         )}
       </aside>
 
+      <GitHubDialog open={ghOpen} onClose={() => setGhOpen(false)} html={html} title={plan?.brandName ?? project?.title ?? 'DI design'} kind={kindInfo.label} />
       <KeysDialog open={keysOpen} keys={keys} providers={providers} onChange={updateKeys} onClose={() => setKeysOpen(false)} cooldown={typeof window === 'undefined' ? {} : loadCooldown()} />
       {busyExport && <div className="toast mono" role="status">Exporting {busyExport}…</div>}
       {toast && !busyExport && <div className="toast" role="status">{toast}</div>}

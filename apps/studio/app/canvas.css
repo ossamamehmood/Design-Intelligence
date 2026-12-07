@@ -1,0 +1,46 @@
+/* The canvas page: a brief on the left, an infinite board of frames on the right. */
+.cv { height: 100vh; display: flex; flex-direction: column; background: var(--ink); color: var(--paper); }
+.cv-top { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.cv-top h1 { font-size: 15px; margin: 0; }
+.cv-brand { color: var(--mute); text-decoration: none; font-size: 13px; }
+.cv-tools { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.cv-tools button { font: inherit; font-size: 13px; background: transparent; color: var(--paper); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.cv-tools button.on { border-color: var(--signal); color: var(--signal); }
+.cv-tools .mono { font-size: 12px; color: var(--mute); min-width: 44px; text-align: center; }
+.cv-body { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
+.cv-side { border-right: 1px solid var(--line); padding: 18px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.cv-side form { display: flex; flex-direction: column; gap: 14px; }
+.cv-fld { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--mute); }
+.cv-fld textarea, .cv-fld select { font: inherit; font-size: 14px; color: var(--paper); background: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px; resize: vertical; }
+.cv-presets { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.cv-presets legend { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.cv-presets label { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.cv-presets label.on { border-color: var(--signal); background: var(--signal-soft); }
+.cv-presets input { grid-row: span 2; margin-top: 3px; accent-color: var(--signal); }
+.cv-presets small { color: var(--mute); font-size: 12px; }
+.cv-go { font: inherit; font-weight: 600; background: var(--signal); color: var(--signal-ink); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.cv-msg { margin: 0; font-size: 13px; }
+.cv-fine { margin: 0; font-size: 12px; color: var(--faint); }
+.cv-dir { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.cv-dir div { display: flex; flex-direction: column; }
+.cv-dir small { color: var(--mute); font-size: 12px; }
+.cv-sw { width: 28px; height: 28px; border-radius: 8px; flex: none; }
+.cv-vp { position: relative; overflow: hidden; cursor: grab; background-color: var(--ink); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px; touch-action: none; }
+.cv-vp:active { cursor: grabbing; }
+.cv-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute); padding: 40px; text-align: center; margin: 0; }
+.cv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cv-frame { position: absolute; }
+.cv-frame-bar { position: absolute; bottom: 100%; left: 0; right: 0; display: flex; gap: 0.5em; align-items: center; padding-bottom: 0.5em; white-space: nowrap; color: var(--paper); overflow: hidden; }
+.cv-frame-bar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.cv-frame-bar span { flex: none; }
+.cv-frame-bar button { flex: none; }
+.cv-frame-bar span { color: var(--mute); }
+.cv-frame-bar button { font: inherit; background: transparent; color: var(--paper); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.15em 0.7em; cursor: pointer; }
+.cv-frame-bar span { margin-right: auto; }
+.cv-frame-art { position: relative; overflow: hidden; background: #fff; border-radius: 8px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+.cv-frame-art iframe { display: block; border: 0; pointer-events: none; }
+.cv-frame.failed .cv-frame-art { outline: 2px solid var(--bad); }
+.cv-wait { position: absolute; inset: 0; background: linear-gradient(100deg, #eef0f4 30%, #f8f9fb 50%, #eef0f4 70%); background-size: 200% 100%; animation: cv-shimmer 1.4s linear infinite; }
+@keyframes cv-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .cv-wait { animation: none; } }
+@media (max-width: 860px) { .cv-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .cv-side { border-right: 0; border-bottom: 1px solid var(--line); max-height: 45vh; } }

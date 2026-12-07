@@ -1441,3 +1441,15 @@ kbd {
 .lang-pick { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted, inherit); }
 .lang-pick span { white-space: nowrap; }
 .lang-pick .tp-select { flex: 1; min-width: 0; }
+
+/* Voice briefs */
+.voice { display: inline-flex; align-items: center; gap: 8px; }
+.voice-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; background: transparent; color: var(--paper); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.voice-btn.on { border-color: var(--bad); color: var(--bad); }
+.voice-btn.on svg { animation: voice-pulse 1s ease-in-out infinite alternate; }
+@keyframes voice-pulse { to { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .voice-btn.on svg { animation: none; } }
+.voice-err { color: var(--warn); font-size: 12px; }
+.brief-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gh-form { display: flex; flex-direction: column; gap: 14px; }
+.btn.on { border-color: var(--signal); color: var(--signal); }

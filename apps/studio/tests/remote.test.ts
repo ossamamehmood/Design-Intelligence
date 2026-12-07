@@ -119,3 +119,18 @@ test('skill tools: find_skills searches the scanned library, check_skill scores 
   assert.equal(nothing.result.isError, true);
   assert.match(nothing.result.content[0].text, /what the skill should teach/);
 });
+
+test('in-chat app: design tools point at the preview resource, which reads back as an MCP App', async () => {
+  const list = (await call('tools/list')) as any;
+  const design = list.result.tools.find((t: any) => t.name === 'design');
+  assert.equal(design._meta.ui.resourceUri, 'ui://di/design-preview.html');
+  assert.equal(design._meta['openai/outputTemplate'], 'ui://di/design-preview.skybridge.html');
+  assert.equal(list.result.tools.find((t: any) => t.name === 'list_formats')._meta, undefined);
+  const res = (await call('resources/list')) as any;
+  assert.deepEqual(res.result.resources.map((r: any) => r.mimeType), ['text/html;profile=mcp-app', 'text/html+skybridge']);
+  const read = (await call('resources/read', { uri: 'ui://di/design-preview.html' })) as any;
+  assert.match(read.result.contents[0].text, /ui\/initialize/);
+  assert.ok(read.result.contents[0]._meta.ui.csp.resourceDomains.includes('https://fonts.gstatic.com'));
+  const miss = (await call('resources/read', { uri: 'ui://nope' })) as any;
+  assert.equal(miss.error.code, -32002);
+});

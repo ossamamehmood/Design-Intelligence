@@ -12,6 +12,8 @@ export interface Space {
   id: string;
   /** Which endpoint paints; the first one with a prompt input when left out. */
   api?: string;
+  /** The endpoint's inputs, for Spaces whose /info can't be read (older Gradio): with these and `api`, DI calls it anyway. */
+  params?: Param[];
 }
 
 /** Best first: photographic quality, then speed. Licences allow commercial use of the pictures. */
@@ -57,12 +59,16 @@ async function plan(space: Space, signal?: AbortSignal): Promise<Plan | null> {
       const info = (await r.json()) as { named_endpoints?: Record<string, { parameters: Param[] }> };
       const eps = Object.entries(info.named_endpoints ?? {});
       const named = space.api ? eps.find(([n]) => n === space.api || n === `/${space.api}`) : eps.find(([, e]) => e.parameters.some((p) => /prompt/i.test(p.parameter_name ?? p.label ?? '') && !/neg/i.test(p.parameter_name ?? '')));
-      if (named) result = { base: `${origin}${prefix}`, api: named[0].replace(/^\//, ''), params: named[1].parameters };
-      break;
+      if (named) {
+        result = { base: `${origin}${prefix}`, api: named[0].replace(/^\//, ''), params: named[1].parameters };
+        break;
+      }
     } catch {
       /* try the other prefix */
     }
   }
+  // Gradio 4 serves /call at the root: a Space with known inputs is still callable when its /info can't be read.
+  if (!result && space.api && space.params?.length) result = { base: origin, api: space.api, params: space.params };
   plans.set(space.id, { at: Date.now(), plan: result });
   return result;
 }
