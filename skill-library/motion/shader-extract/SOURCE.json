@@ -1,0 +1,47 @@
+{
+  "source": "https://github.com/cth9191/site-clone/tree/f01d396b64afa07870c6fc6757a35b92993791e2/skills/shader-extract",
+  "repo": "https://github.com/cth9191/site-clone",
+  "branch": "main",
+  "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+  "path": "skills/shader-extract",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.903Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "ATTRIBUTION.md",
+    "LICENSE",
+    "SKILL.md",
+    "references/capture-backends.md",
+    "vendor/extractor/GUIDE.md",
+    "vendor/extractor/references/capture-backends.md",
+    "vendor/extractor/references/evidence-policy.md",
+    "vendor/extractor/references/operating-contract.md",
+    "vendor/extractor/references/qa-failure-policy.md",
+    "vendor/extractor/references/recon-kernel.md",
+    "vendor/extractor/references/replay-policy.md",
+    "vendor/extractor/references/shaders-com.md",
+    "vendor/extractor/references/source-analysis.md",
+    "vendor/extractor/references/surface-discovery.md",
+    "vendor/extractor/references/target-lock.md",
+    "vendor/extractor/references/three-shader-reconstruction.md",
+    "vendor/extractor/references/tool-capability-matrix.md",
+    "vendor/extractor/references/unicorn-studio.md",
+    "vendor/extractor/templates/extraction-report.md",
+    "vendor/extractor/templates/known-gaps.md",
+    "vendor/extractor/templates/qa-report.md",
+    "vendor/extractor/templates/replay-manifest.json",
+    "vendor/extractor/templates/run-state.json",
+    "vendor/extractor/templates/scout-card.json"
+  ],
+  "excluded": [
+    {
+      "path": "vendor/",
+      "files": 2,
+      "kb": 11,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the teardown itself runs in DI's reference reader (colours, fonts, radius from the live CSS)"
+  ]
+}

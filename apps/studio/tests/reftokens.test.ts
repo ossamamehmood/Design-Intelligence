@@ -1,7 +1,7 @@
 // A reference site's CSS read into DI design tokens.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { referenceTokens, cleanFamily, freeFont, fontsUrl, parseColour, tokensCss, tokensFromText } from '../lib/refTokens';
+import { referenceTokens, cleanFamily, describeTokens, freeFont, fontsUrl, parseColour, tokensCss, tokensFromText } from '../lib/refTokens';
 
 test('font names from build tools are cleaned and mapped to free fonts', () => {
   assert.equal(cleanFamily('__Inter_d65c78'), 'Inter');
@@ -122,4 +122,12 @@ test('fonts named by build tools with joined words map to the free family; code 
     code,pre,.k,.l{font-family:var(--font-geist-mono)} .m{font-family:"GeistMono Fallback"} body{font-family:var(--font-geist-sans)}`);
   assert.equal(t.body, 'Geist');
   assert.equal(t.mono, 'Geist Mono');
+});
+
+test('a font stand-in is credited to the site font it replaces, not the first one listed', () => {
+  const line = describeTokens({ display: 'Hanken Grotesk', body: 'Inter', fontNames: ['Berkeley Mono', 'Inter Variable', 'Söhne'] });
+  assert.match(line, /Hanken Grotesk \(free stand-in for Söhne\)/);
+  assert.doesNotMatch(line, /stand-in for Berkeley Mono/);
+  // A free font the site did not name and no listed font maps to gets no invented credit.
+  assert.equal(describeTokens({ body: 'Newsreader', fontNames: ['Berkeley Mono'] }), 'fonts Newsreader');
 });

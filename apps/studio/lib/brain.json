@@ -1,7 +1,7 @@
 {
  "version": 1,
  "builtAt": "2026-12-07",
- "skillCount": 902,
+ "skillCount": 911,
  "topics": {
   "landing": {
    "skills": [
@@ -36,7 +36,7 @@
      ]
     },
     {
-     "name": "imagegen-frontend-web-premium",
+     "name": "imagegen-frontend-web",
      "trust": "vetted",
      "rules": [
       "the hero must feel like a strong opening scene",

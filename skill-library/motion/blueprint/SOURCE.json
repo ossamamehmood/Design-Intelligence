@@ -1,0 +1,68 @@
+{
+  "source": "https://github.com/Nyxera0x/blueprint/tree/2d3463e42de902bef64157fdfb0dc1d09790b740/",
+  "repo": "https://github.com/Nyxera0x/blueprint",
+  "branch": "main",
+  "commit": "2d3463e42de902bef64157fdfb0dc1d09790b740",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.973Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "houses/apartment/music_plan.json",
+    "houses/apartment/plan.json",
+    "houses/apartment/walls.json",
+    "houses/courtyard/music_plan.json",
+    "houses/villa/music_plan.json",
+    "sfx/samples/SOURCES.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "docs/",
+      "files": 4,
+      "kb": 20174,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "houses/",
+      "files": 19,
+      "kb": 3505,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "kit/",
+      "files": 1,
+      "kb": 25,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.py",
+      "files": 1,
+      "kb": 1,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "sfx/",
+      "files": 19,
+      "kb": 804,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "tools/",
+      "files": 1,
+      "kb": 9,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "Instructions only: the Blender scripts and sound files are not included"
+  ]
+}

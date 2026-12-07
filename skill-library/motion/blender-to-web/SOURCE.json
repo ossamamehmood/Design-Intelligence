@@ -1,0 +1,52 @@
+{
+  "source": "https://github.com/cth9191/blender-to-web/tree/23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470/skills/blender-to-web",
+  "repo": "https://github.com/cth9191/blender-to-web",
+  "branch": "codex/blender-to-web-workflow",
+  "commit": "23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470",
+  "path": "skills/blender-to-web",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.961Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "example/manifest.json",
+    "references/fiber-source/README.md",
+    "references/fiber-source/export-metrics.json",
+    "references/fiber-source/spring-validation.json",
+    "references/fibers.md",
+    "references/heavy-model.md",
+    "references/infinity.md",
+    "references/mistakes.md",
+    "references/page-patterns.md",
+    "references/prompts.md",
+    "references/workflow.md",
+    "web.example.json"
+  ],
+  "excluded": [
+    {
+      "path": "example/",
+      "files": 2,
+      "kb": 212,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "references/",
+      "files": 5,
+      "kb": 1517,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 7,
+      "kb": 67,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "Instructions only: Blender itself runs on the user's machine, not on DI's server"
+  ]
+}

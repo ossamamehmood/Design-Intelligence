@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/cth9191/site-clone/tree/f01d396b64afa07870c6fc6757a35b92993791e2/skills/remix-site",
+  "repo": "https://github.com/cth9191/site-clone",
+  "branch": "main",
+  "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+  "path": "skills/remix-site",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.890Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "references/directions.md",
+    "references/reskin.md",
+    "references/tweak-panel.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 4,
+      "kb": 35,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI vendors the instructions only; the teardown itself runs in DI's reference reader (colours, fonts, radius from the live CSS)"
+  ]
+}
