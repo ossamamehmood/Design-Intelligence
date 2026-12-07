@@ -1,0 +1,101 @@
+/* The site footer. Self-contained so it renders the same on pages that do not load landing.css (studio, canvas, share). */
+.foot {
+  border-top: 1px solid var(--line);
+  padding-block: 40px 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.foot-wrap {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+.foot .lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.foot .lockup-word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.06rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.foot ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot a {
+  color: var(--mute);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.foot a:hover,
+.foot a:focus-visible {
+  color: var(--paper);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+  gap: 32px 40px;
+  align-items: start;
+}
+.foot-brand {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.foot-brand p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--mute);
+}
+.foot-brand .foot-note {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.foot h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.foot-base p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+.foot-base ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.foot-base a {
+  font-size: 0.72rem;
+}
+@media (max-width: 960px) {
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+}
