@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-07T12:38:58.204Z","source":"server","kind":"model","model":"ovh:deepseek-v4.1-flash-1017","outcome":"model","ms":51460,"job":"dashboard"}
+{"v":1,"ts":"2026-12-07T12:38:58.204Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":89395,"job":"dashboard","qa":85,"arm":"typographic-hero","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T12:38:58.204Z","source":"server","kind":"exemplar","did":"81b4047270fe","job":"dashboard","qa":85,"model":"kilo:nvidia/nemotron-3.5-super-vl:free","arm":"typographic-hero","archetype":"editorial-warmth","fontPairing":"fraunces-editorial","bp":{"s":["header","sidebar"],"f":["grid","svg-art","motion","tabular-nums"]}}
+{"v":1,"ts":"2026-12-07T12:38:58.204Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"model","ms":90002,"job":"dashboard"}
