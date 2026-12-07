@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T13:04:57.124Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":62909,"job":"social","qa":83,"arm":"typographic-hero","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
+{"v":1,"ts":"2026-12-07T13:04:57.124Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"model","ms":90001,"job":"social"}
