@@ -207,6 +207,20 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   useEffect(() => {
     const k = loadKeys();
     setKeys(k);
+    // Keys saved before keys were sealed: swap each plain key for its sealed form and forget the plain one.
+    const plain = k.filter((x) => x.key && !x.sealed);
+    if (plain.length) {
+      fetch('/api/keys/seal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ keys: plain.map((x) => ({ id: x.id, key: x.key })) }) })
+        .then((r) => r.json())
+        .then((r: { keys?: Array<{ id: string; sealed: string; tail: string }> }) => {
+          const by = new Map((r.keys ?? []).map((x) => [x.id, x]));
+          if (!by.size) return;
+          const next = k.map((x) => (by.has(x.id) ? { ...x, key: '', sealed: by.get(x.id)!.sealed, tail: by.get(x.id)!.tail } : x));
+          setKeys(next);
+          saveKeys(next);
+        })
+        .catch(() => {});
+    }
     const all = loadProjects();
     setProjects(all);
     const asked = params.get('project');

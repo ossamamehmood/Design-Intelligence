@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     useFree: body.useFree !== false,
   };
   if (!args.goal?.trim() && !args.skill?.trim() && !args.url?.trim()) return Response.json({ error: 'Say what the skill should teach, or give a skill to improve.' }, { status: 400 });
-  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
+  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.sealed || k.provider === 'custom'));
   if (!hasOwnKeys && !allowFree(sourceId(req))) return Response.json({ error: "You've used today's free runs. Add your own key to keep going." }, { status: 429 });
 
   const enc = new TextEncoder();

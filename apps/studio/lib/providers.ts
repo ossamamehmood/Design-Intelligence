@@ -4,6 +4,7 @@
  * Models are discovered live from each key (so new models work the day they ship) and ranked by
  * a design-quality heuristic; the defaults below are only used when discovery is unavailable.
  */
+import { unsealKey } from './keySeal';
 export type Wire = 'openai' | 'anthropic' | 'gemini';
 
 export interface Provider {
@@ -123,7 +124,12 @@ export function rankModels(ids: string[], provider: Provider, limit = 6): string
 /** A user's saved key, as the client stores it (in the browser only) and sends it per request. */
 export interface KeyConfig {
   id: string;
+  /** Only while a key is being added, or from older saves: the Studio keeps keys sealed (see keySeal.ts). */
   key: string;
+  /** The key sealed by the server: the browser can't read it back. */
+  sealed?: string;
+  /** The key's last three characters, shown as ***abc. */
+  tail?: string;
   provider: string;
   baseUrl?: string; // custom / local only
   models?: string[]; // discovered + ranked
@@ -146,11 +152,13 @@ export interface Candidate {
 export function buildCandidates(keys: KeyConfig[], cooldown: Record<string, number> = {}, now = Date.now(), bonus: (provider: string, model: string) => number = () => 0): Candidate[] {
   const out: Candidate[] = [];
   for (const k of keys) {
-    if (k.disabled || !k.key) continue;
+    if (k.disabled) continue;
+    const key = k.sealed ? unsealKey(k.sealed) ?? '' : k.key;
+    if (!key) continue;
     const p = providerById(k.provider);
     if (!p) continue;
     const models = k.pinnedModel ? [k.pinnedModel] : k.models?.length ? k.models.slice(0, 3) : p.defaults.slice(0, 2);
-    models.forEach((m, i) => out.push({ keyId: k.id, provider: p, key: k.key, baseUrl: (p.id === 'custom' ? k.baseUrl : p.baseUrl) ?? '', model: m, score: (k.pinnedModel ? 100 : modelScore(m, p) + bonus(p.id, m)) - i * 0.01 }));
+    models.forEach((m, i) => out.push({ keyId: k.id, provider: p, key, baseUrl: (p.id === 'custom' ? k.baseUrl : p.baseUrl) ?? '', model: m, score: (k.pinnedModel ? 100 : modelScore(m, p) + bonus(p.id, m)) - i * 0.01 }));
   }
   const cooling = (c: Candidate) => (cooldown[c.keyId] ?? 0) > now;
   return out.sort((a, b) => Number(cooling(a)) - Number(cooling(b)) || b.score - a.score);

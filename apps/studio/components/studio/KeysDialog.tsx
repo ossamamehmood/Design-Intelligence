@@ -19,7 +19,8 @@ interface Props {
   cooldown: Record<string, number>;
 }
 
-const mask = (k: string) => (k.length > 12 ? `${k.slice(0, 6)}…${k.slice(-4)}` : k ? '••••' : 'no key');
+/** A saved key as people see it: three stars and its last three characters, never more. */
+const mask = (k: KeyConfig) => (k.sealed || k.key ? `***${k.tail ?? k.key.slice(-3)}` : 'no key');
 
 export default function KeysDialog({ open, keys, providers, onChange, onClose, cooldown }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -38,9 +39,9 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
     if (!open && d.open) d.close();
   }, [open]);
 
-  const verify = async (k: string, p?: string, url?: string) => {
-    const res = await fetch('/api/models', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: k, provider: p, baseUrl: url }) });
-    return (await res.json()) as { ok: boolean; provider?: string; providerName?: string; models?: string[]; error?: string; free?: string | null; warning?: string };
+  const verify = async (k: { key?: string; sealed?: string }, p?: string, url?: string) => {
+    const res = await fetch('/api/models', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...k, provider: p, baseUrl: url }) });
+    return (await res.json()) as { ok: boolean; sealed?: string; tail?: string; provider?: string; providerName?: string; models?: string[]; error?: string; free?: string | null; warning?: string };
   };
 
   const add = async () => {
@@ -48,12 +49,13 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
     setBusy(true);
     setMsg(null);
     try {
-      const r = await verify(key.trim(), provider === 'auto' ? undefined : provider, provider === 'custom' ? baseUrl : undefined);
+      const r = await verify({ key: key.trim() }, provider === 'auto' ? undefined : provider, provider === 'custom' ? baseUrl : undefined);
       if (!r.ok || !r.provider) {
         setMsg({ ok: false, text: r.error ?? 'Could not verify this key.' });
         return;
       }
-      const cfg: KeyConfig = { id: uid(), key: key.trim(), provider: r.provider, models: r.models, ...(r.provider === 'custom' ? { baseUrl } : {}) };
+      // Only the sealed key is saved: the plain key leaves this browser once, to be checked and sealed, and is forgotten.
+      const cfg: KeyConfig = { id: uid(), key: '', ...(r.sealed ? { sealed: r.sealed, tail: r.tail } : {}), provider: r.provider, models: r.models, ...(r.provider === 'custom' ? { baseUrl } : {}) };
       onChange([...keys, cfg]);
       setKey('');
       setMsg({ ok: true, text: `${r.providerName} connected. Best model: ${r.models?.[0] ?? 'default'}.${r.free ? ` ${r.free}.` : ''}${r.warning ? ` ${r.warning}` : ''}` });
@@ -66,7 +68,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
 
   const update = (id: string, patch: Partial<KeyConfig>) => onChange(keys.map((k) => (k.id === id ? { ...k, ...patch } : k)));
   const recheck = async (k: KeyConfig) => {
-    const r = await verify(k.key, k.provider, k.baseUrl);
+    const r = await verify(k.sealed ? { sealed: k.sealed } : { key: k.key }, k.provider, k.baseUrl);
     if (r.ok) update(k.id, { models: r.models });
     setMsg({ ok: r.ok, text: r.ok ? `${r.providerName}: ${r.models?.length ?? 0} models ranked.` : r.error ?? 'Key failed.' });
   };
@@ -142,7 +144,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
                 <span className={`led ${k.disabled ? '' : cooling ? 'warn' : 'ok'}`} aria-hidden="true" />
                 <div className="key-meta">
                   <b>{name(k.provider)}</b>
-                  <small className="mono">{mask(k.key)}{cooling ? ' · cooling down' : ''}{i === 0 ? '' : ''}</small>
+                  <small className="mono">{mask(k)}{cooling ? ' · cooling down' : ''}{i === 0 ? '' : ''}</small>
                 </div>
                 <label className="fld compact">
                   <span className="sr-only">Model for {name(k.provider)}</span>
@@ -177,7 +179,7 @@ export default function KeysDialog({ open, keys, providers, onChange, onClose, c
         </div>
       )}
       <p className="key-privacy mono">
-        Keys are saved only in this browser. They travel with each design request to DI&apos;s stateless API, which forwards them to the provider and never stores or logs them.{' '}
+        Keys are write-only. DI checks a key once, seals it with a server-only secret and keeps just the sealed copy in this browser, so nobody (you included) can read it back here: you see its last three characters and can remove it. The server opens it only for the request that uses it and never stores or logs it.{' '}
         <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a>
       </p>
     </dialog>

@@ -93,7 +93,7 @@ export async function POST(req: Request) {
   if (!Array.isArray(body.keys)) body.keys = [];
   // A visitor's custom endpoint is only called if it is a public address (see lib/netGuard).
   body.keys = (await Promise.all(body.keys.map(async (k) => (k?.provider !== 'custom' || (await providerUrlOk(k.baseUrl)) ? k : null)))).filter((k): k is KeyConfig => Boolean(k));
-  const hasOwnKeys = body.keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
+  const hasOwnKeys = body.keys.some((k) => !k.disabled && (k.key || k.sealed || k.provider === 'custom'));
   const useFree = body.useFree !== false;
   if (!hasOwnKeys && !useFree) return Response.json({ error: 'Add an AI key in Settings, or turn on DI free models.' }, { status: 400 });
   if (!hasOwnKeys && !allowFree(sourceId(req))) return Response.json({ error: "You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going." }, { status: 429 });
