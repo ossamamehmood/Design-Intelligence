@@ -12,9 +12,9 @@ const L = LIGHT;
 
 // ===================================================================================================== 1. HOOK
 const COLD = [
-  { src: 'shots/kiln-desktop.jpg', name: 'Kiln', kind: 'Website' },
-  { src: 'shots/tidewell-desktop.jpg', name: 'Tidewell', kind: 'Website' },
-  { src: 'shots/orbit-desktop.jpg', name: 'Orbit', kind: 'Website' },
+  { src: 'shots/w-monolith.jpg', name: 'Monolith', kind: 'Website' },
+  { src: 'shots/w-kinetica.jpg', name: 'Kinetica', kind: 'Website' },
+  { src: 'shots/w-sable.jpg', name: 'Sable', kind: 'Website' },
 ];
 const CW = 1440, CH = 810;
 
@@ -277,50 +277,86 @@ export const Canvas: React.FC = () => {
 };
 
 // ===================================================================================================== 6. RANGE (light)
-const BOARDS: { src: string; x: number; y: number; w: number; h: number; label: string; meta: string }[] = [
-  // top row, bottoms aligned at y = -140
-  { src: 'shots/post-atelier.jpg', x: -1040, y: -680, w: 432, h: 540, label: 'Atelier Nord', meta: 'Post · 4:5' },
-  { src: 'shots/post-synthwave.jpg', x: -512, y: -680, w: 432, h: 540, label: 'Synthwave Fest', meta: 'Post · 4:5' },
-  { src: 'shots/kiln-desktop.jpg', x: 0, y: -740, w: 960, h: 600, label: 'Kiln', meta: 'Website' },
-  { src: 'shots/post-harbour-teal.jpg', x: 1040, y: -680, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
-  { src: 'shots/post-mono.jpg', x: 1568, y: -680, w: 432, h: 540, label: 'Mono Studio', meta: 'Post · 4:5' },
-  { src: 'shots/dash-quant.jpg', x: 2080, y: -680, w: 960, h: 540, label: 'Quant', meta: 'Dashboard' },
-  // websites, cropped to their first screen, with a story at each end
-  { src: 'shots/story-stride.jpg', x: -1384, y: 0, w: 296, h: 525, label: 'Stride', meta: '9:16' },
-  { src: 'shots/nova-desktop.jpg', x: -1040, y: 0, w: 960, h: 525, label: 'Nova', meta: 'Website' },
-  { src: 'shots/tidewell-desktop.jpg', x: 0, y: 0, w: 960, h: 525, label: 'Tidewell', meta: 'Website' },
-  { src: 'shots/orbit-desktop.jpg', x: 1040, y: 0, w: 960, h: 525, label: 'Orbit', meta: 'Website' },
-  { src: 'shots/noma-desktop.jpg', x: 2080, y: 0, w: 960, h: 525, label: 'Noma Coffee', meta: 'Website' },
-  { src: 'shots/story-halo.jpg', x: 3120, y: 0, w: 296, h: 525, label: 'Halo', meta: '9:16' },
-  // bottom row
-  { src: 'shots/deck-brewlab-title.jpg', x: -1040, y: 625, w: 960, h: 540, label: 'Brewlab', meta: 'Deck · 16:9' },
-  { src: 'shots/dash-fleet.jpg', x: 0, y: 625, w: 960, h: 540, label: 'Volt Logistics', meta: 'Dashboard' },
-  { src: 'shots/post-vault.jpg', x: 1040, y: 625, w: 432, h: 540, label: 'Vault', meta: 'Post · 4:5' },
-  { src: 'shots/post-harbour-dark.jpg', x: 1568, y: 625, w: 432, h: 540, label: 'Harbour Lights', meta: 'Post · 4:5' },
-  { src: 'shots/deck-harbour-title.jpg', x: 2080, y: 625, w: 960, h: 540, label: 'Harbour Lights', meta: 'Deck · 16:9' },
+type Board = { src: string; ar: number; label: string; meta: string };
+const ROW_GAP = 48;
+// Four rows of finished work. Websites are cropped to their first screen; the anchor (row 3) is where the camera starts.
+const ROWS: { y: number; h: number; drift: number; items: Board[] }[] = [
+  { y: -1210, h: 480, drift: -70, items: [
+    { src: 'shots/post-atelier.jpg', ar: 0.8, label: 'Atelier Nord', meta: 'Post · 4:5' },
+    { src: 'shots/p-racing.jpg', ar: 0.707, label: 'Neo Tokyo', meta: 'Poster' },
+    { src: 'shots/d-verdant.jpg', ar: 16 / 9, label: 'Verdant', meta: 'Deck · 16:9' },
+    { src: 'shots/s-kinetica.jpg', ar: 0.8, label: 'Kinetica', meta: 'Post · 4:5' },
+    { src: 'shots/p-exhibit.jpg', ar: 0.707, label: 'Machine Dreams', meta: 'Poster' },
+    { src: 'shots/d-synapse.jpg', ar: 16 / 9, label: 'Synapse', meta: 'Deck · 16:9' },
+    { src: 'shots/post-synthwave.jpg', ar: 0.8, label: 'Synthwave Fest', meta: 'Post · 4:5' },
+  ] },
+  { y: -640, h: 560, drift: 70, items: [
+    { src: 'shots/w-monolith.jpg', ar: 1.6, label: 'Monolith', meta: 'Website' },
+    { src: 'shots/w-kinetica.jpg', ar: 1.6, label: 'Kinetica', meta: 'Website' },
+    { src: 'shots/w-arc-studio.jpg', ar: 1.6, label: 'Arc', meta: 'Website' },
+    { src: 'shots/w-strata.jpg', ar: 1.6, label: 'Strata', meta: 'Website' },
+    { src: 'shots/w-pixelforge.jpg', ar: 1.6, label: 'Pixelforge', meta: 'Website' },
+  ] },
+  { y: 0, h: 560, drift: -50, items: [
+    { src: 'shots/st-mira.jpg', ar: 9 / 16, label: 'Mira', meta: '9:16' },
+    { src: 'shots/w-halcyon.jpg', ar: 1.6, label: 'Halcyon', meta: 'Website' },
+    { src: 'shots/w-sable.jpg', ar: 1.6, label: 'Sable', meta: 'Website' },
+    { src: 'shots/w-opal.jpg', ar: 1.6, label: 'Opal', meta: 'Website' },
+    { src: 'shots/w-northwind.jpg', ar: 1.6, label: 'Northwind', meta: 'Website' },
+    { src: 'shots/st-noodle.jpg', ar: 9 / 16, label: 'Neon Noodle', meta: '9:16' },
+  ] },
+  { y: 650, h: 480, drift: 70, items: [
+    { src: 'shots/db-grid.jpg', ar: 1.6, label: 'Gridline', meta: 'Dashboard' },
+    { src: 'shots/s-opal.jpg', ar: 0.8, label: 'Opal', meta: 'Post · 4:5' },
+    { src: 'shots/d-aether.jpg', ar: 16 / 9, label: 'Aether', meta: 'Deck · 16:9' },
+    { src: 'shots/p-deepfield.jpg', ar: 0.707, label: 'Deep Field', meta: 'Poster' },
+    { src: 'shots/db-neural.jpg', ar: 1.6, label: 'Neural Ops', meta: 'Dashboard' },
+    { src: 'shots/post-mono.jpg', ar: 0.8, label: 'Mono Studio', meta: 'Post · 4:5' },
+    { src: 'shots/dash-quant.jpg', ar: 16 / 9, label: 'Quant', meta: 'Dashboard' },
+  ] },
 ];
+const ANCHOR = { row: 2, item: 1 };
+const rowWidth = (r: (typeof ROWS)[number]) => r.items.reduce((a, b) => a + Math.round(b.ar * r.h), 0) + (r.items.length - 1) * ROW_GAP;
+// The anchor board sits at x = 0; every row is centred on the anchor row's centre.
+const ANCHOR_X = ROWS[ANCHOR.row].items.slice(0, ANCHOR.item).reduce((a, b) => a + Math.round(b.ar * ROWS[ANCHOR.row].h) + ROW_GAP, 0);
+const MID_X = rowWidth(ROWS[ANCHOR.row]) / 2 - ANCHOR_X;
+const MID_Y = (ROWS[0].y + ROWS[ROWS.length - 1].y + ROWS[ROWS.length - 1].h) / 2 + 70; // leaves room for the pill
+const AW = Math.round(1.6 * ROWS[ANCHOR.row].h), AH = ROWS[ANCHOR.row].h;
+const BOARDS = ROWS.flatMap((r, ri) => {
+  let x = MID_X - rowWidth(r) / 2;
+  return r.items.map((b, i) => {
+    const w = Math.round(b.ar * r.h);
+    const out = { ...b, x, y: r.y, w, h: r.h, row: ri, anchor: ri === ANCHOR.row && i === ANCHOR.item };
+    x += w + ROW_GAP;
+    return out;
+  });
+});
 
-/** The theme flips to light; the camera pulls out over everything DI made. */
+/** The theme flips to light; the camera pulls out over everything DI made while each row drifts at its own pace. */
 export const Range: React.FC = () => {
   const frame = useCurrentFrame();
   const t = T(frame);
-  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.05, 0.7, 0.385, 0.37], { ...clamp, easing: INOUT });
-  const cx = interpolate(t, [CUE.flipLight, 32.6], [480, 1016], { ...clamp, easing: INOUT });
-  const cy = interpolate(t, [CUE.flipLight, 32.6], [262, 212], { ...clamp, easing: INOUT });
+  const zoom = interpolate(t, [CUE.flipLight, 30.0, 32.6, 34], [1.04, 0.68, 0.385, 0.37], { ...clamp, easing: INOUT });
+  const cx = interpolate(t, [CUE.flipLight, 32.6], [AW / 2, MID_X], { ...clamp, easing: INOUT });
+  const cy = interpolate(t, [CUE.flipLight, 32.6], [AH / 2, MID_Y], { ...clamp, easing: INOUT });
+  const drift = interpolate(t, [CUE.flipLight, 34], [0, 1], clamp);
   const pill = prog(frame, 32.5, 0.5);
   return (
     <AbsoluteFill style={{ background: L.canvas }}>
       <Dots th={L} scale={zoom} x={960 - cx * zoom} y={540 - cy * zoom} fade={false} />
       <div style={{ position: 'absolute', left: 960 - cx * zoom, top: 540 - cy * zoom, transform: `scale(${zoom})`, transformOrigin: '0 0' }}>
         {BOARDS.map((b, i) => {
-          const p = prog(frame, CUE.boards + (i % 5) * 0.12, 0.6);
+          // Boards arrive outward from the anchor, nearest first.
+          const dist = Math.hypot(b.x + b.w / 2 - AW / 2, b.y + b.h / 2 - AH / 2);
+          const p = b.anchor ? 1 : prog(frame, CUE.boards + dist / 2600, 0.7);
+          const dx = ROWS[b.row].drift * drift * (b.anchor ? 0 : 1);
           return (
-            <div key={i} style={{ position: 'absolute', left: b.x, top: b.y, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
-              <div style={{ position: 'absolute', top: -40, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', width: b.w }}>
+            <div key={i} style={{ position: 'absolute', left: b.x + dx, top: b.y, opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.94 + 0.06 * p})`, transformOrigin: '50% 100%' }}>
+              <div style={{ position: 'absolute', top: -40, left: 0, display: 'flex', justifyContent: 'space-between', width: b.w, gap: 12 }}>
                 <FrameLabel th={L} size={22}>{b.label}</FrameLabel>
-                <span style={{ font: `500 22px ${F.mono}`, color: L.measure }}>{b.meta}</span>
+                {b.w > 300 && <span style={{ font: `500 22px ${F.mono}`, color: L.measure, whiteSpace: 'nowrap' }}>{b.meta}</span>}
               </div>
-              <Shot th={L} src={b.src} w={b.w} h={b.h} radius={6} style={{ position: 'relative' }} />
+              <Shot th={L} src={b.src} w={b.w} h={b.h} radius={8} style={{ position: 'relative' }} />
             </div>
           );
         })}
