@@ -74,9 +74,7 @@ export async function relight(space: Space, ask: SceneAsk, opts: { token?: strin
     opts.trace?.(`${space.id}: no picture in the answer`);
     return null;
   }
-  const file = await fetchSpaceFile(space, url, opts, /^image\//);
-  if (!file) opts.trace?.(`${space.id}: could not fetch the picture`);
-  return file;
+  return fetchSpaceFile(space, url, opts, /^image\//);
 }
 
 /** A scene prompt from what the designer typed, with a sensible default. */

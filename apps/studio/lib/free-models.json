@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T15:43:10.878Z",
+  "updatedAt": "2026-12-07T02:32:38.090Z",
   "models": {
     "ovh:DeepSeek-V4.1-Flash-1017": {
       "ok": true,
@@ -56,21 +56,22 @@
     },
     "blockrun:poolside/laguna-xs-2.1": {
       "ok": true,
-      "quality": 75,
-      "cps": 6802,
-      "ttft": 0,
-      "maxChars": 16108,
+      "quality": 77,
+      "cps": 1206,
+      "ttft": 1.9,
+      "maxChars": 42661,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 75,
-          "seconds": 2
+          "quality": 77,
+          "seconds": 11
         },
         "landing": {
-          "error": "no content from the model (DI fallback used): rate: 429: {\"error\":{\"message\":\"Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/re"
+          "quality": 77,
+          "seconds": 35
         }
       },
-      "testedAt": "2026-12-05T13:55:42.016Z"
+      "testedAt": "2026-12-07T02:32:30.397Z"
     },
     "kilo:kilo-auto/free": {
       "ok": true,
@@ -482,6 +483,44 @@
       },
       "error": "no content from the model (DI fallback used)",
       "testedAt": "2026-12-06T15:43:10.877Z"
+    },
+    "blockrun:nvidia/nemotron-3-ultra-550b": {
+      "ok": true,
+      "quality": 75,
+      "cps": 1150,
+      "ttft": 1.8,
+      "maxChars": 48958,
+      "context": 1000000,
+      "kinds": {
+        "social": {
+          "quality": 76,
+          "seconds": 11
+        },
+        "landing": {
+          "quality": 74,
+          "seconds": 41
+        }
+      },
+      "testedAt": "2026-12-07T02:32:30.397Z"
+    },
+    "blockrun:nvidia/minimax-m3.1-flash": {
+      "ok": true,
+      "quality": 72.5,
+      "cps": 1238.5,
+      "ttft": 1.7,
+      "maxChars": 46927,
+      "context": 1048576,
+      "kinds": {
+        "social": {
+          "quality": 76,
+          "seconds": 8
+        },
+        "landing": {
+          "quality": 69,
+          "seconds": 40
+        }
+      },
+      "testedAt": "2026-12-07T02:32:30.397Z"
     }
   }
 }
