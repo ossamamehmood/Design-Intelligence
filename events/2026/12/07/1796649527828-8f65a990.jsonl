@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-07T13:17:15.874Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":6669,"job":"cover","qa":29,"arm":"typographic-hero","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"aurora-sora","look":"aurora"}
+{"v":1,"ts":"2026-12-07T13:17:15.874Z","source":"server","kind":"model","model":"ovh:gpt-oss-120b","outcome":"rate","ms":560,"job":"cover"}
+{"v":1,"ts":"2026-12-07T13:17:15.874Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":24951,"job":"cover","qa":76,"arm":"typographic-hero","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"aurora-sora","look":"aurora"}
+{"v":1,"ts":"2026-12-07T13:17:15.874Z","source":"server","kind":"model","model":"blockrun:poolside/laguna-xs-2.1","outcome":"ok","ms":84720,"job":"cover","qa":69,"arm":"typographic-hero","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"aurora-sora","look":"aurora"}
