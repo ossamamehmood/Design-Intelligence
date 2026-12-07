@@ -70,3 +70,13 @@ test('tokens from a written description (an image read by the vision model)', ()
   assert.equal(t.mono, 'JetBrains Mono');
   assert.equal(t.radius, 12);
 });
+
+test('lab, lch, oklab and display-p3 colours are read', () => {
+  assert.deepEqual(parseColour('lch(48 59.31 288.43)'), [94, 106, 210]);
+  assert.deepEqual(parseColour('color(display-p3 1 0 0)'), [255, 0, 0]);
+  assert.deepEqual(parseColour('oklab(0.628 0.225 0.126)'), [255, 0, 0]);
+  assert.equal(parseColour('lab(50 0 0 / 0.2)'), null);
+  const t = referenceTokens('<html><body></body></html>', ':root{--color-bg-primary:lch(2.5 1 282);--color-text-primary:lch(98 0.5 282);--color-brand-bg:lch(48 59.31 288.43)}');
+  assert.equal(t.mode, 'dark');
+  assert.equal(t.accent, '#5E6AD2');
+});
