@@ -9,8 +9,10 @@ import { KINDS } from '../lib/prompt';
 
 export async function audit(browser: Browser, html: string, kind: string, shot?: string, opts: { fonts?: boolean } = {}): Promise<{ score: number; issues: string[]; jpeg?: string }> {
   // Each format's own canvas width (a 1080px story rendered in a 1440px window looked broken to the critic).
-  const width = KINDS.find((k) => k.id === kind)?.width ?? 1440;
-  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  const k = KINDS.find((x) => x.id === kind);
+  const width = k?.width ?? 1440;
+  // A fixed canvas opens at its own height, as the Studio shows it; pages at a laptop's.
+  const page = await browser.newPage({ viewport: { width, height: k?.height && !k.responsive ? k.height : 900 } });
   try {
     // Fonts come from Google Fonts. The model sweep skips them (speed); di-bench loads them, because type is half of
     // what the critic is judging.
@@ -34,6 +36,9 @@ export async function audit(browser: Browser, html: string, kind: string, shot?:
           setTimeout(() => resolve({ score: -1, issues: [{ msg: 'audit timed out' }] }), 8000);
         })
     );
+    // Show what a reveal animation still hides, as the Studio does before every capture.
+    await page.evaluate(() => postMessage({ __di: 1, type: 'reveal' }, '*'));
+    await page.waitForTimeout(700);
     await page.evaluate(() => document.documentElement.classList.add('di-still')); // motion in its finished state
     if (shot) await page.screenshot({ path: shot, fullPage: kind !== 'landing', clip: kind === 'landing' ? { x: 0, y: 0, width, height: 2400 } : undefined }).catch(() => page.screenshot({ path: shot }));
     // What the critic sees: the first screens, as a compact JPEG.

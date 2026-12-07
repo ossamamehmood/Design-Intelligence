@@ -48,6 +48,7 @@ button[data-di-fix~="unbg"]{background:transparent!important;color:inherit!impor
 button[data-di-fix~="unfont"]{font-family:inherit!important;font-size:inherit!important}
 button[data-di-fix~="unfam"]{font-family:inherit!important}
 [data-di-fix~="shut"]{padding-top:0!important;padding-bottom:0!important}
+[data-di-fix~="scale"]{font-size:var(--di-fs)!important}
 [data-di-fix~="unclip"]{height:auto!important;max-height:none!important;min-height:var(--di-h,0)!important}
 [data-di-fix~="fullw"]{width:100%!important;text-align:left}
 @media (min-width:900px){
@@ -90,7 +91,19 @@ function orphans(){if(innerWidth<900)return;[].forEach.call(document.body.queryS
 function shells(){[].forEach.call(document.querySelectorAll('body,body *'),function(g){if(g.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(g);if(cs.display!=='grid'||cs.gridTemplateRows.split(' ').length<2)return;var kids=[].filter.call(g.children,function(c){var k=getComputedStyle(c);return k.display!=='none'&&k.position!=='absolute'&&k.position!=='fixed'&&!/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)});if(kids.length!==1)return;var c=kids[0],gr=g.getBoundingClientRect(),r=c.getBoundingClientRect();if(gr.height<200||r.height>gr.height*0.5)return;var b=r.bottom;[].forEach.call(c.querySelectorAll('*'),function(d){var q=d.getBoundingClientRect();if(q.height)b=Math.max(b,q.bottom)});if(b<r.bottom+40)return;mark(g,'onerow')})}
 // A small card with a fixed height that cuts off its own copy (a price line, the last line of a blurb) grows to fit it.
 function unclip(){var vw=innerWidth*innerHeight;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]')||el.hasAttribute('data-di-fix'))return;var cs=getComputedStyle(el);if(!/hidden|clip/.test(cs.overflowY)||cs.maxHeight==='0px'||cs.webkitLineClamp&&cs.webkitLineClamp!=='none'||cs.textOverflow==='ellipsis'||cs.position==='absolute'||cs.position==='fixed')return;var h=el.clientHeight;if(h<40||el.scrollHeight<=h+4)return;var r=el.getBoundingClientRect();if(r.width*r.height>vw*0.25)return;var cut=[].some.call(el.querySelectorAll('*'),function(d){if(![].some.call(d.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return false;var q=d.getBoundingClientRect();return q.height>0&&q.bottom>r.bottom+2&&q.top<r.bottom+200});if(!cut)return;el.style.setProperty('--di-h',Math.round(r.height)+'px');mark(el,'unclip')})}
-function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow]).concat([heads,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+// A fixed canvas with five or six display sizes has no clear focal point. Keep three levels (the biggest, one
+// supporting size, the smallest display size) and move every other display size DOWN to the next level, so the
+// hierarchy reads at a glance and nothing grows out of its box.
+function scale(){if(!FIXED)return;var items=[];[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;var t='';[].forEach.call(el.childNodes,function(n){if(n.nodeType===3)t+=n.textContent});t=t.trim();if(!t)return;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;var r=el.getBoundingClientRect();if(!r.width||!r.height)return;items.push({el:el,fs:Math.round(parseFloat(cs.fontSize)),n:t.length})});if(items.length<3)return;
+ var w={};items.forEach(function(x){w[x.fs]=(w[x.fs]||0)+x.n});var body=+Object.keys(w).filter(function(k){return +k<40}).sort(function(a,b){return w[b]-w[a]})[0]||16;var floor=Math.max(body*1.45,22);
+ var ds=Object.keys(w).map(Number).filter(function(f){return f>=floor}).sort(function(a,b){return b-a});if(ds.length<=3)return;var L1=ds[0],L3=ds[ds.length-1],mid=ds.filter(function(f){return f<=L1/1.3&&f>L3});var L2=mid.length?mid.sort(function(a,b){return w[b]-w[a]})[0]:null;var lv=[L1].concat(L2?[L2]:[]).concat([L3]);
+ items.forEach(function(x){if(x.fs<floor||lv.indexOf(x.fs)>=0)return;var to=lv.filter(function(l){return l<x.fs})[0];if(!to)return;x.el.style.setProperty('--di-fs',to+'px');mark(x.el,'scale')})}
+// Display type that runs off the bottom of a fixed canvas (the headline cut in half) is scaled down in steps, all
+// display sizes together so the hierarchy holds, until every line of text sits inside the canvas.
+function fit(){if(!FIXED||document.querySelectorAll('.di-slide').length>1)return;var H=0;[document.body,document.documentElement].forEach(function(e){if(!H&&/hidden|clip/.test(getComputedStyle(e).overflowY))H=e.getBoundingClientRect().height});if(H<200)return;function low(){var b=0;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(el);if(cs.position==='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height&&r.top<H*1.6)b=Math.max(b,r.bottom+scrollY)});return b}
+ if(low()<=H+2)return;var big=[].filter.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return false;return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})&&parseFloat(getComputedStyle(el).fontSize)>=28});if(!big.length)return;var base=big.map(function(el){return parseFloat(getComputedStyle(el).fontSize)});
+ for(var k=1;k<=7&&low()>H+2;k++){var f=Math.pow(0.9,k);big.forEach(function(el,i){el.style.setProperty('--di-fs',Math.round(base[i]*f)+'px');mark(el,'scale')})}}
+function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow]).concat([scale,fit,heads,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
 window.__diGuard=run;
 function go(){run();setTimeout(run,1200)}
 if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
@@ -113,10 +126,11 @@ export function withLayoutGuard(html: string, responsive = true): string {
 export function withoutLayoutGuard(html: string): string {
   return html
     .replace(/<style data-di-guard(?:="(?:base)?")?>[\s\S]*?<\/style>/g, '')
+    .replace(/<style data-di-finish(?:="")?>[\s\S]*?<\/style>/g, '')
     .replace(/<script data-di-guard(?:="")?(?: data-di-fixed(?:="")?)?>[\s\S]*?<\/script>/g, '')
     .replace(/\sdata-di-fix="[^"]*"/g, '')
     .replace(/\sdata-di-cols="[^"]*"/g, '')
     .replace(/\sdata-di-span="[^"]*"/g, '')
-    .replace(/\s*--di-[wh]:\s*[\d.]+px;?/g, '')
+    .replace(/\s*--di-(?:w|h|fs):\s*[\d.]+px;?/g, '')
     .replace(/\sstyle=""/g, '');
 }

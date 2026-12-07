@@ -69,3 +69,30 @@ export function photoNotes(html: string): string {
     .replace(box, (_m, tag: string, attrs: string, p: string) => shown(p) ? '' : `<${tag}${attrs}><img data-di-photo="${p.replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></${tag}>`)
     .replace(new RegExp(String.raw`(>[^<]*?)${NOTE}`, 'gi'), '$1');
 }
+
+const words = (x: string) => x.toLowerCase().replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/[^a-z0-9&\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** The brief's sentences long enough that printing one word for word can only be a copy of the brief, not real copy. */
+const briefLines = (brief: string) => brief.split(/(?<=[.!?])\s+|\n+/).map(words).filter((s) => s.split(' ').length >= 6);
+
+/** Whether the page prints a sentence of the brief word for word ("Poster for Spit & Sawdust, a punk all-dayer..."). */
+export function briefEcho(html: string, brief: string): boolean {
+  const lines = briefLines(brief);
+  if (!lines.length) return false;
+  const page = ` ${words(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' '))} `;
+  return lines.some((s) => page.includes(` ${s} `));
+}
+
+/**
+ * Models sometimes print the brief itself as a caption or footer line. A text run that is one of the brief's
+ * sentences word for word is removed; the design's own copy around it stays.
+ */
+export function dropBriefEcho(html: string, brief: string | undefined): string {
+  const lines = brief ? briefLines(brief) : [];
+  if (!lines.length) return html;
+  const parts = html.split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>)/i);
+  return parts.map((part, i) => (i % 2 ? part : part.replace(/>([^<]{25,})</g, (m, text: string) => {
+    const t = words(text);
+    return lines.some((s) => t === s || (t.length > 20 && s.startsWith(t)) || (t.includes(s) && s.length / t.length > 0.6)) ? '><' : m;
+  }))).join('');
+}

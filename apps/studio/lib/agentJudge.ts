@@ -4,11 +4,16 @@
 // Re-measured 2026-12-05: Particle 1 joins the top tier; Nemotron Ultra is good but takes over a minute, so it waits.
 // 2026-12-06: Nemotron 3.5 Super VL is a vision model that won races on speed with plainer layouts than ERNIE or
 // DeepSeek V4 in production, so it no longer starts every race.
+import { briefEcho } from './contentMend';
+
 const DESIGNERS = [/ernie-5\.5/i, /deepseek-v4/i, /particle-1/i, /nemotron-3\.5-super/i, /nemotron-3-ultra/i, /kimi-k2/i, /glm-(5|4\.6)/i, /qwen3\.[68]-27b/i, /openrouter\/free/i, /gpt-oss-120b/i, /openai-fast/i];
 const SMALL = /\b(xs|mini|nano|lightning|tiny|small|flash-lite)\b|[^\d.](1|2|3|4|7|8|9|12|14|20|26|30)b\b/i;
+// 2026-12-07: Nemotron 3.5 Bolt and Lightning answer fast but draw thin, half-empty canvases (vision critic 3 to 5 of 10
+// on the bench), so they rank below unknown models and only win when nothing better answers.
+const PLAIN = /nemotron-3\.5-(bolt|lightning)/i;
 export const designRank = (model: string) => {
   const i = DESIGNERS.findIndex((r) => r.test(model));
-  return i >= 0 ? i : SMALL.test(model) ? 100 : 50;
+  return i >= 0 ? i : SMALL.test(model) ? 100 : PLAIN.test(model) ? 80 : 50;
 };
 
 /**
@@ -27,6 +32,10 @@ export function judgeWords(html: string, brief: string, brand: string | undefine
   if (/lorem ipsum|\b(date|time)\s*[|·]\s*(place|venue|location)\b|\byour (company|brand|logo|name here)\b|\bcompany name\b|\[[a-z ]{3,}\]|\bhashtag\b|\bplaceholder\b/i.test(text)) {
     penalty += 20;
     issues.push('Placeholder text left in the design. Write the real words from the brief.');
+  }
+  if (briefEcho(html, brief)) {
+    penalty += 20;
+    issues.push('A sentence of the brief is printed word for word. The brief describes the job; write the design\'s own copy instead.');
   }
   const echoed = toneEcho(text, brief);
   if (echoed) {

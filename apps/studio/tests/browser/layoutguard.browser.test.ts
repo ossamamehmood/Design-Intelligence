@@ -91,3 +91,39 @@ test('a small card with a fixed height grows to show the price it was cutting of
     await b.close();
   }
 });
+
+test('a fixed canvas keeps three display sizes and never grows any text', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
+    const sizes = [120, 96, 72, 56, 40, 30];
+    const canvas = `<!doctype html><html><head><style>body{margin:0;width:1080px;height:1080px;font:16px sans-serif}</style></head><body>
+${sizes.map((s) => `<div style="font-size:${s}px">Size ${s}</div>`).join('')}<p>Body copy that is long enough to count as the body size of this canvas.</p><p>More body copy to weigh it.</p></body></html>`;
+    await p.setContent(withLayoutGuard(canvas, false), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.querySelector('[data-di-fix~="scale"]'), null, { timeout: 5000 });
+    const got: number[] = await p.evaluate(() => [...document.querySelectorAll('div')].map((d) => parseFloat(getComputedStyle(d).fontSize)));
+    assert.equal(new Set(got).size, 3, `three display levels, got ${got.join(', ')}`);
+    got.forEach((g, i) => assert.ok(g <= sizes[i], 'no size grew'));
+    assert.equal(got[0], 120, 'the focal size stays');
+  } finally {
+    await b.close();
+  }
+});
+
+test('a headline that runs off a fixed canvas shrinks until it fits', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+    const canvas = `<!doctype html><html><head><style>html,body{margin:0;width:1080px;height:1350px;overflow:hidden;font:18px sans-serif}.photo{height:900px;background:#ccc}h1{font-size:150px;line-height:1;margin:0}</style></head>
+<body><div class="photo"></div><p>Sourdough subscription</p><h1>Fresh bread, delivered to your door</h1></body></html>`;
+    await p.setContent(withLayoutGuard(canvas, false), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.querySelector('h1[data-di-fix~="scale"]'), null, { timeout: 5000 });
+    await p.waitForTimeout(1500);
+    const bottom = await p.evaluate(() => document.querySelector('h1')!.getBoundingClientRect().bottom);
+    assert.ok(bottom <= 1352, `the headline ends inside the canvas (bottom ${bottom})`);
+  } finally {
+    await b.close();
+  }
+});

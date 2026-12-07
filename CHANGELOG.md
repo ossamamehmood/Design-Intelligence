@@ -19,6 +19,19 @@
 - **Headlines stay readable while a photo loads.** A slow photo left white headline copy on a pale placeholder, unreadable for up to a minute. The placeholder now turns dark when the copy over it is light, any line that still fails flips colour, and every line is judged again against the real photo once it arrives.
 - **Cards stop cutting off their prices.** A product card with a fixed height and hidden overflow hid its own price line. Small cards that cut off their text now grow to fit it. Long words and numbers also wrap instead of spilling out of chat bubbles and narrow boxes.
 - **No photo notes on the page.** A model sometimes drew a grey box holding the photo's prompt as text ("[photo: beans spilling from a sack]") right before the real photo. A box holding only such a note now becomes a real photo, or is removed when that photo is already on the page.
+- **A layout library.** Posts, stories, posters, covers, thumbnails, link previews and landing pages now start from one of 15 proven layouts (split field, photo with scrim, big number, spec sheet, editorial cover, bento page and more), picked per brand so three runs give three different structures. Each layout comes with a 12-column grid, margins and an 8 px rhythm, so pieces stop floating in the middle of an empty canvas.
+- **Three type sizes on a canvas.** Free models often used six or seven heading sizes on one poster. The layout guard now folds them into three clear levels, only ever shrinking, and a headline that runs off the bottom of a fixed canvas is scaled down until it fits.
+- **A finishing pass.** Every design gets balanced heading breaks, no orphan words in paragraphs, crisp font smoothing, selection and focus colours in the brand accent, and a light paper grain for editorial, retro and print-like directions.
+- **Best mode tries three designs for canvas kinds.** Social posts, posters, thumbnails and the like are quick to make, so Best mode now races three models instead of two and keeps the strongest.
+- **Photos that are still loading look intentional.** The placeholder is a soft gradient in the brand colours with a little grain instead of a flat grey box.
+- **The brief is no longer printed as copy.** A model sometimes put the brief itself in a footer ("Poster for Spit & Sawdust, a punk all-dayer..."). That line is now removed, the model race marks the design down, and the prompt tells models not to.
+- **Fast but plain models stop winning races.** Nemotron 3.5 Bolt and Lightning answered first with thin, half-empty canvases. They now rank below the stronger free designers and only win when nothing better answers.
+
+- **Edits take seconds, not minutes.** Asking for a change to a landing page used to make the model rewrite the whole page, which took as long as the first design and could stop halfway. A change to a full page now comes back as small find-and-replace edits that DI applies to the page you already have, so everything you didn't ask about stays exactly as it was. In testing, a new headline and a new testimonial section each took 10 to 12 seconds on a free model, against 163 seconds for the first design. If the model sends a whole page instead, DI uses that.
+- **The critic gets three tries.** Because fixes are now quick, the visual critic can make up to three passes on a design instead of two, and also polishes designs it rates 7 out of 10. A fix is still kept only when the critic rates it higher.
+
+### Tooling
+- di-bench opens fixed canvases at their real height, waits for reveal animations before the screenshot, and saves each design's HTML next to its screenshot.
 
 ## 3.4.0
 
