@@ -114,3 +114,12 @@ test('a vivid theme colour is the accent when nothing else names one', () => {
   assert.equal(t.accent, '#635BFF');
   assert.equal(t.canvas, '#FFFFFF');
 });
+
+test('fonts named by build tools with joined words map to the free family; code fonts never become the body', () => {
+  assert.equal(freeFont('__GeistSans_3a0388'), 'Geist');
+  assert.equal(freeFont('GeistMono'), 'Geist Mono');
+  const t = referenceTokens('<html>', `:root{--font-geist-sans:"__GeistSans_3a0388";--font-geist-mono:"__GeistMono_c3aa02"}
+    code,pre,.k,.l{font-family:var(--font-geist-mono)} .m{font-family:"GeistMono Fallback"} body{font-family:var(--font-geist-sans)}`);
+  assert.equal(t.body, 'Geist');
+  assert.equal(t.mono, 'Geist Mono');
+});
