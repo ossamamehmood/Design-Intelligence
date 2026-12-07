@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/davila7/claude-code-templates/tree/3769f0f5e0d63a314f65dc0c4803d0df73068e0c/cli-tool/components/skills/creative-design/mermaid-diagrams",
+  "repo": "https://github.com/davila7/claude-code-templates",
+  "branch": "main",
+  "commit": "3769f0f5e0d63a314f65dc0c4803d0df73068e0c",
+  "path": "cli-tool/components/skills/creative-design/mermaid-diagrams",
+  "license": "MIT",
+  "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+  "importedAt": "2026-12-07T03:31:50.217Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references/advanced-features.md",
+    "references/c4-diagrams.md",
+    "references/class-diagrams.md",
+    "references/erd-diagrams.md",
+    "references/flowcharts.md",
+    "references/sequence-diagrams.md"
+  ],
+  "excluded": [],
+  "diEquivalents": []
+}

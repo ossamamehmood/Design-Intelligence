@@ -8639,5 +8639,148 @@
     "license": "MIT",
     "category": "motion_3d",
     "dir": "motion/isometric-worlds"
+  },
+  {
+    "id": "modern-web-guidance",
+    "owner": "GoogleChrome",
+    "repo": "modern-web-guidance",
+    "branch": "main",
+    "skillPath": "skills/modern-web-guidance/SKILL.md",
+    "license": "Apache-2.0",
+    "credit": "modern-web-guidance by the Google Chrome team (https://github.com/GoogleChrome/modern-web-guidance), Apache License 2.0. DI renamed it and kept its guides unchanged except for any lines listed as repaired in its SOURCE.json.",
+    "category": "ui_ux_hci",
+    "dir": "interface/modern-web-guidance"
+  },
+  {
+    "id": "accessibility-auditor",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/accessibility-auditor/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "accessibility_qa",
+    "dir": "quality/accessibility-auditor"
+  },
+  {
+    "id": "d3js",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/claude-d3js-skill/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "motion_3d",
+    "dir": "motion/d3js"
+  },
+  {
+    "id": "diagrammer",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/diagrammer/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "ui_ux_hci",
+    "dir": "interface/diagrammer"
+  },
+  {
+    "id": "excalidraw",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/excalidraw/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "frontend_engineering",
+    "dir": "engineering/excalidraw"
+  },
+  {
+    "id": "mermaid-diagrams",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/mermaid-diagrams/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "ui_ux_hci",
+    "dir": "interface/mermaid-diagrams"
+  },
+  {
+    "id": "premium-web-design",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/premium-web-design/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "graphic_brand",
+    "dir": "brand/premium-web-design"
+  },
+  {
+    "id": "tailwind-patterns",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/tailwind-patterns/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "ui_ux_hci",
+    "dir": "interface/tailwind-patterns"
+  },
+  {
+    "id": "ui-design-system",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/ui-design-system/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "ui_ux_hci",
+    "dir": "interface/ui-design-system"
+  },
+  {
+    "id": "ux-researcher-designer",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/ux-researcher-designer/SKILL.md",
+    "license": "MIT",
+    "credit": "From Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, catalogue at aitmpl.com), MIT. Where a skill names an earlier source in its SOURCE.json or frontmatter, that source's licence and credit also apply.",
+    "category": "ui_ux_hci",
+    "dir": "interface/ux-researcher-designer"
+  },
+  {
+    "id": "3d-web-experience",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/3d-web-experience/SKILL.md",
+    "license": "Apache-2.0",
+    "credit": "From vibeship-spawner-skills (Apache License 2.0), as redistributed in Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, MIT).",
+    "category": "motion_3d",
+    "dir": "motion/3d-web-experience"
+  },
+  {
+    "id": "interactive-portfolio",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/interactive-portfolio/SKILL.md",
+    "license": "Apache-2.0",
+    "credit": "From vibeship-spawner-skills (Apache License 2.0), as redistributed in Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, MIT).",
+    "category": "motion_3d",
+    "dir": "motion/interactive-portfolio"
+  },
+  {
+    "id": "scroll-experience",
+    "owner": "davila7",
+    "repo": "claude-code-templates",
+    "branch": "main",
+    "skillPath": "cli-tool/components/skills/creative-design/scroll-experience/SKILL.md",
+    "license": "Apache-2.0",
+    "credit": "From vibeship-spawner-skills (Apache License 2.0), as redistributed in Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, MIT).",
+    "category": "motion_3d",
+    "dir": "motion/scroll-experience"
   }
 ]
