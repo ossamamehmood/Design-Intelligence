@@ -5,7 +5,7 @@
  * posters is caught.
  *
  *   npx tsx scripts/di-bench.ts --base http://localhost:3100 [--against http://localhost:3200] [--runs 1]
- *       [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
+ *       [--set thin] [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
  *
  * --against runs a second server (usually main) on the same briefs at the same moment, so model luck and rate
  * limits hit both sides alike: the fair way to compare two builds. Results go to bench/results/<label>.json. Without
@@ -110,6 +110,16 @@ export function gate(now: ReturnType<typeof summarise>, base: ReturnType<typeof 
   return fails;
 }
 
+/** One-line briefs, the way people really type them: the case DI's creative director is for (--set thin). */
+export const THIN: Array<{ id: string; kind: string; family: string; brief: string }> = [
+  { id: 'thin-pricing', kind: 'landing', family: 'structured', brief: 'Pricing page for Tidewell, a bookkeeping app for small agencies.' },
+  { id: 'thin-coffee', kind: 'landing', family: 'soft', brief: 'Landing page for a coffee subscription.' },
+  { id: 'thin-notes', kind: 'landing', family: 'structured', brief: 'Website for an AI note taking app called Murmur.' },
+  { id: 'thin-yoga', kind: 'landing', family: 'luxe', brief: 'Yoga studio website, Lisbon.' },
+  { id: 'thin-solar', kind: 'dashboard', family: 'structured', brief: 'Dashboard for a solar farm operator.' },
+  { id: 'thin-meditate', kind: 'mobile', family: 'soft', brief: 'Home screen of a meditation app.' },
+];
+
 async function main() {
   const BASE = arg('base', 'http://localhost:3100');
   const AGAINST = arg('against');
@@ -121,7 +131,7 @@ async function main() {
   const SHOTS = arg('shots');
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
-  const set = BENCH.filter((b) => !ONLY.length || ONLY.includes(b.kind) || ONLY.includes(b.id) || ONLY.includes(b.family));
+  const set = (arg('set') === 'thin' ? THIN : BENCH).filter((b) => !ONLY.length || ONLY.includes(b.kind) || ONLY.includes(b.id) || ONLY.includes(b.family));
   const sides: Array<[string, string]> = [['build', BASE], ...(AGAINST ? ([['against', AGAINST]] as Array<[string, string]>) : [])];
   const jobs = Array.from({ length: RUNS }, (_, r) => set.map((b) => ({ b, run: r + 1 }))).flat();
   const browser = await chromium.launch();

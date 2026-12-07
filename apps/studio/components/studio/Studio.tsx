@@ -347,6 +347,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, plan: p } : v)));
               if (i === 0) setPlan(p);
             },
+            direct: (d) => {
+              const idea = d.plan.match(/(?:BIG IDEA|IDEA|SIGNATURE[^:]*):\s*(.+)/i)?.[1];
+              if (i === 0) say(idea ? `Creative direction: ${idea.slice(0, 220)}` : 'Creative direction ready: planning the story, sections and signature moment.');
+              setLog((l) => [...l, `Direction ${'ABC'[i]}: creative brief written`].slice(-8));
+            },
             model: (m) => {
               setGotModel(true);
               if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);
@@ -379,6 +384,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 fixes.current.pending.set(vid, d.fix ?? []);
                 if (d.reference) setLog((l) => [...l, d.reference!.via ? `Designed in the style of your ${d.reference!.via}: ${d.reference!.name}` : `Designed from a DESIGN.md reference: ${d.reference!.name}`].slice(-8));
                 if (d.reference?.read) say(`From your reference: ${d.reference.read}`);
+                else if (d.reference?.via === 'website' && !/accent|fonts/.test(d.reference.read ?? '')) say(`${d.reference.name} builds its styles in scripts, so DI could not read its colours and fonts from the page. For an exact match, upload a screenshot of it as your reference.`);
                 if (d.referenceNote) say(d.referenceNote);
                 if (count === 1) alt.current = { ...(alt.current ?? { html: '', model: '' }), projectId: base.id, firstId: vid };
                 commitVersion({ ...base, concept: i, plan: pl }, { id: vid, at: Date.now(), html: d.html, note: `Direction ${'ABC'[i]}${pl ? `: ${pl.concept.title}` : ''}`, model: `${d.provider} · ${d.model}`, content: d.content, did: d.did });

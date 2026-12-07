@@ -59,7 +59,7 @@ const top = (xs: string[], n: number) => {
 const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 
 /** Colours, fonts, radius and structure of a public web page, as a design description. */
-export async function readSite(raw: string, signal: AbortSignal): Promise<{ name: string; guide: string; tokens: RefTokens } | null> {
+export async function readSite(raw: string, signal: AbortSignal): Promise<{ name: string; guide: string; tokens: RefTokens; seen: ReferenceSeen } | null> {
   const [page, shot] = await Promise.all([fetchSite(raw, signal).catch(() => null), screenshotLayout(raw, signal).catch(() => null)]);
   const g = page ? siteGuide(page.url, page.html, page.css) : null;
   const css = page ? [...page.html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n') + '\n' + page.css : '';
@@ -68,7 +68,7 @@ export async function readSite(raw: string, signal: AbortSignal): Promise<{ name
   if (!g && !shot) return null;
   const name = g?.name ?? safeUrl(raw)?.hostname ?? 'the site';
   const guide = [g?.guide, shot ? `How the page looks (read from a screenshot):\n${shot}` : ''].filter(Boolean).join('\n\n');
-  return { name, guide, tokens };
+  return { name, guide, tokens, seen: { sheets: page?.sheets ?? 0, cssKb: Math.round(css.length / 1024), shot: !!shot } };
 }
 
 const stripEmpty = (t: RefTokens): RefTokens => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && v !== '')) as RefTokens;
@@ -99,18 +99,29 @@ async function screenshotLayout(raw: string, signal: AbortSignal): Promise<strin
   return null;
 }
 
-/** A public page's HTML and up to three of its stylesheets. */
-export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string } | null> {
+/**
+ * A public page's HTML and its stylesheets. Frameworks split CSS into many small files and the theme (the colour and
+ * font variables) is often in a late one, so DI reads up to ten in parallel and follows their @imports once.
+ */
+export async function fetchSite(raw: string, signal: AbortSignal): Promise<{ url: URL; html: string; css: string; sheets: number } | null> {
   const url = safeUrl(raw);
   if (!url) return null;
   const html = await get(url, 1_500_000, signal);
-  let css = '';
-  const sheets = [...html.matchAll(/<link[^>]+rel=["']?stylesheet["']?[^>]*>/gi)].map((m) => m[0].match(/href=["']([^"']+)/i)?.[1]).filter((h): h is string => !!h && !/fonts\.googleapis/.test(h)).slice(0, 3);
-  for (const h of sheets) {
-    const u = safeUrl(new URL(h, url).toString());
-    if (u) css += '\n' + (await get(u, 400_000, signal).catch(() => ''));
-  }
-  return { url, html, css };
+  const hrefs = [...html.matchAll(/<link\b[^>]*>/gi)]
+    .map((m) => m[0])
+    .filter((l) => /rel=["']?(?:stylesheet|preload)["']?/i.test(l) && (/stylesheet/i.test(l) || /as=["']?style/i.test(l)))
+    .map((l) => l.match(/href=["']([^"']+)/i)?.[1])
+    .filter((h): h is string => !!h && !/fonts\.googleapis/.test(h));
+  const read = (list: string[], base: URL) =>
+    Promise.all([...new Set(list)].slice(0, 10).map(async (h) => {
+      const u = safeUrl(new URL(h.replace(/&amp;/g, '&'), base).toString());
+      return u ? { u, css: await get(u, 600_000, signal).catch(() => '') } : null;
+    }));
+  const first = (await read(hrefs, url)).filter((x): x is { u: URL; css: string } => !!x && !!x.css);
+  const imports = first.flatMap((x) => [...x.css.matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/gi)].map((m) => new URL(m[1], x.u).toString())).filter((h) => !/fonts\.googleapis/.test(h));
+  const more = imports.length ? (await read(imports.slice(0, 4), url)).filter((x): x is { u: URL; css: string } => !!x && !!x.css) : [];
+  const all = [...first, ...more];
+  return { url, html, css: all.map((x) => x.css).join('\n'), sheets: all.length };
 }
 
 /** The design description of a page from its HTML and stylesheets (no network). */
@@ -139,7 +150,9 @@ export function siteGuide(url: URL, html: string, sheetCss = ''): { name: string
 }
 
 /** Reads the user's reference into { name, guide }, or null when it can't be read. */
-export interface ResolvedReference { name: string; guide: string; via: string; tokens?: RefTokens }
+/** What DI managed to read of a site: shown with the result so a thin read can be told from a plain site. */
+export interface ReferenceSeen { sheets: number; cssKb: number; shot: boolean }
+export interface ResolvedReference { name: string; guide: string; via: string; tokens?: RefTokens; seen?: ReferenceSeen }
 
 export async function resolveUserReference(r: UserReference | undefined, signal: AbortSignal): Promise<ResolvedReference | null> {
   if (!r || typeof r.value !== 'string' || !r.value.trim()) return null;

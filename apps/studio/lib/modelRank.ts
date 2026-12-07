@@ -50,12 +50,19 @@ export function speedPoints(seconds: number): number {
   return -9;
 }
 
+const WEAK_FOR_PAGES = new Set(['chat-at:default']);
+const PAGE_KINDS = new Set(['landing', 'app', 'dashboard', 'mobile', 'email', 'deck', 'system']);
+
 export interface RankParts { prior: number; measured: number; live: number; learned: number; explore: number; total: number }
 
 /** Score one free model for one format. Higher is better. */
 export function rankModel(provider: string, model: string, kind: string, learnedBonus = 0, now = Date.now()): RankParts {
   const r = designRank(model);
-  const prior = r >= 100 ? -14 : r >= 80 ? -10 : r >= 50 ? 0 : 24 - 2.5 * r;
+  // A model behind a generic name ("default") gets no prior from its name. These were measured: on di-bench page
+  // briefs (2026-12-07, director A/B) chat-at's default model averaged about 59 against about 75 for the others,
+  // with empty canvases and floating heroes, so it starts where the plain models do and spills in only under load.
+  const weak = WEAK_FOR_PAGES.has(`${provider}:${model}`) && PAGE_KINDS.has(kind);
+  const prior = weak ? -10 : r >= 100 ? -14 : r >= 80 ? -10 : r >= 50 ? 0 : 24 - 2.5 * r;
 
   let measured = 0;
   let observed = 0;

@@ -1,0 +1,504 @@
+{
+  "at": "2026-12-07T17:10:29.210Z",
+  "label": "director-thin-1",
+  "runs": 2,
+  "build": {
+    "designs": 12,
+    "finished": 12,
+    "score": 71.8,
+    "critic": 5.5,
+    "audit": 82,
+    "seconds": 92.3,
+    "byFormat": {
+      "dashboard": 68,
+      "landing": 73.9,
+      "mobile": 67.5
+    },
+    "byFamily": {
+      "luxe": 70,
+      "soft": 69.8,
+      "structured": 73.8
+    }
+  },
+  "against": {
+    "designs": 12,
+    "finished": 12,
+    "score": 69.5,
+    "critic": 5.4,
+    "audit": 80.3,
+    "seconds": 89.4,
+    "byFormat": {
+      "dashboard": 68.5,
+      "landing": 70.1,
+      "mobile": 68
+    },
+    "byFamily": {
+      "luxe": 76,
+      "soft": 65,
+      "structured": 70.3
+    }
+  },
+  "rows": [
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 97,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 93,
+      "audit": 83,
+      "critic": 5,
+      "score": 69,
+      "worst": "Pricing cards are cut off at the bottom",
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "7 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 118,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 90,
+      "score": 95,
+      "issues": [
+        "12 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 175,
+      "model": "DI free · chat-at:default",
+      "server": 76,
+      "audit": 90,
+      "critic": 4,
+      "score": 62,
+      "worst": "huge empty space under the headline",
+      "issues": [
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 189,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 97,
+      "audit": 62,
+      "critic": 6,
+      "score": 70,
+      "worst": "Weak hierarchy confuses main message.",
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 1.00:1 on \"Choose weekly\"). Raise contrast using the token text colours.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Close\", \"How it works\", \"What's inside\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 138,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 100,
+      "audit": 80,
+      "critic": 6,
+      "score": 75,
+      "worst": "right panel floats without grid alignment",
+      "issues": [
+        "7 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text collides with other text: \"Hover a nodeto read the original snipp…\" and \"Find notes by what they mean, not the …\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 70,
+      "audit": 73,
+      "critic": 6,
+      "score": 66,
+      "worst": "Weak hierarchy confuses main message.",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 3.10:1 on \"How it works\"). Raise contrast using the token text colours.",
+        "8 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 75,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 91,
+      "audit": 86,
+      "critic": 6,
+      "score": 74,
+      "worst": "Safe, template-like dashboard with no visual distinction",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"INV-5 · Array E\", \"Online\", \"1,060\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 61,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 91,
+      "audit": 62,
+      "critic": 5,
+      "score": 63,
+      "worst": "Empty right half wastes the dashboard canvas",
+      "issues": [
+        "17 text elements below WCAG AA contrast (worst 3.68:1 on \"Fleet output\"). Raise contrast using the token text colours.",
+        "h1 is only 1.9x body size. Make the main heading at least 2.5x body.",
+        "The biggest text (23 px) is barely bigger than the next level (20 px). Make the focal line at least 1.3x the next size so the eye knows where to start.",
+        "Text runs off the canvas and gets cut: \"None today\", \"Array output\", \"Battery storage\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 48,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 97,
+      "audit": 76,
+      "critic": 6,
+      "score": 73,
+      "worst": "gradient text on the logo",
+      "issues": [
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "Text runs off the canvas and gets cut: \"Linen walls\", \"West light\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 75,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 83,
+      "critic": 6,
+      "score": 76,
+      "worst": "gradient text on the logo",
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 4.38:1 on \"Yoga studio · Lisbon\"). Raise contrast using the token text colours.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 40,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 79,
+      "audit": 83,
+      "critic": 6,
+      "score": 71,
+      "worst": "gradient text on blue background",
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-pricing",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 78,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 92,
+      "audit": 90,
+      "critic": 6,
+      "score": 76,
+      "worst": "Empty band below buttons wastes space.",
+      "issues": [
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 76,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 75,
+      "audit": 90,
+      "critic": 6,
+      "score": 71,
+      "worst": "Text too small for easy reading.",
+      "issues": [
+        "3 separate pieces of text share the largest size in the first screen (\"12 min\", \"8 min\", \"8 min\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 73,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 80,
+      "audit": 55,
+      "critic": 6,
+      "score": 64,
+      "worst": "Weak visual hierarchy confuses focus.",
+      "issues": [
+        "11 text elements below WCAG AA contrast (worst 1.00:1 on \"Morning stillness\"). Raise contrast using the token text colours.",
+        "9 gradient surfaces. Keep one focal gradient; make the rest flat brand surfaces.",
+        "h1 is only 1.5x body size. Make the main heading at least 2.5x body.",
+        "The biggest text (26 px) is barely bigger than the next level (22 px). Make the focal line at least 1.3x the next size so the eye knows where to start.",
+        "Text runs off the canvas and gets cut: \"Step 1\", \"Open to today’s practice.\", \"Step 2\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 44,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 100,
+      "audit": 83,
+      "score": 92,
+      "issues": [
+        "13 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Text collides with other text: \"Sign in, start a capture, and Murmur s…\" and \"Can I export my notes?›\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "thin-notes",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · chat-at:default",
+      "server": 59,
+      "audit": 94,
+      "critic": 2,
+      "score": 48,
+      "worst": "Almost entirely empty black canvas with no content",
+      "issues": [
+        "The main headline is set in inter, a default sans, while the direction chose space grotesk. Use var(--font-display) for display text.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 53,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 97,
+      "audit": 90,
+      "critic": 7,
+      "score": 82,
+      "worst": "gradient text on main headline",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 1.12:1 on \"Start your subscription\"). Raise contrast using the token text colours.",
+        "11 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "thin-coffee",
+      "kind": "landing",
+      "family": "soft",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 123,
+      "model": "DI free · chat-at:default",
+      "server": 47,
+      "audit": 90,
+      "critic": 4,
+      "score": 54,
+      "worst": "hero text floats with no visual anchor",
+      "issues": [
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 123,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 96,
+      "audit": 72,
+      "critic": 4,
+      "score": 62,
+      "worst": "vast empty panel wastes the canvas",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 4.09:1 on \"CRITICAL:\"). Raise contrast using the token text colours.",
+        "h1 is only 1.7x body size. Make the main heading at least 2.5x body.",
+        "Text runs off the canvas and gets cut: \"Hover map to reveal string output and …\", \"Generation vs Forecast (Today)\", \"System status and financial flow\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-solar",
+      "kind": "dashboard",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 68,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 91,
+      "audit": 86,
+      "critic": 6,
+      "score": 74,
+      "worst": "Text too small for easy reading.",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"E — Tracking row\", \"1,880\", \"561.2\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 142,
+      "model": "DI free · chat-at:default",
+      "server": 73,
+      "audit": 93,
+      "critic": 5,
+      "score": 67,
+      "worst": "text too small to read",
+      "issues": [
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "thin-yoga",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 82,
+      "audit": 100,
+      "critic": 6,
+      "score": 76,
+      "worst": "gradient text on main headline",
+      "issues": []
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 96,
+      "model": "DI free · chat-at:default",
+      "server": 69,
+      "audit": 58,
+      "score": 64,
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "h1 is only 1.9x body size. Make the main heading at least 2.5x body.",
+        "4 separate pieces of text share the largest size in the first screen (\"Today's Practice\", \"Recent Calm Log\", \"Guided Themes\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Your Concerns\", \"No streak shame. Offline sessions avai…\", \"👤 Profile\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "thin-meditate",
+      "kind": "mobile",
+      "family": "soft",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 18,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 87,
+      "audit": 79,
+      "critic": 6,
+      "score": 72,
+      "worst": "greeting headline feels like an AI onboarding screen",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 1.00:1 on \"9:41\"). Raise contrast using the token text colours.",
+        "4 separate pieces of text share the largest size in the first screen (\"Good evening, Maya.\", \"3:07\", \"Well done.\"). Give the screen one focal point: make one clearly bigger and step the others down."
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ import { judgeWords } from '@/lib/agentJudge';
 import { dropBriefEcho } from '@/lib/contentMend';
 import { applyPatches, isPatchReply } from '@/lib/patch';
 import { GRAPHIC_KINDS } from '@/lib/blueprints';
+import { direct, directionBlock, directorPrompt, needsDirection } from '@/lib/director';
 import { rankForDesign, recordRun } from '@/lib/modelRank';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { withReferenceTokens, describeTokens } from '@/lib/refTokens';
@@ -264,6 +265,15 @@ export async function POST(req: Request) {
         css: concept.css,
         arm: strategy?.id ?? null,
       });
+      // The creative director turns a short brief into a plan the designer builds around (lib/director). It only
+      // adds: when no model answers in time, the design starts from the plain brief.
+      if (!composing && !refining && process.env.DI_DIRECTOR !== '0' && needsDirection(body.brief, kind.id)) {
+        const d = await direct(candidates, directorPrompt(kind.id, body.brief, { brand: plan.brandName, industry: plan.industry, tone: [plan.tone].flat().join(', '), archetype: concept.archetype, mode: concept.mode, grounded: GROUNDED.has(kind.id) }), { signal: req.signal, parallel: body.best ? 3 : 2 });
+        if (d) {
+          messages[0] = { ...messages[0], content: messages[0].content + directionBlock(d.text) };
+          send('direct', { plan: d.text });
+        }
+      }
       if (composing) {
         await composeFlow(send);
         controller.close();
@@ -468,7 +478,7 @@ export async function POST(req: Request) {
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
         // A design this good, with nothing made up, joins the candidates for DI's design memory (its blueprint only).
         if (q.score >= 85 && !invented.length) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'exemplar', did, job: kind.id, qa: q.score, model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), arm: strategy?.id, archetype: concept.archetypeId, fontPairing: concept.fontPairingId, bp: blueprintOf(html) });
-        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind)), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via, read: rt ? describeTokens(rt) || undefined : undefined } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind)), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via, read: rt ? describeTokens(rt) || undefined : undefined, seen: mine.seen } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
         sealed = true;
         // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
         // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.
