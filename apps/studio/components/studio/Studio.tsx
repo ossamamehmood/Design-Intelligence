@@ -347,6 +347,11 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               setVariants((vs) => vs.map((v) => (v.concept === i ? { ...v, plan: p } : v)));
               if (i === 0) setPlan(p);
             },
+            direct: (d) => {
+              const idea = d.plan.match(/(?:BIG IDEA|IDEA|SIGNATURE[^:]*):\s*(.+)/i)?.[1];
+              if (i === 0) say(idea ? `Creative direction: ${idea.slice(0, 220)}` : 'Creative direction ready: planning the story, sections and signature moment.');
+              setLog((l) => [...l, `Direction ${'ABC'[i]}: creative brief written`].slice(-8));
+            },
             model: (m) => {
               setGotModel(true);
               if (i === 0) setModelLine(`${m.providerName} · ${m.model}`);

@@ -32,6 +32,7 @@ export interface GenerateRequest {
 
 export interface StreamHandlers {
   plan?: (p: PlanInfo) => void;
+  direct?: (d: { plan: string }) => void;
   model?: (m: { provider: string; providerName: string; model: string; attempt: number; keyId: string }) => void;
   delta?: (text: string) => void;
   /** A complete design from DI's own content, sent before any model replies (instant first paint). */
@@ -107,6 +108,7 @@ async function generateOnce(req: GenerateRequest, h: StreamHandlers, signal?: Ab
         if (!ev || !data) continue;
         const d = JSON.parse(data);
         if (ev === 'plan') h.plan?.(d);
+        else if (ev === 'direct') h.direct?.(d);
         else if (ev === 'model') h.model?.(d);
         else if (ev === 'delta') h.delta?.(d.t);
         else if (ev === 'draft') h.draft?.(d.html);

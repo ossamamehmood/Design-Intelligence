@@ -1,0 +1,427 @@
+{
+  "at": "2026-12-07T16:50:41.129Z",
+  "label": "director-ab-1",
+  "runs": 1,
+  "build": {
+    "designs": 10,
+    "finished": 10,
+    "score": 72.9,
+    "critic": 6,
+    "audit": 76.8,
+    "seconds": 98.6,
+    "byFormat": {
+      "app": 63,
+      "landing": 76.8,
+      "poster": 71.8
+    },
+    "byFamily": {
+      "editorial": 70,
+      "luxe": 75,
+      "nostalgic": 73,
+      "soft": 89,
+      "structured": 68.7
+    }
+  },
+  "against": {
+    "designs": 10,
+    "finished": 10,
+    "score": 71.7,
+    "critic": 5.7,
+    "audit": 84.2,
+    "seconds": 76.5,
+    "byFormat": {
+      "app": 74,
+      "landing": 73,
+      "poster": 70.2
+    },
+    "byFamily": {
+      "editorial": 66.5,
+      "luxe": 67,
+      "nostalgic": 72.7,
+      "soft": 65,
+      "structured": 78
+    }
+  },
+  "rows": [
+    {
+      "id": "poster-gig",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 86,
+      "model": "DI free · ovh:Qwen3.5-397B-A17B",
+      "server": 100,
+      "audit": 58,
+      "critic": 5,
+      "score": 65,
+      "worst": "empty lower canvas with weak visual weight",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 1.58:1 on \"SALTSTATIC\"). Raise contrast using the token text colours.",
+        "3 separate pieces of text share the largest size in the first screen (\"SALTSTATIC\", \"SALTSTATIC\", \"SALTSTATIC\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Text collides with other text: \"SALTSTATIC\" and \"SALTSTATIC\"; \"SALTSTATIC\" and \"SALTSTATIC\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden).",
+        "A band of 29% of the canvas has nothing in it (from 56% to 85% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-gig",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 91,
+      "model": "DI free · chat-at:default",
+      "server": 43,
+      "audit": 86,
+      "critic": 6,
+      "score": 62,
+      "worst": "gradient text on 'Salt' looks artificial",
+      "issues": [
+        "A band of 27% of the canvas has nothing in it (from 0% to 33% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-talk",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 96,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 89,
+      "audit": 72,
+      "critic": 7,
+      "score": 75,
+      "worst": "text too small to read",
+      "issues": [
+        "No h1 heading. Give the page one clear h1.",
+        "3 separate pieces of text share the largest size in the first screen (\"CITIES\", \"AFTER\", \"CARS\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "A band of 54% of the canvas has nothing in it (from 43% to 98% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-talk",
+      "kind": "poster",
+      "family": "editorial",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 78,
+      "audit": 86,
+      "critic": 6,
+      "score": 71,
+      "worst": "Text too small to read.",
+      "issues": [
+        "A band of 23% of the canvas has nothing in it (from 71% to 100% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-synth",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 87,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 94,
+      "audit": 86,
+      "critic": 4,
+      "score": 65,
+      "worst": "empty canvas with no imagery",
+      "issues": [
+        "A band of 68% of the canvas has nothing in it (from 12% to 80% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-synth",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 79,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 94,
+      "audit": 79,
+      "critic": 5,
+      "score": 68,
+      "worst": "No imagery or neon horizon for the brief",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 3.12:1 on \"SEE DETAILS\"). Raise contrast using the token text colours.",
+        "A band of 61% of the canvas has nothing in it (from 33% to 100% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-deco",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 101,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 85,
+      "audit": 79,
+      "critic": 7,
+      "score": 76,
+      "worst": "Text 'ELEGANT. REFINED.' too small.",
+      "issues": [
+        "No h1 heading. Give the page one clear h1.",
+        "A band of 38% of the canvas has nothing in it (from 17% to 55% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-deco",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · ovh:gemma-4-26b-a4b",
+      "server": 100,
+      "audit": 86,
+      "critic": 7,
+      "score": 82,
+      "worst": "gold band lacks visual weight",
+      "issues": [
+        "A band of 33% of the canvas has nothing in it (from 40% to 73% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-punk",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 61,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 100,
+      "audit": 72,
+      "critic": 7,
+      "score": 78,
+      "worst": "Band names too uniform, lack personality.",
+      "issues": [
+        "Text runs off the canvas and gets cut: \"ONE LOUD DAY IN BRISTOL\". Make it fit: smaller size, fewer words, wrap, or a wider column.",
+        "A band of 36% of the canvas has nothing in it (from 26% to 62% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "poster-punk",
+      "kind": "poster",
+      "family": "nostalgic",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 24,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 89,
+      "audit": 83,
+      "critic": 5,
+      "score": 68,
+      "worst": "band lineup looks like identical pills",
+      "issues": [
+        "6 different display sizes in the first screen (230, 54, 40, 26, 22, 20 px). Keep it to about three levels above body text.",
+        "A band of 31% of the canvas has nothing in it (from 59% to 90% of the height). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give."
+      ]
+    },
+    {
+      "id": "landing-app",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 192,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 91,
+      "audit": 87,
+      "critic": 6,
+      "score": 75,
+      "worst": "Hero dominates, leaving lower canvas empty",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 3.68:1 on \"well\"). Raise contrast using the token text colours.",
+        "11 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "landing-app",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 86,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 96,
+      "audit": 70,
+      "score": 83,
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 3.46:1 on \"Live\"). Raise contrast using the token text colours.",
+        "5 different display sizes in the first screen (104, 48, 36, 25, 19 px). Keep it to about three levels above body text.",
+        "9 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Looping animation without a pause control (WCAG 2.2.2).",
+        "1 piece of text drawn with CSS content (\"Recommended\"). Write every visible word and number in the HTML: CSS text can collide unseen and is lost in text editing and in Figma and Adobe exports."
+      ]
+    },
+    {
+      "id": "landing-bento",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 37,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 88,
+      "audit": 83,
+      "critic": 5,
+      "score": 68,
+      "worst": "Bento grid cards are empty and identical",
+      "issues": [
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Text collides with other text: \"Today\" and \"9:00 Client review · 11:30 Focus · 14:…\"; \"Tasks\" and \"Draft proposal · Send files · Book call\"; \"Focus\" and \"25:00 · Deep work\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "landing-bento",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 78,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 91,
+      "audit": 97,
+      "critic": 6,
+      "score": 77,
+      "worst": "Hero text dominates while bento grid is cut off",
+      "issues": [
+        "8 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "landing-brand",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 188,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 78,
+      "audit": 80,
+      "critic": 7,
+      "score": 75,
+      "worst": "gradient text and glows clash with calm premium brief",
+      "issues": [
+        "8 text elements below WCAG AA contrast (worst 2.05:1 on \"Ritual\"). Raise contrast using the token text colours.",
+        "12 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "landing-brand",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 69,
+      "audit": 79,
+      "critic": 6,
+      "score": 67,
+      "worst": "text too small to read",
+      "issues": [
+        "2 text elements below WCAG AA contrast (worst 3.02:1 on \"We make in short runs and ship what we h\"). Raise contrast using the token text colours.",
+        "Text collides with other text: \"Skincare that uses rice left to fermen…\" and \"Is it suitable for sensitive skin?\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "app-habit",
+      "kind": "app",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 60,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 75,
+      "audit": 58,
+      "critic": 6,
+      "score": 63,
+      "worst": "purple-to-blue gradients in the health circle",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 4.33:1 on \"Home\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "h1 is only 1.8x body size. Make the main heading at least 2.5x body.",
+        "4 separate pieces of text share the largest size in the first screen (\"Sprout\", \"82%\", \"Health overview\"). Give the screen one focal point: make one clearly bigger and step the others down.",
+        "Text runs off the canvas and gets cut: \"🌿\", \"🌵\", \"🌱\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "app-habit",
+      "kind": "app",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 47,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 90,
+      "audit": 86,
+      "critic": 6,
+      "score": 74,
+      "worst": "gradient text on light background",
+      "issues": [
+        "5 text elements below WCAG AA contrast (worst 3.47:1 on \"Last checked: Yesterday\"). Raise contrast using the token text colours."
+      ]
+    },
+    {
+      "id": "landing-clay",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 78,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 84,
+      "audit": 93,
+      "score": 89,
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead."
+      ]
+    },
+    {
+      "id": "landing-clay",
+      "kind": "landing",
+      "family": "soft",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 90,
+      "model": "DI free · kilo:reflection/beam-contributor",
+      "server": 89,
+      "audit": 90,
+      "critic": 4,
+      "score": 65,
+      "worst": "vast empty right side with no visual anchor",
+      "issues": [
+        "3 text elements below WCAG AA contrast (worst 1.05:1 on \"Get Pip\"). Raise contrast using the token text colours.",
+        "11 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    }
+  ]
+}
