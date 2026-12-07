@@ -34,3 +34,14 @@ test('every finished design gets the mends, and an empty price costs score', () 
   assert.ok(done.includes('Custom quote') && done.includes('</strong> <span>'));
   assert.ok(scoreDesign(page('<span>/mo</span>'), 'landing').score < scoreDesign(page('Custom quote'), 'landing').score);
 });
+
+test('a photo note written as text becomes a photo, or goes when the photo is already there', async () => {
+  const { photoNotes } = await import('../lib/contentMend');
+  const lone = photoNotes('<div class="ph" style="height:400px">[photo: roasted beans in a sack]</div>');
+  assert.match(lone, /<div class="ph" style="height:400px"><img data-di-photo="roasted beans in a sack"/);
+  assert.doesNotMatch(lone, /\[photo/);
+  const dup = photoNotes('<div style="height:400px">[photo: roasted beans in a sack]</div><img data-di-src="https://image.pollinations.ai/prompt/roasted%20beans%20in%20a%20sack">');
+  assert.doesNotMatch(dup, /<div/);
+  assert.equal(photoNotes('<p>Fresh beans [image: a cup] every week</p>'), '<p>Fresh beans  every week</p>');
+  assert.equal(photoNotes('<p>No notes here [1]</p>'), '<p>No notes here [1]</p>');
+});

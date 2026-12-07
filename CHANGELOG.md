@@ -18,6 +18,7 @@
 - **Ad sets keep all five sizes.** The brief told the model to lock the page at 1200x1080 while also asking for five stacked ad sizes, so the five ads were crushed into one screen on top of each other. The brief now asks for a page that grows, and stacked frames in any design (ad sets, decks, carousels) keep their own size.
 - **Headlines stay readable while a photo loads.** A slow photo left white headline copy on a pale placeholder, unreadable for up to a minute. The placeholder now turns dark when the copy over it is light, any line that still fails flips colour, and every line is judged again against the real photo once it arrives.
 - **Cards stop cutting off their prices.** A product card with a fixed height and hidden overflow hid its own price line. Small cards that cut off their text now grow to fit it. Long words and numbers also wrap instead of spilling out of chat bubbles and narrow boxes.
+- **No photo notes on the page.** A model sometimes drew a grey box holding the photo's prompt as text ("[photo: beans spilling from a sack]") right before the real photo. A box holding only such a note now becomes a real photo, or is removed when that photo is already on the page.
 
 ## 3.4.0
 
