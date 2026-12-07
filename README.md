@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.4.0" src="https://img.shields.io/badge/version-3.4.0-5A5CFF?style=flat-square" />
+  <img alt="version 3.5.0" src="https://img.shields.io/badge/version-3.5.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-886%20vetted-1F2937?style=flat-square" />
@@ -40,17 +40,21 @@
 
 ---
 
-## What's new in 3.2
+## What's new in 3.5
 
-- **300 designs on the [Work wall](https://di-studio.vercel.app/work).** Nine categories, each with its own pieces and no repeated brands: websites, apps and dashboards, mobile, social and stories, posters and covers, brand and logos, decks, ads and thumbnails, email and design systems. Every one was checked by eye, and anything broken was remade or dropped.
-- **Decks come out finished.** When the first designs back are thin, DI now waits longer for a richer one instead of shipping bare headings.
-- **One footer on every page**, with every link to the product, the connections, the source and the legal pages.
-- **13 new vetted skills** for modern CSS, visual design, scroll experiences, 3D web, charts, design systems and accessibility audits.
-- **The launch film opens on the new work.**
+- **Your brief picks the right skills.** Ask for a scroll-driven page, a 3D product viewer, a floor plan or a site "like" one you name, and the Studio brings in the matching skill's rules on its own. You don't have to know the skill exists.
+- **Nine new skills (886 vetted).** Site teardowns and remixes, scroll and pointer motion, code-only motion design, real 3D models on a web page, and a floor plan turned into a 3D house.
+- **A craft pass on every design.** Every animation respects reduced motion, and `transition: all` is rewritten to the properties that are cheap to animate, so hovering a card no longer moves its layout.
+- **Three new tells.** DI now catches italic accent words in every heading, vague proof like "trusted by leading teams", and animations that move width, height or margins instead of transforms.
+- **Safer by default.** An outside security audit was checked line by line and every finding that held up is fixed: the local server refuses other websites, skill scripts run only as approved, your API keys are sealed and write-only.
+- **A branded scrollbar** across the whole site, in DI's own gradient.
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **3.4:** a questions section on the landing page and a logo strip that keeps moving.
+- **3.3:** the first GitHub release, a self-checking [status page](https://di-studio.vercel.app/status), live numbers, and missing design tokens filled in.
+- **3.2:** 300 designs on the [Work wall](https://di-studio.vercel.app/work), finished decks, one footer everywhere and 13 new vetted skills.
 - **3.1:** the Canvas for whole campaigns, a wireframe view, encrypted review links with pinned comments, publish to a live URL, export to a new GitHub repo, spoken briefs, and designs that show up inside the chat.
 - **3.0:** pictures rebuilt as editable designs, 25 languages with proper right to left, infographics, App Store screenshots, flyers and business cards, print-ready PDFs with bleed, and Place in a scene.
 - **2.9:** reels and promos from any design, with music and a voice-over on free open models, mixed to -14 LUFS, and a reel critic (`plan_reel` in MCP).
@@ -429,8 +433,8 @@ In an MCP client, run the **design_with_skills** prompt with your task, or **use
 |---|---|
 | Accessibility | Computed WCAG contrast (including proven contrast over animated backgrounds), 2.5.8 target sizes, names, headings, landmarks, labels, keyboard focus, pause controls (2.2.2), reduced motion |
 | Responsive | Horizontal overflow and grid blowouts at 390, 820 and 1440 px |
-| Visual | One focal point per screen, type levels, a headline set in a default sans, type-scale and spacing consistency, plus anti-slop tells: gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon styles, placeholder copy |
-| Motion | Layout-thrashing animation, `transition: all`, endless motion without a pause control |
+| Visual | One focal point per screen, type levels, a headline set in a default sans, type-scale and spacing consistency, plus anti-slop tells: gradient and glass overuse, centred-everything, emoji icons, weak hierarchy, monotonous rhythm, mixed icon styles, placeholder copy, italic accent words in every heading, vague proof ("trusted by leading teams") |
+| Motion | Layout-thrashing animation (width, height, margins), `transition: all` (rewritten automatically), endless motion without a pause control, reduced motion respected |
 | Performance | LCP, CLS, long tasks and gzip page weight against budgets |
 | Technical | Runtime and network errors, duplicate IDs, image dimensions |
 

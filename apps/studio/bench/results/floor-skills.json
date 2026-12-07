@@ -1,0 +1,356 @@
+{
+  "at": "2026-12-07T22:35:02.352Z",
+  "label": "floor-skills",
+  "runs": 2,
+  "build": {
+    "designs": 8,
+    "finished": 8,
+    "score": 67,
+    "critic": 4.7,
+    "audit": 78.1,
+    "seconds": 122.6,
+    "byFormat": {
+      "landing": 67
+    },
+    "byFamily": {
+      "expressive": 62.5,
+      "luxe": 55.5,
+      "structured": 75
+    }
+  },
+  "against": {
+    "designs": 8,
+    "finished": 8,
+    "score": 60.9,
+    "critic": 4.9,
+    "audit": 75.1,
+    "seconds": 137.4,
+    "byFormat": {
+      "landing": 60.9
+    },
+    "byFamily": {
+      "expressive": 64,
+      "luxe": 58,
+      "structured": 60.8
+    }
+  },
+  "rows": [
+    {
+      "id": "skill-scroll",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 45,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 88,
+      "audit": 83,
+      "critic": 5,
+      "score": 68,
+      "worst": "Hero is empty and lacks product presence",
+      "issues": [
+        "85% of text is centred. Left-align reading content.",
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-scroll",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 141,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 97,
+      "audit": 80,
+      "critic": 6,
+      "score": 74,
+      "worst": "headline scale leap is too timid",
+      "issues": [
+        "1 text element below WCAG AA contrast (worst 1.20:1 on \"See modes\"). Raise contrast using the token text colours.",
+        "13 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "skill-3d",
+      "kind": "landing",
+      "family": "expressive",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 137,
+      "model": "DI free · chat-at:default",
+      "server": 68,
+      "audit": 76,
+      "critic": 4,
+      "score": 56,
+      "worst": "vast empty right half with tiny product image",
+      "issues": [
+        "2 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-3d",
+      "kind": "landing",
+      "family": "expressive",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 154,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 100,
+      "audit": 90,
+      "critic": 5,
+      "score": 73,
+      "worst": "right panel is an empty band of canvas",
+      "issues": [
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-like",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 98,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 90,
+      "audit": 80,
+      "critic": 6,
+      "score": 73,
+      "worst": "vast empty right side wastes the canvas",
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "5 different display sizes in the first screen (64, 48, 29, 23, 14 px). Keep it to about three levels above body text.",
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch)."
+      ]
+    },
+    {
+      "id": "skill-like",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 80,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 86,
+      "audit": 62,
+      "critic": 6,
+      "score": 67,
+      "worst": "the blue gradient on the button looks like a default template",
+      "issues": [
+        "9 text elements below WCAG AA contrast (worst 3.11:1 on \"Privacy\"). Raise contrast using the token text colours.",
+        "3 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Plans\", \"Comparison\", \"Included\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "skill-plan",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 136,
+      "model": "DI free · chat-at:default",
+      "server": 65,
+      "audit": 79,
+      "critic": 4,
+      "score": 56,
+      "worst": "Vast empty middle band with no content",
+      "issues": [
+        "6 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-plan",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 1,
+      "ok": true,
+      "seconds": 215,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 85,
+      "audit": 58,
+      "critic": 6,
+      "score": 66,
+      "worst": "gradient text on a light background",
+      "issues": [
+        "18 text elements below WCAG AA contrast (worst 1.00:1 on \"Select a room\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"Skip to content\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "skill-scroll",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 147,
+      "model": "DI free · ovh:laguna-xs-2.1",
+      "server": 100,
+      "audit": 90,
+      "critic": 5,
+      "score": 73,
+      "worst": "vast empty right half with no composition",
+      "issues": [
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Looping animation without a pause control (WCAG 2.2.2)."
+      ]
+    },
+    {
+      "id": "skill-scroll",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 140,
+      "model": "DI free · chat-at:default",
+      "server": 65,
+      "audit": 76,
+      "critic": 4,
+      "score": 55,
+      "worst": "Hero is empty white space with no product or parallax",
+      "issues": [
+        "1 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "4 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-plan",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 134,
+      "model": "DI free · chat-at:default",
+      "server": 61,
+      "audit": 79,
+      "critic": 4,
+      "score": 55,
+      "worst": "No imagery or floor plans despite the brief",
+      "issues": [
+        "3 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-plan",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 124,
+      "model": "DI free · chat-at:default",
+      "server": 45,
+      "audit": 76,
+      "critic": 4,
+      "score": 50,
+      "worst": "Three identical cards with no visual distinction",
+      "issues": [
+        "7 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "5 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-3d",
+      "kind": "landing",
+      "family": "expressive",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 129,
+      "model": "DI free · chat-at:default",
+      "server": 76,
+      "audit": 62,
+      "score": 69,
+      "issues": [
+        "6 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "7 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text collides with other text: \"The Orbit lamp includes a base, arm, a…\" and \"What type of bulb does it use?\"; \"Orbit is compatible with standard E26 …\" and \"Is assembly easy?\". Give each its own space (no text on top of text unless one is a faint decorative layer marked aria-hidden)."
+      ]
+    },
+    {
+      "id": "skill-3d",
+      "kind": "landing",
+      "family": "expressive",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 126,
+      "model": "DI free · chat-at:default",
+      "server": 41,
+      "audit": 79,
+      "critic": 5,
+      "score": 55,
+      "worst": "empty band of the canvas",
+      "issues": [
+        "7 image(s) failed to load. Build visuals with HTML/CSS/SVG instead of external images.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-like",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 2,
+      "ok": true,
+      "seconds": 155,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 95,
+      "audit": 76,
+      "score": 86,
+      "issues": [
+        "15 text elements below WCAG AA contrast (worst 2.87:1 on \"Talk to us\"). Raise contrast using the token text colours.",
+        "14 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "skill-like",
+      "kind": "landing",
+      "family": "structured",
+      "side": "against",
+      "run": 2,
+      "ok": true,
+      "seconds": 119,
+      "model": "DI free · chat-at:default",
+      "server": 46,
+      "audit": 80,
+      "critic": 3,
+      "score": 47,
+      "worst": "Mostly blank page with no pricing content",
+      "issues": [
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "The main headline is set in inter, a default sans, while the direction chose inter tight. Use var(--font-display) for display text.",
+        "6 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    }
+  ]
+}

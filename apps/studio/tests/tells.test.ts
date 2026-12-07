@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { findTells, hueOf, nextRedlinePass, REDLINE_PASSES } from '../lib/tells';
 import { scoreDesign } from '../lib/quality';
 import { parseCritique, criticPrompt } from '../lib/critic';
+import { finishCss, tidyTransitions } from '../lib/finish';
+import { briefSkills } from '../lib/prompt';
 
 const page = (css: string, body: string) => `<!DOCTYPE html><html><head><style>${css}</style></head><body>${body}</body></html>`;
 
@@ -69,4 +71,42 @@ describe('tells of AI-made design', () => {
     assert.deepEqual(c.tells, ['purple-to-blue gradients', 'emoji as icons']);
     assert.deepEqual(parseCritique('{"overall":6,"worst":"x","fix":"y"}', 'm')!.tells, []);
   });
+});
+
+test('the craft floor: layout animation, italic accents in headings and vague proof are named', () => {
+  const html = '<style>.a{transition: width .3s}.b{transition: left .2s ease}</style><h1>Make <em>bold</em> things</h1><h2>Ship <i>fast</i></h2><p>Trusted by leading teams worldwide.</p>';
+  const ids = findTells(html).map((t) => t.id);
+  assert.ok(ids.includes('layout-animation'));
+  assert.ok(ids.includes('italic-accent'));
+  assert.ok(ids.includes('vague-proof'));
+  // A poster may set an italic word; an accordion may ease max-height; one italic heading is a choice, not a habit.
+  assert.ok(!findTells(html, 'poster').some((t) => t.id === 'italic-accent'));
+  assert.ok(!findTells('<style>.f{transition: max-height .3s}.g{transition: max-height .2s}</style><h1>One <em>word</em></h1>').some((t) => ['layout-animation', 'italic-accent'].includes(t.id)));
+});
+
+test('transition: all becomes the cheap properties with the same timing, and lists are left alone', () => {
+  const out = tidyTransitions('<style>a{transition: all .3s ease}b{transition: all .2s, color 1s}c{transition-property:all}</style>');
+  assert.match(out, /a\{transition: color \.3s ease, background-color \.3s ease,[^}]*transform \.3s ease/);
+  assert.doesNotMatch(out, /a\{[^}]*\bwidth\b/);
+  assert.match(out, /b\{transition: all \.2s, color 1s\}/);
+  assert.match(out, /c\{transition-property:color, background-color/);
+  // Inline styles (the Studio's own overlays) are untouched.
+  assert.equal(tidyTransitions('<div style="transition:all .1s"></div>'), '<div style="transition:all .1s"></div>');
+});
+
+test('the finishing layer settles motion under reduced motion and lets long headings wrap', () => {
+  const css = finishCss({ archetypeId: 'swiss', archetype: 'Swiss', mode: 'light' });
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{animation-duration:\.01ms!important/);
+  assert.doesNotMatch(css, /overflow-wrap:break-word/, "the layout guard sizes long headings; breaking words splits them mid-word");
+});
+
+test('skills are added by what the brief asks for, and only then', () => {
+  const names = (brief: string, kind = 'landing') => briefSkills(brief, kind).map((s) => s.skill);
+  assert.deepEqual(names('Landing page for a coffee subscription.'), []);
+  assert.deepEqual(names('Product site with a scroll-driven story and parallax'), ['scroll-pointer-motion']);
+  assert.deepEqual(names('Launch page with a 3D product viewer for our speaker'), ['blender-to-web']);
+  assert.deepEqual(names('Website for an architecture studio with floor plans'), ['blueprint']);
+  assert.deepEqual(names('Pricing page like Linear for Tidewell'), ['remix-site']);
+  assert.deepEqual(names('Poster with parallax layers', 'poster'), []); // web-only skills stay off print formats
+  assert.deepEqual(names('Poster for a new villa development', 'poster'), ['blueprint']);
 });

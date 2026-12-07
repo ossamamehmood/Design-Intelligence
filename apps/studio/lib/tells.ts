@@ -94,10 +94,14 @@ export function findTells(html: string, kind = 'landing'): Tell[] {
   const hype = text.match(HYPE) ?? [];
   if (hype.length) add('copy', 'hype-words', `hype words: ${[...new Set(hype.map((h) => h.toLowerCase()))].slice(0, 3).join(', ')}`, 'Say what the thing actually does, in specific words.');
   if (/\bwelcome back\b|\bhey there\b|\bhello there\b/i.test(text)) add('copy', 'greeting', 'a greeting as the headline', 'Title the screen with the page or period, not a greeting.');
+  if (/\btrusted by (?:over |more than )?(?:\d|teams|leading|thousands|millions|the (?:world|best))|\bloved by (?:\d|teams|thousands)|\bjoin (?:over |more than )?\d[\d,.]*k?\+? (?:users|teams|customers|people|creators)/i.test(text)) add('copy', 'vague-proof', 'vague social proof ("Trusted by leading teams")', 'Show proof the brief gives, or leave the row out.');
   if (/search anything|type anything|ask me anything/i.test(html)) add('copy', 'wordy-placeholder', 'a wordy placeholder', 'Use a one-word placeholder, like "Search".');
 
   // Type: shouty uppercase labels with wide tracking, too many weights.
   const tracked = (css.match(/text-transform\s*:\s*uppercase[^}]*letter-spacing\s*:\s*(0\.(1[5-9]|[2-9]\d*)em|[2-9]px|\d{2}px)|letter-spacing\s*:\s*(0\.(1[5-9]|[2-9]\d*)em|[3-9]px)[^}]*text-transform\s*:\s*uppercase/gi) ?? []).length;
+  // The one italic word dropped into a roman headline, repeated down the page: the default "designed" move.
+  const italicHeads = (own(html).match(/<h[12]\b[^>]*>(?:(?!<\/h[12]>)[\s\S]){0,400}?<(em|i)\b/gi) ?? []).length;
+  if (italicHeads >= 2 && !graphic) add('type', 'italic-accent', `${italicHeads} headings with one italic word dropped in`, 'Set each heading in one style; get emphasis from size, weight or placement.');
   if (tracked >= 4 && !graphic) add('type', 'tracked-caps', `${tracked} uppercase labels with wide tracking`, 'Sentence case at normal or slightly open tracking for labels.');
   const weights = new Set((css.match(/font-weight\s*:\s*(\d00)/gi) ?? []).map((w) => w.replace(/\D/g, '')));
   if (weights.size >= 5) add('type', 'weight-soup', `${weights.size} different font weights`, 'Use two or three weights from the type scale.');
@@ -114,6 +118,10 @@ export function findTells(html: string, kind = 'landing'): Tell[] {
   const glass = (css.match(/backdrop-filter/gi) ?? []).length;
   if (glass >= 4) add('visuals', 'glass', `${glass} glass panels`, 'Plain raised surfaces with a hairline; keep glass for one moment at most.');
 
+  // Motion: layout properties animated (janky on every device), and loops everywhere.
+  const layoutMoves = (css.match(/transition(?:-property)?\s*:[^;{}]*\b(?:width|height|top|left|right|bottom|margin(?:-\w+)?|padding(?:-\w+)?)\b[^;{}]*/gi) ?? []).filter((d) => !/max-height|grid-template/i.test(d)).length
+    + (css.match(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\b(?:width|height|top|left)\s*:[^{}]*\})+/gi) ?? []).length;
+  if (layoutMoves >= 2) add('motion', 'layout-animation', `${layoutMoves} animations of width, height or position`, 'Animate transform and opacity instead; layout properties stutter.');
   // Motion: loops everywhere.
   const loops = (css.match(/animation[^;{}]*infinite/gi) ?? []).length;
   if (loops >= 4 && kind !== 'motion') add('motion', 'motion-everywhere', `${loops} looping animations`, 'One signature motion moment; everything else still.');
@@ -131,4 +139,4 @@ export function nextRedlinePass(tells: Tell[]): { pass: RedlinePass; instruction
 }
 
 /** The tells as a compact list for prompts and the critic. */
-export const TELL_NAMES = 'purple-to-blue gradients, gradient text, coloured glows, blurred colour blobs, emoji as icons, the AI sparkle, exclamation marks, hype words, greeting headlines, uppercase labels with wide tracking, too many font weights, rows of identical cards, pills on everything, glass everywhere, looping motion everywhere, spacing off the scale';
+export const TELL_NAMES = 'purple-to-blue gradients, gradient text, coloured glows, blurred colour blobs, emoji as icons, the AI sparkle, exclamation marks, hype words, greeting headlines, uppercase labels with wide tracking, too many font weights, rows of identical cards, pills on everything, glass everywhere, looping motion everywhere, spacing off the scale, one italic word dropped into headlines, vague "trusted by" proof, animating width, height or position';
