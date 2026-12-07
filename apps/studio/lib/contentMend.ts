@@ -52,3 +52,20 @@ export function fillEmptyPrices(html: string): { html: string; fixed: number } {
 export function mendContent(html: string): string {
   return fillEmptyPrices(spaceRunTogether(html).html).html;
 }
+
+const NOTE = String.raw`\[\s*(?:photo|image|img|picture|illustration)\s*:\s*([^\]<]{3,400}?)\s*\]`;
+
+/**
+ * Models sometimes stand in for a photo with a grey box whose text is the photo's prompt ("[photo: beans in a sack]"),
+ * and the note shows on the page as text. A box that holds only such a note becomes a real DI photo, or goes away when
+ * the page already shows that photo; any note left in running text is dropped. Runs before photos are resolved.
+ */
+export function photoNotes(html: string): string {
+  if (!/\[\s*(?:photo|image|img|picture|illustration)\s*:/i.test(html)) return html;
+  const decoded = (() => { try { return decodeURIComponent(html); } catch { return html; } })().toLowerCase();
+  const shown = (p: string) => (decoded.match(new RegExp(p.slice(0, 40).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) ?? []).length > 1;
+  const box = new RegExp(String.raw`<(div|figure|span|p)\b([^>]*)>\s*${NOTE}\s*</\1>`, 'gi');
+  return html
+    .replace(box, (_m, tag: string, attrs: string, p: string) => shown(p) ? '' : `<${tag}${attrs}><img data-di-photo="${p.replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></${tag}>`)
+    .replace(new RegExp(String.raw`(>[^<]*?)${NOTE}`, 'gi'), '$1');
+}

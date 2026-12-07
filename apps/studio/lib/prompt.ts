@@ -5,7 +5,7 @@
  */
 import { repairStyles } from './cssRepair';
 import { repairScripts } from './jsRepair';
-import { mendContent } from './contentMend';
+import { mendContent, photoNotes } from './contentMend';
 import { withLayoutGuard, withoutLayoutGuard } from './layoutGuard';
 import { fillMissingVars } from './cssVars';
 import { withPhotoInk } from './photoInk';
@@ -276,7 +276,7 @@ export const fluidKind = (k?: { responsive: boolean; height?: number }) => (k ? 
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
-  const out = withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(html, concept)).html).html)).html), responsive);
+  const out = withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(photoNotes(html), concept)).html).html)).html), responsive);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }
