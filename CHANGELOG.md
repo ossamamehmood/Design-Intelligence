@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Site
+- **Questions (10)**: a new FAQ section before the closing call to action, twelve short answers on cost, formats, ownership, exports, privacy, languages, self-hosting and what happens when a model is busy. The answers are also published as FAQ structured data so search results can show them. Linked from the footer.
 - **Works with** keeps moving: the pause button and pause-on-hover are gone. Visitors who turn on reduced motion in their system still get a still strip they can scroll.
 
 ## 3.3.0
