@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T17:38:17.955Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":15171,"job":"landing","qa":41,"arm":"evo-2026-12-07-4e2b","bpid":"862106ea5b8a","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-07T17:38:17.955Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"model","ms":90002,"job":"landing"}
