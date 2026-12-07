@@ -1,0 +1,68 @@
+// What DI mends in a model-written page before anyone sees it: CSS a slip of the keyboard would break, and the
+// layout faults a phone-first page shows on a laptop (the guard that ships in every design).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { repairCss, repairStyles } from '../lib/cssRepair';
+import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT } from '../lib/layoutGuard';
+import { extractHtml, finishAgentHtml, forModel } from '../lib/prompt';
+import { scoreDesign } from '../lib/quality';
+
+const page = (css: string, body = '<main><section><h1>Hi</h1></section></main>') => `<!doctype html><html><head><style>${css}</style></head><body>${body}</body></html>`;
+
+test('a brace typed for a parenthesis is mended without moving any rule', () => {
+  assert.equal(repairCss('.a{gap:var(--space-4};flex:1}.b{color:red}'), '.a{gap:var(--space-4);flex:1}.b{color:red}');
+  assert.equal(repairCss('.a{gap:var(--space-4}}\n.b{color:red}'), '.a{gap:var(--space-4)}\n.b{color:red}');
+  assert.equal(repairCss('.a{padding:0 var(--space-8} var(--space-6)}'), '.a{padding:0 var(--space-8) var(--space-6)}');
+  assert.equal(repairCss('.a{margin:0 0 var(--space-6}\n}\n.b svg{width:60%}'), '.a{margin:0 0 var(--space-6)\n}\n.b svg{width:60%}');
+  // Inside a media query the rules stay inside it.
+  assert.equal(repairCss('@media (min-width:768px){.a{gap:var(--x}}.b{color:red}}'), '@media (min-width:768px){.a{gap:var(--x)}.b{color:red}}');
+});
+
+test('stray braces go, open rules close, and valid CSS is returned untouched', () => {
+  assert.equal(repairCss('.a{color:red}}.b{color:blue}'), '.a{color:red}.b{color:blue}');
+  assert.equal(repairCss('.a{color:red'), '.a{color:red\n}');
+  const ok = '.a{background:url(data:image/svg+xml;utf8,<svg/>)} .b::before{content:"}{;"} /* } */ .c{width:calc(100% - (2 * 1rem))}';
+  assert.equal(repairCss(ok), ok);
+});
+
+test('extractHtml repairs every stylesheet, so the score and the page see mended CSS', () => {
+  const html = extractHtml('```html\n' + page('.a{gap:var(--s};}') + '\n```');
+  assert.ok(html.includes('.a{gap:var(--s);}'));
+  assert.equal(repairStyles(page('.a{color:red}')).fixed, 0);
+});
+
+test('every finished design carries the guard once, and a fixed canvas gets only its safe fixes', () => {
+  const web = finishAgentHtml(page('.a{color:red}'), { photos: [] } as never, true);
+  assert.equal(web.split('data-di-guard>').length - 1, 2, 'one guard style and one guard script');
+  assert.ok(web.includes('box-sizing:border-box'), 'a page without border-box gets it');
+  assert.ok(web.indexOf('<script data-di-guard>') < web.indexOf('</body>'));
+  assert.equal(withLayoutGuard(web), web, 'idempotent');
+  const poster = finishAgentHtml(page('.a{color:red}', '<section class="di-slide"><h1>Hi</h1></section>'), { photos: [] } as never);
+  assert.ok(poster.includes('<script data-di-guard data-di-fixed>'));
+  const own = withLayoutGuard(page('*{box-sizing:border-box}'));
+  assert.ok(!own.includes('data-di-guard="base"'), 'a page with its own reset keeps it');
+});
+
+test('the guard and its marks come out before a page goes back to a model', () => {
+  const marked = withLayoutGuard(page('.a{color:red}', '<ul data-di-fix="navshow"><li>a</li></ul><div data-di-cols="3"></div>'));
+  const back = withoutLayoutGuard(marked);
+  assert.ok(!/data-di-guard|data-di-fix|data-di-cols/.test(back));
+  // A page saved from the live preview spells the attributes out (data-di-guard="").
+  const saved = marked.replace(/<(style|script) data-di-guard>/g, '<$1 data-di-guard="">');
+  assert.ok(!/data-di-guard/.test(withoutLayoutGuard(saved)));
+  assert.ok(!/data-di-guard|data-di-fix/.test(forModel(finishAgentHtml(page('.a{color:red}'), { photos: [] } as never))));
+});
+
+test('the guard script is valid JavaScript', () => {
+  const src = GUARD_SCRIPT.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+  assert.doesNotThrow(() => new Function(src));
+});
+
+test('a landing page with phone-only layout loses to one with a desktop layout', () => {
+  const body = '<header><nav><ul class="nav-list"><li><a href="#">A</a></li></ul><button class="menu-btn">Menu</button></nav></header><main><section></section></main>';
+  const phone = scoreDesign(page('.hero{display:grid;grid-template-columns:1fr}.cards{display:grid;grid-template-columns:1fr}.nav-list{display:none}@media (min-width:768px){.footer{flex-direction:row}}', body), 'landing');
+  const desk = scoreDesign(page('.hero{display:grid;grid-template-columns:1fr}.cards{display:grid;grid-template-columns:1fr}.nav-list{display:none}@media (min-width:768px){.hero{grid-template-columns:1fr 1fr}.nav-list{display:flex}}', body), 'landing');
+  assert.ok(phone.issues.some((i) => /Phone layout only/.test(i)));
+  assert.ok(!desk.issues.some((i) => /Phone layout only/.test(i)));
+  assert.ok(desk.score > phone.score);
+});

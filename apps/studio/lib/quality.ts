@@ -48,6 +48,23 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   if (/<(a|button)\b/i.test(own) && !/:hover/i.test(css)) hit(4, 'No hover states.');
   if (/<nav\b[\s\S]*?<ul\b/i.test(own) && !/list-style\s*:\s*none|list-style-type\s*:\s*none/i.test(css)) hit(6, 'Navigation left as a bulleted list.');
 
+  // A responsive page built for the phone only: mobile-first columns (1fr, flex-direction:column) and no desktop
+  // breakpoint or auto-fit grid to widen them, so a laptop shows one long column under a hamburger menu.
+  if ((kind === 'landing' || kind === 'system') && css) {
+    const wide = wideBlocks(css);
+    const fluid = /repeat\(\s*auto-(fit|fill)/i.test(css) || /@container/i.test(css);
+    const baseCss = css.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+    const singles = (baseCss.match(/grid-template-columns\s*:\s*(1fr|minmax\(0,\s*1fr\)|100%)\s*[;}]/gi) ?? []).length;
+    const hiddenNav = /nav[\w-]*\s*(ul|ol)?\s*\{[^}]*display\s*:\s*none/i.test(baseCss) && /menu|burger|hamburger|toggle/i.test(own);
+    const widens = /grid-template-columns|flex-direction\s*:\s*row/i.test(wide);
+    const showsNav = /display\s*:\s*(flex|block|grid|inline)/i.test(wide);
+    if ((singles >= 2 && !widens && !fluid) || (hiddenNav && !showsNav)) hit(14, 'Phone layout only: no desktop breakpoint widens the single-column grids or shows the nav links, so laptops get one long column under a menu button.');
+  }
+
+  // A product screen ordered from the image model comes back as smudged fake UI text: draw it in HTML instead.
+  const fakeUi = (own.match(/data-di-photo="[^"]*\b(screenshot|user interface|\bui\b|interface|dashboard|app screen|software screen)\b[^"]*"/gi) ?? []).length;
+  if (fakeUi) hit(Math.min(16, 8 * fakeUi), 'A product screen ordered as a photo; draw product UI in HTML/CSS/SVG.');
+
   // Broken leftovers that show on the page (bad stitching or a model talking inside the document).
   const visible = own.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[a-z!/][^>]*>/gi, ' ');
   if (/(^|\s)<(\s|$)|```|<\/?[a-z]+\s*$/im.test(visible)) hit(10, 'Broken markup visible on the page (stray tags or code fences).');
@@ -93,4 +110,24 @@ export function scoreDesign(html: string, kind: string, expectChars = 0): Qualit
   if (text.trim().length < (['social', 'story', 'poster', 'cover', 'adset', 'flyer', 'appstore', 'infographic'].includes(kind) ? 60 : ['thumbnail', 'linkpreview', 'card'].includes(kind) ? 12 : 200) && kind !== 'logo') hit(20, 'Almost no real copy.');
 
   return { score: Math.max(0, Math.min(100, Math.round(score))), issues };
+}
+
+/** The rules inside min-width media queries of 600px or more (and max-width ones of 700px or more): the desktop CSS. */
+function wideBlocks(css: string): string {
+  let out = '';
+  const re = /@media([^{]*)\{/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(css))) {
+    const q = m[1];
+    const wide = [...q.matchAll(/(min|max)-width\s*:\s*(\d+(?:\.\d+)?)(px|em|rem)/gi)].some((x) => {
+      const px = parseFloat(x[2]) * (x[3].toLowerCase() === 'px' ? 1 : 16);
+      return x[1].toLowerCase() === 'min' ? px >= 600 : px >= 700;
+    });
+    let depth = 1;
+    let i = re.lastIndex;
+    for (; i < css.length && depth > 0; i++) depth += css[i] === '{' ? 1 : css[i] === '}' ? -1 : 0;
+    if (wide) out += css.slice(re.lastIndex, i) + '\n';
+    re.lastIndex = i;
+  }
+  return out;
 }

@@ -3,6 +3,8 @@
  * contrast-solved tokens, and the skills DI's router picked for this kind of work (plus community lessons).
  * The model writes the design; DI decides the system it must live inside.
  */
+import { repairStyles } from './cssRepair';
+import { withLayoutGuard, withoutLayoutGuard } from './layoutGuard';
 import { fillMissingVars } from './cssVars';
 import { withPhotoInk } from './photoInk';
 import brain from './brain.json';
@@ -113,10 +115,11 @@ const AGENT_CRAFT = (k: Kind, dials?: { macro: string; variance: { n: number; sa
 - AI tells that make work look generated; avoid every one: pure #000 or #fff for large areas (use the tokens); a second accent colour; purple-to-blue neon glows or gradient blobs the palette doesn't have; three equal cards in a row; a centred hero over a soft gradient; emoji as icons; glass panels everywhere; a "Trusted by" row of fake logos; "LABEL // 2026" tech captions; every section the same height and padding; Inter or a generic serif when the direction names other fonts; the stock "tasteful AI" look (warm cream page, high-contrast serif headline, terracotta accent, tiny all-caps tracked labels, 01/02/03 numbering) unless the brief or the direction asks for it.
 - Avoid the default "hero, three cards, testimonials, CTA" order unless the brief needs exactly that. Vary section rhythm: dense, airy, visual, proof. Break the grid once on purpose.
 - Lay text out in flow (grid and flex), never absolutely positioned on top of other text. Overlap only decorative layers (shapes, outlined or faint giant type marked aria-hidden="true"). ${k.height ? `Every text block must sit fully inside the ${k.width}x${k.height} canvas with at least 6% margins; size display type so the longest line fits (a 12-letter word at 140px is about 1000px wide).` : 'Nothing may cause sideways scroll at 360px.'}
-- Put every visible word and number in the HTML itself, never in CSS content (::before/::after strings or counters): DI's text editing and its Figma and Adobe exports only see real text.
+${k.height ? '' : `- Build it to hold on every screen (DI renders it at 1440 and at 390 px and rejects broken pages): start the CSS with *,*::before,*::after{box-sizing:border-box}; write the desktop layout, not only the phone one: if the base CSS is mobile-first (grid-template-columns:1fr, flex-direction:column, nav links display:none), add @media (min-width:768px) and (min-width:1024px) rules that set the real columns, put button rows side by side, show the header nav links and hide the menu button; or use grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)). Every inline SVG icon carries width and height attributes (width="24" height="24"). Close every var( and calc( with ")", never "}". No sliding carousels: show quotes, logos and cards as a grid. Step numbers and badges sit in the flow above or beside their heading, never absolutely positioned over it.
+`}- Put every visible word and number in the HTML itself, never in CSS content (::before/::after strings or counters): DI's text editing and its Figma and Adobe exports only see real text.
 - Make the type do the work: a real display scale (the hero at least 3x body), tight tracking on big type, balanced line breaks, one accented word at most.
 - Draw what you need: icons, illustrations, product UI, charts, patterns and logos in inline SVG and CSS, consistent in stroke and corner.
-- Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea.
+- Photos: for a real photograph write <img data-di-photo="subject, setting, light, mood (no text, no faces close up)" alt="..." width="W" height="H"> with the size it is shown at. DI generates it and fades it in; style the <img> (object-fit:cover, radius) and give it a background colour from the tokens so the layout holds while it loads. Use photos only where a photo sells the idea, never for a product screen, app UI, dashboard or screenshot: an image model draws those as smudged fake text, so build them in HTML/CSS/SVG.
 - Copy: write it like the brand's best copywriter, from the brief's real details (the brief's style words, like "moody" or "calm, premium", describe the look; never print them): one concrete promise, proof, and buttons named by what the reader gets. No lorem ipsum, no "[Your Company]", no banned words (unlock, empower, seamless, revolutionize, next-gen, elevate, supercharge, cutting-edge, world-class, game-changer).
 - ${GROUNDED.has(k.id) ? TRUTH : 'Data: realistic sample data that fits the brief (names, figures, dates) belongs on a product screen; never name real companies or people as customers.'}
 - Primary buttons and key fills use background: var(--fill-accent, var(--color-accent)); corners use the radius tokens, so DI's theme controls can restyle the whole design later.
@@ -215,7 +218,8 @@ export function extractHtml(text: string): string {
   if (start > 0) t = t.slice(start);
   const end = t.toLowerCase().lastIndexOf('</html>');
   if (end > 0) t = t.slice(0, end + 7);
-  return t.trim();
+  // Mend CSS slips (a brace typed for a parenthesis, a stray brace) before anything scores or renders the page.
+  return repairStyles(t.trim()).html;
 }
 
 /** Joins a continuation onto a cut-off reply: strips fences, drops any overlap the model repeated, and keeps a
@@ -265,8 +269,8 @@ export function withPhotos(html: string, concept: StudioConcept): string {
 export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErrors=[];function show(all){[].forEach.call(document.querySelectorAll('body *'),function(el){if(el.closest('[aria-hidden="true"],[hidden],dialog,[role=dialog],[role=menu],nav'))return;var cs=getComputedStyle(el);if(cs.opacity!=='0'||cs.visibility==='hidden'||cs.pointerEvents==='none'||cs.position==='fixed')return;if(!(el.textContent||'').trim()&&!el.querySelector('img,svg,video,canvas')&&!/^(IMG|SVG|VIDEO|CANVAS)$/i.test(el.tagName))return;if(!all){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return}el.style.setProperty('transition','opacity .5s ease, transform .5s ease');el.style.setProperty('opacity','1','important');if(/^matrix\\(1, 0, 0, 1,/.test(cs.transform))el.style.setProperty('transform','none','important')})}addEventListener('error',function(e){E.push(String(e.message||'Script error'));setTimeout(function(){show(true)},60)});var t=0;function later(ms,all){clearTimeout(t);t=setTimeout(function(){show(all)},ms)}addEventListener('load',function(){later(1600,document.documentElement.scrollHeight<=innerHeight+4)});addEventListener('scroll',function(){later(900,false)},{passive:true});addEventListener('message',function(e){var d=e.data;if(d&&d.__di&&(d.type==='capture'||d.type==='layers'||d.type==='reveal'))show(true)},true);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('DOMContentLoaded',function(){show(true)})})();</script>`;
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
-export function finishAgentHtml(html: string, concept: StudioConcept): string {
-  const out = withPhotoInk(fillMissingVars(withPhotos(html, concept)).html);
+export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
+  const out = withLayoutGuard(withPhotoInk(fillMissingVars(repairStyles(withPhotos(html, concept)).html).html), responsive);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }
@@ -395,21 +399,23 @@ export function inventedFacts(html: string, facts: string): string[] {
  * photo URLs) go back to their placeholders, so the model edits only its design and DI re-applies the current theme.
  */
 export function forModel(html: string, keepPhotos = false): string {
-  const out = html
+  const out = withoutLayoutGuard(html)
     .replace(/(?:<link rel="preconnect"[^>]*>)*<link rel="stylesheet" href="[^"]*">\s*<style id="di-tokens">[\s\S]*?<\/style>/, '<!-- DI:TOKENS -->')
     .replace(/<style id="di-tokens">[\s\S]*?<\/style>/, '<!-- DI:TOKENS -->')
-    .replace(/<script data-di-safe>[\s\S]*?<\/script>/g, '')
+    .replace(/<script data-di-safe(?:="")?>[\s\S]*?<\/script>/g, '')
     .replace(/<style id="di-photo">[\s\S]*?<\/style>/g, '')
+    .replace(/<style id="di-vars">[\s\S]*?<\/style>/g, '')
+    .replace(/<script data-di-ink(?:="")?>[\s\S]*?<\/script>/g, '')
     .split(IMAGE_LOADER).join('');
   return keepPhotos ? out : out.replace(/\sdata-di-src="[^"]*"/g, '');
 }
 
 /** Swaps the design system under a finished page (a theme change): same design, new tokens. */
-export function retheme(html: string, concept: StudioConcept): string {
+export function retheme(html: string, concept: StudioConcept, responsive?: boolean): string {
   // Photos keep their URLs (a colour change shouldn't regenerate them); the loader and safety net go back on.
   const page = injectTokens(forModel(html, true), concept);
   const loader = /data-di-src=/.test(page) ? IMAGE_LOADER : '';
   const css = loader ? PHOTO_CSS : '';
   const withLoader = loader ? page.replace(/<\/head>/i, `${css}</head>`).replace(/<\/body>(?![\s\S]*<\/body>)/i, `${loader}</body>`) : page;
-  return finishAgentHtml(withLoader, concept);
+  return finishAgentHtml(withLoader, concept, responsive);
 }

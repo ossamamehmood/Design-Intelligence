@@ -1,0 +1,93 @@
+/**
+ * A layout guard that ships inside every agent design. Free models often write a page that is right on a phone and
+ * broken on a laptop, or icons that blow up to full width. The guard measures the rendered page and marks only what
+ * it can prove is broken; the fixes are CSS keyed to those marks, gated to desktop widths where that is where the
+ * fault is, so a phone view, a saved copy and an export all stay consistent.
+ *
+ * - Header nav hidden on desktop (the links sit in display:none with a hamburger showing): show the links, hide the
+ *   hamburger, from 900 px up.
+ * - Inline SVG icons with no size (a 24-unit viewBox drawn hundreds of pixels wide): size them like icons.
+ * - A mobile-first page with no desktop styles at all: single-column grids become 2 to 4 columns and stacked button
+ *   rows go side by side, from 900 px up. Pages that have their own desktop breakpoints are left alone.
+ * - A short absolutely-placed label (a step number) sitting on top of its heading: put it back in the flow.
+ */
+
+/** The two rules nearly every hand-written reset has and free models often forget: border-box sizing (or every
+ *  width:100% box with padding runs wider than the screen) and media that never outgrows its column. Placed first in
+ *  <head> so any rule the page writes wins. */
+export const BASE_CSS = `<style data-di-guard="base">*,*::before,*::after{box-sizing:border-box}img,video{max-width:100%}</style>`;
+
+export const GUARD_CSS = `<style data-di-guard>
+svg[data-di-fix~="icon"]{width:1.5em!important;height:1.5em!important;max-width:48px!important;max-height:48px!important;flex:none}
+@media (max-width:699px){
+[data-di-fix~="stack"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))!important}
+[data-di-fix~="wrap"]{flex-wrap:wrap!important}
+[data-di-fix~="fitw"]{max-width:100%!important;min-width:0!important}
+html[data-di-fix~="clipx"],html[data-di-fix~="clipx"] body{overflow-x:clip!important}
+}
+[data-di-fix~="untrack"]{transform:none!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))!important;gap:1.5rem!important;width:auto!important;translate:none!important}
+[data-di-fix~="untrack"]>*{width:auto!important;min-width:0!important;transform:none!important;opacity:1!important}
+[data-di-fix~="under"]{z-index:-1!important}
+[data-di-fix~="iso"]{isolation:isolate}
+[data-di-fix~="unabs"]{position:static!important;display:block!important;transform:none!important;margin:0 0 .4em!important}
+@media (min-width:900px){
+[data-di-fix~="navshow"]{display:flex!important;align-items:center;gap:clamp(1rem,2vw,2rem);list-style:none;margin:0;padding:0;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important}
+[data-di-fix~="navhide"]{display:none!important}
+[data-di-fix~="navrow"]{display:flex!important;align-items:center;gap:clamp(1rem,2.5vw,2.5rem)}
+[data-di-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+[data-di-cols="split"]{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;align-items:center}
+[data-di-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+[data-di-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+[data-di-span="2"]{grid-column:span 2!important}
+[data-di-span="3"]{grid-column:span 3!important}
+[data-di-span="4"]{grid-column:span 4!important}
+[data-di-fix~="row"]{flex-direction:row!important;flex-wrap:wrap;align-items:center}
+[data-di-fix~="row"]>*{width:auto!important;flex:0 0 auto!important}
+}
+</style>`;
+
+export const GUARD_SCRIPT = `<script data-di-guard>(function(){
+var FIXED=!!(document.currentScript&&document.currentScript.hasAttribute('data-di-fixed'));
+function vis(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.display!=='none'&&cs.visibility!=='hidden'}
+function mark(el,f){var v=(el.getAttribute('data-di-fix')||'').split(' ').filter(Boolean);if(v.indexOf(f)<0){v.push(f);el.setAttribute('data-di-fix',v.join(' '))}}
+function own(sheet){var n=sheet.ownerNode;return n&&n.hasAttribute&&(n.hasAttribute('data-di-guard')||/^di-/.test(n.id||''))}
+function rules(){var base=[],wide=[];function walk(list,media){[].forEach.call(list||[],function(r){if(r.cssRules&&!r.selectorText){var t=r.conditionText||(r.media&&r.media.mediaText)||'';var m=/min-width\\s*:\\s*(\\d+(?:\\.\\d+)?)(px|em|rem)/.exec(t);var px=m?parseFloat(m[1])*(m[2]==='px'?1:16):0;walk(r.cssRules,media||(px>=600?'wide':/container/i.test(r.cssText||'')?'wide':'other'));return}if(!r.selectorText||!r.style)return;var g=r.style.gridTemplateColumns,f=r.style.flexDirection;var one=g&&!/repeat\\(\\s*(auto-fit|auto-fill|[2-9])/.test(g)&&!/\\s/.test(g.trim().replace(/\\([^()]*\\)/g,'x').replace(/\\([^()]*\\)/g,'x'));if(!media){if(one)base.push({s:r.selectorText,k:'grid'});if(f==='column')base.push({s:r.selectorText,k:'col'})}else if(media==='wide'){if(g)wide.push({s:r.selectorText,k:'grid'});if(f||r.style.display)wide.push({s:r.selectorText,k:'col'})}})}[].forEach.call(document.styleSheets,function(sh){if(own(sh))return;try{walk(sh.cssRules,null)}catch(e){}});return{base:base,wide:wide}}
+function hits(el,list,k){return list.some(function(x){if(x.k!==k)return false;try{return el.matches(x.s)}catch(e){return false}})}
+function icons(){[].forEach.call(document.querySelectorAll('svg'),function(s){if(s.parentElement&&s.parentElement.closest('svg'))return;var vb=s.viewBox&&s.viewBox.baseVal;if(!vb||!vb.width||vb.width>64||vb.height>64)return;var w=parseFloat(s.getAttribute('width')||'0');if(w>64)return;var r=s.getBoundingClientRect();if(r.width>96||r.height>96)mark(s,'icon')})}
+function menuBtn(root){return [].filter.call(root.querySelectorAll('button,[role=button],a'),function(b){if(!vis(b))return false;var t=(b.textContent||'').trim();var k=(b.getAttribute('aria-label')||'')+' '+(b.className&&b.className.baseVal!==undefined?b.className.baseVal:b.className||'')+' '+(b.id||'');return /menu|burger|hamburger|toggle|nav-?btn|drawer/i.test(k)&&t.length<12})}
+function nav(){if(innerWidth<900)return;var hdr=document.querySelector('header,[role=banner]')||document.querySelector('nav');if(!hdr)return;var shown=[].filter.call(hdr.querySelectorAll('a[href]'),vis).length;var btns=menuBtn(hdr);if(!btns.length||shown>=4)return;var cands=[].filter.call(hdr.querySelectorAll('ul,ol,nav,div'),function(el){var n=el.querySelectorAll('a[href]').length;if(n<3||n>10)return false;var cs=getComputedStyle(el);return cs.display==='none'&&cs.position!=='fixed'&&cs.position!=='absolute'});var top=cands.filter(function(el){return !cands.some(function(o){return o!==el&&o.contains(el)})});if(!top.length)return;top.forEach(function(el){mark(el,'navshow');var p=el.parentElement;if(p&&p!==hdr&&getComputedStyle(p).display==='block')mark(p,'navrow')});btns.forEach(function(b){mark(b,'navhide')})}
+function cols(){if(innerWidth<900)return;var R=rules();if(!R.base.length)return;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(el);var kids=[].filter.call(el.children,function(c){var k=getComputedStyle(c);return vis(c)&&k.position!=='absolute'&&k.position!=='fixed'});var n=kids.length;var w=el.getBoundingClientRect().width;if(cs.display==='grid'&&cs.gridTemplateColumns.split(' ').length===1&&n>=2&&n<=8&&w>=640&&hits(el,R.base,'grid')&&!hits(el,R.wide,'grid')){var media=kids.some(function(c){return c.matches('img,picture,figure,svg,video')||c.querySelector('img,picture,svg,video,canvas')&&!c.querySelector('h1,h2,h3,h4,p,li,blockquote')});el.setAttribute('data-di-cols',n===2?(media?'split':'2'):n===3||n===5||n===6?'3':n===4?(w>=1000?'4':'2'):'4')}else if(/flex/.test(cs.display)&&cs.flexDirection==='column'&&n>=2&&n<=4&&hits(el,R.base,'col')&&!hits(el,R.wide,'col')&&kids.every(function(c){return c.matches('a,button,[class*=btn],[class*=button]')}))mark(el,'row')})}
+function stacked(){[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[aria-hidden="true"],[data-di-ui]'))return;var cs=getComputedStyle(el);if(cs.position!=='absolute')return;var t=(el.textContent||'').trim();if(!t||t.length>4||el.children.length>1||!vis(el))return;var r=el.getBoundingClientRect();var par=el.parentElement;if(!par)return;var hit=[].some.call(par.querySelectorAll('h1,h2,h3,h4,h5,h6,p,strong,span'),function(o){if(o===el||el.contains(o)||o.contains(el)||!vis(o)||!(o.textContent||'').trim())return false;var q=o.getBoundingClientRect();var x=Math.min(r.right,q.right)-Math.max(r.left,q.left),y=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);return x>3&&y>3});if(hit){mark(el,'unabs');var c=typeof el.className==='string'&&el.className.trim().split(/\\s+/)[0];if(c)[].forEach.call(document.getElementsByClassName(c),function(o){if(getComputedStyle(o).position==='absolute'&&(o.textContent||'').trim().length<=4)mark(o,'unabs')})}})}
+function narrow(){if(innerWidth>=700)return;var W=document.documentElement.clientWidth;function over(){return document.documentElement.scrollWidth>W+1}if(!over())return;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(el);if(cs.position==='fixed'||cs.position==='absolute')return;var r=el.getBoundingClientRect();if(r.right<=W+1||r.width===0)return;var par=el.parentElement;if(!par)return;var pc=getComputedStyle(par);if(pc.overflowX==='hidden'||pc.overflowX==='clip'||pc.overflowX==='auto'||pc.overflowX==='scroll')return;if(pc.display==='grid'&&pc.gridTemplateColumns.split(' ').length>1)mark(par,'stack');else if(/flex/.test(pc.display)&&pc.flexDirection.indexOf('row')===0&&pc.flexWrap==='nowrap')mark(par,'wrap');else if(r.width>W)mark(el,'fitw')});if(over())mark(document.documentElement,'clipx')}
+function tracks(){[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.children.length<2||el.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(el);if(cs.transform==='none'&&(!cs.translate||cs.translate==='none'))return;var frame=el.parentElement;if(!frame)return;var f=frame.getBoundingClientRect();if(f.width<200)return;var kids=[].filter.call(el.children,function(c){return (c.textContent||'').trim().length>20});if(kids.length<2)return;var seen=kids.some(function(c){var r=c.getBoundingClientRect();return r.right>f.left+8&&r.left<f.right-8&&r.width>0});if(!seen)mark(el,'untrack')})}
+function alpha(c){var m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m)return 0;var p=m[1].split(/[ ,\/]+/).filter(Boolean);return p.length>3?parseFloat(p[3]):1}
+function covers(){var texts=[].filter.call(document.querySelectorAll('h1,h2,h3,h4,h5,p,li,a,button,span,blockquote'),function(t){return vis(t)&&[].some.call(t.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1})});[].forEach.call(document.body.querySelectorAll('*'),function(d){if(d.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(d);if(cs.position!=='absolute'||(d.textContent||'').trim()||d.querySelector('a,button,input,select,textarea'))return;var z=cs.zIndex;if(z!=='auto'&&parseInt(z,10)<0)return;var opaque=alpha(cs.backgroundColor)>0.5||cs.backgroundImage!=='none'||d.tagName==='IMG'||!!d.querySelector('img,video,canvas');if(!opaque||Number(cs.opacity)<0.5)return;var r=d.getBoundingClientRect();if(r.width<40||r.height<20)return;var par=d.parentElement;if(!par)return;var hit=texts.some(function(t){if(!par.contains(t)||d.contains(t))return false;var q=t.getBoundingClientRect();if(!(q.left<r.right-2&&q.right>r.left+2&&q.top<r.bottom-2&&q.bottom>r.top+2))return false;for(var n=t;n&&n!==par;n=n.parentElement){if(getComputedStyle(n).position!=='static')return false}return true});if(hit){mark(d,'under');mark(par,'iso')}})}
+function spans(){if(innerWidth<900)return;[].forEach.call(document.body.querySelectorAll('*'),function(g){var cs=getComputedStyle(g);if(cs.display!=='grid')return;var tracks=cs.gridTemplateColumns.split(' ').length;if(tracks<6)return;var per=Math.max(2,Math.floor(tracks/3));if(per>4)per=4;[].forEach.call(g.children,function(c){if(!vis(c)||(c.textContent||'').trim().length<40)return;if(c.getBoundingClientRect().width<Math.min(180,g.getBoundingClientRect().width/5))c.setAttribute('data-di-span',String(per))})})}
+function run(){var steps=[icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,narrow]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+window.__diGuard=run;
+function go(){run();setTimeout(run,1200)}
+if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
+var t=0;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,250)});
+})();</script>`;
+
+/** Adds the guard to a full page once: its CSS at the end of <head>, its script before </body>. */
+/** `responsive` false (a poster, deck or post on a fixed canvas): only icons, stacked labels and carousels are
+ *  mended; its columns and navigation are the design's own. */
+export function withLayoutGuard(html: string, responsive = true): string {
+  if (html.includes('data-di-guard')) return html;
+  const script = responsive ? GUARD_SCRIPT : GUARD_SCRIPT.replace('<script data-di-guard>', '<script data-di-guard data-di-fixed>');
+  const base = /box-sizing\s*:\s*border-box/i.test(html) ? '' : BASE_CSS;
+  const headed = base && /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (h) => h + base) : base + html;
+  const withCss = /<\/head>/i.test(headed) ? headed.replace(/<\/head>/i, () => `${GUARD_CSS}</head>`) : GUARD_CSS + headed;
+  return /<\/body>(?![\s\S]*<\/body>)/i.test(withCss) ? withCss.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => `${script}</body>`) : withCss + script;
+}
+
+/** Takes the guard and its marks back out (before a page goes back to a model, so it edits the design alone). */
+export function withoutLayoutGuard(html: string): string {
+  return html
+    .replace(/<style data-di-guard(?:="(?:base)?")?>[\s\S]*?<\/style>/g, '')
+    .replace(/<script data-di-guard(?:="")?(?: data-di-fixed(?:="")?)?>[\s\S]*?<\/script>/g, '')
+    .replace(/\sdata-di-fix="[^"]*"/g, '')
+    .replace(/\sdata-di-cols="[^"]*"/g, '')
+    .replace(/\sdata-di-span="[^"]*"/g, '');
+}
