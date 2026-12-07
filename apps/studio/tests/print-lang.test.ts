@@ -149,3 +149,12 @@ test('a Space with built-in inputs is still called when its /info is unreadable 
     forgetPlans();
   }
 });
+
+test('file URLs from a Gradio 4 answer are made absolute on the Space', async () => {
+  const { spaceFileUrl, lastFileUrl } = await import('../lib/images/gradio');
+  const sp = { id: 'lllyasviel/IC-Light' };
+  assert.equal(spaceFileUrl(sp, '/file=/tmp/a.png'), 'https://lllyasviel-ic-light.hf.space/file=/tmp/a.png');
+  assert.equal(spaceFileUrl(sp, 'http://lllyasviel-ic-light.hf.space/file=/tmp/a.png'), 'https://lllyasviel-ic-light.hf.space/file=/tmp/a.png');
+  assert.equal(spaceFileUrl(sp, 'https://evil.example/a.png'), 'https://evil.example/a.png');
+  assert.equal(lastFileUrl([null, [{ image: { path: '/tmp/b.png', url: null, meta: { _type: 'gradio.FileData' } } }]]), '/file=/tmp/b.png');
+});

@@ -160,7 +160,10 @@ export async function callSpace(space: Space, fill: (params: Param[]) => unknown
     return null;
   }
   const { event_id } = (await start.json()) as { event_id?: string };
-  if (!event_id || !/^[\w-]+$/.test(event_id)) return null;
+  if (!event_id || !/^[\w-]+$/.test(event_id)) {
+    note('no event id');
+    return null;
+  }
   const stream = await fetch(`${p.base}/call/${p.api}/${event_id}`, { headers: auth, signal: opts.signal });
   if (!stream.ok) {
     note(`stream ${stream.status}`);
@@ -178,6 +181,7 @@ export async function callSpace(space: Space, fill: (params: Param[]) => unknown
     const data = JSON.parse(done[1]);
     return Array.isArray(data) ? data : [data];
   } catch {
+    note('unreadable answer');
     return null;
   }
 }
@@ -209,10 +213,22 @@ async function uploadInputs(base: string, inputs: unknown[], auth: Record<string
 }
 
 /** Fetches a file a Space produced, only from the Space itself, and only of the expected type. */
-export async function fetchSpaceFile(space: Space, url: string, opts: { token?: string; signal?: AbortSignal }, type: RegExp): Promise<Response | null> {
-  if (!url.startsWith(`${spaceOrigin(space.id)}/`)) return null;
+export async function fetchSpaceFile(space: Space, url: string, opts: { token?: string; signal?: AbortSignal; trace?: (s: string) => void }, type: RegExp): Promise<Response | null> {
+  url = spaceFileUrl(space, url);
+  if (!url.startsWith(`${spaceOrigin(space.id)}/`)) {
+    opts.trace?.(`${space.id}: answer file is not on the Space`);
+    return null;
+  }
   const r = await fetch(url, { headers: opts.token ? { authorization: `Bearer ${opts.token}` } : {}, signal: opts.signal });
   return r.ok && type.test(r.headers.get('content-type') ?? '') ? r : null;
+}
+
+/** A file URL from a Space's answer, made absolute on the Space: Gradio 4 can answer with a relative or plain-http one. */
+export function spaceFileUrl(space: Space, url: string): string {
+  const origin = spaceOrigin(space.id);
+  if (url.startsWith('/')) return `${origin}${url}`;
+  const host = origin.replace(/^https:/, 'http:');
+  return url.startsWith(`${host}/`) ? `${origin}${url.slice(host.length)}` : url;
 }
 
 /** For tests. */
@@ -239,6 +255,8 @@ export function lastFileUrl(out: unknown): string | undefined {
   }
   const o = out as Record<string, unknown>;
   if (typeof o.url === 'string') return o.url;
+  // Older Gradio can leave url empty and give only the file's path on the Space.
+  if (typeof o.path === 'string' && (o.meta as { _type?: string } | undefined)?._type === 'gradio.FileData') return `/file=${o.path}`;
   return lastFileUrl(Object.values(o));
 }
 

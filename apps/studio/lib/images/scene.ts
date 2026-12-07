@@ -70,7 +70,13 @@ export async function relight(space: Space, ask: SceneAsk, opts: { token?: strin
   if (!out) return null;
   // IC-Light answers [the cut-out foreground, the result gallery]: the relit picture is the last file.
   const url = lastFileUrl(out);
-  return url ? fetchSpaceFile(space, url, opts, /^image\//) : null;
+  if (!url) {
+    opts.trace?.(`${space.id}: no picture in the answer`);
+    return null;
+  }
+  const file = await fetchSpaceFile(space, url, opts, /^image\//);
+  if (!file) opts.trace?.(`${space.id}: could not fetch the picture`);
+  return file;
 }
 
 /** A scene prompt from what the designer typed, with a sensible default. */
