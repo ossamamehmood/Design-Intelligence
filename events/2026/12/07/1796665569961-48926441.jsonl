@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-07T17:45:41.705Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":10701,"job":"landing","qa":9,"arm":"signature-motion","bpid":"862106ea5b8a","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-07T17:45:41.705Z","source":"server","kind":"model","model":"ovh:laguna-xs-2.1","outcome":"rate","ms":556,"job":"landing"}
+{"v":1,"ts":"2026-12-07T17:45:41.705Z","source":"server","kind":"model","model":"ovh:gpt-oss-20b","outcome":"ok","ms":11186,"job":"landing","qa":69,"arm":"signature-motion","bpid":"862106ea5b8a","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-07T17:45:41.705Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":28249,"job":"landing","qa":88,"arm":"signature-motion","bpid":"862106ea5b8a","archetype":"nordic-calm","fontPairing":"hanken-calm"}
