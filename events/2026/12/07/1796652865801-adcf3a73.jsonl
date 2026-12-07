@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T14:13:01.082Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":16796,"job":"cover","qa":66,"arm":"baseline","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"aurora-sora","look":"aurora"}
+{"v":1,"ts":"2026-12-07T14:13:01.082Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"ok","ms":84716,"job":"cover","qa":74,"arm":"baseline","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"aurora-sora","look":"aurora"}
