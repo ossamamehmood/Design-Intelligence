@@ -219,8 +219,13 @@ export async function fetchSpaceFile(space: Space, url: string, opts: { token?: 
     opts.trace?.(`${space.id}: answer file is not on the Space`);
     return null;
   }
-  const r = await fetch(url, { headers: opts.token ? { authorization: `Bearer ${opts.token}` } : {}, signal: opts.signal });
-  return r.ok && type.test(r.headers.get('content-type') ?? '') ? r : null;
+  let r = await fetch(url, { headers: opts.token ? { authorization: `Bearer ${opts.token}` } : {}, signal: opts.signal });
+  // A file the Space made for an anonymous call can refuse a token, and the other way round: try once without it.
+  if (!r.ok && opts.token) r = await fetch(url, { signal: opts.signal });
+  const ct = r.headers.get('content-type') ?? '';
+  if (r.ok && type.test(ct)) return r;
+  opts.trace?.(`${space.id}: file ${r.status} ${ct.split(';')[0] || 'no type'} at ${url.slice(spaceOrigin(space.id).length, spaceOrigin(space.id).length + 60)}`);
+  return null;
 }
 
 /** A file URL from a Space's answer, made absolute on the Space: Gradio 4 can answer with a relative or plain-http one. */
