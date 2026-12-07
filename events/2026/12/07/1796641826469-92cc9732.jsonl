@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T11:08:55.742Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":86848,"job":"landing","qa":81,"arm":"baseline","bpid":"off","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
+{"v":1,"ts":"2026-12-07T11:08:55.742Z","source":"server","kind":"model","model":"ovh:deepseek-v4.1-flash-1017","outcome":"model","ms":90003,"job":"landing"}
