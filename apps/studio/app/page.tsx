@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { LANGS } from '@/lib/lang';
 import brain from '@/lib/brain.json';
 import { KINDS } from '@/lib/prompt';
+import { FAQS, faqJsonLd } from '@/lib/faq';
 import refs from '@/lib/refs.json';
 import { liveCatalog, workingCount } from '@/lib/liveCatalog';
 import Film from '@/components/landing/Film';
@@ -53,6 +54,7 @@ const JSON_LD = {
       publisher: { '@id': `${SITE}/#org` },
       featureList: [`${brain.skillCount} security-scanned design skills`, `${KINDS.length} formats`, 'Export to Figma, React, HTML, PNG, PDF, print-ready PDF, SVG and PowerPoint', `Designs in ${LANGS.length} languages`, 'Turn a picture into an editable design', 'Remote MCP server and HTTP API'],
     },
+    faqJsonLd(),
   ],
 };
 
@@ -427,6 +429,32 @@ export default async function Home() {
                 <li key={t}><span className="mono">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><small>{d}</small></li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------ faq */}
+        <section id="faq" className="sec faq" aria-labelledby="faq-h">
+          <div className="wrap faq-in">
+            <header data-reveal>
+              <Frame n="10">Questions</Frame>
+              <h2 id="faq-h">Everything people ask before their first brief.</h2>
+              <p className="sub">Short answers. If yours isn’t here, <a href={`${REPO}/issues`}>ask on GitHub</a>.</p>
+            </header>
+            <div className="faq-list" data-reveal style={{ ['--i' as string]: 1 }}>
+              {FAQS.map((f, i) => (
+                <details key={f.q} className="faq-item" open={i === 0}>
+                  <summary>
+                    <span className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="faq-q">{f.q}</span>
+                    <span className="faq-x" aria-hidden="true" />
+                  </summary>
+                  <div className="faq-a">
+                    <p>{f.a}</p>
+                    {f.link && (f.link.href.startsWith('/') ? <Link href={f.link.href}>{f.link.label} <span aria-hidden="true">→</span></Link> : <a href={f.link.href}>{f.link.label} <span aria-hidden="true">↗</span></a>)}
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
