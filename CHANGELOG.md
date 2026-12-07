@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.4.0
+
+A landing page that answers the questions people ask before their first brief, and a logo strip that never stops.
 
 ### Site
 - **Questions (10)**: a new FAQ section before the closing call to action, twelve short answers on cost, formats, ownership, exports, privacy, languages, self-hosting and what happens when a model is busy. The answers are also published as FAQ structured data so search results can show them. Linked from the footer.
