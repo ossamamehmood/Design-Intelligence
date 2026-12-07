@@ -62,7 +62,7 @@ DI is an autonomous design studio exposed as 29 tools. Connect it one of three w
   - `src/ai/` provider registry (35 providers), unified LLM client, creative brain, agent loop, privacy.
   - `src/core/` tool registry (**single source of truth** for every interface), schema validation, runtime/path security.
   - `src/interop/` MCP (dual-era protocol + stdio/HTTP transports), schema exporters, client configs.
-  - `src/skills/` skill runtime (search, progressive loading, approval-gated sandboxed scripts), the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence) and the intent engine (`intent.ts`: one request → job, kept values, tool arguments).
+  - `src/skills/` skill runtime (search, progressive loading, scripts that run only while their content matches the approval (SHA-256), in a child process with a scrubbed environment; not OS isolation), the skill router (`router.ts`: topics → relevance × quality × trust → diverse plan + key rules + precedence) and the intent engine (`intent.ts`: one request → job, kept values, tool arguments).
   - Legacy v0.1–0.3 modules (`orchestrator/`, `production/`, `evaluation/`, `knowledge/`, `research/`, `connectors/`) remain and are tested.
   - `src/learning/` collective learning (feedback events → `data/public/learned.json` → router weights, concept priors, lessons). `scripts/evolve.ts` + `.github/workflows/evolve.yml` retrain weekly via PR.
   - `apps/studio/` DI Studio (Next.js): `npm run brain` there recompiles the engine slice and skill plans into `lib/`. `apps/figma-plugin/` imports Studio exports into Figma.

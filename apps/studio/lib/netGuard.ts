@@ -4,11 +4,18 @@
  * (SSRF). Checks: scheme, no credentials or odd ports, no private-looking names, and every DNS answer public. Each
  * redirect hop is checked before it is followed.
  *
- * Self-hosters who point DI at Ollama or LM Studio on their own machine set DI_ALLOW_PRIVATE_PROVIDERS=1 (dev mode
- * allows it too). Reference URLs never reach private hosts.
+ * Checking a name and then letting fetch() resolve it again leaves a gap: a rebinding DNS server can answer with a
+ * public address for the check and a private one for the connection. So the address is checked inside the
+ * connection itself: pinnedFetch uses an undici Agent whose lookup refuses private answers, and the socket goes to
+ * exactly the address that passed.
+ *
+ * Self-hosters who point DI at Ollama or LM Studio on their own machine set DI_ALLOW_PRIVATE_PROVIDERS=1. Reference
+ * URLs never reach private hosts.
  */
 import { lookup } from 'node:dns/promises';
+import { lookup as lookupCb, type LookupAddress } from 'node:dns';
 import { isIP } from 'node:net';
+import { Agent, fetch as undiciFetch } from 'undici';
 
 export function isPrivateIp(ip: string): boolean {
   const v = isIP(ip);
@@ -55,7 +62,33 @@ export async function publicUrl(raw: string, opts: { httpsOnly?: boolean } = {})
   }
 }
 
-export const privateProvidersAllowed = () => process.env.DI_ALLOW_PRIVATE_PROVIDERS === '1' || process.env.NODE_ENV === 'development';
+export const privateProvidersAllowed = () => process.env.DI_ALLOW_PRIVATE_PROVIDERS === '1';
+
+type LookupCb = (err: NodeJS.ErrnoException | null, address: string | LookupAddress[], family?: number) => void;
+
+/** A dns.lookup stand-in that fails when any answer is private, so the connection can only use checked addresses. */
+export function publicLookup(host: string, options: { all?: boolean } | number | LookupCb, cb?: LookupCb): void {
+  const done = (typeof options === 'function' ? options : cb) as LookupCb;
+  const all = typeof options === 'object' && options !== null && Boolean(options.all);
+  lookupCb(host, { all: true, verbatim: true }, (err, addrs) => {
+    if (err) return done(err, all ? [] : '');
+    if (!addrs.length || addrs.some((a) => isPrivateIp(a.address))) {
+      const e = Object.assign(new Error(`blocked: ${host} resolves to a private address`), { code: 'EPRIVATE' });
+      return done(e, all ? [] : '');
+    }
+    if (all) done(null, addrs);
+    else done(null, addrs[0].address, addrs[0].family);
+  });
+}
+
+let pinned: Agent | null = null;
+const pinnedAgent = () => (pinned ??= new Agent({ connect: { lookup: publicLookup as never } }));
+
+/** fetch() whose connections only ever reach public addresses (unless private providers are allowed). */
+export function pinnedFetch(url: string | URL, init: RequestInit = {}): Promise<Response> {
+  if (privateProvidersAllowed()) return fetch(url, init);
+  return undiciFetch(url, { ...(init as object), dispatcher: pinnedAgent() } as never) as unknown as Promise<Response>;
+}
 
 /** Is this a base URL DI may send a visitor's model requests to? */
 export async function providerUrlOk(raw: string | undefined): Promise<boolean> {
@@ -64,12 +97,14 @@ export async function providerUrlOk(raw: string | undefined): Promise<boolean> {
   return Boolean(await publicUrl(raw));
 }
 
-/** fetch() that re-checks every redirect hop against publicUrl. */
+/** fetch() that re-checks every redirect hop against publicUrl and pins each connection to a checked address.
+ *  HTTPS only unless the caller passes httpsOnly: false. */
 export async function guardedFetch(url: URL, init: RequestInit = {}, opts: { httpsOnly?: boolean; hops?: number } = {}): Promise<Response> {
+  const o = { ...opts, httpsOnly: opts.httpsOnly !== false };
   let cur = url;
   for (let i = 0; i <= (opts.hops ?? 4); i++) {
-    if (!(await publicUrl(cur.href, opts))) throw new Error('blocked: not a public address');
-    const res = await fetch(cur, { ...init, redirect: 'manual' });
+    if (!(await publicUrl(cur.href, o))) throw new Error('blocked: not a public address');
+    const res = await undiciFetch(cur, { ...(init as object), redirect: 'manual', dispatcher: pinnedAgent() } as never) as unknown as Response;
     const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
     if (!loc) return res;
     void res.body?.cancel().catch(() => {});

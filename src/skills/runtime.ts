@@ -3,10 +3,13 @@
  *
  * Agent Skills are instructions + resources + optional scripts. DI executes them the way modern
  * agents do: retrieve the right skill, load its full SKILL.md progressively, read referenced
- * resources on demand, and (only after explicit local approval) run its scripts in a sandboxed
- * child process with a minimal environment (no API keys/tokens), a temp working dir and a timeout.
+ * resources on demand, and (only after explicit local approval of each script's exact content) run its
+ * scripts in a separate child process with a minimal environment (no API keys/tokens), a temp working dir and a
+ * timeout. That is not OS isolation: an approved script can read what your user account can and use the network,
+ * so approve only scripts you have read.
  * Each skill is also classified honestly: native (DI implements it), instructional, scripted, external.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -167,9 +170,14 @@ function approvalsPath(rt: DIRuntime) {
   return path.join(rt.config.privateDataDir, 'skill-approvals.json');
 }
 
-export function listApprovals(rt: DIRuntime): Record<string, { approvedAt: string; scripts: string[] }> {
+/** One approved skill: its scripts by name, with the SHA-256 of each script's content at approval time. */
+export interface SkillApproval { approvedAt: string; scripts: string[]; hashes?: Record<string, string> }
+
+const sha256 = (file: string) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+
+export function listApprovals(rt: DIRuntime): Record<string, SkillApproval> {
   const p = approvalsPath(rt);
-  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as Record<string, { approvedAt: string; scripts: string[] }>) : {};
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as Record<string, SkillApproval>) : {};
 }
 
 /** Local, explicit approval (CLI only) — agents cannot approve skills for themselves. */
@@ -179,7 +187,9 @@ export function approveSkill(rt: DIRuntime, name: string, force = false): { name
   const scriptsDir = path.join(path.dirname(rec.path), 'scripts');
   const scripts = fs.existsSync(scriptsDir) ? fs.readdirSync(scriptsDir).filter((f) => fs.statSync(path.join(scriptsDir, f)).isFile()) : [];
   const approvals = listApprovals(rt);
-  approvals[rec.name] = { approvedAt: new Date().toISOString(), scripts };
+  // The approval is for these exact files: a script changed later (a re-sync, an edit) has to be approved again.
+  const hashes = Object.fromEntries(scripts.map((f) => [f, sha256(path.join(scriptsDir, f))]));
+  approvals[rec.name] = { approvedAt: new Date().toISOString(), scripts, hashes };
   fs.writeFileSync(approvalsPath(rt), JSON.stringify(approvals, null, 2));
   return { name: rec.name, scripts, findings: rec.securityFindings ?? [] };
 }
@@ -216,19 +226,26 @@ export async function runSkillScript(rt: DIRuntime, caller: Caller, name: string
   const approval = listApprovals(rt)[rec.name];
   if (!approval) throw new Error(`Skill "${rec.name}" is not approved for execution. A person must run: di skills approve "${rec.name}"`);
   const scriptsDir = fs.realpathSync(path.join(path.dirname(rec.path), 'scripts'));
+  // Approval covers files directly in scripts/, by name and content. A nested sub/x.js is never "the approved x.js".
+  if (/[\\/]/.test(script) || script === '.' || script === '..') throw new Error('Name a script directly inside the skill\'s scripts/ folder, with no sub-folder.');
   const target = path.resolve(scriptsDir, script);
-  const rel = path.relative(scriptsDir, target);
-  if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(target)) throw new Error('Script must be a file inside the skill\'s scripts/ folder.');
-  if (!approval.scripts.includes(path.basename(target))) throw new Error('This script was added after approval; re-approve the skill.');
+  if (!fs.existsSync(target)) throw new Error('Script must be a file inside the skill\'s scripts/ folder.');
+  const real = fs.realpathSync(target);
+  const rel = path.relative(scriptsDir, real);
+  if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.statSync(real).isFile()) throw new Error('Script must be a file inside the skill\'s scripts/ folder.');
+  if (!approval.scripts.includes(script)) throw new Error('This script was added after approval; re-approve the skill.');
+  const approvedHash = approval.hashes?.[script];
+  if (!approvedHash) throw new Error(`This approval predates content checks. Read the scripts, then run: di skills approve "${rec.name}"`);
+  if (sha256(real) !== approvedHash) throw new Error(`"${script}" changed since it was approved. Read it again, then run: di skills approve "${rec.name}"`);
   const ext = path.extname(target).toLowerCase();
   let cmd: string;
   let cmdArgs: string[];
-  if (['.js', '.mjs', '.cjs'].includes(ext)) [cmd, cmdArgs] = [process.execPath, [target, ...args]];
+  if (['.js', '.mjs', '.cjs'].includes(ext)) [cmd, cmdArgs] = [process.execPath, [real, ...args]];
   else if (ext === '.py') {
     const py = realPython();
     if (!py) throw new Error('This skill needs Python 3, which is not installed on this machine.');
-    [cmd, cmdArgs] = [py, [target, ...args]];
-  } else if (ext === '.sh') [cmd, cmdArgs] = ['bash', [target, ...args]];
+    [cmd, cmdArgs] = [py, [real, ...args]];
+  } else if (ext === '.sh') [cmd, cmdArgs] = ['bash', [real, ...args]];
   else throw new Error(`Unsupported script type ${ext}. Supported: .js .mjs .cjs .py .sh`);
 
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'di-skill-'));

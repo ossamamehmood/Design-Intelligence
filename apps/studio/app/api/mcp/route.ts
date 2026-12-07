@@ -9,6 +9,10 @@
  * sent a progressToken) and keep-alive comments flow while it works, then the result arrives as the last event.
  */
 import { DI_SERVER, handleRpc, type Rpc } from '@/lib/mcpServer';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+// Tool calls design or render; listing tools and handshakes are free.
+const perMinute = limiter(30, 60_000);
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -52,6 +56,10 @@ export async function POST(req: Request) {
 
   const wantsStream = (req.headers.get('accept') ?? '').includes('text/event-stream');
   const slow = list.some((m) => m.method === 'tools/call');
+  if (slow) {
+    const limited = overLimit(req, perMinute, CORS);
+    if (limited) return limited;
+  }
   if (!wantsStream || !slow) {
     const out = (await Promise.all(list.map((m) => handleRpc(m, req)))).filter(Boolean);
     return Response.json(Array.isArray(msg) ? out : out[0], { headers: CORS });

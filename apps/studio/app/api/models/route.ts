@@ -8,11 +8,16 @@ import { candidatesForKey, providerById, rankModels, type Provider } from '@/lib
 import { listModels, ProviderError } from '@/lib/llm';
 import { providerUrlOk } from '@/lib/netGuard';
 import { sealKey, unsealKey, keyTail } from '@/lib/keySeal';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+const perMinute = limiter(20, 60_000);
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
+  const limited = overLimit(req, perMinute);
+  if (limited) return limited;
   const body = (await req.json().catch(() => ({}))) as { key?: string; sealed?: string; provider?: string; baseUrl?: string };
   const { provider, baseUrl } = body;
   const opened = body.sealed ? unsealKey(body.sealed) : null;

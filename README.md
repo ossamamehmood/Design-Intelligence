@@ -523,7 +523,7 @@ The mark is a square and a half circle with a gap between them. The square is de
 - **Local by default.** The server binds to `127.0.0.1` and refuses network binds without a token.
 - **No uninvited models.** LLMs are opt-in, and secrets and home paths are redacted from anything sent to them.
 - **Your data stays home.** Private knowledge never leaves over HTTP, and remote callers can only reach the output folder.
-- **Skills are guidance, not code.** The skill library ships text only, scanned and repaired before it's added. Skill scripts run only after you approve them, in a sandbox without API keys. Rules from unreviewed local skills are never injected into prompts.
+- **Skills are guidance, not code.** The skill library ships text only, scanned and repaired before it's added. Skill scripts run only after you approve them, and only while each file is exactly what you approved; they run without your API keys, but as your user, so read them first. Rules from unreviewed local skills are never injected into prompts.
 - **The hosted Studio.** Designs, history and keys stay in your browser. DI keeps anonymous design data (never your brief, words, name or IP) and uses it to improve its designs, skills and agents. The [Privacy Policy](https://di-studio.vercel.app/privacy) lists every field, and the [Terms of Service](https://di-studio.vercel.app/terms) cover use of the hosted service.
 
 Details are in **[SECURITY.md](SECURITY.md)**. Report a vulnerability through a [private advisory](https://github.com/ossamamehmood/Design-Intelligence/security/advisories/new).

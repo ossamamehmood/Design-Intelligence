@@ -161,3 +161,38 @@ test('skill lock: a hand-added skill fails the check, a malicious one is refused
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('an approved skill script runs only while its content is the content that was approved', async () => {
+  const { approveSkill, runSkillScript } = await import('../src/skills/runtime.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'di-approve-'));
+  const prev = process.env.DI_SKILLS_DIR;
+  try {
+    fs.mkdirSync(path.join(dir, 'data', 'public'), { recursive: true });
+    const local = path.join(dir, 'local-skills');
+    const sk = path.join(local, 'hello-script');
+    skillFile(sk, 'hello-script', 'Prints hello for testing script approval.', '- Run scripts/hello.js to print hello.');
+    fs.mkdirSync(path.join(sk, 'scripts', 'sub'), { recursive: true });
+    fs.writeFileSync(path.join(sk, 'scripts', 'hello.js'), 'console.log("hello")');
+    fs.writeFileSync(path.join(sk, 'scripts', 'sub', 'hello.js'), 'console.log("other")');
+    process.env.DI_SKILLS_DIR = local;
+    const rt = new DIRuntime(dir);
+    const me = { transport: 'cli' as const, remote: false };
+    try {
+      rt.skills.syncRegistry(rt.store);
+      await assert.rejects(runSkillScript(rt, me, 'hello-script', 'hello.js'), /not approved/);
+      approveSkill(rt, 'hello-script', true);
+      assert.match((await runSkillScript(rt, me, 'hello-script', 'hello.js')).stdout, /hello/);
+      await assert.rejects(runSkillScript(rt, me, 'hello-script', 'sub/hello.js'), /no sub-folder/);
+      fs.writeFileSync(path.join(sk, 'scripts', 'hello.js'), 'console.log("changed")');
+      await assert.rejects(runSkillScript(rt, me, 'hello-script', 'hello.js'), /changed since it was approved/);
+      approveSkill(rt, 'hello-script', true);
+      assert.match((await runSkillScript(rt, me, 'hello-script', 'hello.js')).stdout, /changed/);
+    } finally {
+      rt.close();
+    }
+  } finally {
+    if (prev === undefined) delete process.env.DI_SKILLS_DIR;
+    else process.env.DI_SKILLS_DIR = prev;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

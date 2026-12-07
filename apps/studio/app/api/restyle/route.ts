@@ -10,6 +10,9 @@ import { planDesign } from '@/lib/engine/engine.mjs';
 import { scoreDesign } from '@/lib/quality';
 import { retheme } from '@/lib/prompt';
 import { themeCss } from '@/lib/compose/theme';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+const perMinute = limiter(90, 60_000);
 
 export const runtime = 'nodejs';
 
@@ -25,6 +28,8 @@ interface Body {
 }
 
 export async function POST(req: Request) {
+  const limited = overLimit(req, perMinute);
+  if (limited) return limited;
   let body: Body;
   try {
     body = (await req.json()) as Body;
