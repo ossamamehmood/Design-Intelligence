@@ -156,5 +156,7 @@ test('file URLs from a Gradio 4 answer are made absolute on the Space', async ()
   assert.equal(spaceFileUrl(sp, '/file=/tmp/a.png'), 'https://lllyasviel-ic-light.hf.space/file=/tmp/a.png');
   assert.equal(spaceFileUrl(sp, 'http://lllyasviel-ic-light.hf.space/file=/tmp/a.png'), 'https://lllyasviel-ic-light.hf.space/file=/tmp/a.png');
   assert.equal(spaceFileUrl(sp, 'https://evil.example/a.png'), 'https://evil.example/a.png');
+  assert.equal(spaceFileUrl(sp, 'https://lllyasviel-ic-light.hf.space/call/process_relight/file=/tmp/gradio/04ce/image.png'), 'https://lllyasviel-ic-light.hf.space/file=/tmp/gradio/04ce/image.png');
+  assert.equal(spaceFileUrl(sp, 'https://lllyasviel-ic-light.hf.space/gradio_api/call/relight/file=/tmp/x.webp'), 'https://lllyasviel-ic-light.hf.space/gradio_api/file=/tmp/x.webp');
   assert.equal(lastFileUrl([null, [{ image: { path: '/tmp/b.png', url: null, meta: { _type: 'gradio.FileData' } } }]]), '/file=/tmp/b.png');
 });

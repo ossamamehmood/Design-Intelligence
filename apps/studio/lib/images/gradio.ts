@@ -231,6 +231,8 @@ export async function fetchSpaceFile(space: Space, url: string, opts: { token?: 
 /** A file URL from a Space's answer, made absolute on the Space: Gradio 4 can answer with a relative or plain-http one. */
 export function spaceFileUrl(space: Space, url: string): string {
   const origin = spaceOrigin(space.id);
+  // Gradio 4's /call API roots file links at the call's own path (/call/<api>/file=...), which answers 404.
+  url = url.replace(/\/call\/[\w-]+\/file=/, '/file=');
   if (url.startsWith('/')) return `${origin}${url}`;
   const host = origin.replace(/^https:/, 'http:');
   return url.startsWith(`${host}/`) ? `${origin}${url.slice(host.length)}` : url;
