@@ -11,6 +11,9 @@
 - **No more fake screenshots.** A photo asked to show a UI, dashboard or screenshot came back with garbled fake text. DI now turns that request into a calm workspace photo whose screens face away.
 - **Page scripts survive a missing bracket.** A model that closes `list.forEach(item => { ... }` without its `)` stops the whole script, so the menu, the FAQ and the scroll reveals all die. When a page's script does not parse, DI closes the call left open and keeps the fix only if the result parses (the code is compiled to check, never run).
 - **FAQ lists stay one column.** The layout guard no longer spreads an accordion into side-by-side columns of tiny toggles.
+- **No empty slots.** Told never to invent prices, a model sometimes kept the price slot and dropped the number, so a plan read only "/month". Empty price slots now say "Custom quote", the brief tells models to write honest words wherever a fact is missing, and the model race marks down a design that leaves one empty.
+- **Words no longer run together.** `<strong>Payroll support</strong><span>Track hours</span>` read "Payroll supportTrack hours". DI puts a space where one element ends a word or sentence and the next starts a capitalised one.
+- **No lonely last card.** Three plans in a two-column grid left one card alone on its own row. On desktop the guard now picks a column count that fills the rows.
 
 ## 3.4.0
 
