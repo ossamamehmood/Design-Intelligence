@@ -53,34 +53,6 @@
   ]
  },
  {
-  "id": "helix",
-  "name": "Helix",
-  "url": "helix.studio",
-  "brief": "Helix, a gene-editing lab-on-a-chip for university labs. Dark, clinical, futuristic, precise.",
-  "long": "/showcase/work/helix-landing-full.webp",
-  "href": "/showcase/pages/helix.html",
-  "type": "Space Grotesk + Inter",
-  "palette": [
-   "#090E12",
-   "#3A434C"
-  ],
-  "secs": 93
- },
- {
-  "id": "quanta",
-  "name": "Quanta",
-  "url": "quanta.studio",
-  "brief": "Quanta, a quantum computing cloud for chemists. Deep space dark, precise, electric accents.",
-  "long": "/showcase/work/quanta-landing-full.webp",
-  "href": "/showcase/pages/quanta.html",
-  "type": "Space Grotesk + Inter",
-  "palette": [
-   "#0C0D12",
-   "#636477"
-  ],
-  "secs": 97
- },
- {
   "id": "strata",
   "name": "Strata",
   "url": "strata.studio",

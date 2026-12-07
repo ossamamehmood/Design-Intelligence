@@ -12,9 +12,9 @@ const L = LIGHT;
 
 // ===================================================================================================== 1. HOOK
 const COLD = [
-  { src: 'shots/w-monolith.jpg', name: 'Monolith', kind: 'Website' },
-  { src: 'shots/w-kinetica.jpg', name: 'Kinetica', kind: 'Website' },
-  { src: 'shots/w-sable.jpg', name: 'Sable', kind: 'Website' },
+  { src: 'shots/n-corvid.jpg', name: 'Corvid Labs', kind: 'Website' },
+  { src: 'shots/n-arena.jpg', name: 'Arena Esports', kind: 'Dashboard' },
+  { src: 'shots/n-saffron.jpg', name: 'Saffron & Salt', kind: 'Website' },
 ];
 const CW = 1440, CH = 810;
 
@@ -282,37 +282,37 @@ const ROW_GAP = 48;
 // Four rows of finished work. Websites are cropped to their first screen; the anchor (row 3) is where the camera starts.
 const ROWS: { y: number; h: number; drift: number; items: Board[] }[] = [
   { y: -1210, h: 480, drift: -70, items: [
-    { src: 'shots/post-atelier.jpg', ar: 0.8, label: 'Atelier Nord', meta: 'Post · 4:5' },
-    { src: 'shots/p-racing.jpg', ar: 0.707, label: 'Neo Tokyo', meta: 'Poster' },
-    { src: 'shots/d-verdant.jpg', ar: 16 / 9, label: 'Verdant', meta: 'Deck · 16:9' },
-    { src: 'shots/s-kinetica.jpg', ar: 0.8, label: 'Kinetica', meta: 'Post · 4:5' },
-    { src: 'shots/p-exhibit.jpg', ar: 0.707, label: 'Machine Dreams', meta: 'Poster' },
-    { src: 'shots/d-synapse.jpg', ar: 16 / 9, label: 'Synapse', meta: 'Deck · 16:9' },
-    { src: 'shots/post-synthwave.jpg', ar: 0.8, label: 'Synthwave Fest', meta: 'Post · 4:5' },
+    { src: 'shots/n-paloma.jpg', ar: 0.8, label: 'Paloma', meta: 'Post · 4:5' },
+    { src: 'shots/n-hollowmoon.jpg', ar: 0.707, label: 'Hollow Moon', meta: 'Poster' },
+    { src: 'shots/n-durable.jpg', ar: 16 / 9, label: 'Greenloop', meta: 'Deck · 16:9' },
+    { src: 'shots/n-midnight.jpg', ar: 1, label: 'Midnight Drive', meta: 'Cover · 1:1' },
+    { src: 'shots/n-marathon.jpg', ar: 0.707, label: 'Marathon de Paris', meta: 'Poster' },
+    { src: 'shots/n-blackholes.jpg', ar: 16 / 9, label: 'Byte Size Science', meta: 'Thumbnail' },
+    { src: 'shots/n-bauhaus.jpg', ar: 0.8, label: 'Bauhaus Now', meta: 'Carousel · 4:5' },
   ] },
   { y: -640, h: 560, drift: 70, items: [
     { src: 'shots/w-monolith.jpg', ar: 1.6, label: 'Monolith', meta: 'Website' },
+    { src: 'shots/n-parallax.jpg', ar: 1.6, label: 'Parallax', meta: 'Website' },
     { src: 'shots/w-kinetica.jpg', ar: 1.6, label: 'Kinetica', meta: 'Website' },
-    { src: 'shots/w-arc-studio.jpg', ar: 1.6, label: 'Arc', meta: 'Website' },
+    { src: 'shots/n-packaging.jpg', ar: 1.6, label: 'Kelpie', meta: 'Website' },
     { src: 'shots/w-strata.jpg', ar: 1.6, label: 'Strata', meta: 'Website' },
-    { src: 'shots/w-pixelforge.jpg', ar: 1.6, label: 'Pixelforge', meta: 'Website' },
   ] },
   { y: 0, h: 560, drift: -50, items: [
-    { src: 'shots/st-mira.jpg', ar: 9 / 16, label: 'Mira', meta: '9:16' },
-    { src: 'shots/w-halcyon.jpg', ar: 1.6, label: 'Halcyon', meta: 'Website' },
+    { src: 'shots/n-newwall.jpg', ar: 9 / 16, label: 'Apex Climbing', meta: '9:16' },
+    { src: 'shots/n-corvid.jpg', ar: 1.6, label: 'Corvid Labs', meta: 'Website' },
+    { src: 'shots/n-saffron.jpg', ar: 1.6, label: 'Saffron & Salt', meta: 'Website' },
     { src: 'shots/w-sable.jpg', ar: 1.6, label: 'Sable', meta: 'Website' },
     { src: 'shots/w-opal.jpg', ar: 1.6, label: 'Opal', meta: 'Website' },
-    { src: 'shots/w-northwind.jpg', ar: 1.6, label: 'Northwind', meta: 'Website' },
-    { src: 'shots/st-noodle.jpg', ar: 9 / 16, label: 'Neon Noodle', meta: '9:16' },
+    { src: 'shots/n-winterspa.jpg', ar: 9 / 16, label: 'Solace Spa', meta: '9:16' },
   ] },
   { y: 650, h: 480, drift: 70, items: [
-    { src: 'shots/db-grid.jpg', ar: 1.6, label: 'Gridline', meta: 'Dashboard' },
-    { src: 'shots/s-opal.jpg', ar: 0.8, label: 'Opal', meta: 'Post · 4:5' },
-    { src: 'shots/d-aether.jpg', ar: 16 / 9, label: 'Aether', meta: 'Deck · 16:9' },
-    { src: 'shots/p-deepfield.jpg', ar: 0.707, label: 'Deep Field', meta: 'Poster' },
-    { src: 'shots/db-neural.jpg', ar: 1.6, label: 'Neural Ops', meta: 'Dashboard' },
-    { src: 'shots/post-mono.jpg', ar: 0.8, label: 'Mono Studio', meta: 'Post · 4:5' },
-    { src: 'shots/dash-quant.jpg', ar: 16 / 9, label: 'Quant', meta: 'Dashboard' },
+    { src: 'shots/n-beacon.jpg', ar: 1.6, label: 'Beacon Retail', meta: 'Dashboard' },
+    { src: 'shots/n-future.jpg', ar: 0.8, label: 'Hyperloop Talks', meta: 'Post · 4:5' },
+    { src: 'shots/n-gearcar.jpg', ar: 16 / 9, label: 'Gear Garage', meta: 'Thumbnail' },
+    { src: 'shots/n-longtable.jpg', ar: 1, label: 'The Long Table', meta: 'Cover · 1:1' },
+    { src: 'shots/n-arena.jpg', ar: 1.6, label: 'Arena Esports', meta: 'Dashboard' },
+    { src: 'shots/n-loopbikes.jpg', ar: 0.8, label: 'Loop Bikes', meta: 'Post · 4:5' },
+    { src: 'shots/n-discovery.jpg', ar: 1.6, label: 'Rally', meta: 'Web app' },
   ] },
 ];
 const ANCHOR = { row: 2, item: 1 };
