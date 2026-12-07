@@ -4,6 +4,7 @@
  * The model writes the design; DI decides the system it must live inside.
  */
 import { repairStyles } from './cssRepair';
+import { repairScripts } from './jsRepair';
 import { withLayoutGuard, withoutLayoutGuard } from './layoutGuard';
 import { fillMissingVars } from './cssVars';
 import { withPhotoInk } from './photoInk';
@@ -219,7 +220,7 @@ export function extractHtml(text: string): string {
   const end = t.toLowerCase().lastIndexOf('</html>');
   if (end > 0) t = t.slice(0, end + 7);
   // Mend CSS slips (a brace typed for a parenthesis, a stray brace) before anything scores or renders the page.
-  return repairStyles(t.trim()).html;
+  return repairScripts(repairStyles(t.trim()).html).html;
 }
 
 /** Joins a continuation onto a cut-off reply: strips fences, drops any overlap the model repeated, and keeps a
@@ -270,7 +271,7 @@ export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErr
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
-  const out = withLayoutGuard(withPhotoInk(fillMissingVars(repairStyles(withPhotos(html, concept)).html).html), responsive);
+  const out = withLayoutGuard(withPhotoInk(fillMissingVars(repairScripts(repairStyles(withPhotos(html, concept)).html).html).html), responsive);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }
