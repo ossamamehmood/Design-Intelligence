@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T10:03:52.864Z","source":"server","kind":"model","model":"kilo:particle-ai/particle-1:free","outcome":"rate","ms":8398,"job":"landing"}
+{"v":1,"ts":"2026-12-07T10:03:52.864Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":92579,"job":"landing","qa":91,"arm":"colour-as-structure","archetype":"editorial-warmth","fontPairing":"fraunces-editorial"}
