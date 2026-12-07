@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-07T15:22:57.965Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":34,"job":"mobile"}
+{"v":1,"ts":"2026-12-07T15:22:57.965Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":51539,"job":"mobile","qa":85,"arm":"typographic-hero","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2026-12-07T15:22:57.965Z","source":"server","kind":"exemplar","did":"2a411a951d87","job":"mobile","qa":85,"model":"kilo:nvidia/nemotron-3.5-super-vl:free","arm":"typographic-hero","archetype":"soft-organic","fontPairing":"bricolage-playful","bp":{"s":["header"],"f":["grid","svg-art","mono-labels"]}}
+{"v":1,"ts":"2026-12-07T15:22:57.965Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"rate","ms":93581,"job":"mobile"}
