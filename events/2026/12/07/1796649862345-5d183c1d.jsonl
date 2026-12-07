@@ -1,0 +1,5 @@
+{"v":1,"ts":"2026-12-07T13:22:51.928Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"rate","ms":370,"job":"story"}
+{"v":1,"ts":"2026-12-07T13:22:51.928Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3-flash","outcome":"quota","ms":41,"job":"story"}
+{"v":1,"ts":"2026-12-07T13:22:51.928Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":43021,"job":"story","qa":95,"arm":"baseline","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"glass-geist","look":"liquid-glass"}
+{"v":1,"ts":"2026-12-07T13:22:51.928Z","source":"server","kind":"exemplar","did":"412e8af06e9a","job":"story","qa":95,"model":"kilo:nvidia/nemotron-3.5-super-vl:free","arm":"baseline","archetype":"dark-tech-luxe","fontPairing":"glass-geist","bp":{"s":["hero"],"f":["clamp-type","full-bleed","svg-art","motion","gradient","mono-labels","big-number"]}}
+{"v":1,"ts":"2026-12-07T13:22:51.928Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"model","ms":90001,"job":"story"}
