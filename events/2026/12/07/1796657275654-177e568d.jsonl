@@ -1,0 +1,3 @@
+{"v":1,"ts":"2026-12-07T15:27:33.890Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"rate","ms":211,"job":"dashboard"}
+{"v":1,"ts":"2026-12-07T15:27:33.890Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":20209,"job":"dashboard","qa":64,"arm":"signature-motion","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2026-12-07T15:27:33.890Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":21757,"job":"dashboard","qa":82,"arm":"signature-motion","bpid":"off","archetype":"soft-organic","fontPairing":"bricolage-playful"}
