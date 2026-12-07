@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/skills', 0.7, 'monthly'),
     page('/work', 0.7, 'weekly'),
     page('/brand', 0.5, 'monthly'),
+    page('/status', 0.4, 'daily'),
     page('/terms', 0.3, 'yearly'),
     page('/privacy', 0.3, 'yearly'),
   ];
