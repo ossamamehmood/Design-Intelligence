@@ -6,32 +6,6 @@
   "landing": {
    "skills": [
     {
-     "name": "designed-not-generated",
-     "trust": "vetted",
-     "rules": [
-      "Headline, one sentence and the main button all show inside the first 1280x800 screen; headline 7 words or fewer, sentence 12 or fewer.",
-      "One primary button style, one container width capped and centred, one radius per nesting level; never a card inside a card.",
-      "overflow-x: clip on html and body (never hidden, never 100vw widths); image tracks use minmax(0,1fr) and display headings get overflow-wrap: break-word; min-width: 0.",
-      "Never invent metrics, testimonials or logo walls, and never a purple-to-blue gradient or emoji used as icons."
-     ]
-    },
-    {
-     "name": "frontend-taste",
-     "trust": "vetted",
-     "rules": [
-      "Equal left and right content edges: every block sits on the container lines or the grid columns.",
-      "Every linked card lifts about 2px on hover and photos zoom 1.02 inside their frame; nothing tilts and text never parallaxes.",
-      "Buttons name a verb and an object; at most two actions in the hero."
-     ]
-    },
-    {
-     "name": "award-caliber-sites",
-     "trust": "vetted",
-     "rules": [
-      "One easing family for the page; bigger things move slower; staggers of 20-80ms; animate only transform, opacity and clip-path."
-     ]
-    },
-    {
      "name": "landing-page-copy",
      "trust": "vetted",
      "rules": [
@@ -79,9 +53,39 @@
       "Avoid weak CTAs: “Learn more”, “Submit”",
       "noindex (or keep it behind a non-indexed path)"
      ]
+    },
+    {
+     "name": "di-layout-responsive",
+     "trust": "di",
+     "rules": [
+      "Radius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.",
+      "Alternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.",
+      "Prefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp().",
+      "Never fixed heights on text containers. Use min-height and svh/dvh for full-screen heroes."
+     ]
+    },
+    {
+     "name": "cinematic-web-experiences",
+     "trust": "vetted",
+     "rules": [
+      "A product spans several screens that must feel like one thing — app, dashboard, admin, onboarding, docs.",
+      "Someone says *make it beautiful*, *make it wow*, *cinematic*, or *design system*, naming no technique.",
+      "direct or the brief smells cinematic — \"wow\", \"cinematic\", \"immersive\", \"storytelling\", \"launch page\", \"premium brand\", \"make people stop scrolling\" → load reference/direct.md and follow its phases.",
+      "system or the brief has more than one screen that must feel like one product — app, dashboard, admin, settings, onboarding, a docs or content site with real navigation → load reference/system.md."
+     ]
+    },
+    {
+     "name": "webgl-landing-steering",
+     "trust": "vetted",
+     "rules": [
+      "Waitlist / pre-launch: Lane A or B. Keep copy legible and quick to load.",
+      "Pricing / high-intent page: Mostly Lane A. Keep WebGL decorative only.",
+      "WebGL never blocks understanding of offer.",
+      "Respect prefers-reduced-motion (still frame or low-motion mode)."
+     ]
     }
    ],
-   "guidance": "Headline, one sentence and the main button all show inside the first 1280x800 screen; headline 7 words or fewer, sentence 12 or fewer.\nOne primary button style, one container width capped and centred, one radius per nesting level; never a card inside a card.\noverflow-x: clip on html and body (never hidden, never 100vw widths); image tracks use minmax(0,1fr) and display headings get overflow-wrap: break-word; min-width: 0.\nNever invent metrics, testimonials or logo walls, and never a purple-to-blue gradient or emoji used as icons.\nEqual left and right content edges: every block sits on the container lines or the grid columns.\nEvery linked card lifts about 2px on hover and photos zoom 1.02 inside their frame; nothing tilts and text never parallaxes.\nButtons name a verb and an object; at most two actions in the hero.\nOne easing family for the page; bigger things move slower; staggers of 20-80ms; animate only transform, opacity and clip-path.\nLong-form blog content (use content-and-copy)\nBrand voice definition (use brand-voice)\nMultiple competing CTAs. Pick one primary action. Everything else is noise.\nHook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nButton for text inside buttons only. Main buttons use Button-md, small header buttons use Button-sm.\nNever break a line in a way that cuts a phrase awkwardly or makes the sentence harder to read. Break where the thought breaks.\n[ ] Every transition uses the B7 base curve, scroll reveals use IntersectionObserver\nthe hero must feel like a strong opening scene"
+   "guidance": "Long-form blog content (use content-and-copy)\nBrand voice definition (use brand-voice)\nMultiple competing CTAs. Pick one primary action. Everything else is noise.\nHook: what it is + why it matters, in one line the competitor can't say. Sub-line names who it's for.\nShow: the product or outcome, real or convincingly mocked. Not an abstract blob.\nAsk: one clear CTA, repeated with new context, never new wording for the same action.\nButton for text inside buttons only. Main buttons use Button-md, small header buttons use Button-sm.\nNever break a line in a way that cuts a phrase awkwardly or makes the sentence harder to read. Break where the thought breaks.\n[ ] Every transition uses the B7 base curve, scroll reveals use IntersectionObserver\nthe hero must feel like a strong opening scene\nthe main headline must feel short and powerful\navoid stuffing the hero with pills, fake stats, badges, tiny logos, and nonsense detail\nuse the same promise and visual tone\nAvoid weak CTAs: “Learn more”, “Submit”\nnoindex (or keep it behind a non-indexed path)\nRadius and shadow are personality tokens: pick one family (sharp 0-4, soft 8-16, round 20+) and stick to it.\nAlternate density: dense band, airy statement, visual, proof. Never six identical \"icon + title + text\" rows.\nPrefer intrinsic layout: grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)), flex-wrap, clamp()."
   },
   "app": {
    "skills": [
