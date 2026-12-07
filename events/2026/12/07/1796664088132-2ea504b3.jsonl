@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-07T17:19:27.041Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.3","outcome":"quota","ms":35,"job":"landing"}
+{"v":1,"ts":"2026-12-07T17:19:27.041Z","source":"server","kind":"model","model":"chat-at:default","outcome":"ok","ms":15291,"job":"landing","qa":53,"arm":"colour-as-structure","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
