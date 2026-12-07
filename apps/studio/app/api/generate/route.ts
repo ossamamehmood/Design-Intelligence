@@ -20,6 +20,7 @@ import { themeCss } from '@/lib/compose/theme';
 import { pickReference } from '@/lib/refs';
 import { judgeWords } from '@/lib/agentJudge';
 import { dropBriefEcho } from '@/lib/contentMend';
+import { applyPatches, isPatchReply } from '@/lib/patch';
 import { GRAPHIC_KINDS } from '@/lib/blueprints';
 import { rankForDesign, recordRun } from '@/lib/modelRank';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
@@ -132,6 +133,7 @@ export async function POST(req: Request) {
   // The language: the one picked in the Studio, else the one the brief names or is written in.
   const lang = langByCode(body.lang) ?? detectLang(body.brief);
   const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang) }, mine ? { block: userReferenceBlock(mine) } : ref);
+  const patchBase = refining && body.html && !composing ? forModel(body.html) : undefined;
   const messages: ChatMessage[] = [
     {
       role: 'user',
@@ -140,7 +142,7 @@ export async function POST(req: Request) {
           ? `${contentUserPrompt(body.brief)}\n\nCURRENT CONTENT (JSON):\n${JSON.stringify(body.content).slice(0, 30_000)}\n\nCHANGE REQUESTED: ${body.instruction || 'Make the copy sharper, more specific and more persuasive.'}${body.issues?.length ? `\nAlso address: ${body.issues.slice(0, 6).join(' ')}` : ''}\n\nReply with the complete updated JSON in the same shape. Keep everything the request does not touch. If the request is about colour, light/dark, a gradient or corner shape, also include "style": {"mode": "light" or "dark", "accent": "#RRGGBB", "fill": "solid" or "gradient", "accent2": "#RRGGBB" (gradient end), "radius": "sharp", "soft" or "round"} with only the keys that change.`
           : contentUserPrompt(body.brief)
         : refining && body.html
-          ? refinePrompt(forModel(body.html), body.instruction ?? '', body.issues)
+          ? refinePrompt(patchBase!, body.instruction ?? '', body.issues)
           : userPrompt(body.brief, { brandColor: body.brandColor, notes: GROUNDED.has(kind.id) ? 'People publish this as it is, so state only facts the brief gives: no offer, discount, free trial or session, price, date, year, opening hours, address, phone, email, statistic, rating or testimonial unless the brief says it.' : '' }),
     },
   ];
@@ -335,13 +337,16 @@ export async function POST(req: Request) {
           // times as its cap needs and the time budget allows.
           const perCall = Math.min(maxTokens, cap) * 3.2;
           const maxCont = Math.min(12, Math.ceil((task.expectChars * 1.4) / perCall) + 1);
-          for (let k = 0; k < maxCont && lane.text.length > 300 && !/<\/html>\s*(```)?\s*$/i.test(lane.text.trim()) && left() > 20_000; k++) {
+          for (let k = 0; k < maxCont && lane.text.length > 300 && !isPatchReply(lane.text) && !/<\/html>\s*(```)?\s*$/i.test(lane.text.trim()) && left() > 20_000; k++) {
             const before = lane.text.length;
             await run(cont(lane.text));
             lane.text = stitch(lane.text.slice(0, before), lane.text.slice(before));
             if (lane.text.length - before < 50) break;
           }
-          const html = extractHtml(lane.text);
+          // A refine may answer with edit blocks; they apply to the page the model was shown.
+          const patched = refining && patchBase && isPatchReply(lane.text) ? applyPatches(patchBase, lane.text) : null;
+          if (patched && !patched.applied) throw new ProviderError('model', 'None of the model\'s edits matched the design.');
+          const html = patched ? extractHtml(patched.html) : extractHtml(lane.text);
           if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
           const q = scoreDesign(html, kind.id, task.expectChars);
           const words = judgeWords(html, body.brief, plan.brandName);

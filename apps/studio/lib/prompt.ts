@@ -3,6 +3,7 @@
  * contrast-solved tokens, and the skills DI's router picked for this kind of work (plus community lessons).
  * The model writes the design; DI decides the system it must live inside.
  */
+import { PATCH_RULES } from './patch';
 import { repairStyles } from './cssRepair';
 import { repairScripts } from './jsRepair';
 import { mendContent, photoNotes } from './contentMend';
@@ -197,7 +198,7 @@ export function userPrompt(brief: string, extras: { brandColor?: string; notes?:
   return [`BRIEF (verbatim from the user; their words win):\n${brief.trim()}`, extras.brandColor ? `Brand colour the user chose: ${extras.brandColor} (DI already built the system around it).` : '', extras.notes ?? ''].filter(Boolean).join('\n\n');
 }
 
-export function refinePrompt(html: string, instruction: string, issues: string[] = []): string {
+export function refinePrompt(html: string, instruction: string, issues: string[] = [], patch = html.length > 6000): string {
   return [
     'Here is the current design (full HTML). Keep everything that works; change only what the instruction and issues require. Keep the <!-- DI:TOKENS --> placeholder (or the injected token block) intact. An image whose src is di-asset:N is the user\'s own picture: keep that src exactly.',
     '',
@@ -206,7 +207,7 @@ export function refinePrompt(html: string, instruction: string, issues: string[]
     instruction ? `INSTRUCTION FROM THE USER: ${instruction}` : 'INSTRUCTION: polish this design to award level without changing its direction.',
     issues.length ? `\nQUALITY ISSUES DI'S AUDIT FOUND (fix all):\n${issues.map((i) => `- ${i}`).join('\n')}` : '',
     '',
-    'Reply with the complete updated HTML document only.',
+    patch ? PATCH_RULES : 'Reply with the complete updated HTML document only.',
   ].join('\n');
 }
 

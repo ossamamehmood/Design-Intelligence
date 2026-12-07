@@ -70,8 +70,8 @@ const EXAMPLES: Record<string, string> = {
 
 const designOf = (p?: PlanInfo | null) => (p ? { archetype: p.concept.archetypeId, fontPairing: p.concept.fontPairingId, hue: p.concept.accentHue, skills: p.skills, arm: p.arm ?? undefined } : {});
 
-/** Automatic critic passes per design: each applies the critic's fix, and DI keeps whichever version rates higher. */
-const CRITIC_ROUNDS = 2;
+/** Automatic critic passes per design: each applies the critic's fix (as small edits on a full page, so a pass takes seconds), and DI keeps whichever version rates higher. */
+const CRITIC_ROUNDS = 3;
 
 export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[]; providers: ProviderInfo[]; fonts: FontChoice[] }) {
   const params = useSearchParams();
@@ -628,7 +628,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           setLog((l) => [...l, red ? `DI's critic gave it ${from}/10: redline pass on ${red.pass}` : `DI's critic gave it ${from}/10 and is improving it${rounds ? ' again' : ''}: ${fix}`].slice(-8));
           refineRef.current(text, [], red ? `DI redline pass: ${red.pass} (${from}/10)` : `DI applied the critic's fix (${from}/10)`, { id: v.id, score: auditScore, critic: from });
         };
-        const canImprove = !!(c?.fix && c.overall <= 6 && (v.content as { agent?: boolean } | undefined)?.agent && pid && rounds < CRITIC_ROUNDS && loadSettings().autoCritic !== false);
+        const canImprove = !!(c?.fix && c.overall <= 7 && (v.content as { agent?: boolean } | undefined)?.agent && pid && rounds < CRITIC_ROUNDS && loadSettings().autoCritic !== false);
         if (c && prev) {
           fixes.current.critic.delete(v.id);
           const wasAlt = /^Another model/.test(v.note ?? '');
