@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   if (typeof body.element !== 'string' || body.element.length < 3 || body.element.length > MAX_ELEMENT * 2) return Response.json({ error: 'Select a smaller part of the design (a section or less).' }, { status: 413 });
   if (typeof body.instruction !== 'string' || !body.instruction.trim() || body.instruction.length > 2000) return Response.json({ error: 'Say what should change.' }, { status: 400 });
   const keys = Array.isArray(body.keys) ? (await Promise.all(body.keys.map(async (k) => (k?.provider !== 'custom' || (await providerUrlOk(k.baseUrl)) ? k : null)))).filter((k): k is KeyConfig => Boolean(k)) : [];
-  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
+  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.sealed || k.provider === 'custom'));
   const useFree = body.useFree !== false;
   if (!hasOwnKeys && !useFree) return Response.json({ error: 'Add an AI key in Settings, or turn on DI free models.' }, { status: 400 });
   if (!hasOwnKeys && !allowFree(sourceId(req))) return Response.json({ error: "You've used today's free designs. Add your own key to keep going." }, { status: 429 });

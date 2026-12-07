@@ -84,7 +84,7 @@ export async function runSkillBuild(args: BuildArgs, signal: AbortSignal, progre
 
   // Draft on free models (or the caller's keys).
   const keys = Array.isArray(args.keys) ? args.keys : [];
-  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.provider === 'custom'));
+  const hasOwnKeys = keys.some((k) => !k.disabled && (k.key || k.sealed || k.provider === 'custom'));
   if (!hasOwnKeys && args.useFree === false) throw new BuildError('Add an AI key in Settings, or turn on DI free models.');
   const messages = draftMessages({ goal, existing: existing || undefined, existingReport: before, refs });
   const { model: learned } = await getLearning();

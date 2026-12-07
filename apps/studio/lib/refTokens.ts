@@ -22,6 +22,21 @@ type RGB = [number, number, number];
 
 const NAMED: Record<string, string> = { white: '#ffffff', black: '#000000' };
 
+const faint = (alpha?: string) => alpha != null && (alpha.endsWith('%') ? parseFloat(alpha) / 100 : parseFloat(alpha)) < 0.8;
+const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toGamma = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+function fromOklab(L: number, a: number, b: number): RGB {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(toGamma) as RGB;
+}
+/** CIE Lab (D50, as CSS lab() and lch() use) to sRGB. */
+function fromLab(L: number, a: number, b: number): RGB {
+  const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+  const inv = (t: number) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27));
+  const X = 0.96422 * inv(fx), Y = L > 8 ? fy ** 3 : L / (24389 / 27), Z = 0.82521 * inv(fz);
+  return [3.1341359569958707 * X - 1.6173863321612538 * Y - 0.4906619460083532 * Z, -0.978795502912089 * X + 1.916254567259524 * Y + 0.03344273116131949 * Z, 0.07195537988411677 * X - 0.2289768264158322 * Y + 1.405386058324125 * Z].map(toGamma) as RGB;
+}
+
 /** #rgb, #rrggbb, rgb(), rgba() and hsl() as RGB 0..255; null for anything else or near-transparent. */
 export function parseColour(raw: string): RGB | null {
   const c = raw.trim().toLowerCase();
@@ -56,6 +71,23 @@ export function parseColour(raw: string): RGB | null {
     const g = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
     return [g(lin[0]), g(lin[1]), g(lin[2])];
   }
+  // CIE lab()/lch() (D50), oklab() and color(srgb|display-p3 ...): the notations design-led sites now write in.
+  m = c.match(/^(lab|lch|oklab)\(\s*([-\d.]+)(%?)\s+([-\d.]+)%?\s+([-\d.]+)(?:deg)?(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+  if (m) {
+    if (faint(m[6])) return null;
+    if (m[1] === 'oklab') return fromOklab(m[3] ? +m[2] / 100 : +m[2], +m[4], +m[5]);
+    let a = +m[4], b = +m[5];
+    if (m[1] === 'lch') { const h = (+m[5] * Math.PI) / 180; a = +m[4] * Math.cos(h); b = +m[4] * Math.sin(h); }
+    return fromLab(+m[2], a, b);
+  }
+  m = c.match(/^color\(\s*(srgb|display-p3)\s+([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+%?)(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+  if (m) {
+    if (faint(m[5])) return null;
+    const [r, g, b] = [m[2], m[3], m[4]].map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : +v));
+    if (m[1] === 'srgb') return [r, g, b].map((v) => Math.round(255 * Math.min(1, Math.max(0, v)))) as RGB;
+    const [lr, lg, lb] = [r, g, b].map(toLinear);
+    return [1.2249401 * lr - 0.2249404 * lg, -0.0420569 * lr + 1.0420571 * lg, -0.0196376 * lr - 0.0786361 * lg + 1.0982735 * lb].map(toGamma) as RGB;
+  }
   // Bare channels kept in a variable, as utility-first sites do: "222 47% 11%" (HSL).
   m = c.match(/^([\d.]+)\s+([\d.]+)%\s+([\d.]+)%$/);
   if (m) return parseColour(`hsl(${m[1]}, ${m[2]}%, ${m[3]}%)`);
@@ -69,7 +101,7 @@ const contrast = (a: RGB, b: RGB) => { const [x, y] = [lum(a), lum(b)].sort((p, 
 /** A brand colour, not a grey, not almost black or white. */
 const vivid = (c: RGB) => sat(c) >= 0.35 && lum(c) > 0.02 && lum(c) < 0.75;
 
-const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|\b(?:white|black)\b/gi;
+const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|(?:ok)?lab\([^)]+\)|lch\([^)]+\)|color\((?:srgb|display-p3)[^)]+\)|\b(?:white|black)\b/gi;
 
 /** Free Google Fonts DI may load by name. */
 const GOOGLE = new Set([
@@ -156,7 +188,7 @@ export function referenceTokens(html: string, css: string): RefTokens {
 
   const canvas = declared(ROOT, /background(?:-color)?/) ?? colourOf(bodyAttr) ?? byName(/^--(?:color-)?(?:bg|background|canvas|page|base)(?:-(?:color|primary|default|base|100|0))?$/i, () => true);
   let text = declared(/(^|[\s,])(html|body)(\s*[,{]|$)/i, /color/) ?? byName(/^--(?:color-)?(?:fg|foreground|text|ink|body)(?:-(?:color|primary|default|base))?$/i, () => true);
-  const accent = byName(/(?:primary|brand|accent|cta|highlight)(?![\w-]*(?:foreground|fg|text|contrast|subtle|muted|light|dark|hover|soft|bg|50|100|200|900|950)\b)/i, vivid)
+  const accent = byName(/(?:primary|brand|accent|cta|highlight)(?![\w-]*(?:foreground|fg|text|contrast|subtle|muted|light|dark|hover|soft|50|100|200|900|950)\b)/i, vivid)
     ?? declared(/\b(btn|button|cta)\b/i, /background(?:-color)?/)
     ?? (() => {
       const counts = new Map<string, number>();
