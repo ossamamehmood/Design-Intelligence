@@ -35,6 +35,13 @@
       "id": "colour-as-structure",
       "origin": "seed",
       "text": "Use colour as structure: large blocks of the accent and its deep tone separate sections, with neutral text panels inside, so the layout reads as a confident colour composition."
+    },
+    {
+      "id": "evo-2026-12-07-4e2b",
+      "text": "Use a strict single-column centerline layout with extreme vertical white space. Pair one oversized serif headline with a minimal body column, punctuated by sharp, monochrome cutout imagery and staggered reveal animations as the user scrolls.",
+      "origin": "evolved",
+      "parent": "asymmetric-editorial",
+      "createdAt": "2026-12-07"
     }
   ]
 }

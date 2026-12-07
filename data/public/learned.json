@@ -1,200 +1,664 @@
 {
   "version": 1,
   "updatedAt": "2026-12-07",
-  "events": 51,
+  "events": 591,
   "prior": {
-    "mean": 3.417,
+    "mean": 3.223,
     "strength": 8
   },
   "skills": {
+    "animate-expo": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
     "auteur": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "banner-design": {
+      "n": 11,
+      "mean": 3.2,
+      "bayes": 3.211,
+      "weight": 0.997
     },
     "brand": {
-      "n": 2,
+      "n": 3,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.217,
+      "weight": 0.998
     },
     "brand-guidelines": {
-      "n": 2,
+      "n": 3,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.217,
+      "weight": 0.998
     },
     "brand-identity": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "brand-identity-kit": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "brand-identity-system": {
+      "n": 5,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
     },
     "build-awwwards-quality-sites": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
     },
-    "design": {
+    "cinematic-web-experiences": {
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "color": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "data-dashboard": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "data-visualization": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "data-visualization-accessibility": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "design": {
+      "n": 17,
+      "mean": 3.2,
+      "bayes": 3.208,
+      "weight": 0.996
     },
     "design-taste-frontend": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "design-taste-rules": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 6,
+      "mean": 3.417,
+      "bayes": 3.215,
+      "weight": 0.998
+    },
+    "di-ad-creative": {
+      "n": 11,
+      "mean": 3.2,
+      "bayes": 3.211,
+      "weight": 0.997
     },
     "di-brand-identity": {
-      "n": 2,
+      "n": 9,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.212,
+      "weight": 0.997
+    },
+    "di-copywriting": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "di-graphic-design": {
-      "n": 2,
+      "n": 19,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.207,
+      "weight": 0.996
     },
     "di-landing-pages": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "di-layout-responsive": {
+      "n": 32,
+      "mean": 3.241,
+      "bayes": 3.205,
+      "weight": 0.995
+    },
+    "di-logo-design": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "di-motion-design": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "di-remotion-video": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "di-typography": {
       "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
     },
     "di-ux-principles": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 9,
+      "mean": 3.344,
+      "bayes": 3.212,
+      "weight": 0.997
     },
     "di-web-design": {
+      "n": 26,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "email-html-mjml": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "frontend-performance": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "frontend-testing": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "gestures": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "imagegen-frontend-mobile": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "imagegen-frontend-web-premium": {
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "infographic-images": {
+      "n": 15,
+      "mean": 3.2,
+      "bayes": 3.209,
+      "weight": 0.996
+    },
+    "information-design": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "kb-email-accessibility": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "kb-mobile-accessibility": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "kinetic-typography": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "landing-page": {
+      "n": 26,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "landing-page-copy": {
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "landing-page-design": {
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "launch-video": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "layout-grid": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "logo-design": {
-      "n": 2,
+      "n": 4,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.215,
+      "weight": 0.998
+    },
+    "logo-design-studio": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "material-design-3-ui": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
     },
     "micro-interactions": {
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
+    },
+    "mobile-accessibility": {
       "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "native-app-screens": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
     },
     "nielsen-usability-heuristics": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
+    },
+    "performance": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "prototype-brand-kit": {
+      "n": 11,
+      "mean": 3.2,
+      "bayes": 3.211,
+      "weight": 0.997
+    },
+    "reel-export": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "social": {
+      "n": 11,
+      "mean": 3.2,
+      "bayes": 3.211,
+      "weight": 0.997
     },
     "sp-brand-kit": {
-      "n": 2,
+      "n": 3,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "swiss-poster": {
+      "n": 3,
+      "mean": 3.2,
+      "bayes": 3.217,
+      "weight": 0.998
+    },
+    "tailwindcss": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
     },
     "taste-design": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "title-sequence-3d": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "typography-audit": {
+      "n": 6,
+      "mean": 3.2,
+      "bayes": 3.215,
+      "weight": 0.998
+    },
+    "typography-scale": {
+      "n": 5,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
+    },
+    "ui-animation": {
+      "n": 11,
+      "mean": 3.2,
+      "bayes": 3.211,
+      "weight": 0.997
+    },
+    "ui-craft-dense-dashboard": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
     },
     "ui-design-brain": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
     },
     "web-design-guidelines": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
+    },
+    "web-typography": {
+      "n": 6,
+      "mean": 3.2,
+      "bayes": 3.215,
+      "weight": 0.998
+    },
+    "webgl-landing-steering": {
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
     }
   },
   "archetypes": {
+    "dark-tech-luxe": {
+      "n": 17,
+      "mean": 3.2,
+      "bayes": 3.208,
+      "weight": 0.996
+    },
+    "editorial-warmth": {
+      "n": 23,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "nordic-calm": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "retro-modern": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "soft-organic": {
+      "n": 5,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
+    },
     "swiss-precision": {
-      "n": 6,
-      "mean": 3.417,
-      "bayes": 3.344,
-      "weight": 0.982
+      "n": 8,
+      "mean": 3.362,
+      "bayes": 3.213,
+      "weight": 0.998
     }
   },
   "fontPairings": {
+    "archivo-bold": {
+      "n": 5,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
+    },
+    "bricolage-playful": {
+      "n": 5,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
+    },
+    "fraunces-editorial": {
+      "n": 23,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "glass-geist": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "grotesk-tech": {
+      "n": 7,
+      "mean": 3.2,
+      "bayes": 3.214,
+      "weight": 0.998
+    },
+    "hanken-calm": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "josefin-retro": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "newsreader-news": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
     "swiss-inter": {
-      "n": 6,
-      "mean": 3.417,
-      "bayes": 3.344,
-      "weight": 0.982
+      "n": 10,
+      "mean": 3.33,
+      "bayes": 3.211,
+      "weight": 0.997
     }
   },
   "hues": [
     {
+      "hue": 30,
+      "n": 25,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    {
+      "hue": 120,
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    {
       "hue": 270,
-      "n": 6,
-      "mean": 3.417,
-      "bayes": 3.344,
-      "weight": 0.982
+      "n": 30,
+      "mean": 3.243,
+      "bayes": 3.205,
+      "weight": 0.996
     }
   ],
   "jobs": {
-    "app": {
-      "n": 3,
-      "mean": 3.633,
-      "bayes": 3.476,
-      "weight": 1.015
-    },
-    "brand": {
+    "adset": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.373,
-      "weight": 0.989
+      "bayes": 3.218,
+      "weight": 0.999
     },
-    "landing": {
+    "app": {
+      "n": 4,
+      "mean": 3.525,
+      "bayes": 3.324,
+      "weight": 1.025
+    },
+    "appstore": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.393,
-      "weight": 0.994
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "brand": {
+      "n": 4,
+      "mean": 3.2,
+      "bayes": 3.215,
+      "weight": 0.998
+    },
+    "card": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "carousel": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "cover": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "dashboard": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "email": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "flyer": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "infographic": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "landing": {
+      "n": 26,
+      "mean": 3.2,
+      "bayes": 3.206,
+      "weight": 0.996
+    },
+    "linkpreview": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "logo": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "mobile": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "motion": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "poster": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "social": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
+    },
+    "story": {
+      "n": 1,
+      "mean": 3.2,
+      "bayes": 3.22,
+      "weight": 0.999
+    },
+    "thumbnail": {
+      "n": 2,
+      "mean": 3.2,
+      "bayes": 3.218,
+      "weight": 0.999
     }
   },
   "models": {
@@ -240,112 +704,549 @@
       "quality": 92.429
     },
     "huggingface:zai-org/glm-5.3-flash": {
+      "n": 17,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.182,
+      "p50ms": null,
+      "fails": {
+        "quota": 17
+      },
+      "quality": null
+    },
+    "ovh:deepseek-v4.1-flash-1017": {
+      "n": 37,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.095,
+      "p50ms": null,
+      "fails": {
+        "rate": 14,
+        "model": 23
+      },
+      "quality": null
+    },
+    "kilo:nvidia/nemotron-3.5-super-vl:free": {
+      "n": 189,
+      "ok": 187,
+      "rate": 0.989,
+      "reliability": 0.985,
+      "p50ms": 37877,
+      "fails": {
+        "model": 2
+      },
+      "jobs": {
+        "brand": {
+          "n": 8,
+          "quality": 78.5
+        },
+        "poster": {
+          "n": 23,
+          "quality": 93.695
+        },
+        "social": {
+          "n": 41,
+          "quality": 91.173
+        },
+        "landing": {
+          "n": 45,
+          "quality": 82.376
+        },
+        "deck": {
+          "n": 3,
+          "quality": 77.667
+        },
+        "dashboard": {
+          "n": 3,
+          "quality": 90
+        },
+        "app": {
+          "n": 3,
+          "quality": 89
+        },
+        "mobile": {
+          "n": 4,
+          "quality": 75.25
+        },
+        "carousel": {
+          "n": 2,
+          "quality": 90.5
+        },
+        "thumbnail": {
+          "n": 16,
+          "quality": 85.437
+        },
+        "story": {
+          "n": 17,
+          "quality": 96.295
+        },
+        "cover": {
+          "n": 13,
+          "quality": 71.539
+        },
+        "linkpreview": {
+          "n": 5,
+          "quality": 92
+        },
+        "adset": {
+          "n": 5,
+          "quality": 80.4
+        },
+        "infographic": {
+          "n": 4,
+          "quality": 62.75
+        },
+        "flyer": {
+          "n": 2,
+          "quality": 93
+        },
+        "appstore": {
+          "n": 1,
+          "quality": 82
+        },
+        "card": {
+          "n": 3,
+          "quality": 69.333
+        },
+        "logo": {
+          "n": 3,
+          "quality": 73
+        },
+        "email": {
+          "n": 2,
+          "quality": 42.5
+        },
+        "motion": {
+          "n": 2,
+          "quality": 76.5
+        }
+      },
+      "quality": 85.171
+    },
+    "ovh:qwen3.8-27b": {
+      "n": 20,
+      "ok": 8,
+      "rate": 0.4,
+      "reliability": 0.48,
+      "p50ms": 75160,
+      "fails": {
+        "rate": 11,
+        "model": 1
+      },
+      "jobs": {
+        "app": {
+          "n": 3,
+          "quality": 76.667
+        },
+        "dashboard": {
+          "n": 1,
+          "quality": 100
+        },
+        "thumbnail": {
+          "n": 1,
+          "quality": 81
+        },
+        "story": {
+          "n": 2,
+          "quality": 97.5
+        },
+        "social": {
+          "n": 1,
+          "quality": 100
+        },
+        "landing": {
+          "n": 1,
+          "quality": 93
+        }
+      },
+      "quality": 88.778
+    },
+    "kilo:particle-ai/particle-1:free": {
+      "n": 8,
+      "ok": 2,
+      "rate": 0.25,
+      "reliability": 0.462,
+      "p50ms": 133896,
+      "fails": {
+        "rate": 6
+      },
+      "jobs": {
+        "landing": {
+          "n": 2,
+          "quality": 91
+        }
+      },
+      "quality": 91
+    },
+    "ovh:qwen3.6-27b": {
+      "n": 19,
+      "ok": 9,
+      "rate": 0.474,
+      "reliability": 0.542,
+      "p50ms": 45712,
+      "fails": {
+        "rate": 10
+      },
+      "jobs": {
+        "poster": {
+          "n": 2,
+          "quality": 97.5
+        },
+        "cover": {
+          "n": 1,
+          "quality": 69
+        },
+        "linkpreview": {
+          "n": 2,
+          "quality": 80
+        },
+        "social": {
+          "n": 3,
+          "quality": 95.667
+        },
+        "story": {
+          "n": 1,
+          "quality": 100
+        },
+        "landing": {
+          "n": 1,
+          "quality": 100
+        }
+      },
+      "quality": 91.1
+    },
+    "blockrun:nvidia/minimax-m3.1-flash": {
+      "n": 6,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.364,
+      "p50ms": null,
+      "fails": {
+        "model": 6
+      },
+      "quality": null
+    },
+    "ovh:gpt-oss-120b": {
+      "n": 11,
+      "ok": 6,
+      "rate": 0.545,
+      "reliability": 0.625,
+      "p50ms": 17814,
+      "fails": {
+        "rate": 5
+      },
+      "jobs": {
+        "adset": {
+          "n": 1,
+          "quality": 69
+        },
+        "cover": {
+          "n": 1,
+          "quality": 43
+        },
+        "thumbnail": {
+          "n": 1,
+          "quality": 38
+        },
+        "poster": {
+          "n": 1,
+          "quality": 65
+        },
+        "landing": {
+          "n": 1,
+          "quality": 69
+        },
+        "story": {
+          "n": 1,
+          "quality": 82
+        }
+      },
+      "quality": 61
+    },
+    "chat-at:default": {
+      "n": 48,
+      "ok": 48,
+      "rate": 1,
+      "reliability": 0.981,
+      "p50ms": 7159,
+      "fails": {},
+      "jobs": {
+        "infographic": {
+          "n": 1,
+          "quality": 56
+        },
+        "email": {
+          "n": 2,
+          "quality": 41.5
+        },
+        "system": {
+          "n": 1,
+          "quality": 52
+        },
+        "thumbnail": {
+          "n": 9,
+          "quality": 49.667
+        },
+        "cover": {
+          "n": 5,
+          "quality": 39.6
+        },
+        "social": {
+          "n": 11,
+          "quality": 63.727
+        },
+        "story": {
+          "n": 4,
+          "quality": 58.75
+        },
+        "poster": {
+          "n": 9,
+          "quality": 59.667
+        },
+        "linkpreview": {
+          "n": 2,
+          "quality": 58.5
+        },
+        "landing": {
+          "n": 2,
+          "quality": 46
+        },
+        "dashboard": {
+          "n": 1,
+          "quality": 64
+        },
+        "mobile": {
+          "n": 1,
+          "quality": 58
+        },
+        "app": {
+          "n": 1,
+          "quality": 37
+        }
+      },
+      "quality": 54.633
+    },
+    "blockrun:nvidia/nemotron-3-super-120b": {
+      "n": 8,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.308,
+      "p50ms": null,
+      "fails": {
+        "model": 8
+      },
+      "quality": null
+    },
+    "blockrun:nvidia/nemotron-3.5-bolt": {
+      "n": 11,
+      "ok": 11,
+      "rate": 1,
+      "reliability": 0.938,
+      "p50ms": 46493,
+      "fails": {},
+      "jobs": {
+        "social": {
+          "n": 1,
+          "quality": 86
+        },
+        "card": {
+          "n": 1,
+          "quality": 69
+        },
+        "deck": {
+          "n": 1,
+          "quality": 80
+        },
+        "appstore": {
+          "n": 1,
+          "quality": 81
+        },
+        "logo": {
+          "n": 2,
+          "quality": 74.5
+        },
+        "brand": {
+          "n": 1,
+          "quality": 79
+        },
+        "thumbnail": {
+          "n": 1,
+          "quality": 64
+        },
+        "landing": {
+          "n": 4,
+          "quality": 81.75
+        }
+      },
+      "quality": 77.917
+    },
+    "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "n": 2,
+      "ok": 1,
+      "rate": 0.5,
+      "reliability": 0.714,
+      "p50ms": 55662,
+      "fails": {
+        "server": 1
+      },
+      "jobs": {
+        "email": {
+          "n": 2,
+          "quality": 46.5
+        }
+      },
+      "quality": 46.5
+    },
+    "blockrun:nvidia/nemotron-3-ultra-550b": {
+      "n": 11,
+      "ok": 3,
+      "rate": 0.273,
+      "reliability": 0.438,
+      "p50ms": 56380,
+      "fails": {
+        "model": 8
+      },
+      "jobs": {
+        "social": {
+          "n": 1,
+          "quality": 58
+        },
+        "cover": {
+          "n": 1,
+          "quality": 74
+        },
+        "landing": {
+          "n": 2,
+          "quality": 55
+        }
+      },
+      "quality": 60.5
+    },
+    "blockrun:poolside/laguna-xs-2.1": {
+      "n": 2,
+      "ok": 2,
+      "rate": 1,
+      "reliability": 0.857,
+      "p50ms": 84720,
+      "fails": {},
+      "jobs": {
+        "cover": {
+          "n": 2,
+          "quality": 70.5
+        }
+      },
+      "quality": 70.5
+    },
+    "blockrun:stepfun/step-5-preview": {
       "n": 1,
       "ok": 0,
       "rate": 0,
       "reliability": 0.667,
       "p50ms": null,
       "fails": {
-        "quota": 1
-      },
-      "quality": null
-    },
-    "ovh:deepseek-v4.1-flash-1017": {
-      "n": 2,
-      "ok": 0,
-      "rate": 0,
-      "reliability": 0.571,
-      "p50ms": null,
-      "fails": {
-        "rate": 1,
         "model": 1
       },
       "quality": null
     },
-    "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 5,
-      "ok": 5,
+    "kilo:reflection/beam-contributor": {
+      "n": 3,
+      "ok": 3,
       "rate": 1,
-      "reliability": 0.9,
-      "p50ms": 52296,
+      "reliability": 0.875,
+      "p50ms": 17793,
       "fails": {},
       "jobs": {
-        "brand": {
-          "n": 5,
-          "quality": 75.6
-        },
-        "poster": {
+        "mobile": {
           "n": 1,
-          "quality": 100
+          "quality": 71
         },
-        "social": {
+        "landing": {
           "n": 1,
-          "quality": 96
+          "quality": 83
+        },
+        "dashboard": {
+          "n": 1,
+          "quality": 82
         }
       },
-      "quality": 82
-    },
-    "ovh:qwen3.8-27b": {
-      "n": 1,
-      "ok": 1,
-      "rate": 1,
-      "reliability": 0.833,
-      "p50ms": 68914,
-      "fails": {},
-      "jobs": {
-        "app": {
-          "n": 1,
-          "quality": 70
-        }
-      },
-      "quality": 70
+      "quality": 78.667
     }
   },
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 1,
-        "a": 2,
+        "n": 6,
+        "a": 7,
         "b": 1,
-        "mean": 0.667
+        "mean": 0.875
       },
       "colour-as-structure": {
-        "n": 1,
-        "a": 2,
+        "n": 6,
+        "a": 7,
         "b": 1,
-        "mean": 0.667
+        "mean": 0.875
       },
       "baseline": {
-        "n": 2,
-        "a": 3,
+        "n": 16,
+        "a": 17,
         "b": 1,
-        "mean": 0.75
-      }
-    },
-    "*": {
-      "typographic-hero": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "mean": 0.944
       },
-      "colour-as-structure": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+      "asymmetric-editorial": {
+        "n": 7,
+        "a": 7,
+        "b": 2,
+        "mean": 0.778
+      },
+      "signature-motion": {
+        "n": 8,
+        "a": 7,
+        "b": 3,
+        "mean": 0.7
       },
       "rich-detail": {
         "n": 2,
         "a": 2,
         "b": 2,
         "mean": 0.5
+      }
+    },
+    "*": {
+      "typographic-hero": {
+        "n": 47,
+        "a": 36,
+        "b": 13,
+        "mean": 0.735
+      },
+      "colour-as-structure": {
+        "n": 43,
+        "a": 34,
+        "b": 11,
+        "mean": 0.756
+      },
+      "rich-detail": {
+        "n": 9,
+        "a": 7,
+        "b": 4,
+        "mean": 0.636
       },
       "baseline": {
-        "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
+        "n": 61,
+        "a": 48,
+        "b": 15,
+        "mean": 0.762
+      },
+      "signature-motion": {
+        "n": 24,
+        "a": 20,
+        "b": 6,
+        "mean": 0.769
+      },
+      "asymmetric-editorial": {
+        "n": 22,
+        "a": 19,
+        "b": 5,
+        "mean": 0.792
       }
     },
     "app": {
@@ -354,6 +1255,312 @@
         "a": 2,
         "b": 2,
         "mean": 0.5
+      },
+      "typographic-hero": {
+        "n": 5,
+        "a": 5,
+        "b": 2,
+        "mean": 0.714
+      }
+    },
+    "brand": {
+      "rich-detail": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "baseline": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "landing": {
+      "signature-motion": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "colour-as-structure": {
+        "n": 7,
+        "a": 8,
+        "b": 1,
+        "mean": 0.889
+      },
+      "baseline": {
+        "n": 13,
+        "a": 11,
+        "b": 4,
+        "mean": 0.733
+      },
+      "typographic-hero": {
+        "n": 14,
+        "a": 11,
+        "b": 5,
+        "mean": 0.688
+      },
+      "asymmetric-editorial": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "poster": {
+      "asymmetric-editorial": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "signature-motion": {
+        "n": 5,
+        "a": 5,
+        "b": 2,
+        "mean": 0.714
+      },
+      "colour-as-structure": {
+        "n": 8,
+        "a": 8,
+        "b": 2,
+        "mean": 0.8
+      },
+      "baseline": {
+        "n": 5,
+        "a": 6,
+        "b": 1,
+        "mean": 0.857
+      },
+      "typographic-hero": {
+        "n": 5,
+        "a": 6,
+        "b": 1,
+        "mean": 0.857
+      }
+    },
+    "deck": {
+      "baseline": {
+        "n": 3,
+        "a": 3,
+        "b": 2,
+        "mean": 0.6
+      }
+    },
+    "dashboard": {
+      "signature-motion": {
+        "n": 3,
+        "a": 4,
+        "b": 1,
+        "mean": 0.8
+      },
+      "typographic-hero": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "carousel": {
+      "asymmetric-editorial": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      }
+    },
+    "thumbnail": {
+      "colour-as-structure": {
+        "n": 12,
+        "a": 8,
+        "b": 6,
+        "mean": 0.571
+      },
+      "typographic-hero": {
+        "n": 4,
+        "a": 3,
+        "b": 3,
+        "mean": 0.5
+      },
+      "rich-detail": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      },
+      "asymmetric-editorial": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      },
+      "baseline": {
+        "n": 1,
+        "a": 1,
+        "b": 2,
+        "mean": 0.333
+      }
+    },
+    "story": {
+      "colour-as-structure": {
+        "n": 6,
+        "a": 6,
+        "b": 2,
+        "mean": 0.75
+      },
+      "baseline": {
+        "n": 5,
+        "a": 6,
+        "b": 1,
+        "mean": 0.857
+      },
+      "asymmetric-editorial": {
+        "n": 4,
+        "a": 5,
+        "b": 1,
+        "mean": 0.833
+      },
+      "typographic-hero": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "rich-detail": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "signature-motion": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "cover": {
+      "typographic-hero": {
+        "n": 3,
+        "a": 1,
+        "b": 4,
+        "mean": 0.2
+      },
+      "signature-motion": {
+        "n": 3,
+        "a": 2,
+        "b": 3,
+        "mean": 0.4
+      },
+      "baseline": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      },
+      "colour-as-structure": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      },
+      "asymmetric-editorial": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      }
+    },
+    "linkpreview": {
+      "typographic-hero": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "baseline": {
+        "n": 4,
+        "a": 4,
+        "b": 2,
+        "mean": 0.667
+      }
+    },
+    "adset": {
+      "signature-motion": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      },
+      "typographic-hero": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      }
+    },
+    "infographic": {
+      "asymmetric-editorial": {
+        "n": 3,
+        "a": 2,
+        "b": 3,
+        "mean": 0.4
+      }
+    },
+    "flyer": {
+      "baseline": {
+        "n": 2,
+        "a": 3,
+        "b": 1,
+        "mean": 0.75
+      }
+    },
+    "card": {
+      "typographic-hero": {
+        "n": 2,
+        "a": 2,
+        "b": 2,
+        "mean": 0.5
+      }
+    },
+    "logo": {
+      "baseline": {
+        "n": 3,
+        "a": 3,
+        "b": 2,
+        "mean": 0.6
+      }
+    },
+    "email": {
+      "baseline": {
+        "n": 6,
+        "a": 1,
+        "b": 7,
+        "mean": 0.125
+      }
+    },
+    "system": {
+      "colour-as-structure": {
+        "n": 1,
+        "a": 1,
+        "b": 2,
+        "mean": 0.333
+      }
+    },
+    "mobile": {
+      "typographic-hero": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "colour-as-structure": {
+        "n": 1,
+        "a": 1,
+        "b": 2,
+        "mean": 0.333
       }
     }
   },
@@ -361,11 +1568,56 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": null,
+    "recent": 0.789,
     "previous": null
   },
   "exemplars": {
     "social": [
+      {
+        "id": "1d146ac32480",
+        "job": "social",
+        "archetype": "neo-brutalist",
+        "fontPairing": "anti-raw",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "big-number"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "21f728761700",
+        "job": "social",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "gradient"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
       {
         "id": "466e7f8ae440",
         "job": "social",
@@ -383,67 +1635,1023 @@
         "qa": 100,
         "exports": 0,
         "score": 95,
+        "uses": 17,
+        "useMean": 87.824,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "b4da67710609",
+        "job": "social",
+        "archetype": "soft-organic",
+        "fontPairing": "naive-hand",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "gradient",
+          "big-number"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
         "uses": 0,
         "useMean": null,
         "at": "2026-12-07"
       },
       {
-        "id": "a5cdb9e6df55",
+        "id": "737ab7f45026",
         "job": "social",
+        "archetype": "playful-pop",
+        "fontPairing": "y2k-acid",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section",
+          "cta"
+        ],
+        "f": [
+          "clamp-type",
+          "svg-art",
+          "motion",
+          "gradient",
+          "mono-labels",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "brand": [
+      {
+        "id": "65b68437acd8",
+        "job": "brand",
+        "archetype": "soft-organic",
+        "fontPairing": "bricolage-playful",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "section",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "bento",
+          "clamp-type",
+          "svg-art",
+          "scroll-reveal",
+          "mono-labels"
+        ],
+        "qa": 90,
+        "exports": 0,
+        "score": 85.5,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "landing": [
+      {
+        "id": "179c904c9393",
+        "job": "landing",
         "archetype": "editorial-warmth",
         "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "section",
+          "steps",
+          "section",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "photos",
+          "scroll-reveal",
+          "glass",
+          "gradient",
+          "sticky-nav",
+          "split-hero"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "19d84051ed83",
+        "job": "landing",
+        "archetype": "swiss-precision",
+        "fontPairing": "bento-figtree",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "features",
+          "gallery",
+          "features",
+          "section",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "bento",
+          "clamp-type",
+          "svg-art",
+          "glass",
+          "sticky-nav"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "616817f52beb",
+        "job": "landing",
+        "archetype": "swiss-precision",
+        "fontPairing": "swiss-inter",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "pricing",
+          "features",
+          "section",
+          "pricing",
+          "steps",
+          "section",
+          "faq",
+          "section",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "full-bleed",
+          "svg-art",
+          "scroll-reveal",
+          "sticky-nav",
+          "mono-labels"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "879bec280c6c",
+        "job": "landing",
+        "archetype": "playful-pop",
+        "fontPairing": "clay-soft",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "features",
+          "steps",
+          "section",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "motion",
+          "scroll-reveal",
+          "glass",
+          "sticky-nav"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "862106ea5b8a",
+        "job": "landing",
+        "archetype": "nordic-calm",
+        "fontPairing": "hanken-calm",
+        "model": "kilo:particle-ai/particle-1:free",
+        "s": [
+          "header",
+          "hero",
+          "steps",
+          "features",
+          "testimonial",
+          "pricing",
+          "faq",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "motion",
+          "glass",
+          "gradient",
+          "sticky-nav",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "ebcf9ae74225",
+        "job": "landing",
+        "archetype": "bold-sport",
+        "fontPairing": "bebas-impact",
+        "model": "blockrun:nvidia/nemotron-3.5-bolt",
+        "s": [
+          "header",
+          "hero",
+          "section",
+          "pricing",
+          "faq",
+          "section",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "svg-art",
+          "motion",
+          "sticky-nav",
+          "split-hero"
+        ],
+        "qa": 90,
+        "exports": 0,
+        "score": 85.5,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "e8ad2e5810d5",
+        "job": "landing",
+        "archetype": "quiet-luxury",
+        "fontPairing": "cormorant-couture",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "steps",
+          "section",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "photos",
+          "scroll-reveal",
+          "sticky-nav",
+          "split-hero",
+          "big-number"
+        ],
+        "qa": 88,
+        "exports": 0,
+        "score": 83.6,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "15d6e4cb6cab",
+        "job": "landing",
+        "archetype": "dark-tech-luxe",
+        "fontPairing": "grotesk-tech",
+        "model": "kilo:particle-ai/particle-1:free",
+        "s": [
+          "header",
+          "hero",
+          "section",
+          "product",
+          "faq",
+          "cta",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "scroll-reveal",
+          "glass",
+          "gradient",
+          "sticky-nav",
+          "mono-labels",
+          "split-hero"
+        ],
+        "qa": 87,
+        "exports": 0,
+        "score": 82.65,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "deck": [
+      {
+        "id": "58a8d919bb8c",
+        "job": "deck",
+        "archetype": "swiss-precision",
+        "fontPairing": "swiss-inter",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide",
+          "header"
+        ],
+        "f": [
+          "grid",
+          "svg-art",
+          "tabular-nums"
+        ],
+        "qa": 88,
+        "exports": 0,
+        "score": 83.6,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "dashboard": [
+      {
+        "id": "c96279de4d6e",
+        "job": "dashboard",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "kpi",
+          "chart",
+          "table"
+        ],
+        "f": [
+          "grid",
+          "bento",
+          "clamp-type",
+          "svg-art",
+          "scroll-reveal",
+          "sticky-nav",
+          "tabular-nums"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "971d4aa6fc9d",
+        "job": "dashboard",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "kpi",
+          "chart",
+          "table"
+        ],
+        "f": [
+          "grid",
+          "bento",
+          "clamp-type",
+          "full-bleed",
+          "svg-art",
+          "scroll-reveal",
+          "sticky-nav",
+          "tabular-nums"
+        ],
+        "qa": 90,
+        "exports": 0,
+        "score": 85.5,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "81b4047270fe",
+        "job": "dashboard",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "sidebar"
+        ],
+        "f": [
+          "grid",
+          "svg-art",
+          "motion",
+          "tabular-nums"
+        ],
+        "qa": 85,
+        "exports": 0,
+        "score": 80.75,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "app": [
+      {
+        "id": "bd6a9e160203",
+        "job": "app",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "sidebar",
+          "header",
+          "section"
+        ],
+        "f": [
+          "grid",
+          "svg-art",
+          "sticky-nav",
+          "tabular-nums"
+        ],
+        "qa": 86,
+        "exports": 0,
+        "score": 81.7,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "poster": [
+      {
+        "id": "491fbad99ad7",
+        "job": "poster",
+        "archetype": "neo-brutalist",
+        "fontPairing": "riso-zine",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "scroll-reveal",
+          "mono-labels",
+          "big-number"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "392c3733237c",
+        "job": "poster",
+        "archetype": "neo-brutalist",
+        "fontPairing": "punk-cutup",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section",
+          "sidebar",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "gradient",
+          "mono-labels",
+          "split-hero",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "b38bf9eea73b",
+        "job": "poster",
+        "archetype": "quiet-luxury",
+        "fontPairing": "deco-gala",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "hero",
+          "section"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "full-bleed",
+          "scroll-reveal",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "b153a1a8bdd2",
+        "job": "poster",
+        "archetype": "dark-tech-luxe",
+        "fontPairing": "retrowave-chrome",
         "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
         "s": [
           "header",
           "footer"
         ],
         "f": [
+          "clamp-type",
+          "scroll-reveal",
+          "gradient",
+          "big-number"
+        ],
+        "qa": 92,
+        "exports": 0,
+        "score": 87.4,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "5bd591cc246d",
+        "job": "poster",
+        "archetype": "retro-modern",
+        "fontPairing": "josefin-retro",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
           "grid",
-          "motion"
+          "clamp-type",
+          "motion",
+          "gradient",
+          "mono-labels",
+          "big-number"
+        ],
+        "qa": 91,
+        "exports": 0,
+        "score": 86.45,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "4ea65a36db2a",
+        "job": "poster",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section"
+        ],
+        "f": [
+          "clamp-type",
+          "big-number"
+        ],
+        "qa": 85,
+        "exports": 0,
+        "score": 80.75,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "carousel": [
+      {
+        "id": "38cdfa4209f3",
+        "job": "carousel",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "470e43ad1fbc",
+        "job": "carousel",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide"
+        ],
+        "f": [
+          "clamp-type",
+          "motion",
+          "big-number"
+        ],
+        "qa": 86,
+        "exports": 0,
+        "score": 81.7,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "story": [
+      {
+        "id": "24fe3ff2a59a",
+        "job": "story",
+        "archetype": "quiet-luxury",
+        "fontPairing": "cormorant-couture",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section"
+        ],
+        "f": [
+          "full-bleed",
+          "gradient"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "59f40084531c",
+        "job": "story",
+        "archetype": "dark-tech-luxe",
+        "fontPairing": "glass-geist",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "clamp-type",
+          "motion",
+          "glass",
+          "mono-labels"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "5d15506269de",
+        "job": "story",
+        "archetype": "bold-sport",
+        "fontPairing": "bebas-impact",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "glass",
+          "gradient",
+          "split-hero",
+          "big-number"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "a83a14c7125d",
+        "job": "story",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "header",
+          "story",
+          "section",
+          "contact"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "full-bleed",
+          "motion",
+          "gradient",
+          "big-number"
         ],
         "qa": 96,
         "exports": 0,
         "score": 91.2,
-        "uses": 1,
-        "useMean": 92,
-        "at": "2026-12-06"
-      },
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "adset": [
       {
-        "id": "c7852c4b4a5c",
-        "job": "social",
+        "id": "83823045ff88",
+        "job": "adset",
         "archetype": "editorial-warmth",
         "fontPairing": "fraunces-editorial",
-        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide"
+        ],
+        "f": [
+          "clamp-type",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "35eee67db696",
+        "job": "adset",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "photos",
+          "mono-labels"
+        ],
+        "qa": 90,
+        "exports": 0,
+        "score": 85.5,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "e3f17e249340",
+        "job": "adset",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "cover",
+          "slide"
+        ],
+        "f": [
+          "clamp-type",
+          "svg-art",
+          "big-number"
+        ],
+        "qa": 86,
+        "exports": 0,
+        "score": 81.7,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "flyer": [
+      {
+        "id": "67684ac25539",
+        "job": "flyer",
+        "archetype": "retro-modern",
+        "fontPairing": "josefin-retro",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero",
+          "section"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "svg-art",
+          "motion",
+          "gradient"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "thumbnail": [
+      {
+        "id": "1cc5845c852f",
+        "job": "thumbnail",
+        "archetype": "nordic-calm",
+        "fontPairing": "hanken-calm",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "full-bleed",
+          "motion",
+          "gradient",
+          "mono-labels",
+          "split-hero",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "4212296cc87a",
+        "job": "thumbnail",
+        "archetype": "dark-tech-luxe",
+        "fontPairing": "grotesk-tech",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "gradient",
+          "mono-labels",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "455f076235f3",
+        "job": "thumbnail",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "clamp-type",
+          "gradient",
+          "mono-labels",
+          "big-number"
+        ],
+        "qa": 95,
+        "exports": 0,
+        "score": 90.25,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "cover": [
+      {
+        "id": "cafee7ea4058",
+        "job": "cover",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "clamp-type",
+          "motion",
+          "gradient",
+          "big-number"
+        ],
+        "qa": 91,
+        "exports": 0,
+        "score": 86.45,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      },
+      {
+        "id": "a4f77f31670e",
+        "job": "cover",
+        "archetype": "editorial-warmth",
+        "fontPairing": "fraunces-editorial",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "clamp-type",
+          "full-bleed",
+          "gradient",
+          "big-number"
+        ],
+        "qa": 86,
+        "exports": 0,
+        "score": 81.7,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-07"
+      }
+    ],
+    "mobile": [
+      {
+        "id": "2a411a951d87",
+        "job": "mobile",
+        "archetype": "soft-organic",
+        "fontPairing": "bricolage-playful",
+        "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
         "s": [
           "header"
         ],
         "f": [
+          "grid",
           "svg-art",
-          "big-number"
+          "mono-labels"
         ],
-        "qa": 94,
+        "qa": 85,
         "exports": 0,
-        "score": 89.3,
+        "score": 80.75,
         "uses": 0,
         "useMean": null,
-        "at": "2026-12-06"
+        "at": "2026-12-07"
       }
     ]
   },
   "blueprint": {
     "on": {
-      "n": 1,
-      "a": 2,
-      "b": 1,
-      "mean": 0.667
+      "n": 26,
+      "a": 21,
+      "b": 4,
+      "mean": 0.84
     },
     "off": {
-      "n": 5,
-      "a": 4,
-      "b": 2,
-      "mean": 0.667
+      "n": 212,
+      "a": 126,
+      "b": 54,
+      "mean": 0.7
     },
-    "p": 0.5
+    "p": 0.8
   },
   "retired": []
 }
