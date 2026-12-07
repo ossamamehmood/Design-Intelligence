@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 3.3.0
 
-A status page that runs itself, numbers that update without a deploy, and a landing page that shows DI's best work.
+The first GitHub release. A status page that runs itself, numbers and live sites that update without a deploy, a landing page that shows DI's best work, and cleaner pages from every free model.
+
+### Design quality
+- **Missing design tokens are filled in.** Free models often write `var(--space-24)` or `var(--leading-tight)` out of habit when DI never defined them. Browsers drop those rules silently, so sections lost their padding and headings their line height. DI now gives every such variable a sensible value (or points it at the page's own token) before the design reaches you. Skip-to-content links also stay hidden until they get keyboard focus.
+
+### Repo
+- **Automatic releases.** A new version in `package.json` on `main` is tagged and published as a GitHub release with its changelog section as the notes.
 
 ### Site
 - **/status**: is DI up right now, which free models passed the last design test, which providers are resting after an outage, and live replies from a few models. It checks itself in the browser every minute and reads the latest model measurements from the learning branch, so nobody has to update it. Linked from the footer.

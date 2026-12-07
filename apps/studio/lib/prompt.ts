@@ -3,6 +3,7 @@
  * contrast-solved tokens, and the skills DI's router picked for this kind of work (plus community lessons).
  * The model writes the design; DI decides the system it must live inside.
  */
+import { fillMissingVars } from './cssVars';
 import brain from './brain.json';
 import type { StudioConcept, StudioPlan } from './engine/engine.mjs';
 import { referenceBlock, type RefCard } from './refs';
@@ -262,9 +263,9 @@ export function withPhotos(html: string, concept: StudioConcept): string {
  */
 export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErrors=[];function show(all){[].forEach.call(document.querySelectorAll('body *'),function(el){if(el.closest('[aria-hidden="true"],[hidden],dialog,[role=dialog],[role=menu],nav'))return;var cs=getComputedStyle(el);if(cs.opacity!=='0'||cs.visibility==='hidden'||cs.pointerEvents==='none'||cs.position==='fixed')return;if(!(el.textContent||'').trim()&&!el.querySelector('img,svg,video,canvas')&&!/^(IMG|SVG|VIDEO|CANVAS)$/i.test(el.tagName))return;if(!all){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return}el.style.setProperty('transition','opacity .5s ease, transform .5s ease');el.style.setProperty('opacity','1','important');if(/^matrix\\(1, 0, 0, 1,/.test(cs.transform))el.style.setProperty('transform','none','important')})}addEventListener('error',function(e){E.push(String(e.message||'Script error'));setTimeout(function(){show(true)},60)});var t=0;function later(ms,all){clearTimeout(t);t=setTimeout(function(){show(all)},ms)}addEventListener('load',function(){later(1600,document.documentElement.scrollHeight<=innerHeight+4)});addEventListener('scroll',function(){later(900,false)},{passive:true});addEventListener('message',function(e){var d=e.data;if(d&&d.__di&&(d.type==='capture'||d.type==='layers'||d.type==='reveal'))show(true)},true);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('DOMContentLoaded',function(){show(true)})})();</script>`;
 
-/** Everything DI adds to a model-written page: the safety net and generated photos. */
+/** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
 export function finishAgentHtml(html: string, concept: StudioConcept): string {
-  const out = withPhotos(html, concept);
+  const out = fillMissingVars(withPhotos(html, concept)).html;
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }

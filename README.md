@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.2.0" src="https://img.shields.io/badge/version-3.2.0-5A5CFF?style=flat-square" />
+  <img alt="version 3.3.0" src="https://img.shields.io/badge/version-3.3.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-877%20vetted-1F2937?style=flat-square" />
@@ -270,7 +270,7 @@ DI never asks you for a key. Out of the box it uses:
 
 A workflow measures every free model on real briefs twice a day, and a model that starts failing is rested on its own. The [status page](https://di-studio.vercel.app/status) shows which models are working right now, which providers are resting after an outage, and when each was last tested. It updates itself: nobody edits it. Add your own key for priority whenever you like.
 
-The live sites on the landing page look after themselves too: [`live-shots.yml`](.github/workflows/live-shots.yml) re-captures each one daily and only publishes a new screenshot when the page changed.
+The live sites on the landing page look after themselves too: [`live-shots.yml`](.github/workflows/live-shots.yml) re-captures each one daily and only publishes a new screenshot when the page changed. Releases are automatic as well: when `package.json` gets a new version on `main`, [`release.yml`](.github/workflows/release.yml) tags it and publishes the GitHub release from that version's changelog section.
 
 ## Type one thing
 
