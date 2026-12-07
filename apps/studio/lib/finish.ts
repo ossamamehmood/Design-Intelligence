@@ -18,7 +18,6 @@ const BASE = `:where(h1,h2,h3,h4,blockquote){text-wrap:balance}:where(p,li,figca
 :where(html){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;font-optical-sizing:auto}
 ::selection{background:var(--color-accent);color:var(--color-on-accent,#fff)}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
-:where(h1,h2,h3){overflow-wrap:break-word;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}`;
 
 /** What `transition: all` should have meant: paint and compositor properties, never layout. */

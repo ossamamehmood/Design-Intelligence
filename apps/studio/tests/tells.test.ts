@@ -97,7 +97,7 @@ test('transition: all becomes the cheap properties with the same timing, and lis
 test('the finishing layer settles motion under reduced motion and lets long headings wrap', () => {
   const css = finishCss({ archetypeId: 'swiss', archetype: 'Swiss', mode: 'light' });
   assert.match(css, /prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{animation-duration:\.01ms!important/);
-  assert.match(css, /:where\(h1,h2,h3\)\{overflow-wrap:break-word;min-width:0\}/);
+  assert.doesNotMatch(css, /overflow-wrap:break-word/, "the layout guard sizes long headings; breaking words splits them mid-word");
 });
 
 test('skills are added by what the brief asks for, and only then', () => {
