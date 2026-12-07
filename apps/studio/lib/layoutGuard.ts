@@ -10,6 +10,9 @@
  * - A mobile-first page with no desktop styles at all: single-column grids become 2 to 4 columns and stacked button
  *   rows go side by side, from 900 px up. Pages that have their own desktop breakpoints are left alone.
  * - A short absolutely-placed label (a step number) sitting on top of its heading: put it back in the flow.
+ * - A display heading squeezed by a box sized for body text (a few words a line): widen that box to fit the heading.
+ * - Buttons left with the browser's own styling: drop the grey box and outset border, take the page font; a FAQ toggle
+ *   spans its item, and a collapsed answer shows nothing through its padding.
  */
 
 /** The two rules nearly every hand-written reset has and free models often forget: border-box sizing (or every
@@ -30,6 +33,13 @@ html[data-di-fix~="clipx"],html[data-di-fix~="clipx"] body{overflow-x:clip!impor
 [data-di-fix~="under"]{z-index:-1!important}
 [data-di-fix~="iso"]{isolation:isolate}
 [data-di-fix~="unabs"]{position:static!important;display:block!important;transform:none!important;margin:0 0 .4em!important}
+[data-di-fix~="widen"]{max-width:var(--di-w,none)!important}
+button[data-di-fix~="unua"]{border:0!important}
+button[data-di-fix~="unbg"]{background:transparent!important;color:inherit!important}
+button[data-di-fix~="unfont"]{font-family:inherit!important;font-size:inherit!important}
+button[data-di-fix~="unfam"]{font-family:inherit!important}
+[data-di-fix~="shut"]{padding-top:0!important;padding-bottom:0!important}
+[data-di-fix~="fullw"]{width:100%!important;text-align:left}
 @media (min-width:900px){
 [data-di-fix~="navshow"]{display:flex!important;align-items:center;gap:clamp(1rem,2vw,2rem);list-style:none;margin:0;padding:0;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important}
 [data-di-fix~="navhide"]{display:none!important}
@@ -63,7 +73,10 @@ function tracks(){[].forEach.call(document.body.querySelectorAll('*'),function(e
 function alpha(c){var m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m)return 0;var p=m[1].split(/[ ,\/]+/).filter(Boolean);return p.length>3?parseFloat(p[3]):1}
 function covers(){var texts=[].filter.call(document.querySelectorAll('h1,h2,h3,h4,h5,p,li,a,button,span,blockquote'),function(t){return vis(t)&&[].some.call(t.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1})});[].forEach.call(document.body.querySelectorAll('*'),function(d){if(d.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(d);if(cs.position!=='absolute'||(d.textContent||'').trim()||d.querySelector('a,button,input,select,textarea'))return;var z=cs.zIndex;if(z!=='auto'&&parseInt(z,10)<0)return;var opaque=alpha(cs.backgroundColor)>0.5||cs.backgroundImage!=='none'||d.tagName==='IMG'||!!d.querySelector('img,video,canvas');if(!opaque||Number(cs.opacity)<0.5)return;var r=d.getBoundingClientRect();if(r.width<40||r.height<20)return;var par=d.parentElement;if(!par)return;var hit=texts.some(function(t){if(!par.contains(t)||d.contains(t))return false;var q=t.getBoundingClientRect();if(!(q.left<r.right-2&&q.right>r.left+2&&q.top<r.bottom-2&&q.bottom>r.top+2))return false;for(var n=t;n&&n!==par;n=n.parentElement){if(getComputedStyle(n).position!=='static')return false}return true});if(hit){mark(d,'under');mark(par,'iso')}})}
 function spans(){if(innerWidth<900)return;[].forEach.call(document.body.querySelectorAll('*'),function(g){var cs=getComputedStyle(g);if(cs.display!=='grid')return;var tracks=cs.gridTemplateColumns.split(' ').length;if(tracks<6)return;var per=Math.max(2,Math.floor(tracks/3));if(per>4)per=4;[].forEach.call(g.children,function(c){if(!vis(c)||(c.textContent||'').trim().length<40)return;if(c.getBoundingClientRect().width<Math.min(180,g.getBoundingClientRect().width/5))c.setAttribute('data-di-span',String(per))})})}
-function run(){var steps=[icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,narrow]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+function heads(){[].forEach.call(document.querySelectorAll('h1,h2'),function(h){if(!vis(h)||h.closest('svg,[data-di-ui]'))return;var t=(h.textContent||'').trim();if(!t)return;var words=t.split(/\\s+/).length;if(words>6)return;var cs=getComputedStyle(h);var fs=parseFloat(cs.fontSize);var lh=parseFloat(cs.lineHeight)||fs*1.2;var lines=Math.round(h.getBoundingClientRect().height/lh);if(lines<2||words/lines>2)return;var ow=h.style.width,om=h.style.maxWidth;h.style.width='max-content';h.style.maxWidth='none';var nat=h.getBoundingClientRect().width;h.style.width=ow;h.style.maxWidth=om;var hit=[];for(var n=h.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var c=getComputedStyle(n),p=n.parentElement;if(!p)break;if(c.maxWidth!=='none'&&parseFloat(c.fontSize)<fs*0.6&&n.getBoundingClientRect().width<nat){var pd=getComputedStyle(p).display;if(pd!=='block'&&pd!=='flow-root')return;hit.push(n)}if(n.clientWidth>=nat+2&&c.maxWidth==='none')break}if(!hit.length)return;var room=hit[hit.length-1].parentElement;if(room.clientWidth<nat)return;hit.forEach(function(n){n.style.setProperty('--di-w',Math.ceil(nat+8)+'px');mark(n,'widen')})})}
+function buttons(){[].forEach.call(document.querySelectorAll('button'),function(b){if(!vis(b)||b.closest('svg,[data-di-ui]'))return;var cs=getComputedStyle(b);var ua=cs.borderTopStyle==='outset',bg=cs.backgroundColor==='rgb(239, 239, 239)',small=cs.fontSize==='13.3333px'&&parseFloat(getComputedStyle(b.parentElement).fontSize)>14;if(ua)mark(b,'unua');if(ua&&bg)mark(b,'unbg');if(small)mark(b,'unfont');if(ua&&cs.fontFamily!==getComputedStyle(b.parentElement).fontFamily)mark(b,'unfam');if((b.hasAttribute('aria-expanded')||b.hasAttribute('aria-controls'))&&/flex|grid/.test(cs.display)&&cs.justifyContent==='space-between'){var p=b.parentElement;if(p&&p.clientWidth>b.getBoundingClientRect().width*1.3)mark(b,'fullw')}})}
+function shut(){[].forEach.call(document.body.querySelectorAll('*'),function(el){var cs=getComputedStyle(el);if(cs.maxHeight!=='0px'||cs.overflowY==='visible'||!(el.textContent||'').trim())return;if(parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)>0)mark(el,'shut')})}
+function run(){var steps=[icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,narrow]).concat([heads,buttons,shut]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
 window.__diGuard=run;
 function go(){run();setTimeout(run,1200)}
 if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
@@ -89,5 +102,7 @@ export function withoutLayoutGuard(html: string): string {
     .replace(/<script data-di-guard(?:="")?(?: data-di-fixed(?:="")?)?>[\s\S]*?<\/script>/g, '')
     .replace(/\sdata-di-fix="[^"]*"/g, '')
     .replace(/\sdata-di-cols="[^"]*"/g, '')
-    .replace(/\sdata-di-span="[^"]*"/g, '');
+    .replace(/\sdata-di-span="[^"]*"/g, '')
+    .replace(/\s*--di-w:\s*[\d.]+px;?/g, '')
+    .replace(/\sstyle=""/g, '');
 }
