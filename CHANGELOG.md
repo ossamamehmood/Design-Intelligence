@@ -11,9 +11,13 @@ A status page that runs itself, numbers that update without a deploy, and a land
 - **Spec strip** has a heading and eight numbers.
 - **Standards (05)** compares a real DI page with the usual AI version of the same brief, and shows four full designs below that scroll on hover.
 - **Work (03)** is all DI-made pieces now, with new website designs in place of the hand-built live sites.
+- **Works with**, right after the hero: two slow-moving rows of logos, the AI apps DI works inside (ChatGPT, Claude, Cursor, Copilot and more) and the models it designs with, running into the DI mark in the middle. Pauses on hover, has a pause button, and holds still for reduced motion.
+- **Scroll the pages it built** opens with the live sites shipped with DI's skills again. A daily job re-captures each site and publishes a new screenshot only when the page actually changed, so the gallery follows the sites without a deploy. A site that is down keeps its last good image.
+- **Browse all designs** is now a clear button under the work wall instead of a tab among the filters.
 
 ### Launch film
 - The cold open starts on Kinetica, Monolith and Corvid Labs.
+- A designed poster replaces the end-card frame before play: one brief on the left, a tilted wall of real DI pieces on the right. Its source is `video/poster/poster.html`.
 
 ## 3.2.0
 

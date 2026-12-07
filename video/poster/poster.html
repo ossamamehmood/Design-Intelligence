@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- The film poster: shown on the landing page before play. Render it with `node poster/poster.mjs`.
+     Keep it evergreen: no dates, URLs, model names or counts. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:HG;src:url(../public/fonts/HostGrotesk-500.ttf);font-weight:500}
+@font-face{font-family:HG;src:url(../public/fonts/HostGrotesk-600.ttf);font-weight:600}
+@font-face{font-family:GM;src:url(../public/fonts/GeistMono-400.ttf)}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#07080f;font-family:HG;color:#f2f4f8;position:relative}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 600px at 72% 40%,rgba(99,91,255,.35),transparent 70%),radial-gradient(700px 500px at 95% 95%,rgba(0,212,200,.22),transparent 70%)}
+.stage{position:absolute;left:640px;top:-260px;width:1700px;height:1700px;perspective:2400px}
+.wall{position:absolute;inset:0;display:flex;gap:28px;transform:rotateX(38deg) rotateZ(-22deg) rotateY(6deg);transform-origin:40% 40%}
+.col{display:flex;flex-direction:column;gap:28px;width:330px}
+.col:nth-child(2){margin-top:-180px}.col:nth-child(3){margin-top:-60px}.col:nth-child(4){margin-top:-260px}.col:nth-child(5){margin-top:-120px}
+.col img{width:100%;border-radius:14px;display:block;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#07080f 0%,#07080f 30%,rgba(7,8,15,.86) 42%,rgba(7,8,15,.25) 60%,rgba(7,8,15,0) 75%),linear-gradient(0deg,rgba(7,8,15,.95) 0%,rgba(7,8,15,0) 30%),linear-gradient(180deg,rgba(7,8,15,.7) 0%,rgba(7,8,15,0) 22%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;mask:linear-gradient(90deg,#000 0,#000 40%,transparent 60%)}
+.copy{position:absolute;left:120px;top:150px;width:900px}
+.lock{display:flex;align-items:center;gap:22px;font-weight:500;font-size:40px;letter-spacing:-.02em}
+.lock img{height:52px}
+h1{margin-top:92px;font-weight:600;font-size:150px;line-height:.92;letter-spacing:-.055em}
+h1 span{display:block;background:linear-gradient(92deg,#8b7dff 0%,#5aa8ff 45%,#2ee6d0 100%);-webkit-background-clip:text;color:transparent;padding-bottom:14px}
+.brief{margin-top:56px;display:inline-flex;align-items:center;gap:16px;padding:18px 28px 18px 20px;border-radius:999px;background:rgba(242,244,248,.06);box-shadow:0 0 0 1px rgba(242,244,248,.14);font-family:GM;font-size:25px;color:#c9cede}
+.brief b{width:14px;height:14px;border-radius:50%;background:#2ee6d0;box-shadow:0 0 18px #2ee6d0}
+.brief i{display:inline-block;width:3px;height:30px;background:#f2f4f8;margin-left:2px;vertical-align:middle}
+.chip{position:absolute;font-family:GM;font-size:20px;padding:10px 18px;border-radius:999px;background:rgba(7,8,15,.82);box-shadow:0 0 0 1px rgba(242,244,248,.18),0 20px 40px -10px rgba(0,0,0,.8);color:#e7e9f2;display:flex;gap:10px;align-items:center}
+.chip:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+</style></head><body>
+<div class="glow"></div>
+<div class="stage"><div class="wall">
+<div class="col"><img src="../../apps/studio/public/showcase/work/signal-poster.webp"><img src="../../apps/studio/public/showcase/work/aether-landing.webp"><img src="../../apps/studio/public/showcase/work/ion-story.webp"><img src="../../apps/studio/public/showcase/work/neural-ops-dashboard.webp"></div>
+<div class="col"><img src="../../apps/studio/public/showcase/work/kinetica-landing.webp"><img src="../../apps/studio/public/showcase/work/deep-field-poster.webp"><img src="../../apps/studio/public/showcase/work/wallet-mobile.webp"><img src="../../apps/studio/public/showcase/work/neon-noodle-social.webp"><img src="../../apps/studio/public/showcase/work/lumen-os-landing.webp"></div>
+<div class="col"><img src="../../apps/studio/public/showcase/work/mira-story.webp"><img src="../../apps/studio/public/showcase/work/monolith-landing.webp"><img src="../../apps/studio/public/showcase/work/crypto-desk-dashboard.webp"><img src="../../apps/studio/public/showcase/work/future-cities-poster.webp"></div>
+<div class="col"><img src="../../apps/studio/public/showcase/work/racing-poster.webp"><img src="../../apps/studio/public/showcase/work/strata-landing.webp"><img src="../../apps/studio/public/showcase/work/fitness-mobile.webp"><img src="../../apps/studio/public/showcase/work/jazz-poster.webp"><img src="../../apps/studio/public/showcase/work/sable-landing.webp"></div>
+<div class="col"><img src="../../apps/studio/public/showcase/work/loom-lantern-social.webp"><img src="../../apps/studio/public/showcase/work/pulse-health-dashboard.webp"><img src="../../apps/studio/public/showcase/work/kite-landing.webp"><img src="../../apps/studio/public/showcase/work/music-mobile.webp"></div>
+</div></div>
+<div class="dots"></div><div class="fade"></div>
+<div class="chip" style="left:1300px;top:232px;--c:#8b7dff">Landing page</div>
+<div class="chip" style="left:1430px;top:448px;--c:#2ee6d0">Dashboard</div>
+<div class="chip" style="left:1040px;top:500px;--c:#ff8a5c">Social post</div>
+<div class="chip" style="left:1480px;top:600px;--c:#5aa8ff">Poster</div>
+<div class="copy">
+<div class="lock"><img src="../../apps/studio/public/brand/di-mark-glyph.svg">Design Intelligence</div>
+<h1>One brief.<span>Every design.</span></h1>
+<div class="brief"><b></b>a launch for a night-run club<i></i></div>
+</div>
+</body></html>
