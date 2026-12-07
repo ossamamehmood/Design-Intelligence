@@ -1,0 +1,46 @@
+# DI release: when a push to main carries a new version in package.json, tag it (v<version>) and publish a GitHub
+# release whose notes are that version's section of CHANGELOG.md. A version that already has a tag is skipped, so
+# ordinary pushes do nothing. Run it by hand to (re)try the current version.
+name: DI release
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json, CHANGELOG.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Read the version and its notes
+        id: v
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # The section between "## <version>" and the next "## " heading.
+          awk -v v="## $version" '$0==v{on=1;next} on&&/^## /{exit} on{print}' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "CHANGELOG.md has no '## $version' section yet."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          {
+            echo
+            echo "**Try it:** https://di-studio.vercel.app · **Use it in your AI app:** https://di-studio.vercel.app/connect"
+          } >> notes.md
+      - name: Tag and publish
+        if: steps.v.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Design Intelligence $VERSION" --notes-file notes.md --latest
