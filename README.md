@@ -27,7 +27,7 @@
   <img alt="version 3.4.0" src="https://img.shields.io/badge/version-3.4.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
-  <img alt="skills" src="https://img.shields.io/badge/skills-877%20vetted-1F2937?style=flat-square" />
+  <img alt="skills" src="https://img.shields.io/badge/skills-886%20vetted-1F2937?style=flat-square" />
   <img alt="MCP" src="https://img.shields.io/badge/MCP-29%20tools-1F2937?style=flat-square" />
   <img alt="tests" src="https://img.shields.io/badge/tests-305%20passing-0F766E?style=flat-square" />
   <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A522.12-1F2937?style=flat-square" />
@@ -303,19 +303,19 @@ In any AI, use the `di_do` tool or the **design** MCP prompt with your words. On
 
 ## Skills: the intelligence layer
 
-DI's 25 packs and 877 vetted skills ship inside the repo, so a fresh clone has them all, and DI can use the skills already on your machine too. Every one is usable from any AI.
+DI's 25 packs and 886 vetted skills ship inside the repo, so a fresh clone has them all, and DI can use the skills already on your machine too. Every one is usable from any AI.
 
 | Tier | What it is | Trust |
 |---|---|---|
 | **DI packs** ([`skills/`](skills), 25) | `design-intelligence`, `di-creative-director`, `di-ad-creative`, `di-logo-design`, `di-copywriting`, `di-landing-pages`, `di-react-motion-kit`, `di-react-animation`, `di-precision-ui`, `di-launch-film`, `di-remotion-video`, `di-motion-design`, `di-anti-slop-design`, `di-slides`, `di-diagrams` and 10 more | Written for DI; their rules are injected into prompts |
-| **DI skill library** ([`skill-library/`](skill-library), 877, listed in [`catalog.json`](skill-library/catalog.json)) | Five collections, below | Scanned, repaired where needed, reviewed, commit-pinned, text only; rules are injected |
+| **DI skill library** ([`skill-library/`](skill-library), 886, listed in [`catalog.json`](skill-library/catalog.json)) | Five collections, below | Scanned, repaired where needed, reviewed, commit-pinned, text only; rules are injected |
 | **Your library** (`~/.agents/skills`, `DI_SKILLS_DIR`) | Every skill on your machine | Security-scanned. Suggested by name only, never injected unreviewed |
 
 | Collection | Skills | What's in it |
 |---|---|---|
 | [`interface`](skill-library/interface) | 363 | UI craft, layout, UX research and flows, forms, onboarding, dashboards, design systems, image-to-UI, interface polish and review |
-| [`motion`](skill-library/motion) | 243 | Animation and choreography, GSAP, scroll and kinetic type, three.js and WebGL, shaders, motion films and award-level site craft |
-| [`brand`](skill-library/brand) | 137 | Brand strategy and identity, art direction, logos, colour, decks, posters, editorial and generative art |
+| [`motion`](skill-library/motion) | 251 | Animation and choreography, GSAP, scroll and pointer motion, kinetic type, three.js and WebGL, shaders, site teardowns, Blender-to-web 3D and award-level site craft |
+| [`brand`](skill-library/brand) | 138 | Brand strategy and identity, art direction, logos, colour, decks, posters, editorial and generative art |
 | [`quality`](skill-library/quality) | 102 | Accessibility, Core Web Vitals, performance, design QA, typography audits and site judging |
 | [`engineering`](skill-library/engineering) | 32 | React and React Native patterns, view transitions, SEO and best practices |
 
@@ -573,7 +573,7 @@ See [AGENTS.md](AGENTS.md) for the full contributor and agent guide.
 ## Licence
 
 - **Design Intelligence** is released under the [MIT licence](LICENSE). Use it, change it and ship it, commercial work included.
-- **DI skill library:** 877 vetted skills, all under MIT, Apache-2.0 or CC BY 4.0. Each skill folder keeps its licence file and a `SOURCE.json`, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds the notices those licences require.
+- **DI skill library:** 886 vetted skills, all under MIT, Apache-2.0 or CC BY 4.0. Each skill folder keeps its licence file and a `SOURCE.json`, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) holds the notices those licences require.
 - **Design references:** 155 DESIGN.md references under MIT, listed in [`data/design-refs/NOTICE.md`](data/design-refs/NOTICE.md).
 - **The hosted service** at di-studio.vercel.app is covered by the [Terms of Service](https://di-studio.vercel.app/terms) and the [Privacy Policy](https://di-studio.vercel.app/privacy).
 

@@ -1,0 +1,85 @@
+{
+  "source": "https://github.com/oil-oil/oil-motion/tree/e89f2344c6f532d3da2c71e66ddf84c801cc1662/",
+  "repo": "https://github.com/oil-oil/oil-motion",
+  "branch": "main",
+  "commit": "e89f2344c6f532d3da2c71e66ddf84c801cc1662",
+  "path": ".",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:38.002Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/alpha-atlas.md",
+    "references/baked-video.md",
+    "references/chroma-video.md",
+    "references/concepts.md",
+    "references/delivery-selection.md",
+    "references/explainer.md",
+    "references/motion-patterns.md",
+    "references/optimization.md",
+    "references/prompting.md",
+    "references/qa.md",
+    "references/runtime.md"
+  ],
+  "excluded": [
+    {
+      "path": ".github/",
+      "files": 2,
+      "kb": 2,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    },
+    {
+      "path": "*.noext",
+      "files": 1,
+      "kb": 1,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.md",
+      "files": 2,
+      "kb": 23,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "assets/",
+      "files": 11,
+      "kb": 2875,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "evals/",
+      "files": 1,
+      "kb": 9,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "references/",
+      "files": 1,
+      "kb": 4,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 44,
+      "kb": 326,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "tests/",
+      "files": 9,
+      "kb": 68,
+      "reason": "Left out of this intake on purpose (outside what DI designs with); see upstream."
+    },
+    {
+      "path": "*.json",
+      "files": 1,
+      "kb": 1,
+      "reason": "Package manifest, lockfile or CI config for tooling DI does not ship; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "Motion patterns, the scroll and pointer runtime and delivery choices only. The pack's scripts, its paid generation service and its key setup are not included; DI renders motion in code."
+  ]
+}

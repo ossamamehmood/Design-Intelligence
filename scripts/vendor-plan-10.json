@@ -1,0 +1,83 @@
+[
+  {
+    "owner": "Leonxlnx",
+    "repo": "taste-skill",
+    "license": "MIT",
+    "include": [
+      "skills/taste-skill"
+    ]
+  },
+  {
+    "owner": "Nutlope",
+    "repo": "hallmark",
+    "license": "MIT",
+    "include": [
+      "skills/hallmark"
+    ]
+  },
+  {
+    "owner": "cth9191",
+    "repo": "site-clone",
+    "license": "MIT",
+    "include": [
+      "skills/clone-site",
+      "skills/remix-site",
+      "skills/dom-clone",
+      "skills/shader-extract"
+    ],
+    "diEquivalents": [
+      "DI vendors the instructions only; the teardown itself runs in DI's reference reader (colours, fonts, radius from the live CSS)"
+    ]
+  },
+  {
+    "owner": "cth9191",
+    "repo": "animate",
+    "license": "MIT",
+    "include": [
+      "plugins/animate/skills/animate"
+    ]
+  },
+  {
+    "owner": "cth9191",
+    "repo": "blender-to-web",
+    "license": "MIT",
+    "include": [
+      "skills/blender-to-web",
+      "skills/blender-by-parts"
+    ],
+    "diEquivalents": [
+      "Instructions only: Blender itself runs on the user's machine, not on DI's server"
+    ]
+  },
+  {
+    "owner": "Nyxera0x",
+    "repo": "blueprint",
+    "license": "MIT",
+    "include": [
+      "."
+    ],
+    "diEquivalents": [
+      "Instructions only: the Blender scripts and sound files are not included"
+    ]
+  },
+  {
+    "owner": "oil-oil",
+    "repo": "oil-motion",
+    "license": "MIT",
+    "include": [
+      "."
+    ],
+    "diEquivalents": [
+      "Motion patterns, the scroll and pointer runtime and delivery choices only. The pack's scripts, its paid generation service and its key setup are not included; DI renders motion in code."
+    ],
+    "exclude": [
+      "README.md",
+      "README.en.md",
+      "scripts/",
+      "references/api-key-setup.md",
+      "assets/",
+      "evals/",
+      "tests/"
+    ]
+  }
+]

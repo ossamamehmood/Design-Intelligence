@@ -337,7 +337,13 @@ export function tokensCss(t: RefTokens): string {
 
 /** One line for the prompt and the Studio: what DI took from the reference. */
 export function describeTokens(t: RefTokens): string {
-  const font = (f?: string, names?: string[]) => (f ? (names?.length && !names.some((n) => n.toLowerCase() === f.toLowerCase()) ? `${f} (free stand-in for ${names[0]})` : f) : '');
+  // Credit a stand-in only to the site font it really replaces, never just the first name the site used.
+  const font = (f?: string, names?: string[]) => {
+    if (!f) return '';
+    if (!names?.length || names.some((n) => n.toLowerCase() === f.toLowerCase())) return f;
+    const original = names.find((n) => freeFont(n)?.toLowerCase() === f.toLowerCase());
+    return original ? `${f} (free stand-in for ${original})` : f;
+  };
   return [
     t.mode ? `${t.mode} page${t.canvas ? ` ${t.canvas}` : ''}` : '',
     t.text ? `text ${t.text}` : '',

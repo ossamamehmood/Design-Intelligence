@@ -1,0 +1,53 @@
+{
+  "source": "https://github.com/cth9191/blender-to-web/tree/23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470/skills/blender-by-parts",
+  "repo": "https://github.com/cth9191/blender-to-web",
+  "branch": "codex/blender-to-web-workflow",
+  "commit": "23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470",
+  "path": "skills/blender-by-parts",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.946Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "example/README.md",
+    "example/RULES.md",
+    "example/parts.json",
+    "example/proof/assembly_check.txt",
+    "example/shot.json",
+    "prompts/blind-judge.md",
+    "prompts/builder.md",
+    "prompts/lead.md",
+    "prompts/parts-inspector.md",
+    "references/farm.md",
+    "references/lessons.md",
+    "references/parts-file.md",
+    "template/RULES.md",
+    "template/SCORE.md"
+  ],
+  "excluded": [
+    {
+      "path": "example/",
+      "files": 10,
+      "kb": 307,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 2,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "template/",
+      "files": 12,
+      "kb": 92,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "Instructions only: Blender itself runs on the user's machine, not on DI's server"
+  ]
+}

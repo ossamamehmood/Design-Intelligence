@@ -1,0 +1,75 @@
+{
+  "source": "https://github.com/cth9191/animate/tree/7e5eb56feb2dd573f890e1b7b34748af43d58263/plugins/animate/skills/animate",
+  "repo": "https://github.com/cth9191/animate",
+  "branch": "main",
+  "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+  "path": "plugins/animate/skills/animate",
+  "license": "MIT",
+  "importedAt": "2026-12-07T20:37:37.929Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "craft.md",
+    "examples/history-of-ai/brief.md",
+    "examples/history-of-ai/piece.json",
+    "grammar/FORMATS.md",
+    "grammar/FRAME.md",
+    "grammar/STORY.md",
+    "intake.md",
+    "new-style.md",
+    "styles/README.md",
+    "styles/crosshatch/STYLE.md",
+    "styles/crosshatch/demo/piece.json",
+    "styles/cut-paper/STYLE.md",
+    "styles/cut-paper/demo/piece.json",
+    "styles/isometric/STYLE.md",
+    "styles/isometric/demo-dark/piece.json",
+    "styles/isometric/demo/piece.json",
+    "styles/math/STYLE.md",
+    "styles/math/demo/piece.json",
+    "styles/pixel/STYLE.md",
+    "styles/pixel/demo/piece.json",
+    "styles/riso/STYLE.md",
+    "styles/riso/demo/piece.json",
+    "styles/sketchbook/STYLE.md",
+    "styles/sketchbook/demo/piece.json",
+    "templates/beat-cut/piece.json",
+    "templates/piece/LOG.md",
+    "templates/piece/brief.md",
+    "templates/piece/piece.json"
+  ],
+  "excluded": [
+    {
+      "path": "examples/",
+      "files": 4,
+      "kb": 67,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "kit/",
+      "files": 5,
+      "kb": 57,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "styles/",
+      "files": 43,
+      "kb": 3351,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "templates/",
+      "files": 9,
+      "kb": 27,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "tools/",
+      "files": 17,
+      "kb": 125,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": []
+}

@@ -8782,5 +8782,95 @@
     "credit": "From vibeship-spawner-skills (Apache License 2.0), as redistributed in Claude Code Templates by Daniel Avila (https://github.com/davila7/claude-code-templates, MIT).",
     "category": "motion_3d",
     "dir": "motion/scroll-experience"
+  },
+  {
+    "id": "clone-site",
+    "owner": "cth9191",
+    "repo": "site-clone",
+    "branch": "main",
+    "skillPath": "skills/clone-site/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/clone-site"
+  },
+  {
+    "id": "dom-clone",
+    "owner": "cth9191",
+    "repo": "site-clone",
+    "branch": "main",
+    "skillPath": "skills/dom-clone/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/dom-clone"
+  },
+  {
+    "id": "remix-site",
+    "owner": "cth9191",
+    "repo": "site-clone",
+    "branch": "main",
+    "skillPath": "skills/remix-site/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/remix-site"
+  },
+  {
+    "id": "shader-extract",
+    "owner": "cth9191",
+    "repo": "site-clone",
+    "branch": "main",
+    "skillPath": "skills/shader-extract/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/shader-extract"
+  },
+  {
+    "id": "animate-short",
+    "owner": "cth9191",
+    "repo": "animate",
+    "branch": "main",
+    "skillPath": "plugins/animate/skills/animate/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand",
+    "dir": "brand/animate-short"
+  },
+  {
+    "id": "blender-by-parts",
+    "owner": "cth9191",
+    "repo": "blender-to-web",
+    "branch": "codex/blender-to-web-workflow",
+    "skillPath": "skills/blender-by-parts/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/blender-by-parts"
+  },
+  {
+    "id": "blender-to-web",
+    "owner": "cth9191",
+    "repo": "blender-to-web",
+    "branch": "codex/blender-to-web-workflow",
+    "skillPath": "skills/blender-to-web/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/blender-to-web"
+  },
+  {
+    "id": "blueprint",
+    "owner": "Nyxera0x",
+    "repo": "blueprint",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/blueprint"
+  },
+  {
+    "id": "scroll-pointer-motion",
+    "owner": "oil-oil",
+    "repo": "oil-motion",
+    "branch": "main",
+    "skillPath": "SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/scroll-pointer-motion"
   }
 ]

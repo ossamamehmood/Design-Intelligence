@@ -24,16 +24,85 @@ const JOBS: Record<string, { task: string; deliverables: string[]; topics: strin
   motion: { task: 'animated motion graphics piece with kinetic typography and choreographed scenes', deliverables: ['motion'], topics: ['motion', 'motion-graphics', 'typography'] },
 };
 
+
+// Hand-picked rules from the web-craft skills the planner would not rank first, pinned ahead of the plan so they
+// reach the designer prompt. Only rules a one-shot generator can act on (no agent workflow, no tool calls).
+const PINNED: Record<string, Array<{ skill: string; rules: string[] }>> = {
+  landing: [
+    { skill: 'designed-not-generated', rules: [
+      'Headline, one sentence and the main button all show inside the first 1280x800 screen; headline 7 words or fewer, sentence 12 or fewer.',
+      'One primary button style, one container width capped and centred, one radius per nesting level; never a card inside a card.',
+      'overflow-x: clip on html and body (never hidden, never 100vw widths); image tracks use minmax(0,1fr) and display headings get overflow-wrap: break-word; min-width: 0.',
+      'Never invent metrics, testimonials or logo walls, and never a purple-to-blue gradient or emoji used as icons.',
+    ] },
+    { skill: 'frontend-taste', rules: [
+      'Equal left and right content edges: every block sits on the container lines or the grid columns.',
+      'Every linked card lifts about 2px on hover and photos zoom 1.02 inside their frame; nothing tilts and text never parallaxes.',
+      'Buttons name a verb and an object; at most two actions in the hero.',
+    ] },
+    { skill: 'award-caliber-sites', rules: [
+      'One easing family for the page; bigger things move slower; staggers of 20-80ms; animate only transform, opacity and clip-path.',
+    ] },
+  ],
+  app: [
+    { skill: 'interface-polish', rules: [
+      'Every interactive element has hover, :focus-visible, active and disabled states that look deliberate.',
+      'Tabular numerals for numbers that change or line up; align numbers right in tables.',
+    ] },
+    { skill: 'designed-not-generated', rules: [
+      'One primary button style and one radius per nesting level; never a card inside a card or emoji used as icons.',
+    ] },
+  ],
+  dashboard: [
+    { skill: 'interface-polish', rules: [
+      'Tabular numerals for every figure; numbers right-aligned in tables; units and deltas set smaller than the value.',
+      'Every interactive element has hover, :focus-visible and active states.',
+    ] },
+    { skill: 'designed-not-generated', rules: [
+      'One radius per nesting level, never a card inside a card; no decorative status dots that mean nothing.',
+    ] },
+  ],
+  mobile: [
+    { skill: 'interface-polish', rules: [
+      'Tap targets at least 44px tall with 8px between them; pressed states on every control.',
+    ] },
+  ],
+  email: [
+    { skill: 'designed-not-generated', rules: [
+      'One primary button, a verb and an object; never invented numbers, quotes or logo walls.',
+    ] },
+  ],
+  system: [
+    { skill: 'designed-not-generated', rules: [
+      'All tokens as custom properties on :root; one radius per nesting level; one primary button style.',
+      ':focus-visible styles on every interactive component and a prefers-reduced-motion fallback.',
+    ] },
+  ],
+  motion: [
+    { skill: 'award-caliber-sites', rules: [
+      'One easing family; bigger things move slower; stagger related items 20-80ms apart.',
+      'Animate only transform, opacity, clip-path and shader uniforms; never width, height, top or left, and never transition: all.',
+    ] },
+    { skill: 'scroll-pointer-motion', rules: [
+      'Scroll and pointer effects stay inside their own section, rest under prefers-reduced-motion and never hide content when scripts are off.',
+    ] },
+  ],
+};
+
 const rt = new DIRuntime(process.cwd());
 const topics: Record<string, { skills: Array<{ name: string; trust: string; rules: string[] }>; guidance: string }> = {};
 const used = new Set<string>();
 for (const [job, j] of Object.entries(JOBS)) {
   const plan = planSkills(rt, { task: j.task, deliverables: j.deliverables, topics: j.topics, limit: 8, scope: 'curated' });
+  const pins = PINNED[job] ?? [];
+  const pinnedNames = new Set(pins.map((p) => p.skill));
+  const rest = plan.skills.filter((s) => !pinnedNames.has(s.name)).slice(0, Math.max(0, 8 - pins.length));
+  const skills = [...pins.map((p) => ({ name: p.skill, trust: 'vetted', rules: p.rules.slice(0, 4) })), ...rest.map((s) => ({ name: s.name, trust: s.trust, rules: s.rules.slice(0, 4) }))];
   topics[job] = {
-    skills: plan.skills.map((s) => ({ name: s.name, trust: s.trust, rules: s.rules.slice(0, 4) })),
-    guidance: plan.skills.flatMap((s) => s.rules.slice(0, 3)).filter((r, i, a) => a.indexOf(r) === i).slice(0, 18).join('\n'),
+    skills,
+    guidance: [...pins.flatMap((p) => p.rules), ...rest.flatMap((s) => s.rules.slice(0, 3))].filter((r, i, a) => a.indexOf(r) === i).slice(0, 18).join('\n'),
   };
-  plan.skills.forEach((s) => used.add(s.name));
+  skills.forEach((s) => used.add(s.name));
 }
 
 // DI's own packs: the strongest rules of each, so the Studio prompt carries the creative director's judgement.
