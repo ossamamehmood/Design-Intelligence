@@ -392,7 +392,10 @@ export async function POST(req: Request) {
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
           // A keyless provider has no key to be wrong: an auth refusal there is about one model, so only it rests.
           const perModel = err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless);
-          if (house && !weak) coolHouse(perModel ? `${c.keyId}|${c.model}` : c.keyId, err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
+          // A model that thought for the whole first-token wait and wrote nothing will do it again on the next page:
+          // it rests an hour, not ten minutes, so it stops costing every design a minute and a half.
+          const thinker = /kept thinking|whole budget thinking/.test(err.message);
+          if (house && !weak) coolHouse(perModel ? `${c.keyId}|${c.model}` : c.keyId, thinker ? 60 * 60_000 : err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
           const partial = extractHtml(lane.text);
           const relay = !weak && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);

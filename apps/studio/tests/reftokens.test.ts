@@ -80,3 +80,37 @@ test('lab, lch, oklab and display-p3 colours are read', () => {
   assert.equal(t.mode, 'dark');
   assert.equal(t.accent, '#5E6AD2');
 });
+
+test('light-dark() and color-mix() are read', () => {
+  assert.deepEqual(parseColour('light-dark(#ffffff, #08090a)'), [255, 255, 255]);
+  assert.deepEqual(parseColour('light-dark(#ffffff, #08090a)', 'dark'), [8, 9, 10]);
+  assert.deepEqual(parseColour('color-mix(in srgb, #000000 50%, #ffffff)'), [128, 128, 128]);
+  assert.equal(parseColour('color-mix(in srgb, #5e6ad2 20%, transparent)'), null);
+});
+
+test('a dark theme switched on by a class on <html> wins over the light defaults', () => {
+  const css = `:root{--bg:#ffffff;--fg:#111111;--brand:#5e6ad2} .dark{--bg:#08090a;--fg:#f7f8f8} body{background:var(--bg);color:var(--fg)}`;
+  const dark = referenceTokens('<html class="dark">', css);
+  assert.equal(dark.mode, 'dark');
+  assert.equal(dark.canvas, '#08090A');
+  assert.equal(dark.text, '#F7F8F8');
+  assert.equal(dark.accent, '#5E6AD2');
+  assert.equal(referenceTokens('<html>', css).canvas, '#FFFFFF');
+});
+
+test('a site whose theme is set by script still gives its page colour and text', () => {
+  // No variables, no body rule: only the theme-color meta and how often colours are used.
+  const html = '<html><head><meta name="theme-color" content="#08090a"></head><body></body></html>';
+  const css = `.Page_root__x{background:#0f1011}.Layout_main__y{background:#0f1011}.Section_s__z{background:#0f1011}
+    .Text_a{color:#f7f8f8}.Text_b{color:#f7f8f8}.Text_c{color:#f7f8f8}.Muted{color:#62666d}`;
+  const t = referenceTokens(html, css);
+  assert.equal(t.mode, 'dark');
+  assert.equal(t.canvas, '#08090A');
+  assert.equal(t.text, '#F7F8F8');
+});
+
+test('a vivid theme colour is the accent when nothing else names one', () => {
+  const t = referenceTokens('<meta name="theme-color" content="#635bff">', 'body{background:#fff;color:#0a2540}');
+  assert.equal(t.accent, '#635BFF');
+  assert.equal(t.canvas, '#FFFFFF');
+});
