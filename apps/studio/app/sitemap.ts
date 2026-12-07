@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('/', 1, 'weekly'),
     page('/studio', 0.9, 'weekly'),
+    page('/canvas', 0.8, 'weekly'),
     page('/connect', 0.8, 'monthly'),
     page('/skills', 0.7, 'monthly'),
     page('/work', 0.7, 'weekly'),
