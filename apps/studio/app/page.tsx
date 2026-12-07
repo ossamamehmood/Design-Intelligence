@@ -7,11 +7,12 @@ import { liveCatalog, workingCount } from '@/lib/liveCatalog';
 import Film from '@/components/landing/Film';
 import HeroBrief from '@/components/landing/HeroBrief';
 import LiveCanvas from '@/components/landing/LiveCanvas';
+import LogoRail from '@/components/landing/LogoRail';
 import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
 import DesignWall from '@/components/landing/DesignWall';
 import { WALL } from '@/lib/showcase';
-import { CompareSlider, InstallTabs, Marquee, RevealInit } from '@/components/landing/Interactive';
+import { CompareSlider, InstallTabs, RevealInit } from '@/components/landing/Interactive';
 import { Lockup, Logo } from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -55,8 +56,6 @@ const JSON_LD = {
   ],
 };
 
-const CLIENTS = ['Claude Code', 'Claude Desktop', 'ChatGPT', 'Cursor', 'Codex', 'Gemini CLI', 'VS Code', 'GitHub Copilot', 'Windsurf', 'Zed', 'Cline', 'Ollama', 'LM Studio'].map((name) => ({ name }));
-const FREE = ['DeepSeek', 'Qwen', 'Kimi', 'GLM', 'Llama', 'Mistral', 'Nemotron', 'MiniMax', 'ERNIE', 'Gemma'].map((name) => ({ name, free: true }));
 
 const STEPS = [
   { at: '0.0 s', t: 'Read the brief', d: 'Brand, audience, tone, colours and constraints come out word for word. Your words are the spec; nothing gets "improved" away.', chips: ['Kiln', 'Lisbon', 'warm', 'hands-on'] },
@@ -172,6 +171,16 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* ------------------------------------------------------------------ works with */}
+        <section className="works" aria-labelledby="works-h">
+          <div className="wrap works-head">
+            <p className="mono">Works with</p>
+            <h2 id="works-h">Lives inside the AI you already use.</h2>
+            <p>Ask for a design in ChatGPT, Claude, Cursor or your terminal. DI designs on free models by default, or on any of these with your own key.</p>
+          </div>
+          <LogoRail />
+        </section>
+
         {/* ------------------------------------------------------------------ live canvas */}
         <section id="live" className="sec film-sec">
           <div className="wrap">
@@ -202,10 +211,6 @@ export default async function Home() {
               ))}
             </dl>
           </div>
-          <div className="spec-band">
-            <p className="mono band-label">Works inside</p>
-            <Marquee items={[...CLIENTS, ...FREE]} />
-          </div>
         </section>
 
         {/* ------------------------------------------------------------------ work */}
@@ -232,7 +237,7 @@ export default async function Home() {
             <div className="work-live" data-reveal>
               <div>
                 <h3>Scroll the pages it built.</h3>
-                <p>Full pages straight out of the Studio, each from a one-line brief. Pick one and scroll it top to bottom.</p>
+                <p>Real sites shipped with DI&apos;s skills, kept up to date on their own, then pages straight out of the Studio. Pick one and scroll it top to bottom.</p>
               </div>
               <Link href="/studio" className="btn btn-ghost">Write your own brief<Arrow /></Link>
             </div>

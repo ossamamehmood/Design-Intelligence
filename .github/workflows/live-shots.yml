@@ -1,0 +1,60 @@
+# DI live site shots: once a day, re-capture the live sites in "Scroll the pages it built" (apps/studio/lib/liveSites.ts)
+# as full-page screenshots. A site is shot again only when its content changed, and a site that is down keeps its last
+# good image. New images go to `data/public/live/` on the `di-learning` branch; /api/live-shot/<id> serves them,
+# cached for an hour, so the landing page follows the sites without a deploy. `main` is never touched.
+name: DI live site shots
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-capture every site even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: di-learning-branch
+  cancel-in-progress: false
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/studio
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/studio/package-lock.json
+      - run: npm ci
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+
+      - name: Check out di-learning
+        run: |
+          git fetch --depth 1 origin di-learning
+          git worktree add ../../learning origin/di-learning
+          cd ../../learning && git checkout -B di-learning
+
+      - name: Capture the sites that changed
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: npx tsx scripts/live-shots.mts --out ../../learning/data/public/live $FORCE
+
+      - name: Publish to di-learning
+        working-directory: learning
+        run: |
+          git config user.name "di-evolve[bot]"
+          git config user.email "di-evolve@users.noreply.github.com"
+          git add data/public/live
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "live site shots: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin di-learning

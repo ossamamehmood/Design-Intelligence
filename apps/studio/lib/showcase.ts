@@ -1,4 +1,5 @@
 import wall from './wall.json';
+import { LIVE_SITES } from './liveSites';
 import pages from './pages.json';
 
 /** The format groups the featured work is filtered by, in tab order. */
@@ -45,4 +46,8 @@ export type ShowPage = {
   secs?: number;
 };
 
-export const SHOWCASE = pages as ShowPage[];
+// Live sites lead; their screenshots refresh themselves (see lib/liveSites.ts).
+export const SHOWCASE: ShowPage[] = [
+  ...LIVE_SITES.map((l) => ({ id: l.id, name: l.name, url: l.url.replace('https://', ''), brief: l.brief, long: `/api/live-shot/${l.id}`, href: l.url, live: true, palette: l.palette })),
+  ...(pages as ShowPage[]),
+];

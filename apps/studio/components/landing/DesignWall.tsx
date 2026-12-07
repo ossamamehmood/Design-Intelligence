@@ -61,7 +61,6 @@ export default function DesignWall() {
             <span className="mono">{counts[t]}</span>
           </button>
         ))}
-        <Link href="/work" className="wall-tab wall-all">Browse every piece ↗</Link>
       </div>
       <div className="wall" key={tab}>
         <div className="wall-plane">
@@ -73,6 +72,10 @@ export default function DesignWall() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="wrap wall-cta">
+        <Link href="/work" className="btn btn-primary">Browse all {WALL.length} designs<span aria-hidden="true"> →</span></Link>
+        <p className="mono">Filter by format, open any piece full size with its brief.</p>
       </div>
       <WorkView {...view} />
     </div>

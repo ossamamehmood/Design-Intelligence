@@ -270,6 +270,8 @@ DI never asks you for a key. Out of the box it uses:
 
 A workflow measures every free model on real briefs twice a day, and a model that starts failing is rested on its own. The [status page](https://di-studio.vercel.app/status) shows which models are working right now, which providers are resting after an outage, and when each was last tested. It updates itself: nobody edits it. Add your own key for priority whenever you like.
 
+The live sites on the landing page look after themselves too: [`live-shots.yml`](.github/workflows/live-shots.yml) re-captures each one daily and only publishes a new screenshot when the page changed.
+
 ## Type one thing
 
 You don't need to know DI's tools. Say what you want, and DI handles the rest:

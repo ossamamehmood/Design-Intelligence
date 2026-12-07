@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Turns the master render in out/ into what the site and README use:
 #   apps/studio/public/film/launch-film.mp4   web cut, small enough to stream
-#   apps/studio/public/film/poster.jpg        the end card, shown before play
+#   apps/studio/public/film/poster.jpg        the designed poster shown before play (poster/poster.html)
 #   assets/di-film-highlight.webp             silent loop for the README
 # Run it after `node render.mjs`. Needs ffmpeg with libx264 and libwebp.
 set -euo pipefail
@@ -11,12 +11,11 @@ FILM=$ROOT/apps/studio/public/film
 mkdir -p "$FILM"
 
 [ -f out/launch-film.mp4 ] || { echo "out/launch-film.mp4 is missing. Run: node render.mjs"; exit 1; }
-[ -f out/poster.jpg ] || node render.mjs --poster
 
 # Web cut: same picture and sound, compressed for the page.
 ffmpeg -y -loglevel error -i out/launch-film.mp4 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
   -movflags +faststart -c:a aac -b:a 128k "$FILM/launch-film.mp4"
-cp out/poster.jpg "$FILM/poster.jpg"
+node poster/poster.mjs
 
 # README highlight: one beat from each act, in order, ending on the end card. Times are seconds into the film;
 # change them here if timeline.json moves the acts.
