@@ -3,7 +3,7 @@
  * No model is asked. DI re-plans the tokens for the same direction and renders the same content, so a change in the
  * theme panel lands in well under a second and keeps every word.
  */
-import { kindById } from '@/lib/prompt';
+import { kindById, fluidKind } from '@/lib/prompt';
 import { canCompose, compose, readStyle, replans, restyle, type Content } from '@/lib/compose';
 import { gradientPartner, resolveFill } from '@/lib/compose/theme';
 import { planDesign } from '@/lib/engine/engine.mjs';
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const index = Math.min(Math.max(body.concept ?? 0, 0), plan0.concepts.length - 1);
     let concept = plan0.concepts[index];
     if (replans(style)) ({ concept } = restyle(body.brief, concept, index, style));
-    const html = retheme(body.html, { ...concept, css: `${concept.css}\n${themeCss(concept, style)}` }, kindById(kind)?.responsive);
+    const html = retheme(body.html, { ...concept, css: `${concept.css}\n${themeCss(concept, style)}` }, fluidKind(kindById(kind)));
     return Response.json({
       html,
       content: { agent: true, ...(Object.keys(style).length ? { style } : {}) },

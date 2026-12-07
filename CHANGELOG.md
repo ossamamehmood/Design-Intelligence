@@ -14,6 +14,10 @@
 - **No empty slots.** Told never to invent prices, a model sometimes kept the price slot and dropped the number, so a plan read only "/month". Empty price slots now say "Custom quote", the brief tells models to write honest words wherever a fact is missing, and the model race marks down a design that leaves one empty.
 - **Words no longer run together.** `<strong>Payroll support</strong><span>Track hours</span>` read "Payroll supportTrack hours". DI puts a space where one element ends a word or sentence and the next starts a capitalised one.
 - **No lonely last card.** Three plans in a two-column grid left one card alone on its own row. On desktop the guard now picks a column count that fills the rows.
+- **Dashboards and app screens fill their canvas.** A dashboard came back almost empty: the guard had split its app shell into two columns, and the model's own body grid squeezed the whole shell into a 64 px row. Dashboards and app screens now count as fixed canvases, the guard leaves hand-placed grids alone, and a shell squeezed into one short grid row gets the full height back.
+- **Ad sets keep all five sizes.** The brief told the model to lock the page at 1200x1080 while also asking for five stacked ad sizes, so the five ads were crushed into one screen on top of each other. The brief now asks for a page that grows, and stacked frames in any design (ad sets, decks, carousels) keep their own size.
+- **Headlines stay readable while a photo loads.** A slow photo left white headline copy on a pale placeholder, unreadable for up to a minute. The placeholder now turns dark when the copy over it is light, any line that still fails flips colour, and every line is judged again against the real photo once it arrives.
+- **Cards stop cutting off their prices.** A product card with a fixed height and hidden overflow hid its own price line. Small cards that cut off their text now grow to fit it. Long words and numbers also wrap instead of spilling out of chat bubbles and narrow boxes.
 
 ## 3.4.0
 

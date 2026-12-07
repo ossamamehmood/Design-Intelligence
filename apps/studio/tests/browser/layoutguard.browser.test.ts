@@ -50,3 +50,44 @@ test('the guard frees a squeezed heading, cleans an unstyled toggle and shuts a 
     await b.close();
   }
 });
+
+test('a page shell squeezed into a short grid row fills the canvas, and a placed shell is not split into columns', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    const shell = `<!doctype html><html><head><style>*{box-sizing:border-box}html,body{width:1440px;height:900px;margin:0;overflow:hidden}
+body{display:grid;grid-template-rows:64px 1fr}.app{display:grid;grid-template-rows:64px 1fr;grid-template-columns:1fr}
+.top{grid-row:1;grid-column:1;height:64px}main{grid-row:2;grid-column:1;overflow-y:auto;padding:40px}.k{height:300px}</style></head>
+<body><div class="app"><nav class="top">Ember</nav><main><h1>Ember sales performance</h1><div class="k">KPI</div><div class="k">Chart</div></main></div></body></html>`;
+    await p.setContent(withLayoutGuard(shell, false), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.body.hasAttribute('data-di-fix'), null, { timeout: 5000 });
+    const r = await p.evaluate(() => ({ main: document.querySelector('main')!.getBoundingClientRect().height, nav: document.querySelector('nav')!.getBoundingClientRect().width }));
+    assert.ok(r.main > 700, `main fills the canvas (${r.main}px)`);
+    assert.equal(r.nav, 1440, 'the top bar spans the canvas');
+    await p.setContent(withLayoutGuard(shell), { waitUntil: 'load' });
+    await p.waitForTimeout(1500);
+    assert.equal(await p.evaluate(() => document.querySelector('.app')!.hasAttribute('data-di-cols')), false, 'a placed shell keeps one column');
+  } finally {
+    await b.close();
+  }
+});
+
+test('a small card with a fixed height grows to show the price it was cutting off', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
+    const card = `<!doctype html><html><head><style>body{margin:0;font:16px sans-serif}.card{width:200px;height:120px;overflow:hidden;padding:12px}.ph{height:90px;background:#ddd}</style></head>
+<body><div class="card"><div class="ph"></div><h3>Kenya AA</h3><p class="price">£16 / 250g</p></div></body></html>`;
+    await p.setContent(withLayoutGuard(card, false), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.querySelector('[data-di-fix~="unclip"]'), null, { timeout: 5000 });
+    const r = await p.evaluate(() => {
+      const c = document.querySelector('.card')!.getBoundingClientRect(), q = document.querySelector('.price')!.getBoundingClientRect();
+      return { inside: q.bottom <= c.bottom + 1 };
+    });
+    assert.ok(r.inside, 'the price sits inside the card');
+  } finally {
+    await b.close();
+  }
+});
