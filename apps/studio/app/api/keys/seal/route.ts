@@ -4,11 +4,16 @@
  * or logged here.
  */
 import { sealKey, keyTail } from '@/lib/keySeal';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+const perMinute = limiter(30, 60_000);
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
+  const limited = overLimit(req, perMinute);
+  if (limited) return limited;
   const body = (await req.json().catch(() => ({}))) as { keys?: Array<{ id?: unknown; key?: unknown }> };
   const list = Array.isArray(body.keys) ? body.keys.slice(0, 20) : [];
   const out = list

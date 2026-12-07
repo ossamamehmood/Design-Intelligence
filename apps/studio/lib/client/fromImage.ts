@@ -2,7 +2,7 @@
  * Image to design in the browser: sends the picture to /api/from-image, then cuts each photo the rebuild marked
  * (data-di-crop, in percent of the original) out of the original picture, so the design keeps the real photos.
  */
-import { readCrop } from '../fromImage';
+import { readCrop } from '../crop';
 
 const load = (url: string) =>
   new Promise<HTMLImageElement>((ok, no) => {

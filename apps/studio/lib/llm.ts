@@ -4,6 +4,7 @@
  * Keys arrive per request and are never stored or logged.
  */
 import type { Candidate, Provider } from './providers';
+import { pinnedFetch } from './netGuard';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -156,14 +157,14 @@ async function* streamOnce(
   let res: Response;
   try {
     if (c.provider.wire === 'anthropic') {
-      res = await fetch(`${base}/messages`, {
+      res = await pinnedFetch(`${base}/messages`, {
         method: 'POST',
         signal,
         headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01' },
         body: JSON.stringify({ model: c.model, max_tokens: maxTokens, system, messages, stream: true }),
       });
     } else if (c.provider.wire === 'gemini') {
-      res = await fetch(`${base}/models/${encodeURIComponent(c.model)}:streamGenerateContent?alt=sse`, {
+      res = await pinnedFetch(`${base}/models/${encodeURIComponent(c.model)}:streamGenerateContent?alt=sse`, {
         method: 'POST',
         signal,
         headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key },
@@ -182,7 +183,7 @@ async function* streamOnce(
         body.max_tokens = maxTokens;
         body.temperature = temperature;
       }
-      res = await fetch(c.provider.chatUrl ?? `${base}/chat/completions`, { method: 'POST', signal, headers: openaiHeaders(c), body: JSON.stringify(body) });
+      res = await pinnedFetch(c.provider.chatUrl ?? `${base}/chat/completions`, { method: 'POST', signal, headers: openaiHeaders(c), body: JSON.stringify(body) });
     }
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
@@ -236,7 +237,7 @@ export async function listModelsMeta(p: Provider, key: string, baseUrl?: string,
   const base = (p.id === 'custom' ? baseUrl ?? '' : p.baseUrl).replace(/\/$/, '');
   const ctx = (m: any) => Number(m.context_length ?? m.context_window ?? m.max_context_length ?? m.top_provider?.context_length ?? m.inputTokenLimit) || undefined;
   if (p.modelsUrl) {
-    const r = await fetch(p.modelsUrl, { signal });
+    const r = await pinnedFetch(p.modelsUrl, { signal });
     if (!r.ok) await fail(r);
     const j: any = await r.json();
     const arr: any[] = Array.isArray(j) ? j : j.data ?? j.models ?? [];
@@ -244,10 +245,10 @@ export async function listModelsMeta(p: Provider, key: string, baseUrl?: string,
     return arr.filter((m) => !m.tier || m.tier === 'anonymous').map((m) => ({ id: String(m.id ?? m.name), context: ctx(m), meta: m }));
   }
   let res: Response;
-  if (p.wire === 'anthropic') res = await fetch(`${base}/models?limit=100`, { signal, headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' } });
-  else if (p.wire === 'gemini') res = await fetch(`${base}/models?pageSize=200`, { signal, headers: { 'x-goog-api-key': key } });
-  else if (p.id === 'github') res = await fetch('https://models.github.ai/catalog/models', { signal, headers: { authorization: `Bearer ${key}`, accept: 'application/vnd.github+json' } });
-  else res = await fetch(`${base}/models`, { signal, headers: key ? { authorization: `Bearer ${key}` } : {} });
+  if (p.wire === 'anthropic') res = await pinnedFetch(`${base}/models?limit=100`, { signal, headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' } });
+  else if (p.wire === 'gemini') res = await pinnedFetch(`${base}/models?pageSize=200`, { signal, headers: { 'x-goog-api-key': key } });
+  else if (p.id === 'github') res = await pinnedFetch('https://models.github.ai/catalog/models', { signal, headers: { authorization: `Bearer ${key}`, accept: 'application/vnd.github+json' } });
+  else res = await pinnedFetch(`${base}/models`, { signal, headers: key ? { authorization: `Bearer ${key}` } : {} });
   if (!res.ok) await fail(res);
   const j: any = await res.json();
   if (p.wire === 'gemini')

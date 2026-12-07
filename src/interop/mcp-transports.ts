@@ -87,7 +87,8 @@ function decodeHeaderValue(v: string | undefined): string | undefined {
 }
 
 export function originAllowed(origin: string | undefined, extra: string[]): boolean {
-  if (!origin || origin === 'null') return true;
+  if (!origin) return true;
+  if (origin === 'null') return false; // a sandboxed frame or a file: never trusted
   try {
     const host = new URL(origin).hostname;
     if (['localhost', '127.0.0.1', '::1', '[::1]'].includes(host)) return true;

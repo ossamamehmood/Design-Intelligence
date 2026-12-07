@@ -29,6 +29,7 @@ import { GLOBAL_BRAND_SYSTEMS } from './research/brand-systems.js';
 import { buildHonestDashboard } from './capabilities/capability-matrix.js';
 import { STUDIO_HTML } from './studio-ui.js';
 import type { WorkflowKind } from './production/multi-discipline.js';
+import { AuthThrottle, FILES_CSP, MIN_TOKEN, hostAllowed, isJson, originAllowed, readProduceBody } from './serverGuards.js';
 
 const rt = new DIRuntime();
 void refreshLearnedModel(); // keep DI's community model fresh, in the background
@@ -38,7 +39,22 @@ const PORT = Number(process.env.DI_PORT ?? config.port);
 const TOKEN = process.env.DI_API_TOKEN ?? '';
 const LOOPBACK = ['127.0.0.1', 'localhost', '::1'].includes(HOST);
 const ALLOWED_ORIGINS = (process.env.DI_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+const ALLOWED_HOSTS = (process.env.DI_ALLOWED_HOSTS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+if (process.env.DI_PUBLIC_URL) {
+  try {
+    ALLOWED_HOSTS.push(new URL(process.env.DI_PUBLIC_URL).host);
+  } catch {
+    /* an unreadable public URL adds no host */
+  }
+}
 const MAX_BODY = 2 * 1024 * 1024;
+const throttle = new AuthThrottle();
+let warnedPathToken = false;
+
+if (TOKEN && TOKEN.length < MIN_TOKEN) {
+  console.error(`DI_API_TOKEN is ${TOKEN.length} characters; use at least ${MIN_TOKEN}. One way: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`);
+  process.exit(1);
+}
 
 if (!LOOPBACK && !TOKEN) {
   console.error(`Refusing to listen on ${HOST} without DI_API_TOKEN. Set a long random token, or keep DI_HOST=127.0.0.1 and use a tunnel that adds authentication.`);
@@ -59,7 +75,14 @@ function safeEqual(a: string, b: string): boolean {
 function authorize(req: http.IncomingMessage, pathname: string): { path: string; prefix: string } | null {
   if (pathname === '/healthz' || pathname === '/llms.txt') return { path: pathname, prefix: '' };
   const m = pathname.match(/^\/t\/([^/]+)(\/.*)?$/);
-  if (m) return TOKEN && safeEqual(decodeURIComponent(m[1]), TOKEN) ? { path: m[2] ?? '/', prefix: `/t/${m[1]}` } : null;
+  if (m) {
+    if (!TOKEN || !safeEqual(decodeURIComponent(m[1]), TOKEN)) return null;
+    if (!warnedPathToken) {
+      warnedPathToken = true;
+      console.warn('  Note: the token is being sent in the URL (/t/<token>/). URLs end up in history and logs; prefer the Authorization: Bearer header.');
+    }
+    return { path: m[2] ?? '/', prefix: `/t/${m[1]}` };
+  }
   if (!TOKEN) return { path: pathname, prefix: '' };
   const auth = String(req.headers.authorization ?? '');
   return auth.startsWith('Bearer ') && safeEqual(auth.slice(7).trim(), TOKEN) ? { path: pathname, prefix: '' } : null;
@@ -100,12 +123,22 @@ function fileUrl(base: string, abs: string): string | undefined {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', 'http://local');
+    // DNS rebinding: a page that points its own name at this machine still sends its own name as Host.
+    if (!hostAllowed(req.headers.host, { token: Boolean(TOKEN), extra: ALLOWED_HOSTS })) return json(res, 421, { error: 'Unknown host. Add it to DI_ALLOWED_HOSTS, or set DI_API_TOKEN.' });
+    // Another website calling this server from someone's browser.
+    if (!originAllowed(req.headers.origin, req.headers.host, ALLOWED_ORIGINS)) return json(res, 403, { error: 'Origin not allowed.' });
+    const ip = req.socket.remoteAddress ?? '';
+    if (throttle.blocked(ip)) return json(res, 429, { error: 'Too many failed attempts. Try again in a minute.' });
     const auth = authorize(req, url.pathname);
     if (!auth) {
+      throttle.fail(ip);
       res.writeHead(401, { 'WWW-Authenticate': 'Bearer' });
       res.end('Unauthorized');
       return;
     }
+    if (TOKEN) throttle.ok(ip);
+    // A JSON body, declared as such: a cross-site page can only send this after a preflight this server never grants.
+    if (req.method === 'POST' && auth.path !== '/mcp' && !isJson(req.headers['content-type'])) return json(res, 415, { error: 'Send the body as JSON with Content-Type: application/json.' });
     const p = auth.path;
     const base = baseUrl(req, auth.prefix);
 
@@ -152,13 +185,14 @@ const server = http.createServer(async (req, res) => {
         res.end('Not found');
         return;
       }
-      if (fs.statSync(file).isDirectory()) file = path.join(file, 'review.html');
-      if (!fs.existsSync(file)) {
+      if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'review.html');
+      if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
         res.writeHead(404);
         res.end('Not found');
         return;
       }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com data:; img-src 'self' data:; script-src 'self' 'unsafe-inline'" });
+      // Deliverables are model-written: their scripts run in an opaque origin, so they cannot call this API as the page.
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': FILES_CSP });
       fs.createReadStream(file).pipe(res);
       return;
     }
@@ -175,8 +209,9 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, searchKnowledge(rt.store, url.searchParams.get('q') ?? '', { limit: 10, domains: ['global', 'technical'] }));
     }
     if (req.method === 'POST' && p === '/api/produce') {
-      const body = JSON.parse((await readBody(req)) || '{}') as { workflow?: WorkflowKind; title?: string; description?: string };
-      const resObj = await executeAutonomousProject({ config, store: rt.store, orchestrator: new DIOrchestrator(rt.store, rt.skills), brief: { title: body.title || 'DI Autonomous Deliverable', description: body.description || 'Design deliverable' }, workflow: body.workflow || 'saas-product', renderInBrowser: true });
+      const body = readProduceBody(await readBody(req));
+      if (!body) return json(res, 400, { error: 'Send {"workflow", "title", "description"} as JSON; workflow must be a known DI workflow.' });
+      const resObj = await executeAutonomousProject({ config, store: rt.store, orchestrator: new DIOrchestrator(rt.store, rt.skills), brief: { title: body.title, description: body.description }, workflow: body.workflow as WorkflowKind, renderInBrowser: true });
       return json(res, 200, resObj);
     }
     if (req.method === 'GET' && (p === '/' || p === '/studio')) {
@@ -186,7 +221,10 @@ const server = http.createServer(async (req, res) => {
     }
     json(res, 404, { error: 'Not found' });
   } catch (err) {
-    json(res, 500, { error: (err as Error).message });
+    // The detail (it can hold file paths) goes to this console, the caller gets an id to match it.
+    const id = crypto.randomBytes(4).toString('hex');
+    console.error(`[${id}]`, err);
+    if (!res.headersSent) json(res, (err as Error).message === 'Request body too large' ? 413 : 500, { error: 'Something went wrong on the DI server.', id });
   }
 });
 

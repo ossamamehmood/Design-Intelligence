@@ -5,11 +5,16 @@
  */
 import { fetchSite } from '@/lib/userRef';
 import { kitDesignMd, kitFromFile, kitFromPage, withScheme } from '@/lib/brandKit';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+const perMinute = limiter(20, 60_000);
 
 export const runtime = 'nodejs';
 export const maxDuration = 40;
 
 export async function POST(req: Request) {
+  const limited = overLimit(req, perMinute);
+  if (limited) return limited;
   let body: { url?: unknown; file?: { name?: unknown; text?: unknown } };
   try {
     body = await req.json();

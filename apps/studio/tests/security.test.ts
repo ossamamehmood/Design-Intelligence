@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isPrivateIp, publicShape, publicUrl, providerUrlOk } from '../lib/netGuard';
+import { isPrivateIp, publicShape, publicUrl, providerUrlOk, publicLookup, guardedFetch } from '../lib/netGuard';
 
 test('private and special addresses are never public', () => {
   for (const ip of ['127.0.0.1', '10.1.2.3', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:127.0.0.1', '::ffff:169.254.169.254'])
@@ -29,4 +29,25 @@ test('custom model endpoints on private addresses are refused in production', as
     if (allow === undefined) delete process.env.DI_ALLOW_PRIVATE_PROVIDERS; else process.env.DI_ALLOW_PRIVATE_PROVIDERS = allow;
     (process.env as Record<string, string>).NODE_ENV = env as string;
   }
+});
+
+test('the connection lookup refuses private answers, so a rebinding DNS server cannot slip past the check', async () => {
+  const one = await new Promise<{ err: unknown }>((r) => publicLookup('localhost', {}, (err) => r({ err })));
+  assert.match(String((one.err as Error)?.message), /private address/);
+  const all = await new Promise<{ err: unknown; v: unknown }>((r) => publicLookup('localhost', { all: true }, (err, v) => r({ err, v })));
+  assert.ok(all.err);
+  assert.deepEqual(all.v, []);
+});
+
+test('guarded fetches are HTTPS-only by default', async () => {
+  await assert.rejects(guardedFetch(new URL('http://example.com/')), /not a public address/);
+});
+
+test('a flood of new addresses cannot reset the rate limit for one that is over it', async () => {
+  const { limiter } = await import('../lib/rateLimit');
+  const allow = limiter(2, 60_000, 50);
+  assert.ok(allow('a') && allow('a'));
+  assert.equal(allow('a'), false);
+  for (let i = 0; i < 500; i++) allow('x' + i);
+  assert.equal(allow('a'), false);
 });

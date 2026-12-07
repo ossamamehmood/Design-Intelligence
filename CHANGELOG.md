@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Security
+These come from an outside security audit. Every finding was checked against the code first; the ones that held up are fixed here.
+- **The local server can't be driven by a website you visit.** `di serve` now refuses requests whose Host is not a local name (unless it runs with a token), refuses cross-site and sandboxed (`Origin: null`) callers, and only accepts JSON on POST, so a page in your browser can no longer post plain-text forms to it or reach it through DNS rebinding. Wrong tokens are throttled, a token must be at least 32 characters, files it serves run sandboxed, and errors return a short message with a reference id instead of internals. `DI_ALLOWED_HOSTS` adds names when you run it behind a proxy.
+- **Skill scripts run only as approved.** Approving a skill now records a fingerprint of each script. If a script changes afterwards, DI refuses to run it until it is approved again, and a script name can no longer point outside the skill's folder. The docs now say plainly that scripts run as a separate process, not in an OS sandbox.
+- **Outbound requests can't be tricked into private networks.** The Studio checked that a reference site or custom model address was public, then connected by name again, which a DNS server could answer differently the second time. The check now happens inside the connection, so it reaches exactly the address that passed. Reference fetches are HTTPS-only, and development mode no longer allows private addresses by default (`DI_ALLOW_PRIVATE_PROVIDERS=1` still does).
+- **Studio pages can't be framed by other sites,** and HTTPS is enforced with HSTS. Shared and published designs stay embeddable. Voice briefs work again: the microphone was blocked by the page's own permissions policy.
+- **Rate limits on the routes that had none:** key checks, key sealing, MCP tool calls, restyle, brand kit and skill check. A flood of new addresses can no longer reset everyone's limits.
+- **CI actions are pinned to exact commits,** and a test fails CI when a module the Studio copies from the CLI drifts from its source.
 - **Your own API keys are write-only.** When you add a paid key, DI checks it once, seals it with a server-only secret (AES-256-GCM) and keeps only the sealed copy in your browser. Nobody can read it back, you included: the keys panel shows `***` and the last three characters, and the only things you can do are re-check, disable or remove it. The server opens a sealed key only for the request that uses it and never stores or logs it. Keys saved before this change are sealed automatically the next time you open Studio.
 
 ### Design quality

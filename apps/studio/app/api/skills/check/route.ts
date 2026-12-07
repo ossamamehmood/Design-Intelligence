@@ -3,11 +3,16 @@
  * security scan. No model is involved, so it is instant and has no daily limit.
  */
 import { getText, lintSkill, rawSkillUrl } from '@/lib/skillBuilder';
+import { limiter, overLimit } from '@/lib/rateLimit';
+
+const perMinute = limiter(20, 60_000);
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
+  const limited = overLimit(req, perMinute);
+  if (limited) return limited;
   let body: { skill?: unknown; url?: unknown };
   try {
     body = (await req.json()) as typeof body;

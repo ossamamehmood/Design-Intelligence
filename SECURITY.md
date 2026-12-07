@@ -21,7 +21,7 @@ DI runs on your machine, renders untrusted-looking content in a real browser, ta
 | Leave `DI_LLM_PROVIDER` empty until you want an AI model | Keys in the environment do nothing until you opt in |
 | Set a 40+ character `DI_API_TOKEN` before any non-localhost bind or tunnel | DI refuses network binds without one |
 | Stop tunnels when you're done | Anyone with the tunnel URL and token can use your DI |
-| Read a third-party skill before `di skills approve` | Approval lets its scripts run (sandboxed) |
+| Read a third-party skill before `di skills approve` | Approval lets those exact scripts run as you: a separate process with no API keys in its environment and a temp folder, but not OS isolation (it can read your files and use the network). A script that changes afterwards is refused until you approve it again. |
 | Replace sample copy, metrics and testimonials before publishing | DI generates them as clearly labelled samples |
 
 ## Data separation
