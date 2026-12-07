@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 3.5.0
+
+Your brief now picks the skills it needs, every design gets a craft pass, an outside security audit is fixed, and the site has its own scrollbar.
+
+### Design quality
+- **Your brief picks the right skills.** The Studio reads the brief for what it asks: scroll-driven or pointer motion, a 3D product viewer, a floor plan or a house, or a site "like" one you name. When it finds one, the matching skill's few strongest rules go into the design prompt, so the model builds a scroll story with a still fallback, 3D in plain CSS or SVG with no outside libraries, a plan with real proportions, or a page that takes a site's system without copying its words. Briefs that ask for none of these are untouched.
+- **A craft pass on every design.** Long headings wrap inside their box instead of running off a phone screen, every animation and transition respects reduced motion, and `transition: all` is rewritten to the properties that are cheap to animate (colour, opacity, transform, shadow, filter), so hovering a card no longer animates its layout.
+- **Three new tells.** DI now flags italic accent words dropped into every heading (the most common AI habit on landing pages right now), vague proof such as "trusted by leading teams" or "join 10,000+ users" with nothing behind it, and animations that move width, height, top, left, margins or padding instead of transforms. The model race marks them down and the critic sees them.
+BENCH_PLACEHOLDER
 
 ### Skills
 - **Nine new skills in the library (886 vetted now).** Site teardowns (clone a site's colours, fonts and motion into a template, remix one, rebuild a page from its DOM, pull out a site's shader effect), scroll and pointer motion, code-only motion design, real 3D models on a web page from Blender (whole or by parts), and a floor plan turned into a 3D house. Every file went through DI's scan first; a few setup files that mention keychains and the upstream test and install scripts were left out. The Blender skills are guidance only: DI's server doesn't run Blender, so your own AI follows them on your machine.
@@ -53,7 +61,11 @@ These come from an outside security audit. Every finding was checked against the
 - **Edits take seconds, not minutes.** Asking for a change to a landing page used to make the model rewrite the whole page, which took as long as the first design and could stop halfway. A change to a full page now comes back as small find-and-replace edits that DI applies to the page you already have, so everything you didn't ask about stays exactly as it was. In testing, a new headline and a new testimonial section each took 10 to 12 seconds on a free model, against 163 seconds for the first design. If the model sends a whole page instead, DI uses that. To add a section, the model now edits one nearby line instead of copying the whole section it sits next to, which took an insert on production from 149 seconds down to 5.
 - **The critic gets three tries.** Because fixes are now quick, the visual critic can make up to three passes on a design instead of two, and also polishes designs it rates 7 out of 10. A fix is still kept only when the critic rates it higher.
 
+### Site
+- **A branded scrollbar on every page.** A slim pill in DI's cyan to violet to magenta gradient on a quiet track, a lighter ramp in the light theme, a wider rail for the page itself, and a solid accent colour in Firefox.
+
 ### Tooling
+- di-bench has a `--set skills` group of four briefs that should call in a skill (scroll story, 3D viewer, floor plan, a site "like" another), to measure brief-picked skills on their own.
 - di-bench opens fixed canvases at their real height, waits for reveal animations before the screenshot, and saves each design's HTML next to its screenshot.
 
 ## 3.4.0
