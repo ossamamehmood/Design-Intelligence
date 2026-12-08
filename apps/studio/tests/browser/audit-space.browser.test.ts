@@ -6,7 +6,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { withBridge } from '../../lib/client/bridge';
 
-async function audit(html: string, width: number, height: number) {
+type Audit = { score: number; issues: Array<{ rule: string; sev: string; msg: string }> };
+
+async function audit(html: string, width: number, height: number): Promise<Audit> {
   const { chromium } = require('playwright');
   const b = await chromium.launch();
   try {
@@ -15,7 +17,7 @@ async function audit(html: string, width: number, height: number) {
     await p.waitForTimeout(400);
     return await p.evaluate(
       () =>
-        new Promise<{ score: number; issues: Array<{ rule: string; sev: string; msg: string }> }>((resolve) => {
+        new Promise<Audit>((resolve) => {
           addEventListener('message', (e) => { const m = (e as MessageEvent).data; if (m?.__di && m.type === 'audit' && typeof m.score === 'number') resolve(m); });
           postMessage({ __di: 1, type: 'audit' }, '*');
         })
