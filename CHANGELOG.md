@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Design quality
+- **Every word readable.** Low-contrast text was the audit's most common note after empty space: pale grey captions, labels and nav links that fail WCAG AA. The layout guard now fixes it inside the design itself, so the preview, exports and published pages all get it: text that fails AA on a solid background moves to the nearest colour of the same hue, toward black or white, that passes. It only acts where the background is certain. Text on a photo, a gradient, a blend or another layer (a card or shape behind it) is left as the designer made it, and so is gradient text. On 16 saved designs re-guarded both ways, the rendered audit went from 81.3 to 86.6 on average, nine improved and none got worse.
+- **Colours in any format.** The audit and the contrast fix read colours by painting them on one pixel, so `oklch`, `lab` and `color()` backgrounds and text, which modern CSS uses more and more, are measured correctly. Before, an `oklch` background was read as transparent, and an `oklch` text colour was skipped.
 - **A closed menu is not a broken page.** Many landing pages park their phone menu just off the right edge of the screen until it is opened. The Studio's check counted those hidden links as text cut off the canvas and the page as scrolling sideways, both serious, so DI ran its automatic fix pass on a page that was fine. The check now treats a fixed panel parked wholly off-screen as hidden, and reports sideways overflow only when the page really scrolls sideways. On the landing page that showed it, the audit went from 41 to 69; on 15 other saved designs nothing changed, and a row that really is too wide is still reported.
 
 ## 3.6.1

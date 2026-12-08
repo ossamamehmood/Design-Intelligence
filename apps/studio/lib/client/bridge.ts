@@ -13,7 +13,8 @@ export function bridgeScript(origin: string): string {
 var ORIGIN=${JSON.stringify(origin)};
 function post(m){parent.postMessage(Object.assign({__di:1},m),'*')}
 function rgb(s){var m=s&&s.match(/rgba?\\(([^)]+)\\)/);if(!m){return null}var p=m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
-function cssColor(s){var c=document.createElement('canvas').getContext('2d');c.fillStyle='#000';c.fillStyle=s;var v=c.fillStyle;if(v[0]==='#'){return{r:parseInt(v.slice(1,3),16),g:parseInt(v.slice(3,5),16),b:parseInt(v.slice(5,7),16),a:1}}return rgb(v)}
+// Any CSS colour (rgb, hex, oklch, lab, color()) painted on one pixel and read back as sRGB.
+var _cx=null;function cssColor(s){if(!s||s==='transparent')return{r:0,g:0,b:0,a:0};if(!_cx){var cn=document.createElement('canvas');cn.width=cn.height=1;_cx=cn.getContext('2d',{willReadFrequently:true})}_cx.clearRect(0,0,1,1);_cx.fillStyle='rgba(0,0,0,0)';_cx.fillStyle=s;_cx.fillRect(0,0,1,1);var d=_cx.getImageData(0,0,1,1).data;return{r:d[0],g:d[1],b:d[2],a:d[3]/255}}
 function lum(c){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)}
 function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
 function mix(top,bot){var a=top.a;return{r:top.r*a+bot.r*(1-a),g:top.g*a+bot.g*(1-a),b:top.b*a+bot.b*(1-a),a:1}}
