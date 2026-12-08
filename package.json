@@ -1,6 +1,6 @@
 {
   "name": "design-intelligence",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "description": "DESIGN INTELLIGENCE (DI): an autonomous design studio for any AI. Brief in; brand identity, websites, apps, design systems, social, print, motion out, rendered, accessibility-audited and auto-fixed. MCP, REST/OpenAPI and function-calling interfaces for Claude, ChatGPT, Gemini, DeepSeek, GLM, Qwen, Kimi, Mistral, Llama and more.",
   "type": "module",
   "private": true,

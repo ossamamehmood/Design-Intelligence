@@ -51,6 +51,7 @@ export function speedPoints(seconds: number): number {
 }
 
 const WEAK_FOR_PAGES = new Set(['chat-at:default']);
+const WEAK_EVERYWHERE = new Set(['ovh:Meta-Llama-3_3-70B-Instruct']);
 const PAGE_KINDS = new Set(['landing', 'app', 'dashboard', 'mobile', 'email', 'deck', 'system']);
 
 export interface RankParts { prior: number; measured: number; live: number; learned: number; explore: number; total: number }
@@ -60,8 +61,8 @@ export interface RankParts { prior: number; measured: number; live: number; lear
  *  (di-bench 3.6: about a third of designs, the lowest scores of any model). */
 export const WEAK_QUALITY = 65;
 export function isWeakModel(provider: string, model: string, kind: string): boolean {
-  // Measured weak in every format on di-bench (2026-12-08: about 57 to 63 against about 72 for the others).
-  if (WEAK_FOR_PAGES.has(`${provider}:${model}`)) return true;
+  // Measured weak in every format on di-bench (2026-12-08: about 40 to 63 against about 72 for the others).
+  if (WEAK_FOR_PAGES.has(`${provider}:${model}`) || WEAK_EVERYWHERE.has(`${provider}:${model}`)) return true;
   const m = measuredFor(provider, model);
   const q = m?.kinds?.[kind]?.quality ?? m?.quality;
   return q != null && q < WEAK_QUALITY;
