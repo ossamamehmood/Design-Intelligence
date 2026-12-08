@@ -191,3 +191,28 @@ test('text below AA contrast on a solid background is darkened or lightened; tex
     await b.close();
   }
 });
+
+test('tiny text on a graphic canvas grows to the floor unless it would spill or collide', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+    const post = `<!doctype html><html><head><style>*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1350px;overflow:hidden;font:12px sans-serif}
+.hook{font-size:120px;margin:80px}.cap{margin:0 80px}.chip{position:absolute;left:80px;bottom:80px;width:90px;height:20px;overflow:hidden;white-space:nowrap;font-size:12px}
+.big{font-size:40px;margin:0 80px}</style></head><body><h1 class="hook">Bake it</h1><p class="cap">Crumb and Co, Leeds</p><p class="big">Join the loaf list</p>
+<div class="chip">Sourdough Saturdays</div></body></html>`;
+    await p.setContent(withLayoutGuard(post, false, 22), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.querySelector('[data-di-fix~="small"]'), null, { timeout: 5000 });
+    const r = await p.evaluate(() => ({
+      cap: parseFloat(getComputedStyle(document.querySelector('.cap')!).fontSize),
+      chip: parseFloat(getComputedStyle(document.querySelector('.chip')!).fontSize),
+      big: /small/.test(document.querySelector('.big')!.getAttribute('data-di-fix') || ''),
+    }));
+    assert.equal(r.cap, 22, 'a 12px caption reads at the floor');
+    assert.equal(r.chip, 12, 'a label in a clipped chip stays as it was rather than spill');
+    assert.equal(r.big, false, 'text above the floor is not raised');
+    await p.setContent(withLayoutGuard(post, false), { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.cap')!).fontSize)), 12, 'no floor without one for the format');
+  } finally { await b.close(); }
+});

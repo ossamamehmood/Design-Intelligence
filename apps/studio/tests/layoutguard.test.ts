@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { repairCss, repairStyles } from '../lib/cssRepair';
-import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT, GUARD_CSS } from '../lib/layoutGuard';
+import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT, GUARD_CSS, READABLE_MIN } from '../lib/layoutGuard';
 import { extractHtml, finishAgentHtml, forModel } from '../lib/prompt';
 import { scoreDesign } from '../lib/quality';
 import { textFreePhoto } from '../lib/compose/kit';
@@ -84,7 +84,7 @@ test('a photo asked to show a screen becomes a text-free scene', () => {
 
 test('the guard keeps big headings from splitting a word across lines', () => {
   // Order matters: after the steps that size headings (scale, fit, heads), before buttons.
-  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip,ink\]/);
+  assert.match(GUARD_SCRIPT, /\[scale,small,fit,slides,heads,unbreak,fill,buttons,shut,unclip,ink\]/);
   // It looks for a word whose pieces land on two lines, lifts a percentage max-width first, then shrinks in steps,
   // and restores the heading when neither helps.
   assert.match(GUARD_SCRIPT, /function split\(el\)/);
@@ -115,4 +115,13 @@ test('slides stay stacked whatever a model scripts, and an app shell locked to t
   assert.match(GUARD_CSS, /\[data-di-fix~="wrap"\]\{flex-wrap:wrap!important/);
   assert.match(GUARD_SCRIPT, /\[nav,cols,orphans,narrow,page\]/);
   assert.match(GUARD_CSS, /\[data-di-fix~="scroll"\]\{overflow-y:auto!important/);
+});
+
+test('graphic canvases carry their readable text floor to the guard, pages and other canvases do not', () => {
+  assert.match(withLayoutGuard('<html><head></head><body></body></html>', false, 22), /<script data-di-guard data-di-fixed data-di-min="22">/);
+  assert.doesNotMatch(withLayoutGuard('<html><head></head><body></body></html>', true, 22), /<script[^>]*data-di-min=/);
+  assert.doesNotMatch(withLayoutGuard('<html><head></head><body></body></html>', false), /<script[^>]*data-di-min=/);
+  assert.doesNotMatch(withoutLayoutGuard(withLayoutGuard('<html><head></head><body></body></html>', false, 22)), /data-di-guard/);
+  assert.equal(READABLE_MIN.social, 22);
+  assert.equal(READABLE_MIN.deck, undefined, 'decks and app boards keep their own small print');
 });

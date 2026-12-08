@@ -77,6 +77,7 @@ button[data-di-fix~="unfam"]{font-family:inherit!important}
 
 export const GUARD_SCRIPT = `<script data-di-guard>(function(){
 var FIXED=!!(document.currentScript&&document.currentScript.hasAttribute('data-di-fixed'));
+var MIN=FIXED?+(document.currentScript.getAttribute('data-di-min')||0):0;
 function vis(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.display!=='none'&&cs.visibility!=='hidden'}
 function mark(el,f){var v=(el.getAttribute('data-di-fix')||'').split(' ').filter(Boolean);if(v.indexOf(f)<0){v.push(f);el.setAttribute('data-di-fix',v.join(' '))}}
 function own(sheet){var n=sheet.ownerNode;return n&&n.hasAttribute&&(n.hasAttribute('data-di-guard')||/^di-/.test(n.id||''))}
@@ -112,6 +113,20 @@ function scale(){if(!FIXED)return;var items=[];[].forEach.call(document.body.que
  var w={};items.forEach(function(x){w[x.fs]=(w[x.fs]||0)+x.n});var body=+Object.keys(w).filter(function(k){return +k<40}).sort(function(a,b){return w[b]-w[a]})[0]||16;var floor=Math.max(body*1.45,22);
  var ds=Object.keys(w).map(Number).filter(function(f){return f>=floor}).sort(function(a,b){return b-a});if(ds.length<=3)return;var L1=ds[0],L3=ds[ds.length-1],mid=ds.filter(function(f){return f<=L1/1.3&&f>L3});var L2=mid.length?mid.sort(function(a,b){return w[b]-w[a]})[0]:null;var lv=[L1].concat(L2?[L2]:[]).concat([L3]);
  items.forEach(function(x){if(x.fs<floor||lv.indexOf(x.fs)>=0)return;var to=lv.filter(function(l){return l<x.fs})[0];if(!to)return;x.el.style.setProperty('--di-fs',to+'px');mark(x.el,'scale')})}
+// Text too small to read where the graphic is seen (a post shown 400 px wide on a phone, a poster across a room):
+// on a graphic canvas each line under the format's floor (data-di-min) is raised to it, or halfway when the floor
+// does not fit; a raise that spills it off the canvas, out of its box, or onto other text is taken back.
+function small(){if(!MIN)return;var W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;function own(el){return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1})}
+ var T=[].filter.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"],button[disabled]')||!own(el))return false;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0||cs.position==='fixed')return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0});
+ function boxes(){return T.map(function(el){return el.getBoundingClientRect()})}function hits(B){var n=0;for(var i=0;i<B.length;i++)for(var j=i+1;j<B.length;j++){if(T[i].contains(T[j])||T[j].contains(T[i]))continue;var w=Math.min(B[i].right,B[j].right)-Math.max(B[i].left,B[j].left),h=Math.min(B[i].bottom,B[j].bottom)-Math.max(B[i].top,B[j].top);if(w>2&&h>2)n++}return n}
+ function out(B){var n=0;B.forEach(function(r){if(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1)n++});return n}
+ var C=[].filter.call(document.body.querySelectorAll('*'),function(el){var cs=getComputedStyle(el);return cs.overflowX!=='visible'||cs.overflowY!=='visible'||cs.textOverflow==='ellipsis'});function clip(){var n=0;C.forEach(function(p){n+=Math.max(0,p.scrollWidth-p.clientWidth-1)+Math.max(0,p.scrollHeight-p.clientHeight-1)});T.forEach(function(el){n+=Math.max(0,el.scrollWidth-el.clientWidth-1)});return n}
+ var sw=function(){return document.documentElement.scrollWidth>W+1||document.documentElement.scrollHeight>H+1};
+ var G={},order=[];T.forEach(function(el){var fs=parseFloat(getComputedStyle(el).fontSize);if(fs>=MIN-0.5)return;var pa=el.parentElement,cn=function(e){return e&&typeof e.className==='string'?e.className:''};var key=el.tagName+'|'+cn(el)+'|'+Math.round(fs)+'|'+(pa&&pa.parentElement?pa.parentElement.tagName+cn(pa.parentElement):'');if(!G[key]){G[key]=[];order.push(key)}G[key].push(el)});
+ order.forEach(function(key){var els=G[key],fs=parseFloat(getComputedStyle(els[0]).fontSize),B0=boxes(),h0=hits(B0),o0=out(B0),c0=clip(),s0=sw();var saved=els.map(function(el){var cs=getComputedStyle(el);return{el:el,f:el.style.getPropertyValue('font-size'),fp:el.style.getPropertyPriority('font-size'),l:el.style.getPropertyValue('line-height'),lp:el.style.getPropertyPriority('line-height'),tight:/px$/.test(cs.lineHeight)&&parseFloat(cs.lineHeight)<fs*1.6}});
+  function put(v){saved.forEach(function(x){x.el.style.setProperty('font-size',v+'px','important');if(x.tight)x.el.style.setProperty('line-height','1.25','important')})}function back(){saved.forEach(function(x){if(x.f)x.el.style.setProperty('font-size',x.f,x.fp);else x.el.style.removeProperty('font-size');if(x.l)x.el.style.setProperty('line-height',x.l,x.lp);else x.el.style.removeProperty('line-height')})}
+  function ok(){var B=boxes();return hits(B)<=h0&&out(B)<=o0&&clip()<=c0&&(s0||!sw())}
+  var tries=[MIN,Math.round((fs+MIN)/2)].filter(function(v){return v>fs+0.5});for(var i=0;i<tries.length;i++){put(tries[i]);if(ok()){els.forEach(function(el){mark(el,'small')});return}}back()})}
 // Display type that runs off the bottom of a fixed canvas (the headline cut in half) is scaled down in steps, all
 // display sizes together so the hierarchy holds, until every line of text sits inside the canvas.
 function fit(){if(!FIXED||document.querySelectorAll('.di-slide').length>1)return;var H=0;[document.body,document.documentElement].forEach(function(e){if(!H&&/hidden|clip/.test(getComputedStyle(e).overflowY))H=e.getBoundingClientRect().height});if(H<200)return;function low(){var b=0;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(el);if(cs.position==='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height&&r.top<H*1.6)b=Math.max(b,r.bottom+scrollY)});return b}
@@ -149,7 +164,7 @@ var all=[].slice.call(document.body.querySelectorAll('*'));var paint=[];all.forE
 all.forEach(function(el){if(el.closest('svg,[aria-hidden="true"],[data-di-ui],button:disabled'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1}))return;if(!vis(el))return;var cs=getComputedStyle(el);if(/text/.test(cs.webkitBackgroundClip||cs.backgroundClip||''))return;var fg=col(cs.color);if(!fg||fg.a<0.15)return;var r=el.getBoundingClientRect();
 if(paint.some(function(p){if(p.el===el||p.el.contains(el)||el.contains(p.el))return false;var w=Math.min(r.right,p.r.right)-Math.max(r.left,p.r.left),h=Math.min(r.bottom,p.r.bottom)-Math.max(r.top,p.r.top);return w>0&&h>0&&w*h>0.3*r.width*r.height}))return;
 var bg=back(el);if(!bg)return;var size=parseFloat(cs.fontSize);var need=(size>=24||(size>=18.66&&Number(cs.fontWeight)>=700)?3:4.5)+0.15;var base=mix(fg,bg);if(ratio(base,bg)>=need)return;var to=lum(bg)>0.18?0:255;for(var k=0.05;k<=1.0001;k+=0.05){var c={r:base.r+(to-base.r)*k,g:base.g+(to-base.g)*k,b:base.b+(to-base.b)*k,a:1};if(ratio(c,bg)>=need){var was=cs.color;[].forEach.call(el.querySelectorAll('*'),function(d){if(getComputedStyle(d).color===was&&!d.style.getPropertyValue('color'))d.style.setProperty('color',was,'important')});el.style.setProperty('color','rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')','important');mark(el,'ink');return}}})}
-function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow,page]).concat([scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip,ink]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow,page]).concat([scale,small,fit,slides,heads,unbreak,fill,buttons,shut,unclip,ink]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
 window.__diGuard=run;
 function go(){run();setTimeout(run,1200)}
 if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
@@ -159,9 +174,10 @@ var t=0;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,25
 /** Adds the guard to a full page once: its CSS at the end of <head>, its script before </body>. */
 /** `responsive` false (a poster, deck or post on a fixed canvas): only icons, stacked labels and carousels are
  *  mended; its columns and navigation are the design's own. */
-export function withLayoutGuard(html: string, responsive = true): string {
+export function withLayoutGuard(html: string, responsive = true, minText = 0): string {
   if (html.includes('data-di-guard')) return html;
-  const script = responsive ? GUARD_SCRIPT : GUARD_SCRIPT.replace('<script data-di-guard>', '<script data-di-guard data-di-fixed>');
+  const min = !responsive && minText > 0 ? ` data-di-min="${Math.round(minText)}"` : '';
+  const script = responsive ? GUARD_SCRIPT : GUARD_SCRIPT.replace('<script data-di-guard>', `<script data-di-guard data-di-fixed${min}>`);
   const base = /box-sizing\s*:\s*border-box/i.test(html) ? '' : BASE_CSS;
   const headed = base && /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (h) => h + base) : base + html;
   const withCss = /<\/head>/i.test(headed) ? headed.replace(/<\/head>/i, () => `${GUARD_CSS}</head>`) : GUARD_CSS + headed;
@@ -173,10 +189,14 @@ export function withoutLayoutGuard(html: string): string {
   return html
     .replace(/<style data-di-guard(?:="(?:base)?")?>[\s\S]*?<\/style>/g, '')
     .replace(/<style data-di-finish(?:="")?>[\s\S]*?<\/style>/g, '')
-    .replace(/<script data-di-guard(?:="")?(?: data-di-fixed(?:="")?)?>[\s\S]*?<\/script>/g, '')
+    .replace(/<script data-di-guard(?:="")?(?: data-di-fixed(?:="")?)?(?: data-di-min="\d+")?>[\s\S]*?<\/script>/g, '')
     .replace(/\sdata-di-fix="[^"]*"/g, '')
     .replace(/\sdata-di-cols="[^"]*"/g, '')
     .replace(/\sdata-di-span="[^"]*"/g, '')
     .replace(/\s*--di-(?:w|h|fs):\s*[\d.]+px;?/g, '')
     .replace(/\sstyle=""/g, '');
 }
+
+/** The smallest text size, in canvas px, that still reads where each graphic is seen: a 1080 px post or story is
+ *  shown about 400 px wide on a phone, a thumbnail or link card smaller still, a poster from across a room. */
+export const READABLE_MIN: Record<string, number> = { social: 22, carousel: 22, story: 24, adset: 20, thumbnail: 20, linkpreview: 18, cover: 22, poster: 18, flyer: 18 };
