@@ -1166,6 +1166,18 @@ h2 {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.wg-frame {
+  position: relative;
+  overflow: hidden;
+}
+.wg-frame iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border: 0;
+  transform-origin: 0 0;
+  background: #fff;
+  animation: fade-in 0.5s var(--ease-out);
+}
 .wg-shot img {
   width: 100%;
   height: auto;

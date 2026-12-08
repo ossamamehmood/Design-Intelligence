@@ -1,9 +1,40 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SHOWCASE } from '@/lib/showcase';
 
-/** Full pages to scroll: live sites people shipped with DI's skills, then one-shot pages from the Studio. */
-export default function WorkGallery() {
+/** The real site, running, at desktop width (1440) scaled to the panel: scroll it, click it, it is the live page. */
+function LiveFrame({ url, name }: { url: string; name: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => setK(el.clientWidth / 1440);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="wg-shot wg-frame">
+      {k ? (
+        <iframe
+          key={url}
+          src={url}
+          title={`${name}, the live site`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+          style={{ width: 1440, height: `${100 / k}%`, transform: `scale(${k})` }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/** Full pages to scroll: live sites people shipped with DI's skills (the running site where it allows framing, else
+ *  its screenshot, re-taken every few hours), then one-shot pages from the Studio. */
+export default function WorkGallery({ frames = {} }: { frames?: Record<string, boolean> }) {
   const [i, setI] = useState(0);
   const s = SHOWCASE[i];
   if (!s) return null;
@@ -45,10 +76,14 @@ export default function WorkGallery() {
             <span className="wg-url mono">{s.url}</span>
             <span className="mono wg-w">1440</span>
           </div>
-          <div className="wg-shot" tabIndex={0} aria-label={`${s.name} page, scroll to see all of it`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={s.id} src={s.long} alt={`The full ${s.name} page`} width={960} height={4800} />
-          </div>
+          {s.live && frames[s.id] ? (
+            <LiveFrame url={s.href} name={s.name} />
+          ) : (
+            <div className="wg-shot" tabIndex={0} aria-label={`${s.name} page, scroll to see all of it`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img key={s.id} src={s.long} alt={`The full ${s.name} page`} width={960} height={4800} />
+            </div>
+          )}
         </div>
         <dl className="wg-meta">
           {s.live ? (

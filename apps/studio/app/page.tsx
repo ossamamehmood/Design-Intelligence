@@ -11,6 +11,7 @@ import LiveCanvas from '@/components/landing/LiveCanvas';
 import LogoRail from '@/components/landing/LogoRail';
 import ThemeDemo from '@/components/landing/ThemeDemo';
 import WorkGallery from '@/components/landing/WorkGallery';
+import { liveFrames } from '@/lib/liveSites';
 import DesignWall from '@/components/landing/DesignWall';
 import { WALL } from '@/lib/showcase';
 import { CompareSlider, InstallTabs, RevealInit } from '@/components/landing/Interactive';
@@ -120,7 +121,7 @@ function Frame({ n, children }: { n: string; children: React.ReactNode }) {
 export const revalidate = 3600;
 
 export default async function Home() {
-  const SPEC = spec(workingCount(await liveCatalog()));
+  const [SPEC, frames] = await Promise.all([liveCatalog().then((c) => spec(workingCount(c))), liveFrames()]);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }} />
@@ -243,7 +244,7 @@ export default async function Home() {
               </div>
               <Link href="/studio" className="btn btn-ghost">Write your own brief<Arrow /></Link>
             </div>
-            <div data-reveal style={{ ['--i' as string]: 1 }}><WorkGallery /></div>
+            <div data-reveal style={{ ['--i' as string]: 1 }}><WorkGallery frames={frames} /></div>
           </div>
         </section>
 
