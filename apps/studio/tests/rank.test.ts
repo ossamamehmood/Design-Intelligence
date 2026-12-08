@@ -52,3 +52,17 @@ test('three directions get three different macrostructures and variance levels',
     assert.deepEqual(d.map((x) => x.variance.n), [5, 7, 9]);
   }
 });
+
+test('a model measured far below the rest never takes a race lane while a stronger one is free', async () => {
+  const { isWeakModel } = await import('../lib/modelRank');
+  assert.equal(isWeakModel('chat-at', 'default', 'social'), true);
+  assert.equal(isWeakModel('chat-at', 'default', 'landing'), true);
+  assert.equal(isWeakModel('ovh', 'Qwen3.5-397B', 'landing'), false);
+  const route = (await import('node:fs')).readFileSync(new URL('../app/api/generate/route.ts', import.meta.url), 'utf8');
+  assert.match(route, /isWeakModel\(c\.provider\.id, c\.model, kind\.id\)/);
+});
+
+test('an older model that wrote empty pages on di-bench is a fallback only', async () => {
+  const { isWeakModel } = await import('../lib/modelRank');
+  assert.equal(isWeakModel('ovh', 'Meta-Llama-3_3-70B-Instruct', 'landing'), true);
+});

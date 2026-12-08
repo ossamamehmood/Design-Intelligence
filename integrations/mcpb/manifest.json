@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "design-intelligence",
   "display_name": "DESIGN INTELLIGENCE (DI)",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "description": "An autonomous design studio: brief in, finished brand, web, app, social, print and motion design out, rendered and checked.",
   "long_description": "DI runs on your computer and gives your AI a full design team: brief analysis, three creative directions, colour and type systems, tokens, logos, motion, a real-browser accessibility audit with automatic fixes, PNG, PDF and SVG export, and a searchable library of security-scanned design skills. No key is needed; add one for a model you already pay for if you like.",
   "author": {

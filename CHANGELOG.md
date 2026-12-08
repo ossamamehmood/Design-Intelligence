@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.1
+
+The strongest free models now write your design.
+
+### Design quality
+- **Weak models stop winning the race.** DI races two or three free models for each design and keeps the best. The fastest free model was also the weakest, and it won about a third of races by finishing first while the stronger models were still writing. Its designs scored lowest in every format. A free model that measures far below the rest (by DI's daily model test, or by di-bench) now only takes a lane when no stronger model is left to try, so it stays a fallback and never blocks a design.
+- **Measured.** On di-bench's 30 briefs against 3.6.0, run on the same briefs at the same time with both servers fresh, the average went from 67.6 to 74.3 and the critic from 4.5 to 5.6 out of 10. Weak models wrote 11 of 30 designs on 3.6.0 and none on 3.6.1. Logos (46 to 78), decks (61 to 74.5) and stories (65 to 81.7) gained most. A design takes about 15 seconds longer on average, because the stronger models write more.
+- **Tried and dropped.** Making the race wait longer for a stronger model, when every design so far was weak, cut the weak model's wins only from 10 to 8 of 30 and lowered the average, so it did not ship.
+
 ## 3.6.0
 
 Designs keep their words whole, decks keep every slide in view, and wide formats stop leaving half the frame empty.
