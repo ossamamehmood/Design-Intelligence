@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Design quality
+- **Slides keep all their copy.** A deck slide, carousel card or ad whose copy ran taller than the slide was cut off at its bottom edge: the cover of a test deck lost its intro line and its button, and one slide ran 1549 px into a 1080 px frame. The layout guard now checks every slide. It shrinks that slide's display type in steps first, and if the copy still doesn't fit, scales the whole slide down inside its own size (never below 75%). On that deck the rendered audit went from 62 to 76; across ten fresh decks, posts and posters it went from 74.9 to 77.0.
+
+## Unreleased
+
+### Design quality
 - **Big headings keep their words whole.** A headline like "RECEIPTS THAT MATCH THEMSELVES" could come out as "THEMSELV / ES", because the guard lets long words wrap so they never spill off a phone screen. The guard now looks for a display heading with a word broken across two lines. If the heading's percentage width is the cause (90% of a column sized by the heading itself is always short of its own longest word), that limit goes; otherwise the heading shrinks in small steps until every word fits, and is left as it was if neither works. Breaks at a hyphen ("data- / heavy") are normal and stay. On ten fresh decks, posts and posters the rendered audit went from 74.9 to 75.6, and on the showcase pages nothing changed.
 
 ## 3.5.0

@@ -49,6 +49,7 @@ button[data-di-fix~="unfont"]{font-family:inherit!important;font-size:inherit!im
 button[data-di-fix~="unfam"]{font-family:inherit!important}
 [data-di-fix~="shut"]{padding-top:0!important;padding-bottom:0!important}
 [data-di-fix~="scale"]{font-size:var(--di-fs)!important}
+[data-di-fix~="zoom"]{zoom:var(--di-z)!important;width:var(--di-zw)!important;height:var(--di-zh)!important;min-height:0!important;max-height:none!important}
 [data-di-fix~="unclip"]{height:auto!important;max-height:none!important;min-height:var(--di-h,0)!important}
 [data-di-fix~="fullw"]{width:100%!important;text-align:left}
 @media (min-width:900px){
@@ -109,7 +110,14 @@ function scale(){if(!FIXED)return;var items=[];[].forEach.call(document.body.que
 function fit(){if(!FIXED||document.querySelectorAll('.di-slide').length>1)return;var H=0;[document.body,document.documentElement].forEach(function(e){if(!H&&/hidden|clip/.test(getComputedStyle(e).overflowY))H=e.getBoundingClientRect().height});if(H<200)return;function low(){var b=0;[].forEach.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(el);if(cs.position==='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height&&r.top<H*1.6)b=Math.max(b,r.bottom+scrollY)});return b}
  if(low()<=H+2)return;var big=[].filter.call(document.body.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return false;return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})&&parseFloat(getComputedStyle(el).fontSize)>=28});if(!big.length)return;var base=big.map(function(el){return parseFloat(getComputedStyle(el).fontSize)});
  for(var k=1;k<=7&&low()>H+2;k++){var f=Math.pow(0.9,k);big.forEach(function(el,i){el.style.setProperty('--di-fs',Math.round(base[i]*f)+'px');mark(el,'scale')})}}
-function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow]).concat([scale,fit,heads,unbreak,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+// A deck, carousel or ad set slide whose copy runs past its own bottom edge gets cut off by the slide (and its hidden
+// text lands on the next one). Shrink that slide's display type in steps, as fit() does for a single canvas; if the
+// copy still doesn't fit, scale the whole slide down (never below 75%) inside its own size, so nothing is cut.
+function slides(){var S=document.querySelectorAll('.di-slide');if(S.length<2)return;[].forEach.call(S,function(s){if(s.hasAttribute('data-di-fix')&&/zoom/.test(s.getAttribute('data-di-fix')))return;var R=s.getBoundingClientRect(),H=R.height,W=R.width;if(H<200||W<200)return;function low(){var top=s.getBoundingClientRect().top,b=0;[].forEach.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var c=getComputedStyle(el);if(c.position==='fixed'||c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height)b=Math.max(b,r.bottom-top)});return b}
+ if(low()<=H+2)return;var big=[].filter.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return false;return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})&&parseFloat(getComputedStyle(el).fontSize)>=28});var base=big.map(function(el){return parseFloat(getComputedStyle(el).fontSize)});
+ for(var k=1;k<=4&&low()>H+2;k++){var f=Math.pow(0.9,k);big.forEach(function(el,i){el.style.setProperty('--di-fs',Math.max(20,Math.round(base[i]*f))+'px');mark(el,'scale')})}
+ var l=low();if(l<=H+2)return;var z=Math.max(0.75,Math.floor(H/l*100)/100);s.style.setProperty('--di-z',String(z));s.style.setProperty('--di-zw',(W/z).toFixed(1)+'px');s.style.setProperty('--di-zh',(H/z).toFixed(1)+'px');mark(s,'zoom')})}
+function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow]).concat([scale,fit,slides,heads,unbreak,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
 window.__diGuard=run;
 function go(){run();setTimeout(run,1200)}
 if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
