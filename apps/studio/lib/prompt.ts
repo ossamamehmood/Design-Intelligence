@@ -339,8 +339,8 @@ export const SAFETY_NET = `<script data-di-safe>(function(){var E=window.__diErr
 export const fluidKind = (k?: { responsive: boolean; height?: number }) => (k ? k.responsive && !k.height : undefined);
 
 /** Everything DI adds to a model-written page: the safety net, generated photos, and values for CSS variables the model used but never defined. */
-export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html)): string {
-  const out = withFinish(withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(photoNotes(html), concept)).html).html)).html), responsive), concept);
+export function finishAgentHtml(html: string, concept: StudioConcept, responsive = !/class="[^"]*\bdi-slide\b/.test(html), minText = 0): string {
+  const out = withFinish(withLayoutGuard(withPhotoInk(fillMissingVars(mendContent(repairScripts(repairStyles(withPhotos(photoNotes(html), concept)).html).html)).html), responsive, minText), concept);
   if (out.includes('data-di-safe')) return out;
   return /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i, (h) => `${h}${SAFETY_NET}`) : SAFETY_NET + out;
 }
@@ -483,9 +483,10 @@ export function forModel(html: string, keepPhotos = false): string {
 /** Swaps the design system under a finished page (a theme change): same design, new tokens. */
 export function retheme(html: string, concept: StudioConcept, responsive?: boolean): string {
   // Photos keep their URLs (a colour change shouldn't regenerate them); the loader and safety net go back on.
+  const minText = Number(/data-di-min="(\d+)"/.exec(html)?.[1] ?? 0);
   const page = injectTokens(forModel(html, true), concept);
   const loader = /data-di-src=/.test(page) ? IMAGE_LOADER : '';
   const css = loader ? PHOTO_CSS : '';
   const withLoader = loader ? page.replace(/<\/head>/i, `${css}</head>`).replace(/<\/body>(?![\s\S]*<\/body>)/i, `${loader}</body>`) : page;
-  return finishAgentHtml(withLoader, concept, responsive);
+  return finishAgentHtml(withLoader, concept, responsive, minText);
 }
