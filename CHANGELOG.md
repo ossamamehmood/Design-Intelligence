@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.6.2
+
+Every word on a design is readable: big enough on a phone, clear against its background, and never hidden by a menu.
 
 ### Design quality
 - **Text big enough to read on a phone.** Social posts, stories, thumbnails, covers and posters often set captions and labels at 11 to 14 px on a 1080 px canvas, which is about 4 px once the post is shown on a phone. Each graphic format now has a readable floor (22 px for a post, 24 px for a story, 18 px for a poster), and the layout guard raises smaller lines to it, or halfway when the full size does not fit. Items in a list grow together, and a raise that would push text off the canvas, out of its box or onto other text is taken back. On 58 saved graphics, lines under the floor went from 118 to 15, with no new spills.
