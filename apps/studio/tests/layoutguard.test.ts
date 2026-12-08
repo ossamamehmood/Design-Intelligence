@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { repairCss, repairStyles } from '../lib/cssRepair';
-import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT } from '../lib/layoutGuard';
+import { withLayoutGuard, withoutLayoutGuard, GUARD_SCRIPT, GUARD_CSS } from '../lib/layoutGuard';
 import { extractHtml, finishAgentHtml, forModel } from '../lib/prompt';
 import { scoreDesign } from '../lib/quality';
 import { textFreePhoto } from '../lib/compose/kit';
@@ -84,11 +84,18 @@ test('a photo asked to show a screen becomes a text-free scene', () => {
 
 test('the guard keeps big headings from splitting a word across lines', () => {
   // Order matters: after the steps that size headings (scale, fit, heads), before buttons.
-  assert.match(GUARD_SCRIPT, /\[scale,fit,heads,unbreak,buttons,shut,unclip\]/);
+  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,buttons,shut,unclip\]/);
   // It looks for a word whose pieces land on two lines, lifts a percentage max-width first, then shrinks in steps,
   // and restores the heading when neither helps.
   assert.match(GUARD_SCRIPT, /function split\(el\)/);
   assert.match(GUARD_SCRIPT, /function unbreak\(\)/);
   assert.match(GUARD_SCRIPT, /\/%\$\/\.test\(cs\.maxWidth\)/);
   assert.match(GUARD_SCRIPT, /removeProperty\('--di-fs'\)/);
+});
+
+test('a slide whose copy runs past its bottom edge is fitted, never below 75%', () => {
+  assert.match(GUARD_SCRIPT, /function slides\(\)/);
+  // Type first, in steps, then the whole slide scaled inside its own size.
+  assert.match(GUARD_SCRIPT, /Math\.max\(0\.75,/);
+  assert.match(GUARD_CSS, /\[data-di-fix~="zoom"\]\{zoom:var\(--di-z\)!important;width:var\(--di-zw\)!important;height:var\(--di-zh\)!important/);
 });
