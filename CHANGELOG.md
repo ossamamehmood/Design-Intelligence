@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Design quality
+- **Big headings keep their words whole.** A headline like "RECEIPTS THAT MATCH THEMSELVES" could come out as "THEMSELV / ES", because the guard lets long words wrap so they never spill off a phone screen. The guard now looks for a display heading with a word broken across two lines. If the heading's percentage width is the cause (90% of a column sized by the heading itself is always short of its own longest word), that limit goes; otherwise the heading shrinks in small steps until every word fits, and is left as it was if neither works. Breaks at a hyphen ("data- / heavy") are normal and stay. On ten fresh decks, posts and posters the rendered audit went from 74.9 to 75.6, and on the showcase pages nothing changed.
+
 ## 3.5.0
 
 Your brief now picks the skills it needs, every design gets a craft pass, an outside security audit is fixed, and the site has its own scrollbar.

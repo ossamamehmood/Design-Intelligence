@@ -81,3 +81,14 @@ test('a photo asked to show a screen becomes a text-free scene', () => {
   assert.equal(textFreePhoto('a ceramic mug on oak, morning light'), 'a ceramic mug on oak, morning light');
   assert.equal(textFreePhoto('a quiet building at dusk'), 'a quiet building at dusk', '"ui" inside a word is not a match');
 });
+
+test('the guard keeps big headings from splitting a word across lines', () => {
+  // Order matters: after the steps that size headings (scale, fit, heads), before buttons.
+  assert.match(GUARD_SCRIPT, /\[scale,fit,heads,unbreak,buttons,shut,unclip\]/);
+  // It looks for a word whose pieces land on two lines, lifts a percentage max-width first, then shrinks in steps,
+  // and restores the heading when neither helps.
+  assert.match(GUARD_SCRIPT, /function split\(el\)/);
+  assert.match(GUARD_SCRIPT, /function unbreak\(\)/);
+  assert.match(GUARD_SCRIPT, /\/%\$\/\.test\(cs\.maxWidth\)/);
+  assert.match(GUARD_SCRIPT, /removeProperty\('--di-fs'\)/);
+});
