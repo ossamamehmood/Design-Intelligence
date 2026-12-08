@@ -1,7 +1,7 @@
 # DI live site shots: every 3 hours, re-capture the live sites in "Scroll the pages it built" (apps/studio/lib/liveSites.ts)
 # as full-page screenshots. A site is shot again only when its content changed, and a site that is down keeps its last
 # good image. New images go to `data/public/live/` on the `di-learning` branch; /api/live-shot/<id> serves them,
-# cached for 15 minutes, so the landing page follows the sites without a deploy. `main` is never touched.
+# cached for at most 5 minutes, so the landing page follows the sites without a deploy. `main` is never touched.
 name: DI live site shots
 
 on:

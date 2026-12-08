@@ -3,7 +3,7 @@
  * as the running site itself (liveFrames re-checks its headers every hour); otherwise its full-page screenshots
  * refresh themselves: the "DI live site shots" workflow re-captures each site every 3 hours, and only when its content
  * changed publishes a new image to the `di-learning` branch. /api/live-shot/<id> serves the newest image (cached for
- * 15 minutes) and falls back to the copy bundled in public/showcase/live. Only the ids listed here are ever fetched.
+ * at most 5 minutes) and falls back to the copy bundled in public/showcase/live. Only the ids listed here are ever fetched.
  */
 export type LiveSite = { id: string; name: string; url: string; brief: string; palette: string[] };
 

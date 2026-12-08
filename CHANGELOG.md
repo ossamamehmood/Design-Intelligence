@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Landing
-- **Live sites shown live.** In "Scroll the pages it built", a live site now shows as the running site itself, at desktop width, as soon as its headers allow framing by DI's page (checked every hour). Until then it keeps its full-page screenshot, which is now re-taken every 3 hours instead of once a day and served with a 15 minute cache.
+- **Live sites shown live.** In "Scroll the pages it built", a live site now shows as the running site itself, at desktop width, as soon as its headers allow framing by DI's page (checked every hour). Until then it keeps its full-page screenshot, which is now re-taken every 3 hours instead of once a day; the page always reads the newest copy (cached for at most 5 minutes), and the bundled backup copies are current too.
 
 ## 3.6.2
 
