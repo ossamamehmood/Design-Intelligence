@@ -75,11 +75,6 @@ const RACE_GRACE_MS = 20_000;
 // worth a longer wait: fast models often finish first with a sketch while a stronger one is mid-way through.
 const THIN_GRACE_MS = 45_000;
 const isThin = (q: { issues: string[] }) => q.issues.some((i) => /\bthin for this format\b/i.test(i));
-// A design that scores low on the server's own checks is worth the same longer wait. Measured on di-bench 3.6:
-// the fastest free model often finished first with a weak design (server score near 66) and won only because
-// the stronger lanes were still writing when the 20 s grace ran out.
-const WEAK_QUALITY = 75;
-const isWeak = (q: { score: number; issues: string[] }) => isThin(q) || q.score < WEAK_QUALITY;
 const ALT_WAIT_MS = Number(process.env.DI_ALT_WAIT_MS ?? 60_000); // after the design is sent, how long a second model may still finish its own // after the first finished design, how long a slower one may still beat it
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -298,7 +293,7 @@ export async function POST(req: Request) {
       let kept = false; // the client kept a failed lane's part-design (a relay): the next lane continues it
       const results: Array<{ lane: Lane; html: string; q: ReturnType<typeof scoreDesign>; calls: number; ttft: number; ms: number }> = [];
       let firstResultAt = 0;
-      const grace = () => (results.length && results.every((r) => isWeak(r.q)) ? THIN_GRACE_MS : RACE_GRACE_MS);
+      const grace = () => (results.length && results.every((r) => isThin(r.q)) ? THIN_GRACE_MS : RACE_GRACE_MS);
       const enough = () => results.some((r) => r.q.score >= GOOD_QUALITY) || (results.length > 0 && (running.size === 0 || Date.now() - firstResultAt > grace()));
       // The visible stream follows one lane; when it fails, the next running lane takes over from what it has.
       const lead = (sig: string | null) => {
