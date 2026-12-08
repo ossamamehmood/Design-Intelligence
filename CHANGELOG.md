@@ -1,19 +1,21 @@
 # Changelog
 
-## Unreleased
+## 3.6.0
+
+Designs keep their words whole, decks keep every slide in view, and wide formats stop leaving half the frame empty.
 
 ### Design quality
-- **Posters and posts use their canvas.** The critic's most common note on posters, posts and stories is a small headline lost in a big empty band. The layout guard now measures the biggest empty band on a portrait canvas. When it's over a fifth of the height, the display type grows in steps, keeping only steps where the band shrinks, nothing runs off the canvas, no word splits and no text lands on other text. If the band doesn't shrink by at least five points, everything goes back. On 13 fresh and earlier designs the step changed 9; on those the vision critic went from 4.33 to 4.67 out of 10, and the rendered audit rose on three (72 to 79, 86 to 100, 86 to 100).
-
-## Unreleased
-
-### Design quality
-- **Slides keep all their copy.** A deck slide, carousel card or ad whose copy ran taller than the slide was cut off at its bottom edge: the cover of a test deck lost its intro line and its button, and one slide ran 1549 px into a 1080 px frame. The layout guard now checks every slide. It shrinks that slide's display type in steps first, and if the copy still doesn't fit, scales the whole slide down inside its own size (never below 75%). On that deck the rendered audit went from 62 to 76; across ten fresh decks, posts and posters it went from 74.9 to 77.0.
-
-## Unreleased
-
-### Design quality
+- **Decks stay decks.** A model sometimes wrote its own slider script for a pitch deck: every slide placed on top of the others and shifted sideways, with all but the first faded out. In the Studio, to the critic and in every export, seven of eight slides were off-canvas. The layout guard now keeps slides stacked top to bottom whatever a script does to them. On the test deck that did this, the rendered audit went from 16 to 51.
+- **Slides fit sideways too.** A slide with a row wider than the slide (a 3,260 px timeline on a 1,920 px slide) ran off its right edge. The guard now wraps rows like that inside the slide, and scales a slide that still runs over to fit its frame (never below 75%). On that deck the audit went from 65 to 76.
+- **Wide frames use their width.** The critic's most common note on slides, thumbnails, link previews and the first screen of a page is "the right half is empty". The Studio's check now measures, column by column, how much of a wide frame holds anything, and flags a one-sided empty column over a third of the width. A logo, a nav row or a page number covers too little height to hide one, and centred layouts with even margins pass. A serious one goes to DI's automatic fix pass, which fills it with the design's own visual. The format briefs for landing pages, decks, dashboards and app screens now ask for full-frame compositions from the start.
+- **App screens aren't marked down for scrolling.** A dashboard or app screen whose main panel scrolls was reported as "text cut off" for rows you can scroll to. The check now skips text inside a panel that scrolls. A page that locks itself to the window height with content below it can now scroll to that content.
 - **Big headings keep their words whole.** A headline like "RECEIPTS THAT MATCH THEMSELVES" could come out as "THEMSELV / ES", because the guard lets long words wrap so they never spill off a phone screen. The guard now looks for a display heading with a word broken across two lines. If the heading's percentage width is the cause (90% of a column sized by the heading itself is always short of its own longest word), that limit goes; otherwise the heading shrinks in small steps until every word fits, and is left as it was if neither works. Breaks at a hyphen ("data- / heavy") are normal and stay. On ten fresh decks, posts and posters the rendered audit went from 74.9 to 75.6, and on the showcase pages nothing changed.
+- **Slides keep all their copy.** A deck slide, carousel card or ad whose copy ran taller than the slide was cut off at its bottom edge: the cover of a test deck lost its intro line and its button, and one slide ran 1549 px into a 1080 px frame. The layout guard now checks every slide. It shrinks that slide's display type in steps first, and if the copy still doesn't fit, scales the whole slide down inside its own size (never below 75%). On that deck the rendered audit went from 62 to 76; across ten fresh decks, posts and posters it went from 74.9 to 77.0.
+- **Posters and posts use their canvas.** The critic's most common note on posters, posts and stories is a small headline lost in a big empty band. The layout guard now measures the biggest empty band on a portrait canvas. When it's over a fifth of the height, the display type grows in steps, keeping only steps where the band shrinks, nothing runs off the canvas, no word splits and no text lands on other text. If the band doesn't shrink by at least five points, everything goes back. On 13 fresh and earlier designs the step changed 9; on those the vision critic went from 4.33 to 4.67 out of 10, and the rendered audit rose on three (72 to 79, 86 to 100, 86 to 100).
+- **Measured against 3.5 on the same briefs.** On 12 fresh designs (pages, decks, dashboards, app screens, thumbnails, a link preview and an email), re-checked with and without the new guard, the rendered audit averaged 82.1 against 78.5. On the full bench, run side by side against 3.5 with DI's automatic fix pass on both, designs written by the same model on both sides came out level: score +0.2, audit +0.8, critic −0.1 over 13 pairs. Overall scores were 69.1 against 71.1, a gap that follows which free models each side drew (a dashboard from a weaker model scored 47 against 72). So this release fixes real breakage without making designs worse, but the critic's rating of free-model designs stays around 5 out of 10. A first run was thrown out because one server had already learned to favour a weaker model. Results are in `apps/studio/bench/results/3.6-ab*.json`.
+
+### Tools
+- **The bench can score what people see.** `di-bench --fix` gives each design with a serious layout issue DI's automatic fix pass before scoring, kept only if its layout check doesn't drop, as the Studio does.
 
 ## 3.5.0
 

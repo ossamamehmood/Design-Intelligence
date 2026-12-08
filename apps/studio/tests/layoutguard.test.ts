@@ -108,3 +108,11 @@ test('a portrait canvas with an empty band grows its display type, only while ev
   assert.match(GUARD_SCRIPT, /H<W\*1\.1/);
   assert.match(GUARD_SCRIPT, /bb>b0-0\.05\)set\(1\)/);
 });
+
+test('slides stay stacked whatever a model scripts, and an app shell locked to the window can scroll', () => {
+  assert.match(GUARD_CSS, /html:has\(\.di-slide~\.di-slide\) \.di-slide\{position:relative!important;inset:auto!important;transform:none!important/);
+  assert.match(GUARD_SCRIPT, /function right\(\)/);
+  assert.match(GUARD_CSS, /\[data-di-fix~="wrap"\]\{flex-wrap:wrap!important/);
+  assert.match(GUARD_SCRIPT, /\[nav,cols,orphans,narrow,page\]/);
+  assert.match(GUARD_CSS, /\[data-di-fix~="scroll"\]\{overflow-y:auto!important/);
+});

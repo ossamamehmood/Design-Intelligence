@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.5.0" src="https://img.shields.io/badge/version-3.5.0-5A5CFF?style=flat-square" />
+  <img alt="version 3.6.0" src="https://img.shields.io/badge/version-3.6.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-886%20vetted-1F2937?style=flat-square" />
@@ -40,18 +40,17 @@
 
 ---
 
-## What's new in 3.5
+## What's new in 3.6
 
-- **Your brief picks the right skills.** Ask for a scroll-driven page, a 3D product viewer, a floor plan or a site "like" one you name, and the Studio brings in the matching skill's rules on its own. You don't have to know the skill exists.
-- **Nine new skills (886 vetted).** Site teardowns and remixes, scroll and pointer motion, code-only motion design, real 3D models on a web page, and a floor plan turned into a 3D house.
-- **A craft pass on every design.** Every animation respects reduced motion, and `transition: all` is rewritten to the properties that are cheap to animate, so hovering a card no longer moves its layout.
-- **Three new tells.** DI now catches italic accent words in every heading, vague proof like "trusted by leading teams", and animations that move width, height or margins instead of transforms.
-- **Safer by default.** An outside security audit was checked line by line and every finding that held up is fixed: the local server refuses other websites, skill scripts run only as approved, your API keys are sealed and write-only.
-- **A branded scrollbar** across the whole site, in DI's own gradient.
+- **Decks keep every slide in view.** When a model scripts its deck into a sideways slider, DI stacks the slides again, so the preview, the critic and every export see all of them.
+- **Slides fit their frame.** Copy that runs past a slide's bottom or right edge is fitted inside it, and a row wider than the slide wraps instead of running off.
+- **Wide frames use their width.** DI spots a slide, thumbnail, link preview or first screen that leaves one side empty, and its automatic fix fills it with the design's own visual.
+- **Headlines keep their words whole, and posters use their canvas.** No more "THEMSELV / ES", and a small headline lost in a big empty band grows to fill it.
 
 <details>
 <summary><b>Earlier releases</b></summary>
 
+- **3.5:** your brief picks the skills it needs, a craft pass on every design, three new tells, fixes from an outside security audit and a branded scrollbar.
 - **3.4:** a questions section on the landing page and a logo strip that keeps moving.
 - **3.3:** the first GitHub release, a self-checking [status page](https://di-studio.vercel.app/status), live numbers, and missing design tokens filled in.
 - **3.2:** 300 designs on the [Work wall](https://di-studio.vercel.app/work), finished decks, one footer everywhere and 13 new vetted skills.

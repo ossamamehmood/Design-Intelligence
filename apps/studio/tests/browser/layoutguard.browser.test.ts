@@ -127,3 +127,34 @@ test('a headline that runs off a fixed canvas shrinks until it fits', async () =
     await b.close();
   }
 });
+
+test('a deck a model scripted into a sideways slider is stacked again, and a row wider than its slide wraps', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+    const cards = Array.from({ length: 10 }, (_, i) => `<div class="card"><b>Week ${i + 1}</b><p>What shipped this week</p></div>`).join('');
+    const deck = `<!doctype html><html><head><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:100vh;overflow-x:hidden}body{display:flex;flex-direction:column}
+.di-slide{width:1920px;height:1080px;flex-shrink:0;padding:120px;font:24px sans-serif}.track{display:flex;gap:24px;width:3260px}.card{flex:0 0 300px;height:200px;background:#eee}</style></head><body>
+<section class="di-slide"><h1>One</h1></section><section class="di-slide"><h1>Two</h1></section><section class="di-slide"><h1>Three</h1><div class="track">${cards}</div></section>
+<script>document.querySelectorAll('.di-slide').forEach(function(s,i){s.style.position='absolute';s.style.top='0';s.style.left='0';s.style.transform='translateX('+(i*100)+'%)';s.style.opacity=i?'0.4':'1'})</script></body></html>`;
+    await p.setContent(withLayoutGuard(deck, false), { waitUntil: 'load' });
+    await p.waitForTimeout(1600);
+    const r = await p.evaluate(() => ({
+      tops: [...document.querySelectorAll('.di-slide')].map((s) => Math.round(s.getBoundingClientRect().top + scrollY)),
+      lefts: [...document.querySelectorAll('.di-slide')].map((s) => Math.round(s.getBoundingClientRect().left)),
+      opacity: getComputedStyle(document.querySelectorAll('.di-slide')[1]).opacity,
+      wide: document.documentElement.scrollWidth,
+      right: Math.max(...[...document.querySelectorAll('.card')].map((c) => c.getBoundingClientRect().right)),
+      errors: (window as any).__diGuardErrors,
+    }));
+    assert.equal(r.errors, undefined);
+    assert.deepEqual(r.tops, [0, 1080, 2160], 'the slides stack top to bottom');
+    assert.deepEqual(r.lefts, [0, 0, 0]);
+    assert.equal(r.opacity, '1', 'no slide is left faded');
+    assert.ok(r.wide <= 1920, 'nothing runs off to the side');
+    assert.ok(r.right <= 1920, `the long row wraps inside its slide (right edge ${r.right})`);
+  } finally {
+    await b.close();
+  }
+});

@@ -27,6 +27,10 @@ body{overflow-wrap:break-word}
 /* Stacked frames (deck, carousel, ad set): each keeps its own size, and the page grows to hold them all. */
 .di-slide{flex-shrink:0!important}
 html:has(.di-slide~.di-slide),html:has(.di-slide~.di-slide)>body{height:auto!important;max-height:none!important;overflow-y:visible!important}
+/* Slides stay stacked, top to bottom: a model's slider script (slides absolutely placed and shifted sideways, the
+   others faded) would hide every slide but one from the preview, the critic and every export. */
+html:has(.di-slide~.di-slide) .di-slide{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;opacity:1!important;visibility:visible!important}
+html:has(.di-slide~.di-slide)>body{width:auto!important;overflow-x:hidden!important}
 svg[data-di-fix~="icon"]{width:1.5em!important;height:1.5em!important;max-width:48px!important;max-height:48px!important;flex:none}
 @media (max-width:699px){
 [data-di-fix~="stack"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))!important}
@@ -48,6 +52,9 @@ button[data-di-fix~="unbg"]{background:transparent!important;color:inherit!impor
 button[data-di-fix~="unfont"]{font-family:inherit!important;font-size:inherit!important}
 button[data-di-fix~="unfam"]{font-family:inherit!important}
 [data-di-fix~="shut"]{padding-top:0!important;padding-bottom:0!important}
+[data-di-fix~="scroll"]{overflow-y:auto!important;height:auto!important;max-height:none!important}
+[data-di-fix~="fitw"]{max-width:100%!important;min-width:0!important}
+[data-di-fix~="wrap"]{flex-wrap:wrap!important;width:auto!important}
 [data-di-fix~="scale"]{font-size:var(--di-fs)!important}
 [data-di-fix~="zoom"]{zoom:var(--di-z)!important;width:var(--di-zw)!important;height:var(--di-zh)!important;min-height:0!important;max-height:none!important}
 [data-di-fix~="unclip"]{height:auto!important;max-height:none!important;min-height:var(--di-h,0)!important}
@@ -114,9 +121,12 @@ function fit(){if(!FIXED||document.querySelectorAll('.di-slide').length>1)return
 // text lands on the next one). Shrink that slide's display type in steps, as fit() does for a single canvas; if the
 // copy still doesn't fit, scale the whole slide down (never below 75%) inside its own size, so nothing is cut.
 function slides(){var S=document.querySelectorAll('.di-slide');if(S.length<2)return;[].forEach.call(S,function(s){if(s.hasAttribute('data-di-fix')&&/zoom/.test(s.getAttribute('data-di-fix')))return;var R=s.getBoundingClientRect(),H=R.height,W=R.width;if(H<200||W<200)return;function low(){var top=s.getBoundingClientRect().top,b=0;[].forEach.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var c=getComputedStyle(el);if(c.position==='fixed'||c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height)b=Math.max(b,r.bottom-top)});return b}
- if(low()<=H+2)return;var big=[].filter.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return false;return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})&&parseFloat(getComputedStyle(el).fontSize)>=28});var base=big.map(function(el){return parseFloat(getComputedStyle(el).fontSize)});
+ function right(){var left=s.getBoundingClientRect().left,x=0;[].forEach.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui],[aria-hidden="true"]'))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var c=getComputedStyle(el);if(c.position==='fixed'||c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return;var r=el.getBoundingClientRect();if(r.width&&r.height)x=Math.max(x,r.right-left)});return x}
+ if(low()<=H+2&&right()<=W+2)return;var big=[].filter.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return false;return [].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})&&parseFloat(getComputedStyle(el).fontSize)>=28});var base=big.map(function(el){return parseFloat(getComputedStyle(el).fontSize)});
  for(var k=1;k<=4&&low()>H+2;k++){var f=Math.pow(0.9,k);big.forEach(function(el,i){el.style.setProperty('--di-fs',Math.max(20,Math.round(base[i]*f))+'px');mark(el,'scale')})}
- var l=low();if(l<=H+2)return;var z=Math.max(0.75,Math.floor(H/l*100)/100);s.style.setProperty('--di-z',String(z));s.style.setProperty('--di-zw',(W/z).toFixed(1)+'px');s.style.setProperty('--di-zh',(H/z).toFixed(1)+'px');mark(s,'zoom')})}
+ // A row wider than the slide (a long timeline or a strip of cards) wraps onto more lines instead of running off.
+ if(right()>W+2){var L=s.getBoundingClientRect().left;[].forEach.call(s.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]'))return;var r=el.getBoundingClientRect();if(r.right-L<=W+2||r.width<W*0.3)return;var c=getComputedStyle(el);if(c.position==='absolute'||c.position==='fixed')return;mark(el,'fitw');if(c.display.indexOf('flex')>=0&&c.flexDirection.indexOf('row')===0&&c.flexWrap==='nowrap')mark(el,'wrap')})}
+ var l=low(),rr=right();if(l<=H+2&&rr<=W+2)return;var z=Math.max(0.75,Math.floor(Math.min(H/Math.max(l,H),W/Math.max(rr,W))*100)/100);s.style.setProperty('--di-z',String(z));s.style.setProperty('--di-zw',(W/z).toFixed(1)+'px');s.style.setProperty('--di-zh',(H/z).toFixed(1)+'px');mark(s,'zoom')})}
 // A portrait poster, post or story whose copy sits in one corner leaves a band of nothing (the critic's most common
 // note: "tiny text lost in a vast empty canvas"). Grow the display type in steps while the band shrinks, nothing runs
 // off the canvas, no word splits and no text lands on other text; keep the last step that passed, or nothing.
@@ -126,7 +136,10 @@ function fill(){if(!FIXED||document.querySelectorAll('.di-slide').length||docume
  function set(f){big.forEach(function(el,i){if(f===1){if(was[i][0])el.style.setProperty('--di-fs',was[i][0]);else el.style.removeProperty('--di-fs');if(was[i][1]===null)el.removeAttribute('data-di-fix');else el.setAttribute('data-di-fix',was[i][1]);return}el.style.setProperty('--di-fs',Math.round(base[i]*f)+'px');mark(el,'scale')})}
  function ok(){var de=document.documentElement;if(de.scrollWidth>W+1||de.scrollHeight>H+4)return false;var low=0;big.forEach(function(el){low=Math.max(low,el.getBoundingClientRect().bottom)});if(low>H-H*0.03)return false;if(big.some(function(el){return split(el)}))return false;return !clash(big)}
  var best=1,bb=b0;for(var k=1;k<=4;k++){var f=Math.pow(1.12,k);set(f);if(!ok())break;var b=band(H,W);if(b<bb-0.01){best=f;bb=b}}set(best);if(best!==1&&bb>b0-0.05)set(1)}
-function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow]).concat([scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
+// A page (not a fixed canvas) whose html or body hides overflow, with content below the first screen: an app shell
+// locked to the window height cuts its last panels off and nothing scrolls to them. Let the page scroll.
+function page(){var de=document.documentElement,b=document.body;var hid=function(el){return /hidden|clip/.test(getComputedStyle(el).overflowY)};if(!hid(de)&&!hid(b))return;var H=innerHeight,low=0;[].forEach.call(b.querySelectorAll('*'),function(el){if(el.closest('svg,[data-di-ui]')||!vis(el))return;if(![].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1}))return;var cs=getComputedStyle(el);if(cs.position==='fixed')return;low=Math.max(low,el.getBoundingClientRect().bottom)});if(low<=H+4)return;mark(de,'scroll');mark(b,'scroll')}
+function run(){var steps=[shells,icons,stacked,tracks,covers,spans].concat(FIXED?[]:[nav,cols,orphans,narrow,page]).concat([scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip]);steps.forEach(function(f){try{f()}catch(e){(window.__diGuardErrors=window.__diGuardErrors||[]).push(String(e&&e.message||e))}})}
 window.__diGuard=run;
 function go(){run();setTimeout(run,1200)}
 if(document.readyState==='complete')go();else addEventListener('load',function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)});
