@@ -84,7 +84,7 @@ test('a photo asked to show a screen becomes a text-free scene', () => {
 
 test('the guard keeps big headings from splitting a word across lines', () => {
   // Order matters: after the steps that size headings (scale, fit, heads), before buttons.
-  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip\]/);
+  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip,ink\]/);
   // It looks for a word whose pieces land on two lines, lifts a percentage max-width first, then shrinks in steps,
   // and restores the heading when neither helps.
   assert.match(GUARD_SCRIPT, /function split\(el\)/);

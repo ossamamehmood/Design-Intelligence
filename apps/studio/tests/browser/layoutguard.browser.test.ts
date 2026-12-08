@@ -158,3 +158,36 @@ test('a deck a model scripted into a sideways slider is stacked again, and a row
     await b.close();
   }
 });
+
+test('text below AA contrast on a solid background is darkened or lightened; text on a photo, a card layer or gradient text is left alone', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+    const html = `<!doctype html><html><head><style>body{margin:0;font:16px sans-serif;background:#fff}
+      .dark{background:#111;padding:20px}.ok{color:#222}.band{background:oklch(0.94 0.015 42);padding:20px}
+      .stage{position:relative;height:200px;background:#fff}.card{position:absolute;inset:0;background:#0b0b0b}.over{position:relative;color:#fff;padding:20px}
+      .grad{background:linear-gradient(90deg,#ff0,#0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:40px}</style></head><body>
+      <p class="pale">Pale grey caption on white</p><div class="dark"><p class="dim">Dim grey on black</p></div>
+      <p class="ok">Already readable</p><div class="band"><p class="cap" style="color:#555">Caption on an oklch band</p></div>
+      <div class="stage"><div class="card"></div><p class="over">White on a card layer behind it</p></div><h2 class="grad">Gradient words</h2>
+      <style>.pale{color:#c8c8c8}.dim{color:#3a3a3a}</style></body></html>`;
+    await p.setContent(withLayoutGuard(html), { waitUntil: 'load' });
+    await p.waitForTimeout(1600);
+    const r = await p.evaluate(() => {
+      const out: Record<string, string> = {};
+      for (const s of ['pale', 'dim', 'ok', 'cap', 'over', 'grad']) out[s] = getComputedStyle(document.querySelector('.' + s)!).color;
+      return { ...out, errors: (window as any).__diGuardErrors } as Record<string, any>;
+    });
+    assert.equal(r.errors, undefined);
+    const ch = (s: string) => (s.match(/\d+/g) ?? []).slice(0, 3).map(Number);
+    assert.ok(ch(r.pale)[0] < 0x80, `pale caption darkened (${r.pale})`);
+    assert.ok(ch(r.dim)[0] > 0x3a, `dim text on black lightened (${r.dim})`);
+    assert.equal(r.ok, 'rgb(34, 34, 34)', 'readable text keeps its colour');
+    assert.equal(r.cap, 'rgb(85, 85, 85)', 'a light oklch band is read as light, so a readable caption is untouched');
+    assert.equal(r.over, 'rgb(255, 255, 255)', 'white text on a dark card layer is not darkened');
+    assert.equal(r.grad, 'rgba(0, 0, 0, 0)', 'gradient text is untouched');
+  } finally {
+    await b.close();
+  }
+});
