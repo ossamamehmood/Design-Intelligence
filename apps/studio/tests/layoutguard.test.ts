@@ -84,7 +84,7 @@ test('a photo asked to show a screen becomes a text-free scene', () => {
 
 test('the guard keeps big headings from splitting a word across lines', () => {
   // Order matters: after the steps that size headings (scale, fit, heads), before buttons.
-  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,buttons,shut,unclip\]/);
+  assert.match(GUARD_SCRIPT, /\[scale,fit,slides,heads,unbreak,fill,buttons,shut,unclip\]/);
   // It looks for a word whose pieces land on two lines, lifts a percentage max-width first, then shrinks in steps,
   // and restores the heading when neither helps.
   assert.match(GUARD_SCRIPT, /function split\(el\)/);
@@ -98,4 +98,13 @@ test('a slide whose copy runs past its bottom edge is fitted, never below 75%', 
   // Type first, in steps, then the whole slide scaled inside its own size.
   assert.match(GUARD_SCRIPT, /Math\.max\(0\.75,/);
   assert.match(GUARD_CSS, /\[data-di-fix~="zoom"\]\{zoom:var\(--di-z\)!important;width:var\(--di-zw\)!important;height:var\(--di-zh\)!important/);
+});
+
+test('a portrait canvas with an empty band grows its display type, only while every check passes', () => {
+  assert.match(GUARD_SCRIPT, /function band\(H,W\)/);
+  assert.match(GUARD_SCRIPT, /function fill\(\)/);
+  // Once per page, portrait canvases only, never on slides; reverts unless the band shrinks by 5 points.
+  assert.match(GUARD_SCRIPT, /data-di-filled/);
+  assert.match(GUARD_SCRIPT, /H<W\*1\.1/);
+  assert.match(GUARD_SCRIPT, /bb>b0-0\.05\)set\(1\)/);
 });

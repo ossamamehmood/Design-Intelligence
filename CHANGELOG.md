@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Design quality
+- **Posters and posts use their canvas.** The critic's most common note on posters, posts and stories is a small headline lost in a big empty band. The layout guard now measures the biggest empty band on a portrait canvas. When it's over a fifth of the height, the display type grows in steps, keeping only steps where the band shrinks, nothing runs off the canvas, no word splits and no text lands on other text. If the band doesn't shrink by at least five points, everything goes back. On 13 fresh and earlier designs the step changed 9; on those the vision critic went from 4.33 to 4.67 out of 10, and the rendered audit rose on three (72 to 79, 86 to 100, 86 to 100).
+
+## Unreleased
+
+### Design quality
 - **Slides keep all their copy.** A deck slide, carousel card or ad whose copy ran taller than the slide was cut off at its bottom edge: the cover of a test deck lost its intro line and its button, and one slide ran 1549 px into a 1080 px frame. The layout guard now checks every slide. It shrinks that slide's display type in steps first, and if the copy still doesn't fit, scales the whole slide down inside its own size (never below 75%). On that deck the rendered audit went from 62 to 76; across ten fresh decks, posts and posters it went from 74.9 to 77.0.
 
 ## Unreleased
