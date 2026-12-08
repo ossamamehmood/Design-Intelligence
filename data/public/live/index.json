@@ -1,22 +1,22 @@
 {
  "hourpath": {
-  "hash": "15e696ca916f285d",
-  "shotAt": "2026-12-07T08:16:17.167Z",
-  "height": 8405
+  "hash": "f874c4ffdc487d3b",
+  "shotAt": "2026-12-08T23:35:52.544Z",
+  "height": 8470
  },
  "leadpureai": {
   "hash": "b1370151bc83c016",
-  "shotAt": "2026-12-07T08:16:21.980Z",
+  "shotAt": "2026-12-08T23:35:57.513Z",
   "height": 6618
  },
  "minimsam": {
   "hash": "0397e5546bef0a0d",
-  "shotAt": "2026-12-08T16:49:51.804Z",
+  "shotAt": "2026-12-08T23:36:05.014Z",
   "height": 11440
  },
  "nexorabeta": {
-  "hash": "dd80fa471de1564d",
-  "shotAt": "2026-12-08T16:49:59.598Z",
-  "height": 12822
+  "hash": "a14348559dcbedd0",
+  "shotAt": "2026-12-08T23:36:12.169Z",
+  "height": 14000
  }
 }
