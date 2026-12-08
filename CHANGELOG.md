@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Design quality
+- **A closed menu is not a broken page.** Many landing pages park their phone menu just off the right edge of the screen until it is opened. The Studio's check counted those hidden links as text cut off the canvas and the page as scrolling sideways, both serious, so DI ran its automatic fix pass on a page that was fine. The check now treats a fixed panel parked wholly off-screen as hidden, and reports sideways overflow only when the page really scrolls sideways. On the landing page that showed it, the audit went from 41 to 69; on 15 other saved designs nothing changed, and a row that really is too wide is still reported.
+
 ## 3.6.1
 
 The strongest free models now write your design.

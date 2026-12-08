@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-08T12:36:19.119Z",
+  "label": "land-look",
+  "runs": 1,
+  "build": {
+    "designs": 5,
+    "finished": 5,
+    "score": 74.4,
+    "critic": 6,
+    "audit": 73.6,
+    "seconds": 169.6,
+    "byFormat": {
+      "app": 75,
+      "landing": 74.3
+    },
+    "byFamily": {
+      "luxe": 77,
+      "soft": 78,
+      "structured": 72.3
+    }
+  },
+  "rows": [
+    {
+      "id": "landing-app",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 114,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 96,
+      "audit": 34,
+      "critic": 6,
+      "score": 63,
+      "worst": "hero headline scale dwarfs body copy",
+      "issues": [
+        "6 text elements below WCAG AA contrast (worst 3.14:1 on \"Spot alerts\"). Raise contrast using the token text colours.",
+        "1 button(s)/link(s) without an accessible name. Add text or aria-label.",
+        "9 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Horizontal overflow at 1440px wide. Fix elements wider than the viewport.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list).",
+        "Text runs off the canvas and gets cut: \"How it works\", \"Spot alerts\", \"Pricing\". Make it fit: smaller size, fewer words, wrap, or a wider column."
+      ]
+    },
+    {
+      "id": "landing-brand",
+      "kind": "landing",
+      "family": "luxe",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 83,
+      "model": "DI free · blockrun:nvidia/nemotron-3.5-bolt",
+      "server": 89,
+      "audit": 100,
+      "critic": 6,
+      "score": 77,
+      "worst": "Hero text competes with image for attention",
+      "issues": []
+    },
+    {
+      "id": "landing-bento",
+      "kind": "landing",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 195,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 81,
+      "audit": 76,
+      "score": 79,
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 1.06:1 on \"Talk to us\"). Raise contrast using the token text colours.",
+        "11 controls smaller than 24px. Make targets at least 24px (44px on touch).",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    },
+    {
+      "id": "app-habit",
+      "kind": "app",
+      "family": "structured",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 268,
+      "model": "DI free · ovh:Qwen3.5-9B",
+      "server": 92,
+      "audit": 86,
+      "critic": 6,
+      "score": 75,
+      "worst": "weak hierarchy and AI-template structure",
+      "issues": [
+        "4 text elements below WCAG AA contrast (worst 2.23:1 on \"Yesterday\"). Raise contrast using the token text colours."
+      ]
+    },
+    {
+      "id": "landing-clay",
+      "kind": "landing",
+      "family": "soft",
+      "side": "build",
+      "run": 1,
+      "ok": true,
+      "seconds": 188,
+      "model": "DI free · kilo:nvidia/nemotron-3.5-super-vl:free",
+      "server": 84,
+      "audit": 72,
+      "score": 78,
+      "issues": [
+        "7 text elements below WCAG AA contrast (worst 1.00:1 on \"App Store\"). Raise contrast using the token text colours.",
+        "Emoji used as icons. Use one inline SVG icon family instead.",
+        "Sections repeat the same layout pattern. Vary macrostructure (bento, split, full-bleed band, list)."
+      ]
+    }
+  ]
+}

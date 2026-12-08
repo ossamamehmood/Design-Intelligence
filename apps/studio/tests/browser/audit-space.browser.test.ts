@@ -47,3 +47,11 @@ test('text in an app panel that scrolls is not reported as cut off', async () =>
   const r = await audit(app, 1440, 900);
   assert.equal(r.issues.find((i) => i.rule === 'clipped'), undefined);
 });
+
+test('a closed menu drawer parked off-screen is neither cut text nor sideways overflow; a too-wide row still is', async () => {
+  const page = (inner: string) => `<!doctype html><html><head><style>body{margin:0;font:18px sans-serif}h1{font-size:64px}.drawer{position:fixed;inset:0;transform:translateX(100%);background:#111;color:#fff;padding:40px}</style></head><body><h1>Know the water</h1><p>Live tide forecasts.</p>${inner}</body></html>`;
+  const parked = await audit(page('<div class="drawer"><a href="#a">How it works</a><a href="#b">Pricing</a></div>'), 1440, 900);
+  assert.equal(parked.issues.find((i) => i.rule === 'clipped' || i.rule === 'overflow'), undefined, 'a closed drawer is hidden, not broken');
+  const wide = await audit(page('<div style="width:2400px;display:flex;gap:40px"><p>One</p><p>Two</p></div>'), 1440, 900);
+  assert.ok(wide.issues.find((i) => i.rule === 'overflow'), 'a row wider than the page scrolls sideways and is reported');
+});
