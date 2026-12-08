@@ -23,7 +23,7 @@ import { dropBriefEcho } from '@/lib/contentMend';
 import { applyPatches, isPatchReply } from '@/lib/patch';
 import { GRAPHIC_KINDS } from '@/lib/blueprints';
 import { direct, directionBlock, directorPrompt, needsDirection } from '@/lib/director';
-import { rankForDesign, recordRun } from '@/lib/modelRank';
+import { isWeakModel, rankForDesign, recordRun } from '@/lib/modelRank';
 import { resolveUserReference, userReferenceBlock, type UserReference } from '@/lib/userRef';
 import { withReferenceTokens, describeTokens } from '@/lib/refTokens';
 import { scoreDesign } from '@/lib/quality';
@@ -427,6 +427,9 @@ export async function POST(req: Request) {
             open = candidates.filter((c) => passing.has(`${c.keyId}:${c.model}`));
           }
           if (!open.length) return null;
+          // Free models that measure far below the rest only run when no stronger one is left to try.
+          const strong = open.filter((c) => !c.keyId.startsWith('house:') || !isWeakModel(c.provider.id, c.model, kind.id));
+          if (strong.length) open = strong;
           const pool = open.filter((c) => !busy.has(c.provider.id));
           const from = pool.length ? pool : open;
           const c = from.find((x) => waitFor(x, now) <= 8_000) ?? [...from].sort((a, b) => waitFor(a, now) - waitFor(b, now))[0];

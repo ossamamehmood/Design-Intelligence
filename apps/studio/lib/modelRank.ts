@@ -55,6 +55,18 @@ const PAGE_KINDS = new Set(['landing', 'app', 'dashboard', 'mobile', 'email', 'd
 
 export interface RankParts { prior: number; measured: number; live: number; learned: number; explore: number; total: number }
 
+/** A free model that measures far below the rest for this format. It still serves as a fallback, but it never takes a
+ *  race lane while a stronger model is free: being the fastest, it finished first and won races it should not
+ *  (di-bench 3.6: about a third of designs, the lowest scores of any model). */
+export const WEAK_QUALITY = 65;
+export function isWeakModel(provider: string, model: string, kind: string): boolean {
+  // Measured weak in every format on di-bench (2026-12-08: about 57 to 63 against about 72 for the others).
+  if (WEAK_FOR_PAGES.has(`${provider}:${model}`)) return true;
+  const m = measuredFor(provider, model);
+  const q = m?.kinds?.[kind]?.quality ?? m?.quality;
+  return q != null && q < WEAK_QUALITY;
+}
+
 /** Score one free model for one format. Higher is better. */
 export function rankModel(provider: string, model: string, kind: string, learnedBonus = 0, now = Date.now()): RankParts {
   const r = designRank(model);
