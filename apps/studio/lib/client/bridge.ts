@@ -49,8 +49,10 @@ function layout(add){
  var els=[].slice.call(document.body.querySelectorAll('*')).filter(function(el){if(/^(SCRIPT|STYLE|SVG|svg|NOSCRIPT)$/.test(el.tagName)||el.closest('svg,[aria-hidden="true"],[data-di-ui]'))return false;return visible(el)});
  var items=[];els.forEach(function(el){var ls=lines(el);if(ls.length)items.push({el:el,ls:ls})});
  var W=document.documentElement.clientWidth;var de=getComputedStyle(document.documentElement),bs=getComputedStyle(document.body);var fixed=de.overflowY==='hidden'||bs.overflowY==='hidden'||de.overflow==='hidden'||bs.overflow==='hidden';var H=fixed?Math.min(innerHeight,document.body.getBoundingClientRect().bottom||innerHeight):Infinity;
- var cut=[];items.forEach(function(it){if(it.ls.some(function(b){return b.right>W+2||b.left<-2||b.bottom>H+2}))cut.push(it.el)});
- if(fixed){els.forEach(function(el){if(cut.length>=3||el===document.body||!(el.innerText||'').trim())return;var cs=getComputedStyle(el);var boxed=(cssColor(cs.backgroundColor)||{a:0}).a>0.1||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0;if(!boxed)return;var r=el.getBoundingClientRect();if(r.top<H-20&&(r.bottom>H+4||r.right>W+4)&&r.height<H*0.95&&!cut.some(function(c){return c.contains(el)||el.contains(c)}))cut.push(el)})}
+ // Text inside a panel that scrolls is reachable (an app's table or feed), so it is not cut.
+ var scrolls=function(el){for(var p=el.parentElement;p&&p!==document.body;p=p.parentElement){var o=getComputedStyle(p).overflowY;if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2)return true}return false};
+ var cut=[];items.forEach(function(it){if(it.ls.some(function(b){return b.right>W+2||b.left<-2||b.bottom>H+2})&&!scrolls(it.el))cut.push(it.el)});
+ if(fixed){els.forEach(function(el){if(cut.length>=3||el===document.body||!(el.innerText||'').trim())return;var cs=getComputedStyle(el);var boxed=(cssColor(cs.backgroundColor)||{a:0}).a>0.1||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0;if(!boxed)return;var r=el.getBoundingClientRect();if(r.top<H-20&&(r.bottom>H+4||r.right>W+4)&&r.height<H*0.95&&!scrolls(el)&&!cut.some(function(c){return c.contains(el)||el.contains(c)}))cut.push(el)})}
  if(cut.length)add('serious','clipped','Text runs off the canvas and gets cut: '+cut.slice(0,3).map(quote).join(', ')+'. Make it fit: smaller size, fewer words, wrap, or a wider column.');
  var hits=[];for(var i=0;i<items.length&&hits.length<4;i++){for(var j=i+1;j<items.length;j++){var a=items[i],b=items[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;var bad=a.ls.some(function(x){return b.ls.some(function(y){var w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);return w>4&&h>4&&w*h>0.2*Math.min(x.width*x.height,y.width*y.height)})});if(bad){hits.push(quote(a.el)+' and '+quote(b.el));break}}}
  var drawn=0,drawnEx='';els.forEach(function(el){['::before','::after'].forEach(function(p){var c=getComputedStyle(el,p).content;if(c&&c!=='none'&&c!=='normal'&&(/counter/.test(c)||/^["'].*[A-Za-z0-9]/.test(c))){drawn++;if(!drawnEx)drawnEx=c.slice(0,30)}})});
@@ -94,6 +96,7 @@ function audit(){
  var errs=window.__diErrors||[];if(errs.length)add('serious','js-error','The page script throws "'+String(errs[0]).slice(0,140)+'". Fix it so every interaction works (check each element exists before using it).');
  layout(add);
  space(add);
+ sides(add);
  glance(add);
  var w2={serious:14,moderate:7,minor:3};var score=Math.max(0,100-issues.reduce(function(s,i){return s+w2[i.sev]},0));
  post({type:'audit',score:score,issues:issues,checked:checked,height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth});
@@ -117,6 +120,43 @@ function space(add){
   var share=gap/H;if(share>0.2){n++;if(share>worst){worst=share;where=(slides.length?'slide '+(i+1)+': ':'')+'from '+Math.round(at/H*100)+'% to '+Math.round(from/H*100)+'% of the height'}}
  });
  if(n)add(worst>0.22?'serious':'moderate','empty-space','A band of '+Math.round(worst*100)+'% of the canvas has nothing in it ('+where+(n>1?', and '+(n-1)+' more':'')+'). Recompose to use the whole canvas: scale the headline or the visual up, move the visual into the empty band, or spread the layout top to bottom. Do not add facts the brief does not give.');
+}
+// Wide frames (a slide, thumbnail, link preview, banner, or a page's first screen): a column of the frame with nothing
+// in it reads as unfinished, the critic's most common complaint ("the right half is empty"). Content here also counts
+// cards and drawn shapes (a box with a fill), since they hold the space. A full-bleed picture fills the frame, so a
+// frame with one is skipped. Centred layouts with even side margins pass: only a one-sided gap over 32% counts.
+function sides(add){
+ var slides=[].slice.call(document.querySelectorAll('.di-slide'));
+ var de=document.documentElement,W=innerWidth,H=innerHeight;
+ var fixed=de.scrollHeight<=H+4;
+ var frames=slides.length?slides.map(function(el){return el.getBoundingClientRect()}):(W>=900?[{left:0,top:0,width:W,height:fixed?H:Math.min(H,de.scrollHeight),right:W,bottom:fixed?H:Math.min(H,de.scrollHeight)}]:[]);
+ if(!frames.length)return;
+ var all=[].slice.call(document.body.querySelectorAll('*')).filter(function(el){return visible(el)&&!el.closest('[data-di-ui]')});
+ var items=all.map(function(el){var t=el.tagName,cs=getComputedStyle(el),r=el.getBoundingClientRect(),k=0;
+  if(/^(IMG|SVG|svg|VIDEO|CANVAS|PICTURE|IFRAME)$/.test(t))k=2;
+  else if((cs.backgroundImage||'').indexOf('url(')>=0)k=2;
+  else if([].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1}))k=1;
+  else if(((cs.backgroundImage||'')!=='none'||!/rgba\\(0, 0, 0, 0\\)|transparent/.test(cs.backgroundColor))&&r.width>24&&r.height>24)k=3;
+  return k?{r:r,k:k}:null}).filter(Boolean);
+ var worst=0,where='',n=0;
+ frames.forEach(function(f,i){
+  if(f.width<600||f.width<f.height*1.1)return;
+  var area=f.width*f.height;
+  var inside=items.filter(function(x){var r=x.r;return Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top)>4&&Math.min(r.right,f.right)-Math.max(r.left,f.left)>4});
+  // A picture or a filled box over most of the frame fills it.
+  if(inside.some(function(x){var r=x.r;var ov=(Math.min(r.right,f.right)-Math.max(r.left,f.left))*(Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top));return x.k===2&&ov>area*0.45}))return;
+  // Per 1% column, how much of the frame's height holds something. A logo, a nav row or a page number covers too
+  // little height to fill a column, so they don't hide an empty half.
+  var cols=[];for(var c=0;c<100;c++)cols.push([]);
+  inside.forEach(function(x){var r=x.r;if(r.width*r.height>=area*0.6)return;var a=Math.max(0,Math.floor((r.left-f.left)/f.width*100)),b=Math.min(99,Math.floor((r.right-f.left-1)/f.width*100)),t=Math.max(r.top,f.top),u=Math.min(r.bottom,f.bottom);for(var j=a;j<=b;j++)cols[j].push([t,u])});
+  var full=cols.map(function(s){s.sort(function(p,q){return p[0]-q[0]});var tot=0,e=-1e9;s.forEach(function(p){var a=Math.max(p[0],e);if(p[1]>a)tot+=p[1]-a;e=Math.max(e,p[1])});return tot/f.height>0.1});
+  if(!full.some(Boolean))return;
+  var gap=0,at=0,to=0,run=0;
+  for(var j=6;j<=94;j++){if(!full[j]){run++;if(run>gap){gap=run;to=j+1;at=to-run}}else run=0}
+  var share=gap/100;
+  if(share>0.32){n++;if(share>worst){worst=share;where=(slides.length?'slide '+(i+1)+': ':fixed?'':'first screen: ')+'from '+(at===6?0:at)+'% to '+(to===95?100:to)+'% of the width'}}
+ });
+ if(n)add(worst>0.38?'serious':'moderate','empty-space','A column of '+Math.round(worst*100)+'% of the '+(slides.length?'slide':fixed?'canvas':'first screen')+' has nothing in it ('+where+(n>1?', and '+(n-1)+' more':'')+'). Fill it with the visual the design is about (a product screen, a photo, a drawn illustration or a large typographic element), or widen and rebalance the layout. Do not add facts the brief does not give.');
 }
 // Web fonts for screenshots: html-to-image can't read Google Fonts' cross-origin stylesheet, so without this every
 // capture (and the critic that judges it) falls back to a default font. Fetch the CSS (CORS-open), keep the latin

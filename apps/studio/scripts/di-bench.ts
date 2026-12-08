@@ -5,7 +5,7 @@
  * posters is caught.
  *
  *   npx tsx scripts/di-bench.ts --base http://localhost:3100 [--against http://localhost:3200] [--runs 1]
- *       [--set thin|skills] [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
+ *       [--fix] [--set thin|skills] [--only poster,social] [--concurrency 3] [--label 2.7.0] [--shots DIR] [--save-baseline] [--margin 8]
  *
  * --against runs a second server (usually main) on the same briefs at the same moment, so model luck and rate
  * limits hit both sides alike: the fair way to compare two builds. Results go to bench/results/<label>.json. Without
@@ -26,6 +26,20 @@ const arg = (name: string, def = '') => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : def;
 };
+const FIX = process.argv.includes('--fix');
+
+/** DI's automatic fix pass, as the Studio sends it: the serious layout issues the render found, nothing else. */
+async function refine(base: string, brief: string, kind: string, html: string, issues: string[], content: unknown): Promise<{ html?: string }> {
+  const res = await fetch(`${base}/api/generate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ mode: 'refine', brief, kind, html, instruction: '', issues, content, keys: [], useFree: true }),
+    signal: AbortSignal.timeout(240_000),
+  }).catch(() => null);
+  const text = res ? await res.text().catch(() => '') : '';
+  const done = [...text.matchAll(/event: (\w+)\ndata: (.*)\n/g)].map((m) => ({ e: m[1], d: JSON.parse(m[2]) })).find((x) => x.e === 'done')?.d;
+  return { html: done?.html };
+}
 const here = path.dirname(new URL(import.meta.url).pathname);
 const BENCH_DIR = path.join(here, '..', 'bench');
 
@@ -68,7 +82,7 @@ export const BENCH: Array<{ id: string; kind: string; family: string; brief: str
   { id: 'logo-medieval', kind: 'logo', family: 'expressive', brief: 'Logo concepts for Ironwood Mead, a small meadery in Somerset. Future Medieval: blackletter energy, modern restraint.' },
 ];
 
-type Row = { id: string; kind: string; family: string; side: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; issues?: string[]; error?: string };
+type Row = { id: string; kind: string; family: string; side: string; run: number; ok: boolean; seconds: number; model?: string; server?: number; audit?: number; critic?: number; score?: number; worst?: string; issues?: string[]; fixed?: boolean; error?: string };
 
 const mean = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null);
 
@@ -76,11 +90,20 @@ async function one(browser: Browser, base: string, side: string, b: (typeof BENC
   const g = await generate(b.brief, b.kind, base);
   if (!g.html) return { id: b.id, kind: b.kind, family: b.family, side, run, ok: false, seconds: g.seconds, error: g.error };
   if (shots) fs.writeFileSync(path.join(shots, `${side}-${b.id}-${run}.html`), g.html);
-  const a = await audit(browser, g.html, b.kind, shots ? path.join(shots, `${side}-${b.id}-${run}.png`) : undefined, { fonts: true });
+  let a = await audit(browser, g.html, b.kind, shots ? path.join(shots, `${side}-${b.id}-${run}.png`) : undefined, { fonts: true });
+  // --fix: what a person sees in the Studio. A design with a serious layout issue gets DI's automatic fix pass, kept
+  // only if its layout check doesn't score lower (as the Studio does).
+  let fixed: boolean | undefined;
+  if (FIX && a.serious.length) {
+    const f = await refine(base, b.brief, b.kind, g.html, a.serious, g.done?.content);
+    const fa = f.html ? await audit(browser, f.html, b.kind, shots ? path.join(shots, `${side}-${b.id}-${run}.fix.png`) : undefined, { fonts: true }) : null;
+    fixed = !!(fa && fa.score >= a.score);
+    if (fixed) a = fa!;
+  }
   const c = a.jpeg ? await critique(a.jpeg, { brief: b.brief }).catch(() => null) : null;
   const server = Number(g.done?.quality ?? 0);
   const score = Math.round(0.25 * server + 0.25 * Math.max(0, a.score) + 0.5 * (c ? c.overall * 10 : (server + Math.max(0, a.score)) / 2));
-  return { id: b.id, kind: b.kind, family: b.family, side, run, ok: true, seconds: g.seconds, model: `${g.done?.provider}:${g.done?.model}`, server, audit: a.score, critic: c?.overall, score, worst: c?.worst, issues: a.issues.slice(0, 6) };
+  return { id: b.id, kind: b.kind, family: b.family, side, run, ok: true, seconds: g.seconds, model: `${g.done?.provider}:${g.done?.model}`, server, audit: a.score, critic: c?.overall, score, worst: c?.worst, issues: a.issues.slice(0, 6), ...(fixed != null ? { fixed } : {}) };
 }
 
 export function summarise(rows: Row[]) {

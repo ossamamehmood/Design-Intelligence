@@ -7,7 +7,7 @@ import type { Browser } from 'playwright';
 import { withBridge } from '../lib/client/bridge';
 import { KINDS } from '../lib/prompt';
 
-export async function audit(browser: Browser, html: string, kind: string, shot?: string, opts: { fonts?: boolean } = {}): Promise<{ score: number; issues: string[]; jpeg?: string }> {
+export async function audit(browser: Browser, html: string, kind: string, shot?: string, opts: { fonts?: boolean } = {}): Promise<{ score: number; issues: string[]; serious: string[]; jpeg?: string }> {
   // Each format's own canvas width (a 1080px story rendered in a 1440px window looked broken to the critic).
   const k = KINDS.find((x) => x.id === kind);
   const width = k?.width ?? 1440;
@@ -27,7 +27,7 @@ export async function audit(browser: Browser, html: string, kind: string, shot?:
       .catch(() => undefined);
     const r = await page.evaluate(
       () =>
-        new Promise<{ score: number; issues: Array<{ msg: string }> }>((resolve) => {
+        new Promise<{ score: number; issues: Array<{ msg: string; sev?: string; rule?: string }> }>((resolve) => {
           addEventListener('message', (e) => {
             const m = (e as MessageEvent).data;
             if (m?.__di && m.type === 'audit' && typeof m.score === 'number') resolve(m);
@@ -44,7 +44,9 @@ export async function audit(browser: Browser, html: string, kind: string, shot?:
     // What the critic sees: the first screens, as a compact JPEG.
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
     const jpeg = await page.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width, height: Math.min(tall, kind === 'landing' ? 2400 : 2000) } }).catch(() => null);
-    return { score: r.score, issues: r.issues.map((i) => i.msg), jpeg: jpeg ? `data:image/jpeg;base64,${jpeg.toString('base64')}` : undefined };
+    // The issues the Studio fixes on its own, at once, after a design lands (components/studio/Studio.tsx).
+    const serious = r.issues.filter((i) => i.sev === 'serious' && /^(overlap|clipped|js-error|overflow|empty-space)$/.test(i.rule ?? '')).map((i) => i.msg);
+    return { score: r.score, issues: r.issues.map((i) => i.msg), serious, jpeg: jpeg ? `data:image/jpeg;base64,${jpeg.toString('base64')}` : undefined };
   } finally {
     await page.close();
   }
