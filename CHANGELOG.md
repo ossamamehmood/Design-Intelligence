@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 3.7.0
+
+Moving designs can be paused, every page has a real title, and the landing shows the sites DI built as they are today.
+
+### Design quality
+- **A pause button for looping motion.** Pages with animations that never stop failed the accessibility check, because people who get dizzy or distracted by motion had no way to stop it. The layout guard now adds a "Pause motion" control to any page that loops without one. It stays out of sight until someone tabs to it, so the design looks the same, and one key press pauses every animation on the page. If the visitor's device asks for reduced motion, the page starts paused.
+- **Every long page gets a real title.** Many generated pages and posters set their headline in a big styled paragraph instead of an h1, so screen readers and search engines saw a page with no title. The guard now turns the largest headline near the top into an h1 and copies its look exactly (font, size, weight, spacing, colour), so nothing on screen changes.
 
 ### Landing
 - **Live sites shown live.** In "Scroll the pages it built", a live site now shows as the running site itself, at desktop width, as soon as its headers allow framing by DI's page (checked every hour). Until then it keeps its full-page screenshot, which is now re-taken every 3 hours instead of once a day; the page always reads the newest copy (cached for at most 5 minutes), and the bundled backup copies are current too.

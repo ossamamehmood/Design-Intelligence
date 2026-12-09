@@ -216,3 +216,40 @@ test('tiny text on a graphic canvas grows to the floor unless it would spill or 
     assert.equal(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.cap')!).fontSize)), 12, 'no floor without one for the format');
   } finally { await b.close(); }
 });
+
+test('a looping page gets a pause control, reduced motion starts paused, and a design with no h1 gets one that looks the same', async () => {
+  const { chromium } = require('playwright');
+  const b = await chromium.launch();
+  try {
+    const page = `<!doctype html><html><head><style>body{margin:0;font:16px sans-serif}.hero h2{font:700 64px/1.05 Georgia,serif;letter-spacing:-1px;margin:40px 0 12px}
+@keyframes spin{to{transform:rotate(360deg)}}.dot{width:20px;height:20px;background:red;animation:spin 2s linear infinite}.tall{height:2000px}</style></head><body>
+<section class="hero"><h2>Bake bread at home</h2><p>Small batch.</p><div class="dot"></div></section><div class="tall"></div></body></html>`;
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    await p.setContent(withLayoutGuard(page), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.querySelector('[data-di-pause]') && document.querySelector('h1'), null, { timeout: 5000 });
+    const r = await p.evaluate(() => {
+      const h = document.querySelector('h1')!, cs = getComputedStyle(h);
+      return { h1: h.textContent, size: cs.fontSize, family: cs.fontFamily, h2s: document.querySelectorAll('h2').length, hidden: (document.querySelector('[data-di-pause]') as HTMLElement).getBoundingClientRect().width <= 1 };
+    });
+    assert.equal(r.h1, 'Bake bread at home');
+    assert.equal(r.size, '64px', 'the new h1 keeps the headline size');
+    assert.match(r.family, /Georgia/);
+    assert.equal(r.h2s, 0);
+    assert.ok(r.hidden, 'the control stays out of sight until it is focused');
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => document.activeElement?.hasAttribute('data-di-pause')), true, 'the first Tab reaches it');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => document.getAnimations().every((a) => a.playState === 'paused')), true, 'pausing stops the loop');
+
+    const q = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    await q.setContent(withLayoutGuard(page), { waitUntil: 'load' });
+    await q.waitForFunction(() => document.querySelector('[data-di-pause]'), null, { timeout: 5000 });
+    assert.equal(await q.evaluate(() => document.querySelector('[data-di-pause]')!.getAttribute('aria-pressed')), 'true', 'reduced motion starts paused');
+
+    const g = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+    await g.setContent(withLayoutGuard(page, false), { waitUntil: 'load' });
+    await g.waitForTimeout(400);
+    assert.equal(await g.evaluate(() => !!document.querySelector('[data-di-pause]')), false, 'a graphic gets no control');
+    assert.equal(await g.evaluate(() => document.querySelector('h1')?.textContent), 'Bake bread at home', 'a graphic gets its title too');
+  } finally { await b.close(); }
+});

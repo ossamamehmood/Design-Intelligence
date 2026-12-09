@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.6.2" src="https://img.shields.io/badge/version-3.6.2-5A5CFF?style=flat-square" />
+  <img alt="version 3.7.0" src="https://img.shields.io/badge/version-3.7.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-886%20vetted-1F2937?style=flat-square" />
@@ -42,6 +42,7 @@
 
 ## What's new in 3.6
 
+- **3.7.0: pause control and real titles.** Looping pages get a hidden-until-focused pause button (and start paused for reduced-motion users), long pages get a real h1 that looks identical, and the landing shows the live sites DI built.
 - **3.6.2: every word readable.** Text on posts, stories, thumbnails and posters is raised to a size you can read on a phone, pale text is darkened or lightened until it reads against its background, and colours are read correctly in any CSS format.
 - **3.6.1: the strongest free models write your design.** The fastest free models were often the weakest, and they won the race to write a design by finishing first. They now only step in when no stronger model is free. On 30 test briefs the average score went from 67.6 to 74.3.
 - **Decks keep every slide in view.** When a model scripts its deck into a sideways slider, DI stacks the slides again, so the preview, the critic and every export see all of them.
