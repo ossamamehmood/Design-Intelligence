@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-09",
-  "events": 714,
+  "events": 720,
   "prior": {
     "mean": 3.322,
     "strength": 8
@@ -1189,11 +1189,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 7,
-      "ok": 6,
-      "rate": 0.857,
-      "reliability": 0.833,
-      "p50ms": 45268,
+      "n": 9,
+      "ok": 8,
+      "rate": 0.889,
+      "reliability": 0.857,
+      "p50ms": 41382,
       "fails": {
         "rate": 1
       },
@@ -1203,11 +1203,11 @@
           "quality": 92.867
         },
         "social": {
-          "n": 2,
-          "quality": 96
+          "n": 4,
+          "quality": 95
         }
       },
-      "quality": 93.235
+      "quality": 93.316
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 1,
@@ -1281,13 +1281,13 @@
       "quality": 96
     },
     "huggingface:zai-org/glm-5.2": {
-      "n": 2,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 4
       },
       "quality": null
     }
@@ -1307,10 +1307,10 @@
         "mean": 0.889
       },
       "baseline": {
-        "n": 17,
-        "a": 18,
+        "n": 19,
+        "a": 20,
         "b": 1,
-        "mean": 0.947
+        "mean": 0.952
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1351,10 +1351,10 @@
         "mean": 0.778
       },
       "baseline": {
-        "n": 62,
-        "a": 49,
+        "n": 64,
+        "a": 51,
         "b": 15,
-        "mean": 0.766
+        "mean": 0.773
       },
       "signature-motion": {
         "n": 39,
@@ -1706,7 +1706,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.749,
+    "recent": 0.751,
     "previous": null
   },
   "exemplars": {
@@ -1778,6 +1778,29 @@
         "at": "2026-12-07"
       },
       {
+        "id": "7b9c865fba48",
+        "job": "social",
+        "archetype": "retro-modern",
+        "fontPairing": "josefin-retro",
+        "model": "ovh:qwen3.5-397b-a17b",
+        "s": [
+          "hero"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "motion",
+          "gradient",
+          "mono-labels"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-09"
+      },
+      {
         "id": "b4da67710609",
         "job": "social",
         "archetype": "soft-organic",
@@ -1799,29 +1822,6 @@
         "uses": 0,
         "useMean": null,
         "at": "2026-12-07"
-      },
-      {
-        "id": "03cc79fe81ff",
-        "job": "social",
-        "archetype": "retro-modern",
-        "fontPairing": "josefin-retro",
-        "model": "ovh:qwen3.5-397b-a17b",
-        "s": [
-          "header",
-          "hero",
-          "footer"
-        ],
-        "f": [
-          "grid",
-          "motion",
-          "gradient"
-        ],
-        "qa": 96,
-        "exports": 0,
-        "score": 91.2,
-        "uses": 0,
-        "useMean": null,
-        "at": "2026-12-08"
       },
       {
         "id": "737ab7f45026",
@@ -2797,16 +2797,16 @@
   },
   "blueprint": {
     "on": {
-      "n": 76,
-      "a": 42,
+      "n": 77,
+      "a": 43,
       "b": 25,
-      "mean": 0.627
+      "mean": 0.632
     },
     "off": {
-      "n": 236,
-      "a": 137,
+      "n": 237,
+      "a": 138,
       "b": 61,
-      "mean": 0.692
+      "mean": 0.693
     },
     "p": 0.2
   },
