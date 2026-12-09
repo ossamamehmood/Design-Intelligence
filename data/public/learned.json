@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08",
-  "events": 711,
+  "updatedAt": "2026-12-09",
+  "events": 714,
   "prior": {
     "mean": 3.322,
     "strength": 8
@@ -1189,10 +1189,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 6,
-      "ok": 5,
-      "rate": 0.833,
-      "reliability": 0.818,
+      "n": 7,
+      "ok": 6,
+      "rate": 0.857,
+      "reliability": 0.833,
       "p50ms": 45268,
       "fails": {
         "rate": 1
@@ -1203,11 +1203,11 @@
           "quality": 92.867
         },
         "social": {
-          "n": 1,
+          "n": 2,
           "quality": 96
         }
       },
-      "quality": 93.063
+      "quality": 93.235
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 1,
@@ -1281,13 +1281,13 @@
       "quality": 96
     },
     "huggingface:zai-org/glm-5.2": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1301,10 +1301,10 @@
         "mean": 0.875
       },
       "colour-as-structure": {
-        "n": 6,
-        "a": 7,
+        "n": 7,
+        "a": 8,
         "b": 1,
-        "mean": 0.875
+        "mean": 0.889
       },
       "baseline": {
         "n": 17,
@@ -1339,10 +1339,10 @@
         "mean": 0.759
       },
       "colour-as-structure": {
-        "n": 67,
-        "a": 46,
+        "n": 68,
+        "a": 47,
         "b": 23,
-        "mean": 0.667
+        "mean": 0.671
       },
       "rich-detail": {
         "n": 16,
@@ -1706,7 +1706,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.748,
+    "recent": 0.749,
     "previous": null
   },
   "exemplars": {
@@ -1731,8 +1731,8 @@
         "qa": 100,
         "exports": 0,
         "score": 95,
-        "uses": 1,
-        "useMean": 64,
+        "uses": 2,
+        "useMean": 80,
         "at": "2026-12-07"
       },
       {
@@ -1801,20 +1801,20 @@
         "at": "2026-12-07"
       },
       {
-        "id": "6f0cf3c5b4c1",
+        "id": "03cc79fe81ff",
         "job": "social",
         "archetype": "retro-modern",
         "fontPairing": "josefin-retro",
         "model": "ovh:qwen3.5-397b-a17b",
         "s": [
-          "hero"
+          "header",
+          "hero",
+          "footer"
         ],
         "f": [
           "grid",
-          "clamp-type",
           "motion",
-          "gradient",
-          "big-number"
+          "gradient"
         ],
         "qa": 96,
         "exports": 0,
@@ -2797,10 +2797,10 @@
   },
   "blueprint": {
     "on": {
-      "n": 75,
-      "a": 41,
+      "n": 76,
+      "a": 42,
       "b": 25,
-      "mean": 0.621
+      "mean": 0.627
     },
     "off": {
       "n": 236,
