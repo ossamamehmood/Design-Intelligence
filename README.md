@@ -34,6 +34,12 @@
 </p>
 
 <p align="center">
+  <a href="https://m8ven.ai/mcp/ossamamehmood-design-intelligence-69dgd8?s=readme">
+    <img src="https://m8ven.ai/badge/mcp/ossamamehmood-design-intelligence-69dgd8?v=6e5d06512deaf36f1cffa2041f7be2f7" alt="M8ven Score" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://di-studio.vercel.app/#film"><img src="./assets/di-film-highlight.webp" alt="Highlights from the Design Intelligence launch film. Click to watch all 47 seconds with sound." width="100%" /></a>
   <br /><sub>47 seconds, voiced and scored, made in code with DI's own skills. <a href="https://di-studio.vercel.app/#film">Watch it with sound</a>.</sub>
 </p>
