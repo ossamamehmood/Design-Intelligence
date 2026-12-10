@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09",
-  "events": 720,
+  "updatedAt": "2026-12-10",
+  "events": 722,
   "prior": {
     "mean": 3.322,
     "strength": 8
@@ -1189,11 +1189,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 9,
-      "ok": 8,
-      "rate": 0.889,
-      "reliability": 0.857,
-      "p50ms": 41382,
+      "n": 10,
+      "ok": 9,
+      "rate": 0.9,
+      "reliability": 0.867,
+      "p50ms": 32254,
       "fails": {
         "rate": 1
       },
@@ -1203,11 +1203,11 @@
           "quality": 92.867
         },
         "social": {
-          "n": 4,
-          "quality": 95
+          "n": 5,
+          "quality": 96
         }
       },
-      "quality": 93.316
+      "quality": 93.65
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 1,
@@ -1281,13 +1281,13 @@
       "quality": 96
     },
     "huggingface:zai-org/glm-5.2": {
-      "n": 4,
+      "n": 5,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.444,
+      "reliability": 0.4,
       "p50ms": null,
       "fails": {
-        "quota": 4
+        "quota": 5
       },
       "quality": null
     }
@@ -1307,10 +1307,10 @@
         "mean": 0.889
       },
       "baseline": {
-        "n": 19,
-        "a": 20,
+        "n": 20,
+        "a": 21,
         "b": 1,
-        "mean": 0.952
+        "mean": 0.955
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1351,10 +1351,10 @@
         "mean": 0.778
       },
       "baseline": {
-        "n": 64,
-        "a": 51,
+        "n": 65,
+        "a": 52,
         "b": 15,
-        "mean": 0.773
+        "mean": 0.776
       },
       "signature-motion": {
         "n": 39,
@@ -1706,7 +1706,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.751,
+    "recent": 0.752,
     "previous": null
   },
   "exemplars": {
@@ -2803,10 +2803,10 @@
       "mean": 0.632
     },
     "off": {
-      "n": 237,
-      "a": 138,
+      "n": 238,
+      "a": 139,
       "b": 61,
-      "mean": 0.693
+      "mean": 0.695
     },
     "p": 0.2
   },
