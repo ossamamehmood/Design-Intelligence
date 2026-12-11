@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10",
-  "events": 722,
+  "updatedAt": "2026-12-11",
+  "events": 725,
   "prior": {
     "mean": 3.322,
     "strength": 8
@@ -1189,11 +1189,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 10,
-      "ok": 9,
-      "rate": 0.9,
-      "reliability": 0.867,
-      "p50ms": 32254,
+      "n": 11,
+      "ok": 10,
+      "rate": 0.909,
+      "reliability": 0.875,
+      "p50ms": 32966,
       "fails": {
         "rate": 1
       },
@@ -1203,11 +1203,11 @@
           "quality": 92.867
         },
         "social": {
-          "n": 5,
-          "quality": 96
+          "n": 6,
+          "quality": 95.333
         }
       },
-      "quality": 93.65
+      "quality": 93.571
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 1,
@@ -1290,6 +1290,17 @@
         "quota": 5
       },
       "quality": null
+    },
+    "huggingface:zai-org/glm-5": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
@@ -1307,10 +1318,10 @@
         "mean": 0.889
       },
       "baseline": {
-        "n": 20,
-        "a": 21,
+        "n": 21,
+        "a": 22,
         "b": 1,
-        "mean": 0.955
+        "mean": 0.957
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1351,10 +1362,10 @@
         "mean": 0.778
       },
       "baseline": {
-        "n": 65,
-        "a": 52,
+        "n": 66,
+        "a": 53,
         "b": 15,
-        "mean": 0.776
+        "mean": 0.779
       },
       "signature-motion": {
         "n": 39,
@@ -1706,7 +1717,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.752,
+    "recent": 0.753,
     "previous": null
   },
   "exemplars": {
@@ -1796,8 +1807,8 @@
         "qa": 100,
         "exports": 0,
         "score": 95,
-        "uses": 0,
-        "useMean": null,
+        "uses": 1,
+        "useMean": 92,
         "at": "2026-12-09"
       },
       {
@@ -2797,10 +2808,10 @@
   },
   "blueprint": {
     "on": {
-      "n": 77,
-      "a": 43,
+      "n": 78,
+      "a": 44,
       "b": 25,
-      "mean": 0.632
+      "mean": 0.638
     },
     "off": {
       "n": 238,
