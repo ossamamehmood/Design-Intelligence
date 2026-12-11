@@ -1,0 +1,5 @@
+{"v":1,"ts":"2026-12-11T10:17:04.816Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5","outcome":"quota","ms":45,"job":"logo"}
+{"v":1,"ts":"2026-12-11T10:17:04.816Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"rate","ms":386,"job":"logo"}
+{"v":1,"ts":"2026-12-11T10:17:04.816Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":32566,"job":"logo","qa":89,"arm":"rich-detail","bpid":"off","archetype":"data-dense-pro","fontPairing":"swiss-inter"}
+{"v":1,"ts":"2026-12-11T10:17:04.816Z","source":"server","kind":"exemplar","did":"f74aa8964ac4","job":"logo","qa":89,"model":"kilo:reflection/beam-contributor","arm":"rich-detail","archetype":"data-dense-pro","fontPairing":"swiss-inter","bp":{"s":["header"],"f":["grid","svg-art"]}}
+{"v":1,"ts":"2026-12-11T10:17:04.816Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"model","ms":90001,"job":"logo"}
