@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-11T10:19:20.289Z","source":"server","kind":"model","model":"ovh:gpt-oss-120b","outcome":"rate","ms":458,"job":"social"}
+{"v":1,"ts":"2026-12-11T10:19:20.289Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":16513,"job":"social","qa":82,"arm":"typographic-hero","bpid":"1d146ac32480","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-11T10:19:20.289Z","source":"server","kind":"model","model":"ovh:laguna-xs-2.1","outcome":"ok","ms":52734,"job":"social","qa":71,"arm":"typographic-hero","bpid":"1d146ac32480","archetype":"nordic-calm","fontPairing":"hanken-calm"}
+{"v":1,"ts":"2026-12-11T10:19:20.289Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"ok","ms":90625,"job":"social","qa":90,"arm":"typographic-hero","bpid":"1d146ac32480","archetype":"nordic-calm","fontPairing":"hanken-calm"}
