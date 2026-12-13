@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-13",
-  "events": 760,
+  "events": 763,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -1218,10 +1218,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 15,
-      "ok": 13,
-      "rate": 0.867,
-      "reliability": 0.85,
+      "n": 16,
+      "ok": 14,
+      "rate": 0.875,
+      "reliability": 0.857,
       "p50ms": 32254,
       "fails": {
         "rate": 2
@@ -1232,15 +1232,15 @@
           "quality": 92.867
         },
         "social": {
-          "n": 8,
-          "quality": 95.499
+          "n": 9,
+          "quality": 95.444
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 91.88
+      "quality": 92
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 2,
@@ -1344,13 +1344,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k3.1-pro": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1358,10 +1358,10 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 10,
-        "a": 11,
+        "n": 11,
+        "a": 12,
         "b": 1,
-        "mean": 0.917
+        "mean": 0.923
       },
       "colour-as-structure": {
         "n": 9,
@@ -1396,10 +1396,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 56,
-        "a": 45,
+        "n": 57,
+        "a": 46,
         "b": 13,
-        "mean": 0.776
+        "mean": 0.78
       },
       "colour-as-structure": {
         "n": 70,
@@ -1783,7 +1783,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.736,
+    "recent": 0.737,
     "previous": null
   },
   "exemplars": {
@@ -2902,10 +2902,10 @@
       "mean": 0.662
     },
     "off": {
-      "n": 243,
-      "a": 142,
+      "n": 244,
+      "a": 143,
       "b": 62,
-      "mean": 0.696
+      "mean": 0.698
     },
     "p": 0.2
   },
