@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14",
-  "events": 767,
+  "updatedAt": "2026-12-15",
+  "events": 770,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -739,8 +739,8 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 211,
-      "ok": 205,
+      "n": 212,
+      "ok": 206,
       "rate": 0.972,
       "reliability": 0.968,
       "p50ms": 41099,
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 41,
-          "quality": 91.173
+          "n": 42,
+          "quality": 91.263
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 85.7
+      "quality": 85.741
     },
     "ovh:qwen3.8-27b": {
       "n": 22,
@@ -1055,13 +1055,13 @@
       "quality": null
     },
     "blockrun:nvidia/nemotron-3.5-bolt": {
-      "n": 15,
+      "n": 16,
       "ok": 13,
-      "rate": 0.867,
-      "reliability": 0.85,
+      "rate": 0.813,
+      "reliability": 0.81,
       "p50ms": 46493,
       "fails": {
-        "model": 2
+        "model": 3
       },
       "jobs": {
         "social": {
@@ -1344,13 +1344,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k3.1-pro": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
       },
       "quality": null
     }
@@ -1370,10 +1370,10 @@
         "mean": 0.909
       },
       "baseline": {
-        "n": 22,
-        "a": 23,
+        "n": 23,
+        "a": 24,
         "b": 1,
-        "mean": 0.958
+        "mean": 0.96
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1414,10 +1414,10 @@
         "mean": 0.8
       },
       "baseline": {
-        "n": 68,
-        "a": 54,
+        "n": 69,
+        "a": 55,
         "b": 16,
-        "mean": 0.771
+        "mean": 0.775
       },
       "signature-motion": {
         "n": 39,
@@ -1784,7 +1784,7 @@
   "health": {
     "status": "ok",
     "recent": null,
-    "previous": 0.74
+    "previous": 0.749
   },
   "exemplars": {
     "social": [
@@ -2902,10 +2902,10 @@
       "mean": 0.662
     },
     "off": {
-      "n": 245,
-      "a": 144,
+      "n": 246,
+      "a": 145,
       "b": 62,
-      "mean": 0.699
+      "mean": 0.7
     },
     "p": 0.2
   },
