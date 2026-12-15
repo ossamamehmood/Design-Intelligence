@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-15T05:07:23.786Z","source":"server","kind":"model","model":"huggingface:moonshotai/kimi-k3.1-pro","outcome":"quota","ms":33,"job":"social"}
+{"v":1,"ts":"2026-12-15T05:07:23.786Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3.5-bolt","outcome":"model","ms":202,"job":"social"}
+{"v":1,"ts":"2026-12-15T05:07:23.786Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":25199,"job":"social","qa":95,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-15T05:07:23.786Z","source":"server","kind":"exemplar","did":"d71665e6a9db","job":"social","qa":95,"model":"kilo:nvidia/nemotron-3.5-super-vl:free","arm":"baseline","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":[],"f":["clamp-type","motion","gradient","mono-labels","big-number"]}}
