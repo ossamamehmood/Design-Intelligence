@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
-  "events": 770,
+  "updatedAt": "2026-12-16",
+  "events": 772,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -739,11 +739,11 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 212,
-      "ok": 206,
+      "n": 213,
+      "ok": 207,
       "rate": 0.972,
       "reliability": 0.968,
-      "p50ms": 41099,
+      "p50ms": 40755,
       "fails": {
         "model": 6
       },
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 42,
-          "quality": 91.263
+          "n": 43,
+          "quality": 91.351
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 85.741
+      "quality": 85.782
     },
     "ovh:qwen3.8-27b": {
       "n": 22,
@@ -1353,15 +1353,26 @@
         "quota": 4
       },
       "quality": null
+    },
+    "huggingface:moonshotai/kimi-k3": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 11,
-        "a": 12,
+        "n": 12,
+        "a": 13,
         "b": 1,
-        "mean": 0.923
+        "mean": 0.929
       },
       "colour-as-structure": {
         "n": 9,
@@ -1396,10 +1407,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 57,
-        "a": 46,
+        "n": 58,
+        "a": 47,
         "b": 13,
-        "mean": 0.78
+        "mean": 0.783
       },
       "colour-as-structure": {
         "n": 70,
@@ -1784,7 +1795,7 @@
   "health": {
     "status": "ok",
     "recent": null,
-    "previous": 0.749
+    "previous": 0.751
   },
   "exemplars": {
     "social": [
@@ -2902,10 +2913,10 @@
       "mean": 0.662
     },
     "off": {
-      "n": 246,
-      "a": 145,
+      "n": 247,
+      "a": 146,
       "b": 62,
-      "mean": 0.7
+      "mean": 0.702
     },
     "p": 0.2
   },
