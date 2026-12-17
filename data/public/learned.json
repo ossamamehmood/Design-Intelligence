@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-17",
-  "events": 787,
+  "events": 791,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -1044,13 +1044,13 @@
       "quality": 49.474
     },
     "blockrun:nvidia/nemotron-3-super-120b": {
-      "n": 10,
+      "n": 11,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.267,
+      "reliability": 0.25,
       "p50ms": null,
       "fails": {
-        "model": 10
+        "model": 11
       },
       "quality": null
     },
@@ -1218,11 +1218,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 18,
-      "ok": 16,
-      "rate": 0.889,
-      "reliability": 0.87,
-      "p50ms": 30480,
+      "n": 19,
+      "ok": 17,
+      "rate": 0.895,
+      "reliability": 0.875,
+      "p50ms": 30209,
       "fails": {
         "rate": 2
       },
@@ -1232,15 +1232,15 @@
           "quality": 92.867
         },
         "social": {
-          "n": 11,
-          "quality": 95.909
+          "n": 12,
+          "quality": 95.583
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 92.429
+      "quality": 92.414
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 2,
@@ -1366,13 +1366,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k2.7-code": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1392,10 +1392,10 @@
         "mean": 0.929
       },
       "baseline": {
-        "n": 25,
-        "a": 26,
+        "n": 26,
+        "a": 27,
         "b": 1,
-        "mean": 0.963
+        "mean": 0.964
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1436,10 +1436,10 @@
         "mean": 0.8
       },
       "baseline": {
-        "n": 71,
-        "a": 57,
+        "n": 72,
+        "a": 58,
         "b": 16,
-        "mean": 0.781
+        "mean": 0.784
       },
       "signature-motion": {
         "n": 39,
@@ -2921,10 +2921,10 @@
       "mean": 0.667
     },
     "off": {
-      "n": 251,
-      "a": 150,
+      "n": 252,
+      "a": 151,
       "b": 62,
-      "mean": 0.708
+      "mean": 0.709
     },
     "p": 0.2
   },
