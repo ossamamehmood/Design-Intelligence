@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
-  "events": 775,
+  "updatedAt": "2026-12-17",
+  "events": 778,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -1218,10 +1218,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 17,
-      "ok": 15,
-      "rate": 0.882,
-      "reliability": 0.864,
+      "n": 18,
+      "ok": 16,
+      "rate": 0.889,
+      "reliability": 0.87,
       "p50ms": 30480,
       "fails": {
         "rate": 2
@@ -1232,15 +1232,15 @@
           "quality": 92.867
         },
         "social": {
-          "n": 10,
-          "quality": 95.9
+          "n": 11,
+          "quality": 95.909
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 92.296
+      "quality": 92.429
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 2,
@@ -1355,13 +1355,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k3": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1381,10 +1381,10 @@
         "mean": 0.909
       },
       "baseline": {
-        "n": 24,
-        "a": 25,
+        "n": 25,
+        "a": 26,
         "b": 1,
-        "mean": 0.962
+        "mean": 0.963
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1425,10 +1425,10 @@
         "mean": 0.8
       },
       "baseline": {
-        "n": 70,
-        "a": 56,
+        "n": 71,
+        "a": 57,
         "b": 16,
-        "mean": 0.778
+        "mean": 0.781
       },
       "signature-motion": {
         "n": 39,
@@ -1795,7 +1795,7 @@
   "health": {
     "status": "ok",
     "recent": null,
-    "previous": 0.751
+    "previous": 0.752
   },
   "exemplars": {
     "social": [
@@ -1884,8 +1884,8 @@
         "qa": 100,
         "exports": 0,
         "score": 95,
-        "uses": 2,
-        "useMean": 91.5,
+        "uses": 3,
+        "useMean": 93,
         "at": "2026-12-09"
       },
       {
@@ -2907,10 +2907,10 @@
   },
   "blueprint": {
     "on": {
-      "n": 85,
-      "a": 49,
+      "n": 86,
+      "a": 50,
       "b": 25,
-      "mean": 0.662
+      "mean": 0.667
     },
     "off": {
       "n": 248,
