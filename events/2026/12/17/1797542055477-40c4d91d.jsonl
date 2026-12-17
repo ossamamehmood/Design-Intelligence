@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-17T21:13:56.911Z","source":"server","kind":"model","model":"huggingface:moonshotai/kimi-k2.7-code","outcome":"quota","ms":37,"job":"social"}
+{"v":1,"ts":"2026-12-17T21:13:56.911Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-super-120b","outcome":"model","ms":318,"job":"social"}
+{"v":1,"ts":"2026-12-17T21:13:56.911Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":17788,"job":"social","qa":92,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-17T21:13:56.911Z","source":"server","kind":"exemplar","did":"a9cdaa161392","job":"social","qa":92,"model":"ovh:qwen3.5-397b-a17b","arm":"baseline","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["header","hero"],"f":["grid","svg-art"]}}
