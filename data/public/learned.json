@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-18",
-  "events": 798,
+  "events": 800,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -739,10 +739,10 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 217,
-      "ok": 211,
+      "n": 218,
+      "ok": 212,
       "rate": 0.972,
-      "reliability": 0.968,
+      "reliability": 0.969,
       "p50ms": 39897,
       "fails": {
         "model": 6
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 47,
-          "quality": 91.873
+          "n": 48,
+          "quality": 92.043
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 85.987
+      "quality": 86.048
     },
     "ovh:qwen3.8-27b": {
       "n": 22,
@@ -1377,13 +1377,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k2.6": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1403,10 +1403,10 @@
         "mean": 0.933
       },
       "baseline": {
-        "n": 26,
-        "a": 27,
+        "n": 27,
+        "a": 28,
         "b": 1,
-        "mean": 0.964
+        "mean": 0.966
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1447,10 +1447,10 @@
         "mean": 0.8
       },
       "baseline": {
-        "n": 72,
-        "a": 58,
+        "n": 73,
+        "a": 59,
         "b": 16,
-        "mean": 0.784
+        "mean": 0.787
       },
       "signature-motion": {
         "n": 39,
@@ -2932,10 +2932,10 @@
       "mean": 0.667
     },
     "off": {
-      "n": 255,
-      "a": 154,
+      "n": 256,
+      "a": 155,
       "b": 62,
-      "mean": 0.713
+      "mean": 0.714
     },
     "p": 0.2
   },
