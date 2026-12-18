@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-18",
-  "events": 796,
+  "events": 798,
   "prior": {
     "mean": 3.32,
     "strength": 8
@@ -1055,18 +1055,18 @@
       "quality": null
     },
     "blockrun:nvidia/nemotron-3.5-bolt": {
-      "n": 17,
-      "ok": 14,
-      "rate": 0.824,
-      "reliability": 0.818,
-      "p50ms": 46493,
+      "n": 18,
+      "ok": 15,
+      "rate": 0.833,
+      "reliability": 0.826,
+      "p50ms": 43185,
       "fails": {
         "model": 3
       },
       "jobs": {
         "social": {
-          "n": 2,
-          "quality": 91
+          "n": 3,
+          "quality": 92
         },
         "card": {
           "n": 1,
@@ -1097,7 +1097,7 @@
           "quality": 81.333
         }
       },
-      "quality": 79.467
+      "quality": 80.375
     },
     "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "n": 4,
@@ -1377,13 +1377,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k2.6": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1391,10 +1391,10 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 13,
-        "a": 14,
+        "n": 14,
+        "a": 15,
         "b": 1,
-        "mean": 0.933
+        "mean": 0.938
       },
       "colour-as-structure": {
         "n": 13,
@@ -1429,10 +1429,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 59,
-        "a": 48,
+        "n": 60,
+        "a": 49,
         "b": 13,
-        "mean": 0.787
+        "mean": 0.79
       },
       "colour-as-structure": {
         "n": 74,
@@ -2932,10 +2932,10 @@
       "mean": 0.667
     },
     "off": {
-      "n": 254,
-      "a": 153,
+      "n": 255,
+      "a": 154,
       "b": 62,
-      "mean": 0.712
+      "mean": 0.713
     },
     "p": 0.2
   },
