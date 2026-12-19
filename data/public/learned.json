@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-19",
-  "events": 831,
+  "events": 836,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -739,8 +739,8 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 223,
-      "ok": 217,
+      "n": 224,
+      "ok": 218,
       "rate": 0.973,
       "reliability": 0.969,
       "p50ms": 40402,
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 49,
-          "quality": 92.083
+          "n": 50,
+          "quality": 92.241
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 85.957
+      "quality": 86.017
     },
     "ovh:qwen3.8-27b": {
       "n": 26,
@@ -1100,13 +1100,14 @@
       "quality": 80.375
     },
     "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "n": 4,
+      "n": 5,
       "ok": 3,
-      "rate": 0.75,
-      "reliability": 0.778,
+      "rate": 0.6,
+      "reliability": 0.7,
       "p50ms": 90625,
       "fails": {
-        "server": 1
+        "server": 1,
+        "model": 1
       },
       "jobs": {
         "email": {
@@ -1146,13 +1147,13 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 3,
+      "n": 4,
       "ok": 2,
-      "rate": 0.667,
-      "reliability": 0.75,
+      "rate": 0.5,
+      "reliability": 0.667,
       "p50ms": 84720,
       "fails": {
-        "model": 1
+        "model": 2
       },
       "jobs": {
         "cover": {
@@ -1399,6 +1400,17 @@
         "quota": 6
       },
       "quality": null
+    },
+    "huggingface:qwen/qwen3-coder-next": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
@@ -1416,10 +1428,10 @@
         "mean": 0.938
       },
       "baseline": {
-        "n": 29,
-        "a": 30,
+        "n": 30,
+        "a": 31,
         "b": 1,
-        "mean": 0.968
+        "mean": 0.969
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1460,10 +1472,10 @@
         "mean": 0.818
       },
       "baseline": {
-        "n": 75,
-        "a": 61,
+        "n": 76,
+        "a": 62,
         "b": 16,
-        "mean": 0.792
+        "mean": 0.795
       },
       "signature-motion": {
         "n": 39,
@@ -1886,28 +1898,7 @@
         "at": "2026-12-07"
       },
       {
-        "id": "466e7f8ae440",
-        "job": "social",
-        "archetype": "editorial-warmth",
-        "fontPairing": "fraunces-editorial",
-        "model": "kilo:baidu/ernie-5.5-flash-preview:free",
-        "s": [
-          "header",
-          "hero",
-          "footer"
-        ],
-        "f": [
-          "gradient"
-        ],
-        "qa": 100,
-        "exports": 0,
-        "score": 95,
-        "uses": 20,
-        "useMean": 87.8,
-        "at": "2026-12-07"
-      },
-      {
-        "id": "6a68b5e22bef",
+        "id": "3ace145f4970",
         "job": "social",
         "archetype": "retro-modern",
         "fontPairing": "josefin-retro",
@@ -1916,15 +1907,15 @@
           "hero"
         ],
         "f": [
-          "grid",
-          "clamp-type"
+          "clamp-type",
+          "big-number"
         ],
         "qa": 100,
         "exports": 0,
         "score": 95,
-        "uses": 1,
-        "useMean": 100,
-        "at": "2026-12-17"
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-19"
       },
       {
         "id": "b4da67710609",
@@ -2976,10 +2967,10 @@
       "mean": 0.671
     },
     "off": {
-      "n": 264,
-      "a": 162,
+      "n": 265,
+      "a": 163,
       "b": 62,
-      "mean": 0.723
+      "mean": 0.724
     },
     "p": 0.2
   },
