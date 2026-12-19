@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-19T14:10:45.403Z","source":"server","kind":"model","model":"huggingface:moonshotai/kimi-k2.5","outcome":"quota","ms":37,"job":"social"}
+{"v":1,"ts":"2026-12-19T14:10:45.403Z","source":"server","kind":"model","model":"blockrun:poolside/laguna-xs-2.1","outcome":"model","ms":382,"job":"social"}
+{"v":1,"ts":"2026-12-19T14:10:45.403Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":25758,"job":"social","qa":96,"arm":"colour-as-structure","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-19T14:10:45.403Z","source":"server","kind":"exemplar","did":"b0fbbc4a9d16","job":"social","qa":96,"model":"ovh:qwen3.5-397b-a17b","arm":"colour-as-structure","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["hero"],"f":["grid","glass","gradient"]}}
