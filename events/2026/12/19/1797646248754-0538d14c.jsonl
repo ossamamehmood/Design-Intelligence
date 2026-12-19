@@ -1,0 +1,3 @@
+{"v":1,"ts":"2026-12-19T02:10:19.018Z","source":"server","kind":"model","model":"huggingface:moonshotai/kimi-k2.5","outcome":"quota","ms":34,"job":"social"}
+{"v":1,"ts":"2026-12-19T02:10:19.018Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"ok","ms":28952,"job":"social","qa":100,"arm":"typographic-hero","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-19T02:10:19.018Z","source":"server","kind":"exemplar","did":"9bf5d1b9370d","job":"social","qa":100,"model":"ovh:qwen3.8-27b","arm":"typographic-hero","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":[],"f":["motion","gradient"]}}
