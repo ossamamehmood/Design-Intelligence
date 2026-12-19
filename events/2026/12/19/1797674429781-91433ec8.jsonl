@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-19T09:58:27.035Z","source":"server","kind":"model","model":"huggingface:moonshotai/kimi-k2.5","outcome":"quota","ms":36,"job":"landing"}
+{"v":1,"ts":"2026-12-19T09:58:27.035Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":56479,"job":"landing","qa":100,"arm":"rich-detail","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
