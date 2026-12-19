@@ -1,531 +1,531 @@
 {
   "version": 1,
   "updatedAt": "2026-12-19",
-  "events": 808,
+  "events": 828,
   "prior": {
-    "mean": 3.32,
+    "mean": 3.316,
     "strength": 8
   },
   "skills": {
     "animate-expo": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "auteur": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "banner-design": {
       "n": 11,
       "mean": 3.2,
-      "bayes": 3.256,
-      "weight": 0.984
+      "bayes": 3.255,
+      "weight": 0.985
     },
     "brand": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "brand-guidelines": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "brand-identity": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "brand-identity-kit": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "brand-identity-system": {
       "n": 5,
       "mean": 3.2,
-      "bayes": 3.274,
-      "weight": 0.988
+      "bayes": 3.272,
+      "weight": 0.989
     },
     "build-awwwards-quality-sites": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "cinematic-web-experiences": {
-      "n": 32,
-      "mean": 3.403,
-      "bayes": 3.362,
-      "weight": 1.011
+      "n": 34,
+      "mean": 3.391,
+      "bayes": 3.353,
+      "weight": 1.009
     },
     "color": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "data-dashboard": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "data-visualization": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "data-visualization-accessibility": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "design": {
       "n": 18,
       "mean": 3.2,
-      "bayes": 3.24,
-      "weight": 0.98
+      "bayes": 3.239,
+      "weight": 0.981
     },
     "design-taste-frontend": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "design-taste-rules": {
       "n": 6,
       "mean": 3.417,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "di-ad-creative": {
       "n": 11,
       "mean": 3.2,
-      "bayes": 3.256,
-      "weight": 0.984
+      "bayes": 3.255,
+      "weight": 0.985
     },
     "di-brand-identity": {
       "n": 10,
       "mean": 3.2,
-      "bayes": 3.26,
+      "bayes": 3.258,
       "weight": 0.985
     },
     "di-copywriting": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "di-graphic-design": {
       "n": 19,
       "mean": 3.2,
-      "bayes": 3.238,
+      "bayes": 3.237,
       "weight": 0.98
     },
     "di-landing-pages": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "di-layout-responsive": {
-      "n": 39,
-      "mean": 3.4,
-      "bayes": 3.366,
-      "weight": 1.011
+      "n": 41,
+      "mean": 3.39,
+      "bayes": 3.358,
+      "weight": 1.01
     },
     "di-logo-design": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "di-motion-design": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "di-remotion-video": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "di-typography": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "di-ux-principles": {
       "n": 9,
       "mean": 3.344,
-      "bayes": 3.264,
+      "bayes": 3.262,
       "weight": 0.986
     },
     "di-web-design": {
-      "n": 33,
-      "mean": 3.397,
-      "bayes": 3.358,
-      "weight": 1.009
+      "n": 35,
+      "mean": 3.386,
+      "bayes": 3.35,
+      "weight": 1.008
     },
     "email-html-mjml": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "frontend-performance": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "frontend-testing": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "gestures": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "imagegen-frontend-mobile": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "imagegen-frontend-web": {
-      "n": 6,
-      "mean": 4.283,
-      "bayes": 3.713,
-      "weight": 1.098
+      "n": 8,
+      "mean": 4.013,
+      "bayes": 3.638,
+      "weight": 1.08
     },
     "imagegen-frontend-web-premium": {
       "n": 26,
       "mean": 3.2,
-      "bayes": 3.23,
+      "bayes": 3.229,
       "weight": 0.978
     },
     "infographic-images": {
       "n": 16,
       "mean": 3.2,
-      "bayes": 3.244,
+      "bayes": 3.242,
       "weight": 0.981
     },
     "information-design": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "kb-email-accessibility": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "kb-mobile-accessibility": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "kinetic-typography": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "landing-page": {
-      "n": 33,
-      "mean": 3.397,
-      "bayes": 3.358,
-      "weight": 1.009
+      "n": 35,
+      "mean": 3.386,
+      "bayes": 3.35,
+      "weight": 1.008
     },
     "landing-page-copy": {
-      "n": 32,
-      "mean": 3.403,
-      "bayes": 3.362,
-      "weight": 1.011
+      "n": 34,
+      "mean": 3.391,
+      "bayes": 3.353,
+      "weight": 1.009
     },
     "landing-page-design": {
-      "n": 32,
-      "mean": 3.403,
-      "bayes": 3.362,
-      "weight": 1.011
+      "n": 34,
+      "mean": 3.391,
+      "bayes": 3.353,
+      "weight": 1.009
     },
     "launch-video": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "layout-grid": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "logo-design": {
       "n": 5,
       "mean": 3.2,
-      "bayes": 3.274,
-      "weight": 0.988
+      "bayes": 3.272,
+      "weight": 0.989
     },
     "logo-design-studio": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "material-design-3-ui": {
       "n": 4,
       "mean": 3.525,
-      "bayes": 3.388,
+      "bayes": 3.386,
       "weight": 1.017
     },
     "micro-interactions": {
       "n": 4,
       "mean": 3.525,
-      "bayes": 3.388,
+      "bayes": 3.386,
       "weight": 1.017
     },
     "mobile-accessibility": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "native-app-screens": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "nielsen-usability-heuristics": {
       "n": 4,
       "mean": 3.525,
-      "bayes": 3.388,
+      "bayes": 3.386,
       "weight": 1.017
     },
     "performance": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "prototype-brand-kit": {
       "n": 11,
       "mean": 3.2,
-      "bayes": 3.256,
-      "weight": 0.984
+      "bayes": 3.255,
+      "weight": 0.985
     },
     "reel-export": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "social": {
       "n": 11,
       "mean": 3.2,
-      "bayes": 3.256,
-      "weight": 0.984
+      "bayes": 3.255,
+      "weight": 0.985
     },
     "sp-brand-kit": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "swiss-poster": {
       "n": 3,
       "mean": 3.2,
-      "bayes": 3.287,
+      "bayes": 3.285,
       "weight": 0.992
     },
     "tailwindcss": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "taste-design": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "title-sequence-3d": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "typography-audit": {
       "n": 7,
       "mean": 3.2,
-      "bayes": 3.274,
-      "weight": 0.988
+      "bayes": 3.272,
+      "weight": 0.989
     },
     "typography-scale": {
       "n": 6,
       "mean": 3.2,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "ui-animation": {
       "n": 11,
       "mean": 3.2,
-      "bayes": 3.256,
-      "weight": 0.984
+      "bayes": 3.255,
+      "weight": 0.985
     },
     "ui-craft-dense-dashboard": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "ui-design-brain": {
       "n": 4,
       "mean": 3.525,
-      "bayes": 3.388,
+      "bayes": 3.386,
       "weight": 1.017
     },
     "web-design-guidelines": {
       "n": 4,
       "mean": 3.525,
-      "bayes": 3.388,
+      "bayes": 3.386,
       "weight": 1.017
     },
     "web-typography": {
       "n": 6,
       "mean": 3.2,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "webgl-landing-steering": {
-      "n": 32,
-      "mean": 3.403,
-      "bayes": 3.362,
-      "weight": 1.011
+      "n": 34,
+      "mean": 3.391,
+      "bayes": 3.353,
+      "weight": 1.009
     }
   },
   "archetypes": {
     "dark-tech-luxe": {
       "n": 17,
       "mean": 3.2,
-      "bayes": 3.242,
-      "weight": 0.98
+      "bayes": 3.24,
+      "weight": 0.981
     },
     "data-dense-pro": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "editorial-warmth": {
       "n": 23,
       "mean": 3.2,
-      "bayes": 3.233,
-      "weight": 0.978
+      "bayes": 3.232,
+      "weight": 0.979
     },
     "nordic-calm": {
       "n": 8,
       "mean": 4.013,
-      "bayes": 3.64,
+      "bayes": 3.638,
       "weight": 1.08
     },
     "retro-modern": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "soft-organic": {
       "n": 6,
       "mean": 3.2,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "swiss-precision": {
-      "n": 8,
-      "mean": 3.362,
-      "bayes": 3.269,
-      "weight": 0.987
+      "n": 10,
+      "mean": 3.33,
+      "bayes": 3.258,
+      "weight": 0.985
     }
   },
   "fontPairings": {
     "archivo-bold": {
       "n": 5,
       "mean": 3.2,
-      "bayes": 3.274,
-      "weight": 0.988
+      "bayes": 3.272,
+      "weight": 0.989
     },
     "bricolage-playful": {
       "n": 6,
       "mean": 3.2,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "fraunces-editorial": {
       "n": 23,
       "mean": 3.2,
-      "bayes": 3.233,
-      "weight": 0.978
+      "bayes": 3.232,
+      "weight": 0.979
     },
     "glass-geist": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "grotesk-tech": {
       "n": 7,
       "mean": 3.2,
-      "bayes": 3.274,
-      "weight": 0.988
+      "bayes": 3.272,
+      "weight": 0.989
     },
     "hanken-calm": {
       "n": 8,
       "mean": 4.013,
-      "bayes": 3.64,
+      "bayes": 3.638,
       "weight": 1.08
     },
     "josefin-retro": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "newsreader-news": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "swiss-inter": {
-      "n": 11,
-      "mean": 3.318,
-      "bayes": 3.256,
-      "weight": 0.984
+      "n": 13,
+      "mean": 3.3,
+      "bayes": 3.249,
+      "weight": 0.983
     }
   },
   "hues": [
@@ -533,143 +533,143 @@
       "hue": 30,
       "n": 25,
       "mean": 3.2,
-      "bayes": 3.231,
+      "bayes": 3.23,
       "weight": 0.978
     },
     {
       "hue": 120,
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     {
       "hue": 270,
-      "n": 38,
-      "mean": 3.405,
-      "bayes": 3.37,
-      "weight": 1.012
+      "n": 40,
+      "mean": 3.395,
+      "bayes": 3.362,
+      "weight": 1.011
     }
   ],
   "jobs": {
     "adset": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "app": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.388,
-      "weight": 1.017
+      "n": 6,
+      "mean": 3.417,
+      "bayes": 3.278,
+      "weight": 0.99
     },
     "appstore": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "brand": {
       "n": 4,
       "mean": 3.2,
-      "bayes": 3.28,
+      "bayes": 3.278,
       "weight": 0.99
     },
     "card": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "carousel": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "cover": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "dashboard": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "email": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "flyer": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "infographic": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "landing": {
       "n": 33,
       "mean": 3.397,
-      "bayes": 3.358,
-      "weight": 1.009
+      "bayes": 3.357,
+      "weight": 1.01
     },
     "linkpreview": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "logo": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "mobile": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "motion": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "poster": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "social": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     },
     "story": {
       "n": 1,
       "mean": 3.2,
-      "bayes": 3.307,
+      "bayes": 3.303,
       "weight": 0.997
     },
     "thumbnail": {
       "n": 2,
       "mean": 3.2,
-      "bayes": 3.296,
+      "bayes": 3.293,
       "weight": 0.994
     }
   },
@@ -739,11 +739,11 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 219,
-      "ok": 213,
+      "n": 223,
+      "ok": 217,
       "rate": 0.973,
       "reliability": 0.969,
-      "p50ms": 39879,
+      "p50ms": 40402,
       "fails": {
         "model": 6
       },
@@ -769,16 +769,16 @@
           "quality": 77.667
         },
         "dashboard": {
-          "n": 3,
-          "quality": 90
-        },
-        "app": {
-          "n": 3,
+          "n": 4,
           "quality": 89
         },
+        "app": {
+          "n": 5,
+          "quality": 84.2
+        },
         "mobile": {
-          "n": 4,
-          "quality": 75.25
+          "n": 5,
+          "quality": 75.2
         },
         "carousel": {
           "n": 2,
@@ -833,22 +833,22 @@
           "quality": 76.5
         }
       },
-      "quality": 86.082
+      "quality": 85.957
     },
     "ovh:qwen3.8-27b": {
-      "n": 24,
-      "ok": 11,
-      "rate": 0.458,
-      "reliability": 0.517,
+      "n": 26,
+      "ok": 12,
+      "rate": 0.462,
+      "reliability": 0.516,
       "p50ms": 71119,
       "fails": {
-        "rate": 12,
+        "rate": 13,
         "model": 1
       },
       "jobs": {
         "app": {
-          "n": 3,
-          "quality": 76.667
+          "n": 5,
+          "quality": 76.2
         },
         "dashboard": {
           "n": 1,
@@ -871,7 +871,7 @@
           "quality": 96.5
         }
       },
-      "quality": 91.167
+      "quality": 88.929
     },
     "kilo:particle-ai/particle-1:free": {
       "n": 8,
@@ -891,13 +891,13 @@
       "quality": 91
     },
     "ovh:qwen3.6-27b": {
-      "n": 21,
+      "n": 22,
       "ok": 9,
-      "rate": 0.429,
-      "reliability": 0.5,
+      "rate": 0.409,
+      "reliability": 0.481,
       "p50ms": 45712,
       "fails": {
-        "rate": 11,
+        "rate": 12,
         "model": 1
       },
       "jobs": {
@@ -1121,13 +1121,13 @@
       "quality": 68.25
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
-      "n": 12,
+      "n": 13,
       "ok": 3,
-      "rate": 0.25,
-      "reliability": 0.412,
+      "rate": 0.231,
+      "reliability": 0.389,
       "p50ms": 56380,
       "fails": {
-        "model": 9
+        "model": 10
       },
       "jobs": {
         "social": {
@@ -1146,12 +1146,14 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 2,
+      "n": 3,
       "ok": 2,
-      "rate": 1,
-      "reliability": 0.857,
+      "rate": 0.667,
+      "reliability": 0.75,
       "p50ms": 84720,
-      "fails": {},
+      "fails": {
+        "model": 1
+      },
       "jobs": {
         "cover": {
           "n": 2,
@@ -1218,29 +1220,29 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 20,
-      "ok": 18,
-      "rate": 0.9,
-      "reliability": 0.88,
+      "n": 22,
+      "ok": 20,
+      "rate": 0.909,
+      "reliability": 0.889,
       "p50ms": 30480,
       "fails": {
         "rate": 2
       },
       "jobs": {
         "landing": {
-          "n": 15,
-          "quality": 92.867
+          "n": 16,
+          "quality": 93.312
         },
         "social": {
-          "n": 13,
-          "quality": 95.923
+          "n": 14,
+          "quality": 95.928
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 92.667
+      "quality": 93
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 2,
@@ -1388,13 +1390,13 @@
       "quality": null
     },
     "huggingface:moonshotai/kimi-k2.5": {
-      "n": 2,
+      "n": 5,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.4,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 5
       },
       "quality": null
     }
@@ -1408,10 +1410,10 @@
         "mean": 0.944
       },
       "colour-as-structure": {
-        "n": 13,
-        "a": 14,
+        "n": 14,
+        "a": 15,
         "b": 1,
-        "mean": 0.933
+        "mean": 0.938
       },
       "baseline": {
         "n": 28,
@@ -1440,22 +1442,22 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 62,
-        "a": 51,
+        "n": 63,
+        "a": 52,
         "b": 13,
-        "mean": 0.797
+        "mean": 0.8
       },
       "colour-as-structure": {
-        "n": 74,
-        "a": 53,
+        "n": 75,
+        "a": 54,
         "b": 23,
-        "mean": 0.697
+        "mean": 0.701
       },
       "rich-detail": {
-        "n": 18,
-        "a": 16,
+        "n": 20,
+        "a": 18,
         "b": 4,
-        "mean": 0.8
+        "mean": 0.818
       },
       "baseline": {
         "n": 74,
@@ -1490,10 +1492,10 @@
         "mean": 0.5
       },
       "typographic-hero": {
-        "n": 5,
-        "a": 5,
+        "n": 6,
+        "a": 6,
         "b": 2,
-        "mean": 0.714
+        "mean": 0.75
       }
     },
     "brand": {
@@ -1548,10 +1550,10 @@
         "mean": 0.4
       },
       "rich-detail": {
-        "n": 7,
-        "a": 8,
+        "n": 8,
+        "a": 9,
         "b": 1,
-        "mean": 0.889
+        "mean": 0.9
       }
     },
     "poster": {
@@ -1602,6 +1604,12 @@
         "mean": 0.8
       },
       "typographic-hero": {
+        "n": 1,
+        "a": 2,
+        "b": 1,
+        "mean": 0.667
+      },
+      "rich-detail": {
         "n": 1,
         "a": 2,
         "b": 1,
@@ -2334,30 +2342,55 @@
         "at": "2026-12-07"
       },
       {
-        "id": "81b4047270fe",
+        "id": "37dce2326f7d",
         "job": "dashboard",
-        "archetype": "editorial-warmth",
-        "fontPairing": "fraunces-editorial",
+        "archetype": "swiss-precision",
+        "fontPairing": "swiss-inter",
         "model": "kilo:nvidia/nemotron-3.5-super-vl:free",
         "s": [
-          "header",
-          "sidebar"
+          "header"
+        ],
+        "f": [
+          "grid",
+          "clamp-type",
+          "full-bleed",
+          "svg-art",
+          "motion",
+          "gradient",
+          "tabular-nums",
+          "mono-labels"
+        ],
+        "qa": 86,
+        "exports": 0,
+        "score": 81.7,
+        "uses": 0,
+        "useMean": null,
+        "at": "2026-12-19"
+      }
+    ],
+    "app": [
+      {
+        "id": "e1d2dc7ff7ba",
+        "job": "app",
+        "archetype": "swiss-precision",
+        "fontPairing": "swiss-inter",
+        "model": "ovh:qwen3.8-27b",
+        "s": [
+          "header"
         ],
         "f": [
           "grid",
           "svg-art",
-          "motion",
+          "gradient",
           "tabular-nums"
         ],
-        "qa": 85,
+        "qa": 91,
         "exports": 0,
-        "score": 80.75,
+        "score": 86.45,
         "uses": 0,
         "useMean": null,
-        "at": "2026-12-07"
-      }
-    ],
-    "app": [
+        "at": "2026-12-19"
+      },
       {
         "id": "bd6a9e160203",
         "job": "app",
@@ -2943,10 +2976,10 @@
       "mean": 0.667
     },
     "off": {
-      "n": 259,
-      "a": 158,
+      "n": 264,
+      "a": 162,
       "b": 62,
-      "mean": 0.718
+      "mean": 0.723
     },
     "p": 0.2
   },
