@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-19T10:00:30.091Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"rate","ms":475,"job":"mobile"}
+{"v":1,"ts":"2026-12-19T10:00:30.091Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"model","ms":90001,"job":"mobile"}
+{"v":1,"ts":"2026-12-19T10:00:30.091Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"ok","ms":157860,"job":"mobile","qa":75,"arm":"baseline","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
+{"v":1,"ts":"2026-12-19T10:00:30.091Z","source":"server","kind":"model","model":"ovh:qwen3.6-27b","outcome":"rate","ms":124917,"job":"mobile"}
