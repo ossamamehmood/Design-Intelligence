@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-19T09:59:29.940Z","source":"server","kind":"model","model":"ovh:qwen3.8-27b","outcome":"ok","ms":53569,"job":"app","qa":91,"arm":"typographic-hero","bpid":"off","archetype":"swiss-precision","fontPairing":"swiss-inter"}
+{"v":1,"ts":"2026-12-19T09:59:29.940Z","source":"server","kind":"exemplar","did":"e1d2dc7ff7ba","job":"app","qa":91,"model":"ovh:qwen3.8-27b","arm":"typographic-hero","archetype":"swiss-precision","fontPairing":"swiss-inter","bp":{"s":["header"],"f":["grid","svg-art","gradient","tabular-nums"]}}
