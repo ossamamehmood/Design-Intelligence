@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19",
-  "events": 836,
+  "updatedAt": "2026-12-20",
+  "events": 843,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -1044,13 +1044,13 @@
       "quality": 49.474
     },
     "blockrun:nvidia/nemotron-3-super-120b": {
-      "n": 11,
+      "n": 12,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.25,
+      "reliability": 0.235,
       "p50ms": null,
       "fails": {
-        "model": 11
+        "model": 12
       },
       "quality": null
     },
@@ -1122,13 +1122,13 @@
       "quality": 68.25
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
-      "n": 13,
+      "n": 14,
       "ok": 3,
-      "rate": 0.231,
-      "reliability": 0.389,
+      "rate": 0.214,
+      "reliability": 0.368,
       "p50ms": 56380,
       "fails": {
-        "model": 10
+        "model": 11
       },
       "jobs": {
         "social": {
@@ -1147,13 +1147,13 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 4,
+      "n": 5,
       "ok": 2,
-      "rate": 0.5,
-      "reliability": 0.667,
+      "rate": 0.4,
+      "reliability": 0.6,
       "p50ms": 84720,
       "fails": {
-        "model": 2
+        "model": 3
       },
       "jobs": {
         "cover": {
@@ -1221,10 +1221,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 23,
-      "ok": 21,
-      "rate": 0.913,
-      "reliability": 0.893,
+      "n": 24,
+      "ok": 22,
+      "rate": 0.917,
+      "reliability": 0.897,
       "p50ms": 30209,
       "fails": {
         "rate": 2
@@ -1235,24 +1235,24 @@
           "quality": 93.312
         },
         "social": {
-          "n": 15,
-          "quality": 96.199
+          "n": 16,
+          "quality": 95.687
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.212
+      "quality": 93.059
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
-      "n": 2,
+      "n": 3,
       "ok": 1,
-      "rate": 0.5,
-      "reliability": 0.714,
+      "rate": 0.333,
+      "reliability": 0.625,
       "p50ms": 116044,
       "fails": {
-        "model": 1
+        "model": 2
       },
       "jobs": {
         "landing": {
@@ -1402,13 +1402,13 @@
       "quality": null
     },
     "huggingface:qwen/qwen3-coder-next": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1422,10 +1422,10 @@
         "mean": 0.944
       },
       "colour-as-structure": {
-        "n": 14,
-        "a": 15,
+        "n": 15,
+        "a": 16,
         "b": 1,
-        "mean": 0.938
+        "mean": 0.941
       },
       "baseline": {
         "n": 30,
@@ -1460,10 +1460,10 @@
         "mean": 0.8
       },
       "colour-as-structure": {
-        "n": 75,
-        "a": 54,
+        "n": 76,
+        "a": 55,
         "b": 23,
-        "mean": 0.701
+        "mean": 0.705
       },
       "rich-detail": {
         "n": 20,
@@ -1848,7 +1848,7 @@
   "health": {
     "status": "ok",
     "recent": null,
-    "previous": 0.755
+    "previous": 0.737
   },
   "exemplars": {
     "social": [
@@ -2961,10 +2961,10 @@
   },
   "blueprint": {
     "on": {
-      "n": 87,
-      "a": 51,
+      "n": 88,
+      "a": 52,
       "b": 25,
-      "mean": 0.671
+      "mean": 0.675
     },
     "off": {
       "n": 265,
