@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-20",
-  "events": 855,
+  "events": 859,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -739,11 +739,11 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 224,
-      "ok": 218,
+      "n": 225,
+      "ok": 219,
       "rate": 0.973,
-      "reliability": 0.969,
-      "p50ms": 40402,
+      "reliability": 0.97,
+      "p50ms": 39897,
       "fails": {
         "model": 6
       },
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 50,
-          "quality": 92.241
+          "n": 51,
+          "quality": 91.942
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 86.017
+      "quality": 85.979
     },
     "ovh:qwen3.8-27b": {
       "n": 26,
@@ -1221,11 +1221,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 27,
-      "ok": 25,
-      "rate": 0.926,
-      "reliability": 0.906,
-      "p50ms": 27585,
+      "n": 28,
+      "ok": 26,
+      "rate": 0.929,
+      "reliability": 0.909,
+      "p50ms": 28508,
       "fails": {
         "rate": 2
       },
@@ -1235,15 +1235,15 @@
           "quality": 93.312
         },
         "social": {
-          "n": 19,
-          "quality": 96.368
+          "n": 20,
+          "quality": 96.55
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.622
+      "quality": 93.789
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 4,
@@ -1413,13 +1413,13 @@
       "quality": null
     },
     "huggingface:qwen/qwen3-coder-480b-a35b-instruct": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1427,10 +1427,10 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 17,
-        "a": 18,
+        "n": 18,
+        "a": 19,
         "b": 1,
-        "mean": 0.947
+        "mean": 0.95
       },
       "colour-as-structure": {
         "n": 16,
@@ -1465,10 +1465,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 64,
-        "a": 53,
+        "n": 65,
+        "a": 54,
         "b": 13,
-        "mean": 0.803
+        "mean": 0.806
       },
       "colour-as-structure": {
         "n": 77,
@@ -2980,10 +2980,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 267,
-      "a": 165,
+      "n": 269,
+      "a": 166,
       "b": 62,
-      "mean": 0.727
+      "mean": 0.728
     },
     "p": 0.2
   },
