@@ -1,0 +1,5 @@
+{"v":1,"ts":"2026-12-20T06:19:28.233Z","source":"server","kind":"model","model":"huggingface:qwen/qwen3-coder-next","outcome":"quota","ms":31,"job":"social"}
+{"v":1,"ts":"2026-12-20T06:19:28.233Z","source":"server","kind":"model","model":"blockrun:poolside/laguna-xs-2.1","outcome":"model","ms":439,"job":"social"}
+{"v":1,"ts":"2026-12-20T06:19:28.233Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3.5-lightning","outcome":"model","ms":2336,"job":"social"}
+{"v":1,"ts":"2026-12-20T06:19:28.233Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":23787,"job":"social","qa":100,"arm":"typographic-hero","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-20T06:19:28.233Z","source":"server","kind":"exemplar","did":"2c07ece62b81","job":"social","qa":100,"model":"ovh:qwen3.5-397b-a17b","arm":"typographic-hero","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["header","footer"],"f":["grid","svg-art","gradient"]}}
