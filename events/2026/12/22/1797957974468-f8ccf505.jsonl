@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-22T16:45:45.246Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-4.6","outcome":"quota","ms":32,"job":"social"}
+{"v":1,"ts":"2026-12-22T16:45:45.246Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":28491,"job":"social","qa":96,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
