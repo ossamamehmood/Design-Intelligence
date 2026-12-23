@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22",
-  "events": 875,
+  "updatedAt": "2026-12-23",
+  "events": 880,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -1221,11 +1221,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 34,
-      "ok": 32,
-      "rate": 0.941,
-      "reliability": 0.923,
-      "p50ms": 27585,
+      "n": 36,
+      "ok": 34,
+      "rate": 0.944,
+      "reliability": 0.927,
+      "p50ms": 26946,
       "fails": {
         "rate": 2
       },
@@ -1235,15 +1235,15 @@
           "quality": 93.312
         },
         "social": {
-          "n": 26,
-          "quality": 96.731
+          "n": 28,
+          "quality": 96.679
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 94.273
+      "quality": 94.348
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 4,
@@ -1433,21 +1433,32 @@
         "quota": 4
       },
       "quality": null
+    },
+    "huggingface:deepseek-ai/deepseek-v4.1-flash-1214": {
+      "n": 2,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.571,
+      "p50ms": null,
+      "fails": {
+        "quota": 2
+      },
+      "quality": null
     }
   },
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 18,
-        "a": 19,
+        "n": 19,
+        "a": 20,
         "b": 1,
-        "mean": 0.95
+        "mean": 0.952
       },
       "colour-as-structure": {
-        "n": 18,
-        "a": 19,
+        "n": 19,
+        "a": 20,
         "b": 1,
-        "mean": 0.95
+        "mean": 0.952
       },
       "baseline": {
         "n": 35,
@@ -1476,16 +1487,16 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 65,
-        "a": 54,
+        "n": 66,
+        "a": 55,
         "b": 13,
-        "mean": 0.806
+        "mean": 0.809
       },
       "colour-as-structure": {
-        "n": 79,
-        "a": 58,
+        "n": 80,
+        "a": 59,
         "b": 23,
-        "mean": 0.716
+        "mean": 0.72
       },
       "rich-detail": {
         "n": 20,
@@ -2991,10 +3002,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 275,
-      "a": 172,
+      "n": 277,
+      "a": 174,
       "b": 62,
-      "mean": 0.735
+      "mean": 0.737
     },
     "p": 0.2
   },
