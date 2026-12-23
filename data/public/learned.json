@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-23",
-  "events": 883,
+  "events": 885,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -739,11 +739,11 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 225,
-      "ok": 219,
+      "n": 226,
+      "ok": 220,
       "rate": 0.973,
       "reliability": 0.97,
-      "p50ms": 39897,
+      "p50ms": 40402,
       "fails": {
         "model": 6
       },
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 51,
-          "quality": 91.942
+          "n": 52,
+          "quality": 92.001
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 85.979
+      "quality": 86.017
     },
     "ovh:qwen3.8-27b": {
       "n": 26,
@@ -1444,15 +1444,26 @@
         "quota": 3
       },
       "quality": null
+    },
+    "huggingface:zai-org/glm-5.4": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 19,
-        "a": 20,
+        "n": 20,
+        "a": 21,
         "b": 1,
-        "mean": 0.952
+        "mean": 0.955
       },
       "colour-as-structure": {
         "n": 19,
@@ -1487,10 +1498,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 66,
-        "a": 55,
+        "n": 67,
+        "a": 56,
         "b": 13,
-        "mean": 0.809
+        "mean": 0.812
       },
       "colour-as-structure": {
         "n": 80,
@@ -3002,10 +3013,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 278,
-      "a": 175,
+      "n": 279,
+      "a": 176,
       "b": 62,
-      "mean": 0.738
+      "mean": 0.739
     },
     "p": 0.2
   },
