@@ -1,0 +1,3 @@
+{"v":1,"ts":"2026-12-23T21:58:45.106Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-5.4","outcome":"quota","ms":36,"job":"social"}
+{"v":1,"ts":"2026-12-23T21:58:45.106Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":26476,"job":"social","qa":92,"arm":"colour-as-structure","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-23T21:58:45.106Z","source":"server","kind":"exemplar","did":"efd23a90858a","job":"social","qa":92,"model":"ovh:qwen3.5-397b-a17b","arm":"colour-as-structure","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["header"],"f":["grid","svg-art","motion","big-number"]}}
