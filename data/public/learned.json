@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-24",
-  "events": 888,
+  "events": 890,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -1147,11 +1147,11 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 6,
-      "ok": 2,
-      "rate": 0.333,
-      "reliability": 0.545,
-      "p50ms": 84720,
+      "n": 7,
+      "ok": 3,
+      "rate": 0.429,
+      "reliability": 0.583,
+      "p50ms": 72040,
       "fails": {
         "model": 4
       },
@@ -1159,9 +1159,13 @@
         "cover": {
           "n": 2,
           "quality": 70.5
+        },
+        "social": {
+          "n": 1,
+          "quality": 90
         }
       },
-      "quality": 70.5
+      "quality": 77
     },
     "blockrun:stepfun/step-5-preview": {
       "n": 6,
@@ -1446,13 +1450,13 @@
       "quality": null
     },
     "huggingface:zai-org/glm-5.4": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1460,10 +1464,10 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 20,
-        "a": 21,
+        "n": 21,
+        "a": 22,
         "b": 1,
-        "mean": 0.955
+        "mean": 0.957
       },
       "colour-as-structure": {
         "n": 20,
@@ -1498,10 +1502,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 67,
-        "a": 56,
+        "n": 68,
+        "a": 57,
         "b": 13,
-        "mean": 0.812
+        "mean": 0.814
       },
       "colour-as-structure": {
         "n": 81,
@@ -1891,7 +1895,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": null,
+    "recent": 1,
     "previous": null
   },
   "exemplars": {
@@ -3013,10 +3017,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 280,
-      "a": 177,
+      "n": 281,
+      "a": 178,
       "b": 62,
-      "mean": 0.741
+      "mean": 0.742
     },
     "p": 0.2
   },
