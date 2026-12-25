@@ -1,6 +1,6 @@
 # Lessons learned from DI users
 
-Generated automatically by `scripts/evolve.ts` from 894 anonymous events (updated 2026-12-24, health: ok).
+Generated automatically by `scripts/evolve.ts` from 894 anonymous events (updated 2026-12-25, health: ok).
 
 ## Rules
 

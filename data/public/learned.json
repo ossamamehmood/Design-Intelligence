@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "events": 894,
   "prior": {
     "mean": 3.316,
@@ -1906,7 +1906,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 1,
+    "recent": null,
     "previous": null
   },
   "exemplars": {
