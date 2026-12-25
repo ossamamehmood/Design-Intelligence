@@ -32,14 +32,14 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
+    "@anthropic-ai/sdk": "^1.24.0",
     "esbuild": "0.28.2",
-    "openai": "^7.69.0",
-    "three": "0.187.0"
+    "openai": "^7.80.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.19.3",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
