@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25",
-  "events": 897,
+  "updatedAt": "2026-12-26",
+  "events": 902,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -1044,13 +1044,13 @@
       "quality": 49.474
     },
     "blockrun:nvidia/nemotron-3-super-120b": {
-      "n": 12,
+      "n": 13,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.235,
+      "reliability": 0.222,
       "p50ms": null,
       "fails": {
-        "model": 12
+        "model": 13
       },
       "quality": null
     },
@@ -1147,13 +1147,13 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 7,
+      "n": 8,
       "ok": 3,
-      "rate": 0.429,
-      "reliability": 0.583,
+      "rate": 0.375,
+      "reliability": 0.538,
       "p50ms": 72040,
       "fails": {
-        "model": 4
+        "model": 5
       },
       "jobs": {
         "cover": {
@@ -1179,11 +1179,11 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 28,
-      "ok": 28,
+      "n": 29,
+      "ok": 29,
       "rate": 1,
-      "reliability": 0.97,
-      "p50ms": 21757,
+      "reliability": 0.971,
+      "p50ms": 21683,
       "fails": {},
       "jobs": {
         "mobile": {
@@ -1207,11 +1207,11 @@
           "quality": 72.667
         },
         "social": {
-          "n": 5,
-          "quality": 77
+          "n": 6,
+          "quality": 79.5
         }
       },
-      "quality": 80.233
+      "quality": 80.613
     },
     "huggingface:zai-org/glm-5.3": {
       "n": 7,
@@ -1250,13 +1250,13 @@
       "quality": 94.353
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
-      "n": 4,
+      "n": 5,
       "ok": 1,
-      "rate": 0.25,
-      "reliability": 0.556,
+      "rate": 0.2,
+      "reliability": 0.5,
       "p50ms": 116044,
       "fails": {
-        "model": 3
+        "model": 4
       },
       "jobs": {
         "landing": {
@@ -1461,13 +1461,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4.1-flash": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1481,10 +1481,10 @@
         "mean": 0.957
       },
       "colour-as-structure": {
-        "n": 21,
-        "a": 22,
+        "n": 22,
+        "a": 23,
         "b": 1,
-        "mean": 0.957
+        "mean": 0.958
       },
       "baseline": {
         "n": 38,
@@ -1519,10 +1519,10 @@
         "mean": 0.814
       },
       "colour-as-structure": {
-        "n": 82,
-        "a": 61,
+        "n": 83,
+        "a": 62,
         "b": 23,
-        "mean": 0.726
+        "mean": 0.729
       },
       "rich-detail": {
         "n": 20,
@@ -3028,10 +3028,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 284,
-      "a": 181,
+      "n": 285,
+      "a": 182,
       "b": 62,
-      "mean": 0.745
+      "mean": 0.746
     },
     "p": 0.2
   },
