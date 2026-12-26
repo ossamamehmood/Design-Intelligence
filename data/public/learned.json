@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-26",
-  "events": 902,
+  "events": 908,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -739,11 +739,11 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 226,
-      "ok": 220,
-      "rate": 0.973,
+      "n": 227,
+      "ok": 221,
+      "rate": 0.974,
       "reliability": 0.97,
-      "p50ms": 40402,
+      "p50ms": 39897,
       "fails": {
         "model": 6
       },
@@ -757,8 +757,8 @@
           "quality": 93.695
         },
         "social": {
-          "n": 52,
-          "quality": 92.001
+          "n": 53,
+          "quality": 92.058
         },
         "landing": {
           "n": 63,
@@ -833,7 +833,7 @@
           "quality": 76.5
         }
       },
-      "quality": 86.017
+      "quality": 86.054
     },
     "ovh:qwen3.8-27b": {
       "n": 26,
@@ -1147,13 +1147,13 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 8,
+      "n": 9,
       "ok": 3,
-      "rate": 0.375,
-      "reliability": 0.538,
+      "rate": 0.333,
+      "reliability": 0.5,
       "p50ms": 72040,
       "fails": {
-        "model": 5
+        "model": 6
       },
       "jobs": {
         "cover": {
@@ -1179,8 +1179,8 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 29,
-      "ok": 29,
+      "n": 30,
+      "ok": 30,
       "rate": 1,
       "reliability": 0.971,
       "p50ms": 21683,
@@ -1207,11 +1207,11 @@
           "quality": 72.667
         },
         "social": {
-          "n": 6,
-          "quality": 79.5
+          "n": 7,
+          "quality": 80.571
         }
       },
-      "quality": 80.613
+      "quality": 80.813
     },
     "huggingface:zai-org/glm-5.3": {
       "n": 7,
@@ -1225,11 +1225,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 41,
-      "ok": 39,
-      "rate": 0.951,
-      "reliability": 0.935,
-      "p50ms": 27585,
+      "n": 42,
+      "ok": 40,
+      "rate": 0.952,
+      "reliability": 0.936,
+      "p50ms": 28491,
       "fails": {
         "rate": 2
       },
@@ -1239,15 +1239,15 @@
           "quality": 93.312
         },
         "social": {
-          "n": 33,
-          "quality": 96.335
+          "n": 34,
+          "quality": 96.178
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 94.353
+      "quality": 94.288
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1461,13 +1461,24 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4.1-flash": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
+      },
+      "quality": null
+    },
+    "huggingface:deepseek-ai/deepseek-v4.1-flash-1017": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
       },
       "quality": null
     }
@@ -1481,16 +1492,16 @@
         "mean": 0.957
       },
       "colour-as-structure": {
-        "n": 22,
-        "a": 23,
+        "n": 23,
+        "a": 24,
         "b": 1,
-        "mean": 0.958
+        "mean": 0.96
       },
       "baseline": {
-        "n": 38,
-        "a": 39,
+        "n": 40,
+        "a": 41,
         "b": 1,
-        "mean": 0.975
+        "mean": 0.976
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1519,10 +1530,10 @@
         "mean": 0.814
       },
       "colour-as-structure": {
-        "n": 83,
-        "a": 62,
+        "n": 84,
+        "a": 63,
         "b": 23,
-        "mean": 0.729
+        "mean": 0.733
       },
       "rich-detail": {
         "n": 20,
@@ -1531,10 +1542,10 @@
         "mean": 0.818
       },
       "baseline": {
-        "n": 84,
-        "a": 70,
+        "n": 86,
+        "a": 72,
         "b": 16,
-        "mean": 0.814
+        "mean": 0.818
       },
       "signature-motion": {
         "n": 39,
@@ -3028,10 +3039,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 285,
-      "a": 182,
+      "n": 288,
+      "a": 185,
       "b": 62,
-      "mean": 0.746
+      "mean": 0.749
     },
     "p": 0.2
   },
