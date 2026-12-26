@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-26T16:24:43.671Z","source":"server","kind":"model","model":"huggingface:deepseek-ai/deepseek-v4.1-flash-1017","outcome":"quota","ms":33,"job":"social"}
+{"v":1,"ts":"2026-12-26T16:24:43.671Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":33314,"job":"social","qa":96,"arm":"colour-as-structure","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
