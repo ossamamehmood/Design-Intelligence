@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
-  "events": 913,
+  "updatedAt": "2026-12-27",
+  "events": 915,
   "prior": {
     "mean": 3.316,
     "strength": 8
@@ -891,11 +891,11 @@
       "quality": 91
     },
     "ovh:qwen3.6-27b": {
-      "n": 22,
-      "ok": 9,
-      "rate": 0.409,
-      "reliability": 0.481,
-      "p50ms": 45712,
+      "n": 23,
+      "ok": 10,
+      "rate": 0.435,
+      "reliability": 0.5,
+      "p50ms": 48214,
       "fails": {
         "rate": 12,
         "model": 1
@@ -914,8 +914,8 @@
           "quality": 80
         },
         "social": {
-          "n": 3,
-          "quality": 95.667
+          "n": 4,
+          "quality": 96.75
         },
         "story": {
           "n": 1,
@@ -926,7 +926,7 @@
           "quality": 100
         }
       },
-      "quality": 91.1
+      "quality": 91.909
     },
     "blockrun:nvidia/minimax-m3.1-flash": {
       "n": 6,
@@ -1472,13 +1472,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4.1-flash-1017": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
       },
       "quality": null
     }
@@ -1492,10 +1492,10 @@
         "mean": 0.957
       },
       "colour-as-structure": {
-        "n": 24,
-        "a": 25,
+        "n": 25,
+        "a": 26,
         "b": 1,
-        "mean": 0.962
+        "mean": 0.963
       },
       "baseline": {
         "n": 41,
@@ -1530,10 +1530,10 @@
         "mean": 0.814
       },
       "colour-as-structure": {
-        "n": 85,
-        "a": 64,
+        "n": 86,
+        "a": 65,
         "b": 23,
-        "mean": 0.736
+        "mean": 0.739
       },
       "rich-detail": {
         "n": 20,
@@ -3039,10 +3039,10 @@
       "mean": 0.679
     },
     "off": {
-      "n": 290,
-      "a": 187,
+      "n": 291,
+      "a": 188,
       "b": 62,
-      "mean": 0.751
+      "mean": 0.752
     },
     "p": 0.2
   },
