@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-28",
-  "events": 936,
+  "events": 939,
   "prior": {
     "mean": 3.315,
     "strength": 8
@@ -1226,10 +1226,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 47,
-      "ok": 44,
-      "rate": 0.936,
-      "reliability": 0.923,
+      "n": 48,
+      "ok": 45,
+      "rate": 0.938,
+      "reliability": 0.925,
       "p50ms": 28491,
       "fails": {
         "rate": 3
@@ -1240,15 +1240,15 @@
           "quality": 93.53
         },
         "social": {
-          "n": 37,
-          "quality": 96.271
+          "n": 38,
+          "quality": 96.106
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 94.5
+      "quality": 94.421
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1495,13 +1495,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4-pro": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1515,10 +1515,10 @@
         "mean": 0.957
       },
       "colour-as-structure": {
-        "n": 27,
-        "a": 28,
+        "n": 28,
+        "a": 29,
         "b": 1,
-        "mean": 0.966
+        "mean": 0.967
       },
       "baseline": {
         "n": 44,
@@ -1553,10 +1553,10 @@
         "mean": 0.814
       },
       "colour-as-structure": {
-        "n": 88,
-        "a": 67,
+        "n": 89,
+        "a": 68,
         "b": 23,
-        "mean": 0.744
+        "mean": 0.747
       },
       "rich-detail": {
         "n": 21,
@@ -3062,10 +3062,10 @@
       "mean": 0.684
     },
     "off": {
-      "n": 296,
-      "a": 193,
+      "n": 297,
+      "a": 194,
       "b": 62,
-      "mean": 0.757
+      "mean": 0.758
     },
     "p": 0.2
   },
