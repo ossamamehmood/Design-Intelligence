@@ -1,0 +1,2 @@
+{"v":1,"ts":"2026-12-29T21:22:20.531Z","source":"server","kind":"model","model":"huggingface:deepseek-ai/deepseek-v4-flash-0731","outcome":"quota","ms":42,"job":"landing"}
+{"v":1,"ts":"2026-12-29T21:22:20.531Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":279561,"job":"landing"}
