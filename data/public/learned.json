@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-29",
-  "events": 942,
+  "events": 946,
   "prior": {
     "mean": 3.315,
     "strength": 8
@@ -1045,13 +1045,14 @@
       "quality": 49.474
     },
     "blockrun:nvidia/nemotron-3-super-120b": {
-      "n": 14,
+      "n": 15,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.211,
+      "reliability": 0.2,
       "p50ms": null,
       "fails": {
-        "model": 14
+        "model": 14,
+        "server": 1
       },
       "quality": null
     },
@@ -1226,11 +1227,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 48,
-      "ok": 45,
-      "rate": 0.938,
-      "reliability": 0.925,
-      "p50ms": 28491,
+      "n": 49,
+      "ok": 46,
+      "rate": 0.939,
+      "reliability": 0.926,
+      "p50ms": 28508,
       "fails": {
         "rate": 3
       },
@@ -1240,15 +1241,15 @@
           "quality": 93.53
         },
         "social": {
-          "n": 38,
-          "quality": 96.106
+          "n": 39,
+          "quality": 96.206
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 94.421
+      "quality": 94.517
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1504,6 +1505,17 @@
         "quota": 4
       },
       "quality": null
+    },
+    "huggingface:deepseek-ai/deepseek-v4-flash-0731": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
@@ -1515,10 +1527,10 @@
         "mean": 0.957
       },
       "colour-as-structure": {
-        "n": 28,
-        "a": 29,
+        "n": 29,
+        "a": 30,
         "b": 1,
-        "mean": 0.967
+        "mean": 0.968
       },
       "baseline": {
         "n": 45,
@@ -1553,10 +1565,10 @@
         "mean": 0.814
       },
       "colour-as-structure": {
-        "n": 89,
-        "a": 68,
+        "n": 90,
+        "a": 69,
         "b": 23,
-        "mean": 0.747
+        "mean": 0.75
       },
       "rich-detail": {
         "n": 21,
@@ -2008,7 +2020,7 @@
         "qa": 100,
         "exports": 0,
         "score": 95,
-        "uses": 1,
+        "uses": 2,
         "useMean": 100,
         "at": "2026-12-20"
       },
@@ -3056,10 +3068,10 @@
   },
   "blueprint": {
     "on": {
-      "n": 90,
-      "a": 54,
+      "n": 91,
+      "a": 55,
       "b": 25,
-      "mean": 0.684
+      "mean": 0.688
     },
     "off": {
       "n": 298,
