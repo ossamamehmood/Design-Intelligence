@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-30",
-  "events": 1016,
+  "events": 1022,
   "prior": {
     "mean": 3.418,
     "strength": 8
@@ -1130,13 +1130,13 @@
       "quality": 68.25
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
-      "n": 15,
+      "n": 16,
       "ok": 3,
-      "rate": 0.2,
-      "reliability": 0.35,
+      "rate": 0.188,
+      "reliability": 0.333,
       "p50ms": 56380,
       "fails": {
-        "model": 12
+        "model": 13
       },
       "jobs": {
         "social": {
@@ -1155,13 +1155,13 @@
       "quality": 60.5
     },
     "blockrun:poolside/laguna-xs-2.1": {
-      "n": 10,
+      "n": 11,
       "ok": 3,
-      "rate": 0.3,
-      "reliability": 0.467,
+      "rate": 0.273,
+      "reliability": 0.438,
       "p50ms": 72040,
       "fails": {
-        "model": 7
+        "model": 8
       },
       "jobs": {
         "cover": {
@@ -1187,11 +1187,11 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 34,
-      "ok": 34,
+      "n": 35,
+      "ok": 35,
       "rate": 1,
-      "reliability": 0.974,
-      "p50ms": 21757,
+      "reliability": 0.975,
+      "p50ms": 21683,
       "fails": {},
       "jobs": {
         "mobile": {
@@ -1215,11 +1215,11 @@
           "quality": 72.667
         },
         "social": {
-          "n": 8,
-          "quality": 81.375
+          "n": 9,
+          "quality": 82
         }
       },
-      "quality": 77.372
+      "quality": 77.612
     },
     "huggingface:zai-org/glm-5.3": {
       "n": 7,
@@ -1233,10 +1233,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 51,
-      "ok": 48,
-      "rate": 0.941,
-      "reliability": 0.929,
+      "n": 52,
+      "ok": 49,
+      "rate": 0.942,
+      "reliability": 0.93,
       "p50ms": 30209,
       "fails": {
         "rate": 3
@@ -1247,15 +1247,15 @@
           "quality": 90.651
         },
         "social": {
-          "n": 39,
-          "quality": 96.206
+          "n": 40,
+          "quality": 96.001
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.525
+      "quality": 93.435
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1524,13 +1524,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4-pro-0813": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1969,7 +1969,7 @@
   "lessons": [],
   "health": {
     "status": "degraded",
-    "recent": 0.796,
+    "recent": 0.804,
     "previous": 1
   },
   "exemplars": {
@@ -3091,10 +3091,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 304,
-      "a": 200,
+      "n": 306,
+      "a": 202,
       "b": 62,
-      "mean": 0.763
+      "mean": 0.765
     },
     "p": 0.2
   },
