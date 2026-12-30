@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:37:39.391Z",
+  "updatedAt": "2026-12-30T22:02:32.751Z",
   "models": {
     "pollinations-open:openai-fast": {
       "ok": false,
@@ -9,18 +9,18 @@
         }
       },
       "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:kilo-auto/free": {
       "ok": false,
       "context": 256000,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing."
+          "error": "no content from the model (DI fallback used): model: 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":"
         }
       },
-      "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "error": "no content from the model (DI fallback used): model: 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"detail\\\":\\\"Function id '",
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:Qwen3.8-27B": {
       "ok": false,
@@ -31,18 +31,17 @@
         }
       },
       "error": "no content from the model (DI fallback used): context: 400: {\"message\":\"Prompt too long, max size allowed for unauthenticated users is 1000 characters\",\"info\":{\"given\":18344,\"max\":1000}}",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "ok": false,
-      "context": 1000000,
       "kinds": {
         "social": {
           "error": "no content from the model (DI fallback used)"
         }
       },
       "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-29T22:23:28.921Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "chat-at:default": {
       "ok": false,
@@ -52,36 +51,35 @@
         }
       },
       "error": "no content from the model (DI fallback used): server: Model request failed | server: Model request failed",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:poolside/laguna-xs-2.1": {
       "ok": false,
-      "context": 131072,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing."
+          "error": "no content from the model (DI fallback used)"
         }
       },
-      "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "error": "no content from the model (DI fallback used)",
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:laguna-xs-2.1": {
       "ok": true,
-      "quality": 67,
-      "cps": 318,
-      "ttft": 5.8,
-      "maxChars": 4208,
+      "quality": 59,
+      "cps": 268,
+      "ttft": 75.4,
+      "maxChars": 2142,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 67,
-          "seconds": 19
+          "quality": 59,
+          "seconds": 83
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:~recursive/flint-latest:free": {
       "ok": false,
@@ -92,7 +90,7 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:recursive/flint-v1.1:free": {
       "ok": false,
@@ -103,7 +101,7 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:Meta-Llama-3_3-70B-Instruct": {
       "ok": false,
@@ -114,118 +112,117 @@
         }
       },
       "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:particle-ai/particle-1:free": {
       "ok": true,
-      "quality": 81,
-      "cps": 243,
-      "ttft": 0.6,
-      "maxChars": 42134,
+      "quality": 81.5,
+      "cps": 238,
+      "ttft": 1.6,
+      "maxChars": 40471,
       "context": 1048576,
       "kinds": {
         "social": {
-          "quality": 84,
-          "seconds": 48
+          "quality": 71,
+          "seconds": 38
         },
         "landing": {
-          "quality": 78,
-          "seconds": 180
+          "quality": 92,
+          "seconds": 177
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:nemotron3-omni-30b": {
-      "ok": false,
+      "ok": true,
+      "quality": 72,
+      "cps": 494,
+      "ttft": 21,
+      "maxChars": 2255,
       "context": 131072,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used): model: The model spent its whole budget thinking and wrote nothing."
-        }
-      },
-      "error": "no content from the model (DI fallback used): model: The model spent its whole budget thinking and wrote nothing.",
-      "testedAt": "2026-12-30T11:37:39.390Z"
-    },
-    "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "ok": true,
-      "quality": 75,
-      "cps": 245.5,
-      "ttft": 0.8,
-      "maxChars": 34475,
-      "context": 1000000,
-      "kinds": {
-        "social": {
-          "quality": 71,
-          "seconds": 41
-        },
-        "landing": {
-          "quality": 79,
-          "seconds": 126
-        }
-      },
-      "testedAt": "2026-12-30T11:37:39.391Z"
-    },
-    "ovh:Qwen3.5-397B-A17B": {
-      "ok": true,
-      "quality": 67,
-      "cps": 502,
-      "ttft": 6.8,
-      "maxChars": 8672,
-      "context": 262144,
-      "kinds": {
-        "social": {
-          "quality": 67,
-          "seconds": 24
+          "quality": 72,
+          "seconds": 26
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
+    },
+    "kilo:nvidia/nemotron-3.5-super-vl:free": {
+      "ok": false,
+      "context": 1000000,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): model: 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":"
+        }
+      },
+      "error": "no content from the model (DI fallback used): model: 404: {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"detail\\\":\\\"Function id '",
+      "testedAt": "2026-12-30T22:02:32.750Z"
+    },
+    "ovh:Qwen3.5-397B-A17B": {
+      "ok": true,
+      "quality": 79,
+      "cps": 472,
+      "ttft": 31.3,
+      "maxChars": 10467,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "quality": 79,
+          "seconds": 53
+        },
+        "landing": {
+          "error": "no content from the model (DI fallback used)"
+        }
+      },
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:DeepSeek-V4.1-Flash-1017": {
       "ok": false,
       "context": 1048576,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used)"
+          "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing."
         }
       },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:nvidia/nemotron-3.5-lightning:free": {
       "ok": true,
-      "quality": 48,
-      "cps": 226,
-      "ttft": 2.5,
-      "maxChars": 5332,
+      "quality": 47,
+      "cps": 243,
+      "ttft": 0.5,
+      "maxChars": 3703,
       "context": 1000000,
       "kinds": {
         "social": {
-          "quality": 48,
-          "seconds": 26
+          "quality": 47,
+          "seconds": 16
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:Qwen3.6-27B": {
       "ok": true,
-      "quality": 80,
-      "cps": 360,
-      "ttft": 51.5,
-      "maxChars": 7896,
+      "quality": 83,
+      "cps": 566,
+      "ttft": 6.8,
+      "maxChars": 12085,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 80,
-          "seconds": 74
+          "quality": 83,
+          "seconds": 28
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "ok": false,
@@ -240,58 +237,58 @@
     },
     "ovh:gemma-4-26b-a4b": {
       "ok": true,
-      "quality": 79,
-      "cps": 276,
-      "ttft": 15.3,
-      "maxChars": 6503,
+      "quality": 75,
+      "cps": 312,
+      "ttft": 16.2,
+      "maxChars": 7252,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 79,
-          "seconds": 39
+          "quality": 75,
+          "seconds": 40
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.390Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:openrouter/free": {
       "ok": true,
-      "quality": 73,
-      "cps": 578.5,
-      "ttft": 0.8,
-      "maxChars": 59917,
+      "quality": 67,
+      "cps": 201.5,
+      "ttft": 0.6,
+      "maxChars": 31432,
       "context": 200000,
       "kinds": {
         "social": {
-          "quality": 53,
-          "seconds": 15
+          "quality": 86,
+          "seconds": 29
         },
         "landing": {
-          "quality": 93,
-          "seconds": 75
+          "quality": 48,
+          "seconds": 162
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:gpt-oss-120b": {
       "ok": true,
-      "quality": 63,
-      "cps": 204,
-      "ttft": 10.6,
-      "maxChars": 3209,
+      "quality": 86,
+      "cps": 370,
+      "ttft": 3.6,
+      "maxChars": 2544,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 63,
-          "seconds": 26
+          "quality": 86,
+          "seconds": 11
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:recursive/flint-v1.1": {
       "ok": false,
@@ -302,111 +299,107 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: 401: {\"error\":{\"code\":\"PAID_MODEL_AUTH_REQUIRED\",\"message\":\"You need to sign in to use this model.\"},\"error_type\":\"paid_model_auth_required\"}",
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:reflection/beam-contributor": {
       "ok": true,
-      "quality": 83,
-      "cps": 724,
-      "ttft": 3.6,
-      "maxChars": 21529,
+      "quality": 79.5,
+      "cps": 884,
+      "ttft": 4.1,
+      "maxChars": 8148,
       "context": 1048576,
       "kinds": {
         "social": {
-          "quality": 90,
-          "seconds": 13
+          "quality": 86,
+          "seconds": 9
         },
         "landing": {
-          "quality": 76,
-          "seconds": 38
+          "quality": 73,
+          "seconds": 21
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:gpt-oss-20b": {
       "ok": true,
-      "quality": 57,
-      "cps": 557,
-      "ttft": 2.2,
-      "maxChars": 2795,
+      "quality": 46,
+      "cps": 564,
+      "ttft": 2.7,
+      "maxChars": 3108,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 57,
-          "seconds": 7
-        },
-        "landing": {
-          "error": "no content from the model (DI fallback used)"
+          "quality": 46,
+          "seconds": 8
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:stealth/glyph-cluster": {
       "ok": true,
-      "quality": 90,
-      "cps": 269,
-      "ttft": 65.1,
-      "maxChars": 19802,
+      "quality": 79,
+      "cps": 244,
+      "ttft": 56.2,
+      "maxChars": 16821,
       "context": 256000,
       "kinds": {
         "social": {
-          "quality": 90,
-          "seconds": 139
+          "quality": 79,
+          "seconds": 125
         },
         "landing": {
           "error": "no content from the model (DI fallback used): server: 503: {\"error\":{\"message\":\"The stealth model could not complete the request.\",\"type\":\"service_unavailable_e"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "ovh:Qwen3.5-9B": {
       "ok": true,
-      "quality": 56,
-      "cps": 483,
-      "ttft": 10,
-      "maxChars": 12698,
+      "quality": 95,
+      "cps": 474,
+      "ttft": 5.8,
+      "maxChars": 10540,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 56,
-          "seconds": 36
+          "quality": 95,
+          "seconds": 28
         },
         "landing": {
           "error": "no content from the model (DI fallback used)"
         }
       },
-      "testedAt": "2026-12-30T11:37:39.391Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:nvidia/nemotron-3-super-120b": {
       "ok": false,
-      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used)"
+        }
+      },
+      "error": "no content from the model (DI fallback used)",
+      "testedAt": "2026-12-30T22:02:32.750Z"
+    },
+    "blockrun:nvidia/nemotron-3.5-bolt": {
+      "ok": false,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): model: The model gave no reply for too long."
+        }
+      },
+      "error": "no content from the model (DI fallback used): model: The model gave no reply for too long.",
+      "testedAt": "2026-12-30T22:02:32.750Z"
+    },
+    "blockrun:stepfun/step-5-preview": {
+      "ok": false,
       "kinds": {
         "social": {
           "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing."
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2026-12-29T12:10:16.278Z"
-    },
-    "blockrun:nvidia/nemotron-3.5-bolt": {
-      "ok": false,
-      "kinds": {
-        "social": {
-          "error": "no content from the model (DI fallback used)"
-        }
-      },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-25T03:29:39.910Z"
-    },
-    "blockrun:stepfun/step-5-preview": {
-      "ok": false,
-      "kinds": {
-        "social": {
-          "error": "no content from the model (DI fallback used)"
-        }
-      },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-25T03:29:39.910Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
       "ok": false,
@@ -416,7 +409,7 @@
         }
       },
       "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-25T03:29:39.910Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:nvidia/minimax-m3.1-flash": {
       "ok": false,
@@ -426,17 +419,17 @@
         }
       },
       "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-25T03:29:39.910Z"
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "blockrun:thinkingmachines/inkling-2-small": {
       "ok": false,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used)"
+          "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing."
         }
       },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2026-12-25T03:29:39.910Z"
+      "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
+      "testedAt": "2026-12-30T22:02:32.750Z"
     },
     "kilo:prime-intellect/intellect-4:free": {
       "ok": false,
