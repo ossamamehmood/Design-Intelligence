@@ -1,0 +1,6 @@
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"model","model":"huggingface:deepseek-ai/deepseek-v4-pro-0813","outcome":"quota","ms":37,"job":"social"}
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"model","ms":255,"job":"social"}
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"model","model":"blockrun:poolside/laguna-xs-2.1","outcome":"model","ms":2509,"job":"social"}
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":10352,"job":"social","qa":87,"arm":"colour-as-structure","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":34397,"job":"social","qa":88,"arm":"colour-as-structure","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-30T15:09:37.820Z","source":"server","kind":"exemplar","did":"de311e54f03e","job":"social","qa":88,"model":"ovh:qwen3.5-397b-a17b","arm":"colour-as-structure","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["hero"],"f":["grid","svg-art","motion","gradient"]}}
