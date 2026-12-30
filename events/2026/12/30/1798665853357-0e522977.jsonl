@@ -1,0 +1,5 @@
+{"v":1,"ts":"2026-12-30T21:23:43.725Z","source":"server","kind":"model","model":"huggingface:deepseek-ai/deepseek-v4-pro-0813","outcome":"quota","ms":32,"job":"social"}
+{"v":1,"ts":"2026-12-30T21:23:43.725Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"model","ms":686,"job":"social"}
+{"v":1,"ts":"2026-12-30T21:23:43.725Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":10761,"job":"social","qa":87,"arm":"typographic-hero","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-30T21:23:43.725Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":28889,"job":"social","qa":92,"arm":"typographic-hero","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-30T21:23:43.725Z","source":"server","kind":"exemplar","did":"e1d6ce259e0d","job":"social","qa":92,"model":"ovh:qwen3.5-397b-a17b","arm":"typographic-hero","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["hero"],"f":["motion"]}}
