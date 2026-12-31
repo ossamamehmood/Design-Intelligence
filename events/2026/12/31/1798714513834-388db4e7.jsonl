@@ -1,0 +1,4 @@
+{"v":1,"ts":"2026-12-31T10:54:29.997Z","source":"server","kind":"model","model":"huggingface:deepseek-ai/deepseek-v4-flash-vision-exp","outcome":"quota","ms":34,"job":"social"}
+{"v":1,"ts":"2026-12-31T10:54:29.997Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":13326,"job":"social","qa":78,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-31T10:54:29.997Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":43104,"job":"social","qa":96,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2026-12-31T10:54:29.997Z","source":"server","kind":"exemplar","did":"f50892750e95","job":"social","qa":96,"model":"ovh:qwen3.5-397b-a17b","arm":"baseline","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["hero"],"f":["grid","clamp-type","svg-art","motion","gradient"]}}
