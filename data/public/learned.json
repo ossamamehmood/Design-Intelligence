@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-31",
-  "events": 1034,
+  "events": 1038,
   "prior": {
     "mean": 3.418,
     "strength": 8
@@ -1130,13 +1130,13 @@
       "quality": 68.25
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
-      "n": 16,
+      "n": 17,
       "ok": 3,
-      "rate": 0.188,
-      "reliability": 0.333,
+      "rate": 0.176,
+      "reliability": 0.318,
       "p50ms": 56380,
       "fails": {
-        "model": 13
+        "model": 14
       },
       "jobs": {
         "social": {
@@ -1233,11 +1233,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 54,
-      "ok": 51,
-      "rate": 0.944,
-      "reliability": 0.932,
-      "p50ms": 30209,
+      "n": 55,
+      "ok": 52,
+      "rate": 0.945,
+      "reliability": 0.933,
+      "p50ms": 30387,
       "fails": {
         "rate": 3
       },
@@ -1247,15 +1247,15 @@
           "quality": 90.651
         },
         "social": {
-          "n": 42,
-          "quality": 95.905
+          "n": 43,
+          "quality": 96
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.453
+      "quality": 93.554
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1535,13 +1535,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4-flash-vision-exp": {
-      "n": 2,
+      "n": 3,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.571,
+      "reliability": 0.5,
       "p50ms": null,
       "fails": {
-        "quota": 2
+        "quota": 3
       },
       "quality": null
     }
@@ -1980,7 +1980,7 @@
   "lessons": [],
   "health": {
     "status": "degraded",
-    "recent": 0.808,
+    "recent": 0.811,
     "previous": 1
   },
   "exemplars": {
@@ -3102,10 +3102,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 311,
-      "a": 206,
+      "n": 312,
+      "a": 207,
       "b": 62,
-      "mean": 0.769
+      "mean": 0.77
     },
     "p": 0.2
   },
