@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-31",
-  "events": 1027,
+  "events": 1030,
   "prior": {
     "mean": 3.418,
     "strength": 8
@@ -1187,11 +1187,11 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 36,
-      "ok": 36,
+      "n": 37,
+      "ok": 37,
       "rate": 1,
       "reliability": 0.976,
-      "p50ms": 21683,
+      "p50ms": 20631,
       "fails": {},
       "jobs": {
         "mobile": {
@@ -1215,11 +1215,11 @@
           "quality": 72.667
         },
         "social": {
-          "n": 10,
-          "quality": 82.5
+          "n": 11,
+          "quality": 83.273
         }
       },
-      "quality": 77.841
+      "quality": 78.155
     },
     "huggingface:zai-org/glm-5.3": {
       "n": 7,
@@ -1531,6 +1531,17 @@
       "p50ms": null,
       "fails": {
         "quota": 4
+      },
+      "quality": null
+    },
+    "huggingface:deepseek-ai/deepseek-v4-flash-vision-exp": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
       },
       "quality": null
     }
@@ -1969,7 +1980,7 @@
   "lessons": [],
   "health": {
     "status": "degraded",
-    "recent": 0.8,
+    "recent": 0.804,
     "previous": 1
   },
   "exemplars": {
@@ -3091,10 +3102,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 308,
-      "a": 204,
+      "n": 309,
+      "a": 205,
       "b": 62,
-      "mean": 0.767
+      "mean": 0.768
     },
     "p": 0.2
   },
