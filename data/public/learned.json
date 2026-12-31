@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30",
-  "events": 1022,
+  "updatedAt": "2026-12-31",
+  "events": 1027,
   "prior": {
     "mean": 3.418,
     "strength": 8
@@ -745,13 +745,13 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 249,
+      "n": 250,
       "ok": 241,
-      "rate": 0.968,
-      "reliability": 0.965,
+      "rate": 0.964,
+      "reliability": 0.961,
       "p50ms": 41143,
       "fails": {
-        "model": 6,
+        "model": 7,
         "server": 2
       },
       "jobs": {
@@ -1187,10 +1187,10 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 35,
-      "ok": 35,
+      "n": 36,
+      "ok": 36,
       "rate": 1,
-      "reliability": 0.975,
+      "reliability": 0.976,
       "p50ms": 21683,
       "fails": {},
       "jobs": {
@@ -1215,11 +1215,11 @@
           "quality": 72.667
         },
         "social": {
-          "n": 9,
-          "quality": 82
+          "n": 10,
+          "quality": 82.5
         }
       },
-      "quality": 77.612
+      "quality": 77.841
     },
     "huggingface:zai-org/glm-5.3": {
       "n": 7,
@@ -1233,10 +1233,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 52,
-      "ok": 49,
-      "rate": 0.942,
-      "reliability": 0.93,
+      "n": 53,
+      "ok": 50,
+      "rate": 0.943,
+      "reliability": 0.931,
       "p50ms": 30209,
       "fails": {
         "rate": 3
@@ -1247,15 +1247,15 @@
           "quality": 90.651
         },
         "social": {
-          "n": 40,
-          "quality": 96.001
+          "n": 41,
+          "quality": 95.903
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.435
+      "quality": 93.413
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1524,13 +1524,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4-pro-0813": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
       },
       "quality": null
     }
@@ -1969,7 +1969,7 @@
   "lessons": [],
   "health": {
     "status": "degraded",
-    "recent": 0.804,
+    "recent": 0.8,
     "previous": 1
   },
   "exemplars": {
@@ -3091,10 +3091,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 306,
-      "a": 202,
+      "n": 308,
+      "a": 204,
       "b": 62,
-      "mean": 0.765
+      "mean": 0.767
     },
     "p": 0.2
   },
