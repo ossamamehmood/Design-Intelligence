@@ -11,12 +11,30 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   // The card renderer reads DI's brand font from disk; ship it with that function.
   outputFileTracingIncludes: { '/api/card': ['./lib/fonts/**'] },
+  async rewrites() {
+    const doc = (source: string, name: string) => ({ source, destination: `/api/discovery/${name}` });
+    return [
+      // One short address for every AI app.
+      { source: '/mcp', destination: '/api/mcp' },
+      { source: '/oauth/:step', destination: '/api/oauth/:step' },
+      doc('/.well-known/oauth-authorization-server', 'server'),
+      doc('/.well-known/oauth-authorization-server/:path*', 'server'),
+      doc('/.well-known/oauth-protected-resource', 'resource-short'),
+      doc('/.well-known/oauth-protected-resource/mcp', 'resource-short'),
+      doc('/.well-known/oauth-protected-resource/api/mcp', 'resource'),
+      doc('/.well-known/mcp.json', 'mcp'),
+      doc('/.well-known/mcp', 'mcp'),
+      doc('/.well-known/openai-apps-challenge', 'openai'),
+    ];
+  },
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // Agents that only fetch a page still learn where the connector is.
+          { key: 'Link', value: '</llms.txt>; rel="service-doc", </.well-known/mcp.json>; rel="service-desc"' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Voice briefs use the microphone on DI's own pages; nothing else may.
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },

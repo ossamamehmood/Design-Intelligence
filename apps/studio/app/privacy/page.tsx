@@ -53,7 +53,7 @@ const sections: LegalSection[] = [
         </p>
         <h3>Share links</h3>
         <p>
-          When you make a review link or publish a design to a live URL, your browser encrypts the design (and later any comments on it) before it leaves your device. The key is only in the part of the link after the <code>#</code>, which browsers never send to a server, so DI stores only the encrypted text and can&apos;t read it. That encrypted text is kept on a branch of the project&apos;s public GitHub repository. Anyone you give the full link to can see the design and comment. Stop sharing deletes it.
+          When you make a review link or publish a design to a live URL, your browser encrypts the design (and later any comments on it) before it leaves your device. The key is only in the part of the link after the <code>#</code>, which browsers never send to a server, so DI stores only the encrypted text and can&apos;t read it. That encrypted text is kept on a branch of the project&apos;s public GitHub repository. Anyone you give the full link to can see the design and comment. Stop sharing deletes it. Designs made through the connector or HTTP API are saved the same way so your AI app can show and change them: the server encrypts each one with a new key that is only in the links and design_id it sends back, and does not keep the key.
         </p>
         <h3>Voice briefs and GitHub export</h3>
         <p>

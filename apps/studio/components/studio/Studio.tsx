@@ -14,7 +14,7 @@ import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { regenerate, replaceImage } from '@/lib/client/region';
 import { placeInScene } from '@/lib/client/scene';
-import { shareDesign, unshare, type ShareLinks } from '@/lib/client/share';
+import { keyFromHash, loadShared, shareDesign, unshare, type ShareLinks } from '@/lib/client/share';
 import { wireframe } from '@/lib/wireframe';
 import GitHubDialog from './GitHubDialog';
 import VoiceButton from '@/components/VoiceButton';
@@ -233,6 +233,16 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       setBrief(p.brief);
       setStatus('done');
     }
+    // A design made through a connector (ChatGPT, Claude...): its edit link opens it here as a project.
+    const shareId = params.get('open');
+    const key = keyFromHash(window.location.hash);
+    if (shareId && /^[A-Za-z0-9]{12}$/.test(shareId) && key) {
+      void loadShared(shareId, key).then((got) => {
+        if ('error' in got) return say(got.error);
+        openDesign({ id: `open-${shareId}`, title: got.design.title, kind: got.design.kind, html: got.design.html, note: 'From your AI app' });
+        window.history.replaceState(null, '', '/studio');
+      });
+    }
     setCritic(loadSettings().critique !== false);
     setAutoCritic(loadSettings().autoCritic !== false);
     setSound(loadSettings().sound !== false);
@@ -257,6 +267,22 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   useEffect(() => {
     if (codeRef.current && status === 'streaming') codeRef.current.scrollTop = codeRef.current.scrollHeight;
   }, [code, status]);
+
+  /** Opens a design from outside this browser (a connector link or a .di file) as a project of its own. */
+  const openDesign = (d: { id: string; title: string; kind: string; html: string; note: string; brief?: string }) => {
+    const k = kinds.find((x) => x.id === d.kind || x.label === d.kind)?.id ?? 'landing';
+    const p: Project = { id: d.id, title: d.title.slice(0, 80) || 'Design', brief: d.brief || d.title, kind: k, concept: 0, theme: 'auto', versions: [{ id: uid(), at: Date.now(), html: d.html, note: d.note, content: { agent: true } }], updatedAt: Date.now() };
+    saveProject(p);
+    setProjects(loadProjects());
+    setProject(p);
+    setVIndex(0);
+    setPlan(null);
+    setKind(k);
+    setBrief(p.brief);
+    setVariants([]);
+    setStatus('done');
+    setPanel('brief');
+  };
 
   const commitVersion = useCallback((p: Project, v: Version) => {
     const next = { ...p, versions: [...p.versions, v] };

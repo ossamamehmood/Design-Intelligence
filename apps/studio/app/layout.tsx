@@ -48,6 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
+        {/* For AI agents that read this page: the connector is at /mcp, and /llms.txt explains how to use it. */}
+        <link rel="service-doc" type="text/plain" href="/llms.txt" title="Use DI from an AI agent. MCP server: /mcp" />
+        <link rel="service-desc" type="application/json" href="/.well-known/mcp.json" title="MCP server" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
