@@ -1,0 +1,2 @@
+{"v":1,"ts":"2027-01-01T13:20:19.445Z","source":"server","kind":"model","model":"kilo:kilo-auto/free","outcome":"model","ms":90002,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:20:19.445Z","source":"server","kind":"model","model":"kilo:particle-ai/particle-1:free","outcome":"ok","ms":5777,"job":"landing","qa":64,"arm":"baseline","archetype":"dark-tech-luxe","fontPairing":"grotesk-tech"}
