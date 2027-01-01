@@ -1,0 +1,4 @@
+{"v":1,"ts":"2027-01-01T08:19:13.948Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-4.7-flash","outcome":"quota","ms":31,"job":"social"}
+{"v":1,"ts":"2027-01-01T08:19:13.948Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":254,"job":"social"}
+{"v":1,"ts":"2027-01-01T08:19:13.948Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"ok","ms":37504,"job":"social","qa":100,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2027-01-01T08:19:13.948Z","source":"server","kind":"exemplar","did":"87ab6e5257e8","job":"social","qa":100,"model":"blockrun:nvidia/nemotron-3-ultra-550b","arm":"baseline","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["hero"],"f":["clamp-type","svg-art"]}}
