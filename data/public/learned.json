@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2027-01-01",
-  "events": 1090,
+  "events": 1098,
   "prior": {
     "mean": 3.412,
     "strength": 8
@@ -752,14 +752,14 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 257,
+      "n": 259,
       "ok": 241,
-      "rate": 0.938,
-      "reliability": 0.935,
+      "rate": 0.931,
+      "reliability": 0.928,
       "p50ms": 41143,
       "fails": {
         "model": 7,
-        "server": 9
+        "server": 11
       },
       "jobs": {
         "brand": {
@@ -1205,12 +1205,14 @@
       "quality": null
     },
     "kilo:reflection/beam-contributor": {
-      "n": 40,
+      "n": 41,
       "ok": 40,
-      "rate": 1,
-      "reliability": 0.978,
+      "rate": 0.976,
+      "reliability": 0.957,
       "p50ms": 20631,
-      "fails": {},
+      "fails": {
+        "server": 1
+      },
       "jobs": {
         "mobile": {
           "n": 1,
@@ -1251,10 +1253,10 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 59,
-      "ok": 55,
-      "rate": 0.932,
-      "reliability": 0.922,
+      "n": 61,
+      "ok": 57,
+      "rate": 0.934,
+      "reliability": 0.924,
       "p50ms": 30209,
       "fails": {
         "rate": 4
@@ -1265,15 +1267,15 @@
           "quality": 90.13
         },
         "social": {
-          "n": 44,
-          "quality": 96.091
+          "n": 46,
+          "quality": 96.174
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.348
+      "quality": 93.479
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1564,13 +1566,13 @@
       "quality": null
     },
     "huggingface:zai-org/glm-4.7-flash": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
       },
       "quality": null
     },
@@ -1601,15 +1603,26 @@
         "rate": 1
       },
       "quality": null
+    },
+    "huggingface:zai-org/glm-4.7": {
+      "n": 1,
+      "ok": 0,
+      "rate": 0,
+      "reliability": 0.667,
+      "p50ms": null,
+      "fails": {
+        "quota": 1
+      },
+      "quality": null
     }
   },
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 24,
-        "a": 25,
+        "n": 25,
+        "a": 26,
         "b": 1,
-        "mean": 0.962
+        "mean": 0.963
       },
       "colour-as-structure": {
         "n": 35,
@@ -1618,10 +1631,10 @@
         "mean": 0.973
       },
       "baseline": {
-        "n": 49,
-        "a": 50,
+        "n": 50,
+        "a": 51,
         "b": 1,
-        "mean": 0.98
+        "mean": 0.981
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1644,10 +1657,10 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 71,
-        "a": 60,
+        "n": 72,
+        "a": 61,
         "b": 13,
-        "mean": 0.822
+        "mean": 0.824
       },
       "colour-as-structure": {
         "n": 96,
@@ -1662,10 +1675,10 @@
         "mean": 0.633
       },
       "baseline": {
-        "n": 97,
-        "a": 82,
+        "n": 98,
+        "a": 83,
         "b": 17,
-        "mean": 0.828
+        "mean": 0.83
       },
       "signature-motion": {
         "n": 39,
@@ -2037,7 +2050,7 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.716,
+    "recent": 0.725,
     "previous": null
   },
   "exemplars": {
@@ -3151,10 +3164,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 317,
-      "a": 211,
+      "n": 319,
+      "a": 213,
       "b": 62,
-      "mean": 0.773
+      "mean": 0.775
     },
     "p": 0.2
   },
