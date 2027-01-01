@@ -1,0 +1,3 @@
+{"v":1,"ts":"2027-01-01T12:55:20.175Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-4.7-flash","outcome":"quota","ms":33,"job":"landing"}
+{"v":1,"ts":"2027-01-01T12:55:20.175Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":181,"job":"landing"}
+{"v":1,"ts":"2027-01-01T12:55:20.175Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":51830,"job":"landing","qa":100,"arm":"rich-detail","bpid":"off","archetype":"dark-tech-luxe","fontPairing":"tech-mono","look":"technical-mono"}
