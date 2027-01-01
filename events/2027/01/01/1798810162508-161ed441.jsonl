@@ -1,0 +1,7 @@
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"kilo:particle-ai/particle-1:free","outcome":"ok","ms":10019,"job":"landing","qa":30,"arm":"rich-detail","archetype":"playful-pop","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"kilo:reflection/beam-contributor","outcome":"ok","ms":5923,"job":"landing","qa":30,"arm":"rich-detail","archetype":"playful-pop","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":211,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-ultra-550b","outcome":"ok","ms":38958,"job":"landing","qa":30,"arm":"rich-detail","archetype":"playful-pop","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"kilo:prime-intellect/intellect-4:free","outcome":"rate","ms":767,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-super-120b","outcome":"ok","ms":69913,"job":"landing","qa":30,"arm":"rich-detail","archetype":"playful-pop","fontPairing":"bricolage-playful"}
+{"v":1,"ts":"2027-01-01T13:25:16.473Z","source":"server","kind":"model","model":"blockrun:poolside/laguna-xs-2.1","outcome":"ok","ms":120222,"job":"landing","qa":30,"arm":"rich-detail","archetype":"playful-pop","fontPairing":"bricolage-playful"}
