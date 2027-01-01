@@ -1,0 +1,4 @@
+{"v":1,"ts":"2027-01-01T13:10:26.170Z","source":"server","kind":"model","model":"huggingface:zai-org/glm-4.7-flash","outcome":"quota","ms":33,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:10:26.170Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":139,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:10:26.170Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"ok","ms":29818,"job":"landing","qa":100,"arm":"baseline","bpid":"off","archetype":"retro-modern","fontPairing":"josefin-retro"}
+{"v":1,"ts":"2027-01-01T13:10:26.170Z","source":"server","kind":"exemplar","did":"f42f74581af1","job":"landing","qa":100,"model":"ovh:qwen3.5-397b-a17b","arm":"baseline","archetype":"retro-modern","fontPairing":"josefin-retro","bp":{"s":["header","hero","section","story","steps","section","footer"],"f":["grid","svg-art","motion","gradient","sticky-nav","split-hero"]}}
