@@ -1,0 +1,4 @@
+{"v":1,"ts":"2027-01-01T13:16:54.557Z","source":"server","kind":"model","model":"kilo:particle-ai/particle-1:free","outcome":"rate","ms":401,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:16:54.557Z","source":"server","kind":"model","model":"kilo:nvidia/nemotron-3.5-super-vl:free","outcome":"server","ms":1770,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:16:54.557Z","source":"server","kind":"model","model":"ovh:qwen3.5-397b-a17b","outcome":"rate","ms":548,"job":"landing"}
+{"v":1,"ts":"2027-01-01T13:16:54.557Z","source":"server","kind":"model","model":"blockrun:nvidia/nemotron-3-super-120b","outcome":"ok","ms":45559,"job":"landing","qa":75,"arm":"baseline","archetype":"dark-tech-luxe","fontPairing":"grotesk-tech"}
