@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31",
-  "events": 1038,
+  "updatedAt": "2027-01-01",
+  "events": 1042,
   "prior": {
     "mean": 3.418,
     "strength": 8
@@ -745,14 +745,14 @@
       "quality": null
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
-      "n": 250,
+      "n": 251,
       "ok": 241,
-      "rate": 0.964,
-      "reliability": 0.961,
+      "rate": 0.96,
+      "reliability": 0.957,
       "p50ms": 41143,
       "fails": {
         "model": 7,
-        "server": 2
+        "server": 3
       },
       "jobs": {
         "brand": {
@@ -1233,11 +1233,11 @@
       "quality": null
     },
     "ovh:qwen3.5-397b-a17b": {
-      "n": 55,
-      "ok": 52,
-      "rate": 0.945,
-      "reliability": 0.933,
-      "p50ms": 30387,
+      "n": 56,
+      "ok": 53,
+      "rate": 0.946,
+      "reliability": 0.934,
+      "p50ms": 30209,
       "fails": {
         "rate": 3
       },
@@ -1247,15 +1247,15 @@
           "quality": 90.651
         },
         "social": {
-          "n": 43,
-          "quality": 96
+          "n": 44,
+          "quality": 96.091
         },
         "motion": {
           "n": 2,
           "quality": 70
         }
       },
-      "quality": 93.554
+      "quality": 93.652
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "n": 5,
@@ -1535,13 +1535,13 @@
       "quality": null
     },
     "huggingface:deepseek-ai/deepseek-v4-flash-vision-exp": {
-      "n": 3,
+      "n": 4,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.5,
+      "reliability": 0.444,
       "p50ms": null,
       "fails": {
-        "quota": 3
+        "quota": 4
       },
       "quality": null
     }
@@ -1549,22 +1549,22 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 22,
-        "a": 23,
+        "n": 24,
+        "a": 25,
         "b": 1,
-        "mean": 0.958
+        "mean": 0.962
       },
       "colour-as-structure": {
-        "n": 29,
-        "a": 30,
+        "n": 35,
+        "a": 36,
         "b": 1,
-        "mean": 0.968
+        "mean": 0.973
       },
       "baseline": {
-        "n": 45,
-        "a": 46,
+        "n": 48,
+        "a": 49,
         "b": 1,
-        "mean": 0.979
+        "mean": 0.98
       },
       "asymmetric-editorial": {
         "n": 7,
@@ -1587,28 +1587,28 @@
     },
     "*": {
       "typographic-hero": {
-        "n": 69,
-        "a": 58,
+        "n": 71,
+        "a": 60,
         "b": 13,
-        "mean": 0.817
+        "mean": 0.822
       },
       "colour-as-structure": {
-        "n": 90,
-        "a": 69,
+        "n": 96,
+        "a": 75,
         "b": 23,
-        "mean": 0.75
+        "mean": 0.765
       },
       "rich-detail": {
-        "n": 23,
-        "a": 21,
-        "b": 4,
-        "mean": 0.84
+        "n": 46,
+        "a": 34,
+        "b": 14,
+        "mean": 0.708
       },
       "baseline": {
-        "n": 91,
-        "a": 77,
+        "n": 94,
+        "a": 80,
         "b": 16,
-        "mean": 0.828
+        "mean": 0.833
       },
       "signature-motion": {
         "n": 39,
@@ -1695,10 +1695,10 @@
         "mean": 0.4
       },
       "rich-detail": {
-        "n": 11,
-        "a": 12,
-        "b": 1,
-        "mean": 0.923
+        "n": 34,
+        "a": 25,
+        "b": 11,
+        "mean": 0.694
       }
     },
     "poster": {
@@ -1979,12 +1979,29 @@
   "tags": {},
   "lessons": [],
   "health": {
-    "status": "degraded",
-    "recent": 0.811,
-    "previous": 1
+    "status": "ok",
+    "recent": 0.808,
+    "previous": null
   },
   "exemplars": {
     "social": [
+      {
+        "id": "1c3ee099faae",
+        "job": "social",
+        "archetype": "retro-modern",
+        "fontPairing": "josefin-retro",
+        "model": "ovh:qwen3.5-397b-a17b",
+        "s": [
+          "hero"
+        ],
+        "f": [],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 0,
+        "useMean": null,
+        "at": "2027-01-01"
+      },
       {
         "id": "1d146ac32480",
         "job": "social",
@@ -2029,28 +2046,6 @@
         "uses": 0,
         "useMean": null,
         "at": "2026-12-07"
-      },
-      {
-        "id": "2c07ece62b81",
-        "job": "social",
-        "archetype": "retro-modern",
-        "fontPairing": "josefin-retro",
-        "model": "ovh:qwen3.5-397b-a17b",
-        "s": [
-          "header",
-          "footer"
-        ],
-        "f": [
-          "grid",
-          "svg-art",
-          "gradient"
-        ],
-        "qa": 100,
-        "exports": 0,
-        "score": 95,
-        "uses": 2,
-        "useMean": 100,
-        "at": "2026-12-20"
       },
       {
         "id": "b4da67710609",
@@ -3102,8 +3097,8 @@
       "mean": 0.688
     },
     "off": {
-      "n": 312,
-      "a": 207,
+      "n": 313,
+      "a": 208,
       "b": 62,
       "mean": 0.77
     },
