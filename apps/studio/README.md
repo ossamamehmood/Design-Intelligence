@@ -48,6 +48,7 @@ npm run brain
 | OVHcloud AI Endpoints | Qwen 3.5, DeepSeek V4, GPT-OSS and more, hosted in the EU | About 2 requests a minute per model |
 | Pollinations | A fast GPT model | 1,500 tokens per reply, one request every 15 s (long pages take several calls) |
 | BlockRun | Poolside Laguna, NVIDIA Nemotron Bolt, MiniMax M3.1 Flash and more | Busy at peak times |
+| FLM (community) | Whichever model the server picks | No published terms |
 | ch.at | One small model | Last resort |
 
 How DI uses them:

@@ -39,6 +39,8 @@ jobs:
         env:
           DI_TEST_PIN: '1'
           DI_LEARNING: 'off'
+          # The measurement is one "visitor" making every design: the per-visitor allowance would cut it off.
+          DI_FREE_DAILY_LIMIT: '100000'
         run: |
           npx next build
           (npx next start -p 3100 > ../../studio.log 2>&1 &)
