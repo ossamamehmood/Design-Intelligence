@@ -1,0 +1,37 @@
+{
+  "source": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/refine-taste",
+  "repo": "https://github.com/ibelick/skills",
+  "branch": "main",
+  "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+  "path": "skills/refine-taste",
+  "license": "MIT",
+  "importedAt": "2027-01-02T03:43:30.078Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "*.js",
+      "files": 1,
+      "kb": 6,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.mjs",
+      "files": 1,
+      "kb": 9,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    },
+    {
+      "path": "*.html",
+      "files": 1,
+      "kb": 3,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI's own audit (di_audit_design) checks contrast, hierarchy, overflow and motion; DI's reference reader covers the style capture these skills describe"
+  ]
+}

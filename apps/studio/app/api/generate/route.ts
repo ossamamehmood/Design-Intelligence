@@ -22,6 +22,7 @@ import { pickReference } from '@/lib/refs';
 import { judgeWords } from '@/lib/agentJudge';
 import { dropBriefEcho } from '@/lib/contentMend';
 import { applyPatches, isPatchReply } from '@/lib/patch';
+import { EDITOR_SYSTEM, MIN_KEPT, keepTheme, kept as keptShare, tokenBlockOf, wantsRebuild } from '@/lib/refine';
 import { GRAPHIC_KINDS } from '@/lib/blueprints';
 import { direct, directionBlock, directorPrompt, needsDirection } from '@/lib/director';
 import { isWeakModel, rankForDesign, recordRun } from '@/lib/modelRank';
@@ -139,7 +140,10 @@ export async function POST(req: Request) {
   const did = crypto.randomBytes(6).toString('hex');
   // The language: the one picked in the Studio, else the one the brief names or is written in.
   const lang = langByCode(body.lang) ?? detectLang(body.brief);
-  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang), brief: body.brief }, mine ? { block: userReferenceBlock(mine) } : ref);
+  // A refine of a designed page edits it: no new direction, no design brief, and the page keeps its own theme.
+  const editing = refining && !!body.html && !composing;
+  const ownTheme = editing ? tokenBlockOf(body.html!) : null;
+  const system = composing ? contentSystemPrompt(kind.id, plan, concept) : editing ? [EDITOR_SYSTEM, languageBlock(lang)].filter(Boolean).join('\n\n') : buildSystemPrompt(plan, concept, kind, { lessons: learned?.lessons, strategy: strategy?.text, blueprint: memory ? blueprintText(memory) : undefined, style: look ? styleBlock(look) : undefined, language: languageBlock(lang), brief: body.brief }, mine ? { block: userReferenceBlock(mine) } : ref);
   const patchBase = refining && body.html && !composing ? forModel(body.html) : undefined;
   const messages: ChatMessage[] = [
     {
@@ -363,6 +367,11 @@ export async function POST(req: Request) {
           const patched = refining && patchBase && isPatchReply(lane.text) ? applyPatches(patchBase, lane.text) : null;
           if (patched && !patched.applied) throw new ProviderError('model', 'None of the model\'s edits matched the design.');
           const html = patched ? extractHtml(patched.html) : extractHtml(lane.text);
+          if (editing && !wantsRebuild(body.instruction ?? '')) {
+            // Most edits failing, or most of the page gone, means the model did not edit: ask the next one.
+            if (patched && patched.failed > patched.applied) throw new ProviderError('model', "Most of the model's edits did not match the design.");
+            if (keptShare(patchBase!, html) < MIN_KEPT) throw new ProviderError('model', 'The model rewrote the page instead of editing it.');
+          }
           if (!/<\/(body|html)>/i.test(html) || html.length < 400) throw new ProviderError('model', 'The model stopped before finishing the design.');
           const q = scoreDesign(html, kind.id, task.expectChars);
           const words = judgeWords(html, body.brief, plan.brandName);
@@ -485,7 +494,7 @@ export async function POST(req: Request) {
         const issues = [...(invented.length ? [`States things the brief never gave (${invented.join(', ')}). Remove every made-up offer, price, date, time, opening hours, address, contact, statistic, rating and customer quote, and say true things from the brief instead (sample data inside a drawn product screen stays, wrapped in data-di-sample).`] : []), ...q.issues].slice(0, 6);
         // A design this good, with nothing made up, joins the candidates for DI's design memory (its blueprint only).
         if (q.score >= 85 && !invented.length) modelEvents.push({ v: 1, ts: today, source: 'server', kind: 'exemplar', did, job: kind.id, qa: q.score, model: `${c.provider.id}:${c.model}`.toLowerCase().slice(0, 80), arm: strategy?.id, archetype: concept.archetypeId, fontPairing: concept.fontPairingId, bp: blueprintOf(html) });
-        send('done', { did, html: applyLang(finishAgentHtml(injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind), READABLE_MIN[kind.id]), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via, read: rt ? describeTokens(rt) || undefined : undefined, seen: mine.seen } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
+        send('done', { did, html: applyLang(finishAgentHtml(ownTheme ? keepTheme(html, ownTheme) : injectTokens(dropBriefEcho(html, body.brief), themed), concept, fluidKind(kind), READABLE_MIN[kind.id]), lang), content: { agent: true, ...(style ? { style } : {}) }, fix: invented.length ? [issues[0]] : [], reference: mine ? { name: mine.name, named: true, via: mine.via, read: rt ? describeTokens(rt) || undefined : undefined, seen: mine.seen } : ref ? { name: ref.card.name, named: ref.named } : null, referenceNote: body.reference && !mine ? "DI couldn't read your reference, so it designed from its own library." : undefined, provider: house ? `DI free · ${c.provider.id}` : c.provider.id, model: c.model, keyId: house ? 'house' : c.keyId, chars: html.length, free: house, quality: q.score, issues, seconds: Math.round((Date.now() - started) / 1000), calls: best.calls, ttft: best.ttft, ms: best.ms, raced: results.length > 1 ? results.map((r) => ({ model: r.lane.c.model, quality: r.q.score })) : undefined, alternate: awaitAlternate || (body.runnerUp !== false && results.length > 1) });
         sealed = true;
         // The runner-up: another model's finished design, sent after the first so nobody waits for it. The Studio
         // screenshots both, and its vision critic keeps the one that looks better. A slower lane gets a short window.

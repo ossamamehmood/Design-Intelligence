@@ -141,6 +141,10 @@ export async function startMock(): Promise<MockServer> {
         return send(chunked(DESIGN));
       case 'junk':
         return send([JUNK]);
+      case 'edit':
+        return send(chunked('<<<<<<< SEARCH\n<h1>Yirgacheffe Konga</h1>\n=======\n<h1>Konga, roasted this week</h1>\n>>>>>>> REPLACE'));
+      case 'rewrite':
+        return send(chunked(`<!DOCTYPE html><html><head><title>x</title></head><body><main><section><h1>Acme Cloud</h1>${'<p>Ship software faster with our modern platform for growing teams.</p>'.repeat(12)}</section></main></body></html>`));
       case 'json':
         return send(chunked(JSON.stringify(SOCIAL_JSON)));
       case 'json-messy':

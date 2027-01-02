@@ -252,7 +252,7 @@ export function userPrompt(brief: string, extras: { brandColor?: string; notes?:
   return [`BRIEF (verbatim from the user; their words win):\n${brief.trim()}`, extras.brandColor ? `Brand colour the user chose: ${extras.brandColor} (DI already built the system around it).` : '', extras.notes ?? ''].filter(Boolean).join('\n\n');
 }
 
-export function refinePrompt(html: string, instruction: string, issues: string[] = [], patch = html.length > 6000): string {
+export function refinePrompt(html: string, instruction: string, issues: string[] = [], patch = html.length > 1500): string {
   return [
     'Here is the current design (full HTML). Keep everything that works; change only what the instruction and issues require. Keep the <!-- DI:TOKENS --> placeholder (or the injected token block) intact. An image whose src is di-asset:N is the user\'s own picture: keep that src exactly.',
     '',

@@ -8,11 +8,11 @@
     "source": "github"
   },
   "websiteUrl": "https://di-studio.vercel.app/connect",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://di-studio.vercel.app/api/mcp"
+      "url": "https://di-studio.vercel.app/mcp"
     }
   ]
 }

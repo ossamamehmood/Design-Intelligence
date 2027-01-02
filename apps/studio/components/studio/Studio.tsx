@@ -14,9 +14,11 @@ import type { KeyConfig } from '@/lib/providers';
 import { generate } from '@/lib/client/stream';
 import { regenerate, replaceImage } from '@/lib/client/region';
 import { placeInScene } from '@/lib/client/scene';
-import { shareDesign, unshare, type ShareLinks } from '@/lib/client/share';
+import { keyFromHash, loadShared, shareDesign, unshare, type ShareLinks } from '@/lib/client/share';
 import { wireframe } from '@/lib/wireframe';
 import GitHubDialog from './GitHubDialog';
+import ExportPanel from './ExportPanel';
+import { DI_EXT, DI_MAX_BYTES, DI_MIME, parseDiFile, toDiFile } from '@/lib/client/diFile';
 import VoiceButton from '@/components/VoiceButton';
 import { restoreAssets, stashAssets } from '@/lib/assets';
 import { removeBackground } from '@/lib/client/cutout';
@@ -27,7 +29,7 @@ import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { layersToPptx } from '@/lib/client/pptx';
 import { TAGS } from '@/lib/client/feedback';
-import { modelIdOf, track } from '@/lib/client/learn';
+import { modelIdOf, track, askTags } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 import { findTells, nextRedlinePass } from '@/lib/tells';
 import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
@@ -176,7 +178,8 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   const pickingRef = useRef(false);
   pickingRef.current = picking;
   const [instruction, setInstruction] = useState('');
-  const [exportOpen, setExportOpen] = useState(false);
+  const [side, setSide] = useState<'design' | 'check' | 'export'>('design');
+  const [sideOpen, setSideOpen] = useState(false); // narrow screens: the panel is a drawer
   const [wire, setWire] = useState(false);
   const [ghOpen, setGhOpen] = useState(false);
   const [shared, setShared] = useState<(ShareLinks & { vid?: string }) | null>(null);
@@ -233,6 +236,16 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
       setBrief(p.brief);
       setStatus('done');
     }
+    // A design made through a connector (ChatGPT, Claude...): its edit link opens it here as a project.
+    const shareId = params.get('open');
+    const key = keyFromHash(window.location.hash);
+    if (shareId && /^[A-Za-z0-9]{12}$/.test(shareId) && key) {
+      void loadShared(shareId, key).then((got) => {
+        if ('error' in got) return say(got.error);
+        openDesign({ id: `open-${shareId}`, title: got.design.title, kind: got.design.kind, versions: [{ at: Date.now(), html: got.design.html, note: 'From your AI app', content: { agent: true } }] });
+        window.history.replaceState(null, '', '/studio');
+      });
+    }
     setCritic(loadSettings().critique !== false);
     setAutoCritic(loadSettings().autoCritic !== false);
     setSound(loadSettings().sound !== false);
@@ -257,6 +270,34 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
   useEffect(() => {
     if (codeRef.current && status === 'streaming') codeRef.current.scrollTop = codeRef.current.scrollHeight;
   }, [code, status]);
+
+  /** Opens a design from outside this browser (a connector link or a .di file) as a project of its own. */
+  const openDesign = (d: { id: string; title: string; kind: string; versions: Array<Omit<Version, 'id'>>; brief?: string; concept?: number; theme?: Project['theme']; brandColor?: string; plan?: PlanInfo }) => {
+    const k = kinds.find((x) => x.id === d.kind || x.label === d.kind)?.id ?? 'landing';
+    const p: Project = { id: d.id, title: d.title.slice(0, 80) || 'Design', brief: d.brief || d.title, kind: k, concept: d.concept ?? 0, theme: d.theme ?? 'auto', brandColor: d.brandColor, plan: d.plan, versions: d.versions.map((v) => ({ ...v, id: uid() })), updatedAt: Date.now() };
+    saveProject(p);
+    setProjects(loadProjects());
+    setProject(p);
+    setVIndex(p.versions.length - 1);
+    setPlan(d.plan ?? null);
+    setKind(k);
+    setBrief(p.brief);
+    setVariants([]);
+    setAudit(null);
+    setRating(0);
+    setShared(null);
+    setStatus('done');
+    setPanel('brief');
+  };
+
+  const openDiFile = async (file: File) => {
+    if (file.size > DI_MAX_BYTES) return say('That .di file is too large to open.');
+    const got = parseDiFile(await file.text());
+    if ('error' in got) return say(got.error);
+    abort.current?.abort();
+    openDesign({ ...got.design, id: uid() });
+    say(`Opened ${got.design.title}.`);
+  };
 
   const commitVersion = useCallback((p: Project, v: Version) => {
     const next = { ...p, versions: [...p.versions, v] };
@@ -446,7 +487,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     begin(!note);
     setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
     const proj = project;
-    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan), tags: askTags(text) });
     const lean = stashAssets(html);
     await generate(
       { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html: lean.html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree, content: version?.content },
@@ -702,7 +743,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     const proj = project;
     setRegionBusy('edit');
     setLog((l) => [...l, `Changing the ${pickedLabel(p).toLowerCase()}: ${text}`].slice(-8));
-    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan), tags: askTags(text) });
     const r = await regenerate(html, p, { brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), useFree: loadSettings().useFree, instruction: text.trim() }, ctrl.signal);
     setRegionBusy('');
     if ('error' in r) return say(r.error);
@@ -803,6 +844,12 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
 
   const doExport = async (what: string) => {
     if (!html) return;
+    if (what === 'di') {
+      if (!project) return;
+      download(`${slug(plan?.brandName ?? project.title)}${DI_EXT}`, toDiFile(project, plan), DI_MIME);
+      track({ kind: 'export', job: project.kind, format: 'di', ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
+      return say('Saved as a .di file. Use Open at the top to edit it again.');
+    }
     setBusyExport(what);
     track({ kind: 'export', job: project?.kind ?? kind, format: what, ...designOf(plan), model: modelIdOf(version?.model), did: version?.did });
     try {
@@ -986,66 +1033,28 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         <div className="st-actions">
           {modelLine && <span className="model-pill mono" title="Model that wrote the current design">{modelLine}</span>}
           <a className="btn btn-sm btn-ghost" href="/canvas" title="One brief, a matched set of designs side by side">Canvas</a>
-          {html && (
-            <button type="button" className={`btn btn-sm btn-ghost${wire ? ' on' : ''}`} aria-pressed={wire} onClick={() => setWire((w) => !w)} title="Structure only: no colour, photos or brand fonts">
-              Wireframe
-            </button>
-          )}
+          <label className="btn btn-sm btn-ghost" title="Open a .di design file">
+            Open
+            <input type="file" accept=".di" className="sr-only" aria-label="Open a .di design file" onChange={(e) => { const f = e.target.files?.[0]; if (f) void openDiFile(f); e.target.value = ''; }} />
+          </label>
           <ThemeToggle />
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setKeysOpen(true)}>
             <span className="led ok" aria-hidden="true" />
             {activeKeys ? `${activeKeys} key${activeKeys > 1 ? 's' : ''} + free` : 'Free models'}
           </button>
-          <div className="menu-wrap">
-            <button type="button" className="btn btn-sm btn-signal" disabled={!html || wire} title={wire ? 'Leave the wireframe view to export' : undefined} onClick={() => setExportOpen((o) => !o)} aria-expanded={exportOpen} aria-haspopup="menu">
-              Export
-            </button>
-            {exportOpen && html && (
-              <div className="menu" role="menu" onClick={() => setExportOpen(false)}>
-                <p className="menu-h">Figma</p>
-                <button role="menuitem" onClick={() => doExport('figma')}>Copy, then paste in Figma</button>
-                <button role="menuitem" onClick={() => doExport('figma-json')}>File for the DI Figma plugin</button>
-                <p className="menu-h">Photoshop & Illustrator</p>
-                <button role="menuitem" onClick={() => doExport('photoshop')}>Photoshop script (.jsx)</button>
-                <button role="menuitem" onClick={() => doExport('illustrator')}>Illustrator script (.jsx)</button>
-                <button role="menuitem" onClick={() => doExport('copy-photoshop')}>Copy Photoshop script</button>
-                <button role="menuitem" onClick={() => doExport('copy-illustrator')}>Copy Illustrator script</button>
-                <p className="menu-h">Slides</p>
-                <button role="menuitem" onClick={() => doExport('pptx')}>PowerPoint (.pptx){isSlides ? ', every slide' : ''}</button>
-                <p className="menu-h">Image & print</p>
-                <button role="menuitem" onClick={() => doExport('png')}>PNG {isSlides ? '(every slide)' : '@2x'}</button>
-                <button role="menuitem" onClick={() => doExport('jpeg')}>JPEG</button>
-                <button role="menuitem" onClick={() => doExport('pdf')}>PDF</button>
-                {kindInfo.height ? <button role="menuitem" onClick={() => doExport('print')}>Print PDF (300 dpi, bleed, crop marks)</button> : null}
-                <button role="menuitem" onClick={() => doExport('svg')}>SVG file (vector{isSlides ? ', every slide' : ''})</button>
-                <p className="menu-h">Resize (quick)</p>
-                <button role="menuitem" onClick={() => doExport('adset')}>Ad set: 5 sizes as PNG</button>
-                <button role="menuitem" onClick={() => doExport('og')}>Link preview (1200x630)</button>
-                <p className="menu-h">Motion</p>
-                <button role="menuitem" onClick={() => doExport('video')}>Video (.mp4), checked</button>
-                <button role="menuitem" onClick={() => doExport('reel')}>Reel 9:16 with music and voice (.mp4)</button>
-                <button role="menuitem" onClick={() => doExport('promo')}>Promo 16:9 with music and voice (.mp4)</button>
-                <button role="menuitem" onClick={() => doExport('hyperframes')}>HyperFrames project (.zip)</button>
-                <button role="menuitem" onClick={() => doExport('lottie')}>Lottie animation (.json, .lottie)</button>
-                {(project?.kind ?? kind) === 'logo' && <button role="menuitem" onClick={() => doExport('logokit')}>Logo and icon kit (.zip)</button>}
-                <p className="menu-h">Code</p>
-                <button role="menuitem" onClick={() => doExport('html')}>HTML file</button>
-                <button role="menuitem" onClick={() => doExport('html-offline')}>HTML, fonts inside</button>
-                <button role="menuitem" onClick={() => doExport('copy-html')}>Copy HTML</button>
-                <button role="menuitem" onClick={() => doExport('react')}>React component (.tsx)</button>
-                <p className="menu-h">Share</p>
-                <button role="menuitem" onClick={() => void doShare('review')}>Review link with comments</button>
-                <button role="menuitem" onClick={() => void doShare('live')}>Publish to a live URL</button>
-                {shared && <button role="menuitem" onClick={() => void doShare('stop')}>Stop sharing the last link</button>}
-                <button role="menuitem" onClick={() => setGhOpen(true)}>New GitHub repository (with Pages)</button>
-                <p className="menu-h">Design tokens</p>
-                <button role="menuitem" onClick={() => doExport('tokens-css')}>CSS variables</button>
-                <button role="menuitem" onClick={() => doExport('tokens-json')}>JSON (DTCG)</button>
-                <button role="menuitem" onClick={() => doExport('tokens-tailwind')}>Tailwind v4 theme</button>
-                <button role="menuitem" onClick={() => doExport('tokens-md')}>DESIGN.md (rules for any agent)</button>
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            className="btn btn-sm btn-signal"
+            disabled={!html || wire}
+            title={wire ? 'Leave the wireframe view to export' : undefined}
+            onClick={() => {
+              const narrow = window.matchMedia('(max-width: 1180px)').matches;
+              setSideOpen((o) => (narrow ? !(o && side === 'export') : o));
+              setSide('export');
+            }}
+          >
+            Export
+          </button>
         </div>
       </header>
 
@@ -1387,6 +1396,14 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
               {picking ? 'Done selecting' : 'Select & change'}
             </button>
           )}
+          {html && (
+            <button type="button" className={`btn btn-sm btn-ghost${wire ? ' on' : ''}`} aria-pressed={wire} onClick={() => setWire((w) => !w)} title="Structure only: no colour, photos or brand fonts">
+              Wireframe
+            </button>
+          )}
+          <button type="button" className="btn btn-sm btn-ghost st-panel-btn" onClick={() => setSideOpen((o) => !o)} aria-expanded={sideOpen}>
+            Panel
+          </button>
         </div>
 
         {variants.length > 1 && (
@@ -1509,7 +1526,23 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         </div>
       </main>
 
-      <aside className="st-right" aria-label="Inspector">
+      <aside className={`st-right${sideOpen ? ' open' : ''}`} aria-label="Inspector">
+        <div className="side-tabs">
+          <div className="seg small" role="tablist" aria-label="Panel">
+            {(['design', 'check', 'export'] as const).map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={side === t} className={side === t ? 'on' : ''} onClick={() => setSide(t)}>
+                {t === 'design' ? 'Design' : t === 'check' ? 'Check' : 'Export'}
+                {t === 'check' && audit && <span className={`score ${audit.score >= 90 ? 'ok' : audit.score >= 75 ? 'warn' : 'bad'}`}>{audit.score}</span>}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="btn btn-sm btn-ghost side-close" onClick={() => setSideOpen(false)} aria-label="Close panel">×</button>
+        </div>
+        <div className="side-body">
+        {side === 'export' && (
+          <ExportPanel ready={!!html && !wire} print={!!kindInfo.height} logo={(project?.kind ?? kind) === 'logo'} shared={!!shared} onExport={(id) => void doExport(id)} onShare={(how) => void doShare(how)} onGitHub={() => setGhOpen(true)} />
+        )}
+        {side === 'design' && (<>
         {plan ? (
           <section className="insp">
             <h2>Direction</h2>
@@ -1539,6 +1572,9 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
           <ThemePanel theme={themeOf(version)} concept={plan.concept} fonts={fonts} resolved={resolved} busy={themeBusy} onChange={applyTheme} onReset={() => applyTheme(null)} />
         )}
 
+        </>)}
+
+        {side === 'check' && (<>
         <section className="insp">
           <h2>
             Quality
@@ -1603,18 +1639,29 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
         </section>
 
         {plan && (
-          <section className="insp">
-            <h2>Skills used</h2>
+          <details className="insp">
+            <summary>Skills used ({plan.skills.length})</summary>
             <ul className="skills">
-              {plan.skills.map((s) => (
-                <li key={s} className="mono">{s}</li>
+              {plan.skills.map((x) => (
+                <li key={x} className="mono">{x}</li>
               ))}
             </ul>
-          </section>
+          </details>
         )}
-
+        {log.length > 0 && (
+          <details className="insp">
+            <summary>Activity</summary>
+            <ul className="log mono">
+              {log.map((l, i) => (
+                <li key={i}>{l}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+        </>)}
+        </div>
         {html && rating >= 0 && (
-          <section className="insp">
+          <section className="insp side-rate">
             <h2>Rate this design</h2>
             <div className="stars" role="radiogroup" aria-label="Rating">
               {[1, 2, 3, 4, 5].map((n) => (
@@ -1635,17 +1682,6 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
                 <button type="button" className="btn btn-sm btn-signal wide" onClick={sendRating}>Send rating</button>
               </>
             )}
-          </section>
-        )}
-
-        {log.length > 0 && (
-          <section className="insp">
-            <h2>Activity</h2>
-            <ul className="log mono">
-              {log.map((l, i) => (
-                <li key={i}>{l}</li>
-              ))}
-            </ul>
           </section>
         )}
       </aside>

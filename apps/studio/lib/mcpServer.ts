@@ -17,6 +17,7 @@ import { ANIMATE } from './motionPrompt';
 import { LANGS } from './lang';
 import { APP_RESOURCES, APP_TOOL_META, appMeta, readAppResource } from './mcpApp';
 import { rebuildImage } from './fromImage';
+import { loadDesign, saveDesign } from './mcpStore';
 
 export interface Rpc {
   jsonrpc?: string;
@@ -32,8 +33,8 @@ const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
 
 export const INSTRUCTIONS = `DESIGN INTELLIGENCE (DI) designs finished, on-brand visuals from a brief, on free AI models.
 - Use "design" whenever the user wants something designed: a landing page or website, web app screen, dashboard, mobile app screens, social post, carousel, story or Shorts cover, video thumbnail, link preview image, podcast or album cover, ad set in five sizes, poster, infographic, App Store screenshots, flyer, business card, pitch deck, brand identity, logo concepts, email, design system or motion piece. Pass the user's brief in their own words, with every name, colour, fact and constraint they gave. It designs in 25 languages, right to left included (set "language" or write the brief in that language).
-- It returns one self-contained HTML file. Show or save it as an .html file (or render it as an artifact / canvas) and give the user the Studio link to edit it visually, export it (Figma, PNG, PDF, print-ready PDF with bleed, PowerPoint) or change parts of it by clicking.
-- Use "refine_design" to change a design DI made: pass its HTML and the change in plain words.
+- It returns a preview link, an edit link and a design_id. Always give the user both links. The page HTML is included when it is small; for a larger one, call "get_design" only if you need the code (to save it or show it as an artifact / canvas). The edit link opens it in DI Studio to edit it visually, export it (Figma, PNG, PDF, print-ready PDF with bleed, PowerPoint) or change parts of it by clicking.
+- Use "refine_design" to change a design DI made: pass its design_id (or its HTML) and the change in plain words. It edits that page; it does not start again.
 - Use "animate_design" to add motion to a design DI made (CSS animations that export to video, HyperFrames or Lottie in DI Studio).
 - Use "plan_reel" for a 15 to 30 second reel or promo storyboard cut from a design DI made (scenes, timings, voice lines, music mood, checked for pacing and time to read). The finished MP4 with music and voice is made in DI Studio.
 - Use "image_to_design" to turn a flat picture of a design (screenshot, poster, post) into an editable design with live text and layers.
@@ -75,12 +76,13 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        html: { type: 'string', description: 'The full HTML of the design to change.', maxLength: 400000 },
+        design_id: { type: 'string', description: 'The design_id (or preview link) DI returned. Use this instead of html.', maxLength: 500 },
+        html: { type: 'string', description: 'The full HTML of the design to change, when there is no design_id.', maxLength: 400000 },
         instruction: { type: 'string', description: 'What to change, in plain words.', maxLength: 2000 },
         brief: { type: 'string', description: 'The original brief, if you have it. Helps DI keep facts and voice.', maxLength: 8000 },
         format: { type: 'string', enum: FORMAT_IDS, description: 'The format of the design. Default: landing.' },
       },
-      required: ['html', 'instruction'],
+      required: ['instruction'],
       additionalProperties: false,
     },
     annotations: { title: 'Change a design', readOnlyHint: true, openWorldHint: true },
@@ -93,10 +95,10 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        html: { type: 'string', description: 'The full HTML of the design to animate.', maxLength: 400000 },
+        design_id: { type: 'string', description: 'The design_id (or preview link) DI returned. Use this instead of html.', maxLength: 500 },
+        html: { type: 'string', description: 'The full HTML of the design to animate, when there is no design_id.', maxLength: 400000 },
         format: { type: 'string', enum: FORMAT_IDS, description: 'The format of the design. Default: landing.' },
       },
-      required: ['html'],
       additionalProperties: false,
     },
     annotations: { title: 'Animate a design', readOnlyHint: true, openWorldHint: true },
@@ -124,12 +126,12 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        html: { type: 'string', description: 'The design as HTML (a design DI made, or any landing page).', maxLength: 600000 },
+        design_id: { type: 'string', description: 'The design_id (or preview link) DI returned. Use this instead of html.', maxLength: 500 },
+        html: { type: 'string', description: 'The design as HTML (a design DI made, or any landing page), when there is no design_id.', maxLength: 600000 },
         aspect: { type: 'string', enum: ['9:16', '16:9', '1:1'], description: '9:16 (default) for Reels, Shorts and TikTok; 16:9 for a wide promo.' },
         seconds: { type: 'number', minimum: 15, maximum: 30, description: 'Target length, 15 to 30 seconds (default 20).' },
         voice: { type: 'boolean', description: 'Write voice-over lines (default true).' },
       },
-      required: ['html'],
       additionalProperties: false,
     },
     annotations: { title: 'Plan a reel', readOnlyHint: true, openWorldHint: true },
@@ -150,6 +152,13 @@ const TOOLS = [
       additionalProperties: false,
     },
     annotations: { title: 'Turn a picture into an editable design', readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'get_design',
+    title: 'Get a design as HTML',
+    description: 'The full HTML of a design DI made, by its design_id or preview link: to save it as a file or show it.',
+    inputSchema: { type: 'object', properties: { design_id: { type: 'string', description: 'The design_id or preview link DI returned.', maxLength: 500 } }, required: ['design_id'], additionalProperties: false },
+    annotations: { title: 'Get a design as HTML', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_formats',
@@ -239,7 +248,20 @@ class RpcError extends Error {
 
 const text = (t: string) => ({ type: 'text', text: t });
 
+/** A page up to this size travels in the reply; a larger one stays behind its links (chat apps cut long results). */
+const INLINE_HTML = 24_000;
+const GONE = 'No saved design has that id. Pass the design HTML instead, or design it again.';
+
 async function callTool(name: string, args: Record<string, unknown>, req: Request, progress?: (m: string) => void) {
+  if (name === 'get_design') {
+    const d = await loadDesign(String(args.design_id ?? ''));
+    return d ? { content: [text(d.html)], structuredContent: { title: d.title, kind: d.kind, html_chars: d.html.length } } : { isError: true, content: [text(GONE)] };
+  }
+  if (typeof args.design_id === 'string' && args.design_id && !args.html && ['refine_design', 'animate_design', 'plan_reel'].includes(name)) {
+    const d = await loadDesign(args.design_id);
+    if (!d) return { isError: true, content: [text(GONE)] };
+    args = { ...args, html: d.html, format: args.format ?? d.kind };
+  }
   if (name === 'list_formats') {
     return { content: [text(FORMATS.map((f) => `- ${f.id}: ${f.label}, ${f.width}${f.height ? `x${f.height}` : ' wide, responsive'}. ${f.what}`).join('\n'))], structuredContent: { formats: FORMATS } };
   }
@@ -329,13 +351,18 @@ async function callTool(name: string, args: Record<string, unknown>, req: Reques
   try {
     const r = await runDesign(req, a, progress);
     const size = r.height ? `${r.width}x${r.height}` : `${r.width} px wide, responsive`;
+    const label = FORMATS.find((f) => f.id === r.format)?.label ?? r.format;
+    const saved = await saveDesign(SITE, { title: a.brief.slice(0, 80), kind: r.format, html: r.html }, { width: r.width, height: r.height });
+    const inline = !saved || r.html.length <= INLINE_HTML;
+    const editUrl = saved?.edit_url ?? r.studioUrl;
     const summary = [
-      `${name === 'design' ? 'Designed' : 'Updated'} a ${FORMATS.find((f) => f.id === r.format)?.label.toLowerCase() ?? r.format} (${size})${r.direction ? ` in the "${r.direction}" direction` : ''} with ${r.model} in ${r.seconds} s${r.quality != null ? `, layout check ${r.quality}/100` : ''}.`,
-      `Save the HTML below as a .html file (or render it) to view it. Edit it visually, export to Figma, PNG, PDF or PowerPoint, or click any part to change it in DI Studio: ${r.studioUrl}`,
+      `${name === 'design' ? 'Designed' : 'Updated'} a ${label.toLowerCase()} (${size})${r.direction ? ` in the "${r.direction}" direction` : ''} with ${r.model} in ${r.seconds} s${r.quality != null ? `, layout check ${r.quality}/100` : ''}.`,
+      ...(saved
+        ? [`Preview: ${saved.preview_url}`, `Edit and export (Figma, PNG, PDF, PowerPoint, .di): ${saved.edit_url}`, `design_id: ${saved.design_id}  (pass it to refine_design to change this page)`, 'Give the user both links exactly as written, with everything after the #.', ...(inline ? [] : ['The page is too long to repeat here: call get_design with the design_id if you need its HTML.'])]
+        : [`Save the HTML below as a .html file (or render it) to view it. Edit and export it in DI Studio: ${r.studioUrl}`]),
       'Photos in the design are generated from their descriptions when the page opens.',
     ].join('\n');
-    const label = FORMATS.find((f) => f.id === r.format)?.label ?? r.format;
-    return { _meta: appMeta(r.html, { studioUrl: r.studioUrl, width: r.width, height: r.height, label }), content: [text(summary), text(r.html)], structuredContent: { format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: r.studioUrl, html_chars: r.html.length } };
+    return { _meta: appMeta(r.html, { studioUrl: editUrl, width: r.width, height: r.height, label }), content: inline ? [text(summary), text(r.html)] : [text(summary)], structuredContent: { format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: editUrl, html_chars: r.html.length, ...(saved ?? {}) } };
   } catch (err) {
     return { isError: true, content: [text(`${(err as Error).message} You can also design it in DI Studio: ${SITE}/studio`)] };
   }

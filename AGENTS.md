@@ -2,6 +2,8 @@
 
 Guidance for any AI agent (Claude, ChatGPT/Codex, Gemini, Copilot, Cursor, DeepSeek, GLM, Qwen, Kimi, local models…) that **uses** DI or **works on** this repository.
 
+**Working on DI?** Read [memory/README.md](memory/README.md) first: where things are, what is live and what changed. Keep it up to date.
+
 ## Using DI as a tool
 
 DI is an autonomous design studio exposed as 29 tools. Connect it one of three ways:

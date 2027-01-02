@@ -167,11 +167,10 @@ test('the animate instruction keeps the design and asks for exportable, accessib
   assert.match(MOTION_FIX(['Headline is cut off']), /- Headline is cut off/);
 });
 
-test('the export list matches the Studio menu', async () => {
-  const { readFileSync } = await import('node:fs');
+test('the export list matches the Studio export panel', async () => {
   const { EXPORTS, MOTION_EXPORTS } = await import('../lib/exportList');
-  const src = readFileSync(new URL('../components/studio/Studio.tsx', import.meta.url), 'utf8');
-  const menu = [...src.matchAll(/role="menuitem" onClick=\{\(\) => doExport\('([a-z-]+)'\)\}/g)].map((m) => m[1]);
-  assert.deepEqual([...menu].sort(), [...EXPORTS].sort());
+  const { EXPORT_GROUPS } = await import('../components/studio/ExportPanel');
+  const panel = ['di', 'figma', ...EXPORT_GROUPS.flatMap((g) => g.items.map((i) => i.id))];
+  assert.deepEqual(panel.sort(), [...EXPORTS].sort());
   for (const m of MOTION_EXPORTS) assert.ok(EXPORTS.includes(m));
 });

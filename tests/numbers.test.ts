@@ -48,6 +48,6 @@ test('the MCP registry entry and the desktop bundle manifest carry the package v
   const bundle = JSON.parse(read('integrations/mcpb/manifest.json'));
   assert.equal(server.version, version, 'server.json');
   assert.equal(bundle.version, version, 'integrations/mcpb/manifest.json');
-  assert.equal(server.remotes[0].url, 'https://di-studio.vercel.app/api/mcp');
+  assert.equal(server.remotes[0].url, 'https://di-studio.vercel.app/mcp');
   assert.equal(bundle.server.entry_point, 'dist/mcp.js');
 });

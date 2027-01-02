@@ -8872,5 +8872,85 @@
     "license": "MIT",
     "category": "motion_3d",
     "dir": "motion/scroll-pointer-motion"
+  },
+  {
+    "id": "baseline-ui",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/baseline-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/baseline-ui"
+  },
+  {
+    "id": "create-design-md",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/create-design-md/SKILL.md",
+    "license": "MIT",
+    "category": "frontend_engineering",
+    "dir": "engineering/create-design-md"
+  },
+  {
+    "id": "device-frames",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/device-frames/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/device-frames"
+  },
+  {
+    "id": "extract-taste",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/extract-taste/SKILL.md",
+    "license": "MIT",
+    "category": "graphic_brand",
+    "dir": "brand/extract-taste"
+  },
+  {
+    "id": "fixing-accessibility",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/fixing-accessibility/SKILL.md",
+    "license": "MIT",
+    "category": "accessibility_qa",
+    "dir": "quality/fixing-accessibility"
+  },
+  {
+    "id": "fixing-motion-performance",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/fixing-motion-performance/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/fixing-motion-performance"
+  },
+  {
+    "id": "improve-ui",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/improve-ui/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/improve-ui"
+  },
+  {
+    "id": "refine-taste",
+    "owner": "ibelick",
+    "repo": "skills",
+    "branch": "main",
+    "skillPath": "skills/refine-taste/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/refine-taste"
   }
 ]

@@ -3,7 +3,8 @@
  * Body: { brief, format?, brand_color?, theme?, reference? } or, to change a design, { html, instruction, brief?, format? }.
  * Answer: { html, format, width, height, model, quality, seconds, direction, studio_url } or { error }.
  */
-import { runDesign, type DesignArgs } from '@/lib/remote';
+import { runDesign, SITE, type DesignArgs } from '@/lib/remote';
+import { saveDesign } from '@/lib/mcpStore';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,7 +26,8 @@ export async function POST(req: Request) {
   if (a.html && !a.brief) a.brief = 'Change this design as asked.';
   try {
     const r = await runDesign(req, a);
-    return Response.json({ html: r.html, format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: r.studioUrl }, { headers: CORS });
+    const saved = await saveDesign(SITE, { title: a.brief.slice(0, 80), kind: r.format, html: r.html }, { width: r.width, height: r.height });
+    return Response.json({ ...(saved ?? {}), html: r.html, format: r.format, width: r.width, height: r.height, model: r.model, quality: r.quality, seconds: r.seconds, direction: r.direction ?? null, studio_url: saved?.edit_url ?? r.studioUrl }, { headers: CORS });
   } catch (err) {
     const m = (err as Error).message;
     return Response.json({ error: m }, { status: /used today|allowance/i.test(m) ? 429 : /required|Unknown format|too long|https/i.test(m) ? 400 : 503, headers: CORS });

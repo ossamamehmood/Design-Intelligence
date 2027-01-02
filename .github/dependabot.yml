@@ -20,6 +20,10 @@ updates:
     groups:
       studio:
         patterns: ['*']
+    ignore:
+      # html-to-image 2.x is a fresh rewrite that ships many releases a day. Image exports stay on 1.x until it settles.
+      - dependency-name: html-to-image
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /video
     schedule: { interval: weekly }

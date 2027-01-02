@@ -250,6 +250,7 @@ test('every reveal style actually reveals — including fully clipped clip-up / 
 
 test('live shaders compile and draw; QA flags ambient motion without a pause control (requires a local Chromium browser)', { skip: !browserAvailable() }, async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'di-shader-'));
+  process.env.DI_SOFTWARE_WEBGL = '1'; // CI and containers have no GPU
   try {
     fs.writeFileSync(path.join(dir, 'shader-bg.js'), shaderRuntimeJs());
     const canvases = (['mesh', 'aurora', 'flow', 'dots', 'topo', 'grain', 'waves'] as const)

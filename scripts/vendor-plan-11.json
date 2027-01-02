@@ -1,0 +1,20 @@
+[
+  {
+    "owner": "ibelick",
+    "repo": "skills",
+    "license": "MIT",
+    "include": [
+      "skills/baseline-ui",
+      "skills/create-design-md",
+      "skills/device-frames",
+      "skills/extract-taste",
+      "skills/refine-taste",
+      "skills/improve-ui",
+      "skills/fixing-accessibility",
+      "skills/fixing-motion-performance"
+    ],
+    "diEquivalents": [
+      "DI's own audit (di_audit_design) checks contrast, hierarchy, overflow and motion; DI's reference reader covers the style capture these skills describe"
+    ]
+  }
+]

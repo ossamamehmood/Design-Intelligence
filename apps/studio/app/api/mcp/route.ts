@@ -33,7 +33,7 @@ export function OPTIONS() {
 export function GET(req: Request) {
   if ((req.headers.get('accept') ?? '').includes('text/event-stream')) return new Response(null, { status: 405, headers: { ...CORS, allow: 'POST' } });
   return Response.json(
-    { name: DI_SERVER.name, title: DI_SERVER.title, version: DI_SERVER.version, transport: 'streamable-http', url: new URL(req.url).origin + '/api/mcp', how: 'Add this URL as a remote MCP server (connector) in your AI app. No key needed.', docs: new URL(req.url).origin + '/connect' },
+    { name: DI_SERVER.name, title: DI_SERVER.title, version: DI_SERVER.version, transport: 'streamable-http', url: new URL(req.url).origin + '/mcp', how: 'Add this URL as a remote MCP server (connector) in your AI app. No key needed.', docs: new URL(req.url).origin + '/connect' },
     { headers: CORS }
   );
 }

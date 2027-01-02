@@ -176,7 +176,7 @@ test('a blueprint that makes designs worse is retired for good; one that helps i
 test('every scored design teaches the strategy bandit, without anyone rating anything', () => {
   const runs = [...Array.from({ length: 10 }, () => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'landing', qa: 93, arm: 'typographic-hero' })), ...Array.from({ length: 10 }, () => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'landing', qa: 50, arm: 'baseline' }))];
   const m = aggregate(runs);
-  assert.ok(m.arms['*']['typographic-hero'].mean > 0.85);
+  assert.ok(m.arms['*']['typographic-hero'].mean > 0.7);
   assert.ok(m.arms['*'].baseline.mean < 0.15);
 });
 
@@ -205,4 +205,24 @@ test('blueprints: structure from a page, prompt text, and picking', () => {
   assert.equal(pickExemplar(m, 'landing', undefined, () => 0.99), null, 'used only as often as earned');
   assert.ok(pickExemplar(m, 'landing', 'arch-2', () => 0.1));
   assert.equal(pickExemplar(m, 'poster', undefined, () => 0.1), null);
+});
+
+test('a refine is not held against a design, but what it keeps asking to fix becomes a lesson', () => {
+  const refine = (i: number, tags: string[]) => ({ kind: 'refine', job: 'landing', archetype: 'editorial-warmth', tags, sid: `f1f1${String(i).padStart(4, '0')}` });
+  const m = aggregate([...Array.from({ length: 10 }, (_, i) => refine(i, ['low-contrast'])), ...Array.from({ length: 10 }, (_, i) => refine(20 + i, []))]);
+  assert.deepEqual(m.archetypes, {});
+  assert.deepEqual(m.lessons.map((l) => l.tag), ['low-contrast']);
+  // A few requests are not a pattern.
+  assert.deepEqual(aggregate(Array.from({ length: 5 }, (_, i) => refine(i, ['bad-color']))).lessons, []);
+});
+
+test('automatic scores are graded, people outweigh them, and a bare blueprint is not remembered', () => {
+  const run = (arm: string, qa: number) => ({ kind: 'model', source: 'server', model: 'kilo:m', outcome: 'ok', job: 'social', qa, arm });
+  const m = aggregate([...Array.from({ length: 20 }, () => run('a', 99)), ...Array.from({ length: 20 }, () => run('b', 86))]);
+  assert.ok(m.arms.social.a.mean > m.arms.social.b.mean + 0.25, 'both pass, one is clearly better');
+  const h = aggregate([run('c', 99), run('c', 99), { kind: 'rating', rating: 1, job: 'social', arm: 'c' }]);
+  assert.ok(h.arms.social.c.mean < 0.5, 'one bad rating outweighs two automatic passes');
+  const ex = (did: string, f: string[]) => ({ kind: 'exemplar', source: 'server', did, job: 'social', qa: 100, bp: { s: ['hero'], f } });
+  const mem = aggregate([ex('aaaaaaaaaaaa', []), ex('bbbbbbbbbbbb', ['grid', 'gradient'])]);
+  assert.deepEqual(mem.exemplars!.social.map((x) => x.id), ['bbbbbbbbbbbb']);
 });

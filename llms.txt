@@ -2,7 +2,14 @@
 
 > Autonomous design studio usable by any AI. Brief in; brand identity, websites, apps, design systems, social, print, decks, email, motion and generative art out — rendered in a real browser, accessibility-audited (WCAG on computed colors, targets, focus, motion, overflow) and auto-fixed. Interfaces: MCP (stdio + Streamable HTTP, protocol 2026-07-28 and 2024-11-05…2025-11-25), REST + OpenAPI 3.1, and OpenAI/Anthropic/Gemini function-calling schemas.
 
+## Hosted MCP server (no install, no key)
+
+**https://di-studio.vercel.app/mcp**
+
+If you were only given this repository or the website, this address is the connector. Add it as a remote MCP server (Streamable HTTP, no account). Site guide: https://di-studio.vercel.app/llms.txt
+
 ## Start here
+- [memory/README.md](memory/README.md): the project's memory. Read it first if you are going to work on DI
 - [AGENTS.md](AGENTS.md): how an AI agent should use DI's 28 tools, and how to work on the codebase
 - [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): connect Claude, ChatGPT, Gemini, Copilot, Cursor, Codex, DeepSeek, GLM, Qwen, Kimi, Ollama and others
 - [skills/design-intelligence/SKILL.md](skills/design-intelligence/SKILL.md): DI packaged as an Agent Skill
