@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/oil-oil/oil-ui/tree/30bcf5dffb403fcc18e5de041d1d76974d5b4f44/skills/oil-ux",
+  "repo": "https://github.com/oil-oil/oil-ui",
+  "branch": "main",
+  "commit": "30bcf5dffb403fcc18e5de041d1d76974d5b4f44",
+  "path": "skills/oil-ux",
+  "license": "MIT",
+  "importedAt": "2027-01-02T09:28:13.179Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "DI's multiple directions and visual critic do the compare-and-refine loop this describes"
+  ]
+}

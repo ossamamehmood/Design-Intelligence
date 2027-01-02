@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.8.1
+
+### Free models
+- One keyless model answering "payment required" or "sign in" rested its whole provider for up to 6 hours. It now rests only that model, for 15 minutes or as long as the provider says.
+- The model measurement no longer records a model as broken when it was never called.
+
+### Maintenance
+- 11 more vetted skills from MengTo/Skills and oil-oil/oil-ui (905 in the library). Remotion 4.0.552.
+
 ## 3.8.0
 
 Refining edits your design instead of replacing it, one connector link works across AI apps, and the Studio is simpler.

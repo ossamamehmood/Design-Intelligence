@@ -8952,5 +8952,115 @@
     "license": "MIT",
     "category": "ui_ux_hci",
     "dir": "interface/refine-taste"
+  },
+  {
+    "id": "illustration-isometric-v2",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/illustration/illustration-isometric-v2/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/illustration-isometric-v2"
+  },
+  {
+    "id": "black-liquid-glass",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/black-liquid-glass/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/black-liquid-glass"
+  },
+  {
+    "id": "slipstream-captions",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/ui/slipstream-captions/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/slipstream-captions"
+  },
+  {
+    "id": "align-diagonal-guides",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/align-diagonal-guides/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/align-diagonal-guides"
+  },
+  {
+    "id": "fold-origami-lettering",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/fold-origami-lettering/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/fold-origami-lettering"
+  },
+  {
+    "id": "ink-brush-heading",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/ink-brush-heading/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/ink-brush-heading"
+  },
+  {
+    "id": "project-scan-ui",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/project-scan-ui/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/project-scan-ui"
+  },
+  {
+    "id": "rain-on-controls",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/rain-on-controls/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/rain-on-controls"
+  },
+  {
+    "id": "refract-rain-glass",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/refract-rain-glass/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/refract-rain-glass"
+  },
+  {
+    "id": "render-depth-snow",
+    "owner": "MengTo",
+    "repo": "Skills",
+    "branch": "main",
+    "skillPath": "agent-skills/web-design/render-depth-snow/SKILL.md",
+    "license": "MIT",
+    "category": "motion_3d",
+    "dir": "motion/render-depth-snow"
+  },
+  {
+    "id": "oil-ux",
+    "owner": "oil-oil",
+    "repo": "oil-ui",
+    "branch": "main",
+    "skillPath": "skills/oil-ux/SKILL.md",
+    "license": "MIT",
+    "category": "ui_ux_hci",
+    "dir": "interface/oil-ux"
   }
 ]

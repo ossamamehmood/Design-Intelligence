@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/MengTo/Skills/tree/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/web-design/ink-brush-heading",
+  "repo": "https://github.com/MengTo/Skills",
+  "branch": "main",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/web-design/ink-brush-heading",
+  "license": "MIT",
+  "importedAt": "2027-01-02T09:28:13.139Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/generation-and-alpha.md",
+    "references/typography-pairing.md"
+  ],
+  "excluded": [
+    {
+      "path": "scripts/",
+      "files": 1,
+      "kb": 7,
+      "reason": "Executable tooling. DI never ships or runs third-party code; see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI's own formats, audit and motion tools cover the delivery steps these skills describe"
+  ]
+}

@@ -61,6 +61,8 @@ interface Run {
   auditIssues?: string[];
   error?: string;
   delivered?: string;
+  /** The model was never called (resting, or not offered): says nothing about the model. */
+  skipped?: boolean;
 }
 
 /** One design, retried once after a rate limit: a busy model says nothing about how well it designs. */
@@ -86,6 +88,7 @@ async function designOnce(model: string, kind: string): Promise<Run & { html?: s
   const fails = events.filter((x) => x.e === 'rotate').map((x) => `${x.d.kind}: ${String(x.d.message).slice(0, 160)}`);
   const seconds = Math.round((Date.now() - t) / 1000);
   if (!done) return { model, kind, ok: false, seconds, error: fails.join(' | ') || events.find((x) => x.e === 'error')?.d?.message || text.slice(0, 200) };
+  if (done.composed && done.called === 0) return { model, kind, ok: false, skipped: true, seconds, error: `never called: ${done.skipped ?? 'unknown reason'}` };
   // The composer always finishes: when every model call failed it ships DI's own fallback copy. That is not the
   // model's work, so it must not count as a pass (it used to, and slow or broken models ranked as fast and good).
   if (done.composed && (!done.provider || done.provider === 'DI' || done.model === 'composer' || /no change/.test(String(done.model))))
@@ -160,8 +163,14 @@ async function main() {
 
   // Per model: the measurements the pool ranks with.
   const models: Record<string, Record<string, unknown>> = {};
+  const neverCalled: string[] = [];
   for (const sig of [...new Set(runs.map((r) => r.model))]) {
-    const rs = runs.filter((r) => r.model === sig);
+    const rs = runs.filter((r) => r.model === sig && !r.skipped);
+    if (!rs.length) {
+      console.log(`  skip ${sig}: never called, not recorded`);
+      neverCalled.push(sig);
+      continue;
+    }
     const ok = rs.filter((r) => r.ok);
     // Busy is not broken: a model that was only ever rate-limited or out of quota is left unmeasured, not failed.
     if (!ok.length && rs.every((r) => /^(rate|quota)\b|429|rate.?limit/i.test(String(r.error)))) {
@@ -186,6 +195,8 @@ async function main() {
   if (OUT) fs.writeFileSync(OUT, JSON.stringify({ at: new Date().toISOString(), runs, models }, null, 2));
   if (WRITE) {
     const prev = fs.existsSync(WRITE) ? JSON.parse(fs.readFileSync(WRITE, 'utf8')) : { models: {} };
+    // Older runs recorded a model that was never called as broken ("DI fallback used" with no reason): forget those.
+    for (const sig of neverCalled) if (/\(DI fallback used\)$/.test(String(prev.models[sig]?.error ?? ''))) delete prev.models[sig];
     fs.writeFileSync(WRITE, JSON.stringify({ updatedAt: new Date().toISOString(), models: { ...prev.models, ...models } }, null, 2) + '\n');
     console.log(`Wrote ${WRITE}`);
   }

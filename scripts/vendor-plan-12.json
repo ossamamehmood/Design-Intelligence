@@ -1,0 +1,16 @@
+[
+  {
+    "owner": "MengTo",
+    "repo": "Skills",
+    "license": "MIT",
+    "include": ["agent-skills/ui/*", "agent-skills/web-design/*", "agent-skills/illustration/*"],
+    "diEquivalents": ["DI's own formats, audit and motion tools cover the delivery steps these skills describe"]
+  },
+  {
+    "owner": "oil-oil",
+    "repo": "oil-ui",
+    "license": "MIT",
+    "include": [".", "skills/oil-ux", "skills/oil-motion-effect"],
+    "diEquivalents": ["DI's multiple directions and visual critic do the compare-and-refine loop this describes"]
+  }
+]

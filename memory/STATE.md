@@ -1,6 +1,6 @@
-# Current state (2027-01-02)
+# Current state (2027-01-02, after 3.8.1)
 
-Version in this branch: 3.8.0.
+Version in this branch: 3.8.1.
 
 ## Working
 - Design, refine, animate and reel planning in DI Studio and over MCP (13 remote tools).
