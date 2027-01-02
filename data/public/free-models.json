@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T11:14:50.176Z",
+  "updatedAt": "2027-01-02T14:16:06.508Z",
   "models": {
     "kilo:kilo-auto/free": {
       "ok": false,
@@ -10,7 +10,7 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:Qwen3.8-27B": {
       "ok": false,
@@ -20,8 +20,8 @@
           "error": "no content from the model (DI fallback used): context: 400: {\"message\":\"Prompt too long, max size allowed for unauthenticated users is 1000 characters\",\"info\":{"
         }
       },
-      "error": "no content from the model (DI fallback used): context: 400: {\"message\":\"Prompt too long, max size allowed for unauthenticated users is 1000 characters\",\"info\":{\"given\":18457,\"max\":1000}}",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "no content from the model (DI fallback used): context: 400: {\"message\":\"Prompt too long, max size allowed for unauthenticated users is 1000 characters\",\"info\":{\"given\":18458,\"max\":1000}}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "blockrun:nvidia/nemotron-3.5-lightning": {
       "ok": true,
@@ -46,22 +46,22 @@
         }
       },
       "error": "no content from the model (DI fallback used): server: Model request failed | server: Model request failed",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:laguna-xs-2.1": {
       "ok": true,
-      "quality": 68,
-      "cps": 306,
-      "ttft": 7.7,
-      "maxChars": 4038,
+      "quality": 60,
+      "cps": 349,
+      "ttft": 13.5,
+      "maxChars": 5199,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 68,
-          "seconds": 21
+          "quality": 60,
+          "seconds": 28
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:~recursive/flint-latest:free": {
       "ok": false,
@@ -72,7 +72,7 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:recursive/flint-v1.1:free": {
       "ok": false,
@@ -83,41 +83,41 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:particle-ai/particle-1:free": {
       "ok": true,
-      "quality": 78,
-      "cps": 242,
-      "ttft": 2.9,
-      "maxChars": 37832,
+      "quality": 75,
+      "cps": 229,
+      "ttft": 1.4,
+      "maxChars": 49660,
       "context": 1048576,
       "kinds": {
         "social": {
-          "quality": 82,
-          "seconds": 36
+          "quality": 83,
+          "seconds": 44
         },
         "landing": {
-          "quality": 74,
-          "seconds": 161
+          "quality": 67,
+          "seconds": 217
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:nemotron3-omni-30b": {
       "ok": true,
-      "quality": 57,
-      "cps": 509,
-      "ttft": 31.7,
-      "maxChars": 1584,
+      "quality": 72,
+      "cps": 553,
+      "ttft": 33.3,
+      "maxChars": 2257,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 57,
-          "seconds": 35
+          "quality": 72,
+          "seconds": 38
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:nvidia/nemotron-3.5-super-vl:free": {
       "ok": false,
@@ -128,22 +128,18 @@
         }
       },
       "error": "no content from the model (DI fallback used): server: 503: {\"error\":\"Service Unavailable\",\"error_type\":\"temporarily_unavailable\",\"message\":\"The service is temporarily unavailable. Please try again lat",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:Qwen3.5-397B-A17B": {
-      "ok": true,
-      "quality": 94,
-      "cps": 988,
-      "ttft": 4.4,
-      "maxChars": 9786,
+      "ok": false,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 94,
-          "seconds": 14
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:DeepSeek-V4.1-Flash-1017": {
       "ok": false,
@@ -154,189 +150,155 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:nvidia/nemotron-3.5-lightning:free": {
       "ok": true,
-      "quality": 60,
-      "cps": 223.5,
-      "ttft": 16.8,
-      "maxChars": 31924,
+      "quality": 52.5,
+      "cps": 220.5,
+      "ttft": 16,
+      "maxChars": 32093,
       "context": 1000000,
       "kinds": {
         "social": {
-          "quality": 54,
-          "seconds": 49
+          "quality": 68,
+          "seconds": 62
         },
         "landing": {
-          "quality": 66,
-          "seconds": 148
+          "quality": 37,
+          "seconds": 144
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:Qwen3.6-27B": {
       "ok": true,
-      "quality": 100,
-      "cps": 610,
-      "ttft": 42.9,
-      "maxChars": 6298,
+      "quality": 85,
+      "cps": 539,
+      "ttft": 43.1,
+      "maxChars": 5472,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 100,
+          "quality": 85,
           "seconds": 53
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "ok": true,
-      "quality": 90,
-      "cps": 225,
-      "ttft": 0.9,
-      "maxChars": 11729,
+      "quality": 79,
+      "cps": 214,
+      "ttft": 0.8,
+      "maxChars": 10774,
       "context": 1000000,
       "kinds": {
         "social": {
-          "quality": 90,
-          "seconds": 53
+          "quality": 79,
+          "seconds": 51
         },
         "landing": {
-          "error": "no content from the model (DI fallback used): server: The model ran out of time."
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:gemma-4-26b-a4b": {
       "ok": true,
-      "quality": 73,
-      "cps": 279,
-      "ttft": 22.5,
-      "maxChars": 4735,
+      "quality": 75,
+      "cps": 266,
+      "ttft": 19.6,
+      "maxChars": 5624,
       "context": 262144,
       "kinds": {
         "social": {
-          "quality": 73,
-          "seconds": 39
+          "quality": 75,
+          "seconds": 41
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:openrouter/free": {
       "ok": false,
       "context": 200000,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used): server: 503: {\"error\":\"Service Unavailable\",\"error_type\":\"temporarily_unavailable\",\"message\":\"The service is tempo"
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "error": "no content from the model (DI fallback used): server: 503: {\"error\":\"Service Unavailable\",\"error_type\":\"temporarily_unavailable\",\"message\":\"The service is temporarily unavailable. Please try again lat",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:gpt-oss-120b": {
-      "ok": true,
-      "quality": 50,
-      "cps": 315,
-      "ttft": 4.4,
-      "maxChars": 2489,
+      "ok": false,
       "context": 131072,
       "kinds": {
         "social": {
-          "quality": 50,
-          "seconds": 12
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:recursive/flint-v1.1": {
       "ok": false,
       "context": 262144,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used): model: 401: {\"error\":{\"code\":\"PAID_MODEL_AUTH_REQUIRED\",\"message\":\"You need to sign in to use this model.\"},\"error"
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "error": "no content from the model (DI fallback used): model: 401: {\"error\":{\"code\":\"PAID_MODEL_AUTH_REQUIRED\",\"message\":\"You need to sign in to use this model.\"},\"error_type\":\"paid_model_auth_required\"}",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "kilo:reflection/beam-contributor": {
-      "ok": true,
-      "quality": 83,
-      "cps": 814,
-      "ttft": 4.2,
-      "maxChars": 30640,
+      "ok": false,
       "context": 1048576,
       "kinds": {
         "social": {
-          "quality": 87,
-          "seconds": 8
-        },
-        "landing": {
-          "quality": 79,
-          "seconds": 49
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "ovh:gpt-oss-20b": {
-      "ok": true,
-      "quality": 56,
-      "cps": 465,
-      "ttft": 1.8,
-      "maxChars": 2091,
-      "context": 131072,
-      "kinds": {
-        "social": {
-          "quality": 56,
-          "seconds": 6
-        }
-      },
-      "testedAt": "2027-01-02T11:14:50.175Z"
-    },
-    "kilo:stealth/glyph-cluster": {
-      "ok": true,
-      "quality": 88,
-      "cps": 255,
-      "ttft": 92.3,
-      "maxChars": 21005,
-      "context": 256000,
-      "kinds": {
-        "social": {
-          "quality": 88,
-          "seconds": 175
-        },
-        "landing": {
-          "error": "no content from the model (DI fallback used): server: 503: {\"error\":\"Service Unavailable\",\"error_type\":\"temporarily_unavailable\",\"message\":\"The service is tempo"
-        }
-      },
-      "testedAt": "2027-01-02T11:14:50.175Z"
-    },
-    "ovh:Qwen3.5-9B": {
-      "ok": true,
-      "quality": 88,
-      "cps": 338,
-      "ttft": 9.3,
-      "maxChars": 5608,
-      "context": 262144,
-      "kinds": {
-        "social": {
-          "quality": 88,
-          "seconds": 26
-        }
-      },
-      "testedAt": "2027-01-02T11:14:50.175Z"
-    },
-    "blockrun:nvidia/nemotron-3-super-120b": {
       "ok": false,
       "context": 131072,
       "kinds": {
         "social": {
-          "error": "no content from the model (DI fallback used)"
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
         }
       },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2027-01-01T22:18:30.362Z"
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "kilo:stealth/glyph-cluster": {
+      "ok": false,
+      "context": 256000,
+      "kinds": {
+        "social": {
+          "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}"
+        }
+      },
+      "error": "{\"error\":\"You've used today's free designs. Add your own key (free from Gemini, Groq or OpenRouter) to keep going.\"}",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "ovh:Qwen3.5-9B": {
+      "ok": true,
+      "quality": 61,
+      "cps": 386,
+      "ttft": 9.3,
+      "maxChars": 7974,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "quality": 61,
+          "seconds": 30
+        }
+      },
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "blockrun:nvidia/nemotron-3.5-bolt": {
       "ok": false,
@@ -357,17 +319,6 @@
       },
       "error": "no content from the model (DI fallback used): model: The model kept thinking and never started writing.",
       "testedAt": "2026-12-30T22:02:32.750Z"
-    },
-    "blockrun:nvidia/nemotron-3-ultra-550b": {
-      "ok": false,
-      "context": 1000000,
-      "kinds": {
-        "social": {
-          "error": "no content from the model (DI fallback used)"
-        }
-      },
-      "error": "no content from the model (DI fallback used)",
-      "testedAt": "2027-01-01T22:18:30.362Z"
     },
     "blockrun:nvidia/minimax-m3.1-flash": {
       "ok": false,
@@ -398,7 +349,7 @@
         }
       },
       "error": "no content from the model (DI fallback used): model: The model spent its whole budget thinking and wrote nothing.",
-      "testedAt": "2027-01-02T11:14:50.175Z"
+      "testedAt": "2027-01-02T14:16:06.507Z"
     },
     "blockrun:poolside/laguna-xs-2.1": {
       "ok": true,
@@ -414,6 +365,241 @@
         }
       },
       "testedAt": "2027-01-02T11:14:50.175Z"
+    },
+    "grexlabs:auto:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.506Z"
+    },
+    "vlmrun:qwen/qwen3.8-27b": {
+      "ok": false,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\">"
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:deepseek/deepseek-v4:free": {
+      "ok": false,
+      "context": 200000,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "vlmrun:google/gemma-4-26b-a4b-it": {
+      "ok": false,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\">"
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:nvidia/nemotron-3-ultra-550b:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:google/gemma-3-4b:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:meta/llama-3-70b:free": {
+      "ok": false,
+      "context": 8192,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:meta/llama-4-maverick:free": {
+      "ok": false,
+      "context": 1000000,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:moonshotai/kimi-k4:free": {
+      "ok": false,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:zhipu/glm-5.3:free": {
+      "ok": false,
+      "context": 200000,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:deepseek/deepseek-r2:free": {
+      "ok": false,
+      "context": 163840,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "ok": false,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:baidu/ernie-5.5-flash-preview:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:nvidia/nemotron-3.5-super-vl:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:nvidia/nemotron-3.5-lightning:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:particle-ai/particle-1:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:inclusionai/ling-3.2-flash:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:recursive/flint-v1.0:free": {
+      "ok": false,
+      "context": 131072,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:google/gemma-4-31b-it:free": {
+      "ok": false,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "grexlabs:google/gemma-4-26b-a4b-it:free": {
+      "ok": false,
+      "context": 262144,
+      "kinds": {
+        "social": {
+          "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" "
+        }
+      },
+      "error": "no content from the model (DI fallback used): auth: 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta",
+      "testedAt": "2027-01-02T14:16:06.507Z"
+    },
+    "flm:auto": {
+      "ok": true,
+      "quality": 77,
+      "cps": 235,
+      "ttft": 2,
+      "maxChars": 14044,
+      "kinds": {
+        "social": {
+          "quality": 77,
+          "seconds": 62
+        },
+        "landing": {
+          "error": "no content from the model (DI fallback used): rate: 503: {\"error\":{\"message\":\"Service temporarily unavailable, retry shortly\",\"type\":\"server_error\",\"code\":\"serv"
+        }
+      },
+      "testedAt": "2027-01-02T14:16:06.507Z"
     }
   }
 }
