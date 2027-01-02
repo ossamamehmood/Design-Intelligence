@@ -18,4 +18,4 @@ Version in this branch: 3.8.0.
 - Some free models score poorly on landing pages; DI's ranking moves them down as evidence builds.
 - A design takes 20 seconds to about 3 minutes; some clients may give up before a long one finishes.
 - html-to-image stays on 1.x (2.x is a new, fast-moving rewrite). Revisit once it settles.
-- The shader compile test needs a browser with WebGL.
+- Chrome without a GPU needs `DI_SOFTWARE_WEBGL=1` to draw shader and 3D pages.

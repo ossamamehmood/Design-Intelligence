@@ -336,6 +336,9 @@ export class BrowserSession {
       'about:blank',
     ];
     if (process.platform === 'linux' && process.getuid?.() === 0) args.unshift('--no-sandbox');
+    // Newer Chrome no longer draws WebGL without a GPU unless asked. Off by default, since Chrome calls software WebGL
+    // unsafe for untrusted pages; set DI_SOFTWARE_WEBGL=1 to render shader and 3D pages on a machine with no GPU.
+    if (process.env.DI_SOFTWARE_WEBGL === '1') args.unshift('--enable-unsafe-swiftshader');
     const proc = spawn(exe, args, { stdio: 'ignore' });
     const session = new BrowserSession(proc, port, userDataDir, exe);
     let exited = false;
