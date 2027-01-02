@@ -218,6 +218,8 @@ export interface LearnedModel {
 }
 
 const PRIOR_STRENGTH = 8;
+// One person's rating, pick or export counts as much as this many automatic scores.
+const HUMAN_WEIGHT = 3;
 const MIN_WEIGHT = 0.75;
 const MAX_WEIGHT = 1.3;
 export const PER_SOURCE_CAP = 40;
@@ -236,23 +238,27 @@ function stats(values: number[], globalMean: number): Stat {
 function scoreOf(e: FeedbackEvent): number | null {
   if (e.kind === 'rating') return e.rating ?? null;
   if (e.kind === 'pick' || e.kind === 'export') return 4.5;
-  if (e.kind === 'refine') return 3.2;
+  // A refine is not a verdict: people polish designs they are keeping. Counting it as a low score used to
+  // penalise whatever was used most. What a refine asks to fix can still become a lesson (see `tags`).
   return null;
 }
-/** Bandit reward: 1 = success, 0 = failure, null = no signal. */
+/** Bandit reward: 1 = success, 0 = failure, in between for automatic scores, null = no signal. */
 function rewardOf(e: FeedbackEvent): number | null {
   if (e.kind === 'rating') return (e.rating ?? 3) >= 4 ? 1 : (e.rating ?? 3) <= 2 ? 0 : null;
   if (e.kind === 'pick' || e.kind === 'export') return 1;
   // The visual critic rewards strategies on its own, so they improve between human ratings.
   if (e.kind === 'critic') return (e.vq ?? 6) >= 8 ? 1 : (e.vq ?? 6) <= 5 ? 0 : null;
-  // Every finished design is scored by DI on the server: a strong score is a win for the strategy that made it.
-  if (e.kind === 'model' && e.outcome === 'ok' && typeof e.qa === 'number') return e.qa >= 85 ? 1 : e.qa < 60 ? 0 : null;
+  // Every finished design is scored by DI on the server. Graded, because almost every design clears a pass mark:
+  // 70 or less is a loss and 100 a full win, so a strategy that scores 98 is told apart from one that scores 86.
+  if (e.kind === 'model' && e.outcome === 'ok' && typeof e.qa === 'number') return clamp((e.qa - 70) / 30, 0, 1);
   return null;
 }
 
 const MEMORY_PER_JOB = 8;
 const MIN_QA = 85; // a design must score at least this on DI's own checks to be remembered
 const MIN_VQ = 7; // and, when the critic saw it, at least this
+/** "A hero and nothing else" teaches a model nothing (and crowds out better advice). */
+const substantial = (b: Blueprint) => b.s.length + b.f.length >= 3;
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
 /**
@@ -276,6 +282,7 @@ function buildMemory(events: FeedbackEvent[], previous: LearnedModel | null | un
   const uses = new Map<string, number[]>();
   const off = new Map<string, number[]>();
   const on: number[] = [];
+  const onByJob = new Map<string, number[]>();
   const offAll: number[] = [];
   for (const e of events) {
     if (e.kind !== 'model' || e.outcome !== 'ok' || typeof e.qa !== 'number' || !e.bpid) continue;
@@ -285,13 +292,14 @@ function buildMemory(events: FeedbackEvent[], previous: LearnedModel | null | un
     } else {
       uses.set(e.bpid, [...(uses.get(e.bpid) ?? []), e.qa]);
       on.push(e.qa);
+      onByJob.set(e.job ?? '*', [...(onByJob.get(e.job ?? '*') ?? []), e.qa]);
     }
   }
   const retired = new Set(previous?.retired ?? []);
   const fresh: Exemplar[] = [];
   const failed = new Set<string>(); // remembered before, but the critic or a person has since judged it weak
   for (const e of events) {
-    if (e.kind !== 'exemplar' || !e.did || !e.bp || !e.job || (e.qa ?? 0) < MIN_QA) continue;
+    if (e.kind !== 'exemplar' || !e.did || !e.bp || !e.job || (e.qa ?? 0) < MIN_QA || !substantial(e.bp)) continue;
     const vq = mean((critics.get(e.did) ?? []).map((c) => c.vq!).filter(Boolean));
     const rt = mean((ratings.get(e.did) ?? []).map((r) => r.rating!));
     if ((vq !== null && vq < MIN_VQ) || (rt !== null && rt <= 2)) {
@@ -305,7 +313,7 @@ function buildMemory(events: FeedbackEvent[], previous: LearnedModel | null | un
     fresh.push({ id: e.did, job: e.job, archetype: e.archetype, fontPairing: e.fontPairing, model: e.model, s: e.bp.s, f: e.bp.f, qa, ...(vq !== null ? { vq: r3(vq) } : {}), exports: ex, score: r3(score), uses: u.length, useMean: u.length ? r3(mean(u)!) : null, at: e.ts });
   }
   const pool = new Map<string, Exemplar>();
-  for (const list of Object.values(previous?.exemplars ?? {})) for (const x of list) pool.set(x.id, x);
+  for (const list of Object.values(previous?.exemplars ?? {})) for (const x of list) if (substantial(x)) pool.set(x.id, x);
   if (!frozen) for (const x of fresh) pool.set(x.id, x); // fresh joins replace the stored copy
   for (const id of failed) pool.delete(id);
   // Utility: a blueprint used 6+ times whose designs score 5+ points below designs made without one goes.
@@ -336,8 +344,10 @@ function buildMemory(events: FeedbackEvent[], previous: LearnedModel | null | un
     const b = 1 + xs.filter((q) => q < 70).length;
     return { n: xs.length, a, b, mean: r3(a / (a + b)) };
   };
-  const onS = arm(on);
-  const offS = arm(offAll);
+  const onJobs = new Set([...onByJob.keys()].filter((j) => off.has(j)));
+  const onS = arm(onJobs.size ? [...onJobs].filter((j) => off.has(j)).flatMap((j) => onByJob.get(j)!) : on);
+  // Compared on the same formats, so an easy format on one side can't decide it.
+  const offS = arm(onJobs.size ? [...onJobs].flatMap((j) => off.get(j) ?? []) : offAll);
   const p = onS.n >= 20 && offS.n >= 20 ? (onS.mean >= offS.mean ? 0.8 : 0.2) : 0.5;
   return { exemplars, blueprint: { on: onS, off: offS, p }, retired: [...retired].slice(-200) };
 }
@@ -429,18 +439,19 @@ export function aggregate(rawEvents: unknown[], now = new Date(), last?: Learned
 
   // Strategy arms: Beta(successes+1, failures+1) per job and overall.
   const arms: LearnedModel['arms'] = {};
-  const bump = (job: string, arm: string, reward: number) => {
+  const bump = (job: string, arm: string, reward: number, weight = HUMAN_WEIGHT) => {
     const s = ((arms[job] ??= {})[arm] ??= { n: 0, a: 1, b: 1, mean: 0.5 });
     s.n++;
-    if (reward) s.a++;
-    else s.b++;
+    s.a = r3(s.a + reward * weight);
+    s.b = r3(s.b + (1 - reward) * weight);
     s.mean = r3(s.a / (s.a + s.b));
   };
   for (const e of events) {
     const rw = rewardOf(e);
     if (rw !== null && e.arm) {
-      bump(e.job ?? '*', e.arm, rw);
-      bump('*', e.arm, rw);
+      const weight = e.kind === 'model' || e.kind === 'critic' ? 1 : HUMAN_WEIGHT;
+      bump(e.job ?? '*', e.arm, rw, weight);
+      bump('*', e.arm, rw, weight);
     }
     if (e.kind === 'pick')
       for (const r of e.rejected ?? [])
@@ -450,25 +461,32 @@ export function aggregate(rawEvents: unknown[], now = new Date(), last?: Learned
         }
   }
 
-  // Circuit breaker: satisfaction in the last 7 days vs the 7 before.
+  // Circuit breaker: the last 7 days against the 7 before, or against up to 60 days before when that week was too
+  // quiet to judge (otherwise a low-traffic week would switch the guard off).
   const day = (s: string) => (now.getTime() - Date.parse(s)) / 86_400_000;
   const rate = (from: number, to: number) => {
     const xs = events.filter((e) => day(e.ts) >= from && day(e.ts) < to).map(rewardOf).filter((x): x is number => x !== null);
     return xs.length >= 30 ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   };
   const recent = rate(0, 7);
-  const previousRate = rate(7, 14);
+  const previousRate = rate(7, 14) ?? rate(7, 60);
   const degraded = recent !== null && previousRate !== null && previousRate - recent > 0.15;
 
   const tags: LearnedModel['tags'] = {};
   for (const t of Object.keys(TAGS)) {
     const withTag = events.filter((e) => e.tags?.includes(t as FeedbackTag));
-    if (withTag.length) tags[t] = { n: withTag.length, lowShare: r3(withTag.filter((e) => (e.rating ?? 3) <= 2).length / withTag.length) };
+    const rated = withTag.filter((e) => e.kind !== 'refine');
+    if (withTag.length) tags[t] = { n: withTag.length, lowShare: r3(rated.filter((e) => (e.rating ?? 3) <= 2).length / (rated.length || 1)) };
   }
+  // What people ask refine to fix is a complaint too. It becomes a lesson only when it keeps coming up (8+ times
+  // and 15% of refines), and drops out again once designs stop needing it.
+  const refines = events.filter((e) => e.kind === 'refine');
+  const asked = (t: string) => refines.filter((e) => e.tags?.includes(t as FeedbackTag)).length;
   const lessons = Object.entries(tags)
-    .filter(([t, s]) => LESSON_FOR[t as FeedbackTag] && s.n >= 3 && s.lowShare >= 0.5)
-    .sort((a, b) => b[1].n - a[1].n)
-    .map(([t, s]) => ({ ...LESSON_FOR[t as FeedbackTag]!, support: s.n, tag: t }));
+    .map(([t, s]) => ({ t, s, fixes: asked(t) }))
+    .filter(({ t, s, fixes }) => LESSON_FOR[t as FeedbackTag] && ((s.n - fixes >= 3 && s.lowShare >= 0.5) || (fixes >= 8 && fixes >= refines.length * 0.15)))
+    .sort((a, b) => b.s.n - a.s.n)
+    .map(({ t, s }) => ({ ...LESSON_FOR[t as FeedbackTag]!, support: s.n, tag: t }));
 
   return {
     version: 1,

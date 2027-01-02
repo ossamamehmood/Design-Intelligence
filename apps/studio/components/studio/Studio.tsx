@@ -27,7 +27,7 @@ import { layersToFigmaJson, layersToSvg } from '@/lib/client/layers';
 import { layersToIllustrator, layersToPhotoshop } from '@/lib/client/adobe';
 import { layersToPptx } from '@/lib/client/pptx';
 import { TAGS } from '@/lib/client/feedback';
-import { modelIdOf, track } from '@/lib/client/learn';
+import { modelIdOf, track, askTags } from '@/lib/client/learn';
 import type { Critique } from '@/lib/critic';
 import { findTells, nextRedlinePass } from '@/lib/tells';
 import { AD_SET, CARD_SIZES, cardFromDesign } from '@/lib/card';
@@ -472,7 +472,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     begin(!note);
     setLog((l) => [...l, `Refining: ${text || 'fix audit issues'}`].slice(-8));
     const proj = project;
-    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan), tags: askTags(text) });
     const lean = stashAssets(html);
     await generate(
       { mode: 'refine', brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), html: lean.html, instruction: text, issues, arm: plan?.arm ?? undefined, useFree: loadSettings().useFree, content: version?.content },
@@ -728,7 +728,7 @@ export default function Studio({ kinds, providers, fonts }: { kinds: KindInfo[];
     const proj = project;
     setRegionBusy('edit');
     setLog((l) => [...l, `Changing the ${pickedLabel(p).toLowerCase()}: ${text}`].slice(-8));
-    track({ kind: 'refine', job: proj.kind, ...designOf(plan) });
+    track({ kind: 'refine', job: proj.kind, ...designOf(plan), tags: askTags(text) });
     const r = await regenerate(html, p, { brief: proj.brief, kind: proj.kind, concept: proj.concept, brandColor: proj.brandColor, theme: proj.theme, keys, cooldown: loadCooldown(), useFree: loadSettings().useFree, instruction: text.trim() }, ctrl.signal);
     setRegionBusy('');
     if ('error' in r) return say(r.error);
