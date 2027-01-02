@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.8.0
+
+Refining edits your design instead of replacing it, one connector link works across AI apps, and the Studio is simpler.
+
+### Refine
+- A refine now patches the page you have and keeps its own colours and type. A change that would lose most of the page is rejected and tried again.
+
+### Connector
+- New short address: `https://di-studio.vercel.app/mcp`. The old `/api/mcp` keeps working.
+- OAuth sign-in discovery for apps that require it, and discovery files so agents can find the server from the website.
+- Every connector design gets a `design_id`, a preview link and an edit link. New `get_design` tool.
+
+### Studio
+- The right panel has three tabs: Design, Check and Export. The Export menu moved into it.
+- New `.di` design file: download it, and open it again later with its history.
+
+### Learning
+- A refine no longer counts against a design. Automatic scores are graded, ratings and exports weigh more than them, and bare page structures are not remembered.
+
+### Maintenance
+- Dependency updates and fixes for the node-semver and ws alerts. Studio now needs Node 22.19 or newer.
+- 8 more vetted skills (894 in the library). Project memory for agents in `memory/`.
+
 ## 3.7.0
 
 Moving designs can be paused, every page has a real title, and the landing shows the sites DI built as they are today.

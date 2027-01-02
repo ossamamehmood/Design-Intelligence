@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/create-design-md",
+  "repo": "https://github.com/ibelick/skills",
+  "branch": "main",
+  "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+  "path": "skills/create-design-md",
+  "license": "MIT",
+  "importedAt": "2027-01-02T03:43:30.060Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [],
+  "diEquivalents": [
+    "DI's own audit (di_audit_design) checks contrast, hierarchy, overflow and motion; DI's reference reader covers the style capture these skills describe"
+  ]
+}
