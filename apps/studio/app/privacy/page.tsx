@@ -113,7 +113,7 @@ const sections: LegalSection[] = [
             <tr><th scope="col">Provider</th><th scope="col">What it receives</th><th scope="col">Why</th></tr>
           </thead>
           <tbody>
-            <tr><td>AI model providers (currently including Kilo Gateway, OVHcloud AI Endpoints, Pollinations, BlockRun, VLM Run, Hugging Face and ch.at, plus the community services FLM (flm.stonech.at) and GrexLabs, which publish little or nothing about how they keep or use what they receive; or the provider of a key you add)</td><td>Your brief, references, design text, screenshots of designs for review, and instructions</td><td>To write, review and fix designs and skills</td></tr>
+            <tr><td>AI model providers (currently including Kilo Gateway, OVHcloud AI Endpoints, Pollinations, BlockRun, Hugging Face and ch.at, plus the community service FLM (flm.stonech.at), which publishes nothing about how it keeps or uses what it receives; or the provider of a key you add)</td><td>Your brief, references, design text, screenshots of designs for review, and instructions</td><td>To write, review and fix designs and skills</td></tr>
             <tr><td>Image services (Hugging Face Spaces, Pollinations)</td><td>Short image descriptions; photos you ask DI to cut out</td><td>To make photos and remove backgrounds</td></tr>
             <tr><td>Vercel</td><td>Standard request data</td><td>Hosting the Service</td></tr>
             <tr><td>GitHub</td><td>Anonymous design data; search words when you use the skill builder</td><td>Storing learning data; finding open-source skills</td></tr>

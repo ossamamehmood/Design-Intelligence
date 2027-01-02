@@ -5,12 +5,9 @@ import { PROVIDERS } from '../lib/providers';
 
 const byId = (id: string) => PROVIDERS.find((p) => p.id === id)!;
 
-test('new keyless services need no key and only offer free models', () => {
-  for (const id of ['vlmrun', 'flm', 'grexlabs']) assert.equal(byId(id).keyless, true, id);
-  assert.equal(byId('grexlabs').freeOnly!('openai/gpt-4o', {}), false);
-  assert.equal(byId('grexlabs').freeOnly!('deepseek/deepseek-v4:free', {}), true);
-  assert.equal(byId('vlmrun').freeOnly!('qwen/qwen3.8-27b', {}), true);
-  assert.equal(byId('vlmrun').freeOnly!('openai/gpt-5.5', {}), false);
+test('the community service needs no key', () => {
+  assert.equal(byId('flm').keyless, true);
+  assert.equal(byId('flm').community, true);
 });
 
 test('every keyless service is named on the privacy page', () => {

@@ -87,6 +87,8 @@ async function designOnce(model: string, kind: string): Promise<Run & { html?: s
   const done = events.find((x) => x.e === 'done')?.d;
   const fails = events.filter((x) => x.e === 'rotate').map((x) => `${x.d.kind}: ${String(x.d.message).slice(0, 160)}`);
   const seconds = Math.round((Date.now() - t) / 1000);
+  // Our own daily allowance running out says nothing about the model.
+  if (!done && /used today's free designs/i.test(text)) return { model, kind, ok: false, skipped: true, seconds, error: 'never called: daily allowance used up' };
   if (!done) return { model, kind, ok: false, seconds, error: fails.join(' | ') || events.find((x) => x.e === 'error')?.d?.message || text.slice(0, 200) };
   if (done.composed && done.called === 0) return { model, kind, ok: false, skipped: true, seconds, error: `never called: ${done.skipped ?? 'unknown reason'}` };
   // The composer always finishes: when every model call failed it ships DI's own fallback copy. That is not the
@@ -197,6 +199,9 @@ async function main() {
     const prev = fs.existsSync(WRITE) ? JSON.parse(fs.readFileSync(WRITE, 'utf8')) : { models: {} };
     // Older runs recorded a model that was never called as broken ("DI fallback used" with no reason): forget those.
     for (const sig of neverCalled) if (/\(DI fallback used\)$/.test(String(prev.models[sig]?.error ?? ''))) delete prev.models[sig];
+    // Forget records made by a used-up allowance, and models of services that were tried and left out.
+    for (const [sig, m] of Object.entries(prev.models as Record<string, { error?: string }>))
+      if (/used today's free designs/i.test(String(m.error ?? '')) || /^(vlmrun|grexlabs):/.test(sig)) delete prev.models[sig];
     fs.writeFileSync(WRITE, JSON.stringify({ updatedAt: new Date().toISOString(), models: { ...prev.models, ...models } }, null, 2) + '\n');
     console.log(`Wrote ${WRITE}`);
   }

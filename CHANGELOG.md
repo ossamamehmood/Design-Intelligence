@@ -3,9 +3,11 @@
 ## 3.9.0
 
 ### Free models
-- Three more services that need no key: VLM Run Gateway, FLM and GrexLabs.
-- FLM and GrexLabs are community services with little or no published terms. The Studio ranks them below the established ones and names them on the privacy page. Turn them off with `DI_FREE_DISABLE=flm,grexlabs`.
-- Requests now say they come from DI Studio, which some free gateways require.
+- FLM joins the free pool. It needs no key. It is a community service with no published terms, so the Studio ranks it below the established ones and names it on the privacy page. Turn it off with `DI_FREE_DISABLE=flm`. In testing it made a social post but not a long landing page.
+- Requests now say they come from DI Studio.
+
+### Measurement
+- The model measurement ran into its own daily design allowance and recorded the models after that as broken. The allowance is now lifted for the measurement, and such replies are never recorded.
 
 ## 3.8.1
 
