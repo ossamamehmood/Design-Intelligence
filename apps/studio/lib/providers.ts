@@ -25,6 +25,9 @@ export interface Provider {
   chatUrl?: string;
   /** Works with no key at all. */
   keyless?: boolean;
+  /** A keyless service run by a small or unknown operator, with thin or no published terms: used after the others,
+   *  disclosed on the privacy page, and switched off with DI_FREE_DISABLE. */
+  community?: boolean;
   /** Hard limit on total prompt characters (system + messages), when the provider has one. */
   maxPrompt?: number;
   /** Extra request fields that switch a model's hidden reasoning off (free reasoning models otherwise spend the
@@ -70,6 +73,9 @@ export const PROVIDERS: Provider[] = [
   { id: 'pollinations-open', name: 'Pollinations (no key)', wire: 'openai', baseUrl: 'https://text.pollinations.ai', chatUrl: 'https://text.pollinations.ai/openai', modelsUrl: 'https://text.pollinations.ai/models', tier: 3, free: 'No key: short replies (1,500 tokens), about 1 request per 15 s', defaults: ['openai'], maxOut: 1500, maxPrompt: 15500, keyless: true, gapMs: 15_000, browser: true, keyUrl: 'https://enter.pollinations.ai' },
   { id: 'llm7', name: 'LLM7', wire: 'openai', baseUrl: 'https://api.llm7.io/v1', tier: 3, free: 'Free key (keyless access ended in December 2026)', defaults: ['codestral-latest', 'mistral-Nemo-Instruct-2407'], maxOut: 8000, gapMs: 4000, browser: true, keyUrl: 'https://token.llm7.io' },
   { id: 'chat-at', name: 'ch.at', wire: 'openai', baseUrl: 'https://ch.at/v1', tier: 1, free: 'No key: small model, short replies', defaults: ['default'], maxOut: 4000, keyless: true, gapMs: 3000, browser: true, keyUrl: '' },
+  { id: 'vlmrun', name: 'VLM Run Gateway', wire: 'openai', baseUrl: 'https://gateway.vlm.run/v1/openai', tier: 4, free: 'No key: open models such as Qwen (10 a minute, 100 a day)', defaults: ['qwen/qwen3.8-27b', 'google/gemma-4-26b-a4b-it'], maxOut: 16000, keyless: true, gapMs: 6500, freeOnly: (id) => !/(ocr|whisper|tts|embed|rerank|guard|sam|detect|depth|transcri|^(openai\/gpt-[456]|anthropic\/|google\/gemini))/i.test(id), keyUrl: 'https://app.vlm.run' },
+  { id: 'flm', name: 'FLM (community)', wire: 'openai', baseUrl: 'https://flm.stonech.at/v1', tier: 2, free: 'No key: the server picks the model', defaults: ['auto'], maxOut: 8000, keyless: true, community: true, gapMs: 1500, keyUrl: '' },
+  { id: 'grexlabs', name: 'GrexLabs (community)', wire: 'openai', baseUrl: 'https://www.grexlabs.in/api/v1', tier: 2, free: 'No key: models marked :free', defaults: ['auto:free', 'deepseek/deepseek-v4:free', 'zhipu/glm-5.3:free', 'nvidia/nemotron-3-ultra-550b:free'], maxOut: 16000, keyless: true, community: true, gapMs: 3500, freeOnly: (id) => /:free$/.test(id), keyUrl: '' },
   { id: 'custom', name: 'Custom / local (OpenAI-compatible)', wire: 'openai', baseUrl: '', tier: 5, free: 'Ollama, LM Studio, vLLM, any gateway', defaults: [], keyUrl: '' },
 ];
 

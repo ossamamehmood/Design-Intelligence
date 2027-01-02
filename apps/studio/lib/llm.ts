@@ -72,8 +72,11 @@ async function* sse(res: Response, signal?: AbortSignal): AsyncGenerator<string>
   }
 }
 
+/** Says who is calling. Some keyless gateways refuse requests without it. */
+const USER_AGENT = 'DI-Studio (+https://github.com/ossamamehmood/Design-Intelligence)';
+
 function openaiHeaders(c: Candidate): Record<string, string> {
-  const h: Record<string, string> = { 'content-type': 'application/json' };
+  const h: Record<string, string> = { 'content-type': 'application/json', 'user-agent': USER_AGENT };
   if (c.key) h.authorization = `Bearer ${c.key}`;
   if (c.provider.id === 'openrouter') {
     h['HTTP-Referer'] = 'https://github.com/ossamamehmood/Design-Intelligence';
@@ -248,7 +251,7 @@ export async function listModelsMeta(p: Provider, key: string, baseUrl?: string,
   if (p.wire === 'anthropic') res = await pinnedFetch(`${base}/models?limit=100`, { signal, headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' } });
   else if (p.wire === 'gemini') res = await pinnedFetch(`${base}/models?pageSize=200`, { signal, headers: { 'x-goog-api-key': key } });
   else if (p.id === 'github') res = await pinnedFetch('https://models.github.ai/catalog/models', { signal, headers: { authorization: `Bearer ${key}`, accept: 'application/vnd.github+json' } });
-  else res = await pinnedFetch(`${base}/models`, { signal, headers: key ? { authorization: `Bearer ${key}` } : {} });
+  else res = await pinnedFetch(`${base}/models`, { signal, headers: { 'user-agent': USER_AGENT, ...(key ? { authorization: `Bearer ${key}` } : {}) } });
   if (!res.ok) await fail(res);
   const j: any = await res.json();
   if (p.wire === 'gemini')

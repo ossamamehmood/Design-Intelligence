@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.9.0
+
+### Free models
+- Three more services that need no key: VLM Run Gateway, FLM and GrexLabs.
+- FLM and GrexLabs are community services with little or no published terms. The Studio ranks them below the established ones and names them on the privacy page. Turn them off with `DI_FREE_DISABLE=flm,grexlabs`.
+- Requests now say they come from DI Studio, which some free gateways require.
+
 ## 3.8.1
 
 ### Free models

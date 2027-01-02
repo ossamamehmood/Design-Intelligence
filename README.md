@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 3.8.1" src="https://img.shields.io/badge/version-3.8.1-5A5CFF?style=flat-square" />
+  <img alt="version 3.9.0" src="https://img.shields.io/badge/version-3.9.0-5A5CFF?style=flat-square" />
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1F2937?style=flat-square" /></a>
   <img alt="free models, no keys" src="https://img.shields.io/badge/models-free%2C%20no%20keys-0F766E?style=flat-square" />
   <img alt="skills" src="https://img.shields.io/badge/skills-905%20vetted-1F2937?style=flat-square" />
@@ -48,6 +48,7 @@
 
 ## What's new in 3.8
 
+- **3.9.0: more no-key models.** VLM Run Gateway, FLM and GrexLabs join the free pool. The community ones rank last and can be switched off.
 - **3.8.1: more free models stay available.** One model refusing a request no longer switches off its whole provider, and models that were never called are no longer recorded as broken. 11 more design skills.
 - **3.8.0: refine that edits, one connector link, `.di` files.** Refining changes the page you have instead of making a new one. `https://di-studio.vercel.app/mcp` works in Claude, ChatGPT and other MCP apps. The Studio's right panel is simpler, designs save as `.di` files, and the learning loop scores more fairly.
 
@@ -280,7 +281,7 @@ DI never asks you for a key. Out of the box it uses:
 
 | Job | Free source |
 |---|---|
-| Writing pages | A keyless pool (Kilo Gateway, BlockRun, OVHcloud, Pollinations, ch.at and others) with task-aware routing, hedged requests and a learned ranking per format. `/api/free?roles=1` shows who does which job. |
+| Writing pages | A keyless pool (Kilo Gateway, BlockRun, OVHcloud, Pollinations, VLM Run, ch.at and others) with task-aware routing, hedged requests and a learned ranking per format. `/api/free?roles=1` shows who does which job. |
 | Photos | Free Hugging Face image Spaces (Z-Image Turbo, FLUX.1 Schnell, SD 3.5 Turbo, SDXL Lightning, Qwen Image), from the server and then from the visitor's browser, without watermarks. |
 | Background removal | Free BiRefNet Spaces (MIT). |
 | Critique | A free vision model scores each design and suggests fixes. |

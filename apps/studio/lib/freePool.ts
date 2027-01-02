@@ -92,7 +92,7 @@ async function modelsFor(h: HouseKey): Promise<Array<{ id: string; context?: num
   if (cached && Date.now() - cached.at < 6 * 3600_000) return cached.models;
   const known = Object.keys(catalog.models).filter((k) => k.startsWith(`${h.provider.id}:`)).map((k) => k.slice(h.provider.id.length + 1));
   let models = [...new Set([...known, ...h.provider.defaults])].map((id) => ({ id }));
-  if (h.provider.id !== 'chat-at') {
+  if (h.provider.id !== 'chat-at' && h.provider.id !== 'flm') {
     try {
       const all = await listModelsMeta(h.provider, h.key, h.provider.id === 'custom' ? h.provider.baseUrl : undefined, AbortSignal.timeout(4000));
       const freeOnly = h.provider.keyless && h.provider.freeOnly ? h.provider.freeOnly : FREE_FILTER[h.provider.id] ? (id: string) => FREE_FILTER[h.provider.id](id) : () => true;
@@ -162,7 +162,9 @@ export function fitScore(p: Provider, model: string, task: Task, context?: numbe
   const seams = -3 * Math.max(0, Math.ceil(task.expectChars / perCall) - 2);
   // A reply that has to fit one call and can't is cut short: keep the model as a backup, behind those that fit.
   const short = task.oneCall && perCall < task.expectChars ? -30 : 0;
-  return quality + timeFit + speed + unmeasured + seams + short;
+  // Community services come after the established ones unless they are clearly better.
+  const trust = p.community ? -12 : 0;
+  return quality + timeFit + speed + unmeasured + seams + short + trust;
 }
 
 // Pacing and cooldowns, per server instance. Anonymous tiers are limited per IP, so DI spaces its own calls.
