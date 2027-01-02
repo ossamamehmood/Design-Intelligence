@@ -401,11 +401,14 @@ export async function POST(req: Request) {
           if (!weak && (err.kind === 'server' || err.kind === 'network' || err.kind === 'rate')) passing.add(sig);
           const cooldownMs = err.kind === 'rate' ? err.retryAfterMs ?? 60_000 : err.kind === 'quota' ? err.retryAfterMs ?? 6 * 3600_000 : err.kind === 'auth' ? 24 * 3600_000 : err.kind === 'server' || err.kind === 'network' ? 30_000 : 0;
           // A keyless provider has no key to be wrong: an auth refusal there is about one model, so only it rests.
-          const perModel = err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || (err.kind === 'auth' && !!c.provider.keyless);
+          // A keyless gateway lists paid and free models side by side: "payment required" or "sign in" is about that
+          // one model. Benching the whole provider for it took every other free model there offline for hours.
+          const keylessRefusal = !!c.provider.keyless && (err.kind === 'auth' || err.kind === 'quota');
+          const perModel = err.kind === 'rate' || err.kind === 'model' || err.kind === 'context' || keylessRefusal;
           // A model that thought for the whole first-token wait and wrote nothing will do it again on the next page:
           // it rests an hour, not ten minutes, so it stops costing every design a minute and a half.
           const thinker = /kept thinking|whole budget thinking/.test(err.message);
-          if (house && !weak) coolHouse(perModel ? `${c.keyId}|${c.model}` : c.keyId, thinker ? 60 * 60_000 : err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : cooldownMs);
+          if (house && !weak) coolHouse(perModel ? `${c.keyId}|${c.model}` : c.keyId, thinker ? 60 * 60_000 : err.kind === 'model' || err.kind === 'context' ? 10 * 60_000 : keylessRefusal ? err.retryAfterMs ?? 15 * 60_000 : cooldownMs);
           // Keep a substantial, still-open document so the next model can finish it instead of starting over.
           const partial = extractHtml(lane.text);
           const relay = !weak && lane.text.length > 4000 && /<(!doctype|html)/i.test(lane.text) && !/<\/html>/i.test(partial);
@@ -424,6 +427,7 @@ export async function POST(req: Request) {
 
       // Picks the next model: ready now (or soon), and on a provider no running lane is using.
       const passing = new Set<string>();
+      let called = 0; // models actually asked (`tried` also counts ones skipped because they are resting)
       let secondRound = false;
       const next = (): Lane | null => {
         while (attempts < MAX_ATTEMPTS && !req.signal.aborted && left() >= 25_000) {
@@ -451,6 +455,7 @@ export async function POST(req: Request) {
           const lane: Lane = { c, sig, text: running.size === 0 && carry ? carry : '', ctrl: new AbortController() };
           if (lane.text) carry = '';
           send('model', { keyId: house ? 'house' : c.keyId, provider: c.provider.id, providerName: house ? `DI free · ${c.provider.name}` : c.provider.name, model: c.model, attempt: attempts, free: house, relay: lane.text.length > 0 });
+          called++;
           return lane;
         }
         return null;
@@ -520,7 +525,7 @@ export async function POST(req: Request) {
       // Every model failed: rather than leave the user with nothing, DI's composer lays out the brief (marked as such).
       if (!refining && body.engine !== 'freeform' && canCompose(kind.id) && !req.signal.aborted) {
         const out = compose(kind.id, plan, concept, body.brief, null, undefined, readStyle(body.style));
-        send('done', { html: out.html, content: out.content, provider: 'DI', model: 'composer (free models busy)', keyId: 'house', chars: out.html.length, free: true, quality: scoreDesign(out.html, kind.id).score, issues: [], seconds: Math.round((Date.now() - started) / 1000), composed: true });
+        send('done', { html: out.html, content: out.content, provider: 'DI', model: 'composer (free models busy)', keyId: 'house', chars: out.html.length, free: true, quality: scoreDesign(out.html, kind.id).score, issues: [], seconds: Math.round((Date.now() - started) / 1000), composed: true, called, ...(body.only && !called ? { skipped: candidates.length ? `resting for ${Math.ceil(Math.min(...candidates.map((c) => waitFor(c))) / 1000)} s` : 'not offered to this request' } : {}) });
         controller.close();
         return;
       }

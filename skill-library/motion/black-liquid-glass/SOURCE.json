@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/MengTo/Skills/tree/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/ui/black-liquid-glass",
+  "repo": "https://github.com/MengTo/Skills",
+  "branch": "main",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/ui/black-liquid-glass",
+  "license": "MIT",
+  "importedAt": "2027-01-02T09:28:13.125Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ],
+  "excluded": [
+    {
+      "path": "assets/",
+      "files": 3,
+      "kb": 40,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI's own formats, audit and motion tools cover the delivery steps these skills describe"
+  ]
+}

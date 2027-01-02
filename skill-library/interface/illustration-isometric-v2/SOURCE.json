@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/MengTo/Skills/tree/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/illustration/illustration-isometric-v2",
+  "repo": "https://github.com/MengTo/Skills",
+  "branch": "main",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/illustration/illustration-isometric-v2",
+  "license": "MIT",
+  "importedAt": "2027-01-02T09:28:13.122Z",
+  "reviewed": "Scanned by scripts/vendor-skills.ts (DI security audit + prompt-injection, credential, exfiltration and destructive-command checks) with zero findings; text only.",
+  "files": [
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "excluded": [
+    {
+      "path": "examples/",
+      "files": 2,
+      "kb": 37,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    },
+    {
+      "path": "*.webp",
+      "files": 1,
+      "kb": 36,
+      "reason": "Non-text asset (images, demos, fonts, media); see upstream."
+    }
+  ],
+  "diEquivalents": [
+    "DI's own formats, audit and motion tools cover the delivery steps these skills describe"
+  ]
+}
