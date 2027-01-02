@@ -1,689 +1,171 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01",
-  "events": 1098,
+  "updatedAt": "2027-01-02",
+  "events": 1101,
   "prior": {
-    "mean": 3.412,
+    "mean": 4.395,
     "strength": 8
   },
   "skills": {
-    "animate-expo": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "auteur": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "banner-design": {
-      "n": 11,
-      "mean": 3.2,
-      "bayes": 3.3,
-      "weight": 0.972
-    },
-    "brand": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "brand-guidelines": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "brand-identity": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "brand-identity-kit": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "brand-identity-system": {
-      "n": 5,
-      "mean": 3.2,
-      "bayes": 3.331,
-      "weight": 0.98
-    },
-    "build-awwwards-quality-sites": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
     "cinematic-web-experiences": {
-      "n": 74,
-      "mean": 3.489,
-      "bayes": 3.481,
-      "weight": 1.017
-    },
-    "color": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "data-dashboard": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "data-visualization": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "data-visualization-accessibility": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "design": {
       "n": 18,
-      "mean": 3.2,
-      "bayes": 3.271,
-      "weight": 0.965
-    },
-    "design-taste-frontend": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "design-taste-rules": {
-      "n": 6,
-      "mean": 3.417,
-      "bayes": 3.341,
-      "weight": 0.982
-    },
-    "di-ad-creative": {
-      "n": 11,
-      "mean": 3.2,
-      "bayes": 3.3,
-      "weight": 0.972
-    },
-    "di-brand-identity": {
-      "n": 10,
-      "mean": 3.2,
-      "bayes": 3.306,
-      "weight": 0.973
-    },
-    "di-copywriting": {
       "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "di-graphic-design": {
-      "n": 19,
-      "mean": 3.2,
-      "bayes": 3.268,
-      "weight": 0.964
-    },
-    "di-landing-pages": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "di-layout-responsive": {
-      "n": 81,
-      "mean": 3.48,
-      "bayes": 3.474,
-      "weight": 1.015
-    },
-    "di-logo-design": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "di-motion-design": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "di-remotion-video": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "di-typography": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
+      "n": 19,
+      "mean": 4.395,
+      "bayes": 4.466,
+      "weight": 1.018
     },
     "di-ux-principles": {
-      "n": 9,
-      "mean": 3.344,
-      "bayes": 3.313,
-      "weight": 0.975
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "di-web-design": {
-      "n": 75,
-      "mean": 3.485,
-      "bayes": 3.478,
-      "weight": 1.016
-    },
-    "email-html-mjml": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "frontend-performance": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "frontend-testing": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "gestures": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "imagegen-frontend-mobile": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "imagegen-frontend-web": {
-      "n": 48,
-      "mean": 3.646,
-      "bayes": 3.617,
-      "weight": 1.051
-    },
-    "imagegen-frontend-web-premium": {
-      "n": 26,
-      "mean": 3.2,
-      "bayes": 3.253,
-      "weight": 0.96
-    },
-    "infographic-images": {
-      "n": 16,
-      "mean": 3.2,
-      "bayes": 3.277,
-      "weight": 0.966
-    },
-    "information-design": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "kb-email-accessibility": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "kb-mobile-accessibility": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "kinetic-typography": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "landing-page": {
-      "n": 75,
-      "mean": 3.485,
-      "bayes": 3.478,
-      "weight": 1.016
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "landing-page-copy": {
-      "n": 74,
-      "mean": 3.489,
-      "bayes": 3.481,
-      "weight": 1.017
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "landing-page-design": {
-      "n": 74,
-      "mean": 3.489,
-      "bayes": 3.481,
-      "weight": 1.017
-    },
-    "launch-video": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "layout-grid": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "logo-design": {
-      "n": 5,
-      "mean": 3.2,
-      "bayes": 3.331,
-      "weight": 0.98
-    },
-    "logo-design-studio": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     },
     "material-design-3-ui": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.45,
-      "weight": 1.009
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "micro-interactions": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.45,
-      "weight": 1.009
-    },
-    "mobile-accessibility": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "native-app-screens": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "nielsen-usability-heuristics": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.45,
-      "weight": 1.009
-    },
-    "performance": {
       "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "prototype-brand-kit": {
-      "n": 11,
-      "mean": 3.2,
-      "bayes": 3.3,
-      "weight": 0.972
-    },
-    "reel-export": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "social": {
-      "n": 11,
-      "mean": 3.2,
-      "bayes": 3.3,
-      "weight": 0.972
-    },
-    "sp-brand-kit": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "swiss-poster": {
-      "n": 3,
-      "mean": 3.2,
-      "bayes": 3.354,
-      "weight": 0.986
-    },
-    "tailwindcss": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "taste-design": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "title-sequence-3d": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "typography-audit": {
-      "n": 7,
-      "mean": 3.2,
-      "bayes": 3.331,
-      "weight": 0.98
-    },
-    "typography-scale": {
-      "n": 6,
-      "mean": 3.2,
-      "bayes": 3.341,
-      "weight": 0.982
-    },
-    "ui-animation": {
-      "n": 11,
-      "mean": 3.2,
-      "bayes": 3.3,
-      "weight": 0.972
-    },
-    "ui-craft-dense-dashboard": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "ui-design-brain": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.45,
-      "weight": 1.009
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "web-design-guidelines": {
-      "n": 4,
-      "mean": 3.525,
-      "bayes": 3.45,
-      "weight": 1.009
-    },
-    "web-typography": {
-      "n": 6,
-      "mean": 3.2,
-      "bayes": 3.341,
-      "weight": 0.982
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "webgl-landing-steering": {
-      "n": 74,
-      "mean": 3.489,
-      "bayes": 3.481,
-      "weight": 1.017
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
+      "weight": 1.018
     }
   },
   "archetypes": {
-    "dark-tech-luxe": {
-      "n": 20,
-      "mean": 3.2,
-      "bayes": 3.265,
-      "weight": 0.963
-    },
-    "data-dense-pro": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "editorial-warmth": {
-      "n": 23,
-      "mean": 3.2,
-      "bayes": 3.259,
-      "weight": 0.962
-    },
     "nordic-calm": {
-      "n": 8,
-      "mean": 4.013,
-      "bayes": 3.693,
-      "weight": 1.07
+      "n": 5,
+      "mean": 4.5,
+      "bayes": 4.435,
+      "weight": 1.01
     },
     "playful-pop": {
-      "n": 36,
-      "mean": 3.614,
-      "bayes": 3.581,
-      "weight": 1.042
-    },
-    "retro-modern": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "soft-organic": {
-      "n": 6,
-      "mean": 3.2,
-      "bayes": 3.341,
-      "weight": 0.982
+      "n": 13,
+      "mean": 4.346,
+      "bayes": 4.456,
+      "weight": 1.015
     },
     "swiss-precision": {
-      "n": 11,
-      "mean": 3.318,
-      "bayes": 3.3,
-      "weight": 0.972
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     }
   },
   "fontPairings": {
-    "archivo-bold": {
-      "n": 5,
-      "mean": 3.2,
-      "bayes": 3.331,
-      "weight": 0.98
-    },
     "bricolage-playful": {
-      "n": 42,
-      "mean": 3.555,
-      "bayes": 3.533,
-      "weight": 1.03
-    },
-    "fraunces-editorial": {
-      "n": 23,
-      "mean": 3.2,
-      "bayes": 3.259,
-      "weight": 0.962
-    },
-    "glass-geist": {
-      "n": 4,
-      "mean": 3.2,
-      "bayes": 3.341,
-      "weight": 0.982
-    },
-    "grotesk-tech": {
-      "n": 8,
-      "mean": 3.2,
-      "bayes": 3.321,
-      "weight": 0.977
+      "n": 13,
+      "mean": 4.346,
+      "bayes": 4.456,
+      "weight": 1.015
     },
     "hanken-calm": {
-      "n": 8,
-      "mean": 4.013,
-      "bayes": 3.693,
-      "weight": 1.07
-    },
-    "josefin-retro": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "newsreader-news": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
+      "n": 5,
+      "mean": 4.5,
+      "bayes": 4.435,
+      "weight": 1.01
     },
     "swiss-inter": {
-      "n": 14,
-      "mean": 3.293,
-      "bayes": 3.285,
-      "weight": 0.968
+      "n": 1,
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     }
   },
   "hues": [
     {
       "hue": 30,
-      "n": 61,
-      "mean": 3.444,
-      "bayes": 3.439,
-      "weight": 1.007
-    },
-    {
-      "hue": 120,
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    {
-      "hue": 180,
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
+      "n": 13,
+      "mean": 4.346,
+      "bayes": 4.456,
+      "weight": 1.015
     },
     {
       "hue": 270,
-      "n": 42,
-      "mean": 3.386,
-      "bayes": 3.371,
-      "weight": 0.99
+      "n": 6,
+      "mean": 4.5,
+      "bayes": 4.43,
+      "weight": 1.009
     }
   ],
   "jobs": {
-    "adset": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
     "app": {
-      "n": 6,
-      "mean": 3.417,
-      "bayes": 3.341,
-      "weight": 0.982
-    },
-    "appstore": {
       "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "brand": {
-      "n": 4,
-      "mean": 3.2,
-      "bayes": 3.341,
-      "weight": 0.982
-    },
-    "card": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "carousel": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "cover": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "dashboard": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "email": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "flyer": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "infographic": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
+      "mean": 4.5,
+      "bayes": 4.406,
+      "weight": 1.003
     },
     "landing": {
-      "n": 73,
-      "mean": 3.493,
-      "bayes": 3.485,
+      "n": 18,
+      "mean": 4.389,
+      "bayes": 4.465,
       "weight": 1.018
-    },
-    "linkpreview": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "logo": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "mobile": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "motion": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "poster": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "social": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
-    },
-    "story": {
-      "n": 1,
-      "mean": 3.2,
-      "bayes": 3.389,
-      "weight": 0.994
-    },
-    "thumbnail": {
-      "n": 2,
-      "mean": 3.2,
-      "bayes": 3.37,
-      "weight": 0.989
     }
   },
   "models": {
@@ -1122,10 +604,10 @@
       "quality": 80.375
     },
     "kilo:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "n": 5,
-      "ok": 3,
-      "rate": 0.6,
-      "reliability": 0.7,
+      "n": 6,
+      "ok": 4,
+      "rate": 0.667,
+      "reliability": 0.727,
       "p50ms": 90625,
       "fails": {
         "server": 1,
@@ -1137,11 +619,11 @@
           "quality": 46.5
         },
         "social": {
-          "n": 2,
-          "quality": 90
+          "n": 3,
+          "quality": 91.667
         }
       },
-      "quality": 68.25
+      "quality": 73.6
     },
     "blockrun:nvidia/nemotron-3-ultra-550b": {
       "n": 19,
@@ -1605,13 +1087,13 @@
       "quality": null
     },
     "huggingface:zai-org/glm-4.7": {
-      "n": 1,
+      "n": 2,
       "ok": 0,
       "rate": 0,
-      "reliability": 0.667,
+      "reliability": 0.571,
       "p50ms": null,
       "fails": {
-        "quota": 1
+        "quota": 2
       },
       "quality": null
     }
@@ -1619,392 +1101,420 @@
   "arms": {
     "social": {
       "typographic-hero": {
-        "n": 25,
-        "a": 26,
-        "b": 1,
-        "mean": 0.963
+        "n": 34,
+        "a": 21.965,
+        "b": 14.035,
+        "mean": 0.61
       },
       "colour-as-structure": {
-        "n": 35,
-        "a": 36,
-        "b": 1,
-        "mean": 0.973
+        "n": 37,
+        "a": 30.135,
+        "b": 8.865,
+        "mean": 0.773
       },
       "baseline": {
-        "n": 50,
-        "a": 51,
-        "b": 1,
-        "mean": 0.981
+        "n": 56,
+        "a": 46.797,
+        "b": 11.203,
+        "mean": 0.807
       },
       "asymmetric-editorial": {
-        "n": 7,
-        "a": 7,
-        "b": 2,
-        "mean": 0.778
+        "n": 11,
+        "a": 6.833,
+        "b": 6.167,
+        "mean": 0.526
       },
       "signature-motion": {
-        "n": 8,
-        "a": 7,
-        "b": 3,
-        "mean": 0.7
+        "n": 9,
+        "a": 6.365,
+        "b": 4.635,
+        "mean": 0.579
       },
       "rich-detail": {
         "n": 3,
-        "a": 3,
-        "b": 2,
-        "mean": 0.6
+        "a": 2.867,
+        "b": 2.133,
+        "mean": 0.573
       }
     },
     "*": {
       "typographic-hero": {
-        "n": 72,
-        "a": 61,
-        "b": 13,
-        "mean": 0.824
+        "n": 101,
+        "a": 52.264,
+        "b": 50.736,
+        "mean": 0.507
       },
       "colour-as-structure": {
-        "n": 96,
-        "a": 75,
-        "b": 23,
-        "mean": 0.765
+        "n": 116,
+        "a": 64.434,
+        "b": 53.566,
+        "mean": 0.546
       },
       "rich-detail": {
-        "n": 58,
-        "a": 38,
-        "b": 22,
-        "mean": 0.633
+        "n": 72,
+        "a": 71.429,
+        "b": 40.571,
+        "mean": 0.638
       },
       "baseline": {
-        "n": 98,
-        "a": 83,
-        "b": 17,
-        "mean": 0.83
+        "n": 135,
+        "a": 76.561,
+        "b": 60.439,
+        "mean": 0.559
       },
       "signature-motion": {
-        "n": 39,
-        "a": 28,
-        "b": 13,
-        "mean": 0.683
+        "n": 52,
+        "a": 25.063,
+        "b": 28.937,
+        "mean": 0.464
       },
       "asymmetric-editorial": {
-        "n": 29,
-        "a": 22,
-        "b": 9,
-        "mean": 0.71
+        "n": 44,
+        "a": 21.231,
+        "b": 24.769,
+        "mean": 0.462
       },
       "evo-2026-12-07-4e2b": {
-        "n": 3,
-        "a": 2,
-        "b": 3,
-        "mean": 0.4
+        "n": 5,
+        "a": 2.467,
+        "b": 4.533,
+        "mean": 0.352
       }
     },
     "app": {
       "rich-detail": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
+        "n": 6,
+        "a": 4.633,
+        "b": 5.367,
+        "mean": 0.463
       },
       "typographic-hero": {
         "n": 6,
-        "a": 6,
-        "b": 2,
-        "mean": 0.75
+        "a": 4.599,
+        "b": 3.401,
+        "mean": 0.575
       }
     },
     "brand": {
       "rich-detail": {
         "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "a": 1.667,
+        "b": 1.333,
+        "mean": 0.556
       },
       "baseline": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "n": 3,
+        "a": 1.967,
+        "b": 3.033,
+        "mean": 0.393
       }
     },
     "landing": {
       "signature-motion": {
-        "n": 17,
-        "a": 11,
-        "b": 8,
-        "mean": 0.579
+        "n": 22,
+        "a": 9.767,
+        "b": 14.233,
+        "mean": 0.407
       },
       "colour-as-structure": {
-        "n": 31,
-        "a": 20,
-        "b": 13,
-        "mean": 0.606
+        "n": 38,
+        "a": 16.634,
+        "b": 23.366,
+        "mean": 0.416
       },
       "baseline": {
-        "n": 15,
-        "a": 12,
-        "b": 5,
-        "mean": 0.706
+        "n": 26,
+        "a": 11.634,
+        "b": 16.366,
+        "mean": 0.416
       },
       "typographic-hero": {
-        "n": 19,
-        "a": 16,
-        "b": 5,
-        "mean": 0.762
+        "n": 28,
+        "a": 15.802,
+        "b": 14.198,
+        "mean": 0.527
       },
       "asymmetric-editorial": {
-        "n": 8,
-        "a": 5,
-        "b": 5,
-        "mean": 0.5
+        "n": 13,
+        "a": 5.767,
+        "b": 9.233,
+        "mean": 0.384
       },
       "evo-2026-12-07-4e2b": {
-        "n": 3,
-        "a": 2,
-        "b": 3,
-        "mean": 0.4
+        "n": 5,
+        "a": 2.467,
+        "b": 4.533,
+        "mean": 0.352
       },
       "rich-detail": {
-        "n": 46,
-        "a": 29,
-        "b": 19,
-        "mean": 0.604
+        "n": 55,
+        "a": 61.597,
+        "b": 31.403,
+        "mean": 0.662
       }
     },
     "poster": {
       "asymmetric-editorial": {
         "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
+        "a": 2.833,
+        "b": 1.167,
+        "mean": 0.708
       },
       "signature-motion": {
-        "n": 5,
-        "a": 5,
-        "b": 2,
-        "mean": 0.714
+        "n": 6,
+        "a": 4.633,
+        "b": 3.367,
+        "mean": 0.579
       },
       "colour-as-structure": {
-        "n": 8,
-        "a": 8,
-        "b": 2,
-        "mean": 0.8
+        "n": 12,
+        "a": 6.9,
+        "b": 7.1,
+        "mean": 0.493
       },
       "baseline": {
-        "n": 5,
-        "a": 6,
-        "b": 1,
-        "mean": 0.857
+        "n": 7,
+        "a": 5.233,
+        "b": 3.767,
+        "mean": 0.581
       },
       "typographic-hero": {
-        "n": 5,
-        "a": 6,
-        "b": 1,
-        "mean": 0.857
+        "n": 7,
+        "a": 4.399,
+        "b": 4.601,
+        "mean": 0.489
       }
     },
     "deck": {
       "baseline": {
-        "n": 3,
-        "a": 3,
-        "b": 2,
-        "mean": 0.6
+        "n": 4,
+        "a": 2.766,
+        "b": 3.234,
+        "mean": 0.461
       }
     },
     "dashboard": {
       "signature-motion": {
-        "n": 3,
-        "a": 4,
-        "b": 1,
-        "mean": 0.8
+        "n": 5,
+        "a": 3.9,
+        "b": 3.1,
+        "mean": 0.557
       },
       "typographic-hero": {
         "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "a": 1.5,
+        "b": 1.5,
+        "mean": 0.5
       },
       "rich-detail": {
         "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "a": 1.533,
+        "b": 1.467,
+        "mean": 0.511
+      }
+    },
+    "mobile": {
+      "baseline": {
+        "n": 3,
+        "a": 1.334,
+        "b": 3.666,
+        "mean": 0.267
+      },
+      "typographic-hero": {
+        "n": 2,
+        "a": 1.533,
+        "b": 2.467,
+        "mean": 0.383
+      },
+      "colour-as-structure": {
+        "n": 2,
+        "a": 1.333,
+        "b": 2.667,
+        "mean": 0.333
       }
     },
     "carousel": {
       "asymmetric-editorial": {
         "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
+        "a": 2.366,
+        "b": 1.634,
+        "mean": 0.592
       }
     },
     "thumbnail": {
       "colour-as-structure": {
-        "n": 12,
-        "a": 8,
-        "b": 6,
-        "mean": 0.571
+        "n": 15,
+        "a": 7.132,
+        "b": 9.868,
+        "mean": 0.42
       },
       "typographic-hero": {
         "n": 4,
-        "a": 3,
-        "b": 3,
-        "mean": 0.5
+        "a": 2.466,
+        "b": 3.534,
+        "mean": 0.411
+      },
+      "baseline": {
+        "n": 3,
+        "a": 1.133,
+        "b": 3.867,
+        "mean": 0.227
       },
       "rich-detail": {
         "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
+        "a": 1.833,
+        "b": 2.167,
+        "mean": 0.458
       },
       "asymmetric-editorial": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
-      },
-      "baseline": {
-        "n": 1,
-        "a": 1,
-        "b": 2,
-        "mean": 0.333
+        "n": 3,
+        "a": 1.633,
+        "b": 3.367,
+        "mean": 0.327
       }
     },
     "story": {
       "colour-as-structure": {
-        "n": 6,
-        "a": 6,
-        "b": 2,
-        "mean": 0.75
+        "n": 8,
+        "a": 6.5,
+        "b": 3.5,
+        "mean": 0.65
       },
       "baseline": {
-        "n": 5,
-        "a": 6,
-        "b": 1,
-        "mean": 0.857
+        "n": 7,
+        "a": 5.466,
+        "b": 3.534,
+        "mean": 0.607
       },
       "asymmetric-editorial": {
         "n": 4,
-        "a": 5,
-        "b": 1,
-        "mean": 0.833
+        "a": 4.666,
+        "b": 1.334,
+        "mean": 0.778
       },
       "typographic-hero": {
         "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
+        "a": 2.833,
+        "b": 1.167,
+        "mean": 0.708
       },
       "rich-detail": {
         "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
+        "a": 2.666,
+        "b": 1.334,
+        "mean": 0.666
       },
       "signature-motion": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "n": 2,
+        "a": 2.133,
+        "b": 1.867,
+        "mean": 0.533
       }
     },
     "cover": {
       "typographic-hero": {
-        "n": 3,
-        "a": 1,
-        "b": 4,
-        "mean": 0.2
+        "n": 7,
+        "a": 1.2,
+        "b": 7.8,
+        "mean": 0.133
       },
       "signature-motion": {
-        "n": 3,
-        "a": 2,
-        "b": 3,
-        "mean": 0.4
+        "n": 5,
+        "a": 1.899,
+        "b": 5.101,
+        "mean": 0.271
       },
       "baseline": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
+        "n": 5,
+        "a": 1.833,
+        "b": 5.167,
+        "mean": 0.262
       },
       "colour-as-structure": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
+        "n": 3,
+        "a": 1.8,
+        "b": 3.2,
+        "mean": 0.36
       },
       "asymmetric-editorial": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "n": 2,
+        "a": 1.533,
+        "b": 2.467,
+        "mean": 0.383
       }
     },
     "linkpreview": {
       "typographic-hero": {
-        "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
-      },
-      "baseline": {
-        "n": 4,
-        "a": 4,
-        "b": 2,
-        "mean": 0.667
-      }
-    },
-    "adset": {
-      "signature-motion": {
-        "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
-      },
-      "typographic-hero": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
-      }
-    },
-    "infographic": {
-      "asymmetric-editorial": {
-        "n": 3,
-        "a": 2,
-        "b": 3,
-        "mean": 0.4
-      }
-    },
-    "flyer": {
-      "baseline": {
-        "n": 2,
-        "a": 3,
-        "b": 1,
-        "mean": 0.75
-      }
-    },
-    "card": {
-      "typographic-hero": {
-        "n": 2,
-        "a": 2,
-        "b": 2,
-        "mean": 0.5
-      }
-    },
-    "logo": {
-      "baseline": {
         "n": 3,
         "a": 3,
         "b": 2,
         "mean": 0.6
       },
+      "baseline": {
+        "n": 5,
+        "a": 3.799,
+        "b": 3.201,
+        "mean": 0.543
+      }
+    },
+    "adset": {
+      "signature-motion": {
+        "n": 3,
+        "a": 2.366,
+        "b": 2.634,
+        "mean": 0.473
+      },
+      "typographic-hero": {
+        "n": 3,
+        "a": 2.034,
+        "b": 2.966,
+        "mean": 0.407
+      }
+    },
+    "infographic": {
+      "asymmetric-editorial": {
+        "n": 5,
+        "a": 1.833,
+        "b": 5.167,
+        "mean": 0.262
+      }
+    },
+    "flyer": {
+      "baseline": {
+        "n": 2,
+        "a": 2.533,
+        "b": 1.467,
+        "mean": 0.633
+      }
+    },
+    "appstore": {
+      "asymmetric-editorial": {
+        "n": 2,
+        "a": 1.767,
+        "b": 2.233,
+        "mean": 0.442
+      }
+    },
+    "card": {
+      "typographic-hero": {
+        "n": 4,
+        "a": 1.933,
+        "b": 4.067,
+        "mean": 0.322
+      }
+    },
+    "logo": {
+      "baseline": {
+        "n": 4,
+        "a": 2.633,
+        "b": 3.367,
+        "mean": 0.439
+      },
       "rich-detail": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
+        "n": 2,
+        "a": 1.633,
+        "b": 2.367,
+        "mean": 0.408
       }
     },
     "email": {
@@ -2023,26 +1533,12 @@
         "mean": 0.333
       }
     },
-    "mobile": {
-      "typographic-hero": {
-        "n": 1,
-        "a": 2,
-        "b": 1,
-        "mean": 0.667
-      },
-      "colour-as-structure": {
-        "n": 1,
-        "a": 1,
-        "b": 2,
-        "mean": 0.333
-      }
-    },
     "motion": {
       "baseline": {
-        "n": 1,
-        "a": 1,
-        "b": 2,
-        "mean": 0.333
+        "n": 4,
+        "a": 1.433,
+        "b": 4.567,
+        "mean": 0.239
       }
     }
   },
@@ -2050,28 +1546,11 @@
   "lessons": [],
   "health": {
     "status": "ok",
-    "recent": 0.725,
-    "previous": null
+    "recent": 0.529,
+    "previous": 0.531
   },
   "exemplars": {
     "social": [
-      {
-        "id": "1c3ee099faae",
-        "job": "social",
-        "archetype": "retro-modern",
-        "fontPairing": "josefin-retro",
-        "model": "ovh:qwen3.5-397b-a17b",
-        "s": [
-          "hero"
-        ],
-        "f": [],
-        "qa": 100,
-        "exports": 0,
-        "score": 95,
-        "uses": 0,
-        "useMean": null,
-        "at": "2027-01-01"
-      },
       {
         "id": "1d146ac32480",
         "job": "social",
@@ -2116,6 +1595,28 @@
         "uses": 0,
         "useMean": null,
         "at": "2026-12-07"
+      },
+      {
+        "id": "2c07ece62b81",
+        "job": "social",
+        "archetype": "retro-modern",
+        "fontPairing": "josefin-retro",
+        "model": "ovh:qwen3.5-397b-a17b",
+        "s": [
+          "header",
+          "footer"
+        ],
+        "f": [
+          "grid",
+          "svg-art",
+          "gradient"
+        ],
+        "qa": 100,
+        "exports": 0,
+        "score": 95,
+        "uses": 2,
+        "useMean": 100,
+        "at": "2026-12-20"
       },
       {
         "id": "b4da67710609",
@@ -3164,10 +2665,10 @@
       "mean": 0.688
     },
     "off": {
-      "n": 319,
-      "a": 213,
-      "b": 62,
-      "mean": 0.775
+      "n": 169,
+      "a": 131,
+      "b": 16,
+      "mean": 0.891
     },
     "p": 0.2
   },
